@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     *
+     * @return void
+     */
+    public function register()
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        view()->share('designations', DB::table('designations')->where('desig_status', 1)->get());
+        view()->share('departments', DB::table('departments')->where('depart_status', 1)->get());
+
+        view()->share('emps', DB::table('emps')
+                            ->join('designations', 'emps.designation_id', '=', 'designations.id')
+                            ->where('status', 'Active')
+                            ->selectRaw('emps.*,designations.desig_name as emp_designation')
+                            ->get());
+
+
+        view()->share('leave_types', DB::table('leave_types')->where('status', 1)->get());
+        view()->share('office_locations', DB::table('branches')->where('status', 1)->get());
+        view()->share('allShifts', DB::table('add_shifts')->get());
+    }
+}

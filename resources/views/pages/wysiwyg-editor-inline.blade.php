@@ -1,0 +1,58 @@
+@extends('../layout/' . $layout)
+
+@section('subhead')
+    <title>Wysiwyg Editor - Rubick - Bootstrap HTML Admin Template</title>
+@endsection
+
+@section('subcontent')
+    <div class="intro-y d-flex align-items-center mt-8">
+        <h2 class="fs-lg fw-medium me-auto">CKEditor</h2>
+    </div>
+    <div class="row gap-y-6 mt-5">
+        <!-- BEGIN: Inline Editor -->
+        <div class="intro-y col-12">
+            <div class="box">
+                <div class="d-flex flex-column flex-sm-row align-items-center p-5 border-bottom border-gray-200 dark-border-dark-5">
+                    <h2 class="fw-medium fs-base me-auto">Inline Editor</h2>
+                    <div class="form-check form-switch w-full w-sm-auto ms-sm-auto mt-3 mt-sm-0 ps-0">
+                        <label class="form-check-label ms-0 ms-sm-2" for="show-example-5">Show example code</label>
+                        <input id="show-example-5" data-target="#inline-editor" class="show-code form-check-input me-0 ms-3" type="checkbox">
+                    </div>
+                </div>
+                <div class="p-5" id="inline-editor">
+                    <div class="preview">
+                        <div class="editor">
+                            <p>Content of the editor.</p>
+                        </div>
+                    </div>
+                    <div class="source-code d-none">
+                        <button data-target="#copy-inline-editor" class="copy-code btn py-1 px-2 btn-outline-secondary">
+                            <i data-feather="file" class="w-4 h-4 me-2"></i> Copy example code
+                        </button>
+                        <div class="overflow-y-auto mt-3 rounded-2">
+                            <pre class="source-preview" id="copy-inline-editor">
+                                <code class="javascript fs-xs p-0 rounded-2 ps-5 pt-8 pb-4 mb-n10 mt-n10">
+                                    {{ \Hp::formatCode('
+                                        import InlineEditor from "@ckeditor/ckeditor5-build-inline";
+
+                                        cash(".editor").each(function () {
+                                            const el = this;
+                                            InlineEditor.create(el).catch((error) => {
+                                                console.error(error);
+                                            });
+                                        });
+                                    ') }}
+                                </code>
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END: Inline Editor -->
+    </div>
+@endsection
+
+@section('script')
+    <script src="{{ mix('dist/js/ckeditor-inline.js') }}"></script>
+@endsection

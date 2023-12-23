@@ -1,0 +1,248 @@
+@extends('../layout/' . $layout)
+
+@section('subhead')
+    <title>PIM User</title>
+@endsection
+
+
+@section('subcontent')
+    <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
+        <h2 class="fs-lg fw-medium me-auto">P I M</h2>
+        <div class="w-sm-auto d-flex mb-3">
+            <button href="javascript:;" onclick="new_button()" class="btn-hover-sm color-5 hvr-grow"><i data-feather="plus"
+                    class="w-6 h-6"></i> New</button>
+        </div>
+    </div>
+
+    <div class="box p-5">
+
+        <table class="table-hover table table-striped" id="EntryTable" width="100%">
+            <thead>
+                <tr class="intro-y">
+                    <th>SL#</th>
+                    <th>Image</th>
+                    <th>Code</th>
+                    <th>Full Name</th>
+                    <th>Designation</th>
+                    <th>Department</th>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
+    </div>
+@endsection
+@section('script')
+    <script type="text/javascript">
+        $.switcher();
+
+        var firstValue = $("#myform").serialize();
+        var ListRowID = "";
+
+        //Call New Form
+        function new_button() {
+            let url = "{{ route('pimindexNew') }}";
+            document.location.href = url;
+        }
+
+        //DataTable
+        aTable = $('#EntryTable').DataTable({
+            responsive: true,
+            processing: false,
+            serverSide: false,
+
+            initComplete: function(settings, json) {
+                $.switcher();
+
+                const element1 = document.querySelectorAll('#isactive');
+                if (element1.length !== 0) {
+
+                    for (var i = 0; i < element1.length; i++) {
+
+                        element1[i].addEventListener('change', function() {
+                            if ($(this).prop("checked") == true) {
+
+                                $.ajax({
+                                    beforeSend: function() {
+                                        $("#llogo").addClass("spinner");
+                                    },
+                                    error: function() {
+                                        $("#llogo").removeClass("spinner");
+                                    },
+                                    complete: function() {
+                                        $("#llogo").removeClass("spinner");
+                                    },
+                                    type: "GET",
+                                    url: "{{ route('pimupdateUserStatus') }}", // Route
+                                    data: {
+                                        'rowId': ListRowID,
+                                        'Status_value': 'Active'
+                                    },
+                                    success: function(res) {
+                                        message(res.mes, '#29912b', 'white', 'error',
+                                            'Success');
+                                    }
+                                })
+
+                            } else {
+
+                                $.ajax({
+                                    beforeSend: function() {
+                                        $("#llogo").addClass("spinner");
+                                    },
+                                    error: function() {
+                                        $("#llogo").removeClass("spinner");
+                                    },
+                                    complete: function() {
+                                        $("#llogo").removeClass("spinner");
+                                    },
+                                    type: "GET",
+                                    url: "{{ route('pimupdateUserStatus') }}", // Route
+                                    data: {
+                                        'rowId': ListRowID,
+                                        'Status_value': 'Inactive'
+                                    },
+                                    success: function(res) {
+                                        message(res.mes, '#29912b', 'white', 'error',
+                                            'Success');
+                                    }
+                                })
+                            }
+                        });
+                    }
+                }
+
+            },
+            ajax: "{{ route('pimgetEmps') }}",
+            columnDefs: [{
+                "defaultContent": "-",
+                "targets": "_all",
+                // "orderable": false,
+            }],
+            columns: [{
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex'
+                },
+                {
+                    render: function(data, type, row) {
+                        var image_path = row.image_path.substring(1, 255);
+
+                        var dummy = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
+                        var html = '';
+                        html +=
+                            '<div class="w-40 h-40 w-sm-10 h-sm-10 w-lg-20 h-lg-20 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
+                        html += '<img class="rounded-circle" src="{{ asset('') }}' + image_path +
+                            '" onerror="this.src=' + dummy + '">';
+                        html += '</div>';
+                        return html;
+                    }
+                },
+                {
+                    data: 'emp_code',
+                    name: 'emp_code'
+                },
+                {
+                    data: 'full_name',
+                    name: 'full_name'
+                },
+                {
+                    data: 'desig_name',
+                    name: 'desig_name'
+                },
+                {
+                    data: 'depart_name',
+                    name: 'depart_name'
+                },
+                {
+                    data: 'company',
+                    name: 'company'
+                },
+                {
+                    data: "status_numaric",
+                    render: function(data, type, row) {
+                        if (data == 1) {
+                            var idd = "'" + row.id + "'";
+                            var html = '<input type="checkbox" checked id="isactive"  onchange="aChange(' +
+                                idd + ')"/>';
+                            return html;
+                        } else {
+                            var idd = "'" + row.id + "'";
+                            var html = '<input type="checkbox" id="isactive"  onchange="aChange(' + idd +
+                                ')"/>';
+                            return html;
+                        }
+                        return data;
+                    }
+                },
+                {
+                    render: function(data, type, row) {
+                        var idd = "'" + row.id + "'";
+
+                        var vname_en = "'" + row.name_en + "'";
+
+                        var html = '';
+                        html += '<div class="row justify-content-center align-items-center">';
+
+                        html += '<a href="/pimindexNew/' + row.id +
+                            '" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px">';
+                        html += '<i class="ri-arrow-up-line"></i> | EDIT</a>'
+                        html +=
+                            '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
+                            idd + ');">';
+                        html += '<i class="ri-arrow-up-line"></i> | DEL</button>';
+                        html += '</div>';
+                        return html;
+                    }
+                },
+            ]
+        });
+
+        // Get Row ID for Edit
+        function aChange(rowID) {
+            ListRowID = rowID;
+        }
+
+        //Delete Row Data
+        function del(del_id) {
+
+            $.ajax({
+                beforeSend: function() {
+                    $("#llogo").addClass("spinner");
+                    $("#loading-overlay").show();
+                },
+                error: function(res) {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                    var errorMessage = res.status + ': ' + res.statusText
+                    message(errorMessage, '#FF0000', 'white', 'error', 'Error');
+                },
+                complete: function() {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                },
+                type: 'GET',
+                url: "{{ route('destroy-role') }}", // Route
+                data: {
+                    'del_id': del_id
+                },
+                success: function(res) {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                    if (res.types == 'e') {
+                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+                    } else {
+                        message(res.messege, '#29912b', 'white', 'error', 'Success');
+
+                        $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
+                            $.switcher();
+                        });
+                    }
+                }
+            });
+        }
+    </script>
+@endsection

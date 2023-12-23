@@ -1,0 +1,619 @@
+<?php
+
+namespace App\Http\Controllers\PIM;
+
+use App\Http\Controllers\Controller;
+use App\Models\company\company_brand_levels;
+use App\Models\company\company_bu_levels;
+use App\Models\company\company_sbu_levels;
+use App\Models\emp\Emp;
+use App\Models\User;
+use App\Models\emp\EmploymentType;
+use App\Models\emp\emp_contact;
+use App\Models\emp\emp_education;
+use App\Models\emp\emp_employment;
+use App\Models\emp\emp_health;
+use App\Models\emp\emp_language;
+use App\Models\emp\emp_reference;
+use App\Models\emp\emp_training;
+use App\Models\role\Role;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Hash;
+use Yajra\DataTables\DataTables;
+
+class pimController extends Controller
+{
+    public function indexNew(Request $request)
+    {
+        $emp_types = EmploymentType::get();
+        $emp = Emp::where('id', $request->emp)->first();
+        $emp_edus = emp_education::where('emp_mid', $request->emp)->get();
+        $emp_trainings = emp_training::where('emp_mid', $request->emp)->get();
+        $emp_languages = emp_language::where('emp_mid', $request->emp)->get();
+        $emp_employments = emp_employment::where('emp_mid', $request->emp)->get();
+        $emp_references = emp_reference::where('emp_mid', $request->emp)->get();
+        $emp_contact = emp_contact::where('emp_mid', $request->emp)->first();
+        $emp_health = emp_health::where('emp_mid', $request->emp)->first();
+        $roles = Role::where('status',1)->get();
+
+        $user_info = User::where('emp_id',$request->emp)->first();
+
+        return view('PIM.index', compact('emp_types', 'user_info','roles','emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health'));
+    }
+
+    public function index()
+    {
+        return view('PIM.list');
+    }
+
+    public function store(Request $request)
+    {
+        // dd($request->all());
+        $expiry_date = $request->passport_expiry;
+        $dob_date = $request->dob;
+
+        if ($expiry_date == 'Invalid date') {
+            $request->merge(['passport_expiry' => null]);
+        }
+        if ($dob_date == 'Invalid date') {
+            $request->merge(['dob' => null]);
+        }
+
+        $rowId = $request->input('id');
+
+        $emps = Emp::where(['id' => $rowId]);
+
+        if ($emps->exists()) {
+
+            if ($request->hasFile('CropImage')) {
+                $emps = Emp::find($rowId);
+                if ($emps->image_path) {
+                    $filePath = public_path() . $emps->image_path;
+                    File::delete($filePath);
+                }
+
+                $request_image = $request->file('CropImage');
+                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+
+                $image_path = public_path('/resources/images/userimages/');
+                if (!File::exists($image_path)) {
+                    File::makeDirectory($image_path);
+                }
+
+                $request_image->move($image_path, $image_name);
+
+                Emp::where('id', $rowId)->update(
+                    [
+                        'f_name' => $request->f_name,
+                        'm_name' => $request->m_name,
+                        'l_name' => $request->l_name,
+                        'full_name' => $request->full_name,
+                        'emp_category' => $request->emp_category,
+                        'gender' => $request->gender,
+                        'company_type' => $request->company_type,
+                        'company_id' => $request->company_id,
+                        'machine_id' => $request->machine_id,
+                        'emp_code' => $request->emp_code,
+                        'marital_status' => $request->marital_status,
+                        'blood_group' => $request->blood_group,
+                        'dob' => $request->dob,
+                        'birth_place' => $request->birth_place,
+                        'religion' => $request->religion,
+                        'nationality' => $request->nationality,
+                        'nid' => $request->nid,
+                        'tin' => $request->tin,
+                        'passrort_no' => $request->passrort_no,
+                        'passport_expiry' => $request->passport_expiry,
+                        'district' => $request->district,
+                        'division' => $request->division,
+                        'country' => $request->country,
+                        'shift_id' => $request->shift_id,
+                        'present_address' => $request->present_address,
+                        'permanent_address' => $request->permanent_address,
+                        'image_path' => '/resources/images/userimages/' . $image_name,
+
+                    ]);
+
+                    $data = Emp::where('id', $rowId)->first();
+                    if($data){
+                        // dd($request->emp_code);
+                        $new_user = User::where('emp_id',$rowId)->first();
+                        $new_user->role_id = $request->role_id;
+                        $new_user->emp_id = $rowId;
+                        $new_user->staff_id = $request->emp_code;
+                        $new_user->name = $request->full_name;
+                        $new_user->email = $new_user->email;
+                        $new_user->photo = $data->image_path;
+                        // $new_user->password = Hash::make("12345678");
+                        $new_user->active = 1;
+                        $new_user->user_type = 'internal';
+                        $new_user->personal_mobile = $new_user->personal_mobile ?? null;
+                        $new_user->official_mobile = $new_user->official_mobile ?? null;
+                        $new_user->save();
+                    }
+
+                return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $rowId]);
+            } else {
+
+                 Emp::where('id', $rowId)->update(
+                    [
+                        'f_name' => $request->f_name,
+                        'm_name' => $request->m_name,
+                        'l_name' => $request->l_name,
+                        'full_name' => $request->full_name,
+                        'emp_category' => $request->emp_category,
+                        'gender' => $request->gender,
+                        'company_type' => $request->company_type,
+                        'company_id' => $request->company_id,
+                        'machine_id' => $request->machine_id,
+                        'emp_code' => $request->emp_code,
+                        'marital_status' => $request->marital_status,
+                        'blood_group' => $request->blood_group,
+                        'dob' => $request->dob,
+                        'birth_place' => $request->birth_place,
+                        'religion' => $request->religion,
+                        'nationality' => $request->nationality,
+                        'nid' => $request->nid,
+                        'tin' => $request->tin,
+                        'passrort_no' => $request->passrort_no,
+                        'passport_expiry' => $request->passport_expiry,
+                        'district' => $request->district,
+                        'division' => $request->division,
+                        'country' => $request->country,
+                        'present_address' => $request->present_address,
+                        'permanent_address' => $request->permanent_address,
+                        'shift_id' => $request->shift_id,
+                        // 'image_path' => '/resources/images/userimages/'.$image_name,
+                    ]);
+
+                    $data = Emp::where('id', $rowId)->first();
+
+                    if($data){
+                        $new_user = User::where('emp_id',$rowId)->first();
+                        // dd($new_user);
+
+                        $new_user->role_id = $request->role_id;
+                        $new_user->emp_id = $rowId;
+                        $new_user->staff_id = $request->emp_code;
+                        $new_user->name = $data->full_name;
+                        $new_user->email = $new_user->email;
+                        // $new_user->photo = $data->image_path;
+                        // $new_user->password = Hash::make("12345678");
+                        $new_user->active = 1;
+                        $new_user->user_type = 'internal';
+                        $new_user->personal_mobile = $new_user->personal_mobile ?? null;
+                        $new_user->official_mobile = $new_user->official_mobile ?? null;
+                        $new_user->save();
+                    }
+                return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $rowId]);
+            }
+        } else {
+
+            if ($request->hasFile('CropImage')) {
+                $request_image = $request->file('CropImage');
+                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+
+                $image_path = public_path('/resources/images/userimages/');
+                if (!File::exists($image_path)) {
+                    File::makeDirectory($image_path);
+                }
+
+                $request_image->move($image_path, $image_name);
+                $request->merge(['image_path' => '/resources/images/userimages/' . $image_name, 'pass' => Hash::make($request->pass)]);
+                $data = Emp::create($request->all());
+                // dd($data);
+                if($data){
+
+                    $new_user = new User;
+                    $new_user->role_id = $request->role_id;
+                    $new_user->emp_id = $data->id;
+                    $new_user->staff_id = $request->emp_code;
+                    $new_user->name = $data->full_name;
+                    $new_user->email = null;
+                    $new_user->photo = $request->image_path;
+                    $new_user->password = Hash::make("12345678");
+                    $new_user->active = 1;
+                    $new_user->user_type = 'internal';
+                    $new_user->personal_mobile = null;
+                    $new_user->official_mobile = null;
+                    $new_user->save();
+                }
+
+                return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'emp_table_id' => $data->id]);
+
+            } else {
+                $request->merge(['pass' => Hash::make($request->pass)]);
+                $request->merge(['image_path' => '/resources/images/userimages/abir.png']);
+                $data = Emp::create($request->all());
+                if($data){
+
+                    $new_user = new User;
+                    $new_user->role_id = $request->role_id;
+                    $new_user->emp_id = $data->id;
+                    $new_user->staff_id = $request->emp_code;
+                    $new_user->name = $data->full_name;
+                    $new_user->email = null;
+                    $new_user->password = Hash::make("12345678");
+                    $new_user->active = 1;
+                    $new_user->user_type = 'internal';
+                    $new_user->personal_mobile = null;
+                    $new_user->official_mobile = null;
+                    $new_user->save();
+                }
+
+                return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'emp_table_id' => $data->id]);
+            }
+        }
+    }
+
+    public function serviceStore(Request $request)
+    {
+        $new_date = date('Y-m-d', strtotime($request->joining_date . '+' . ($request->probation) . ' month'));
+
+        $rowId = $request->id;
+
+        $emps = Emp::where(['id' => $rowId])->first();
+        $emps->designation_id = $request->designation;
+        $emps->department_id = $request->department;
+        $emps->gross_salary = $request->gross;
+        $emps->emp_type = $request->employee_status;
+        $emps->doj = $request->joining_date;
+        $emps->probation_month = $request->probation; // 6 month
+        // $emps->confirmation_due = $request->due_date;
+        $emps->confirmation_due = $new_date; // auto
+        // $emps->confirmation_date = $request->confirmation_due; // auto
+        $emps->confirmation_date = $request->confirmation_date ?? ''; // auto
+        $emps->line_manager = $request->line_man;
+        $emps->hobu = $request->hobu;
+        $emps->office_location = $request->office_location;
+        $emps->save();
+
+        return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $rowId]);
+
+    }
+
+    public function educationStore(Request $request)
+    {
+        // dd($request->all());
+        $rowId = $request->emp_mid;
+        $data = Emp::where(['id' => $rowId])->first();
+
+        if ($request->updateCheck == 'update') {
+            if ($request->hasFile('file')) {
+
+                $request_image = $request->file('file');
+                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+
+                $image_path = public_path('resources/files/certificates/');
+
+                if (!File::exists($image_path)) {
+                    File::makeDirectory($image_path);
+                }
+
+                $request->merge([
+                    'files' => '/resources/files/certificates/' . $image_name,
+                    'file_type' => $request_image->extension(),
+                ]);
+
+                $request_image->move($image_path, $image_name);
+
+                emp_education::where('id', $request->id)->update($request->except('_token', 'updateCheck', 'file'));
+            } else {
+
+                emp_education::where('id', $request->id)->update($request->except('_token', 'updateCheck', 'file'));
+            }
+
+            return back();
+            // return response()->json(['messege' => 'Successfully Update.', 'types' => 's', 'emp_table_id' => $data->id]);
+
+        } else {
+            if ($request->hasFile('file')) {
+                $request_image = $request->file('file');
+                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+
+                $image_path = public_path('resources/files/certificates/');
+
+                if (!File::exists($image_path)) {
+                    File::makeDirectory($image_path);
+                }
+
+                $request->merge([
+                    'files' => '/resources/files/certificates/' . $image_name,
+                    'file_type' => $request_image->extension(),
+                ]);
+
+                $request_image->move($image_path, $image_name);
+
+                emp_education::create($request->all());
+
+            } else {
+
+                emp_education::create($request->all());
+            }
+
+            return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'emp_table_id' => $data->id]);
+        }
+
+    }
+
+    public function trainingStore(Request $request)
+    {
+        // dd($request->all());
+
+        $rowId = $request->emp_mid;
+        $data = Emp::where(['id' => $rowId])->first();
+        if ($request->updateCheck == 'update') {
+            if ($request->hasFile('certificate')) {
+
+                $request_image = $request->file('certificate');
+                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+
+                $image_path = public_path('resources/files/training_certificates/');
+                if (!File::exists($image_path)) {
+                    File::makeDirectory($image_path);
+                }
+
+                $request_image->move($image_path, $image_name);
+                $request->merge(['certificates' => '/resources/files/training_certificates/' . $image_name]);
+                emp_training::where('id', $request->id)->update($request->except('_token', 'updateCheck', 'certificate'));
+
+            } else {
+                emp_training::where('id', $request->id)->update($request->except('_token', 'updateCheck', 'certificate'));
+            }
+            return back();
+        } else {
+
+            if ($request->hasFile('certificate')) {
+
+                $request_image = $request->file('certificate');
+                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+
+                $image_path = public_path('resources/files/training_certificates/');
+                if (!File::exists($image_path)) {
+                    File::makeDirectory($image_path);
+                }
+
+                $request_image->move($image_path, $image_name);
+                $request->merge(['certificates' => '/resources/files/training_certificates/' . $image_name]);
+                emp_training::create($request->all());
+
+            } else {
+                emp_training::create($request->all());
+            }
+
+            return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'emp_table_id' => $data->id]);
+        }
+
+    }
+
+    public function languageStore(Request $request)
+    {
+        $rowId = $request->emp_mid;
+        $data = Emp::where(['id' => $rowId])->first();
+        if ($request->updateCheck == 'update') {
+            emp_language::where('id', $request->id)->update($request->except('_token', 'updateCheck'));
+            return back();
+
+        } else {
+
+            emp_language::create($request->all());
+            return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'emp_table_id' => $data->id]);
+        }
+
+    }
+
+    public function employmentStore(Request $request)
+    {
+        // dd($request->all());
+        $rowId = $request->emp_mid;
+        $data = Emp::where(['id' => $rowId])->first();
+
+        $from_date = $request->join_date;
+        $to_date = $request->left_date;
+        $diff = abs(strtotime($to_date) - strtotime($from_date));
+        $years = ($diff / (365 * 60 * 60 * 24));
+        $request->merge(['duration' => number_format($years, 1)]);
+
+        if ($request->updateCheck == 'update') {
+
+            if ($request->hasFile('attachment')) {
+                $request_image = $request->file('attachment');
+                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+
+                $image_path = public_path('resources/files/employment_attachment/');
+                if (!File::exists($image_path)) {
+                    File::makeDirectory($image_path);
+                }
+
+                $request_image->move($image_path, $image_name);
+                $request->merge(['attachments' => '/resources/files/employment_attachment/'.$image_name]);
+                emp_employment::where('id',$request->id)->update($request->except('_token', 'updateCheck','attachment'));
+
+            } else {
+                emp_employment::where('id',$request->id)->update($request->except('_token', 'updateCheck','attachment'));
+            }
+            return back();
+
+        } else {
+            if ($request->hasFile('attachment')) {
+                $request_image = $request->file('attachment');
+                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+
+                $image_path = public_path('resources/files/employment_attachment/');
+                if (!File::exists($image_path)) {
+                    File::makeDirectory($image_path);
+                }
+
+                $request_image->move($image_path, $image_name);
+                $request->merge(['attachments' => '/resources/files/employment_attachment/'.$image_name]);
+                emp_employment::create($request->all());
+
+            } else {
+                emp_employment::create($request->all());
+            }
+
+            return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'emp_table_id' => $data->id]);
+        }
+    }
+
+    public function referenceStore(Request $request)
+    {
+        //dd($request->all());
+        $rowId = $request->emp_mid;
+        $data = Emp::where(['id' => $rowId])->first();
+
+        if ($request->updateCheck == 'update') {
+            emp_reference::where('id',$request->id)->update($request->except('_token', 'updateCheck'));
+            return back();
+        }else{
+            emp_reference::create($request->all());
+            return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'emp_table_id' => $data->id]);
+        }
+
+    }
+
+    public function contactStore(Request $request)
+    {
+
+        $rowId = $request->emp_mid;
+        $data = Emp::where(['id' => $rowId])->first();
+        $check = emp_contact::where('emp_mid', $rowId)->first();
+
+        if ($check) {
+
+            emp_contact::where('emp_mid', $rowId)->update(
+                [
+                    'emp_mid' => $request->emp_mid,
+                    'office_mobile' => $request->office_mobile,
+                    'office_email' => $request->office_email,
+                    'office_extension' => $request->office_extension,
+                    'office_phone' => $request->office_phone,
+                    'personal_mobile' => $request->personal_mobile,
+                    'personal_email' => $request->personal_email,
+                    'home_phone' => $request->home_phone,
+                    'linkedin' => $request->linkedin,
+                    'facebook' => $request->facebook,
+                    'emergency_name' => $request->emergency_name,
+                    'emergency_relation' => $request->emergency_relation,
+                    'emergency_mobile' => $request->emergency_mobile,
+                    'emergency_phone' => $request->emergency_phone,
+                    'emergency_email' => $request->emergency_email,
+                    'updated_by' => $request->user()->id,
+
+                ]);
+            return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $data->id]);
+
+        } else {
+
+            emp_contact::create($request->all());
+
+            return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'emp_table_id' => $data->id]);
+        }
+
+    }
+
+    public function healthStore(Request $request)
+    {
+
+        $rowId = $request->emp_mid;
+        $data = Emp::where(['id' => $rowId])->first();
+        $check = emp_health::where('emp_mid', $rowId)->first();
+        $request->merge(['last_illness_date' => $request->last_illness_date ?? null]);
+
+        if ($check) {
+
+            emp_health::where('emp_mid', $rowId)->update(
+                [
+
+                    'emp_mid' => $request->emp_mid,
+                    'long_sickleave' => $request->long_sickleave,
+                    'cm' => $request->cm,
+                    'feet' => $request->feet,
+                    'inchi' => $request->inchi,
+                    'physical_disability' => $request->physical_disability,
+                    'distinguish_mark' => $request->distinguish_mark,
+                    'skin_color' => $request->skin_color,
+                    'last_illness_date' => $request->last_illness_date ?? null,
+                    'major_illness_name' => $request->major_illness_name,
+                    'nature_of_illness' => $request->nature_of_illness,
+                    'subjects_of_interest' => $request->subjects_of_interest,
+                    'play_games' => $request->play_games,
+                    'belong_to_club' => $request->belong_to_club,
+                    'course_of_study' => $request->course_of_study,
+                    'college_games' => $request->college_games,
+                    'own_home' => $request->own_home,
+                    'colleage_reponsibily' => $request->colleage_reponsibily,
+                    'own_car' => $request->own_car,
+                    'licence_number' => $request->licence_number,
+                    'updated_by' => $request->user()->id,
+
+                ]);
+            return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $data->id]);
+
+        } else {
+            emp_health::create($request->all());
+
+            return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'emp_table_id' => $data->id]);
+        }
+    }
+
+    public function getCompany(Request $request)
+    {
+        $mid = DB::select('select ifnull(max(machine_id),100000)+1 maid from emps');
+
+        if ($request->pType == 'BU') {
+            $BU = company_bu_levels::select('id', 'bu_name as name', 'bu_code as cod')->get();
+
+            return response()->json(['data' => $BU, $mid]);
+
+        } elseif ($request->pType == 'SBU') {
+            $SBU = company_sbu_levels::select('id', 'sbu_name as name', 'sbu_code as cod')->get();
+
+            return response()->json(['data' => $SBU, $mid]);
+
+        } elseif ($request->pType == 'BO') {
+            $BRAND = company_brand_levels::select('id', 'brand_name as name', 'brand_code as cod')->get();
+
+            return response()->json(['data' => $BRAND, $mid]);
+        } else {
+            return response()->json(['data' => null]);
+        }
+
+    }
+
+    //Table Data for DataTable
+    public function getData(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $data = DB::table('v_emp_info')
+                ->selectRaw('id,machine_id,emp_code,full_name,desig_name,depart_name,company,Status,if(status="Active",1,0) status_numaric,image_path')
+                ->get();
+
+            return DataTables::of($data)
+                ->addIndexColumn()
+                ->make(true);
+        }
+    }
+
+    //User Active Dactive
+    public function updateUserStatus(Request $request)
+    {
+        $rowId = $request->input('rowId');
+        $Status_value = $request->input('Status_value');
+
+        Emp::find($rowId)->update(['status' => $Status_value]);
+
+        return response()->json(['mes' => 'Update Success.', 'types' => 's']);
+    }
+
+    public function getMaxEmpCode(Request $request)
+    {
+        $EmpMaxCode = DB::select('select if(max(SUBSTRING(emp_code,-3)) is null,concat(?,"001"),concat(?,LPAD(max(SUBSTRING(emp_code,-3))+1,3,0))) mcode from emps where lpad(emp_code,3,"*")=?', [$request->dashcode, $request->dashcode, $request->dashcode]);
+
+        return response()->json([$EmpMaxCode]);
+
+    }
+}

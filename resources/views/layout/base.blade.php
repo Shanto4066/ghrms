@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="{{ $dark_mode ? 'dark' : '' }}">
+<!-- BEGIN: Head -->
+
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" href="{{ url('/resources/images/appimages/hr.png') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css" integrity="sha512-Ef5r/bdKQ7JAmVBbTgivSgg3RM+SLRjwU0cAgySwTSv4+jYcVeDukMp+9lZGWT78T4vCUxgT3g+E8t7uabwRuw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Custom css-->
+    <link rel="stylesheet" href="{{ asset('resources/css/floating-labels.css') }}">
+    <!-- BEGIN: CSS Assets-->
+    <link rel="stylesheet" href="{{ asset('/resources/css/w3css.css') }}">
+    <link rel="stylesheet" href="{{ mix('dist/css/app.css') }}" />
+
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.2.0/fonts/remixicon.css">
+
+    <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <link rel="stylesheet" href="{{ asset('/resources/css/hover-min.css') }}">
+    <link rel="stylesheet" href="{{ asset('/resources/css/btn.css') }}">
+    <link rel="stylesheet" href="{{ asset('/resources/css/btn-small.css') }}">
+    <link rel="stylesheet" href="{{ asset('/resources/css/switcher.css') }}">
+    <link rel="stylesheet" href="{{ asset('/resources/css/wickedcss.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('/resources/css/clock.css') }}">
+    <link rel="stylesheet" href="{{ asset('/resources/css/other.css') }}">
+    <link rel="stylesheet" href="{{ asset('/resources/css/divider.css') }}">
+    <link rel="stylesheet" href="{{ asset('/resources/css/com.css') }}">
+
+    <link rel="stylesheet" href="{{ asset('/resources/css/jquery.simpleaccordion.css') }}">
+    {{-- Company css --}}
+    <link rel="stylesheet" href="{{ asset('/resources/css/stiff-chart.css') }}">
+
+    <link rel="stylesheet" href="{{ asset('/resources/plugins/daterangepicker/daterangepicker.css') }}" />
+
+    <!-- DataTables -->
+    <link rel="stylesheet" href="{{ asset('/resources/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css') }}" />
+    <link rel="stylesheet"
+        href="{{ asset('/resources/plugins/datatables-responsive/css/responsive.bootstrap4.min.css') }}" />
+    <link rel="stylesheet"
+        href="{{ asset('/resources/plugins/datatables-buttons/css/buttons.bootstrap4.min.css') }}" />
+
+    {{-- On Screen Image Edit --}}
+    <link rel="stylesheet" href="{{ asset('/resources/css/croppie.css') }}">
+
+
+
+
+
+    <!-- END: CSS Assets-->
+    @stack('css')
+    @yield('head')
+    <style>
+
+        @font-face {
+            font-family: 'RobofanFree';
+            src: url("{{ asset('/fonts/RobofanFree.otf') }}");
+        }
+
+        .sh1 {
+            display: block;
+            margin: 0;
+            line-height: 1em;
+            font-family: RobofanFree;
+            src: url('{{ asset('/fonts/Robofan Free.otf') }}');
+            font-weight: bold;
+            font-size: 23px;
+            background: linear-gradient(to right, #fe8c00 20%, #f83600 50%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        div.hidden {
+            display: none;
+        }
+
+        .img_fit {
+            width: 300px;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        #loading-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            display: none;
+            align-items: center;
+            background-color: #00000000;
+            z-index: 999;
+            opacity: 0.5;
+        }
+
+        .loading-icon {
+            position: absolute;
+            border-top: 2px solid #fff;
+            border-right: 2px solid #fff;
+            border-bottom: 2px solid #fff;
+            border-left: 2px solid #767676;
+            border-radius: 25px;
+            width: 25px;
+            height: 25px;
+            margin: 0 auto;
+            position: absolute;
+            left: 50%;
+            margin-left: -20px;
+            top: 50%;
+            margin-top: -20px;
+            z-index: 4;
+            -webkit-animation: spin 1s linear infinite;
+            -moz-animation: spin 1s linear infinite;
+            animation: spin 1s linear infinite;
+        }
+
+        .toggle.ios,
+        .toggle-on.ios,
+        .toggle-off.ios {
+            border-radius: 20px;
+        }
+
+        .toggle.ios .toggle-handle {
+            border-radius: 20px;
+        }
+
+        @-moz-keyframes spin {
+            100% {
+                -moz-transform: rotate(360deg);
+            }
+        }
+
+        @-webkit-keyframes spin {
+            100% {
+                -webkit-transform: rotate(360deg);
+            }
+        }
+
+        @keyframes spin {
+            100% {
+                -webkit-transform: rotate(360deg);
+                transform: rotate(360deg);
+            }
+        }
+        table tr{
+            white-space: nowrap;
+        }
+    </style>
+    @stack('style')
+</head>
+<!-- END: Head -->
+
+@yield('body')
+
+</html>

@@ -1,0 +1,343 @@
+<?php
+
+use App\Http\Controllers\add_shifts\AddShiftsController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Branch\BranchController;
+use App\Http\Controllers\company\BrandLevelsController;
+use App\Http\Controllers\company\BuLevelsController;
+use App\Http\Controllers\company\SbuLevelsController;
+use App\Http\Controllers\CpController;
+use App\Http\Controllers\DarkModeController;
+use App\Http\Controllers\DepartmentsController;
+use App\Http\Controllers\DesignationsController;
+use App\Http\Controllers\holidays\HolidaysController;
+use App\Http\Controllers\grade\EmpGradeController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Leave\LeaveController;
+use App\Http\Controllers\Leave\LeaveResponsibleController;
+use App\Http\Controllers\payroll\PayrollItemController;
+use App\Http\Controllers\payroll\PayrollMasterController;
+use App\Http\Controllers\Leave\LeaveApprovalController;
+use App\Http\Controllers\Leave\LeaveEntitlementController;
+use App\Http\Controllers\Leave\LeavePolicyController;
+use App\Http\Controllers\Leave\LeavePeriodController;
+use App\Http\Controllers\Leave\LeaveTypeController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\PIM\pimController;
+use App\Http\Controllers\Attendance\AttendanceController;
+use App\Http\Controllers\Attendance\LateAttendanceApplicationController;
+use App\Http\Controllers\Attendance\LateAttendanceApplicationApproveController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\role\RoleController;
+use App\Http\Controllers\role\PermissionController;
+use App\Http\Controllers\role\AssingPermissionController;
+use App\Http\Controllers\Weekend\WeekendController;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
+
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::get('dark-mode-switcher', [DarkModeController::class, 'switch'])->name('dark-mode-switcher');
+
+Route::get('/', function () {
+    return view('auth.login');
+})->middleware('guest');
+
+Route::get('/clearcache', function () {
+    Artisan::call('optimize:clear');
+    return Artisan::output();
+});
+
+Route::get('/configcache', function () {
+    Artisan::call('config:cache');
+    return Artisan::output();
+});
+
+Route::get('/routecache', function () {
+    Artisan::call('route:cache');
+    return Artisan::output();
+});
+
+Route::get('/migrate', function () {
+    Artisan::call('migrate');
+    return Artisan::output();
+});
+
+Route::group(['middleware' => ['auth']], function () {
+
+    Route::get('/home', [HomeController::class, 'index'])->name('home');
+
+    //Role
+    Route::get('/roles', [RoleController::class, 'index'])->name('role');
+    Route::post('/store.role', [RoleController::class, 'store'])->name('store.role');
+    Route::get('/get-role-data', [RoleController::class, 'getData'])->name('get-role-data');
+    Route::get('/update-role-status', [RoleController::class, 'updateRoleStatus'])->name('update-role-status');
+    Route::get('/destroy-role', [RoleController::class, 'destroy'])->name('destroy-role');
+
+    //Permission
+    Route::get('/permissions', [PermissionController::class, 'index'])->name('perm');
+    Route::get('/get-permission-data', [PermissionController::class, 'getPermission'])->name('get-permission-data');
+    Route::post('/store.permission', [PermissionController::class, 'store'])->name('store.permission');
+    Route::get('/update-perms-status', [PermissionController::class, 'updatePermStatus'])->name('update-perms-status');
+    Route::get('/destroy-permission', [PermissionController::class, 'destroy'])->name('destroy-permission');
+
+    //Assign Permission
+    Route::get('/assign-permission', [AssingPermissionController::class, 'index'])->name('assign-perm');
+    Route::get('/get-assign-permission-data', [AssingPermissionController::class, 'getAssignPermission'])->name('get-assign-permission-data');
+    Route::get('/create-new-assign-permission', [AssingPermissionController::class, 'create'])->name('create-new-assign-permission');
+    Route::post('/store.assignpermission', [AssingPermissionController::class, 'store'])->name('store.assignpermission');
+    Route::get('/edit-assign-permission/{id?}', [AssingPermissionController::class, 'create'])->name('edit-assign-permission');
+    Route::post('/update-assign-permission/{id}', [AssingPermissionController::class, 'update'])->name('update.assignpermission');
+
+    //Department
+    Route::get('/departments', [DepartmentsController::class, 'index'])->name('dept');
+    Route::post('/dep.store', [DepartmentsController::class, 'store'])->name('dept.store');
+    Route::get('/del_dept/{id}', [DepartmentsController::class, 'DEL_DEPT'])->name('del_dept');
+    Route::get('/update_dept', [DepartmentsController::class, 'UPDATE_DEPT'])->name('update_dept');
+
+    //Designations
+    Route::get('/designations', [DesignationsController::class, 'desiglist'])->name('desiglist');
+    Route::get('/Createdesig', [DesignationsController::class, 'Createdesig'])->name('Createdesig');
+    Route::post('/desig.store', [DesignationsController::class, 'store'])->name('desig.store');
+    Route::get('/del_desig/{id}', [DesignationsController::class, 'DEL_DESG'])->name('del_desig');
+    Route::get('downdesig/{filename}', [DesignationsController::class, 'downdesig'])->name('desig.downdesig');
+    Route::get('/update_desig', [DesignationsController::class, 'UPDATE_DESIG'])->name('update_desig');
+    Route::post('/update_desig_single', [DesignationsController::class, 'update_desig_single'])->name('update_desig_single');
+    Route::post('/all_edit_save', [DesignationsController::class, 'all_edit_save'])->name('all_edit_save');
+    Route::get('/editDesig/{id}', [DesignationsController::class, 'editDesig'])->name('edit_desig');
+
+    // salary grade
+    Route::get('/employee-grade', [EmpGradeController::class, 'index'])->name('employee-grade-list');
+    Route::get('/get-employee-grade-list', [EmpGradeController::class, 'getEmpGradeList'])->name('get-employee-grade-list');
+    Route::post('/store-emp-grade', [EmpGradeController::class, 'store'])->name('grade.store-emp-grade');
+    Route::get('/update-emp-grade-status', [EmpGradeController::class, 'updateGradeStatus'])->name('update-emp-grade-status');
+    Route::get('/destroy-emp-grade',[EmpGradeController::class,'destroy'])->name('destroy-emp-grade');
+
+    //payroll-items
+    Route::get('/payroll-items', [PayrollItemController::class, 'index'])->name('payroll.payroll-items');
+    Route::post('/store-payroll-item', [PayrollItemController::class, 'store'])->name('payroll.store-payroll-item');
+    Route::get('/get-payroll-item-list', [PayrollItemController::class, 'getPayrollItemList'])->name('get-payroll-item-list');
+    Route::get('/update-payroll-item-status', [PayrollItemController::class, 'updatePayrollStatus'])->name('update-payroll-item-status');
+    Route::get('/destroy-payroll-item',[PayrollItemController::class,'destroy'])->name('destroy-payroll-item');
+
+    //payroll-policy
+    Route::get('/payroll-policy-list', [PayrollMasterController::class, 'index'])->name('payroll.payroll-policy');
+    Route::get('/create-new-payroll-policy', [PayrollMasterController::class, 'create'])->name('payroll.createNewPayrollPolicy');
+    Route::get('/get-payroll-policy-lists', [PayrollMasterController::class, 'getPayrollPolicyLists'])->name('payroll.get-payroll-policy-lists');
+    Route::get('/get-payroll-item-by-{payRollType}-type', [PayrollMasterController::class, 'getPayrollItemByPayrollType'])->name('get-payroll-item-by-payroll-type');
+    Route::post('/store-payroll-policy', [PayrollMasterController::class, 'store'])->name('store.payroll-policy');
+    Route::get('/update-payroll-policy-master-status', [PayrollMasterController::class, 'updatePayrollPolicyStatus'])->name('update-payroll-policy-master-status');
+    Route::get('/destroy-payroll-policy',[PayrollMasterController::class,'destroy'])->name('destroy-payroll-policy');
+    Route::get('/payroll-policy-details/{id}',[PayrollMasterController::class,'show'])->name('payroll.details');
+
+    // attendance
+    Route::get('/my-attendance', [AttendanceController::class, 'index'])->name('attendance.my-attendance');
+    Route::get('/get-my-own-attendance', [AttendanceController::class, 'getMyAttendanceList'])->name('attendance.get-my-own-attendance');
+
+    //late attendance application
+
+    Route::post('/late-attendance-application-store', [LateAttendanceApplicationController::class, 'store'])->name('store.lateAttendanceApplication');
+    Route::get('/get-data-from-late-attendance-log/{late}/late', [LateAttendanceApplicationController::class, 'lateApplicationBylateId'])->name('list.lateApplicationBylateId');
+
+    // late attendance application approve
+    Route::get('/all-late-application-list', [LateAttendanceApplicationApproveController::class, 'index'])->name('attendance.late-application-list');
+    Route::get('/get-late-application-list', [LateAttendanceApplicationApproveController::class, 'getLateApplicationList'])->name('attendance.get-late-application-list');
+    Route::post('/store-late-attendance-approve', [LateAttendanceApplicationApproveController::class, 'store'])->name('store.lateAttendanceApprovedApplication');
+
+
+    // Change Password
+    Route::get('/cp', [CpController::class, 'index'])->name('cp');
+    Route::get('/cp-action', [CpController::class, 'ops'])->name('cpa');
+
+    // Profile
+    Route::get('/profile', [ProfileController::class, 'index'])->name('goProfile');
+    Route::post('/store', [ProfileController::class, 'store'])->name('profile_save');
+
+    // Holidays
+    Route::get('/go_holidays', [HolidaysController::class, 'index'])->name('go_holidays');
+    Route::post('/holidays.store', [HolidaysController::class, 'store'])->name('holidays.store');
+    Route::get('/delholidays/{id}', [HolidaysController::class, 'delholidays'])->name('delholidays');
+    Route::post('/upload-form/fileupload', [HolidaysController::class, 'uploadExcel'])->name('uploadusers');
+    Route::get('/documemt', function () {
+        return Storage::download('holidays sample.xlsx');
+    })->name('downloadholidaysample');
+
+    //Company
+    Route::get('/bulevel', [BuLevelsController::class, 'index'])->name('go_bulevel');
+    Route::get('/buCreate', [BuLevelsController::class, 'create'])->name('go_buCreate');
+    Route::post('/buStore', [BuLevelsController::class, 'store'])->name('buStore');
+    Route::get('/buLevelEdit/{id}', [BuLevelsController::class, 'buLevelEdit'])->name('buLevelEdit');
+    Route::post('/EditSave', [BuLevelsController::class, 'EditSave'])->name('EditSave');
+    Route::get('/del_bu/{id}', [BuLevelsController::class, 'del_bu'])->name('del_bu');
+
+    // SBU
+    Route::get('/sbulevel', [SbuLevelsController::class, 'index'])->name('sbulevel');
+    Route::post('/sbuStore', [SbuLevelsController::class, 'store'])->name('sbuStore');
+    Route::get('/sbuLevelEdit/{id}', [SbuLevelsController::class, 'sbuLevelEdit'])->name('sbuLevelEdit');
+    Route::get('/del_sbu/{id}', [SbuLevelsController::class, 'del_sbu'])->name('del_sbu');
+    Route::post('/sbuEditSave', [SbuLevelsController::class, 'EditSave'])->name('sbuEditSave');
+
+    //BrandLevel
+    Route::get('/brandlevel', [BrandLevelsController::class, 'index'])->name('brandlevel');
+    Route::post('/BrandStore', [BrandLevelsController::class, 'store'])->name('BrandStore');
+    Route::get('/brandLevelEdit/{id}', [BrandLevelsController::class, 'brandLevelEdit'])->name('brandLevelEdit');
+    Route::post('/brandeditsave', [BrandLevelsController::class, 'EditSave'])->name('brandeditsave');
+    Route::get('/del_brand/{id}', [BrandLevelsController::class, 'del_brand'])->name('del_brand');
+
+    //Shiftting
+    Route::get('/addshifts', [AddShiftsController::class, 'index'])->name('addshifts');
+    Route::post('/shiftingStore', [AddShiftsController::class, 'store'])->name('shiftingStore');
+    Route::get('/getShiftTime', [AddShiftsController::class, 'getShiftTime'])->name('getShiftTime');
+    Route::get('/del_shifttime', [AddShiftsController::class, 'del_shifttime'])->name('del_shifttime');
+
+    //PIM
+    Route::get('/pimIndex', [pimController::class, 'index'])->name('pimIndex');
+    Route::get('/pimindexNew/{emp?}', [pimController::class, 'indexNew'])->name('pimindexNew');
+    Route::get('/getCompany', [pimController::class, 'getCompany'])->name('pimgetCompany');
+    Route::get('/getMaxEmpCode', [pimController::class, 'getMaxEmpCode'])->name('pimgetMaxEmpCode');
+    Route::get('/getEmps', [pimController::class, 'getData'])->name('pimgetEmps');
+    Route::get('/updateUserStatus', [pimController::class, 'updateUserStatus'])->name('pimupdateUserStatus');
+    Route::post('/pim-store', [pimController::class, 'store'])->name('pim-store');
+    Route::post('/pim-service-store', [pimController::class, 'serviceStore'])->name('pim-service-store');
+    Route::post('/pim-education-store', [pimController::class, 'educationStore'])->name('pim-education-store');
+    Route::post('/pim-training-store', [pimController::class, 'trainingStore'])->name('pim-training-store');
+    Route::post('/pim-language-store', [pimController::class, 'languageStore'])->name('pim-language-store');
+    Route::post('/pim-employment-store', [pimController::class, 'employmentStore'])->name('pim-employment-store');
+    Route::post('/pim-reference-store', [pimController::class, 'referenceStore'])->name('pim-reference-store');
+    Route::post('/pim-contact-store', [pimController::class, 'contactStore'])->name('pim-contact-store');
+    Route::post('/pim-health-store', [pimController::class, 'healthStore'])->name('pim-health-store');
+
+    // weekend Management
+    Route::get('/weekend-list', [WeekendController::class, 'index'])->name('weekend.index');
+    Route::get('/get-weekend-data', [WeekendController::class, 'getData'])->name('get-weekend-data');
+    Route::get('/update-weekend-status', [WeekendController::class, 'updateWeekendStatus'])->name('update-weekend-status');
+    Route::post('/store-weekend', [WeekendController::class, 'store'])->name('store.weekend');
+    Route::get('/destroy-weekend', [WeekendController::class, 'destroy'])->name('destroy-weekend');
+
+    //leave Type
+    Route::get('/leave-type-list', [LeaveTypeController::class, 'index'])->name('leaveType.index');
+    Route::get('/get-leaveType-data', [LeaveTypeController::class, 'getData'])->name('get-leaveType-data');
+    Route::get('/update-leaveType-status', [LeaveTypeController::class, 'updateLeaveTypeStatus'])->name('update-leaveType-status');
+    Route::post('/store-leave-type', [LeaveTypeController::class, 'store'])->name('store.leaveType');
+    Route::get('/destroy-leave-type', [LeaveTypeController::class, 'destroy'])->name('destroy-leaveType');
+
+    //leave period
+    Route::get('/leave-period-list', [LeavePeriodController::class, 'index'])->name('leavePeriod.index');
+    Route::get('/get-leave-period-data', [LeavePeriodController::class, 'getData'])->name('get-leavePeriod-data');
+    Route::get('/update-leave-period-status', [LeavePeriodController::class, 'updateLeavePeriodStatus'])->name('update-leave-period-status');
+    Route::get('/destroy-leave-period', [LeavePeriodController::class, 'destroy'])->name('destroy-leave-period');
+    Route::post('/store-leave-period', [LeavePeriodController::class, 'store'])->name('store.leavePeriod');
+
+    // leave_entitlement
+    Route::get('/leave-entitlement', [LeaveEntitlementController::class, 'index'])->name('leave_entitlement');
+    Route::get('/get-leave-entitlement-data', [LeaveEntitlementController::class, 'getLeaveEntitlement'])->name('get-leave-entitlement-data');
+    Route::get('/create-new-entitlement', [LeaveEntitlementController::class, 'create'])->name('create.entitlement');
+    Route::post('/store-leave-entitlement', [LeaveEntitlementController::class, 'store'])->name('store.leave-entitlement');
+    Route::post('/store-company-leave-entitlement', [LeaveEntitlementController::class, 'companayEntitlementStore'])->name('store.companay-leave-entitlement');
+    Route::get('/employee-entitlement-details/{emp_id}/{leave_type}/{policy_type}/{prodata_type}', [LeaveEntitlementController::class, 'employeeDetails'])->name('leave-entitlement.empDetails');
+    Route::get('/company-employee-entitlement-details/{company_type}/{com_id}/{leave_type}/{policy_type}/{prodata_type}', [LeaveEntitlementController::class, 'companyEmployee'])->name('leave-entitlement.companyEmployee');
+
+    // Leave Management
+    Route::get('/leave-application', [LeaveController::class, 'index'])->name('leave_application');
+    Route::post('/store-leave-application', [LeaveController::class, 'store'])->name('store.leavesApplication');
+    Route::get('/get-leave-application-data', [LeaveController::class, 'getLeaveApplication'])->name('get-leave-application-data');
+    Route::get('/destroy-leave', [LeaveController::class, 'destroy'])->name('destroy-leave');
+    Route::get('/total-available-days/get-by-leave-type', [LeaveController::class, 'totalAvailableDays'])->name('total-available-days');
+    Route::get('/check-leave-type-and-balance', [LeaveController::class, 'checkLeaveTypeBalance'])->name('check-leave-type-and-balance');
+    Route::get('/get-data-valid-application-with-type/leave', [LeaveController::class, 'validApplicationWithType'])->name('get-data-valid-application-with-type');
+
+    //leave approval
+    Route::get('/leave-approval', [LeaveApprovalController::class, 'index'])->name('leave_approval');
+    Route::get('/get-leave-approval-data', [LeaveApprovalController::class, 'getLeaveApprovalList'])->name('get-leave-approval-data');
+    Route::get('/get-data-from-leave-approval/{leave}/leave', [LeaveApprovalController::class, 'leaveApprovalByLeaveId'])->name('get-data-from-leave-approval-by-leaveid');
+    Route::post('/store-leaveapproval', [LeaveApprovalController::class, 'store'])->name('store.leavesApplicationApproval');
+
+    // leave leave_responsible
+    Route::get('/leave-responsible-list', [LeaveResponsibleController::class, 'index'])->name('leave_responsible');
+    Route::get('/get-leave-app-responsible-person-data', [LeaveResponsibleController::class, 'getLeaveApprovalList'])->name('get-leave-app-responsible-person-data');
+    Route::post('/store/leave_responsible', [LeaveResponsibleController::class, 'store'])->name('store.leave_responsible_acceptation');
+
+    //Branch Management
+    Route::get('/branch-list', [BranchController::class, 'index'])->name('branch.index');
+    Route::get('/get-branch-data', [BranchController::class, 'getData'])->name('get-branch-data');
+    Route::get('/update-branch-status', [BranchController::class, 'updateBranchStatus'])->name('update-branch-status');
+    Route::post('/store-branch', [BranchController::class, 'store'])->name('store.branch');
+    Route::get('/destroy-branch', [BranchController::class, 'destroy'])->name('destroy-branch');
+
+});
+Route::middleware('auth')->group(function () {
+    Route::get('logout1', [AuthController::class, 'logout'])->name('logout1');
+    Route::get('do1', [PageController::class, 'dashboardOverview1'])->name('dashboard-overview-1');
+    Route::get('dashboard-overview-2-page', [PageController::class, 'dashboardOverview2'])->name('dashboard-overview-2');
+    Route::get('dashboard-overview-3-page', [PageController::class, 'dashboardOverview3'])->name('dashboard-overview-3');
+    Route::get('inbox-page', [PageController::class, 'inbox'])->name('inbox');
+    Route::get('file-manager-page', [PageController::class, 'fileManager'])->name('file-manager');
+    Route::get('point-of-sale-page', [PageController::class, 'pointOfSale'])->name('point-of-sale');
+    Route::get('chat-page', [PageController::class, 'chat'])->name('chat');
+    Route::get('post-page', [PageController::class, 'post'])->name('post');
+    Route::get('calendar-page', [PageController::class, 'calendar'])->name('calendar');
+    Route::get('crud-data-list-page', [PageController::class, 'crudDataList'])->name('crud-data-list');
+    Route::get('crud-form-page', [PageController::class, 'crudForm'])->name('crud-form');
+    Route::get('users-layout-1-page', [PageController::class, 'usersLayout1'])->name('users-layout-1');
+    Route::get('users-layout-2-page', [PageController::class, 'usersLayout2'])->name('users-layout-2');
+    Route::get('users-layout-3-page', [PageController::class, 'usersLayout3'])->name('users-layout-3');
+    Route::get('profile-overview-1-page', [PageController::class, 'profileOverview1'])->name('profile-overview-1');
+    Route::get('profile-overview-2-page', [PageController::class, 'profileOverview2'])->name('profile-overview-2');
+    Route::get('profile-overview-3-page', [PageController::class, 'profileOverview3'])->name('profile-overview-3');
+    Route::get('wizard-layout-1-page', [PageController::class, 'wizardLayout1'])->name('wizard-layout-1');
+    Route::get('wizard-layout-2-page', [PageController::class, 'wizardLayout2'])->name('wizard-layout-2');
+    Route::get('wizard-layout-3-page', [PageController::class, 'wizardLayout3'])->name('wizard-layout-3');
+    Route::get('blog-layout-1-page', [PageController::class, 'blogLayout1'])->name('blog-layout-1');
+    Route::get('blog-layout-2-page', [PageController::class, 'blogLayout2'])->name('blog-layout-2');
+    Route::get('blog-layout-3-page', [PageController::class, 'blogLayout3'])->name('blog-layout-3');
+    Route::get('pricing-layout-1-page', [PageController::class, 'pricingLayout1'])->name('pricing-layout-1');
+    Route::get('pricing-layout-2-page', [PageController::class, 'pricingLayout2'])->name('pricing-layout-2');
+    Route::get('invoice-layout-1-page', [PageController::class, 'invoiceLayout1'])->name('invoice-layout-1');
+    Route::get('invoice-layout-2-page', [PageController::class, 'invoiceLayout2'])->name('invoice-layout-2');
+    Route::get('faq-layout-1-page', [PageController::class, 'faqLayout1'])->name('faq-layout-1');
+    Route::get('faq-layout-2-page', [PageController::class, 'faqLayout2'])->name('faq-layout-2');
+    Route::get('faq-layout-3-page', [PageController::class, 'faqLayout3'])->name('faq-layout-3');
+    // Route::get('login-page', [PageController::class, 'login'])->name('login');
+    // Route::get('register-page', [PageController::class, 'register'])->name('register');
+    Route::get('error-page-page', [PageController::class, 'errorPage'])->name('error-page');
+    Route::get('update-profile-page', [PageController::class, 'updateProfile'])->name('update-profile');
+    Route::get('change-password-page', [PageController::class, 'changePassword'])->name('change-password');
+    Route::get('regular-table-page', [PageController::class, 'regularTable'])->name('regular-table');
+    Route::get('tabulator-page', [PageController::class, 'tabulator'])->name('tabulator');
+    Route::get('modal-page', [PageController::class, 'modal'])->name('modal');
+    Route::get('slide-over-page', [PageController::class, 'slideOver'])->name('slide-over');
+    Route::get('notification-page', [PageController::class, 'notification'])->name('notification');
+    Route::get('accordion-page', [PageController::class, 'accordion'])->name('accordion');
+    Route::get('button-page', [PageController::class, 'button'])->name('button');
+    Route::get('alert-page', [PageController::class, 'alert'])->name('alert');
+    Route::get('progress-bar-page', [PageController::class, 'progressBar'])->name('progress-bar');
+    Route::get('tooltip-page', [PageController::class, 'tooltip'])->name('tooltip');
+    Route::get('dropdown-page', [PageController::class, 'dropdown'])->name('dropdown');
+    Route::get('typography-page', [PageController::class, 'typography'])->name('typography');
+    Route::get('icon-page', [PageController::class, 'icon'])->name('icon');
+    Route::get('loading-icon-page', [PageController::class, 'loadingIcon'])->name('loading-icon');
+    Route::get('regular-form-page', [PageController::class, 'regularForm'])->name('regular-form');
+    Route::get('datepicker-page', [PageController::class, 'datepicker'])->name('datepicker');
+    Route::get('tom-select-page', [PageController::class, 'tomSelect'])->name('tom-select');
+    Route::get('file-upload-page', [PageController::class, 'fileUpload'])->name('file-upload');
+    Route::get('wysiwyg-editor-classic', [PageController::class, 'wysiwygEditorClassic'])->name('wysiwyg-editor-classic');
+    Route::get('wysiwyg-editor-inline', [PageController::class, 'wysiwygEditorInline'])->name('wysiwyg-editor-inline');
+    Route::get('wysiwyg-editor-balloon', [PageController::class, 'wysiwygEditorBalloon'])->name('wysiwyg-editor-balloon');
+    Route::get('wysiwyg-editor-balloon-block', [PageController::class, 'wysiwygEditorBalloonBlock'])->name('wysiwyg-editor-balloon-block');
+    Route::get('wysiwyg-editor-document', [PageController::class, 'wysiwygEditorDocument'])->name('wysiwyg-editor-document');
+    Route::get('validation-page', [PageController::class, 'validation'])->name('validation');
+    Route::get('chart-page', [PageController::class, 'chart'])->name('chart');
+    Route::get('slider-page', [PageController::class, 'slider'])->name('slider');
+    Route::get('image-zoom-page', [PageController::class, 'imageZoom'])->name('image-zoom');
+});

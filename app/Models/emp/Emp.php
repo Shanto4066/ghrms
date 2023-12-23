@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Models\emp;
+
+use App\Traits\CreatedUpdatedBy;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use App\Models\company\company_brand_levels;
+use App\Models\company\company_bu_levels;
+use App\Models\company\company_sbu_levels;
+use App\Models\emp\EmploymentType;
+use App\Models\designations;
+
+class Emp extends Model
+{
+    use HasFactory;
+    use CreatedUpdatedBy;
+
+    protected $fillable = ['f_name', 'm_name', 'l_name', 'full_name', 'emp_category', 'gender', 'company_type', 'company_id', 'machine_id', 'emp_code', 'marital_status', 'blood_group', 'dob', 'birth_place', 'religion', 'nationality', 'nid', 'tin', 'passrort_no', 'shift_id','passport_expiry', 'district', 'division', 'country', 'present_address', 'permanent_address','image_path','status'];
+
+    public function buCompany()
+    {
+        return $this->belongsTo(company_bu_levels::class, 'company_id', 'id');
+    }
+
+    public function sbuCompany()
+    {
+        return $this->belongsTo(company_sbu_levels::class, 'company_id', 'id');
+    }
+
+    public function brandCompany()
+    {
+        return $this->belongsTo(company_brand_levels::class, 'company_id', 'id');
+    }
+
+    public function designation()
+    {
+        return $this->belongsTo(designations::class,'designation_id','id');
+    }
+
+    public function employmentType()
+    {
+        return $this->belongsTo(EmploymentType::class,'emp_type','id');
+    }
+}

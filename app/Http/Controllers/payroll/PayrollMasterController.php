@@ -1,0 +1,129 @@
+<?php
+
+namespace App\Http\Controllers\payroll;
+
+use App\Http\Controllers\Controller;
+use App\Models\grade\EmpGrade;
+use App\Models\payroll\Payroll_item as PayrollItem;
+use App\Models\payroll\Payroll_master;
+use App\Models\payroll\Payroll_details as PayRollDetails;
+use Illuminate\Http\Request;
+use DB;
+use Carbon\Carbon;
+use Yajra\DataTables\DataTables;
+
+class PayrollMasterController extends Controller
+{
+    public function index()
+    {
+        return view('payroll.payroll_master.index');
+    }
+
+    public function create()
+    {
+        $grades = EmpGrade::where('status', 1)->get();
+
+        return view('payroll.payroll_master.create', compact('grades'));
+    }
+
+    public function getPayrollItemByPayrollType(Request $request)
+    {
+        $data = PayrollItem::where('type', $request->payRollType)->get();
+        return $data;
+    }
+
+    public function show($id)
+    {
+        $pm = Payroll_master::findOrFail($id);
+        $details = PayRollDetails::where('payroll_master_id',$pm->id)->groupBy('type')->get();
+
+        return view('payroll.payroll_master.details',compact('pm','details'));
+    }
+
+    public function getPayrollPolicyLists(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $data = Payroll_master::query();
+
+            return DataTables::of($data)->addColumn('company', function(Payroll_master $payroll_m){
+                if($payroll_m->company_type == 'BU'){
+                    return $payroll_m->buCompany->bu_name ?? '';
+                }
+                if($payroll_m->company_type == 'SBU'){
+                    return $payroll_m->sbuCompany->sbu_name ?? '';
+                }
+                if($payroll_m->company_type == 'BO'){
+                    return $payroll_m->brandCompany->brand_name ?? '';
+                }
+            })->editColumn('created_at', function ($data) {
+                $formatedDate = Carbon::createFromFormat('Y-m-d H:i:s', $data->created_at)->format('d-M-Y H:i:s');
+
+                return $formatedDate;
+            })->addIndexColumn()->make(true);
+        }
+    }
+
+    public function store(Request $request)
+    {
+        // dd($request->addmore);
+        $validator = validator($request->all(),
+            ['company_type' => 'required'],
+            ['type' => 'required'],
+            ['company_id' => 'required'],
+            ['company_id' => 'required'],
+            ['effective_date' => 'required'],
+
+        );
+        $date=date_create($request->effective_date);
+        $effective_date = date_format($date,"Y-m-d");
+
+        $pm = new Payroll_master;
+        $pm->company_type = $request->company_type;
+        $pm->company_id = $request->company_id;
+        $pm->effective_date = $effective_date;
+        $pm->status = 1;
+        $pmSave = $pm->save();
+
+        if($pmSave){
+
+            foreach ($request->addmore as $key => $value) {
+
+                $prd = new PayRollDetails;
+                $prd->type = $value['type'];
+                $prd->payroll_item_id = $value['payroll_item_id'];
+                $prd->grade_id = $value['grade_id'];
+                $prd->percent = $value['percent'];
+                $prd->flat = $value['flat'];
+                $prd->amount_type = $value['amount_type'];
+                $prd->payroll_master_id = $pm->id;
+                $prd->save();
+            }
+        }
+
+        // return response()->json(['messege' => 'Successfully Saved.', 'types' => 's']);
+        return redirect('payroll-policy-list')->with('success','Successfully Saved.');
+    }
+
+    public function updatePayrollPolicyStatus(Request $request)
+    {
+        $rowId = $request->input('rowId');
+
+        $Status_value = $request->input('Status_value');
+        Payroll_master::find($rowId)->update(['status' => $Status_value]);
+
+        return response()->json(['mes' => 'Update Success.', 'types' => 's']);
+    }
+
+    public function destroy(Request $request)
+    {
+        $del_id = $request->del_id;
+
+        $payMaster = Payroll_master::find($del_id);
+        if ($payMaster->delete()) {
+            return response()->json(['messege' => 'Successfully Deleted.', 'types' => 's']);
+        } else {
+            return response()->json(['messege' => 'Somethings Wrong.', 'types' => 'e']);
+        }
+    }
+}
