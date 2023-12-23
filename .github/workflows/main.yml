@@ -1,4 +1,5 @@
-name: Deploy Private GitHub webuzo
+name: Deploy Private GitHub repository to cPanel
+on:
   push:
     branches:
       - main
