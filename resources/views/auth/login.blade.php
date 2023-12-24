@@ -6,7 +6,7 @@
     <meta name="author" content="Galaxy Bangaldesh">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="HR">
-    <title>MP-HRM</title>
+    <title>MP-HRM-atiq</title>
     <link rel="icon" href="{{ url('/resources/images/appimages/hr.png') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
