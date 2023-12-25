@@ -27,10 +27,7 @@
                 src: url("{{ asset('/fonts/RobofanFree.otf') }}");
             }
 
-            /* @font-face {
-            font-family: 'Montserrat';
-            src: url("{{ asset('/fonts/Montserrat.ttf') }}");
-        } */
+
         </style>
 
     </head>
