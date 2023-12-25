@@ -11,7 +11,7 @@
         <!-- BEGIN: JS Assets-->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-        <script src="{{ mix('dist/js/app.js') }}"></script>
+        <script src="{{ asset('dist/js/app.js') }}"></script>
         <script src="{{ asset('resources/js/jquery.rotate.js') }}"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.js"></script>
@@ -40,11 +40,7 @@
 
         {{-- on screen image edit --}}
         <script src="{{ asset('/resources/js/croppie.js') }}"></script>
-        <script>
-            document.addEventListener('contextmenu', function(e) {
-                e.preventDefault();
-            });
-        </script>
+        
 
         @yield('script')
     </body>
