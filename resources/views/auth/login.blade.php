@@ -12,7 +12,7 @@
             integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
         <link rel="stylesheet" href="{{ asset('/resources/css/lfnew.css') }}">
         <link rel="stylesheet" href="{{ asset('/resources/css/hover-min.css') }}">
-        <link rel="stylesheet" href="{{ asset('/resources/css/ch.css') }}">
+        {{-- <link rel="stylesheet" href="{{ asset('/resources/css/ch.css') }}"> --}}
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.css">
         <link rel="stylesheet"
@@ -27,10 +27,7 @@
                 src: url("{{ asset('/fonts/RobofanFree.otf') }}");
             }
 
-            /* @font-face {
-            font-family: 'Montserrat';
-            src: url("{{ asset('/fonts/Montserrat.ttf') }}");
-        } */
+
         </style>
 
     </head>
@@ -120,7 +117,7 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.js"></script>
         <script src="{{ asset('resources/js/myfunctions.js') }}"></script>
-        <script src="{{ asset('resources/js/ch.js') }}"></script>
+        {{-- <script src="{{ asset('resources/js/ch.js') }}"></script> --}}
         <script src="https://unpkg.com/cursor-effects@latest/dist/browser.js"></script>
         <script>
           
@@ -159,20 +156,7 @@
 
             }
 
-            $('.onsubmit').keypress(function(e) {
-                if (e.which == '13') {
-                    login();
-                }
 
-            });
-
-            // const togglePassword = document.querySelector("#togglePassword");
-            // const password = document.querySelector("#id_password");
-            // togglePassword.addEventListener("click", function() {
-            //     const type = password.getAttribute("type") === "password" ? "text" : "password";
-            //     password.setAttribute("type", type);
-            //     this.classList.toggle("fa-regular fa-eye");
-            // });
 
             const passwordField = document.querySelector("#password");
             const togglePassword = document.querySelector("#togglePassword");
