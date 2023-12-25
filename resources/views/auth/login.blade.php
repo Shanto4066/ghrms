@@ -26,13 +26,12 @@
                 font-family: 'RobofanFree';
                 src: url("{{ asset('/fonts/RobofanFree.otf') }}");
             }
-
-
         </style>
 
     </head>
+
     <body>
-        
+
         <div class="row m-0" style="height: 100vh;">
 
             <div class="col-md-6 d-none d-sm-block">
@@ -93,15 +92,15 @@
                                         <button type="button" onclick="login();"
                                             class="form-control btn btn-primary rounded submit px-3">Login</button>
                                     </div>
-                                    <div class="form-group d-md-flex">
-                                        <div class="w-50">
+                                    <div class="row">
+                                        <div class="col-6">
                                             <label class="checkbox-wrap checkbox-primary">Keep
-                                                <input type="checkbox" checked>
+                                                <input type="checkbox" name="remember" class="form-control" {{ $is_remember }} id="_checkbox">
                                                 <span class="checkmark"></span>
                                             </label>
                                         </div>
-                                        <div class="w-50 text-md-right">
-                                            <a href="#" style="color: #34328F">Forgot?</a>
+                                        <div class="col-6 text-right">
+                                            <a href="{{ route('password.request') }}" style="color: #34328F">Forgot?</a>
                                         </div>
                                     </div>
                                 </form>
@@ -120,41 +119,53 @@
         {{-- <script src="{{ asset('resources/js/ch.js') }}"></script> --}}
         <script src="https://unpkg.com/cursor-effects@latest/dist/browser.js"></script>
         <script>
-          
             function login() {
 
-                var allInputs = $("#myform").serialize();
+                if ($("#email").val() == '') {
+                    message('Please Enter Username.', '#FF0000', 'white', 'error', 'error');
+                    $("#email").focus();
+                } else if ($("#password").val() == '') {
+                    message('Please Enter Password.', '#FF0000', 'white', 'error', 'error');
+                    $("#password").focus();
+                } else {
 
-                $.ajax({
-                    beforeSend: function() {
-                        $("#llogo").addClass("spinner");
-                    },
-                    error: function(res) {
-                        message('User or password is wrong !', '#FF0000', 'white', 'error', 'error');
-                        $("#llogo").removeClass("spinner");
-                        $('#password').val('');
+                    var allInputs = $("#myform").serialize();
 
-                    },
-                    complete: function() {
-                        $('#spinShowHide').hide();
-                    },
+                    $.ajax({
+                        beforeSend: function() {
+                            $("#llogo").addClass("spinner");
+                        },
+                        error: function(res) {
+                            message('User or password is wrong !', '#FF0000', 'white', 'error', 'error');
+                            $("#llogo").removeClass("spinner");
+                            $('#password').val('');
 
-                    type: 'POST',
-                    url: "{{ route('login') }}", // Route
-                    data: allInputs,
+                        },
+                        complete: function() {
+                            $('#spinShowHide').hide();
+                        },
 
-                    success: function(res) {
-                        console.log(res);
-                        if (res.types == 'e') {
-                            message(res.messege, '#FF0000', 'white', 'error', 'error');
-                        } else {
-                            window.location.href = "/home";
+                        type: 'POST',
+                        url: "{{ route('login') }}", // Route
+                        data: allInputs,
 
+                        success: function(res) {
+                            console.log(res);
+                            if (res.types == 'e') {
+                                message(res.messege, '#FF0000', 'white', 'error', 'error');
+                            } else {
+                                window.location.href = "/home";
+
+                            }
                         }
-                    }
-                });
+                    });
+                }
+
+
 
             }
+
+
 
             const passwordField = document.querySelector("#password");
             const togglePassword = document.querySelector("#togglePassword");
