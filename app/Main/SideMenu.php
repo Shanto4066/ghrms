@@ -206,7 +206,7 @@ class SideMenu
                     ],
                     'Team_attendance' => [
                         'icon' => 'airplay',
-                        'route_name' => 'payroll.payroll-items',
+                        'route_name' => 'team-Attendance.my-team-attendance',
                         'params' => [
                             'layout' => 'side-menu',
                         ],
