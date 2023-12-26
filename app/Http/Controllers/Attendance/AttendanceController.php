@@ -69,7 +69,7 @@ class AttendanceController extends Controller
                     ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')->whereBetween('att_date',[$from_date,$to_date])
                     ->orderBy('att_date', 'desc');
 
-
+                dd($data->get());
                     if($request->status){
                         $data->where('t_att_status_log.status',$request->status)->get();
                     }
