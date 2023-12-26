@@ -1,0 +1,407 @@
+@extends('../layout/' . $layout)
+
+@section('subhead')
+    <title>Team Attendance</title>
+    <style>
+        .card-dashboard {
+            font-weight: 500;
+            font-size: 16px;
+            color: #ffffff;
+            text-transform: capitalize;
+        }
+
+        .card-count {
+            font-weight: 700;
+            font-size: 30px;
+        }
+
+        .select2 {
+            width: 100% !important;
+            padding: 0;
+        }
+
+        .knob1 {
+
+            padding: 0px !important;
+            appearance: none !important;
+            width: 44px !important;
+            height: 26px !important;
+            vertical-align: middle;
+            margin-top: -54px !important;
+            margin-left: 18px !important;
+            font: bold 16px Arial;
+            text-align: center !important;
+            color: #000 !important;
+        }
+
+        .circle {
+            background: #228eedb8;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            margin-left: 52px;
+            margin-top: 15px;
+        }
+
+        .item {
+            /* margin-left: 32px; */
+            padding-top: 30px;
+        }
+
+        .timeline-item {
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        table tr {
+            white-space: nowrap;
+        }
+
+        @media only screen and (max-width: 600px) {
+            .circle {
+                background: #228eedb8;
+                border-radius: 50%;
+                width: 100px;
+                height: 100px;
+                margin: 0px 0 0 105px;
+            }
+        }
+    </style>
+@endsection
+
+
+@section('subcontent')
+    <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
+        <h2 class="fs-lg fw-medium me-auto">Team Attendance</h2>
+    </div>
+
+    <div class="box p-5">
+        <div class="card mb-2">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="card">
+                            <div class="card-body" style="min-height: 200px;">
+                                <form id="attendance-search">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-label-group in-border mt-3">
+                                                <input form="attendance-search" value="" type="text"
+                                                    id="date_form1" class="form-control daterangea-picker-multi-date"
+                                                    placeholder="Date" name="date" autocomplete="off">
+                                                <label for="date">Date</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <div class="form-label-group in-border mt-3">
+                                                <select class="custom-select w-100 form-control select2 employee_list"
+                                                    id="employee_list" name="employee_list" form="attendance-search"
+                                                    multiple>
+                                                    <option value="">Choose...</option>
+                                                    <option value="Present">Present</option>
+                                                    <option value="Absent">Absent</option>
+                                                    <option value="Late">Late</option>
+                                                    <option value="Late Absent">Late Absent</option>
+                                                    <option value="Late Approved">Late Approved</option>
+                                                    <option value="Leave">Leave</option>
+                                                    <option value="Weekend">Weekend</option>
+                                                    <option value="Holiday">Holiday</option>
+                                                </select>
+                                                <label for="status">Employee</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-9">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="card w3-green ">
+                                                    <div class="card-header text-center">
+                                                        <h3 class="card-dashboard">
+                                                            <b>Present</b>
+                                                        </h3>
+                                                    </div>
+                                                    <div class="card-body text-center">
+                                                        <h1 class="card-count"> <span
+                                                                class="total-present counter-value">00</span></h1>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="card w3-blue-gray ">
+                                                    <div class="card-header text-center ">
+                                                        <h3 class="card-dashboard"><b>Absent</b></h3>
+                                                    </div>
+                                                    <div class="card-body text-center ">
+                                                        <h1 class="card-count"><span
+                                                                class="total-absent counter-value">00</span></h1>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="card w3-teal ">
+                                                    <div class="card-header text-center ">
+                                                        <h3 class="card-dashboard"><b>Late</b></h3>
+                                                    </div>
+                                                    <div class="card-body text-center ">
+                                                        <h1 class="card-count"><span
+                                                                class="total-late counter-value">00</span></h1>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="card w3-deep-purple ">
+                                                    <div class="card-header text-center w3-text-white">
+                                                        <h5 class="card-dashboard"><b>Late Applied</b></h5>
+                                                    </div>
+                                                    <div class="card-body text-center w3-text-white">
+                                                        <h1 class="card-count"><span
+                                                                class="total-late-applied counter-value">00</span>
+                                                        </h1>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 mt-3">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="card  w3-indigo">
+                                                    <div class="card-header text-center w3-text-white">
+                                                        <h5 class="card-dashboard"><b>Late Approved</b></h5>
+                                                    </div>
+                                                    <div class="card-body text-center w3-text-white">
+                                                        <h1 class="card-count"><span
+                                                                class="total-late-approved counter-value">00</span>
+                                                        </h1>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-3">
+                                                <div class="card w3-red ">
+                                                    <div class="card-header text-center">
+                                                        <h5 class="card-dashboard"><b>Late Rejected</b></h5>
+                                                    </div>
+                                                    <div class="card-body text-center">
+                                                        <h1 class="card-count"><span
+                                                                class="total-late-reject counter-value">00</span>
+                                                        </h1>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="card w3-cyan ">
+                                                    <div class="card-header text-center w3-text-white">
+                                                        <h5 class="card-dashboard"><b>Leave</b></h5>
+                                                    </div>
+                                                    <div class="card-body text-center w3-text-white">
+                                                        <h1 class="card-count counter-value"><span
+                                                                class="total-leave">00</span></h1>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="card  w3-purple">
+                                                    <div class="card-header text-center">
+                                                        <h5 class="card-dashboard"><b>Weekend & Holiday</b></h5>
+                                                    </div>
+                                                    <div class="card-body text-center">
+                                                        <h1 class="card-count "><span
+                                                                class="total-late-absent counter-value">00</span>
+                                                        </h1>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <table class="table table-hover table-striped" id="EntryTable" width="100%">
+            <thead>
+                <tr class="intro-y-">
+                    <th>SL#</th>
+                    <th>Employee Name</th>
+
+                    <th> Present </th>
+                    <th>Absent</th>
+                    <th>Late</th>
+                    <th>Late Applied</th>
+                    <th>Late Approved</th>
+                    <th>Leave</th>
+                    <th>Weekend</th>
+                    <th>Holiday</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
+    </div>
+@endsection
+
+@section('script')
+    <script>
+        $(document).ready(function() {
+            $('.select2').select2();
+            $('#status').select2();
+            $('#employee_list').select2();
+
+            $('#date_form1').val("");
+            var status = '';
+
+            sd = moment().format("DD-MMM-YYYY");
+            ed = moment().format("DD-MMM-YYYY");
+            $('#date_form1').val(sd + ' - ' + ed);
+        });
+
+        $('.daterangea-picker-multi-date').daterangepicker({
+
+            autoApply: true,
+            showDropdowns: true,
+            locale: {
+                "format": "DD-MMM-YYYY",
+            }
+        });
+
+        $('.daterangea-picker-multi-date').on('apply.daterangepicker', function(ev, picker) {
+            const from_date = picker.startDate.format('YYYY-MM-DD');
+
+            const to_date = picker.endDate.format('YYYY-MM-DD');
+            const status = $("#status").val();
+
+            attendance_flter(from_date, to_date, status);
+        });
+
+        function attendance_flter(from_date, to_date, status) {
+
+            //data table
+            aTable = $('#EntryTable').DataTable({
+                processing: false,
+                serverSide: false,
+                pageLength: 31,
+                lengthMenu: [10, 20, 31, 50, 100, 200, 500],
+                bDestroy: true,
+
+                ordering: false,
+                // paging: false,
+                ajax: {
+                    url: "{{ route('team-Attendance.get-my-team-attendance') }}",
+                    data: {
+                        from_date: from_date,
+                        to_date: to_date,
+                        // status: status,
+                    }
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex'
+                    },
+                    {
+                        render: function(data, type, row) {
+
+                            return row.full_name;
+
+                        }
+                    },
+
+
+                    {
+
+                        render: function(data, type, row) {
+
+                            return row.Present;
+
+                        }
+                    },
+                    {
+
+                        render: function(data, type, row) {
+                            return row.Absent;
+
+
+                        }
+                    },
+                    {
+                        render: function(data, type, row) {
+                            return row.Late;
+
+                        }
+
+                    },
+                    {
+                        data: 'Late_Applied',
+                        name: 'Late_Applied'
+
+                    },
+                    {
+                        data: 'Late_Approved',
+                        name: 'Late_Approved'
+
+                    },
+                    {
+                        render: function(data, type, row) {
+                            return row.Leave;
+
+                        }
+                    },
+                    {
+                        render: function(data, type, row) {
+                            return row.Weekend;
+
+                        }
+                    },
+                    {
+                        render: function(data, type, row) {
+                            return row.Holiday;
+
+                        }
+                    },
+                    {
+                        render: function(data, type, row) {
+                            var idd = "'" + row.id + "'";
+                            const late_date = "'" + row.att_date + "'";
+                            const intimer = "'" + row.intime + "'";
+                            const full_name = "'" + row.full_name + "'";
+                            const emp_desig = "'" + row.emp_desig + "'";
+                            const emp_dept = "'" + row.emp_dept + "'";
+                            const late_reason = "'" + row.late_reason + "'";
+                            var html = '';
+                            html += '<div class="row align-items-center">';
+
+
+                            html +=
+                                '<button data-toggle="tooltip" title="Late Apply" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="employee_attendance_list(' +
+                                idd + ');">';
+                            html += '<i class="fa fa-list-check" ></i></button>';
+
+                            html += '</div>';
+                            return html;
+                        }
+                    },
+                ]
+            });
+        }
+    </script>
+@endsection
