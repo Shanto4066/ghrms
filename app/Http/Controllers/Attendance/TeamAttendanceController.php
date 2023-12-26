@@ -65,9 +65,7 @@ class TeamAttendanceController extends Controller
                 return DataTables::of($data)
                     ->addIndexColumn()
                     ->make(true);
-                return DataTables::of($data)
-                    ->addIndexColumn()
-                    ->make(true);
+
             }
 
         }
