@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers\Attendance;
 
-use App\Http\Controllers\Controller;
-use App\Models\LeaveEntitlement\LeaveEntitlement as LeaEnt;
 use App\Models\emp\Emp;
-use App\Models\Attendance\t_att_status_log;
-use Auth;
-use DB;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Attendance\t_att_status_log;
+use App\Models\LeaveEntitlement\LeaveEntitlement as LeaEnt;
 
 class AttendanceController extends Controller
 {
