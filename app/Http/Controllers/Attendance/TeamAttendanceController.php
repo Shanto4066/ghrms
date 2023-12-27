@@ -54,7 +54,7 @@ class TeamAttendanceController extends Controller
                 $data = DB::table('v_team_att1')->selectRaw('full_name,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,sum(Leaves) "Leaves",sum(Weekend) Weekend,sum(Holiday) Holiday')
                 ->where('hobu',$me)->union($lm_data);
 
-                dd($data->get());
+                // dd($data->get());
 
                 $data->whereBetween('att_date', [$from_date, $to_date])
                 // ->where('line_manager',$me)
