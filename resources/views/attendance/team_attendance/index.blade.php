@@ -362,10 +362,8 @@
 
                     },
                     {
-                        render: function(data, type, row) {
-                            return row.Leave;
-
-                        }
+                        data: 'Leaves',
+                        name: 'Leaves'
                     },
                     {
                         render: function(data, type, row) {
