@@ -300,7 +300,8 @@
             const status = $("#status").val();
 
             attendance_flter(from_date, to_date, status);
-            $('#total_days_count').html(moment(to_date).diff(moment(from_date),'days'));
+
+            $('#total_days_count').html(moment(to_date).diff(moment(from_date),'days') + 1);
         });
 
         function attendance_flter(from_date, to_date, status) {
