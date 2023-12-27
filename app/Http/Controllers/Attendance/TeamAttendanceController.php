@@ -57,7 +57,7 @@ class TeamAttendanceController extends Controller
                 $data->whereBetween('att_date', [$from_date, $to_date])
                 // ->where('line_manager',$me)
                 ->groupBy('full_name');
-                dd($data->get());
+                // dd($data->get());
                 if ($request->emp_id) {
                     $data->whereIn('emp_mid', $request->emp_id)->get();
                 }
