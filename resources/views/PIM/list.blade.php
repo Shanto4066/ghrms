@@ -56,6 +56,7 @@
             serverSide: false,
 
             initComplete: function(settings, json) {
+
                 $.switcher();
 
                 const element1 = document.querySelectorAll('#isactive');
