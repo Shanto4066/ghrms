@@ -56,8 +56,6 @@ class TeamAttendanceController extends Controller
                 ->where('hobu',$me)
                 ->groupBy('full_name')->union($lm_data);
 
-                dd($data->get());
-
                 $data->whereBetween('att_date', [$from_date, $to_date]);
                 // ->where('line_manager',$me)
                 // dd($data->get());
