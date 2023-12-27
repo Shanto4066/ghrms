@@ -25,6 +25,7 @@ use App\Http\Controllers\Leave\LeaveTypeController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PIM\pimController;
 use App\Http\Controllers\Attendance\AttendanceController;
+use App\Http\Controllers\Attendance\TeamAttendanceController;
 use App\Http\Controllers\Attendance\LateAttendanceApplicationController;
 use App\Http\Controllers\Attendance\LateAttendanceApplicationApproveController;
 use App\Http\Controllers\ProfileController;
@@ -144,6 +145,10 @@ Route::group(['middleware' => ['auth']], function () {
     // attendance
     Route::get('/my-attendance', [AttendanceController::class, 'index'])->name('attendance.my-attendance');
     Route::get('/get-my-own-attendance', [AttendanceController::class, 'getMyAttendanceList'])->name('attendance.get-my-own-attendance');
+
+    // team attendance
+    Route::get('/my-team-attendance', [TeamAttendanceController::class, 'index'])->name('team-Attendance.my-team-attendance');
+    Route::get('/get-my-team-attendance', [TeamAttendanceController::class, 'getMyTeamAttendance'])->name('team-Attendance.get-my-team-attendance');
 
     //late attendance application
 

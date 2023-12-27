@@ -61,13 +61,15 @@ class AttendanceController extends Controller
                 $me = Auth::user()->emp_id;
                 $data = t_att_status_log::join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
                     ->where('t_att_status_log.emp_mid', $me)
-                    ->where('att_date','>=',$date)
+                    // ->where('att_date','>=',$date)
                     ->where('att_date','<',now())
-                    ->groupBy('att_date')
-                    ->orderBy('att_date', 'desc')
-                    ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')->whereBetween('att_date',[$from_date,$to_date])
+                    ->whereBetween('att_date',[$from_date,$to_date])
 
+                    ->groupBy('att_date')
+                    ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')->whereBetween('att_date',[$from_date,$to_date])
                     ->orderBy('att_date', 'desc');
+
+                // dd($data->get());
                     if($request->status){
                         $data->where('t_att_status_log.status',$request->status)->get();
                     }
