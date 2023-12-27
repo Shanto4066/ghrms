@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Attendance;
 
-use App\Http\Controllers\Controller;
-use App\Models\Attendance\t_att_status_log;
-use Auth;
-use DB;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Attendance\t_att_status_log;
 
 class TeamAttendanceController extends Controller
 {
@@ -50,6 +50,8 @@ class TeamAttendanceController extends Controller
 
                 $lm_data = DB::table('v_team_att1')->selectRaw('full_name,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,sum(Leaves) "Leaves",sum(Weekend) Weekend,sum(Holiday) Holiday')
                 ->where('line_manager',$me);
+
+                dd($lm_data->get());
 
                 $data = DB::table('v_team_att1')->selectRaw('full_name,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,sum(Leaves) "Leaves",sum(Weekend) Weekend,sum(Holiday) Holiday')
                 ->where('hobu',$me)->union($lm_data);
