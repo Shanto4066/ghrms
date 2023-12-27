@@ -48,7 +48,7 @@ class TeamAttendanceController extends Controller
                 $me = Auth::user()->emp_id;
 
 
-                $data = DB::table('v_team_att1')->selectRaw('full_name,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,sum(Leaves) "Leaves",sum(Weekend) Weekend,sum(Holiday) Holiday')
+                $lm_data = DB::table('v_team_att1')->selectRaw('full_name,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,sum(Leaves) "Leaves",sum(Weekend) Weekend,sum(Holiday) Holiday')
                 ->where('line_manager',$me);
 
                 $data = DB::table('v_team_att1')->selectRaw('full_name,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum("Late_Applied") "Late_Applied",sum("Late_Approved") "Late_Approved",sum("Leaves") "Leave",sum(Weekend) Weekend,sum(Holiday) Holiday')
