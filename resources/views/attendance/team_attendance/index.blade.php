@@ -352,17 +352,17 @@
                     },
                     {
                         data: 'Late_Applied',
-                        name: 'Late_Applied'
+                        name: 'Late_Applied',
 
                     },
                     {
                         data: 'Late_Approved',
-                        name: 'Late_Approved'
+                        name: 'Late_Approved',
 
                     },
                     {
                         data: 'Leaves',
-                        name: 'Leaves'
+                        name: 'Leaves',
                     },
                     {
                         render: function(data, type, row) {
