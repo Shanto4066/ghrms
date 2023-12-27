@@ -239,7 +239,7 @@
         </div>
         <div class="card">
             <div class="card-header">
-                asdkjashd
+                <span id="total_days_count"></span>
             </div>
             <div class="card-body">
 
@@ -300,6 +300,7 @@
             const status = $("#status").val();
 
             attendance_flter(from_date, to_date, status);
+            $('#total_days_count').html(from_date.diff(to_date,'days'));
         });
 
         function attendance_flter(from_date, to_date, status) {
