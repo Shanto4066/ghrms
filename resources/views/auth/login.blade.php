@@ -12,7 +12,7 @@
             integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
         <link rel="stylesheet" href="{{ asset('/resources/css/lfnew.css') }}">
         <link rel="stylesheet" href="{{ asset('/resources/css/hover-min.css') }}">
-        {{-- <link rel="stylesheet" href="{{ asset('/resources/css/ch.css') }}"> --}}
+        {{-- <link rel="stylesheet" href="{{ asset('/resources/css/cur.css') }}"> --}}
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.css">
         <link rel="stylesheet"
@@ -23,37 +23,177 @@
 
         <style>
             @font-face {
+                font-family: 'Montserrat';
+                src: url("{{ asset('/fonts/montserrat/Montserrat-ExtraBold.ttf') }}");
+            }
+
+            @font-face {
                 font-family: 'RobofanFree';
                 src: url("{{ asset('/fonts/RobofanFree.otf') }}");
+            }
+
+            .box {
+                overflow: hidden;
+                border: #33ba0a;
+                border-style: solid 1px;
+            }
+
+            .boximg {
+                display: block;
+                margin-left: auto;
+                margin-right: auto;
+                width: 50%;
+            }
+
+            .boxtitle {
+                display: block;
+                color: #95d3f7;
+                font-family: 'Montserrat';
+                font-size: 12px;
+            }
+
+            .galaxy {
+                display: inline-block;
+                line-height: 1em;
+                font-family: 'Montserrat';
+                font-weight: bold;
+                font-size: 40px;
+                background: linear-gradient(to right, #ffe312 10%, #ffe312 50%);
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            .mp {
+                display: block;
+                margin: 0;
+                line-height: 1em;
+                font-family: 'Montserrat';
+                font-weight: bold;
+                font-size: 40px;
+                background: linear-gradient(to right, #06a2fd 50%, #06a2fd 10%);
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            .mp-para {
+                display: block;
+                margin: 0;
+                line-height: 1.2em;
+                font-family: 'Montserrat';
+                font-weight: bold;
+                font-size: 18px;
+                background: linear-gradient(to right, #ffffff 10%, #e1e0de 50%);
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
             }
         </style>
 
     </head>
 
-    <body>
+    <body style="background-image: linear-gradient(to right top, #051937, #004d7a, #008793, #00bf72, #a8eb12);">
+        
+        <span class="container m-0 p-0"></span>
+        <div id="mainlayout" class="row m-0" style="height: 100vh;">
+            <div class="col-md-6 d-none d-md-block p-1">
+                <div class="w-100 h-100">
+                    <div class="w-100 row align-items-right" style="height: 20%; margin-left: 5%;">
+                        {{-- <div class="mt-4">
+                                <img src="{{ asset('/resources/images/appimages/galaxylogo.svg') }}" height="55" alt="...">
+                            </div> --}}
 
-        <div class="row m-0" style="height: 100vh;">
+                    </div>
 
-            <div class="col-md-6 d-none d-sm-block">
-                <div class="d-flex align-items-center justify-content-center" style="height: 100vh;">
-                    <img height="100%" width="90%" src="{{ asset('/resources/images/appimages/MyPortal.png') }}"
-                        class="rounded" alt="...">
+                    <div class="w-100 d-flex justify-content-end align-items-center" style="height: 65%;">
+                        <div class="position-absolute top-50 start-0 translate-middle-y">
+                            <div class="mp" style="margin-left:50px; margin-bottom: 10px;">
+                                MY PORTAL
+                            </div>
+                            <div class="mp-para" style="margin-left:50px;">
+                                Manage your Human Resource, <br>Payroll, Documents and <br> Tasks in one umbrella.
+                            </div>
+                        </div>
+                        <img src="{{ asset('/resources/images/appimages/fs.svg') }}" height="60%" alt="...">
+                    </div>
+
+                    <div class="w-75 shadow-lg"
+                        style="background-color: #7d8eef26; margin-left: 5%; height: 13%; border-radius: 10px;">
+                        <div class="row h-100 text-center justify-content-center align-items-center">
+                            <div class="col-2 border-secondary border-right border-info">
+                                <div class="boximg ">
+                                    <img src="{{ url('/resources/images/appimages/ava.png') }}" height="25"
+                                        width="25" alt="">
+                                </div>
+                                <div class="boxtitle fw-bolder text-uppercase">
+                                    aviation
+                                </div>
+                            </div>
+                            <div class="col-2 border-secondary border-right border-info">
+                                <div class="boximg">
+                                    <img src="{{ url('/resources/images/appimages/tra.png') }}" height="25"
+                                        width="25" alt="">
+                                </div>
+                                <div class="boxtitle fw-bolder text-uppercase">
+                                    Travel
+                                </div>
+                            </div>
+                            <div class="col-2 border-secondary border-right border-info">
+                                <div class="boximg">
+                                    <img src="{{ url('/resources/images/appimages/shi.png') }}" height="25"
+                                        width="25" alt="">
+                                </div>
+                                <div class="boxtitle fw-bolder text-uppercase">
+                                    Shipping
+                                </div>
+                            </div>
+                            <div class="col-2 border-secondary border-right border-info">
+                                <div class="boximg">
+                                    <img src="{{ url('/resources/images/appimages/log.png') }}" height="25"
+                                        width="25" alt="">
+                                </div>
+                                <div class="boxtitle fw-bolder text-uppercase">
+                                    logistics
+                                </div>
+                            </div>
+
+                            <div class="col-2">
+                                <div class="boximg ml-4">
+                                    <img src="{{ url('/resources/images/appimages/hot.png') }}" height="25"
+                                        width="25" alt="">
+                                </div>
+                                <div class="boxtitle fw-bolder text-uppercase">
+                                    hospitality
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <div class="col-md-6 d-flex align-items-center justify-content-center">
-                <div class="container">
 
+                <div class="container">
+                    <div class="w-100 text-center" style="margin-bottom: 2%;">
+
+                        <div class="mt-4">
+                            <img src="{{ asset('/resources/images/appimages/galaxylogo.svg') }}" height="55"
+                                alt="...">
+                        </div>
+
+                    </div>
                     <div class="d-flex align-items-center justify-content-center">
                         <div class="col-lg-8">
                             <div class="login-wrap p-4 p-md-5">
                                 <div class="row position-relative text-center mb-3">
                                     <div class="position-relative hvr-icon-spin">
                                         <img src="{{ asset('/resources/images/appimages/l1.png') }}" alt="profile Pic"
-                                            height="70" width="70" class="hvr-icon text-center" id="llogo" />
+                                            height="70" width="70" class="hvr-icon text-center"
+                                            id="llogo" />
                                         <div class="position-absolute top-0 start-50 translate-middle-x">
-                                            <img src="{{ asset('/resources/images/appimages/l2.png') }}" height="70"
-                                                width="70">
+                                            <img src="{{ asset('/resources/images/appimages/l2.png') }}"
+                                                height="70" width="70">
                                         </div>
                                     </div>
                                 </div>
@@ -74,8 +214,8 @@
                                 <form id="myform">
                                     @csrf
                                     <div class="form-group">
-                                        <input type="text" id="email" class="form-control rounded-left" required
-                                            name="email" placeholder="Email Or Phone" form="myform"
+                                        <input type="text" id="email" class="form-control rounded-left"
+                                            required name="email" placeholder="Email Or Phone" form="myform"
                                             value="{{ request()->input('email', old('email', $login_email)) }}">
 
                                     </div>
@@ -95,12 +235,14 @@
                                     <div class="row">
                                         <div class="col-6">
                                             <label class="checkbox-wrap checkbox-primary">Keep
-                                                <input type="checkbox" name="remember" class="form-control" {{ $is_remember }} id="_checkbox">
+                                                <input type="checkbox" name="remember" class="form-control"
+                                                    {{ $is_remember }} id="_checkbox">
                                                 <span class="checkmark"></span>
                                             </label>
                                         </div>
                                         <div class="col-6 text-right">
-                                            <a href="{{ route('password.request') }}" style="color: #34328F">Forgot?</a>
+                                            <a href="{{ route('password.request') }}"
+                                                style="color: #fbfcfc">Forgot?</a>
                                         </div>
                                     </div>
                                 </form>
@@ -116,8 +258,12 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.js"></script>
         <script src="{{ asset('resources/js/myfunctions.js') }}"></script>
-        {{-- <script src="{{ asset('resources/js/ch.js') }}"></script> --}}
-        <script src="https://unpkg.com/cursor-effects@latest/dist/browser.js"></script>
+        {{-- <script src="{{ asset('resources/js/shover.js') }}"></script>
+            <script src="{{ asset('resources/js/shover1.js') }}"></script> --}}
+        {{-- <script src="{{ asset('resources/js/cur.js') }}"></script> --}}
+        {{-- <script src="https://unpkg.com/cursor-effects@latest/dist/browser.js"></script> --}}
+
+
         <script>
             function login() {
 
@@ -164,8 +310,6 @@
 
 
             }
-
-
 
             const passwordField = document.querySelector("#password");
             const togglePassword = document.querySelector("#togglePassword");

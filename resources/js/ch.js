@@ -4,6 +4,7 @@ var canvas = document.getElementsByTagName( 'canvas' )[ 0 ];
 
 canvas.width  = canvas.clientWidth;
 canvas.height = canvas.clientHeight;
+canvas.style.background = "red";
 
 var config = {
     TEXTURE_DOWNSAMPLE: 1.8,

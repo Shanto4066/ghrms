@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="{{ asset('/resources/css/wickedcss.min.css') }}">
 
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    
     <style>
         @font-face {
             font-family: 'RobofanFree';
@@ -129,6 +129,7 @@
         </div>
     </section>
 
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.js"></script>
     <script src="{{ asset('resources/js/myfunctions.js') }}"></script>
