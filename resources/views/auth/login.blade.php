@@ -97,7 +97,8 @@
         
         <span class="container m-0 p-0"></span>
         <div id="mainlayout" class="row m-0" style="height: 100vh;">
-            <div class="col-md-6 d-none d-md-block p-1">
+
+            <div class="col-lg-6 d-none d-lg-block p-1">
                 <div class="w-100 h-100">
                     <div class="w-100 row align-items-right" style="height: 20%; margin-left: 5%;">
                         {{-- <div class="mt-4">
@@ -172,9 +173,10 @@
                 </div>
             </div>
 
-            <div class="col-md-6 d-flex align-items-center justify-content-center">
+            <div class="col-lg-6 d-flex align-items-center justify-content-center">
 
                 <div class="container">
+
                     <div class="w-100 text-center" style="margin-bottom: 2%;">
 
                         <div class="mt-4">
@@ -183,6 +185,7 @@
                         </div>
 
                     </div>
+
                     <div class="d-flex align-items-center justify-content-center">
                         <div class="col-lg-8">
                             <div class="login-wrap p-4 p-md-5">
@@ -252,6 +255,7 @@
 
                 </div>
             </div>
+
         </div>
 
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
@@ -260,7 +264,7 @@
         <script src="{{ asset('resources/js/myfunctions.js') }}"></script>
         {{-- <script src="{{ asset('resources/js/shover.js') }}"></script>
             <script src="{{ asset('resources/js/shover1.js') }}"></script> --}}
-        {{-- <script src="{{ asset('resources/js/cur.js') }}"></script> --}}
+        <script src="{{ asset('resources/js/cur.js') }}"></script>
         {{-- <script src="https://unpkg.com/cursor-effects@latest/dist/browser.js"></script> --}}
 
 
