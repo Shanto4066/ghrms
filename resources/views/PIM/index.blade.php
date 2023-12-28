@@ -1070,7 +1070,7 @@
                                 </div>
 
                                 <div class="text-end mt-3">
-                                    <button type="button" onclick="FromsCheck()"
+                                    <button type="button" onclick="FromsCheck()" id="gnr_form"
                                         class="btn-hover-sm color-5 hvr-grow m-3"><i class="w-5 h-5"></i>
                                         Save</button>
                                 </div>
@@ -1280,7 +1280,7 @@
                                 </div>
 
                                 <div class="text-end mt-3">
-                                    <button onclick="serviceFormCheck()" type="button"
+                                    <button onclick="serviceFormCheck()" type="button" id="serv_form"
                                         class="btn-hover-sm color-5 hvr-grow m-3"><i class="w-5 h-5"></i>
                                         Save</button>
                                 </div>
@@ -1880,7 +1880,7 @@
                             </fieldset>
 
                             <div class="text-end mt-3">
-                                <button type="button" onclick="contactFormCheck()"
+                                <button type="button" onclick="contactFormCheck()" id="cnt_form"
                                     class="btn-hover-sm color-5 hvr-grow m-3"><i class="w-5 h-5"></i>
                                     Save</button>
                             </div>
@@ -3098,7 +3098,7 @@
                                 @isset($emp) value="{{ $emp->id }}"  @endisset>
 
                             <div class="text-end mt-3">
-                                <button type="button" onclick="healthFormCheck()"
+                                <button type="button" onclick="healthFormCheck()" id="health_forms"
                                     class="btn-hover-sm color-5 hvr-grow m-3"><i class="w-5 h-5"></i>
                                     Save</button>
                             </div>
@@ -4397,7 +4397,8 @@
         }
 
         function FromsCheck() {
-
+            var btn = document.getElementById('gnr_form');
+            btn.disabled = true;
             var x = ['company_id', 'company_type', 'country', 'dob', 'emp_code', 'f_name', 'full_name', 'gender',
                 'machine_id', 'marital_status', 'shift_id', 'role_id'
             ];
@@ -4408,6 +4409,8 @@
         }
 
         function serviceFormCheck() {
+            var btn = document.getElementById('serv_form');
+            btn.disabled = true;
             var y = ['designation', 'department', 'employee_type', 'joining_date', 'line_man', 'hobu',
                 'office_location'
             ];
@@ -4463,6 +4466,9 @@
         }
 
         function contactFormCheck() {
+
+            var btn = document.getElementById('cnt_form');
+            btn.disabled = true;
             const x = ['office_mobile', 'office_email', 'personal_mobile', 'contact_person_name'];
 
             if (EmptyValueFocus(x)) {
@@ -4472,7 +4478,8 @@
 
         function healthFormCheck() {
 
-
+            var btn = document.getElementById('health_forms');
+            btn.disabled = true;
             const x = ['feet', 'inchi', 'cm'];
 
 
