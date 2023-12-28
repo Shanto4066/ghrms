@@ -237,27 +237,35 @@
                 </div>
             </div>
         </div>
-        <table class="table table-hover table-striped" id="EntryTable" width="100%">
-            <thead>
-                <tr class="intro-y-">
-                    <th>SL#</th>
-                    <th>Employee Name</th>
+        <div class="card">
+            <div class="card-header">
+               Counting in <span id="total_days_count"></span> Days
+            </div>
+            <div class="card-body">
 
-                    <th> Present </th>
-                    <th>Absent</th>
-                    <th>Late</th>
-                    <th>Late Applied</th>
-                    <th>Late Approved</th>
-                    <th>Leave</th>
-                    <th>Weekend</th>
-                    <th>Holiday</th>
-                    <th>Details</th>
-                </tr>
-            </thead>
-            <tbody>
+                <table class="table table-hover table-striped" id="EntryTable" width="100%">
+                    <thead>
+                        <tr class="intro-y-">
+                            <th>SL#</th>
+                            <th>Employee Name</th>
 
-            </tbody>
-        </table>
+                            <th> Present </th>
+                            <th>Absent</th>
+                            <th>Late</th>
+                            <th>Late Applied</th>
+                            <th>Late Approved</th>
+                            <th>Leave</th>
+                            <th>Weekend</th>
+                            <th>Holiday</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 @endsection
 
@@ -292,6 +300,8 @@
             const status = $("#status").val();
 
             attendance_flter(from_date, to_date, status);
+
+            $('#total_days_count').html(moment(to_date).diff(moment(from_date),'days') + 1);
         });
 
         function attendance_flter(from_date, to_date, status) {
