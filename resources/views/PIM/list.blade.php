@@ -191,10 +191,10 @@
                         html += '<a href="/pimindexNew/' + row.id +
                             '" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px">';
                         html += '<i class="ri-arrow-up-line"></i> | EDIT</a>'
-                        html +=
-                            '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
-                            idd + ');">';
-                        html += '<i class="ri-arrow-up-line"></i> | DEL</button>';
+                        // html +=
+                        //     '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
+                        //     idd + ');">';
+                        // html += '<i class="ri-arrow-up-line"></i> | DEL</button>';
                         html += '</div>';
                         return html;
                     }
