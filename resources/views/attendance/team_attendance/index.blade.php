@@ -312,7 +312,7 @@
                 bDestroy: true,
                 rowCallback: function(row, data, index) {
 
-                    if (data.full_name == null) {
+                    if (data.full_name == 'null') {
                         $(row).remove();
                     }
 
