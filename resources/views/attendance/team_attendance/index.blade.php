@@ -311,11 +311,13 @@
                 lengthMenu: [10, 20, 31, 50, 100, 200, 500],
                 bDestroy: true,
                 rowCallback: function(row, data, index) {
-                    if (data.full_name == '') {
-                        console.log(true);
-                        $(row).remove();
-                    }
-                    console.log(false);
+                    // console.log(row);
+                    console.log(lenght(data.full_name));
+                    // if (data.full_name == '') {
+                    //     console.log(true);
+                    //     $(row).remove();
+                    // }
+                    // console.log(false);
 
                 },
                 ordering: false,
