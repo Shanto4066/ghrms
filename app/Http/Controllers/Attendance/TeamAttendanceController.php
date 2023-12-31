@@ -60,10 +60,10 @@ class TeamAttendanceController extends Controller
                 $data->whereBetween('att_date', [$from_date, $to_date])
                 // ->where('line_manager',$me)
 
+                ->groupBy('full_name');
                 if ($request->employee_id) {
                     $data->where('emp_mid', $request->employee_id)->get();
                 }
-                ->groupBy('full_name');
 
                 return DataTables::of($data)
                     ->addIndexColumn()
