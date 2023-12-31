@@ -61,8 +61,8 @@ class TeamAttendanceController extends Controller
                 // ->where('line_manager',$me)
 
                 ->groupBy('full_name');
-                if ($request->emp_id) {
-                    $data->whereIn('emp_mid', $request->emp_id)->get();
+                if ($request->employee_id) {
+                    $data->where('emp_mid', $request->employee_id)->get();
                 }
 
                 return DataTables::of($data)
