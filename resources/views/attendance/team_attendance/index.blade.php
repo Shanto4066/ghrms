@@ -311,7 +311,7 @@
                 lengthMenu: [10, 20, 31, 50, 100, 200, 500],
                 bDestroy: true,
                 rowCallback: function(row, data, index) {
-                    if (data["full_name"] === null) {
+                    if (data["full_name"] == '') {
                         $(row).remove();
                     }
                 },
