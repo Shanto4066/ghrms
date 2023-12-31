@@ -98,17 +98,12 @@
                                         <div class="col-md-12">
                                             <div class="form-label-group in-border mt-3">
                                                 <select class="custom-select w-100 form-control select2 employee_list"
-                                                    id="employee_list" name="employee_list" form="attendance-search"
-                                                    multiple>
+                                                    id="employee_id" name="employee_id" form="attendance-search">
                                                     <option value="">Choose...</option>
-                                                    <option value="Present">Present</option>
-                                                    <option value="Absent">Absent</option>
-                                                    <option value="Late">Late</option>
-                                                    <option value="Late Absent">Late Absent</option>
-                                                    <option value="Late Approved">Late Approved</option>
-                                                    <option value="Leave">Leave</option>
-                                                    <option value="Weekend">Weekend</option>
-                                                    <option value="Holiday">Holiday</option>
+                                                    @foreach ($emps as $emp)
+                                                        <option value="{{ $emp->id }}">
+                                                            {{ Str::ucfirst($emp->full_name) }}</option>
+                                                    @endforeach
                                                 </select>
                                                 <label for="status">Employee</label>
                                             </div>
@@ -237,35 +232,27 @@
                 </div>
             </div>
         </div>
-        <div class="card">
-            <div class="card-header">
-               Counting in <span id="total_days_count"></span> Days
-            </div>
-            <div class="card-body">
+        <table class="table table-hover table-striped" id="EntryTable" width="100%">
+            <thead>
+                <tr class="intro-y-">
+                    <th>SL#</th>
+                    <th>Employee Name</th>
 
-                <table class="table table-hover table-striped" id="EntryTable" width="100%">
-                    <thead>
-                        <tr class="intro-y-">
-                            <th>SL#</th>
-                            <th>Employee Name</th>
+                    <th> Present </th>
+                    <th>Absent</th>
+                    <th>Late</th>
+                    <th>Late Applied</th>
+                    <th>Late Approved</th>
+                    <th>Leave</th>
+                    <th>Weekend</th>
+                    <th>Holiday</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
 
-                            <th> Present </th>
-                            <th>Absent</th>
-                            <th>Late</th>
-                            <th>Late Applied</th>
-                            <th>Late Approved</th>
-                            <th>Leave</th>
-                            <th>Weekend</th>
-                            <th>Holiday</th>
-                            <th>Details</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-
-                    </tbody>
-                </table>
-            </div>
-        </div>
+            </tbody>
+        </table>
     </div>
 @endsection
 
@@ -274,10 +261,10 @@
         $(document).ready(function() {
             $('.select2').select2();
             $('#status').select2();
-            $('#employee_list').select2();
+            $('#employee_id').select2();
 
             $('#date_form1').val("");
-            var status = '';
+            var employee_id = '';
 
             sd = moment().format("DD-MMM-YYYY");
             ed = moment().format("DD-MMM-YYYY");
@@ -294,17 +281,27 @@
         });
 
         $('.daterangea-picker-multi-date').on('apply.daterangepicker', function(ev, picker) {
-            const from_date = picker.startDate.format('YYYY-MM-DD');
+            from_date = picker.startDate.format('YYYY-MM-DD');
 
-            const to_date = picker.endDate.format('YYYY-MM-DD');
-            const status = $("#status").val();
+            to_date = picker.endDate.format('YYYY-MM-DD');
+            sd = from_date;
+            ed = to_date;
+            const employee_id = $("#employee_id").val();
 
-            attendance_flter(from_date, to_date, status);
-
-            $('#total_days_count').html(moment(to_date).diff(moment(from_date),'days') + 1);
+            attendance_flter(from_date, to_date, employee_id);
         });
 
-        function attendance_flter(from_date, to_date, status) {
+        $('.employee_list').on('change', function(e) {
+            employee_id = $("#employee_id").val();
+            var from_d = moment(sd).format('YYYY-MM-DD');
+            var to_d = moment(ed).format('YYYY-MM-DD');
+            // alert(from_d);
+            // this function will call after get every value
+            attendance_flter(from_d, to_d, employee_id);
+
+        });
+
+        function attendance_flter(from_date, to_date, employee_id) {
 
             //data table
             aTable = $('#EntryTable').DataTable({
@@ -321,7 +318,7 @@
                     data: {
                         from_date: from_date,
                         to_date: to_date,
-                        // status: status,
+                        employee_id: employee_id,
                     }
                 },
                 columns: [{
@@ -362,17 +359,19 @@
                     },
                     {
                         data: 'Late_Applied',
-                        name: 'Late_Applied',
+                        name: 'Late_Applied'
 
                     },
                     {
                         data: 'Late_Approved',
-                        name: 'Late_Approved',
+                        name: 'Late_Approved'
 
                     },
                     {
-                        data: 'Leaves',
-                        name: 'Leaves',
+                        render: function(data, type, row) {
+                            return row.Leave;
+
+                        }
                     },
                     {
                         render: function(data, type, row) {

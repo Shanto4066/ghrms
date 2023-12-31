@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers\Attendance;
 
+use App\Http\Controllers\Controller;
+use App\Models\emp\Emp;
+use App\Models\Attendance\t_att_status_log;
+use Auth;
+use DB;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
-use Illuminate\Support\Facades\DB;
-use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Auth;
-use App\Models\Attendance\t_att_status_log;
 
 class TeamAttendanceController extends Controller
 {
@@ -18,7 +19,9 @@ class TeamAttendanceController extends Controller
      */
     public function index()
     {
-        return view('attendance.team_attendance.index');
+        $emps = Emp::get();
+
+        return view('attendance.team_attendance.index',compact('emps'));
     }
 
     public function getMyTeamAttendance(Request $request)
@@ -36,9 +39,9 @@ class TeamAttendanceController extends Controller
             if ($isAdmin == 1) {
 
 
-                $data = DB::table('v_team_att1')->selectRaw(' full_name,emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) Late_Approved,sum(Leaves) "Leaves",sum(Weekend) Weekend,sum(Holiday) Holiday')->whereBetween('att_date', [$from_date, $to_date])->groupBy('full_name');
-                if ($request->emp_id) {
-                    $data->whereIn('emp_mid', $request->emp_id)->get();
+                $data = DB::table('v_team_att1')->selectRaw(' full_name,emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum("Late_Applied") "Late_Applied",sum("Late_Approved") "Late_Approved",sum("Leave") "Leave",sum(Weekend) Weekend,sum(Holiday) Holiday')->whereBetween('att_date', [$from_date, $to_date])->groupBy('full_name');
+                if ($request->employee_id) {
+                    $data->where('emp_mid', $request->employee_id)->get();
                 }
 
                 return DataTables::of($data)
@@ -48,19 +51,16 @@ class TeamAttendanceController extends Controller
                 $me = Auth::user()->emp_id;
 
 
-                $lm_data = DB::table('v_team_att1')->selectRaw('full_name,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,sum(Leaves) "Leaves",sum(Weekend) Weekend,sum(Holiday) Holiday')
-                ->where('line_manager',$me)
-                ->whereBetween('att_date', [$from_date, $to_date])
-                ->groupBy('full_name');
+                $data1 = DB::table('v_team_att1')->selectRaw('full_name,emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum("Late_Applied") "Late_Applied",sum("Late_Approved") "Late_Approved",sum("Leave") "Leave",sum(Weekend) Weekend,sum(Holiday) Holiday')
+                ->where('line_manager',$me);
 
-                $data = DB::table('v_team_att1')->selectRaw('full_name,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,sum(Leaves) "Leaves",sum(Weekend) Weekend,sum(Holiday) Holiday')
-                ->where('hobu',$me)
-                ->whereBetween('att_date', [$from_date, $to_date])
-                ->groupBy('full_name')->union($lm_data);
+                $data = DB::table('v_team_att1')->selectRaw('full_name,emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum("Late_Applied") "Late_Applied",sum("Late_Approved") "Late_Approved",sum("Leave") "Leave",sum(Weekend) Weekend,sum(Holiday) Holiday')
+                ->where('hobu',$me)->union($data1);
 
-                // $data->whereBetween('att_date', [$from_date, $to_date]);
+                $data->whereBetween('att_date', [$from_date, $to_date])
                 // ->where('line_manager',$me)
-                // dd($data->get());
+
+                ->groupBy('full_name');
                 if ($request->emp_id) {
                     $data->whereIn('emp_mid', $request->emp_id)->get();
                 }
@@ -68,7 +68,9 @@ class TeamAttendanceController extends Controller
                 return DataTables::of($data)
                     ->addIndexColumn()
                     ->make(true);
-
+                return DataTables::of($data)
+                    ->addIndexColumn()
+                    ->make(true);
             }
 
         }
