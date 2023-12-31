@@ -312,8 +312,11 @@
                 bDestroy: true,
                 rowCallback: function(row, data, index) {
                     if (data["full_name"] == '') {
+                        console.log(true);
                         $(row).remove();
                     }
+                    console.log(false);
+
                 },
                 ordering: false,
                 // paging: false,
