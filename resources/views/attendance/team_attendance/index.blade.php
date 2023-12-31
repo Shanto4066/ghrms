@@ -295,8 +295,7 @@
             employee_id = $("#employee_id").val();
             var from_d = moment(sd).format('YYYY-MM-DD');
             var to_d = moment(ed).format('YYYY-MM-DD');
-            // alert(from_d);
-            // this function will call after get every value
+
             attendance_flter(from_d, to_d, employee_id);
 
         });
@@ -318,6 +317,17 @@
                     if (data.full_name == '') {
                         $(row).remove();
                     }
+
+                },
+                initComplete: function(settings, json) {
+
+
+                    var table = $('#EntryTable').DataTable();
+
+                    var cPresent = table.rows(function(idx, data, node) {
+                        return data.Present;
+                    }).count();
+                    $('.total-present').html(cPresent);
 
                 },
                 ordering: false,
