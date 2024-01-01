@@ -149,6 +149,8 @@ Route::group(['middleware' => ['auth']], function () {
     // team attendance
     Route::get('/my-team-attendance', [TeamAttendanceController::class, 'index'])->name('team-Attendance.my-team-attendance');
     Route::get('/get-my-team-attendance', [TeamAttendanceController::class, 'getMyTeamAttendance'])->name('team-Attendance.get-my-team-attendance');
+    Route::get('/team-employee-attendance-list/{emp_mid}', [TeamAttendanceController::class, 'getTeamEmpAttendanceList'])->name('team-Attendance.getTeamEmpAttendanceList');
+    Route::get('/team-employee-attendance-list-ajax/{emp_mid}/path', [TeamAttendanceController::class, 'getTeamEmpAttendanceListAjax'])->name('team-Attendance.getTeamEmpAttendanceListAjax');
 
     //late attendance application
 
