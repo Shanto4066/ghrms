@@ -327,7 +327,51 @@
                     var cPresent = table.rows(function(idx, data, node) {
                         return data.Present;
                     }).count();
+
+                    var cAbsent = table.rows(function(idx, data, node) {
+                        return data.Absent;
+                    }).count();
+
+                    var cLate = table.rows(function(idx, data, node) {
+                        return data.Late;
+                    }).count();
+
+                    var cweekend = table.rows(function(idx, data, node) {
+                        return data.Weekend;
+                    }).count();
+                    var cLateApplied = table.rows(function(idx, data, node) {
+                        return data.Late_Applied;
+                    }).count();
+                    var cLateApproved = table.rows(function(idx, data, node) {
+                        return data.Late_Approved;
+                    }).count();
+
+
+                    var cHoliday = table.rows(function(idx, data, node) {
+                        return data.Holiday;
+                    }).count();
+
+                    // var cReject = table.rows(function(idx, data, node) {
+                    //     return data.status == 'Reject';
+                    // }).count();
+                    var cLeave = table.rows(function(idx, data, node) {
+                        return data.Leaves;
+                    }).count();
+
+                    var total_offday = cweekend + cHoliday;
+
+
+
+
+
                     $('.total-present').html(cPresent);
+                    $('.total-absent').html(cAbsent);
+                    $('.total-late').html(cLate);
+                    $('.total-late-applied').html(cLateApplied);
+                    $('.total-late-approved').html(cLateApproved);
+                    $('.total-late-absent').html(cweekend);
+                    // $('.total-late-reject').html(cReject);
+                    $('.total-leave').html(cLeave);
 
                 },
                 ordering: false,
@@ -388,7 +432,7 @@
                     },
                     {
                         render: function(data, type, row) {
-                            return row.Leave;
+                            return row.Leaves;
 
                         }
                     },
