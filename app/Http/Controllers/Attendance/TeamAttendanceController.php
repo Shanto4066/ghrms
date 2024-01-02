@@ -113,7 +113,7 @@ class TeamAttendanceController extends Controller
 
                     ->orderBy('att_date', 'desc');
                     if($request->status){
-                        $data->where('t_att_status_log.status',$request->status)->get();
+                        $data->where('t_att_status_log.status',$request->status);
                     }
                     return DataTables::of($data)
                     ->addIndexColumn()
@@ -134,7 +134,7 @@ class TeamAttendanceController extends Controller
 
                 // dd($data->get());
                     if($request->status){
-                        $data->where('t_att_status_log.status',$request->status)->get();
+                        $data->where('t_att_status_log.status',$request->status);
                     }
                     return DataTables::of($data)
                     ->addIndexColumn()
