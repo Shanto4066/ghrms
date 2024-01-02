@@ -80,18 +80,18 @@ class TeamAttendanceController extends Controller
 
     public function getTeamEmpAttendanceList(Request $request)
     {
-        // dd($request->emp_mid);
+
         $emp_mid = $request->emp_mid;
         $attendanceLists = DB::table('v_team_att1')->where('emp_mid',$emp_mid)->get();
-        // dd($attendanceLists);
-        return view('attendance.team_attendance.indivisual_team_emp_att',compact('attendanceLists','emp_mid'));
 
+        return view('attendance.team_attendance.indivisual_team_emp_att',compact('attendanceLists','emp_mid'));
 
     }
 
     function getTeamEmpAttendanceListAjax(Request $request)
     {
-        // dd($request->status);
+
+
         if ($request->ajax()) {
             $from_date= date_format(date_create($request->from_date),"Y-m-d");
 
@@ -102,7 +102,6 @@ class TeamAttendanceController extends Controller
             $isAdmin = Auth::user()->role_id;
             if ($isAdmin == 1) {
 
-                // $data = DB::table('t_att_status_log')
                 $data = t_att_status_log::join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
                     ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')
                     ->groupBy('att_date','emp_mid')
@@ -121,18 +120,17 @@ class TeamAttendanceController extends Controller
             } else {
                 $me = Auth::user()->emp_id;
                 $data = t_att_status_log::join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
-                    // ->where('t_att_status_log.emp_mid', $me)
+
                     // ->where('att_date','>=',$date)
                     ->where('att_date','<',now())
                     ->where('t_att_status_log.emp_mid',$request->emp_mid)
 
-                    ->whereBetween('att_date',[$from_date,$to_date])
+                    // ->whereBetween('att_date',[$from_date,$to_date])
 
                     ->groupBy('att_date')
                     ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')->whereBetween('att_date',[$from_date,$to_date])
                     ->orderBy('att_date', 'desc');
 
-                // dd($data->get());
                     if($request->status){
                         $data->where('t_att_status_log.status',$request->status);
                     }
