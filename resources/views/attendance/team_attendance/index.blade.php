@@ -483,7 +483,7 @@
                     },
                     {
                         render: function(data, type, row) {
-                            console.log(row);
+
                             if(row.Leaveses!=''){
 
                                 return row.Leaveses;

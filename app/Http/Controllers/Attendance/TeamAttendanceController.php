@@ -121,7 +121,7 @@ class TeamAttendanceController extends Controller
             } else {
                 $me = Auth::user()->emp_id;
                 $data = t_att_status_log::join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
-                    ->where('t_att_status_log.emp_mid', $me)
+                    // ->where('t_att_status_log.emp_mid', $me)
                     // ->where('att_date','>=',$date)
                     ->where('att_date','<',now())
                     ->where('t_att_status_log.emp_mid',$request->emp_mid)
