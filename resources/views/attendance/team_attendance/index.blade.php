@@ -483,7 +483,12 @@
                     },
                     {
                         render: function(data, type, row) {
-                            return row.Leaveses;
+                            if(row.Leaveses!=''){
+
+                                return row.Leaveses;
+                            }else{
+                                return '-';
+                            }
 
                         }
                     },
