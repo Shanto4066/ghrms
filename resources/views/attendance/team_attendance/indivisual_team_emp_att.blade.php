@@ -406,67 +406,7 @@
                 pageLength: 31,
                 lengthMenu: [10, 20, 31, 50, 100, 200, 500],
                 bDestroy: true,
-                initComplete: function(settings, json) {
 
-
-                    var table = $('#EntryTable').DataTable();
-
-                    var cPresent = table.rows(function(idx, data, node) {
-                        return data.status == 'Present';
-                    }).count();
-                    var cAbsent = table.rows(function(idx, data, node) {
-                        return data.status == 'Absent';
-                    }).count();
-
-                    var cLate = table.rows(function(idx, data, node) {
-                        return data.status == 'Late';
-                    }).count();
-
-                    var cweekend = table.rows(function(idx, data, node) {
-                        return data.status == 'Weekend';
-                    }).count();
-                    var cLateApplied = table.rows(function(idx, data, node) {
-                        return data.status == 'Late Applied';
-                    }).count();
-                    var cLateApproved = table.rows(function(idx, data, node) {
-                        return data.status == 'Late Approved';
-                    }).count();
-
-
-                    var cHoliday = table.rows(function(idx, data, node) {
-                        return data.status == 'Holiday';
-                    }).count();
-
-                    var cReject = table.rows(function(idx, data, node) {
-                        return data.status == 'Reject';
-                    }).count();
-                    var cLeave = table.rows(function(idx, data, node) {
-                        return data.status == 'Leave';
-                    }).count();
-
-                    var total_offday = cweekend + cHoliday;
-
-                    $('.total-present').html(cPresent);
-                    $('.total-absent').html(cAbsent);
-                    $('.total-late').html(cLate);
-                    $('.total-late-applied').html(cLateApplied);
-                    $('.total-late-approved').html(cLateApproved);
-                    $('.total-late-absent').html(cweekend);
-                    $('.total-late-reject').html(cReject);
-                    $('.total-leave').html(cLeave);
-
-                    $('.counter-value').each(function() {
-                        $(this).prop('Counter', 0).animate({
-                            Counter: $(this).text()
-                        }, {
-                            duration: 1000,
-                            easing: 'swing',
-                            step: function(now) {
-                                $(this).text(Math.ceil(now));
-                            }
-                        });
-                    });
-                },
                 ordering: false,
                 // paging: false,
                 ajax: {
