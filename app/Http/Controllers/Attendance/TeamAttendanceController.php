@@ -78,6 +78,17 @@ class TeamAttendanceController extends Controller
         }
     }
 
+    public function getTeamEmpAttendanceList(Request $request)
+    {
+        // dd($request->emp_mid);
+        $emp_mid = $request->emp_mid;
+        $attendanceLists = DB::table('v_team_att1')->where('emp_mid',$emp_mid)->get();
+        // dd($attendanceLists);
+        return view('attendance.team_attendance.indivisual_team_emp_att',compact('attendanceLists','emp_mid'));
+
+
+    }
+
     function getTeamEmpAttendanceListAjax(Request $request)
     {
         // dd($request->status);
@@ -97,7 +108,7 @@ class TeamAttendanceController extends Controller
                     ->groupBy('att_date','emp_mid')
                     ->where('att_date','>=',$date)
                     ->where('att_date','<',now())
-                    ->where('emp_mid',$request->emp_mid)
+                    ->where('t_att_status_log.emp_mid',$request->emp_mid)
                     ->whereBetween('att_date',[$from_date,$to_date])
 
                     ->orderBy('att_date', 'desc');
@@ -113,7 +124,7 @@ class TeamAttendanceController extends Controller
                     ->where('t_att_status_log.emp_mid', $me)
                     // ->where('att_date','>=',$date)
                     ->where('att_date','<',now())
-                    // ->where('emp_mid',$request->emp_mid)
+                    ->where('t_att_status_log.emp_mid',$request->emp_mid)
 
                     ->whereBetween('att_date',[$from_date,$to_date])
 
@@ -132,17 +143,6 @@ class TeamAttendanceController extends Controller
 
 
         }
-    }
-
-    public function getTeamEmpAttendanceList(Request $request)
-    {
-        // dd($request->emp_mid);
-        $emp_mid = $request->emp_mid;
-        $attendanceLists = DB::table('v_team_att1')->where('emp_mid',$emp_mid)->get();
-        // dd($attendanceLists);
-        return view('attendance.team_attendance.indivisual_team_emp_att',compact('attendanceLists','emp_mid'));
-
-
     }
 
     /**
