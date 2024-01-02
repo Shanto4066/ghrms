@@ -39,7 +39,7 @@ class TeamAttendanceController extends Controller
             if ($isAdmin == 1) {
 
 
-                $data = DB::table('v_team_att1')->selectRaw(' full_name,emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday"')->whereBetween('att_date', [$from_date, $to_date])->groupBy('full_name');
+                $data = DB::table('v_team_att1')->selectRaw('full_name,emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday"')->whereBetween('att_date', [$from_date, $to_date])->groupBy('full_name');
                 if ($request->employee_id) {
                     $data->where('emp_mid', $request->employee_id)->get();
                 }
