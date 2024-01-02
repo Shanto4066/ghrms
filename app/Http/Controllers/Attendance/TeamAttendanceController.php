@@ -113,7 +113,7 @@ class TeamAttendanceController extends Controller
                     ->where('t_att_status_log.emp_mid', $me)
                     // ->where('att_date','>=',$date)
                     ->where('att_date','<',now())
-                    ->where('emp_mid',$request->emp_mid)
+                    // ->where('emp_mid',$request->emp_mid)
 
                     ->whereBetween('att_date',[$from_date,$to_date])
 
