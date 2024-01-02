@@ -59,7 +59,7 @@ class TeamAttendanceController extends Controller
                     $data1->where('emp_mid', $request->employee_id);
                 }
 
-                $data = DB::table('v_team_att1')->selectRaw('full_name,emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaves",sum(Weekend) "Weekend",sum(Holiday) "Holiday"')->whereBetween('att_date', [$from_date, $to_date])
+                $data = DB::table('v_team_att1')->selectRaw('full_name,emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday"')->whereBetween('att_date', [$from_date, $to_date])
                 ->groupBy('full_name')
                 ->where('hobu',$me)
                 ->union($data1);
