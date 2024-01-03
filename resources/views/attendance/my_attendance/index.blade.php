@@ -802,15 +802,18 @@
             const to_date = picker.endDate.format('YYYY-MM-DD');
             const status = $("#status").val();
 
+            sd = from_date;
+            ed = to_date;
             attendance_flter(from_date, to_date, status);
         });
 
 
         $('.att_status').on('change', function(e) {
             status = $(this).val();
-
+            var from_d = moment(sd).format('YYYY-MM-DD');
+            var to_d = moment(ed).format('YYYY-MM-DD');
             // this function will call after get every value
-            attendance_flter(sd,ed,status);
+            attendance_flter(from_d, to_d, status);
 
         });
 
