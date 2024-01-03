@@ -309,8 +309,6 @@
                 pageLength: 31,
                 lengthMenu: [10, 20, 31, 50, 100, 200, 500],
                 bDestroy: true,
-<<<<<<< HEAD
-=======
                 language: {
                     searchPlaceholder: "Search by anything"
                 },
@@ -427,7 +425,6 @@
                         });
                     });
                 },
->>>>>>> 450d70fa3e892ed6c0ca512a433be60d9d22ba65
                 ordering: false,
                 // paging: false,
                 ajax: {
