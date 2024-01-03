@@ -1,61 +1,398 @@
 @extends('../layout/' . $layout)
+@push('css')
+    <style>
+        .box-value {
+            display: block;
+            line-height: 2.3em;
+            font-family: 'Montserrat';
+            font-weight: bold;
+            font-size: 18px;
+            color: #3F51B5;
+            text-align: center;
+        }
 
+        .box-title {
+            display: block;
+            font-family: 'Montserrat';
+            font-size: 12px;
+            color: #607D8B;
+            text-align: center;
+        }
+
+        .sextitle {
+            display: block;
+            font-family: 'Montserrat';
+            font-size: 16px;
+            color: #3F51B5;
+            text-align: left;
+        }
+
+        .sexpercent {
+            display: block;
+            font-family: 'Montserrat';
+            font-size: 12px;
+            color: #3F51B5;
+            text-align: left;
+        }
+    </style>
+@endpush
 @section('subhead')
     <title>Home</title>
 @endsection
 
-@section('subcontent')
 
+
+@section('subcontent')
+    <div class="row">
+        <div class="row mt-3" style="height: 20%">
+
+            <div class="col-sm-12 col-md-12 col-lg-9 intro-x">
+
+                <div class="row p-0 m-0" style="height: 100%">
+
+                    <div class="col-6 col-sm-6 col-md-2 col-lg-2 mt-1 mt-md-0">
+                        <div class="card zoom-in shadow-lg rounded-3">
+                            <div class="card-body p-1">
+                                <div class="d-flex justify-content-between p-1">
+                                    <div class="float-left">
+                                        <i class="fa-solid fa-user-tie fa-2x text-primary"></i>
+                                    </div>
+
+                                </div>
+                                <div class=" mt-3 box-value">
+                                    424
+                                </div>
+                                <div class="mt-3 box-title">
+                                    Head Count
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-sm-6 col-md-2 col-lg-2 mt-1 mt-md-0">
+                        <div class="card zoom-in shadow-lg rounded-3">
+                            <div class="card-body p-1">
+                                <div class="d-flex justify-content-between p-1">
+                                    <div class="float-left">
+                                        <i class="fa-solid fa-spa fa-2x text-success"></i>
+                                    </div>
+                                </div>
+                                <div class="box-value mt-3 ">
+                                    300
+                                </div>
+                                <div class="box-title mt-3">
+                                    Active Head
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-sm-6 col-md-2 col-lg-2 mt-1 mt-md-0">
+                        <div class="card zoom-in shadow-lg rounded-3">
+                            <div class="card-body p-1">
+                                <div class="d-flex justify-content-between p-1">
+                                    <div class="float-left">
+                                        <i class="fa-brands fa-slack fa-2x w3-text-red"></i>
+                                    </div>
+                                </div>
+                                <div class="box-value mt-3 ">
+                                    340
+                                </div>
+                                <div class="box-title mt-3">
+                                    Deactive Head
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-sm-6 col-md-2 col-lg-2 mt-1 mt-md-0">
+                        <div class="card zoom-in shadow-lg rounded-3">
+                            <div class="card-body p-1">
+                                <div class="d-flex justify-content-between p-1">
+                                    <div class="float-left">
+                                        <i class="fa-solid fa-location-crosshairs fa-2x w3-text-teal"></i>
+                                    </div>
+                                </div>
+                                <div class="box-value mt-3 ">
+                                    260
+                                </div>
+                                <div class="box-title mt-3">
+                                    Permanent
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-sm-6 col-md-2 col-lg-2 mt-1 mt-md-0">
+                        <div class="card zoom-in shadow-lg rounded-3">
+                            <div class="card-body p-1">
+                                <div class="d-flex justify-content-between p-1">
+                                    <div class="float-left">
+                                        <i class="fa-solid fa-user-clock fa-2x w3-text-amber"></i>
+                                    </div>
+                                </div>
+                                <div class="box-value mt-3 ">
+                                    64
+                                </div>
+                                <div class="box-title mt-3">
+                                    Probationary
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-sm-6 col-md-2 col-lg-2 mt-1 mt-md-0">
+                        <div class="card zoom-in shadow-lg rounded-3">
+                            <div class="card-body p-1">
+                                <div class="d-flex justify-content-between p-1">
+                                    <div class="float-left">
+                                        <i class="fa-regular fa-handshake fa-2x w3-text-brown"></i>
+                                    </div>
+                                </div>
+                                <div class="box-value mt-3 ">
+                                    05
+                                </div>
+                                <div class="box-title mt-3">
+                                    Contractual
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-12 col-md-12 col-lg-3 mt-1 mt-md-0 intro-y">
+
+                <div class="card zoom-in shadow-lg rounded-3">
+
+                    <div class="card-header">
+                        <div class="card-title text-center w3-text-blue-grey text-uppercase">
+                            Demographic
+                        </div>
+                    </div>
+
+                    <div class="card-body p-1">
+                        <div class="row">
+                            <div class="col-6 border-end">
+                                <div class="row">
+                                    <div class="col-6 text-center">
+                                        <i class="fa-solid fa-person text-primary fa-4x p-3"></i>
+                                    </div>
+
+                                    <div class="col-6 mt-2">
+                                        <div class="sextitle mt-3">
+                                            234
+                                        </div>
+
+                                        <div class="sexpercent">
+                                            23 %
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="row">
+                                    <div class="col-6 text-center">
+                                        <i class="fa-solid fa-person-dress text-primary fa-4x p-3"></i>
+                                    </div>
+
+                                    <div class="col-6 mt-2">
+                                        <div class="sextitle mt-3">
+                                            234
+                                        </div>
+
+                                        <div class="sexpercent">
+                                            23 %
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row mt-3" style="height: 30%;">
+
+            <div class="col-sm-12 col-md-3 col-lg-3 h-100">
+
+                <div class="card shadow-lg rounded-3 h-100">
+                    <div class="card-header">
+                        <div class="card-title text-center w3-text-blue-grey text-uppercase">
+                            Attends
+                        </div>
+                    </div>
+                    <div class="card-body p-1">
+                        <canvas id="myChart" width="150" height="100"
+                            style="margin-top: -40px; margin-bottom: -30px;"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-sm-12 col-md-3 col-lg-3 h-50">
+                <div class="card shadow-lg rounded-3 h-100">
+                    <div class="card-header">
+                        <div class="card-title text-center w3-text-blue-grey text-uppercase">
+                            Location Wise Head
+                        </div>
+                    </div>
+                    <div class="card-body p-1">
+                        <canvas id="hBar" width="150" height="100"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-3 h-100">
+
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-3 h-100">
+
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('script')
     <script>
-        let theme_light = {
-            "secondHandSrc": "{{ asset('resources/images/theme1/Seconds.png') }}",
-            "minuteHandSrc": "{{ asset('resources/images/theme1/Minutes.png') }}",
-            "hourHandSrc": "{{ asset('resources/images/theme1/H.png') }}",
-            "backgroundSrc": "{{ asset('resources/images/theme1/BGG.png') }}",
-            "handPivotHX": 0.5,
-            "handPivotHY": 0.72,
-            "handPivotMX": 0.5,
-            "handPivotMY": 0.72,
-            "handPivotSX": 0.5,
-            "handPivotSY": 0.72
-        };
-
-        let theme_dark = {
-            "secondHandSrc": "{{ asset('resources/images/theme1/Seconds.png') }}",
-            "minuteHandSrc": "{{ asset('resources/images/theme1/Minutes.png') }}",
-            "hourHandSrc": "{{ asset('resources/images/theme1/Hours.png') }}",
-            "backgroundSrc": "{{ asset('resources/images/theme1/BGB.png') }}",
-            "handPivotHX": 0.5,
-            "handPivotHY": 0.72,
-            "handPivotMX": 0.5,
-            "handPivotMY": 0.72,
-            "handPivotSX": 0.5,
-            "handPivotSY": 0.72
-        };
-
-        const darkMode='{{$dark_mode}}'
-
-        // if (darkMode==1) {
-        //     let myClock = new MagicClock(1000, 200, 10, theme_dark);
-        // } else {
-        //     let myClock = new MagicClock(1000, 200, 10, theme_light);
-        // }
-
         $("#llogo").addClass("rotateIn");
         setTimeout(function() {
             $("#llogo").removeClass("rotateIn");
         }, 3000);
 
+        Chart.register(ChartDataLabels);
+        // Chart.defaults.global.elements.rectangle.backgroundColor = '#FF0000';
+
+        var chart = new Chart('myChart', {
+            type: 'pie',
+            data: {
+                labels: ['Present', 'Absent', 'Late'],
+                datasets: [{
+                    backgroundColor: ["#02166a", "#ffb300", "#01809e"],
+                    data: [13, 11, 10]
+                }]
+            },
+            options: {
+                onClick: function(evt, activeels, x) {
+                    var lvl = chart.data.labels[activeels[0].index];
+                    var val = chart.data.datasets[0].data[activeels[0].index];
+                },
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: "right",
+                        labels: {
+                            color: '#607D8B',
+                            padding: 2,
+                            font: {
+                                size: 12,
+                                family: 'Montserrat',
+                            }
+                        }
+                    },
+                    datalabels: {
+                        color: 'white',
+                        textAlign: 'center',
+                        labels: {
+                            title: {
+                                font: {
+                                    size: 18,
+                                    family: 'Montserrat',
+                                }
+                            }
+                        },
+                        formatter: function(value, ctx) {
+                            var index = ctx.dataIndex;
+                            var label = ctx.chart.data.labels[index];
+                            // return label + '\n' + value;
+                            return value;
+                        }
+                    }
+
+                }
+            }
+
+        });
 
 
+        const ctx = document.getElementById('hBar').getContext('2d');
+        var purple_orange_gradient = ctx.createLinearGradient(199, 16, 16, 50);
+        purple_orange_gradient.addColorStop(0, '#01809e');
+        purple_orange_gradient.addColorStop(1, '#02166a');
+        const chart1 = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Gulshan', 'Banani', 'Uttara', 'Airport', 'CTG'],
+                datasets: [{
+                    backgroundColor: purple_orange_gradient,
+                    hoverBackgroundColor: purple_orange_gradient,
+                    hoverBorderWidth: 2,
+                    hoverBorderColor: '#02166a',
+                    data: [13, 11, 10, 33, 42]
+                }]
+            },
+            options: {
+                responsive: true,
+                indexAxis: 'y',
+                elements: {
+                    bar: {
+                        borderRadius: 5
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#607D8B',
+                            beginAtZero: true,
+                            font: {
+                                size: 10,
+                                family: 'Montserrat',
+                            }
+                        }
+                    },
+                    x: {
+                        display: false,
+                    }
+                },
+                plugins: {
+                    colorschemes: {
+                        scheme: 'brewer.Paired12'
+                    },
+                    legend: {
+                        display: false
+                    },
+                    datalabels: {
+                        color: 'white',
+                        textAlign: 'center',
+                        labels: {
+                            title: {
+                                font: {
+                                    size: 10,
+                                    family: 'Montserrat',
+                                }
+                            }
+                        },
+                        formatter: function(value, ctx) {
+                            var index = ctx.dataIndex;
+                            var label = ctx.chart.data.labels[index];
+                            // return label + '\n' + value;
+                            return value;
+                        }
+                    }
+
+                }
+            }
+        });
     </script>
-
-
-
-
 @endsection
-
-

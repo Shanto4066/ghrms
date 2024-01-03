@@ -20,7 +20,7 @@
 
         <div class="dropdown-toggle w-8 h-8 rounded-pill overflow-hidden shadow-lg image-fit zoom-in border border-primary border-1" role="button"
             aria-expanded="false" data-bs-toggle="dropdown">
-            <img alt="Rubick Tailwind HTML Admin Template" src="{{ Auth::user()->photo }}" >
+            <img alt="userImage" src="{{ Auth::user()->photo }}" onerror="this.onerror=null;this.src='{{ asset('/resources/images/userimages/man.png') }}';" >
         </div>
         <div class="dropdown-menu w-56">
             <ul class="dropdown-content bg-theme-26 dark-bg-dark-6 text-white">
