@@ -56,18 +56,20 @@
     <link rel="stylesheet" href="{{ asset('/resources/css/croppie.css') }}">
 
 
-
-
-
     <!-- END: CSS Assets-->
-    @stack('css')
     @yield('head')
+    
     <style>
 
         @font-face {
             font-family: 'RobofanFree';
             src: url("{{ asset('/fonts/RobofanFree.otf') }}");
         }
+
+        @font-face {
+                font-family: 'Montserrat';
+                src: url("{{ asset('/fonts/montserrat/Montserrat-ExtraBold.ttf') }}");
+            }
 
         .sh1 {
             display: block;
@@ -127,7 +129,7 @@
             -moz-animation: spin 1s linear infinite;
             animation: spin 1s linear infinite;
         }
-
+ 
         .toggle.ios,
         .toggle-on.ios,
         .toggle-off.ios {
@@ -159,8 +161,10 @@
         table tr{
             white-space: nowrap;
         }
+
+        
     </style>
-    @stack('style')
+    @stack('css')
 </head>
 <!-- END: Head -->
 
