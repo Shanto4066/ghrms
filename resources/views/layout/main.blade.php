@@ -19,7 +19,7 @@
 
         <script src="{{ asset('/resources/js/myfunctions.js') }}"></script>
         <script src="{{ asset('/resources/js/switcher.js') }}"></script>
-        {{-- <script src="{{ asset('/resources/js/MagicClock.js') }}"></script> --}}
+        <script src="{{ asset('/resources/js/MagicClock.js') }}"></script>
 
         <script src="{{ asset('/resources/js/jquery.simpleaccordion.js') }}"></script>
         <script src="{{ asset('/resources/js/stiffChart.js') }}"></script>
@@ -40,7 +40,16 @@
 
         {{-- on screen image edit --}}
         <script src="{{ asset('/resources/js/croppie.js') }}"></script>
-        
+
+
+        {{-- <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script> --}}
+        {{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script> --}}
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@3.0.0/dist/chart.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+
+        {{-- <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-colorschemes"></script>
+        <script src="https://unpkg.com/chartjs-plugin-colorschemes"></script> --}}
 
         @yield('script')
     </body>

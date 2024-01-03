@@ -8,18 +8,14 @@
         <meta name="description" content="HR">
         <title>GHRMS</title>
         <link rel="icon" href="{{ url('/resources/images/appimages/hr.png') }}">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet"
-            integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css">
         <link rel="stylesheet" href="{{ asset('/resources/css/lfnew.css') }}">
         <link rel="stylesheet" href="{{ asset('/resources/css/hover-min.css') }}">
-        {{-- <link rel="stylesheet" href="{{ asset('/resources/css/cur.css') }}"> --}}
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.css">
-        <link rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.css">
         <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-        <!-- Option 1: Include in HTML -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+        <link rel="stylesheet" href="{{ asset('/resources/css/wickedcss.min.css') }}">
 
         <style>
             @font-face {
@@ -262,10 +258,7 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.js"></script>
         <script src="{{ asset('resources/js/myfunctions.js') }}"></script>
-        {{-- <script src="{{ asset('resources/js/shover.js') }}"></script>
-            <script src="{{ asset('resources/js/shover1.js') }}"></script> --}}
         <script src="{{ asset('resources/js/cur.js') }}"></script>
-        {{-- <script src="https://unpkg.com/cursor-effects@latest/dist/browser.js"></script> --}}
 
 
         <script>
