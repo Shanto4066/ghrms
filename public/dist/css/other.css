@@ -1,0 +1,25 @@
+.design5 li {
+    display: block;
+    list-style: none;
+    float: left;
+    clear: both;
+    padding: 10px 0;
+}
+
+.design5 span {
+    background: #08436B;
+    border-radius: 50%;
+    height: 40px;
+    width: 40px;
+    line-height: 40px;
+    vertical-align: middle;
+    text-align: center;
+    display: inline-block;
+    color: #fff;
+    font-weight: 700;
+    font-size: 18px;
+    margin-right: 15px;
+    margin-bottom: 15px;
+    float: left;
+    margin-top: -4px;
+}

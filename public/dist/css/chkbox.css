@@ -1,0 +1,98 @@
+#_checkbox {
+    display: none;
+  }
+
+  label {
+    position: absolute;
+    top: 75.5%;
+    right: 82%;
+    left: 0;
+    width: 25px;
+    height: 25px;
+    margin: 0 auto;
+    background-color: #34328E;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    cursor: pointer;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  label:before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0 auto;
+    background-color: #fff;
+    transform: translateY(-50%);
+    border-radius: 50%;
+  }
+
+  label:hover:before {
+    width: 19px;
+    height: 19px;
+  }
+
+  label:active {
+    transform: translateY(-50%) scale(0.9);
+  }
+
+  #tick_mark {
+    position: absolute;
+    right: 0;
+    left: 0;
+    width: 17px;
+    height: 17px;
+    margin-left: 3px;
+    transform: rotateZ(-50deg);
+  }
+
+  #tick_mark:before,
+  #tick_mark:after {
+    content: "";
+    position: absolute;
+    background-color: #fff;
+    border-radius: 2px;
+    opacity: 0;
+    transition: 0.2s ease transform, 0.2s ease opacity;
+  }
+
+  #tick_mark:before {
+    left: 0;
+    bottom: 0;
+    width: 3px;
+    height: 10px;
+    margin-bottom: 2px;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.23);
+    transform: translateY(-68px);
+  }
+
+  #tick_mark:after {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    margin-bottom: 2px;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.23);
+    transform: translateX(78px);
+  }
+
+  #_checkbox:checked + label {
+    background: linear-gradient(to right, #1c87c9 10%, #2CBC77 50%);
+    box-shadow: 1px 1px 5px #232423;
+  }
+
+  #_checkbox:checked + label:before {
+    width: 0;
+    height: 0;
+  }
+
+  #_checkbox:checked + label #tick_mark:before,
+  #_checkbox:checked + label #tick_mark:after {
+    transform: translate(0);
+    opacity: 1;
+  }
