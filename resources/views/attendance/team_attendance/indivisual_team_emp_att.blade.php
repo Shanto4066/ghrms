@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>Team Member Attendance</title>
+    <title>Attendance Details</title>
     <style>
         .card-dashboard {
             font-weight: 500;
@@ -73,8 +73,8 @@
 
 
 @section('subcontent')
-    <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">Team Member Attendance</h2>
+    <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8 mb-3">
+        <h2 class="fs-lg fw-medium me-auto">Attendance Details Of <span class="py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium">{{ $emp_name->full_name }}</span></h2>
     </div>
 
     <div class="box p-5">
@@ -240,7 +240,7 @@
             <thead>
                 <tr class="intro-y-">
                     <th>SL#</th>
-                    <th>Employee Name</th>
+                    {{-- <th>Employee Name</th> --}}
                     <th>Date</th>
                     <th>Day Name</th>
                     <th>In Time</th>
@@ -484,13 +484,13 @@
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex'
                     },
-                    {
-                        render: function(data, type, row) {
+                    // {
+                    //     render: function(data, type, row) {
 
-                            return row.full_name;
+                    //         return row.full_name;
 
-                        }
-                    },
+                    //     }
+                    // },
                     {
                         render: function(data, type, row) {
 
