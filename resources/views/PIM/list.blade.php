@@ -26,7 +26,7 @@
                     <th>Designation</th>
                     <th>Department</th>
                     <th>Company</th>
-                    <th>Status</th>
+                    {{-- <th>Status</th> --}}
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -162,23 +162,23 @@
                     data: 'company',
                     name: 'company'
                 },
-                {
-                    data: "status_numaric",
-                    render: function(data, type, row) {
-                        if (data == 1) {
-                            var idd = "'" + row.id + "'";
-                            var html = '<input type="checkbox" checked id="isactive"  onchange="aChange(' +
-                                idd + ')"/>';
-                            return html;
-                        } else {
-                            var idd = "'" + row.id + "'";
-                            var html = '<input type="checkbox" id="isactive"  onchange="aChange(' + idd +
-                                ')"/>';
-                            return html;
-                        }
-                        return data;
-                    }
-                },
+                // {
+                //     data: "status_numaric",
+                //     render: function(data, type, row) {
+                //         if (data == 1) {
+                //             var idd = "'" + row.id + "'";
+                //             var html = '<input type="checkbox" checked id="isactive"  onchange="aChange(' +
+                //                 idd + ')"/>';
+                //             return html;
+                //         } else {
+                //             var idd = "'" + row.id + "'";
+                //             var html = '<input type="checkbox" id="isactive"  onchange="aChange(' + idd +
+                //                 ')"/>';
+                //             return html;
+                //         }
+                //         return data;
+                //     }
+                // },
                 {
                     render: function(data, type, row) {
                         var idd = "'" + row.id + "'";

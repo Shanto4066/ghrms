@@ -43,7 +43,7 @@ class TeamAttendanceController extends Controller
                 if ($request->employee_id) {
                     $data->where('emp_mid', $request->employee_id)->get();
                 }
-                // dd($data->get());
+
                 return DataTables::of($data)
                     ->addIndexColumn()
                     ->make(true);
@@ -121,11 +121,8 @@ class TeamAttendanceController extends Controller
                 $me = Auth::user()->emp_id;
                 $data = t_att_status_log::join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
 
-                    // ->where('att_date','>=',$date)
                     ->where('att_date','<',now())
                     ->where('t_att_status_log.emp_mid',$request->emp_mid)
-
-                    // ->whereBetween('att_date',[$from_date,$to_date])
 
                     ->groupBy('att_date')
                     ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')->whereBetween('att_date',[$from_date,$to_date])
