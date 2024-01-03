@@ -2,6 +2,11 @@
 
 @section('subhead')
     <title>PIM User</title>
+    <style>
+        /* #EntryTable{
+            white-space:nowrap;
+        } */
+    </style>
 @endsection
 
 
@@ -16,28 +21,32 @@
 
     <div class="box p-5">
 
-        <table class="table-hover table table-striped" id="EntryTable" width="100%">
-            <thead>
-                <tr class="intro-y">
-                    <th>SL#</th>
-                    <th>Image</th>
-                    <th>Code</th>
-                    <th>Full Name</th>
-                    <th>Designation</th>
-                    <th>Department</th>
-                    <th>Company</th>
-                    {{-- <th>Status</th> --}}
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
+        <div class="table-responsive">
 
-            </tbody>
-        </table>
+            <table class="table-hover table table-striped" id="EntryTable" width="100%">
+                <thead>
+                    <tr class="intro-y">
+                        <th>SL#</th>
+                        <th>Image</th>
+                        <th>Code</th>
+                        <th>Full Name</th>
+                        <th>Designation</th>
+                        <th>Department</th>
+                        <th>Company</th>
+                        {{-- <th>Status</th> --}}
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+        </div>
     </div>
 @endsection
 @section('script')
     <script type="text/javascript">
+
         $.switcher();
 
         var firstValue = $("#myform").serialize();
