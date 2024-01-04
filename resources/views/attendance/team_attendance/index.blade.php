@@ -303,7 +303,9 @@
         function attendance_flter(from_date, to_date, employee_id) {
 
             //data table
+
             aTable = $('#EntryTable').DataTable({
+
                 processing: false,
                 serverSide: false,
                 pageLength: 31,
@@ -317,6 +319,22 @@
                     if (data.full_name == '') {
                         $(row).remove();
                     }
+
+                },
+                footerCallback: function(row, data, start, end, display) {
+                    // let api = this.api();
+                    var api = $('#EntryTable').DataTable();
+
+                    // Total over all pages
+                    total = api.column(7).data();
+
+                    // Total over this page
+                    pageTotal = api.column(4, {
+                            page: 'current'
+                        }).data();
+
+                    // Update footer
+                    $('.total-present').html(pageTotal);
 
                 },
                 initComplete: function(settings, json) {
@@ -370,10 +388,11 @@
 
                     } else {
 
-                        var cPresent = table.rows(function(idx, data, node) {
-                            return data.Present;
-                        }).count();
-
+                        // var cPresent = table.rows(function(idx, data, node) {
+                        //     console.log(data);
+                        //     return data.Present;
+                        // }).sum();
+                        // var cPresent = table.column(2).data().sum();
                         var cAbsent = table.rows(function(idx, data, node) {
                             return data.Absent;
                         }).count();
@@ -484,10 +503,10 @@
                     {
                         render: function(data, type, row) {
 
-                            if(row.Leaveses!=''){
+                            if (row.Leaveses != '') {
 
                                 return row.Leaveses;
-                            }else{
+                            } else {
                                 return '-';
                             }
 
