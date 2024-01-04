@@ -206,7 +206,7 @@
 
                                     src="{{ asset($emp->image_path) }}"
                                     @else
-                                    src='resources/images/appimages/manedit.png'
+                                    src='public/resources/images/appimages/manedit.png'
                                     @endisset>
                             </div>
                         </a>
