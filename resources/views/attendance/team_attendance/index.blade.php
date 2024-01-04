@@ -364,7 +364,7 @@
                         // });
 
                         var cLeave = table.rows(function(idx, data, node) {
-                            console.log(data);
+
                             $('.total-leaves').html(data.Leaveses);
                         });
 

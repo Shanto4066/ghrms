@@ -391,6 +391,7 @@
             status = $(this).val();
             var from_d = moment(sd).format('YYYY-MM-DD');
             var to_d = moment(ed).format('YYYY-MM-DD');
+
             // this function will call after get every value
             attendance_flter(from_d, to_d, status);
 

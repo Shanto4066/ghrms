@@ -63,7 +63,7 @@
             responsive: true,
             processing: false,
             serverSide: false,
-
+            autoWidth: false,
             initComplete: function(settings, json) {
 
                 $.switcher();
