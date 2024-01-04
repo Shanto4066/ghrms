@@ -146,7 +146,7 @@
                         html +=
                             '<div class="w-40 h-40 w-sm-10 h-sm-10 w-lg-20 h-lg-20 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
                         html += '<img class="rounded-circle" src="{{ asset('') }}'+'/public' + image_path +
-                            '" onerror="this.sr+'/public/'c=' + dummy + '">';
+                            '" onerror="this.src=' + dummy + '">';
                         html += '</div>';
                         return html;
                     }
