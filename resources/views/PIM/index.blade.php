@@ -204,9 +204,16 @@
                                 <img alt="Rubick" id="blah" class="rounded-circle border border-info p-1"
                                     @isset($emp)
 
-                                    src="{{ asset($emp->image_path) }}"
+                                        @if ($emp->image_path)
+
+                                            src="{{ asset($emp->image_path) }}"
+                                            @else
+                                            src='/resources/images/appimages/manedit.png'
+
+                                        @endif
                                     @else
-                                    src='public/resources/images/appimages/manedit.png'
+                                    src='/resources/images/appimages/manedit.png'
+
                                     @endisset>
                             </div>
                         </a>
