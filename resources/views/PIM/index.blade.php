@@ -641,7 +641,7 @@
                                                     name="machine_id"
                                                     @isset($emp) value="{{ $emp->machine_id }}" @endisset
                                                     autocomplete="off" value="">
-                                                <label for="machine_id">Machi-ID (Auto)</label>
+                                                <label for="machine_id">Emp-ID</label>
                                             </div>
 
                                         </div>
@@ -748,7 +748,7 @@
                                                     @endisset
                                                     placeholder="Date Of Birth" name="dob" autocomplete="off">
 
-                                                <label for="dob">Date Of Birth</label>
+                                                <label for="dob">DOB</label>
                                             </div>
                                         </div>
                                     </div>
