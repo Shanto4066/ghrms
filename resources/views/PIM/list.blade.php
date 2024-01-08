@@ -3,9 +3,15 @@
 @section('subhead')
     <title>PIM User</title>
     <style>
-        /* #EntryTable{
-            white-space:nowrap;
-        } */
+        .text-wrap {
+            white-space: normal;
+        }
+
+        .width-50 {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 5%;
+        }
     </style>
 @endsection
 
@@ -23,7 +29,8 @@
 
         <div class="table-responsive">
 
-            <table class="table-hover table table-striped" id="EntryTable" width="100%">
+            {{-- <table class="table-hover table table-striped" id="EntryTable" width="100%"> --}}
+            <table id="EntryTable" width="100%" class="table-hover display table-striped" style="white-space: word-wrap: break-word;">
                 <thead>
                     <tr class="intro-y">
                         <th>SL#</th>
@@ -46,7 +53,6 @@
 @endsection
 @section('script')
     <script type="text/javascript">
-
         $.switcher();
 
         var firstValue = $("#myform").serialize();
@@ -130,31 +136,38 @@
             },
             ajax: "{{ route('pimgetEmps') }}",
             columnDefs: [{
-                "defaultContent": "-",
-                "targets": "_all",
-                // "orderable": false,
-            }],
+                    "defaultContent": "-",
+                    "targets": "_all",
+                    // "orderable": false,
+                },
+                {
+                    targets: [4, 5],
+                    className: 'text-lowercase'
+                }
+            ],
             columns: [{
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex'
                 },
                 {
                     render: function(data, type, row) {
-                        if(row.image_path){
+                        if (row.image_path) {
 
                             var image_path = row.image_path.substring(1, 255);
                             var dummy = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
                             var html = '';
                             html +=
                                 '<div class="w-40 h-40 w-sm-10 h-sm-10 w-lg-20 h-lg-20 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img class="rounded-circle" src="{{ asset('') }}'+'/public/' + image_path +
+                            html += '<img class="rounded-circle" src="{{ asset('') }}' + '/public/' +
+                                image_path +
                                 '" onerror="this.src=' + dummy + '">';
-                        }else{
+                        } else {
 
                             var html = '';
                             html +=
                                 '<div class="w-40 h-40 w-sm-10 h-sm-10 w-lg-20 h-lg-20 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img class="rounded-circle" src="{{ asset('resources/images/appimages/man.png') }}"';
+                            html +=
+                                '<img class="rounded-circle" src="{{ asset('resources/images/appimages/man.png') }}"';
                         }
 
                         html += '</div>';
@@ -170,12 +183,16 @@
                     name: 'full_name'
                 },
                 {
-                    data: 'desig_name',
-                    name: 'desig_name'
+                    data: "desig_name",
+                    render: function(data, type, row) {
+                        return '<span style="white-space:nowrap">' + row.desig_name + "</span>";
+                    }
                 },
                 {
-                    data: 'depart_name',
-                    name: 'depart_name'
+                    data: "depart_name",
+                    render: function(data, type, row) {
+                        return '<span style="white-space:nowrap">' + row.depart_name + "</span>";
+                    }
                 },
                 {
                     data: 'company',
