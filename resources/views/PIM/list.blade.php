@@ -27,7 +27,7 @@
                 <thead>
                     <tr class="intro-y">
                         <th>SL#</th>
-                        <th>Image</th>
+                        {{-- <th>Image</th> --}}
                         <th>Code</th>
                         <th>Full Name</th>
                         <th>Designation</th>
@@ -137,20 +137,20 @@
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex'
                 },
-                {
-                    render: function(data, type, row) {
-                        var image_path = row.image_path.substring(1, 255);
+                // {
+                //     render: function(data, type, row) {
+                //         var image_path = row.image_path.substring(1, 255);
 
-                        var dummy = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
-                        var html = '';
-                        html +=
-                            '<div class="w-40 h-40 w-sm-10 h-sm-10 w-lg-20 h-lg-20 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                        html += '<img class="rounded-circle" src="{{ asset('') }}'+'/public/' + image_path +
-                            '" onerror="this.src=' + dummy + '">';
-                        html += '</div>';
-                        return html;
-                    }
-                },
+                //         var dummy = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
+                //         var html = '';
+                //         html +=
+                //             '<div class="w-40 h-40 w-sm-10 h-sm-10 w-lg-20 h-lg-20 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
+                //         html += '<img class="rounded-circle" src="{{ asset('') }}'+'/public/' + image_path +
+                //             '" onerror="this.src=' + dummy + '">';
+                //         html += '</div>';
+                //         return html;
+                //     }
+                // },
                 {
                     data: 'emp_code',
                     name: 'emp_code'
