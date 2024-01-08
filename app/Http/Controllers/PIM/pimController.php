@@ -2,31 +2,33 @@
 
 namespace App\Http\Controllers\PIM;
 
-use App\Http\Controllers\Controller;
-use App\Models\company\company_brand_levels;
-use App\Models\company\company_bu_levels;
-use App\Models\company\company_sbu_levels;
-use App\Models\emp\Emp;
 use App\Models\User;
-use App\Models\emp\EmploymentType;
-use App\Models\emp\emp_contact;
-use App\Models\emp\emp_education;
-use App\Models\emp\emp_employment;
-use App\Models\emp\emp_health;
-use App\Models\emp\emp_language;
-use App\Models\emp\emp_reference;
-use App\Models\emp\emp_training;
+use App\Models\emp\Emp;
 use App\Models\role\Role;
 use Illuminate\Http\Request;
+use App\Models\emp\emp_health;
+use App\Models\emp\emp_contact;
+use App\Models\emp\emp_language;
+use App\Models\emp\emp_training;
+use Yajra\DataTables\DataTables;
+use App\Models\emp\emp_education;
+use App\Models\emp\emp_reference;
+use App\Models\emp\emp_employment;
+use App\Models\emp\EmploymentType;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\URL;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
-use Yajra\DataTables\DataTables;
+use App\Models\company\company_bu_levels;
+use App\Models\company\company_sbu_levels;
+use App\Models\company\company_brand_levels;
 
 class pimController extends Controller
 {
     public function indexNew(Request $request)
     {
+
         $emp_types = EmploymentType::get();
         $emp = Emp::where('id', $request->emp)->first();
         $emp_edus = emp_education::where('emp_mid', $request->emp)->get();
@@ -45,6 +47,8 @@ class pimController extends Controller
 
     public function index()
     {
+        // $ip = public_path('');
+        // dd($ip);
         return view('PIM.list');
     }
 
@@ -77,7 +81,7 @@ class pimController extends Controller
                 $request_image = $request->file('CropImage');
                 $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
 
-                $image_path = public_path('/resources/images/userimages/');
+                $image_path = public_path('/public/resources/images/userimages/');
                 if (!File::exists($image_path)) {
                     File::makeDirectory($image_path);
                 }
@@ -112,7 +116,7 @@ class pimController extends Controller
                         'shift_id' => $request->shift_id,
                         'present_address' => $request->present_address,
                         'permanent_address' => $request->permanent_address,
-                        'image_path' => '/resources/images/userimages/' . $image_name,
+                        'image_path' => '/public/resources/images/userimages/' . $image_name,
 
                     ]);
 
@@ -195,13 +199,13 @@ class pimController extends Controller
                 $request_image = $request->file('CropImage');
                 $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
 
-                $image_path = public_path('/resources/images/userimages/');
+                $image_path = public_path('/public/resources/images/userimages/');
                 if (!File::exists($image_path)) {
                     File::makeDirectory($image_path);
                 }
 
                 $request_image->move($image_path, $image_name);
-                $request->merge(['image_path' => '/resources/images/userimages/' . $image_name, 'pass' => Hash::make($request->pass)]);
+                $request->merge(['image_path' => '/public/resources/images/userimages/' . $image_name, 'pass' => Hash::make($request->pass)]);
                 $data = Emp::create($request->all());
                 // dd($data);
                 if($data){
@@ -225,7 +229,7 @@ class pimController extends Controller
 
             } else {
                 $request->merge(['pass' => Hash::make($request->pass)]);
-                $request->merge(['image_path' => '/resources/images/userimages/abir.png']);
+                $request->merge(['image_path' => '/public/resources/images/userimages/abir.png']);
                 $data = Emp::create($request->all());
                 if($data){
 
@@ -286,14 +290,14 @@ class pimController extends Controller
                 $request_image = $request->file('file');
                 $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
 
-                $image_path = public_path('resources/files/certificates/');
+                $image_path = public_path('/public/resources/files/certificates/');
 
                 if (!File::exists($image_path)) {
                     File::makeDirectory($image_path);
                 }
 
                 $request->merge([
-                    'files' => '/resources/files/certificates/' . $image_name,
+                    'files' => '/public/resources/files/certificates/' . $image_name,
                     'file_type' => $request_image->extension(),
                 ]);
 
@@ -313,14 +317,14 @@ class pimController extends Controller
                 $request_image = $request->file('file');
                 $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
 
-                $image_path = public_path('resources/files/certificates/');
+                $image_path = public_path('/public/resources/files/certificates/');
 
                 if (!File::exists($image_path)) {
                     File::makeDirectory($image_path);
                 }
 
                 $request->merge([
-                    'files' => '/resources/files/certificates/' . $image_name,
+                    'files' => '/public/resources/files/certificates/' . $image_name,
                     'file_type' => $request_image->extension(),
                 ]);
 
@@ -350,13 +354,13 @@ class pimController extends Controller
                 $request_image = $request->file('certificate');
                 $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
 
-                $image_path = public_path('resources/files/training_certificates/');
+                $image_path = public_path('/public/resources/files/training_certificates/');
                 if (!File::exists($image_path)) {
                     File::makeDirectory($image_path);
                 }
 
                 $request_image->move($image_path, $image_name);
-                $request->merge(['certificates' => '/resources/files/training_certificates/' . $image_name]);
+                $request->merge(['certificates' => '/public/resources/files/training_certificates/' . $image_name]);
                 emp_training::where('id', $request->id)->update($request->except('_token', 'updateCheck', 'certificate'));
 
             } else {
@@ -370,13 +374,13 @@ class pimController extends Controller
                 $request_image = $request->file('certificate');
                 $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
 
-                $image_path = public_path('resources/files/training_certificates/');
+                $image_path = public_path('/public/resources/files/training_certificates/');
                 if (!File::exists($image_path)) {
                     File::makeDirectory($image_path);
                 }
 
                 $request_image->move($image_path, $image_name);
-                $request->merge(['certificates' => '/resources/files/training_certificates/' . $image_name]);
+                $request->merge(['certificates' => '/public/resources/files/training_certificates/' . $image_name]);
                 emp_training::create($request->all());
 
             } else {
@@ -422,13 +426,13 @@ class pimController extends Controller
                 $request_image = $request->file('attachment');
                 $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
 
-                $image_path = public_path('resources/files/employment_attachment/');
+                $image_path = public_path('/public/resources/files/employment_attachment/');
                 if (!File::exists($image_path)) {
                     File::makeDirectory($image_path);
                 }
 
                 $request_image->move($image_path, $image_name);
-                $request->merge(['attachments' => '/resources/files/employment_attachment/'.$image_name]);
+                $request->merge(['attachments' => '/public/resources/files/employment_attachment/'.$image_name]);
                 emp_employment::where('id',$request->id)->update($request->except('_token', 'updateCheck','attachment'));
 
             } else {
@@ -441,13 +445,13 @@ class pimController extends Controller
                 $request_image = $request->file('attachment');
                 $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
 
-                $image_path = public_path('resources/files/employment_attachment/');
+                $image_path = public_path('/public/resources/files/employment_attachment/');
                 if (!File::exists($image_path)) {
                     File::makeDirectory($image_path);
                 }
 
                 $request_image->move($image_path, $image_name);
-                $request->merge(['attachments' => '/resources/files/employment_attachment/'.$image_name]);
+                $request->merge(['attachments' => '/public/resources/files/employment_attachment/'.$image_name]);
                 emp_employment::create($request->all());
 
             } else {

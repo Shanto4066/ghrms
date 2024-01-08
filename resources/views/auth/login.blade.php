@@ -13,7 +13,8 @@
         <link rel="stylesheet" href="{{ asset('/resources/css/hover-min.css') }}">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.css">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.css">
         <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
         <link rel="stylesheet" href="{{ asset('/resources/css/wickedcss.min.css') }}">
 
@@ -90,7 +91,7 @@
     </head>
 
     <body style="background-image: linear-gradient(to right top, #051937, #004d7a, #008793, #00bf72, #a8eb12);">
-        
+
         <span class="container m-0 p-0"></span>
         <div id="mainlayout" class="row m-0" style="height: 100vh;">
 
@@ -188,8 +189,7 @@
                                 <div class="row position-relative text-center mb-3">
                                     <div class="position-relative hvr-icon-spin">
                                         <img src="{{ asset('/resources/images/appimages/l1.png') }}" alt="profile Pic"
-                                            height="70" width="70" class="hvr-icon text-center"
-                                            id="llogo" />
+                                            height="70" width="70" class="hvr-icon text-center" id="llogo" />
                                         <div class="position-absolute top-0 start-50 translate-middle-x">
                                             <img src="{{ asset('/resources/images/appimages/l2.png') }}"
                                                 height="70" width="70">
@@ -214,7 +214,7 @@
                                     @csrf
                                     <div class="form-group">
                                         <input type="text" id="email" class="form-control rounded-left"
-                                            required name="email" placeholder="Email Or Phone" form="myform"
+                                            required name="email" placeholder="Email Or Emp Code" form="myform"
                                             value="{{ request()->input('email', old('email', $login_email)) }}">
 
                                     </div>
@@ -262,6 +262,16 @@
 
 
         <script>
+
+            $('#password').keypress(function(e) {
+                var key = e.which;
+                if (key == 13) // the enter key code
+                {
+                    login();
+                    return false;
+                }
+            });
+
             function login() {
 
                 if ($("#email").val() == '') {

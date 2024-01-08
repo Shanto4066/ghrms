@@ -31,6 +31,7 @@
         <script src="{{ asset('/resources/plugins/datatables/jquery.dataTables.min.js') }}"></script>
         <script src="{{ asset('/resources/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js') }}"></script>
         <script src="{{ asset('/resources/plugins/datatables-responsive/js/dataTables.responsive.min.js') }}"></script>
+        <script src="https://cdn.datatables.net/plug-ins/1.13.7/api/sum().js" ></script>
 
 
         <script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>

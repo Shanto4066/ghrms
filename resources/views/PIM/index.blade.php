@@ -203,7 +203,6 @@
                             <div class="w-32 h-32 flex-none image-fit position-relative">
                                 <img alt="Rubick" id="blah" class="rounded-circle border border-info p-1"
                                     @isset($emp)
-
                                     src="{{ asset($emp->image_path) }}"
                                     @else
                                     src='resources/images/appimages/manedit.png'
