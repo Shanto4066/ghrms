@@ -304,124 +304,73 @@
 
             //data table
             aTable = $('#EntryTable').DataTable({
-                    processing: false,
-                    serverSide: false,
-                    pageLength: 31,
-                    lengthMenu: [10, 20, 31, 50, 100, 200, 500],
-                    bDestroy: true,
-                    language: {
-                        searchPlaceholder: "Search by anything"
-                    },
-                    rowCallback: function(row, data, index) {
+                processing: false,
+                serverSide: false,
+                pageLength: 31,
+                lengthMenu: [10, 20, 31, 50, 100, 200, 500],
+                bDestroy: true,
+                language: {
+                    searchPlaceholder: "Search by anything"
+                },
+                rowCallback: function(row, data, index) {
 
-                        if (data.full_name == '') {
-                            $(row).remove();
-                        }
+                    if (data.full_name == '') {
+                        $(row).remove();
+                    }
 
-                    },
-                    drawCallback: function() {
-                        var api = this.api();
+                },
+                initComplete: function(settings, json) {
 
-                        let intVal = function(i) {
-                                return typeof i === 'string' ?
-                                    i.replace(/[\$,]/g, '') * 1 :
-                                    typeof i === 'number' ?
-                                    i :
-                                    0;
-                                };
-                                total = api
-                                    .column(2)
-                                    .data()
-                                    .reduce((a, b) => a + b, 0);
-                                console.log(total);
-                            },
-                            initComplete: function(settings, json) {
+                    emp_sl = $("#employee_id").val();
 
-                                emp_sl = $("#employee_id").val();
+                    var table = $('#EntryTable').DataTable();
 
-                                var table = $('#EntryTable').DataTable();
+                    if (emp_sl) {
+                        var cPresent = table.rows(function(idx, data, node) {
+                            $('.total-present').html(data.Present);
+                        });
+                        var cAbsent = table.rows(function(idx, data, node) {
 
-                                if (emp_sl) {
-                                    var cPresent = table.rows(function(idx, data, node) {
-                                        $('.total-present').html(data.Present);
-                                    });
-                                    var cAbsent = table.rows(function(idx, data, node) {
+                            $('.total-absent').html(data.Absent);
+                        });
 
-                                        $('.total-absent').html(data.Absent);
-                                    });
+                        var cLate = table.rows(function(idx, data, node) {
 
-                                    var cLate = table.rows(function(idx, data, node) {
+                            $('.total-late').html(data.Late);
 
-                                        $('.total-late').html(data.Late);
+                        });
 
-                                    });
+                        var cweekend = table.rows(function(idx, data, node) {
 
-                                    var cweekend = table.rows(function(idx, data, node) {
+                            $('.total-late-absent').html(data.Weekend);
 
-                                        $('.total-late-absent').html(data.Weekend);
+                        });
 
-                                    });
+                        var cLateApplied = table.rows(function(idx, data, node) {
+                            $('.total-late-applied').html(data.Late_Applied);
 
-                                    var cLateApplied = table.rows(function(idx, data, node) {
-                                        $('.total-late-applied').html(data.Late_Applied);
+                        });
 
-                                    });
+                        var cLateApproved = table.rows(function(idx, data, node) {
 
-                                    var cLateApproved = table.rows(function(idx, data, node) {
+                            $('.total-late-approved').html(data.Late_Approved);
 
-                                        $('.total-late-approved').html(data.Late_Approved);
+                        });
 
-                                    });
+                        // var cHoliday = table.rows(function(idx, data, node) {
+                        //     return data.Holiday;
+                        //     $('.total-late-absent').html(data.Holiday);
 
-                                    // var cHoliday = table.rows(function(idx, data, node) {
-                                    //     return data.Holiday;
-                                    //     $('.total-late-absent').html(data.Holiday);
-
-<<<<<<< HEAD
-                                    // });
-=======
                         var cLeave = table.rows(function(idx, data, node) {
 
                             $('.total-leaves').html(data.Leaveses);
                         });
->>>>>>> d2dfd4205a62ba63517d6b7ce07a54ffc78f2feb
 
-                                    var cLeave = table.rows(function(idx, data, node) {
-                                        console.log(data);
-                                        $('.total-leaves').html(data.Leaveses);
-                                    });
+                        var cLeave = table.rows(function(idx, data, node) {
+                            console.log(data);
+                            $('.total-leaves').html(data.Leaveses);
+                        });
 
-<<<<<<< HEAD
-                                } else {
-
-                                    var cPresent = table.rows(function(idx, data, node) {
-                                        return data.Present;
-                                    }).count();
-
-                                    var cAbsent = table.rows(function(idx, data, node) {
-                                        return data.Absent;
-                                    }).count();
-
-                                    var cLate = table.rows(function(idx, data, node) {
-                                        return data.Late;
-                                    }).count();
-
-                                    var cweekend = table.rows(function(idx, data, node) {
-                                        return data.Weekend;
-                                    }).count();
-
-                                    var cLateApplied = table.rows(function(idx, data, node) {
-                                        return data.Late_Applied;
-                                    }).count();
-
-                                    var cLateApproved = table.rows(function(idx, data, node) {
-                                        return data.Late_Approved;
-                                    }).count();
-
-                                    var cHoliday = table.rows(function(idx, data, node) {
-                                        return data.Holiday;
-                                    }).count();
-=======
                         var cPresent = table.rows(function(idx, data, node) {
                             return data.Present;
                         }).sum();
@@ -453,142 +402,33 @@
                         var cLeave = table.rows(function(idx, data, node) {
                             return data.Leaveses;
                         }).sum();
->>>>>>> d2dfd4205a62ba63517d6b7ce07a54ffc78f2feb
 
-                                    var cLeave = table.rows(function(idx, data, node) {
-                                        return data.Leaveses;
-                                    }).count();
+                        var cLeave = table.rows(function(idx, data, node) {
+                            return data.Leaveses;
+                        }).count();
 
-                                    var total_offday = cweekend + cHoliday;
+                        var total_offday = cweekend + cHoliday;
 
-                                    $('.total-present').html(cPresent);
-                                    $('.total-absent').html(cAbsent);
-                                    $('.total-late').html(cLate);
-                                    $('.total-late-applied').html(cLateApplied);
-                                    $('.total-late-approved').html(cLateApproved);
-                                    $('.total-late-absent').html(cweekend);
-                                    $('.total-leaves').html(cLeave);
-                                }
+                        $('.total-present').html(cPresent);
+                        $('.total-absent').html(cAbsent);
+                        $('.total-late').html(cLate);
+                        $('.total-late-applied').html(cLateApplied);
+                        $('.total-late-approved').html(cLateApproved);
+                        $('.total-late-absent').html(cweekend);
+                        $('.total-leaves').html(cLeave);
+                    }
 
-                                $('.counter-value').each(function() {
-                                    $(this).prop('Counter', 0).animate({
-                                        Counter: $(this).text()
-                                    }, {
-                                        duration: 1000,
-                                        easing: 'swing',
-                                        step: function(now) {
-                                            $(this).text(Math.ceil(now));
-                                        }
-                                    });
-                                });
-                            },
-                            ordering: false,
-                            // paging: false,
-                            ajax: {
-                                url: "{{ route('team-Attendance.get-my-team-attendance') }}",
-                                data: {
-                                    from_date: from_date,
-                                    to_date: to_date,
-                                    employee_id: employee_id,
-                                }
-                            },
-                            columns: [{
-                                    data: 'DT_RowIndex',
-                                    name: 'DT_RowIndex'
-                                },
-                                {
-                                    render: function(data, type, row) {
-
-                                        return row.full_name;
-
-                                    }
-                                },
-
-
-                                {
-
-                                    render: function(data, type, row) {
-
-                                        return row.Present;
-
-                                    }
-                                },
-                                {
-
-                                    render: function(data, type, row) {
-                                        return row.Absent;
-
-
-                                    }
-                                },
-                                {
-                                    render: function(data, type, row) {
-                                        return row.Late;
-
-                                    }
-
-                                },
-                                {
-                                    data: 'Late_Applied',
-                                    name: 'Late_Applied'
-
-                                },
-                                {
-                                    data: 'Late_Approved',
-                                    name: 'Late_Approved'
-
-                                },
-                                {
-                                    render: function(data, type, row) {
-
-                                        if (row.Leaveses != '') {
-
-                                            return row.Leaveses;
-                                        } else {
-                                            return '-';
-                                        }
-
-                                    }
-                                },
-                                {
-                                    render: function(data, type, row) {
-                                        return row.Weekend;
-
-                                    }
-                                },
-                                {
-                                    render: function(data, type, row) {
-                                        return row.Holiday;
-
-                                    }
-                                },
-                                {
-                                    render: function(data, type, row) {
-
-                                        var emp_mid = row.emp_mid;
-                                        // console.log(emp_mid);
-                                        var html = '';
-                                        html += '<div class="row align-items-center">';
-
-
-                                        html += '<a href="/team-employee-attendance-list/' + emp_mid +
-                                            '" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px;">';
-                                        html += '<i class="fa fa-list-check"></i></a>'
-
-                                        // html +=
-                                        //     '<button data-toggle="tooltip" title="Late Apply" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="employee_attendance_list(' +
-                                        //     idd + ',' + emp_mid + ');">';
-                                        // html += '<i class="fa fa-list-check"></i></button>';
-
-                                        html += '</div>';
-                                        return html;
-                                    }
-                                },
-                            ]
+                    $('.counter-value').each(function() {
+                        $(this).prop('Counter', 0).animate({
+                            Counter: $(this).text()
+                        }, {
+                            duration: 1000,
+                            easing: 'swing',
+                            step: function(now) {
+                                $(this).text(Math.ceil(now));
+                            }
+                        });
                     });
-<<<<<<< HEAD
-            }
-=======
                 },
                 ordering: false,
                 // paging: false,
@@ -649,10 +489,10 @@
                     {
                         render: function(data, type, row) {
 
-                            if(row.Leaveses!=''){
+                            if (row.Leaveses != '') {
 
                                 return row.Leaveses;
-                            }else{
+                            } else {
                                 return '-';
                             }
 
@@ -674,6 +514,7 @@
                         render: function(data, type, row) {
 
                             var emp_mid = row.emp_mid;
+                            // console.log(emp_mid);
                             var html = '';
                             html += '<div class="row align-items-center">';
 
@@ -693,7 +534,6 @@
                     },
                 ]
             });
-        }
->>>>>>> d2dfd4205a62ba63517d6b7ce07a54ffc78f2feb
+        };
     </script>
 @endsection
