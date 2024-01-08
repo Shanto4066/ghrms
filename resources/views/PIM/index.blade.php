@@ -566,7 +566,7 @@
                                     <div class="col-md-6 col-sm-6 col-lg-4 mt-3">
 
 
-                                        <div class="d-flex flex-coloumn flex-sm-row form-control">
+                                        <div class="d-flex flex-coloumn flex-sm-row border rounded-2 border-2 p-1">
                                             <label for="exampleInputEmail1" class="pb-1 fw-medium">Gender: </label>
                                             &nbsp;
                                             <div class="form-check me-2">
