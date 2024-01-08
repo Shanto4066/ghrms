@@ -307,7 +307,7 @@
                 processing: false,
                 serverSide: false,
                 pageLength: 31,
-                lengthMenu: [10, 20, 31, 50, 100, 200, 500],
+                lengthMenu: [[10, 25,31, 50, 100, -1], [10, 25,31, 50, 100, "All"]],
                 bDestroy: true,
                 language: {
                     searchPlaceholder: "Search by anything"

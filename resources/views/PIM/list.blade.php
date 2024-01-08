@@ -33,7 +33,7 @@
             <table id="EntryTable" width="100%" class="table-hover display table-striped" style="white-space: word-wrap: break-word;">
                 <thead>
                     <tr class="intro-y">
-                        <th>SL#</th>
+                        <th>SLs#</th>
                         <th>Image</th>
                         <th>Code</th>
                         <th>Full Name</th>
@@ -70,7 +70,7 @@
             processing: false,
             serverSide: false,
             autoWidth: false,
-
+            stateSave: true,
             initComplete: function(settings, json) {
 
                 $.switcher();
