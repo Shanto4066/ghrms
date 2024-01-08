@@ -633,7 +633,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-6 col-sm-6 col-lg-2">
+                                    <div class="col-md-6 col-sm-6 col-lg-2 mt-2">
                                         <div class="form-group">
                                             <div class="form-label-group in-border mt-3">
                                                 <input type="text" form="form_general" id="machine_id"
@@ -647,7 +647,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-6 col-sm-6 col-lg-2">
+                                    <div class="col-md-6 col-sm-6 col-lg-2 mt-2">
                                         <div class="form-group">
                                             <div class="form-label-group in-border mt-3">
                                                 <input type="text" form="form_general" id="emp_code"
@@ -1069,7 +1069,7 @@
 @endisset
 </textarea>
 
-                                                <label for="permanent_address">Permanent Address</label>
+                                                <label for="permanent_address">Permanent Addr.</label>
                                             </div>
                                         </div>
 
