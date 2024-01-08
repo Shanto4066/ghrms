@@ -377,13 +377,21 @@
                                     //     return data.Holiday;
                                     //     $('.total-late-absent').html(data.Holiday);
 
+<<<<<<< HEAD
                                     // });
+=======
+                        var cLeave = table.rows(function(idx, data, node) {
+
+                            $('.total-leaves').html(data.Leaveses);
+                        });
+>>>>>>> d2dfd4205a62ba63517d6b7ce07a54ffc78f2feb
 
                                     var cLeave = table.rows(function(idx, data, node) {
                                         console.log(data);
                                         $('.total-leaves').html(data.Leaveses);
                                     });
 
+<<<<<<< HEAD
                                 } else {
 
                                     var cPresent = table.rows(function(idx, data, node) {
@@ -413,6 +421,39 @@
                                     var cHoliday = table.rows(function(idx, data, node) {
                                         return data.Holiday;
                                     }).count();
+=======
+                        var cPresent = table.rows(function(idx, data, node) {
+                            return data.Present;
+                        }).sum();
+
+                        var cAbsent = table.rows(function(idx, data, node) {
+                            return data.Absent;
+                        }).sum();
+
+                        var cLate = table.rows(function(idx, data, node) {
+                            return data.Late;
+                        }).sum();
+
+                        var cweekend = table.rows(function(idx, data, node) {
+                            return data.Weekend;
+                        }).sum();
+
+                        var cLateApplied = table.rows(function(idx, data, node) {
+                            return data.Late_Applied;
+                        }).sum();
+
+                        var cLateApproved = table.rows(function(idx, data, node) {
+                            return data.Late_Approved;
+                        }).sum();
+
+                        var cHoliday = table.rows(function(idx, data, node) {
+                            return data.Holiday;
+                        }).sum();
+
+                        var cLeave = table.rows(function(idx, data, node) {
+                            return data.Leaveses;
+                        }).sum();
+>>>>>>> d2dfd4205a62ba63517d6b7ce07a54ffc78f2feb
 
                                     var cLeave = table.rows(function(idx, data, node) {
                                         return data.Leaveses;
@@ -545,6 +586,114 @@
                                 },
                             ]
                     });
+<<<<<<< HEAD
             }
+=======
+                },
+                ordering: false,
+                // paging: false,
+                ajax: {
+                    url: "{{ route('team-Attendance.get-my-team-attendance') }}",
+                    data: {
+                        from_date: from_date,
+                        to_date: to_date,
+                        employee_id: employee_id,
+                    }
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex'
+                    },
+                    {
+                        render: function(data, type, row) {
+
+                            return row.full_name;
+
+                        }
+                    },
+
+
+                    {
+
+                        render: function(data, type, row) {
+
+                            return row.Present;
+
+                        }
+                    },
+                    {
+
+                        render: function(data, type, row) {
+                            return row.Absent;
+
+
+                        }
+                    },
+                    {
+                        render: function(data, type, row) {
+                            return row.Late;
+
+                        }
+
+                    },
+                    {
+                        data: 'Late_Applied',
+                        name: 'Late_Applied'
+
+                    },
+                    {
+                        data: 'Late_Approved',
+                        name: 'Late_Approved'
+
+                    },
+                    {
+                        render: function(data, type, row) {
+
+                            if(row.Leaveses!=''){
+
+                                return row.Leaveses;
+                            }else{
+                                return '-';
+                            }
+
+                        }
+                    },
+                    {
+                        render: function(data, type, row) {
+                            return row.Weekend;
+
+                        }
+                    },
+                    {
+                        render: function(data, type, row) {
+                            return row.Holiday;
+
+                        }
+                    },
+                    {
+                        render: function(data, type, row) {
+
+                            var emp_mid = row.emp_mid;
+                            var html = '';
+                            html += '<div class="row align-items-center">';
+
+
+                            html += '<a href="/team-employee-attendance-list/' + emp_mid +
+                                '" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px;">';
+                            html += '<i class="fa fa-list-check"></i></a>'
+
+                            // html +=
+                            //     '<button data-toggle="tooltip" title="Late Apply" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="employee_attendance_list(' +
+                            //     idd + ',' + emp_mid + ');">';
+                            // html += '<i class="fa fa-list-check"></i></button>';
+
+                            html += '</div>';
+                            return html;
+                        }
+                    },
+                ]
+            });
+        }
+>>>>>>> d2dfd4205a62ba63517d6b7ce07a54ffc78f2feb
     </script>
 @endsection

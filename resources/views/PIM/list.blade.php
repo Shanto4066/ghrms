@@ -2,6 +2,11 @@
 
 @section('subhead')
     <title>PIM User</title>
+    <style>
+        /* #EntryTable{
+            white-space:nowrap;
+        } */
+    </style>
 @endsection
 
 
@@ -16,28 +21,32 @@
 
     <div class="box p-5">
 
-        <table class="table-hover table table-striped" id="EntryTable" width="100%">
-            <thead>
-                <tr class="intro-y">
-                    <th>SL#</th>
-                    <th>Image</th>
-                    <th>Code</th>
-                    <th>Full Name</th>
-                    <th>Designation</th>
-                    <th>Department</th>
-                    <th>Company</th>
-                    {{-- <th>Status</th> --}}
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
+        <div class="table-responsive">
 
-            </tbody>
-        </table>
+            <table class="table-hover table table-striped" id="EntryTable" width="100%">
+                <thead>
+                    <tr class="intro-y">
+                        <th>SL#</th>
+                        <th>Image</th>
+                        <th>Code</th>
+                        <th>Full Name</th>
+                        <th>Designation</th>
+                        <th>Department</th>
+                        <th>Company</th>
+                        {{-- <th>Status</th> --}}
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+        </div>
     </div>
 @endsection
 @section('script')
     <script type="text/javascript">
+
         $.switcher();
 
         var firstValue = $("#myform").serialize();
@@ -54,6 +63,7 @@
             responsive: true,
             processing: false,
             serverSide: false,
+            autoWidth: false,
 
             initComplete: function(settings, json) {
 
@@ -130,14 +140,23 @@
                 },
                 {
                     render: function(data, type, row) {
-                        var image_path = row.image_path.substring(1, 255);
+                        if(row.image_path){
 
-                        var dummy = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
-                        var html = '';
-                        html +=
-                            '<div class="w-40 h-40 w-sm-10 h-sm-10 w-lg-20 h-lg-20 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                        html += '<img class="rounded-circle" src="{{ asset('') }}' + image_path +
-                            '" onerror="this.src=' + dummy + '">';
+                            var image_path = row.image_path.substring(1, 255);
+                            var dummy = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
+                            var html = '';
+                            html +=
+                                '<div class="w-40 h-40 w-sm-10 h-sm-10 w-lg-20 h-lg-20 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
+                            html += '<img class="rounded-circle" src="{{ asset('') }}'+'/public/' + image_path +
+                                '" onerror="this.src=' + dummy + '">';
+                        }else{
+
+                            var html = '';
+                            html +=
+                                '<div class="w-40 h-40 w-sm-10 h-sm-10 w-lg-20 h-lg-20 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
+                            html += '<img class="rounded-circle" src="{{ asset('resources/images/appimages/man.png') }}"';
+                        }
+
                         html += '</div>';
                         return html;
                     }

@@ -203,9 +203,17 @@
                             <div class="w-32 h-32 flex-none image-fit position-relative">
                                 <img alt="Rubick" id="blah" class="rounded-circle border border-info p-1"
                                     @isset($emp)
-                                    src="{{ asset($emp->image_path) }}"
+
+                                        @if ($emp->image_path)
+
+                                            src="{{ asset('/public'.$emp->image_path) }}"
+                                            @else
+                                            src='/resources/images/appimages/manedit.png'
+
+                                        @endif
                                     @else
-                                    src='resources/images/appimages/manedit.png'
+                                    src='/resources/images/appimages/manedit.png'
+
                                     @endisset>
                             </div>
                         </a>
@@ -558,7 +566,7 @@
                                     <div class="col-md-6 col-sm-6 col-lg-4 mt-3">
 
 
-                                        <div class="d-flex flex-coloumn flex-sm-row form-control">
+                                        <div class="d-flex flex-coloumn flex-sm-row border rounded-2 border-2 p-1">
                                             <label for="exampleInputEmail1" class="pb-1 fw-medium">Gender: </label>
                                             &nbsp;
                                             <div class="form-check me-2">
@@ -625,7 +633,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-6 col-sm-6 col-lg-2">
+                                    <div class="col-md-6 col-sm-6 col-lg-2 ">
                                         <div class="form-group">
                                             <div class="form-label-group in-border mt-3">
                                                 <input type="text" form="form_general" id="machine_id"
@@ -633,7 +641,7 @@
                                                     name="machine_id"
                                                     @isset($emp) value="{{ $emp->machine_id }}" @endisset
                                                     autocomplete="off" value="">
-                                                <label for="machine_id">Machi-ID (Auto)</label>
+                                                <label for="machine_id">Emp-ID</label>
                                             </div>
 
                                         </div>
@@ -740,7 +748,7 @@
                                                     @endisset
                                                     placeholder="Date Of Birth" name="dob" autocomplete="off">
 
-                                                <label for="dob">Date Of Birth</label>
+                                                <label for="dob">DOB</label>
                                             </div>
                                         </div>
                                     </div>
@@ -1061,7 +1069,7 @@
 @endisset
 </textarea>
 
-                                                <label for="permanent_address">Permanent Address</label>
+                                                <label for="permanent_address">Permanent Addr.</label>
                                             </div>
                                         </div>
 
