@@ -155,7 +155,7 @@
 
                                                         <div class="form-check mt-3">
                                                             <input id="checkbox-switch-1" class="form-check-input"
-                                                                type="checkbox" form="myform" value="carry_forward">
+                                                                type="checkbox" form="myform" value="carry_forward" disabled>
                                                             <label class="form-check-label"
                                                                 for="checkbox-switch-1"><b>Carry
                                                                     Forward</b></label>
@@ -286,7 +286,7 @@
 
                                                         <div class="form-check mt-3">
                                                             <input id="checkbox-switch-1" class="form-check-input"
-                                                                type="checkbox" form="myform2" value="carry forward">
+                                                                type="checkbox" form="myform2" value="carry forward" disabled>
                                                             <label class="form-check-label"
                                                                 for="checkbox-switch-1"><b>Carry Forward</b></label>
                                                         </div>
