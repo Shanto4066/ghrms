@@ -3,14 +3,13 @@
 @section('subhead')
     <title>PIM User</title>
     <style>
-        .text-wrap {
-            white-space: normal;
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            border-radius: 50% !important;
+            padding: 0.5em 0.9em !important;
+            color: cornflowerblue !important;
         }
-
-        .width-50 {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 5%;
+        .pagination-active-color{
+            color: cornflowerblue !important;
         }
     </style>
 @endsection
@@ -30,10 +29,11 @@
         <div class="table-responsive">
 
             {{-- <table class="table-hover table table-striped" id="EntryTable" width="100%"> --}}
-            <table id="EntryTable" width="100%" class="table-hover display table-striped" style="white-space: word-wrap: break-word;">
+            <table id="EntryTable" width="100%" class="table table-responsive table-bordered table-striped table-hover"
+                style="white-space: word-wrap: break-word;">
                 <thead>
                     <tr class="intro-y">
-                        <th>SLs#</th>
+                        <th>SL#</th>
                         <th>Image</th>
                         <th>Code</th>
                         <th>Full Name</th>
@@ -53,8 +53,6 @@
 @endsection
 @section('script')
     <script type="text/javascript">
-        $.switcher();
-
         var firstValue = $("#myform").serialize();
         var ListRowID = "";
 
@@ -66,14 +64,12 @@
 
         //DataTable
         aTable = $('#EntryTable').DataTable({
-            responsive: true,
-            processing: false,
+            processing: true,
             serverSide: false,
             autoWidth: false,
             stateSave: true,
+            responsive: true,
             initComplete: function(settings, json) {
-
-                $.switcher();
 
                 const element1 = document.querySelectorAll('#isactive');
                 if (element1.length !== 0) {
@@ -143,6 +139,10 @@
                 {
                     targets: [4, 5],
                     className: 'text-lowercase'
+                },
+                {
+                    orderable: false,
+                    targets: 0
                 }
             ],
             columns: [{
@@ -157,17 +157,19 @@
                             var dummy = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
                             var html = '';
                             html +=
-                                '<div class="w-40 h-40 w-sm-10 h-sm-10 w-lg-20 h-lg-20 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img class="rounded-circle" src="{{ asset('') }}' + '/public/' +
+                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
+                            html +=
+                                '<img data-action="zoom" class="rounded-circle" src="{{ asset('') }}' +
+                                '/public/' +
                                 image_path +
                                 '" onerror="this.src=' + dummy + '">';
                         } else {
 
                             var html = '';
                             html +=
-                                '<div class="w-40 h-40 w-sm-10 h-sm-10 w-lg-20 h-lg-20 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
+                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
                             html +=
-                                '<img class="rounded-circle" src="{{ asset('resources/images/appimages/man.png') }}"';
+                                '<img data-action="zoom" class="rounded-circle" src="{{ asset('resources/images/appimages/man.png') }}"';
                         }
 
                         html += '</div>';
@@ -237,6 +239,10 @@
                 },
             ]
         });
+
+        // aTable.on('click', 'tbody tr', function(e) {
+        //     e.currentTarget.classList.toggle('selected');
+        // });
 
         // Get Row ID for Edit
         function aChange(rowID) {

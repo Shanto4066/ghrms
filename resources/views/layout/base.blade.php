@@ -26,9 +26,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.2.0/fonts/remixicon.css">
-
+    
     <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-
+    
     <link rel="stylesheet" href="{{ asset('/resources/css/hover-min.css') }}">
     <link rel="stylesheet" href="{{ asset('/resources/css/btn.css') }}">
     <link rel="stylesheet" href="{{ asset('/resources/css/btn-small.css') }}">
@@ -38,19 +38,18 @@
     <link rel="stylesheet" href="{{ asset('/resources/css/other.css') }}">
     <link rel="stylesheet" href="{{ asset('/resources/css/divider.css') }}">
     <link rel="stylesheet" href="{{ asset('/resources/css/com.css') }}">
-
+    
     <link rel="stylesheet" href="{{ asset('/resources/css/jquery.simpleaccordion.css') }}">
     {{-- Company css --}}
     <link rel="stylesheet" href="{{ asset('/resources/css/stiff-chart.css') }}">
-
+    
     <link rel="stylesheet" href="{{ asset('/resources/plugins/daterangepicker/daterangepicker.css') }}" />
-
+    
     <!-- DataTables -->
     <link rel="stylesheet" href="{{ asset('/resources/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css') }}" />
-    <link rel="stylesheet"
-        href="{{ asset('/resources/plugins/datatables-responsive/css/responsive.bootstrap4.min.css') }}" />
-    <link rel="stylesheet"
-        href="{{ asset('/resources/plugins/datatables-buttons/css/buttons.bootstrap4.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('/resources/plugins/datatables-responsive/css/responsive.bootstrap4.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('/resources/plugins/datatables-buttons/css/buttons.bootstrap4.min.css') }}" />
+    
 
     {{-- On Screen Image Edit --}}
     <link rel="stylesheet" href="{{ asset('/resources/css/croppie.css') }}">
