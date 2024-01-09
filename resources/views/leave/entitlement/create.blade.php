@@ -665,7 +665,8 @@
             var policy_type = $("input[name='policy_type']:checked").val();
             var prodata_type = $("input[name='prodata_type']:checked").val();
 
-
+            var leave_period = $('#leave_period1').val();
+            // alert(leave_period);
 
             $.ajax({
                 beforeSend: function() {
@@ -681,7 +682,7 @@
                     $("#llogo").removeClass("spinner");
                 },
                 url: window.location.origin +
-                    `/employee-entitlement-details/${emp_id}/${leave_type}/${policy_type}/${prodata_type}`,
+                    `/employee-entitlement-details/${emp_id}/${leave_type}/${policy_type}/${prodata_type}/${leave_period}`,
                 type: 'GET',
                 cache: false,
                 dataType: 'json',

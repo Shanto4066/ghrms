@@ -40,7 +40,6 @@
                                 @else
                                     @if ($value == 12)
                                     {{ number_format($lt->number_of_days/$value, 2) }}
-
                                     @else
                                         {{ $lt->number_of_days }}
                                     @endif
@@ -50,7 +49,15 @@
                                     <span class="text-danger">N/A</span>
                                 @else
                                 @if ($value == 12)
-                                    {{ number_format($lt->number_of_days/$value, 2) }}
+                                @if ($emp->emp_type == 8)
+                                {{ number_format($lt->number_of_days) }}
+                                @elseif($emp->emp_type == 1)
+
+                                {{ number_format($lt->number_of_days/$value, 2) }}
+
+                                @endif
+
+
                                 @else
                                     {{ $lt->number_of_days }}
                                 @endif
