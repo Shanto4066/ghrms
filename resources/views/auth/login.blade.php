@@ -214,7 +214,7 @@
                                     @csrf
                                     <div class="form-group">
                                         <input type="text" id="email" class="form-control rounded-left"
-                                            required name="email" placeholder="Emp Code or Email" form="myform"
+                                            required name="email" placeholder="Employee Code or Office Email" form="myform"
                                             value="{{ request()->input('email', old('email', $login_email)) }}">
 
                                     </div>
