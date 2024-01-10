@@ -30,9 +30,9 @@ class AttendanceController extends Controller
 
     public function getMyAttendanceList(Request $request)
     {
-
         if ($request->ajax()) {
             $from_date= date_format(date_create($request->from_date),"Y-m-d");
+            dd($from_date);
 
             $to_date= date_format(date_create($request->to_date),"Y-m-d");
 

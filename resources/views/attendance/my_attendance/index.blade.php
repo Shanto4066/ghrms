@@ -783,12 +783,12 @@
             $('#date_form1').val(sd + ' - ' + ed);
 
 
-            setTimeout(function() {
-                attendance_flter(sd, ed, status)
-            }, 3000);
 
 
         });
+        setTimeout(function() {
+            attendance_flter(sd, ed, status)
+        }, 3000);
 
 
         $('.daterangea-picker-multi-date').daterangepicker({
@@ -826,6 +826,7 @@
         function attendance_flter(from_date, to_date, status) {
 
             //data table
+
             aTable = $('#EntryTable').DataTable({
                 processing: false,
                 serverSide: false,
