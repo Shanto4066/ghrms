@@ -49,13 +49,17 @@
                                     <span class="text-danger">N/A</span>
                                 @else
                                 @if ($value == 12)
-                                @if ($emp->emp_type == 8)
-                                {{ number_format($lt->number_of_days) }}
-                                @elseif($emp->emp_type == 1)
+                                    {{-- permanent employee  --}}
+                                    @if ($emp->emp_type == 8)
+                                        {{ number_format($lt->number_of_days) }}
 
-                                {{ number_format($lt->number_of_days/$value, 2)*8 }}
+                                    {{-- probation employee  --}}
 
-                                @endif
+                                    @elseif($emp->emp_type == 1)
+
+                                        {{ number_format($lt->number_of_days/$value, 2)*8 }}
+
+                                    @endif
 
 
                                 @else
