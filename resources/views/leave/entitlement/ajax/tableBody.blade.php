@@ -39,7 +39,7 @@
                                     <span class="text-danger">N/A</span>
                                 @else
                                     @if ($value == 12)
-                                    {{ number_format($lt->number_of_days/$value, 2) }}
+                                        {{ number_format($lt->number_of_days / $value, 2) }}
                                     @else
                                         {{ $lt->number_of_days }}
                                     @endif
@@ -48,23 +48,33 @@
                                 @if (in_array($emp->emp_type, $employemnt_types))
                                     <span class="text-danger">N/A</span>
                                 @else
-                                @if ($value == 12)
-                                    {{-- permanent employee  --}}
-                                    @if ($emp->emp_type == 8)
-                                        {{ number_format($lt->number_of_days) }}
+                                    @if ($value == 12)
 
-                                    {{-- probation employee  --}}
+                                        @php
 
-                                    @elseif($emp->emp_type == 1)
+                                            if ($emp->doj > $lastLeavePeriodDate->format('Y-m-d') ) {
+                                                $total_value = number_format($lt->number_of_days / $value, 2) * $value;
+                                                echo round($total_value);
+                                            } else {
 
-                                        {{ number_format($lt->number_of_days/$value, 2)*8 }}
+                                                $date1 = date('d-m-Y', strtotime($emp->doj));
 
+                                                $date2 = $to_date_LeavePeriodDate;
+
+                                                $diff = abs(strtotime($date2) - strtotime($date1));
+
+                                                $years = floor($diff / (365 * 60 * 60 * 24));
+
+                                                $months = floor(($diff - $years * 365 * 60 * 60 * 24) / (30 * 60 * 60 * 24));
+
+                                                $total_value = number_format($lt->number_of_days / $value, 2) * $months;
+                                                echo round($total_value);
+
+                                            }
+                                        @endphp
+                                    @else
+                                        {{ $lt->number_of_days }}
                                     @endif
-
-
-                                @else
-                                    {{ $lt->number_of_days }}
-                                @endif
                                 @endif
                             @else
                                 <span class="text-danger">N/A</span>

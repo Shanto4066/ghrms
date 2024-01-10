@@ -56,6 +56,8 @@ class LeaveEntitlementController extends Controller
 
     public function employeeDetails(Request $request)
     {
+
+        $leave_period = $lastLeavePeriodDate= $to_date_LeavePeriodDate='';
         $leave_period = $request->leave_period;
 
         $employee_id = $request->emp_id;
@@ -66,10 +68,23 @@ class LeaveEntitlementController extends Controller
 
         $lts = [];
         $value = '';
-        $leavePeriodDetails = LeavePeriod::where('id', $leave_period)->first();
-        $lastLeavePeriodDate = date('d-m-Y',strtotime($leavePeriodDetails->to_date));
+        if($leave_period){
+
+            $leavePeriodDetails = LeavePeriod::where('id', $leave_period)->first();
+            $lastLeavePeriodDate = $leavePeriodDetails->from_date;
+
+            $to_date_LeavePeriodDate = $leavePeriodDetails->to_date;
+        }
 
         $employeeHistory = Emp::where('id', $employee_id)->first();
+        if ($leave_type == "All") {
+
+            $lts = LeaveType::get();
+        } else {
+            $lts = LeaveType::where('short_code', $leave_type)->get();
+
+        }
+
         if ($prodata_type == "non_prorata") {
 
             if ($leave_type == "All") {
@@ -97,7 +112,9 @@ class LeaveEntitlementController extends Controller
             'lts' => $lts,
             'emp' => $employeeHistory,
             'value' => $value,
-            'lastLeavePeriodDate'=> $lastLeavePeriodDate
+            'lastLeavePeriodDate'=> $lastLeavePeriodDate,
+            'prodata_type'=>$prodata_type,
+            'to_date_LeavePeriodDate'=>$to_date_LeavePeriodDate
         ])->render();
 
         if ($request->ajax()) {
