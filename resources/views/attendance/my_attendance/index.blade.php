@@ -774,17 +774,21 @@
             var status = '';
 
             var mnt = moment().format('MMM');
-            var yar = moment().format('YYYY');
+            var yar = moment().format('YYYY')-1;
 
             var cMonth = moment().add(-1, 'months').format('MMM');
 
             sd = 25 + '-' + cMonth + '-' + yar;
-            ed = 26 + '-' + mnt + '-' + yar;
+            ed = 26 + '-' + mnt + '-' + 2024;
             $('#date_form1').val(sd + ' - ' + ed);
 
-            attendance_flter(sd, ed, status);
+
+
 
         });
+        setTimeout(function() {
+            attendance_flter(sd, ed, status)
+        }, 3000);
 
 
         $('.daterangea-picker-multi-date').daterangepicker({
@@ -822,12 +826,15 @@
         function attendance_flter(from_date, to_date, status) {
 
             //data table
+
             aTable = $('#EntryTable').DataTable({
                 processing: false,
                 serverSide: false,
                 pageLength: 31,
                 lengthMenu: [10, 20, 31, 50, 100, 200, 500],
                 bDestroy: true,
+
+
                 initComplete: function(settings, json) {
 
 

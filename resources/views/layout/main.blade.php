@@ -32,7 +32,7 @@
         <script src="{{ asset('/resources/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js') }}"></script>
         <script src="{{ asset('/resources/plugins/datatables-responsive/js/dataTables.responsive.min.js') }}"></script>
         <script src="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.1/js/bootstrap4-toggle.min.js"></script>
- 
+
         <script type="text/javascript" src="https://cdn.datatables.net/plug-ins/1.13.7/pagination/select.js"></script>
 
         {{-- summation for datatable --}}
