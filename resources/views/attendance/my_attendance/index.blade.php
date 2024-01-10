@@ -779,7 +779,7 @@
             var cMonth = moment().add(-1, 'months').format('MMM');
 
             sd = 25 + '-' + cMonth + '-' + yar;
-            ed = 26 + '-' + mnt + '-' + yar;
+            ed = 26 + '-' + mnt + '-' + 2024;
             $('#date_form1').val(sd + ' - ' + ed);
 
 
