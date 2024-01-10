@@ -782,7 +782,11 @@
             ed = 26 + '-' + mnt + '-' + yar;
             $('#date_form1').val(sd + ' - ' + ed);
 
-            attendance_flter(sd, ed, status);
+
+            setTimeout(function() {
+                attendance_flter(sd, ed, status)
+            }, 3000);
+
 
         });
 
@@ -828,6 +832,8 @@
                 pageLength: 31,
                 lengthMenu: [10, 20, 31, 50, 100, 200, 500],
                 bDestroy: true,
+
+
                 initComplete: function(settings, json) {
 
 
