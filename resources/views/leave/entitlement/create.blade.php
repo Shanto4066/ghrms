@@ -155,7 +155,7 @@
 
                                                         <div class="form-check mt-3">
                                                             <input id="checkbox-switch-1" class="form-check-input"
-                                                                type="checkbox" form="myform" value="carry_forward">
+                                                                type="checkbox" form="myform" value="carry_forward" disabled>
                                                             <label class="form-check-label"
                                                                 for="checkbox-switch-1"><b>Carry
                                                                     Forward</b></label>
@@ -286,7 +286,7 @@
 
                                                         <div class="form-check mt-3">
                                                             <input id="checkbox-switch-1" class="form-check-input"
-                                                                type="checkbox" form="myform2" value="carry forward">
+                                                                type="checkbox" form="myform2" value="carry forward" disabled>
                                                             <label class="form-check-label"
                                                                 for="checkbox-switch-1"><b>Carry Forward</b></label>
                                                         </div>
@@ -665,7 +665,8 @@
             var policy_type = $("input[name='policy_type']:checked").val();
             var prodata_type = $("input[name='prodata_type']:checked").val();
 
-
+            var leave_period = $('#leave_period1').val();
+            // alert(leave_period);
 
             $.ajax({
                 beforeSend: function() {
@@ -681,7 +682,7 @@
                     $("#llogo").removeClass("spinner");
                 },
                 url: window.location.origin +
-                    `/employee-entitlement-details/${emp_id}/${leave_type}/${policy_type}/${prodata_type}`,
+                    `/employee-entitlement-details/${emp_id}/${leave_type}/${policy_type}/${prodata_type}/${leave_period}`,
                 type: 'GET',
                 cache: false,
                 dataType: 'json',

@@ -208,11 +208,11 @@
 
                                             src="{{ asset('/public'.$emp->image_path) }}"
                                             @else
-                                            src='/resources/images/appimages/manedit.png'
+                                            src='/resources/images/appimages/camera.png'
 
                                         @endif
                                     @else
-                                    src='/resources/images/appimages/manedit.png'
+                                    src='/resources/images/appimages/camera.png'
 
                                     @endisset>
                             </div>
@@ -4202,13 +4202,13 @@
         image_crop = $('#image_demo').croppie({
             enableExif: false,
             viewport: {
-                width: 200,
-                height: 200,
+                width: 260,
+                height: 320,
                 type: 'square'
             },
             boundary: {
-                width: 300,
-                height: 350
+                width: 400,
+                height: 450
             }
         });
 
