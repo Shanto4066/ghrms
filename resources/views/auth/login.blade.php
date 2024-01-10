@@ -6,7 +6,7 @@
         <meta name="author" content="Galaxy Bangaldesh">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <meta name="description" content="HR">
-        <title>Login-MyPortal</title>
+        <title>Login | MyPortal</title>
         <link rel="icon" href="{{ url('/resources/images/appimages/hr.png') }}">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css">
         <link rel="stylesheet" href="{{ asset('/resources/css/lfnew.css') }}">
