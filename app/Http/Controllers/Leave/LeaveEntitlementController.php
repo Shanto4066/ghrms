@@ -66,8 +66,8 @@ class LeaveEntitlementController extends Controller
 
         $lts = [];
         $value = '';
-        $leavePeriods = LeavePeriod::where('id', $leave_period)->first();
-        dd($leavePeriods);
+        $leavePeriodDetails = LeavePeriod::where('id', $leave_period)->first();
+
 
         $employeeHistory = Emp::where('id', $employee_id)->first();
         if ($prodata_type == "non_prorata") {
@@ -97,6 +97,7 @@ class LeaveEntitlementController extends Controller
             'lts' => $lts,
             'emp' => $employeeHistory,
             'value' => $value,
+            'leavePeriodDetails'=> $leavePeriodDetails
         ])->render();
 
         if ($request->ajax()) {

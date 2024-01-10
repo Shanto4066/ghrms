@@ -53,7 +53,7 @@
                                 {{ number_format($lt->number_of_days) }}
                                 @elseif($emp->emp_type == 1)
 
-                                {{ number_format($lt->number_of_days/$value, 2) }}
+                                {{ number_format($lt->number_of_days/$value, 2)*8 }}
 
                                 @endif
 
