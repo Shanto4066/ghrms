@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers\Leave;
 
-use App\Http\Controllers\Controller;
 use App\Models\emp\Emp;
-use App\Models\LeaveEntitlement\LeaveEntitlement;
-use App\Models\Leave\LeavePeriod;
-use App\Models\Leave\LeaveType;
 use Illuminate\Http\Request;
-use Validator;
+use App\Models\Leave\LeaveType;
 use Yajra\DataTables\DataTables;
-use DB;
+use App\Models\Leave\LeavePeriod;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Validator;
+use App\Models\LeaveEntitlement\LeaveEntitlement;
+
 class LeaveEntitlementController extends Controller
 {
     /**

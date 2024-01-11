@@ -60,7 +60,7 @@
 
                                 </div>
                                 <div class=" mt-3 box-value">
-                                    424
+                                    {{ $topData[0]->ttl_emp }}
                                 </div>
                                 <div class="mt-3 box-title">
                                     Head Count
@@ -78,7 +78,7 @@
                                     </div>
                                 </div>
                                 <div class="box-value mt-3 ">
-                                    300
+                                    {{ $topData[0]->yes_emp }}
                                 </div>
                                 <div class="box-title mt-3">
                                     Active Head
@@ -96,7 +96,7 @@
                                     </div>
                                 </div>
                                 <div class="box-value mt-3 ">
-                                    340
+                                    {{ $topData[0]->no_emp }}
                                 </div>
                                 <div class="box-title mt-3">
                                     Deactive Head
@@ -114,7 +114,7 @@
                                     </div>
                                 </div>
                                 <div class="box-value mt-3 ">
-                                    260
+                                    {{ $topData[0]->Permanent }}
                                 </div>
                                 <div class="box-title mt-3">
                                     Permanent
@@ -132,7 +132,7 @@
                                     </div>
                                 </div>
                                 <div class="box-value mt-3 ">
-                                    64
+                                    {{ $topData[0]->Probationary }}
                                 </div>
                                 <div class="box-title mt-3">
                                     Probationary
@@ -150,7 +150,7 @@
                                     </div>
                                 </div>
                                 <div class="box-value mt-3 ">
-                                    05
+                                    00
                                 </div>
                                 <div class="box-title mt-3">
                                     Contractual
@@ -183,11 +183,11 @@
 
                                     <div class="col-6 mt-2">
                                         <div class="sextitle mt-3">
-                                            234
+                                            {{ $topData[0]->Male }}
                                         </div>
 
                                         <div class="sexpercent">
-                                            23 %
+                                            {{ $topData[0]->Male_percent }}
                                         </div>
                                     </div>
                                 </div>
@@ -201,11 +201,11 @@
 
                                     <div class="col-6 mt-2">
                                         <div class="sextitle mt-3">
-                                            234
+                                            {{ $topData[0]->Female }}
                                         </div>
 
                                         <div class="sexpercent">
-                                            23 %
+                                            {{ $topData[0]->Female_percent }}
                                         </div>
                                     </div>
                                 </div>
@@ -262,21 +262,31 @@
 
 @section('script')
     <script>
+        let pieRes = @json($pieRes);
+        var obj = jQuery.parseJSON(pieRes);
+
+        const title = [];
+        const ctn = [];
+        $.each(obj, function(key, value) {
+            title.push(value.status);
+            ctn.push(value.ctn);
+        });
+
+
         $("#llogo").addClass("rotateIn");
         setTimeout(function() {
             $("#llogo").removeClass("rotateIn");
         }, 3000);
 
         Chart.register(ChartDataLabels);
-        // Chart.defaults.global.elements.rectangle.backgroundColor = '#FF0000';
 
         var chart = new Chart('myChart', {
             type: 'pie',
             data: {
-                labels: ['Present', 'Absent', 'Late'],
+                labels: title,
                 datasets: [{
                     backgroundColor: ["#02166a", "#ffb300", "#01809e"],
-                    data: [13, 11, 10]
+                    data: ctn
                 }]
             },
             options: {
