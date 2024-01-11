@@ -189,7 +189,7 @@
                         } else {
                             html += '<div class="badge rounded-pill bg-danger" style="font-size: .6rm" >' + estatus + '</div><div class="badge rounded-pill bg-success" style="font-size: .6rm" >' + blood + '</div>';
                         }
-                        
+
                         html += '</div>';
 
                         return html;
@@ -207,6 +207,12 @@
                         html += '<a href="/pimindexNew/' + row.id +
                             '" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px">';
                         html += '<i class="ri-arrow-up-line"></i> | EDIT</a>'
+
+                        html +=
+                            '<a href="/pim-profile-view/' + row.id +
+                            '" class="btn btn-sm btn-info hvr-grow m-1" style="width: 80px;color:#fff;">';
+                        html += '<i class="fa fa-user"></i> | Profile</a>';
+
                         // html +=
                         //     '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
                         //     idd + ');">';

@@ -224,7 +224,7 @@ class SideMenu
             ],
 
             'Leave' => [
-                'icon' => 'clock',
+                'icon' => 'calendar',
                 'title' => 'Leave',
                 'sub_menu' => [
                     'leave_entitlement' => [
@@ -828,6 +828,15 @@ class SideMenu
                         'title' => 'Image Zoom',
                     ],
                 ],
+            ],
+
+            'log_out' => [
+                'icon' => 'log-out',
+                'route_name' => 'logout1',
+                'params' => [
+                    'layout' => 'side-menu',
+                ],
+                'title' => 'Logout',
             ],
         ];
     }
