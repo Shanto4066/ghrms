@@ -39,6 +39,9 @@
         .resume-header .title {
             font-size: 1.5rem;
         }
+        .resume-header .title-department {
+            font-size: .9rem;
+        }
 
         .resume-header a {
             color: rgba(255, 255, 255, 0.6);
@@ -222,6 +225,7 @@
                                 <div class="primary-info col-auto">
                                     <h1 class="name mt-0 mb-1 text-white text-uppercase text-uppercase">{{ $emp->full_name }}</h1>
                                     <div class="title mb-3">{{ $emp->designation->desig_name ?? '' }}</div>
+                                    <div class="title-department mb-3">{{ $emp->department->depart_name ?? '' }}</div>
                                     <ul class="list-unstyled">
                                         <li class="mb-2"><a class="text-link" href="#"><i class="far fa-envelope fa-fw me-2" data-fa-transform="grow-3"></i>{{ $emp->user->email ?? '' }}</a></li>
                                         <li><a class="text-link" href="#"><i class="fas fa-mobile-alt fa-fw me-2"

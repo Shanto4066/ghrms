@@ -10,6 +10,7 @@ use App\Models\company\company_bu_levels;
 use App\Models\company\company_sbu_levels;
 use App\Models\emp\EmploymentType;
 use App\Models\designations;
+use App\Models\departments;
 use App\Models\User;
 
 class Emp extends Model
@@ -42,6 +43,11 @@ class Emp extends Model
     public function employmentType()
     {
         return $this->belongsTo(EmploymentType::class,'emp_type','id');
+    }
+
+    public function department()
+    {
+        return $this->belongsTo(departments::class,'department_id','id');
     }
 
     public function user()
