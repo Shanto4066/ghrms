@@ -98,39 +98,23 @@
                 {
                     render: function(data, type, row) {
 
-<<<<<<< HEAD
-                        var man = '{{ asset('') }}resources/images/appimages/man.png';
-                        var wman = 'resources/images/appimages/female.svg';
-                        var image_path = '{{ asset('') }}' + row.image_path;
-                        var dummy = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
-=======
                         var man = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
                         var wman = "'" + "{{ asset('resources/images/appimages/female.svg') }}" + "'";
                         var image_path = '{{ asset('') }}' + row.image_path;
->>>>>>> 0fc60adcbbad37ffe004f0a34914c9f9ff583d93
 
                         if (row.gender == 'Male') {
                             var html = '';
                             html +=
                                 '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-<<<<<<< HEAD
-                            html += '<img data-action="zoom" class="rounded-circle" src="' + image_path +
-                                '" >';
-=======
                             html += '<img alt="userImage" src="' + image_path + '" onerror="this.src=' +
                                 man + '" >';
->>>>>>> 0fc60adcbbad37ffe004f0a34914c9f9ff583d93
                             return html;
                         } else if (row.gender == 'Female') {
                             var html = '';
                             html +=
                                 '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
                             html += '<img data-action="zoom" class="rounded-circle" src="' + image_path +
-<<<<<<< HEAD
-                                '" >';
-=======
                                 '" onerror="this.src=' + wman + '" >';
->>>>>>> 0fc60adcbbad37ffe004f0a34914c9f9ff583d93
                             return html;
                         } else {
                             var html = '';
@@ -205,7 +189,7 @@
                         } else {
                             html += '<div class="badge rounded-pill bg-danger" style="font-size: .6rm" >' + estatus + '</div><div class="badge rounded-pill bg-success" style="font-size: .6rm" >' + blood + '</div>';
                         }
-                        
+
                         html += '</div>';
 
                         return html;

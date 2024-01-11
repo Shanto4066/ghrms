@@ -224,7 +224,7 @@ class SideMenu
             ],
 
             'Leave' => [
-                'icon' => 'clock',
+                'icon' => 'calendar',
                 'title' => 'Leave',
                 'sub_menu' => [
                     'leave_entitlement' => [
