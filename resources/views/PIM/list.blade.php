@@ -59,8 +59,6 @@
             autoWidth: false,
             stateSave: true,
             responsive: true,
-            orderable: true,
-            order: [0,'desc'],
             pagingType: "full_numbers",
             // rowCallback: function(row, data) {
             //     $('input.editor-active', row).prop('checked', data.status_numaric == 1).bootstrapToggle({
@@ -72,10 +70,10 @@
                     "defaultContent": "-",
                     "targets": "_all",
                 },
-                // {
-                //     targets: [1, 2, 3, 4, 6],
-                //     orderable: false
-                // }
+                {
+                    targets: [1, 2, 3, 4, 6],
+                    orderable: false
+                }
                 // {
                 //     targets: 5,
                 //     "width": "3px",
@@ -93,8 +91,9 @@
 
             ],
             columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex'
+                    width: '5%',
+                    data: 'id',
+                    name: 'id'
                 },
                 {
                     render: function(data, type, row) {

@@ -594,6 +594,7 @@ class pimController extends Controller
 
             $data = DB::table('v_emp_info')
                 ->selectRaw('id,machine_id,emp_code,full_name,desig_name,depart_name,company,image_path,gender,emp_type,emp_status as estatuski,blood_group')
+                ->orderByDesc('id')
                 ->get();
 
 
