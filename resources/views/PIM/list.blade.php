@@ -57,15 +57,14 @@
             processing: false,
             serverSide: false,
             autoWidth: false,
-            stateSave: true,
+            // stateSave: true,
             responsive: true,
-            orderable: false,
             pagingType: "full_numbers",
-            rowCallback: function(row, data) {
-                $('input.editor-active', row).prop('checked', data.status_numaric == 1).bootstrapToggle({
-                    size: 'mini'
-                });
-            },
+            // rowCallback: function(row, data) {
+            //     $('input.editor-active', row).prop('checked', data.status_numaric == 1).bootstrapToggle({
+            //         size: 'mini'
+            //     });
+            // },
             ajax: "{{ route('pimgetEmps') }}",
             columnDefs: [{
                     "defaultContent": "-",
@@ -180,15 +179,15 @@
                     render: function(data, type, row) {
 
                         var emp_type = row.emp_type;
-                        var status = row.status;
+                        var estatus = row.estatuski;
 
                         var html = '';
                         html += '<div class="d-block">';
                         html += '<div>' + emp_type + '</div>';
-                        if (status='Active') {
-                            html += '<div class="badge rounded-pill bg-info" style="font-size: .6rm" >' + status + '</div>';
+                        if (estatus=='Active') {
+                            html += '<div class="badge rounded-pill bg-info" style="font-size: .6rm" >' + estatus + '</div>';
                         } else {
-                            html += '<div class="badge rounded-pill bg-danger" style="font-size: .6rm" >' + status + '</div>';
+                            html += '<div class="badge rounded-pill bg-danger" style="font-size: .6rm" >' + estatus + '</div>';
                         }
                         
                         html += '</div>';

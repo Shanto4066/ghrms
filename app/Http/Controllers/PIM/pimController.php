@@ -593,9 +593,12 @@ class pimController extends Controller
         if ($request->ajax()) {
 
             $data = DB::table('v_emp_info')
-                ->selectRaw('id,machine_id,emp_code,full_name,desig_name,depart_name,company,Status,if(status="Active",1,0) status_numaric,image_path,gender,emp_type')
+                ->selectRaw('id,machine_id,emp_code,full_name,desig_name,depart_name,company,image_path,gender,emp_type,emp_status as estatuski')
                 ->get();
 
+            // $data = DB::select('select id,machine_id,emp_code,full_name,desig_name,depart_name,company,image_path,gender,emp_type,emp_status from v_emp_info');
+
+            // dd($data->limit(5)->get());
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->make(true);
@@ -616,6 +619,7 @@ class pimController extends Controller
     public function getMaxEmpCode(Request $request)
     {
         $EmpMaxCode = DB::select('select if(max(SUBSTRING(emp_code,-3)) is null,concat(?,"001"),concat(?,LPAD(max(SUBSTRING(emp_code,-3))+1,3,0))) mcode from emps where lpad(emp_code,3,"*")=?', [$request->dashcode, $request->dashcode, $request->dashcode]);
+        
 
         return response()->json([$EmpMaxCode]);
 
