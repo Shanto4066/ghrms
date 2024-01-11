@@ -145,8 +145,9 @@ Route::group(['middleware' => ['auth']], function () {
 
     //attendance dashboard
     Route::get('/attendance-dashboard', [AttendanceDashboardController::class, 'index'])->name('attendance.dashboard');
-
     Route::get('/get-dashboard-attendance', [AttendanceDashboardController::class, 'getDashBoardAttendance'])->name('attendance.get-dashboard-attendance');
+    Route::get('/dashboard-employee-attendance-list/{emp_mid}', [AttendanceDashboardController::class, 'getTeamEmpAttendanceList'])->name('attendance.getTeamEmpAttendanceList');
+    Route::get('/dashboard-employee-attendance-list-ajax/{emp_mid}/path', [TeamAttendanceController::class, 'getTeamEmpAttendanceListAjax'])->name('attendance.getTeamEmpAttendanceListAjax');
 
     // my attendance
     Route::get('/my-attendance', [AttendanceController::class, 'index'])->name('attendance.my-attendance');
