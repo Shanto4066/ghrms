@@ -474,7 +474,6 @@
                 // paging: false,
                 ajax: {
                     url: "/dashboard-employee-attendance-list-ajax/"+emp_id+"/path",
-                    // url: "{{ route('attendance.get-my-own-attendance') }}",
                     data: {
                         from_date: from_date,
                         to_date: to_date,
