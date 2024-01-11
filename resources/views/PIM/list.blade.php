@@ -100,7 +100,7 @@
 
                         var man = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
                         var wman = "'" + "{{ asset('resources/images/appimages/female.svg') }}" + "'";
-                        var image_path = '{{ asset('') }}' + row.image_path;
+                        var image_path = '{{ asset('') }}' +'/public/'+ row.image_path;
 
                         if (row.gender == 'Male') {
                             var html = '';
