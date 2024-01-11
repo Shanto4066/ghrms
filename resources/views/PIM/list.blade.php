@@ -105,12 +105,12 @@
                         if (row.gender == 'Male') {
                             var html = '';
                             html +='<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html +='<img data-action="zoom" class="rounded-circle" src="'+image_path+'" onerror="this.src={{ asset("resources/images/appimages/man.png") }}">';
+                            html +='<img data-action="zoom" class="rounded-circle" src="'+image_path+'" >';
                             return html;
                         }else if (row.gender == 'Female') {
                             var html = '';
                             html +='<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html +='<img data-action="zoom" class="rounded-circle" src="'+image_path+'" onerror="{{ asset("resources/images/appimages/man.png") }}">';
+                            html +='<img data-action="zoom" class="rounded-circle" src="'+image_path+'" >';
                             return html;
                         }else{
                             var html = '';
