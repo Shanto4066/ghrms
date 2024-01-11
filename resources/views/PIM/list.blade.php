@@ -60,7 +60,7 @@
             stateSave: true,
             responsive: true,
             orderable: true,
-            order: [0,'asc'],
+            order: [0,'desc'],
             pagingType: "full_numbers",
             // rowCallback: function(row, data) {
             //     $('input.editor-active', row).prop('checked', data.status_numaric == 1).bootstrapToggle({
