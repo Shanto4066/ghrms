@@ -206,7 +206,7 @@
 
                                         @if ($emp->image_path)
 
-                                            src="{{ asset('/public'.$emp->image_path) }}"
+                                            src="{{ asset($emp->image_path) }}"
                                             @else
                                             src='/resources/images/appimages/camera.png'
 
