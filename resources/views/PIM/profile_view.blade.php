@@ -219,7 +219,7 @@
                 <header class="resume-header pt-4 pt-md-0">
                     <div class="row">
                         <div class="col-block col-md-auto resume-picture-holder text-center text-md-start">
-                            <img class="picture" src="{{ asset($emp->image_path) }}" alt="">
+                            <img class="picture" src="{{ asset('/public/'.$emp->image_path) }}" alt="">
                         </div><!--//col-->
                         <div class="col">
                             <div class="row p-4 justify-content-center justify-content-md-between">
