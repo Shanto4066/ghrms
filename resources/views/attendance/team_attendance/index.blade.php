@@ -269,7 +269,12 @@
             sd = moment().format("DD-MMM-YYYY");
             ed = moment().format("DD-MMM-YYYY");
             $('#date_form1').val(sd + ' - ' + ed);
+
+
         });
+        setTimeout(function() {
+            attendance_flter(sd, ed, employee_id)
+        }, 3000);
 
         $('.daterangea-picker-multi-date').daterangepicker({
 

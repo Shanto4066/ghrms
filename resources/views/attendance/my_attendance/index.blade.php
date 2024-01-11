@@ -788,7 +788,7 @@
         });
         setTimeout(function() {
             attendance_flter(sd, ed, status)
-        }, 3000);
+        }, 1000);
 
 
         $('.daterangea-picker-multi-date').daterangepicker({
@@ -900,6 +900,16 @@
                 // paging: false,
                 ajax: {
                     url: "{{ route('attendance.get-my-own-attendance') }}",
+                    beforeSend: function() {
+                        $('#llogo').addClass('spinner');
+
+                    },
+                    error: function(res) {
+                        $('#llogo').removeClass('spinner');
+                    },
+                    complete: function() {
+                        $('#llogo').removeClass('spinner');
+                    },
                     data: {
                         from_date: from_date,
                         to_date: to_date,

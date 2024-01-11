@@ -190,7 +190,7 @@ class SideMenu
 
                     'Attendance_dashboard' => [
                         'icon' => 'airplay',
-                        'route_name' => 'payroll.payroll-items',
+                        'route_name' => 'attendance.dashboard',
                         'params' => [
                             'layout' => 'side-menu',
                         ],
