@@ -54,67 +54,83 @@
 
         //DataTable
         aTable = $('#EntryTable').DataTable({
-            processing: true,
+            processing: false,
             serverSide: false,
-            autoWidth: true,
+            autoWidth: false,
             stateSave: true,
             responsive: true,
             pagingType: "full_numbers",
-            rowCallback: function(row, data) {
-                $('input.editor-active', row).prop('checked', data.status_numaric == 1).bootstrapToggle({
-                    size: 'mini'
-                });
-            },
+            // rowCallback: function(row, data) {
+            //     $('input.editor-active', row).prop('checked', data.status_numaric == 1).bootstrapToggle({
+            //         size: 'mini'
+            //     });
+            // },
             ajax: "{{ route('pimgetEmps') }}",
             columnDefs: [{
                     "defaultContent": "-",
                     "targets": "_all",
-                    // "orderable": false,
                 },
                 {
-                    targets: 5,
-                    "width": "3px",
-                    data: "status_numaric",
-                    render: function(data, type, row) {
-                        if (type === 'display') {
-                            var idd = "'" + row.id + "'";
-                            return '<input type="checkbox" id="isactive"  onchange="aChange(' + idd +
-                                ')" data-toggle="toggle" data-width="50" data-style="ios" data-onstyle="primary" data-offstyle="danger" data-on="Yes" data-off="No" class="editor-active">';
-                        }
-                        return data;
-                    },
-                    className: "dt-body-center text-center"
-                },
-                {
-                    orderable: false,
-                    targets: 0
+                    targets: [1, 2, 3, 4, 6],
+                    orderable: false
                 }
+                // {
+                //     targets: 5,
+                //     "width": "3px",
+                //     data: "status_numaric",
+                //     render: function(data, type, row) {
+                //         if (type === 'display') {
+                //             var idd = "'" + row.id + "'";
+                //             return '<input type="checkbox" id="isactive"  onchange="aChange(' + idd +
+                //                 ')" data-toggle="toggle" data-width="50" data-style="ios" data-onstyle="primary" data-offstyle="danger" data-on="Yes" data-off="No" class="editor-active">';
+                //         }
+                //         return data;
+                //     },
+                //     className: "dt-body-center text-center"
+                // },
+
             ],
             columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex'
+                    width: '5%',
+                    data: 'id',
+                    name: 'id'
                 },
                 {
                     render: function(data, type, row) {
 
+<<<<<<< HEAD
                         var man = '{{ asset('') }}resources/images/appimages/man.png';
                         var wman = 'resources/images/appimages/female.svg';
                         var image_path = '{{ asset('') }}' + row.image_path;
                         var dummy = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
+=======
+                        var man = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
+                        var wman = "'" + "{{ asset('resources/images/appimages/female.svg') }}" + "'";
+                        var image_path = '{{ asset('') }}' + row.image_path;
+>>>>>>> 0fc60adcbbad37ffe004f0a34914c9f9ff583d93
 
                         if (row.gender == 'Male') {
                             var html = '';
                             html +=
                                 '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
+<<<<<<< HEAD
                             html += '<img data-action="zoom" class="rounded-circle" src="' + image_path +
                                 '" >';
+=======
+                            html += '<img alt="userImage" src="' + image_path + '" onerror="this.src=' +
+                                man + '" >';
+>>>>>>> 0fc60adcbbad37ffe004f0a34914c9f9ff583d93
                             return html;
                         } else if (row.gender == 'Female') {
                             var html = '';
                             html +=
                                 '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
                             html += '<img data-action="zoom" class="rounded-circle" src="' + image_path +
+<<<<<<< HEAD
                                 '" >';
+=======
+                                '" onerror="this.src=' + wman + '" >';
+>>>>>>> 0fc60adcbbad37ffe004f0a34914c9f9ff583d93
                             return html;
                         } else {
                             var html = '';
@@ -132,13 +148,11 @@
 
                         var emp_code = row.emp_code;
                         var macid = row.machine_id;
-                        var gen = row.gender;
 
                         var html = '';
                         html += '<div class="d-block">';
                         html += '<div>' + emp_code + '</div>';
                         html += '<div>' + macid + '</div>';
-                        html += '<div>' + gen + '</div>';
                         html += '</div>';
 
                         return html;
@@ -155,9 +169,7 @@
                         var html = '';
                         html += '<div class="d-block">';
                         html += '<div>' + full_name + '</div>';
-                        html +=
-                            '<div class="text-nowrap" style="width: 12rem;text-transform: lowercase;overflow: hidden;">' +
-                            desig_name + '</div>';
+                        html += '<div>' + desig_name + '</div>';
                         html += '</div>';
 
                         return html;
@@ -179,8 +191,25 @@
                     }
                 },
                 {
-                    data: "status_numaric",
-                    name: "status_numaric"
+                    render: function(data, type, row) {
+
+                        var emp_type = row.emp_type;
+                        var estatus = row.estatuski;
+                        var blood = row.blood_group;
+
+                        var html = '';
+                        html += '<div class="d-block">';
+                        html += '<div>' + emp_type + '</div>';
+                        if (estatus=='Active') {
+                            html += '<div class="badge rounded-pill bg-info" style="font-size: .6rm" >' + estatus + '</div><div class="badge rounded-pill bg-success" style="font-size: .6rm" >' + blood + '</div>';
+                        } else {
+                            html += '<div class="badge rounded-pill bg-danger" style="font-size: .6rm" >' + estatus + '</div><div class="badge rounded-pill bg-success" style="font-size: .6rm" >' + blood + '</div>';
+                        }
+                        
+                        html += '</div>';
+
+                        return html;
+                    }
                 },
                 {
                     render: function(data, type, row) {
