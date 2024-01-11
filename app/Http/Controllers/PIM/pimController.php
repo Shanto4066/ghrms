@@ -620,4 +620,14 @@ class pimController extends Controller
         return response()->json([$EmpMaxCode]);
 
     }
+
+    public function pimProfileView(Request $request)
+    {
+        $emp_id = $request->emp;
+        $emp = Emp::where('id', $emp_id)->first();
+        $user_info = User::where('emp_id',$emp_id)->first();
+
+        return view('PIM.profile_view');
+
+    }
 }

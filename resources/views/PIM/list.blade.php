@@ -15,7 +15,7 @@
             <button href="javascript:;" onclick="new_button()" class="btn-hover-sm color-5 hvr-grow"><i data-feather="plus"
                     class="w-6 h-6"></i> New</button>
         </div>
-        
+
     </div>
 
     <div class="box p-5">
@@ -99,26 +99,31 @@
 
                         var man = '{{ asset('') }}resources/images/appimages/man.png';
                         var wman = 'resources/images/appimages/female.svg';
-                        var image_path = '{{ asset('') }}'+row.image_path;
+                        var image_path = '{{ asset('') }}' + row.image_path;
                         var dummy = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
 
                         if (row.gender == 'Male') {
                             var html = '';
-                            html +='<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html +='<img data-action="zoom" class="rounded-circle" src="'+image_path+'" >';
+                            html +=
+                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
+                            html += '<img data-action="zoom" class="rounded-circle" src="' + image_path +
+                                '" >';
                             return html;
-                        }else if (row.gender == 'Female') {
+                        } else if (row.gender == 'Female') {
                             var html = '';
-                            html +='<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html +='<img data-action="zoom" class="rounded-circle" src="'+image_path+'" >';
+                            html +=
+                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
+                            html += '<img data-action="zoom" class="rounded-circle" src="' + image_path +
+                                '" >';
                             return html;
-                        }else{
+                        } else {
                             var html = '';
-                            html +='<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html +='<img data-action="zoom" class="rounded-circle" src="'+MAN+'">';
+                            html +=
+                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
+                            html += '<img data-action="zoom" class="rounded-circle" src="' + MAN + '">';
                             return html;
                         }
-                        
+
 
                     }
                 },
@@ -189,6 +194,12 @@
                         html += '<a href="/pimindexNew/' + row.id +
                             '" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px">';
                         html += '<i class="ri-arrow-up-line"></i> | EDIT</a>'
+
+                        html +=
+                            '<a href="/pim-profile-view/' + row.id +
+                            '" class="btn btn-sm btn-info hvr-grow m-1" style="width: 80px;color:#fff;">';
+                        html += '<i class="fa fa-user"></i> | Profile</a>';
+
                         // html +=
                         //     '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
                         //     idd + ');">';
