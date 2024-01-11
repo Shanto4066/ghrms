@@ -3,202 +3,202 @@
 @section('subhead')
     <title>PIM User</title>
     <style>
+        .progress {
+            border-radius: 2px;
+        }
 
-.progress {
-  border-radius: 2px;
-}
+        .theme-progress-bar-dark {
+            background-color: #434E5E;
+        }
 
-.theme-progress-bar-dark {
-  background-color: #434E5E;
-}
+        .resume-wrapper {
+            padding-top: 30px;
+            padding-bottom: 60px;
+        }
 
-.resume-wrapper {
-  padding-top: 30px;
-  padding-bottom: 60px;
-}
+        .resume-wrapper-inner {
+            max-width: 1000px;
+        }
 
-.resume-wrapper-inner {
-  max-width: 1000px;
-}
+        .resume-header {
+            background: #434E5E;
+            color: rgba(255, 255, 255, 0.9);
+            height: 220px;
+        }
 
-.resume-header {
-  background: #434E5E;
-  color: rgba(255, 255, 255, 0.9);
-  height: 220px;
-}
+        .resume-header .picture {
+            width: 220px;
+        }
 
-.resume-header .picture {
-  width: 220px;
-}
+        .resume-header .name {
+            font-size: 2.25rem;
+            letter-spacing: 0.175rem;
+            font-weight: 900;
+        }
 
-.resume-header .name {
-  font-size: 2.25rem;
-  letter-spacing: 0.175rem;
-  font-weight: 900;
-}
+        .resume-header .title {
+            font-size: 1.5rem;
+        }
 
-.resume-header .title {
-  font-size: 1.5rem;
-}
+        .resume-header a {
+            color: rgba(255, 255, 255, 0.6);
+        }
 
-.resume-header a {
-  color: rgba(255, 255, 255, 0.6);
-}
+        .resume-header a:hover {
+            color: white;
+        }
 
-.resume-header a:hover {
-  color: white;
-}
+        .resume-social {
+            font-size: 0.875rem;
+        }
 
-.resume-social {
-  font-size: 0.875rem;
-}
+        .resume-social .fa-container {
+            font-size: 1rem;
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border-radius: 0.125rem;
+            background: white;
+            color: #434E5E;
+        }
 
-.resume-social .fa-container {
-  font-size: 1rem;
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  border-radius: 0.125rem;
-  background: white;
-  color: #434E5E;
-}
+        .resume-section-title {
+            font-size: 1.25rem;
+            position: relative;
+            color: #434E5E;
+        }
 
-.resume-section-title {
-  font-size: 1.25rem;
-  position: relative;
-  color: #434E5E;
-}
+        .resume-section-title:after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1.5px;
+            background: #8d9aad;
+        }
 
-.resume-section-title:after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 1.5px;
-  background: #8d9aad;
-}
+        .resume-section-content {
+            color: #58677c;
+        }
 
-.resume-section-content {
-  color: #58677c;
-}
+        .resume-timeline {
+            padding-left: 2rem;
+        }
 
-.resume-timeline {
-  padding-left: 2rem;
-}
+        .resume-timeline:before {
+            content: "";
+            display: inline-block;
+            width: 3px;
+            height: 100%;
+            background: #aab4c3;
+            left: 6px;
+            top: 4px;
+            position: absolute;
+        }
 
-.resume-timeline:before {
-  content: "";
-  display: inline-block;
-  width: 3px;
-  height: 100%;
-  background: #aab4c3;
-  left: 6px;
-  top: 4px;
-  position: absolute;
-}
+        .resume-timeline-item:before {
+            content: "";
+            display: inline-block;
+            position: absolute;
+            left: -32px;
+            top: 3px;
+            width: 15px;
+            height: 15px;
+            border: 4px solid #58677c;
+            background: white;
+            border-radius: 50%;
+        }
 
-.resume-timeline-item:before {
-  content: "";
-  display: inline-block;
-  position: absolute;
-  left: -32px;
-  top: 3px;
-  width: 15px;
-  height: 15px;
-  border: 4px solid #58677c;
-  background: white;
-  border-radius: 50%;
-}
+        .resume-progress {
+            height: 0.6rem;
+        }
 
-.resume-progress {
-  height: 0.6rem;
-}
+        .resume-company-name {
+            color: #58677c;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
 
-.resume-company-name {
-  color: #58677c;
-  font-size: 0.875rem;
-  font-weight: 500;
-}
+        .resume-position-time {
+            font-size: 0.875rem;
+            color: #aab4c3;
+        }
 
-.resume-position-time {
-  font-size: 0.875rem;
-  color: #aab4c3;
-}
+        .resume-position-title {
+            font-size: 1.125rem;
+            color: #434E5E;
+        }
 
-.resume-position-title {
-  font-size: 1.125rem;
-  color: #434E5E;
-}
+        .resume-timeline-item-desc-heading {
+            font-size: 1rem;
+        }
 
-.resume-timeline-item-desc-heading {
-  font-size: 1rem;
-}
+        .resume-skills-cat {
+            font-size: 1rem;
+            color: #434E5E;
+        }
 
-.resume-skills-cat {
-  font-size: 1rem;
-  color: #434E5E;
-}
+        .resume-skill-name {
+            font-size: 0.8125rem;
+            color: #434E5E;
+        }
 
-.resume-skill-name {
-  font-size: 0.8125rem;
-  color: #434E5E;
-}
+        .badge-light {
+            color: #58677c;
+            background: #F7F8FA;
+        }
 
-.badge-light {
-  color: #58677c;
-  background: #F7F8FA;
-}
+        .resume-degree {
+            color: #434E5E;
+        }
 
-.resume-degree {
-  color: #434E5E;
-}
+        .resume-degree-org {
+            font-size: 0.875rem;
+        }
 
-.resume-degree-org {
-  font-size: 0.875rem;
-}
+        .resume-degree-time {
+            color: #aab4c3;
+            font-size: 0.875rem;
+        }
 
-.resume-degree-time {
-  color: #aab4c3;
-  font-size: 0.875rem;
-}
+        .resume-award-icon {
+            left: 0;
+            top: 4px;
+            color: #aab4c3;
+        }
 
-.resume-award-icon {
-  left: 0;
-  top: 4px;
-  color: #aab4c3;
-}
+        .resume-award-name {
+            font-weight: bold;
+            color: #434E5E;
+        }
 
-.resume-award-name {
-  font-weight: bold;
-  color: #434E5E;
-}
+        .resume-award-desc {
+            font-size: 0.875rem;
+        }
 
-.resume-award-desc {
-  font-size: 0.875rem;
-}
+        .resume-lang-name {
+            color: #434E5E;
+        }
 
-.resume-lang-name {
-  color: #434E5E;
-}
+        .footer .fa-heart {
+            color: #fb866a;
+        }
 
-.footer .fa-heart {
-  color: #fb866a;
-}
+        @media (max-width: 767.98px) {
+            .resume-wrapper {
+                padding-top: 0;
+            }
 
-@media (max-width: 767.98px) {
-  .resume-wrapper {
-    padding-top: 0;
-  }
-  .resume-header {
-    height: auto;
-  }
-  .resume-header .picture {
-    width: 120px;
-    border-radius: 4px;
-  }
-}
+            .resume-header {
+                height: auto;
+            }
 
+            .resume-header .picture {
+                width: 120px;
+                border-radius: 4px;
+            }
+        }
     </style>
 @endsection
 
@@ -215,19 +215,17 @@
                 <header class="resume-header pt-4 pt-md-0">
                     <div class="row">
                         <div class="col-block col-md-auto resume-picture-holder text-center text-md-start">
-                            <img class="picture" src="assets/images/profile.jpg" alt="">
+                            <img class="picture" src="{{ asset('/public'.$emp->image_path) }}" alt="">
                         </div><!--//col-->
                         <div class="col">
                             <div class="row p-4 justify-content-center justify-content-md-between">
                                 <div class="primary-info col-auto">
-                                    <h1 class="name mt-0 mb-1 text-white text-uppercase text-uppercase">Steve Doe</h1>
-                                    <div class="title mb-3">Full Stack Developer</div>
+                                    <h1 class="name mt-0 mb-1 text-white text-uppercase text-uppercase">{{ $emp->full_name }}</h1>
+                                    <div class="title mb-3">{{ $emp->designation->desig_name ?? '' }}</div>
                                     <ul class="list-unstyled">
-                                        <li class="mb-2"><a class="text-link" href="#"><i
-                                                    class="far fa-envelope fa-fw me-2"
-                                                    data-fa-transform="grow-3"></i>Steve.Doe@website.com</a></li>
+                                        <li class="mb-2"><a class="text-link" href="#"><i class="far fa-envelope fa-fw me-2" data-fa-transform="grow-3"></i>{{ $emp->user->email ?? '' }}</a></li>
                                         <li><a class="text-link" href="#"><i class="fas fa-mobile-alt fa-fw me-2"
-                                                    data-fa-transform="grow-6"></i>0123 456 78900</a></li>
+                                                    data-fa-transform="grow-6"></i>{{ $emp_contact->office_mobile }}</a></li>
                                     </ul>
                                 </div><!--//primary-info-->
                                 <div class="secondary-info col-auto mt-2">
@@ -405,7 +403,8 @@
                                             <div class="resume-timeline-item-header mb-2">
                                                 <div class="d-flex flex-column flex-md-row">
                                                     <h3 class="resume-position-title font-weight-bold mb-1">Web Developer
-                                                        <small class="text-muted">(Intern)</small></h3>
+                                                        <small class="text-muted">(Intern)</small>
+                                                    </h3>
                                                     <div class="resume-company-name ms-auto">Amazon</div>
                                                 </div><!--//row-->
                                                 <div class="resume-position-time">2014 - 2015</div>
@@ -603,7 +602,8 @@
                                 <div class="resume-section-content">
                                     <ul class="list-unstyled resume-lang-list">
                                         <li class="mb-2"><span class="resume-lang-name font-weight-bold">English</span>
-                                            <small class="text-muted font-weight-normal">(Native)</small></li>
+                                            <small class="text-muted font-weight-normal">(Native)</small>
+                                        </li>
                                         <li class="mb-2 align-middle"><span
                                                 class="resume-lang-name font-weight-bold">French</span> <small
                                                 class="text-muted font-weight-normal">(Professional)</small></li>
