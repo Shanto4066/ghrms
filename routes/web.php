@@ -258,8 +258,10 @@ Route::group(['middleware' => ['auth']], function () {
 
     // leave_entitlement
     Route::get('/leave-entitlement', [LeaveEntitlementController::class, 'index'])->name('leave_entitlement');
+    Route::get('/leave-entitlement2', [LeaveEntitlementController::class, 'index2'])->name('leave_entitlement2');
     Route::get('/get-leave-entitlement-data', [LeaveEntitlementController::class, 'getLeaveEntitlement'])->name('get-leave-entitlement-data');
     Route::get('/create-new-entitlement', [LeaveEntitlementController::class, 'create'])->name('create.entitlement');
+    Route::get('/create-new-entitlement2', [LeaveEntitlementController::class, 'create2'])->name('create.entitlement2');
     Route::post('/store-leave-entitlement', [LeaveEntitlementController::class, 'store'])->name('store.leave-entitlement');
     Route::post('/store-company-leave-entitlement', [LeaveEntitlementController::class, 'companayEntitlementStore'])->name('store.companay-leave-entitlement');
     Route::get('/employee-entitlement-details/{emp_id}/{leave_type}/{policy_type}/{prodata_type}/{leave_period?}', [LeaveEntitlementController::class, 'employeeDetails'])->name('leave-entitlement.empDetails');
