@@ -593,7 +593,7 @@ class pimController extends Controller
         if ($request->ajax()) {
 
             $data = DB::table('v_emp_info')
-                ->selectRaw('id,machine_id,emp_code,full_name,desig_name,depart_name,company,Status,if(status="Active",1,0) status_numaric,image_path,gender')
+                ->selectRaw('id,machine_id,emp_code,full_name,desig_name,depart_name,company,Status,if(status="Active",1,0) status_numaric,image_path,gender,emp_type')
                 ->get();
 
             return DataTables::of($data)
