@@ -107,14 +107,14 @@ class SideMenu
                         ],
                         'title' => 'Designation',
                     ],
-                    // 'grade' => [
-                    //     'icon' => 'airplay',
-                    //     'route_name' => 'employee-grade-list',
-                    //     'params' => [
-                    //         'layout' => 'side-menu',
-                    //     ],
-                    //     'title' => 'Payroll Grade',
-                    // ],
+                    'ChangePass' => [
+                        'icon' => 'ri-key-2-line',
+                        'route_name' => 'pim_cp_index',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'Change Password',
+                    ],
                     'holidays' => [
                         'icon' => 'airplay',
                         'route_name' => 'go_holidays',
