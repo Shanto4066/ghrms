@@ -232,7 +232,8 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('/pim-reference-store', [pimController::class, 'referenceStore'])->name('pim-reference-store');
     Route::post('/pim-contact-store', [pimController::class, 'contactStore'])->name('pim-contact-store');
     Route::post('/pim-health-store', [pimController::class, 'healthStore'])->name('pim-health-store');
-    Route::post('/cp_index', [pimController::class, 'cp_index'])->name('pim_cp_index');
+    Route::get('/cp_index', [pimController::class, 'cp_index'])->name('pim_cp_index');
+    Route::post('/change_pass', [pimController::class, 'change_pass'])->name('change_pass');
 
     // weekend Management
     Route::get('/weekend-list', [WeekendController::class, 'index'])->name('weekend.index');
