@@ -47,8 +47,6 @@ class pimController extends Controller
 
     public function index()
     {
-        // $ip = public_path('');
-        // dd($ip);
         return view('PIM.list');
     }
     public function cp_index()
@@ -630,8 +628,16 @@ class pimController extends Controller
     {
         $emp_id = $request->emp;
         $emp = Emp::where('id', $emp_id)->first();
-        $user_info = User::where('emp_id', $emp_id)->first();
+        $user_info = User::where('emp_id',$emp_id)->first();
+        $emp = Emp::where('id', $request->emp)->first();
+        $emp_edus = emp_education::where('emp_mid', $request->emp)->get();
+        $emp_trainings = emp_training::where('emp_mid', $request->emp)->get();
+        $emp_languages = emp_language::where('emp_mid', $request->emp)->get();
+        $emp_employments = emp_employment::where('emp_mid', $request->emp)->get();
+        $emp_references = emp_reference::where('emp_mid', $request->emp)->get();
+        $emp_contact = emp_contact::where('emp_mid', $request->emp)->first();
+        $emp_health = emp_health::where('emp_mid', $request->emp)->first();
 
-        return view('PIM.profile_view');
+        return view('PIM.profile_view',compact('user_info','emp','emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health'));
     }
 }
