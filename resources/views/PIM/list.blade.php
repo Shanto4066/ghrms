@@ -57,7 +57,7 @@
             processing: false,
             serverSide: false,
             autoWidth: false,
-            // stateSave: true,
+            stateSave: true,
             responsive: true,
             pagingType: "full_numbers",
             // rowCallback: function(row, data) {
