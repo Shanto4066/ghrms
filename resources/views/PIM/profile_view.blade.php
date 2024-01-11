@@ -225,7 +225,7 @@
                                     <ul class="list-unstyled">
                                         <li class="mb-2"><a class="text-link" href="#"><i class="far fa-envelope fa-fw me-2" data-fa-transform="grow-3"></i>{{ $emp->user->email ?? '' }}</a></li>
                                         <li><a class="text-link" href="#"><i class="fas fa-mobile-alt fa-fw me-2"
-                                                    data-fa-transform="grow-6"></i>{{ $emp_contact->office_mobile }}</a></li>
+                                                    data-fa-transform="grow-6"></i>{{ $emp_contact->office_mobile ?? '' }}</a></li>
                                     </ul>
                                 </div><!--//primary-info-->
                                 {{-- <div class="secondary-info col-auto mt-2">
@@ -275,11 +275,11 @@
                                             <li class="mb-2 ps-4 position-relative">
                                                 <i class="resume-award-icon fas fa-trophy position-absolute" data-fa-transform="shrink-2"></i>
                                                 <div class="resume-award-name" style="padding-left: 3px">
-                                                    {{ $training->traning_name }}
+                                                    {{ $training->traning_name ?? ''}}
                                                 </div>
 
                                                 <div class="resume-award-desc" style="padding-left: 3px">
-                                                    <b>{{ $training->institute_name }}</b>
+                                                    <b>{{ $training->institute_name ?? ''}}</b>
                                                     <br>
                                                     {{
                                                 date('d/m/Y',strtotime($training->start_date)) }} to {{ date('d/m/Y',strtotime($training->end_date)) }}</div>
@@ -293,8 +293,8 @@
                                 <div class="resume-section-content">
                                     <ul class="list-unstyled resume-lang-list">
                                         @foreach ($emp_languages as $lang)
-                                        <li class="mb-2"><span class="resume-lang-name font-weight-bold">{{ $lang->language_name }}</span>
-                                            <small class="text-muted font-weight-normal">({{ $lang->proficiency }})</small>
+                                        <li class="mb-2"><span class="resume-lang-name font-weight-bold">{{ $lang->language_name ?? ''}}</span>
+                                            <small class="text-muted font-weight-normal">({{ $lang->proficiency ?? ''}})</small>
                                         </li>
                                         @endforeach
                                     </ul>
@@ -308,10 +308,10 @@
 
                                         <li class="mb-2">
 
-                                            <div class="resume-degree font-weight-bold"><i class="fa fa-user" data-fa-transform="shrink-2"></i> {{ $referee->reference_name}} </div>
-                                            <div class="resume-degree-org" style="padding-left: 15px;">{{ $referee->designation }}</div>
-                                            <div class="resume-degree-org" style="padding-left: 15px;">{{ $referee->organization_name }}</div>
-                                            <div class="resume-degree-org" style="padding-left: 15px;">{{ $referee->phone }}</div>
+                                            <div class="resume-degree font-weight-bold"><i class="fa fa-user" data-fa-transform="shrink-2"></i> {{ $referee->reference_name ?? ''}} </div>
+                                            <div class="resume-degree-org" style="padding-left: 15px;">{{ $referee->designation ?? ''}}</div>
+                                            <div class="resume-degree-org" style="padding-left: 15px;">{{ $referee->organization_name ?? ''}}</div>
+                                            <div class="resume-degree-org" style="padding-left: 15px;">{{ $referee->phone ?? ''}}</div>
                                         </li>
                                         @endforeach
                                     </ul>
