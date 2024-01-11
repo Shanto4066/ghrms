@@ -4405,24 +4405,24 @@
 
         function FromsCheck() {
             var btn = document.getElementById('gnr_form');
-            btn.disabled = true;
             var x = ['company_id', 'company_type', 'country', 'dob', 'emp_code', 'f_name', 'full_name', 'gender',
-                'machine_id', 'marital_status', 'shift_id', 'role_id'
-            ];
-            if (EmptyValueFocus(x)) {
-                save();
+            'machine_id', 'marital_status', 'shift_id', 'role_id'
+        ];
+        if (EmptyValueFocus(x)) {
+            // btn.disabled = true;
+            save();
             }
 
         }
 
         function serviceFormCheck() {
             var btn = document.getElementById('serv_form');
-            btn.disabled = true;
             var y = ['designation', 'department', 'employee_type', 'joining_date', 'line_man', 'hobu',
-                'office_location'
-            ];
+            'office_location'
+        ];
 
-            if (EmptyValueFocus(y)) {
+        if (EmptyValueFocus(y)) {
+                // btn.disabled = true;
                 serviceSave();
             }
         }
@@ -4475,10 +4475,10 @@
         function contactFormCheck() {
 
             var btn = document.getElementById('cnt_form');
-            btn.disabled = true;
             const x = ['office_mobile', 'office_email', 'personal_mobile', 'contact_person_name'];
 
             if (EmptyValueFocus(x)) {
+                // btn.disabled = true;
                 contactSave();
             }
         }
@@ -4486,11 +4486,11 @@
         function healthFormCheck() {
 
             var btn = document.getElementById('health_forms');
-            btn.disabled = true;
             const x = ['feet', 'inchi', 'cm'];
 
 
             if (EmptyValueFocus(x)) {
+                // btn.disabled = true;
                 healthSave();
             }
         }
