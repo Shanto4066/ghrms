@@ -226,8 +226,8 @@
 
                 <div class="card shadow-lg rounded-3 h-100">
                     <div class="card-header">
-                        <div class="card-title text-center w3-text-blue-grey text-uppercase">
-                            Attends
+                        <div class="card-title w3-text-blue-grey text-uppercase">
+                            Attend
                         </div>
                     </div>
                     <div class="card-body p-1">
@@ -262,6 +262,7 @@
 
 @section('script')
     <script>
+
         let pieRes = @json($pieRes);
         var obj = jQuery.parseJSON(pieRes);
 
