@@ -23,7 +23,8 @@
         .resume-header {
             background: #434E5E;
             color: rgba(255, 255, 255, 0.9);
-            height: 220px;
+            /* height: 220px; */
+            height: 271px;
         }
 
         .resume-header .picture {
@@ -38,6 +39,9 @@
 
         .resume-header .title {
             font-size: 1.5rem;
+        }
+        .resume-header .title-department {
+            font-size: .9rem;
         }
 
         .resume-header a {
@@ -215,17 +219,18 @@
                 <header class="resume-header pt-4 pt-md-0">
                     <div class="row">
                         <div class="col-block col-md-auto resume-picture-holder text-center text-md-start">
-                            <img class="picture" src="{{ asset('/public'.$emp->image_path) }}" alt="">
+                            <img class="picture" src="{{ asset('/public/'.$emp->image_path) }}" alt="">
                         </div><!--//col-->
                         <div class="col">
                             <div class="row p-4 justify-content-center justify-content-md-between">
                                 <div class="primary-info col-auto">
                                     <h1 class="name mt-0 mb-1 text-white text-uppercase text-uppercase">{{ $emp->full_name }}</h1>
                                     <div class="title mb-3">{{ $emp->designation->desig_name ?? '' }}</div>
+                                    <div class="title-department mb-3">{{ $emp->department->depart_name ?? '' }}</div>
                                     <ul class="list-unstyled">
                                         <li class="mb-2"><a class="text-link" href="#"><i class="far fa-envelope fa-fw me-2" data-fa-transform="grow-3"></i>{{ $emp->user->email ?? '' }}</a></li>
                                         <li><a class="text-link" href="#"><i class="fas fa-mobile-alt fa-fw me-2"
-                                                    data-fa-transform="grow-6"></i>{{ $emp_contact->office_mobile }}</a></li>
+                                                    data-fa-transform="grow-6"></i>{{ $emp_contact->office_mobile ?? '' }}</a></li>
                                     </ul>
                                 </div><!--//primary-info-->
                                 {{-- <div class="secondary-info col-auto mt-2">
@@ -275,11 +280,11 @@
                                             <li class="mb-2 ps-4 position-relative">
                                                 <i class="resume-award-icon fas fa-trophy position-absolute" data-fa-transform="shrink-2"></i>
                                                 <div class="resume-award-name" style="padding-left: 3px">
-                                                    {{ $training->traning_name }}
+                                                    {{ $training->traning_name ?? ''}}
                                                 </div>
 
                                                 <div class="resume-award-desc" style="padding-left: 3px">
-                                                    <b>{{ $training->institute_name }}</b>
+                                                    <b>{{ $training->institute_name ?? ''}}</b>
                                                     <br>
                                                     {{
                                                 date('d/m/Y',strtotime($training->start_date)) }} to {{ date('d/m/Y',strtotime($training->end_date)) }}</div>
@@ -293,20 +298,27 @@
                                 <div class="resume-section-content">
                                     <ul class="list-unstyled resume-lang-list">
                                         @foreach ($emp_languages as $lang)
-                                        <li class="mb-2"><span class="resume-lang-name font-weight-bold">{{ $lang->language_name }}</span>
-                                            <small class="text-muted font-weight-normal">({{ $lang->proficiency }})</small>
+                                        <li class="mb-2"><span class="resume-lang-name font-weight-bold">{{ $lang->language_name ?? ''}}</span>
+                                            <small class="text-muted font-weight-normal">({{ $lang->proficiency ?? ''}})</small>
                                         </li>
                                         @endforeach
                                     </ul>
                                 </div>
                             </section><!--//language-section-->
                             <section class="resume-section interests-section mb-5">
-                                <h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Interests</h2>
+                                <h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Referee</h2>
                                 <div class="resume-section-content">
                                     <ul class="list-unstyled">
-                                        <li class="mb-1">Climbing</li>
-                                        <li class="mb-1">Snowboarding</li>
-                                        <li class="mb-1">Cooking</li>
+                                        @foreach ($emp_references as $referee)
+
+                                        <li class="mb-2">
+
+                                            <div class="resume-degree font-weight-bold"><i class="fa fa-user" data-fa-transform="shrink-2"></i> {{ $referee->reference_name ?? ''}} </div>
+                                            <div class="resume-degree-org" style="padding-left: 15px;">{{ $referee->designation ?? ''}}</div>
+                                            <div class="resume-degree-org" style="padding-left: 15px;">{{ $referee->organization_name ?? ''}}</div>
+                                            <div class="resume-degree-org" style="padding-left: 15px;">{{ $referee->phone ?? ''}}</div>
+                                        </li>
+                                        @endforeach
                                     </ul>
                                 </div>
                             </section><!--//interests-section-->
@@ -316,7 +328,7 @@
                             <section class="resume-section experience-section mb-5">
                                 <h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Basic Information
                                 </h2>
-                                <div class="resume-section-content">
+                                {{-- <div class="resume-section-content">
                                     <div class="resume-timeline position-relative">
                                         <article class="resume-timeline-item position-relative pb-5">
 
@@ -484,7 +496,7 @@
 
 
 
-                                </div>
+                                </div> --}}
                             </section><!--//experience-section-->
                         </div>
                     </div><!--//row-->

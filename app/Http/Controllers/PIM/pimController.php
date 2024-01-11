@@ -65,7 +65,7 @@ class pimController extends Controller
         );
 
             return response()->json(['messege' => 'Password Change Successfully', 'types' => 's']);
-        
+
     }
 
     public function store(Request $request)
@@ -99,7 +99,7 @@ class pimController extends Controller
 
                 $image_path = public_path('public/resources/images/userimages/');
                 if (!File::exists($image_path)) {
-                    File::makeDirectory($image_path);
+                    File::makeDirectory($image_path,0777,true);
                 }
 
                 $request_image->move($image_path, $image_name);
@@ -219,7 +219,7 @@ class pimController extends Controller
 
                 $image_path = public_path('public/resources/images/userimages/');
                 if (!File::exists($image_path)) {
-                    File::makeDirectory($image_path);
+                    File::makeDirectory($image_path,0777,true);
                 }
 
                 $request_image->move($image_path, $image_name);
@@ -309,7 +309,7 @@ class pimController extends Controller
                 $image_path = public_path('public/resources/files/certificates/');
 
                 if (!File::exists($image_path)) {
-                    File::makeDirectory($image_path);
+                    File::makeDirectory($image_path,0777,true);
                 }
 
                 $request->merge([
@@ -336,7 +336,7 @@ class pimController extends Controller
                 $image_path = public_path('public/resources/files/certificates/');
 
                 if (!File::exists($image_path)) {
-                    File::makeDirectory($image_path);
+                    File::makeDirectory($image_path,0777,true);
                 }
 
                 $request->merge([
@@ -370,7 +370,7 @@ class pimController extends Controller
 
                 $image_path = public_path('public/resources/files/training_certificates/');
                 if (!File::exists($image_path)) {
-                    File::makeDirectory($image_path);
+                    File::makeDirectory($image_path,0777,true);
                 }
 
                 $request_image->move($image_path, $image_name);
@@ -389,7 +389,7 @@ class pimController extends Controller
 
                 $image_path = public_path('public/resources/files/training_certificates/');
                 if (!File::exists($image_path)) {
-                    File::makeDirectory($image_path);
+                    File::makeDirectory($image_path,0777,true);
                 }
 
                 $request_image->move($image_path, $image_name);
