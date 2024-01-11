@@ -49,6 +49,12 @@ class pimController extends Controller
     {
         return view('PIM.list');
     }
+    public function cp_index()
+    {
+        // $ip = public_path('');
+        // dd($ip);
+        return view('PIM.cp');
+    }
 
     public function store(Request $request)
     {
