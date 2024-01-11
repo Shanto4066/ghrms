@@ -25,6 +25,7 @@ use App\Http\Controllers\Leave\LeaveTypeController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PIM\pimController;
 use App\Http\Controllers\Attendance\AttendanceController;
+use App\Http\Controllers\Attendance\AttendanceDashboardController;
 use App\Http\Controllers\Attendance\TeamAttendanceController;
 use App\Http\Controllers\Attendance\LateAttendanceApplicationController;
 use App\Http\Controllers\Attendance\LateAttendanceApplicationApproveController;
@@ -142,7 +143,12 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('/destroy-payroll-policy',[PayrollMasterController::class,'destroy'])->name('destroy-payroll-policy');
     Route::get('/payroll-policy-details/{id}',[PayrollMasterController::class,'show'])->name('payroll.details');
 
-    // attendance
+    //attendance dashboard
+    Route::get('/attendance-dashboard', [AttendanceDashboardController::class, 'index'])->name('attendance.dashboard');
+
+    Route::get('/get-dashboard-attendance', [AttendanceDashboardController::class, 'getDashBoardAttendance'])->name('attendance.get-dashboard-attendance');
+
+    // my attendance
     Route::get('/my-attendance', [AttendanceController::class, 'index'])->name('attendance.my-attendance');
     Route::get('/get-my-own-attendance', [AttendanceController::class, 'getMyAttendanceList'])->name('attendance.get-my-own-attendance');
 

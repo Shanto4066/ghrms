@@ -788,7 +788,7 @@
         });
         setTimeout(function() {
             attendance_flter(sd, ed, status)
-        }, 3000);
+        }, 1000);
 
 
         $('.daterangea-picker-multi-date').daterangepicker({
