@@ -180,6 +180,7 @@
 
                         var emp_type = row.emp_type;
                         var estatus = row.estatuski;
+                        var blood = row.blood_group;
 
                         var html = '';
                         html += '<div class="d-block">';
@@ -187,7 +188,7 @@
                         if (estatus=='Active') {
                             html += '<div class="badge rounded-pill bg-info" style="font-size: .6rm" >' + estatus + '</div>';
                         } else {
-                            html += '<div class="badge rounded-pill bg-danger" style="font-size: .6rm" >' + estatus + '</div>';
+                            html += '<div class="badge rounded-pill bg-danger" style="font-size: .6rm" >' + estatus + '</div><div class="badge rounded-pill bg-success" style="font-size: .6rm" >' + blood + '</div>';
                         }
                         
                         html += '</div>';
