@@ -301,12 +301,19 @@
                                 </div>
                             </section><!--//language-section-->
                             <section class="resume-section interests-section mb-5">
-                                <h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Interests</h2>
+                                <h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Referee</h2>
                                 <div class="resume-section-content">
                                     <ul class="list-unstyled">
-                                        <li class="mb-1">Climbing</li>
-                                        <li class="mb-1">Snowboarding</li>
-                                        <li class="mb-1">Cooking</li>
+                                        @foreach ($emp_references as $referee)
+
+                                        <li class="mb-2">
+
+                                            <div class="resume-degree font-weight-bold"><i class="fa fa-user" data-fa-transform="shrink-2"></i> {{ $referee->reference_name}} </div>
+                                            <div class="resume-degree-org" style="padding-left: 15px;">{{ $referee->designation }}</div>
+                                            <div class="resume-degree-org" style="padding-left: 15px;">{{ $referee->organization_name }}</div>
+                                            <div class="resume-degree-org" style="padding-left: 15px;">{{ $referee->phone }}</div>
+                                        </li>
+                                        @endforeach
                                     </ul>
                                 </div>
                             </section><!--//interests-section-->
