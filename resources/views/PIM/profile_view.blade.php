@@ -323,7 +323,7 @@
                             <section class="resume-section experience-section mb-5">
                                 <h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Basic Information
                                 </h2>
-                                <div class="resume-section-content">
+                                {{-- <div class="resume-section-content">
                                     <div class="resume-timeline position-relative">
                                         <article class="resume-timeline-item position-relative pb-5">
 
@@ -491,7 +491,7 @@
 
 
 
-                                </div>
+                                </div> --}}
                             </section><!--//experience-section-->
                         </div>
                     </div><!--//row-->
