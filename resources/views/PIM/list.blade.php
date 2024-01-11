@@ -15,6 +15,7 @@
             <button href="javascript:;" onclick="new_button()" class="btn-hover-sm color-5 hvr-grow"><i data-feather="plus"
                     class="w-6 h-6"></i> New</button>
         </div>
+        
     </div>
 
     <div class="box p-5">
@@ -85,10 +86,6 @@
                     className: "dt-body-center text-center"
                 },
                 {
-                    targets: [4, 5],
-                    className: 'text-lowercase'
-                },
-                {
                     orderable: false,
                     targets: 0
                 }
@@ -99,29 +96,30 @@
                 },
                 {
                     render: function(data, type, row) {
-                        if (row.image_path) {
 
-                            var image_path = row.image_path.substring(1, 255);
-                            var dummy = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
-                            var html = '';
-                            html +=
-                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html +=
-                                '<img data-action="zoom" class="rounded-circle" src="{{ asset('') }}' +
-                                '/public/' +
-                                image_path +
-                                '" onerror="this.src=' + dummy + '">';
-                        } else {
+                        var man = '{{ asset('') }}resources/images/appimages/man.png';
+                        var wman = 'resources/images/appimages/female.svg';
+                        var image_path = '{{ asset('') }}'+row.image_path;
+                        var dummy = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
 
+                        if (row.gender == 'Male') {
                             var html = '';
-                            html +=
-                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html +=
-                                '<img data-action="zoom" class="rounded-circle" src="{{ asset('resources/images/appimages/man.png') }}"';
+                            html +='<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
+                            html +='<img data-action="zoom" class="rounded-circle" src="'+image_path+'" >';
+                            return html;
+                        }else if (row.gender == 'Female') {
+                            var html = '';
+                            html +='<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
+                            html +='<img data-action="zoom" class="rounded-circle" src="'+image_path+'" >';
+                            return html;
+                        }else{
+                            var html = '';
+                            html +='<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
+                            html +='<img data-action="zoom" class="rounded-circle" src="'+MAN+'">';
+                            return html;
                         }
+                        
 
-                        html += '</div>';
-                        return html;
                     }
                 },
                 {
@@ -129,12 +127,13 @@
 
                         var emp_code = row.emp_code;
                         var macid = row.machine_id;
-                        var emp_code = row.emp_code;
+                        var gen = row.gender;
 
                         var html = '';
                         html += '<div class="d-block">';
                         html += '<div>' + emp_code + '</div>';
                         html += '<div>' + macid + '</div>';
+                        html += '<div>' + gen + '</div>';
                         html += '</div>';
 
                         return html;
