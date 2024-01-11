@@ -100,17 +100,22 @@
                         var man = '{{ asset('') }}resources/images/appimages/man.png';
                         var wman = 'resources/images/appimages/female.svg';
                         var image_path = '{{ asset('') }}'+row.image_path;
+                        var dummy = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
 
                         if (row.gender == 'Male') {
+                            var html = '';
+                            html +='<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
+                            html +='<img data-action="zoom" class="rounded-circle" src="'+image_path+'" onerror="this.src={{ asset("resources/images/appimages/man.png") }}">';
+                            return html;
+                        }else if (row.gender == 'Female') {
                             var html = '';
                             html +='<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
                             html +='<img data-action="zoom" class="rounded-circle" src="'+image_path+'" onerror="{{ asset("resources/images/appimages/man.png") }}">';
                             return html;
                         }else{
                             var html = '';
-                            html += '<div class="d-block">';
-                            html += '<div>FwMale</div>';
-                            html += '</div>';
+                            html +='<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
+                            html +='<img data-action="zoom" class="rounded-circle" src="'+MAN+'">';
                             return html;
                         }
                         
