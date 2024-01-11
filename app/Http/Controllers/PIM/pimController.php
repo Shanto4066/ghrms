@@ -38,11 +38,11 @@ class pimController extends Controller
         $emp_references = emp_reference::where('emp_mid', $request->emp)->get();
         $emp_contact = emp_contact::where('emp_mid', $request->emp)->first();
         $emp_health = emp_health::where('emp_mid', $request->emp)->first();
-        $roles = Role::where('status',1)->get();
+        $roles = Role::where('status', 1)->get();
 
-        $user_info = User::where('emp_id',$request->emp)->first();
+        $user_info = User::where('emp_id', $request->emp)->first();
 
-        return view('PIM.index', compact('emp_types', 'user_info','roles','emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health'));
+        return view('PIM.index', compact('emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health'));
     }
 
     public function index()
@@ -56,6 +56,18 @@ class pimController extends Controller
         // $ip = public_path('');
         // dd($ip);
         return view('PIM.cp');
+    }
+
+    public function change_pass(Request $request)
+    {
+        User::where('emp_id', $request->emp_id)->update(
+            [
+                'password' => Hash::make($request->pass),
+            ]
+        );
+
+            return response()->json(['messege' => 'Password Change Successfully', 'types' => 's']);
+        
     }
 
     public function store(Request $request)
@@ -124,30 +136,31 @@ class pimController extends Controller
                         'permanent_address' => $request->permanent_address,
                         'image_path' => 'public/resources/images/userimages/' . $image_name,
 
-                    ]);
+                    ]
+                );
 
-                    $data = Emp::where('id', $rowId)->first();
-                    if($data){
-                        // dd($request->emp_code);
-                        $new_user = User::where('emp_id',$rowId)->first();
-                        $new_user->role_id = $request->role_id;
-                        $new_user->emp_id = $rowId;
-                        $new_user->staff_id = $request->emp_code;
-                        $new_user->name = $request->full_name;
-                        $new_user->email = $new_user->email;
-                        $new_user->photo = $data->image_path;
-                        // $new_user->password = Hash::make("12345678");
-                        $new_user->active = 1;
-                        $new_user->user_type = 'internal';
-                        $new_user->personal_mobile = $new_user->personal_mobile ?? null;
-                        $new_user->official_mobile = $new_user->official_mobile ?? null;
-                        $new_user->save();
-                    }
+                $data = Emp::where('id', $rowId)->first();
+                if ($data) {
+                    // dd($request->emp_code);
+                    $new_user = User::where('emp_id', $rowId)->first();
+                    $new_user->role_id = $request->role_id;
+                    $new_user->emp_id = $rowId;
+                    $new_user->staff_id = $request->emp_code;
+                    $new_user->name = $request->full_name;
+                    $new_user->email = $new_user->email;
+                    $new_user->photo = $data->image_path;
+                    // $new_user->password = Hash::make("12345678");
+                    $new_user->active = 1;
+                    $new_user->user_type = 'internal';
+                    $new_user->personal_mobile = $new_user->personal_mobile ?? null;
+                    $new_user->official_mobile = $new_user->official_mobile ?? null;
+                    $new_user->save();
+                }
 
                 return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $rowId]);
             } else {
 
-                 Emp::where('id', $rowId)->update(
+                Emp::where('id', $rowId)->update(
                     [
                         'f_name' => $request->f_name,
                         'm_name' => $request->m_name,
@@ -176,27 +189,28 @@ class pimController extends Controller
                         'permanent_address' => $request->permanent_address,
                         'shift_id' => $request->shift_id,
                         // 'image_path' => '/resources/images/userimages/'.$image_name,
-                    ]);
+                    ]
+                );
 
-                    $data = Emp::where('id', $rowId)->first();
+                $data = Emp::where('id', $rowId)->first();
 
-                    if($data){
-                        $new_user = User::where('emp_id',$rowId)->first();
-                        // dd($new_user);
+                if ($data) {
+                    $new_user = User::where('emp_id', $rowId)->first();
+                    // dd($new_user);
 
-                        $new_user->role_id = $request->role_id;
-                        $new_user->emp_id = $rowId;
-                        $new_user->staff_id = $request->emp_code;
-                        $new_user->name = $data->full_name;
-                        $new_user->email = $new_user->email;
-                        // $new_user->photo = $data->image_path;
-                        // $new_user->password = Hash::make("12345678");
-                        $new_user->active = 1;
-                        $new_user->user_type = 'internal';
-                        $new_user->personal_mobile = $new_user->personal_mobile ?? null;
-                        $new_user->official_mobile = $new_user->official_mobile ?? null;
-                        $new_user->save();
-                    }
+                    $new_user->role_id = $request->role_id;
+                    $new_user->emp_id = $rowId;
+                    $new_user->staff_id = $request->emp_code;
+                    $new_user->name = $data->full_name;
+                    $new_user->email = $new_user->email;
+                    // $new_user->photo = $data->image_path;
+                    // $new_user->password = Hash::make("12345678");
+                    $new_user->active = 1;
+                    $new_user->user_type = 'internal';
+                    $new_user->personal_mobile = $new_user->personal_mobile ?? null;
+                    $new_user->official_mobile = $new_user->official_mobile ?? null;
+                    $new_user->save();
+                }
                 return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $rowId]);
             }
         } else {
@@ -214,7 +228,7 @@ class pimController extends Controller
                 $request->merge(['image_path' => 'public/resources/images/userimages/' . $image_name, 'pass' => Hash::make($request->pass)]);
                 $data = Emp::create($request->all());
                 // dd($data);
-                if($data){
+                if ($data) {
 
                     $new_user = new User;
                     $new_user->role_id = $request->role_id;
@@ -232,12 +246,11 @@ class pimController extends Controller
                 }
 
                 return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'emp_table_id' => $data->id]);
-
             } else {
                 $request->merge(['pass' => Hash::make($request->pass)]);
                 $request->merge(['image_path' => 'public/resources/images/userimages/abir.png']);
                 $data = Emp::create($request->all());
-                if($data){
+                if ($data) {
 
                     $new_user = new User;
                     $new_user->role_id = $request->role_id;
@@ -281,7 +294,6 @@ class pimController extends Controller
         $emps->save();
 
         return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $rowId]);
-
     }
 
     public function educationStore(Request $request)
@@ -337,7 +349,6 @@ class pimController extends Controller
                 $request_image->move($image_path, $image_name);
 
                 emp_education::create($request->all());
-
             } else {
 
                 emp_education::create($request->all());
@@ -345,7 +356,6 @@ class pimController extends Controller
 
             return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'emp_table_id' => $data->id]);
         }
-
     }
 
     public function trainingStore(Request $request)
@@ -368,7 +378,6 @@ class pimController extends Controller
                 $request_image->move($image_path, $image_name);
                 $request->merge(['certificates' => 'public/resources/files/training_certificates/' . $image_name]);
                 emp_training::where('id', $request->id)->update($request->except('_token', 'updateCheck', 'certificate'));
-
             } else {
                 emp_training::where('id', $request->id)->update($request->except('_token', 'updateCheck', 'certificate'));
             }
@@ -388,14 +397,12 @@ class pimController extends Controller
                 $request_image->move($image_path, $image_name);
                 $request->merge(['certificates' => 'public/resources/files/training_certificates/' . $image_name]);
                 emp_training::create($request->all());
-
             } else {
                 emp_training::create($request->all());
             }
 
             return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'emp_table_id' => $data->id]);
         }
-
     }
 
     public function languageStore(Request $request)
@@ -405,13 +412,11 @@ class pimController extends Controller
         if ($request->updateCheck == 'update') {
             emp_language::where('id', $request->id)->update($request->except('_token', 'updateCheck'));
             return back();
-
         } else {
 
             emp_language::create($request->all());
             return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'emp_table_id' => $data->id]);
         }
-
     }
 
     public function employmentStore(Request $request)
@@ -438,14 +443,12 @@ class pimController extends Controller
                 }
 
                 $request_image->move($image_path, $image_name);
-                $request->merge(['attachments' => 'public/resources/files/employment_attachment/'.$image_name]);
-                emp_employment::where('id',$request->id)->update($request->except('_token', 'updateCheck','attachment'));
-
+                $request->merge(['attachments' => 'public/resources/files/employment_attachment/' . $image_name]);
+                emp_employment::where('id', $request->id)->update($request->except('_token', 'updateCheck', 'attachment'));
             } else {
-                emp_employment::where('id',$request->id)->update($request->except('_token', 'updateCheck','attachment'));
+                emp_employment::where('id', $request->id)->update($request->except('_token', 'updateCheck', 'attachment'));
             }
             return back();
-
         } else {
             if ($request->hasFile('attachment')) {
                 $request_image = $request->file('attachment');
@@ -457,9 +460,8 @@ class pimController extends Controller
                 }
 
                 $request_image->move($image_path, $image_name);
-                $request->merge(['attachments' => 'public/resources/files/employment_attachment/'.$image_name]);
+                $request->merge(['attachments' => 'public/resources/files/employment_attachment/' . $image_name]);
                 emp_employment::create($request->all());
-
             } else {
                 emp_employment::create($request->all());
             }
@@ -475,13 +477,12 @@ class pimController extends Controller
         $data = Emp::where(['id' => $rowId])->first();
 
         if ($request->updateCheck == 'update') {
-            emp_reference::where('id',$request->id)->update($request->except('_token', 'updateCheck'));
+            emp_reference::where('id', $request->id)->update($request->except('_token', 'updateCheck'));
             return back();
-        }else{
+        } else {
             emp_reference::create($request->all());
             return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'emp_table_id' => $data->id]);
         }
-
     }
 
     public function contactStore(Request $request)
@@ -512,16 +513,15 @@ class pimController extends Controller
                     'emergency_email' => $request->emergency_email,
                     'updated_by' => $request->user()->id,
 
-                ]);
+                ]
+            );
             return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $data->id]);
-
         } else {
 
             emp_contact::create($request->all());
 
             return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'emp_table_id' => $data->id]);
         }
-
     }
 
     public function healthStore(Request $request)
@@ -559,9 +559,9 @@ class pimController extends Controller
                     'licence_number' => $request->licence_number,
                     'updated_by' => $request->user()->id,
 
-                ]);
+                ]
+            );
             return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $data->id]);
-
         } else {
             emp_health::create($request->all());
 
@@ -577,12 +577,10 @@ class pimController extends Controller
             $BU = company_bu_levels::select('id', 'bu_name as name', 'bu_code as cod')->get();
 
             return response()->json(['data' => $BU, $mid]);
-
         } elseif ($request->pType == 'SBU') {
             $SBU = company_sbu_levels::select('id', 'sbu_name as name', 'sbu_code as cod')->get();
 
             return response()->json(['data' => $SBU, $mid]);
-
         } elseif ($request->pType == 'BO') {
             $BRAND = company_brand_levels::select('id', 'brand_name as name', 'brand_code as cod')->get();
 
@@ -590,7 +588,6 @@ class pimController extends Controller
         } else {
             return response()->json(['data' => null]);
         }
-
     }
 
     //Table Data for DataTable
@@ -624,19 +621,17 @@ class pimController extends Controller
     public function getMaxEmpCode(Request $request)
     {
         $EmpMaxCode = DB::select('select if(max(SUBSTRING(emp_code,-3)) is null,concat(?,"001"),concat(?,LPAD(max(SUBSTRING(emp_code,-3))+1,3,0))) mcode from emps where lpad(emp_code,3,"*")=?', [$request->dashcode, $request->dashcode, $request->dashcode]);
-        
+
 
         return response()->json([$EmpMaxCode]);
-
     }
 
     public function pimProfileView(Request $request)
     {
         $emp_id = $request->emp;
         $emp = Emp::where('id', $emp_id)->first();
-        $user_info = User::where('emp_id',$emp_id)->first();
+        $user_info = User::where('emp_id', $emp_id)->first();
 
         return view('PIM.profile_view');
-
     }
 }
