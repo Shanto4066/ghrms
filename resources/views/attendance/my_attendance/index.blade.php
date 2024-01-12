@@ -774,7 +774,7 @@
             var status = '';
 
             var mnt = moment().format('MMM');
-            var yar = moment().format('YYYY')-1;
+            var yar = moment().format('YYYY') - 1;
 
             var cMonth = moment().add(-1, 'months').format('MMM');
 
@@ -831,6 +831,8 @@
                 processing: false,
                 serverSide: false,
                 pageLength: 31,
+                responsive: true,
+
                 lengthMenu: [10, 20, 31, 50, 100, 200, 500],
                 bDestroy: true,
 
