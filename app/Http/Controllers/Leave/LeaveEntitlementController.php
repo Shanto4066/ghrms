@@ -129,11 +129,10 @@ class LeaveEntitlementController extends Controller
 
         } else {
 
-
             $results = DB::select("select distinct  e.full_name,date_format(doj,'%d-%b-%y') doj,et.name et_name,leave_name ,leave_cal(e.doj,lp.from_date,number_of_days) qty
             from leave_types lt, emps e,leave_periods lp,employment_types et
             where e.emp_type=et.id and e.emp_type not in (lt.emp_type) and e.id =? and lp.status =1
-            and if(upper(e.gender)='FEMALE',1,lt.gender_specification) = (if(upper(e.gender)='FEMALE',1,'all'))",[$employee_id]);
+            and if(upper(e.gender)='FEMALE',1,lt.gender_specification) = (if(upper(e.gender)='FEMALE',1,'all'))", [$employee_id]);
 
             $page = View('leave.entitlement.ajax.tableBody_pro', [
                 'results' => $results,
@@ -157,7 +156,7 @@ class LeaveEntitlementController extends Controller
         $com_id = $request->com_id;
 
         $leave_type = $request->leave_type;
-        // dd($leave_type);
+
         $policy_type = $request->policy_type;
         $prodata_type = $request->prodata_type;
 
@@ -331,45 +330,25 @@ class LeaveEntitlementController extends Controller
                         }
                     }
                 } else {
-                    $results = DB::select("select full_name,date_format(doj,'%d-%b-%y') doj,et_name,ifnull(sum(AL),0) AL,ifnull(sum(CL),0) CL,ifnull(sum(SL),0) SL,ifnull(sum(ML),0) ML from (
-                        SELECT e.full_name,e.doj ,e.emp_type,et.name et_name,
-                        if(e.emp_type in ( lt.emp_type ),0 ,leave_cal(e.doj,lp.from_date,MAX(CASE WHEN lt.leave_name = 'Annual Leave' THEN number_of_days END))) 'AL',
-                        leave_cal(e.doj,lp.from_date,MAX(CASE WHEN lt.leave_name = 'Casual Leave' THEN number_of_days END)) 'CL',
-                        leave_cal(e.doj,lp.from_date,MAX(CASE WHEN lt.leave_name = 'Sick Leave' THEN number_of_days END)) 'SL',
-                        leave_cal(e.doj,lp.from_date,MAX(CASE WHEN lt.leave_name = 'Maternity Leave' THEN number_of_days END)) 'ML'
-                        FROM emps e, leave_types lt,leave_periods lp,employment_types et where e.emp_type=et.id and if(e.gender ='Male',gender_specification<>'female',1) and
-                        if(upper(?)=upper('all'),lt.leave_name,upper(?))=if(upper(?)=upper('all'),lt.leave_name,lt.leave_name)
-                        and e.id =? and lp.status =1
-                        GROUP BY lt.leave_name,e.doj) x,employment_types et2 where x.emp_type=et2.id group by full_name", [$leave_type, $leave_type, $leave_type, $employee_id]);
-                        // dd($results[0]->AL);
-                        // dd($results[0]->CL);
-                        // dd($results[0]->SL);
-                        // dd($results[0]->ML);
-                        // dd($results[0]);
-                    if (strtoupper($employeeHistory->gender) == 'MALE') {
+                    $results = DB::select("select distinct  e.full_name,date_format(doj,'%d-%b-%y') doj,et.name et_name,leave_name ,leave_cal(e.doj,lp.from_date,number_of_days) qty
+            from leave_types lt, emps e,leave_periods lp,employment_types et
+            where e.emp_type=et.id and e.emp_type not in (lt.emp_type) and e.id =? and lp.status =1
+            and if(upper(e.gender)='FEMALE',1,lt.gender_specification) = (if(upper(e.gender)='FEMALE',1,'all'))", [$employee_id]);
 
-                        if ($leave_type == "All") {
 
-                            $lts = LeaveType::where('gender_specification', '<>', 'female')->get();
-                            dd($lts);
-                            foreach ($lts as $lt) {
+                    foreach ($results as $re)
+                    {
+                        $lt = LeaveType::where('leave_name', $re->leave_name)->first();
+                        $leave_period = LeavePeriod::where('id', $request->leave_period)->first();
 
-                                $check_type = explode(',', $lt->emp_type);
-
-                                $leaveEntitle = new LeaveEntitlement;
-                                $leaveEntitle->emp_mid = $employee_id;
-                                $leaveEntitle->leave_type_id = $lt->id;
-                                $leaveEntitle->from_date = $leave_period->from_date;
-                                $leaveEntitle->to_date = $leave_period->to_date;
-                                $leaveEntitle->allocation = $lt->number_of_days;
-                                $leaveEntitle->save();
-                            }
-                        }
+                        $leaveEntitle = new LeaveEntitlement;
+                        $leaveEntitle->emp_mid = $employee_id;
+                        $leaveEntitle->leave_type_id = $lt->id;
+                        $leaveEntitle->from_date = $leave_period->from_date;
+                        $leaveEntitle->to_date = $leave_period->to_date;
+                        $leaveEntitle->allocation = $re->qty;
+                        $leaveEntitle->save();
                     }
-
-
-
-                    dd($results);
                 }
             }
 
