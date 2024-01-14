@@ -246,7 +246,7 @@
                                                             name="leave_type" readonly>
                                                             <option selected value="All" carry-forward-status-1="All">All</option>
                                                             @foreach ($leave_types as $lt)
-                                                                <option value="{{ $lt->short_code }}" carry-forward-status-1="{{ $lt->carry_forward }}">{{ $lt->leave_name }}
+                                                                <option value="{{ $lt->leave_name }}" carry-forward-status-1="{{ $lt->carry_forward }}">{{ $lt->leave_name }}
                                                                 </option>
                                                             @endforeach
                                                         </select>
@@ -681,7 +681,7 @@
                 complete: function() {
                     $("#llogo").removeClass("spinner");
                 },
-                url: window.location.origin +`/employee-entitlement-details/${emp_id}/${leave_type}/${policy_type}/${prodata_type}/${leave_period}`,
+                url: window.location.origin +`/devcosmic/employee-entitlement-details/${emp_id}/${leave_type}/${policy_type}/${prodata_type}/${leave_period}`,
                 type: 'GET',
                 cache: false,
                 dataType: 'json',

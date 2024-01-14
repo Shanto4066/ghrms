@@ -406,6 +406,7 @@
             aTable = $('#EntryTable').DataTable({
                 processing: false,
                 serverSide: false,
+                responsive: true,
                 pageLength: 31,
                 lengthMenu: [10, 20, 31, 50, 100, 200, 500],
                 bDestroy: true,

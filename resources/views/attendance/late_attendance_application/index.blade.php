@@ -748,6 +748,7 @@
         //data table
         aTable = $('#EntryTable').DataTable({
             processing: false,
+            responsive: true,
             serverSide: false,
             pageLength: 30,
             ordering: false,
@@ -794,7 +795,8 @@
 
                         var intime = row.intime;
                         if (intime) {
-                            return moment(row.working_hour, "HH:mm:ss").format("HH") + 'h ' + moment(row.working_hour, "HH:mm:ss").format("mm")+ 'm';
+                            return moment(row.working_hour, "HH:mm:ss").format("HH") + 'h ' + moment(row
+                                .working_hour, "HH:mm:ss").format("mm") + 'm';
                             // return moment(row.intime, "h:mm:ss A").format("HH:mm");
                         } else {
                             return "0h 0m";
@@ -890,16 +892,14 @@
 
                             html += ' </span>';
 
-                        }else if (status == 'Reject') {
+                        } else if (status == 'Reject') {
                             html +=
                                 '<span class="py-1 px-2 rounded-pill fs-xs btn-danger text-white cursor-pointer fw-medium">';
                             html += row.status;
 
                             html += ' </span>';
 
-                        }
-
-                        else {
+                        } else {
                             html +=
                                 '<span class="py-1 px-2 rounded-pill fs-xs w3-indigo text-white cursor-pointer fw-medium">';
                             html += row.status;
@@ -927,25 +927,20 @@
                                 '<button data-toggle="tooltip" title="Late Apply" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="late_apply_modal(' +
                                 idd + ',' + late_date + ',' + intimer + ');">';
                             html += '<i class="fa fa-list-check" ></i></button>';
-                        }
-
-                        else if (row.status == 'Late Applied') {
+                        } else if (row.status == 'Late Applied') {
 
 
                             html +=
                                 '<button data-toggle="tooltip" title="Late Application Approve" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="late_apply_approval_modal(' +
                                 idd + ',' + late_date + ',' + intimer + ',' + late_reason + ');">';
                             html += '<i class="fa fa-list-check" ></i></button>';
-                        }
-
-                        else if (row.status == 'Reject') {
+                        } else if (row.status == 'Reject') {
                             html +=
                                 '<button type="button" data-toggle="tooltip" title="Late Apply Log" class="btn btn-sm btn-info hvr-grow m-1" style="width: 30px" onclick="late_apply_log(' +
                                 idd + ',' + full_name + ',' + emp_desig + ',' + emp_dept + ',' +
                                 late_reason + ',' + intimer + ');">';
                             html += '<i class="fa fa-map text-white"></i></button>';
-                        }
-                        else if (row.status == 'Late Approved') {
+                        } else if (row.status == 'Late Approved') {
                             html +=
                                 '<button type="button" data-toggle="tooltip" title="Late Apply Log" class="btn btn-sm btn-info hvr-grow m-1" style="width: 30px" onclick="late_apply_log(' +
                                 idd + ',' + full_name + ',' + emp_desig + ',' + emp_dept + ',' +

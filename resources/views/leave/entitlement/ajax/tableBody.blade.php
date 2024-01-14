@@ -4,7 +4,7 @@
 
             <td>Employee</td>
 
-            <td>Gender</td>
+            {{-- <td>Gender</td> --}}
             <td>Joining Date</td>
             <td>Employee Type</td>
             @isset($lts)
@@ -20,8 +20,11 @@
             <tr>
 
                 <td>{{ $emp->full_name }}</td>
-                <td>{{ ucfirst($emp->gender) }}</td>
-                <td>{{ $emp->doj }}</td>
+                {{-- <td>{{ ucfirst($emp->gender) }}</td> --}}
+                <td>
+                    {{-- {{ $emp->doj }} --}}
+                    {{ date_format(new DateTime($emp->doj), 'd-M-Y') }}
+                </td>
                 <td>
                     {{ $emp->employmentType->name ?? '' }}
 
