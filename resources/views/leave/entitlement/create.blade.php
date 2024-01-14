@@ -681,7 +681,7 @@
                 complete: function() {
                     $("#llogo").removeClass("spinner");
                 },
-                url: window.location.origin +`/devcosmic/employee-entitlement-details/${emp_id}/${leave_type}/${policy_type}/${prodata_type}/${leave_period}`,
+                url: window.location.origin +`/employee-entitlement-details/${emp_id}/${leave_type}/${policy_type}/${prodata_type}/${leave_period}`,
                 type: 'GET',
                 cache: false,
                 dataType: 'json',
