@@ -126,7 +126,6 @@ class LeaveEntitlementController extends Controller
                     'messege' => $message ?? '',
                 ));
             }
-            // dd($prodata_type);
 
         }
         else {

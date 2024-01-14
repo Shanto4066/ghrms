@@ -251,10 +251,10 @@
                                         <li class="mb-2">
                                             <a class="text-link" href="#">
                                                 @if ($emp->gender == 'MALE')
-                                                    <i class="fa fa-male fa-fw me-2"
+                                                    <i class="fa fa-mars fa-fw me-2"
                                                         data-fa-transform="grow-3"></i>{{ $emp->gender ?? '' }}
                                                 @else
-                                                    <i class="fa fa-female fa-fw me-2"
+                                                    <i class="fa fa-venus fa-fw me-2"
                                                         data-fa-transform="grow-3"></i>{{ $emp->gender ?? '' }}
                                                 @endif
                                             </a>
