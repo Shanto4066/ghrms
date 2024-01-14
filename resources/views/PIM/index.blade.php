@@ -201,18 +201,18 @@
                             name="proimage" onchange="readURL(this);" style="visibility: hidden; width: 1px; height: 1px" />
                         <a href="" onclick="document.getElementById('upload').click(); return false">
                             <div class="w-32 h-32 flex-none image-fit position-relative">
-                                <img alt="Rubick" id="blah" class="rounded-circle border border-info p-1"
+                                <img alt="Rubick" id="blah" onerror="this.src={{ asset('resources/images/appimages/camera.png') }}" class="rounded-circle border border-info p-1"
                                     @isset($emp)
 
                                         @if ($emp->image_path)
 
                                             src="{{ asset('/public/'.$emp->image_path) }}"
                                             @else
-                                            src='/resources/images/appimages/camera.png'
+                                            src='{{ asset('/resources/images/appimages/camera.png') }}'
 
                                         @endif
                                     @else
-                                    src='/resources/images/appimages/camera.png'
+                                    src='{{ asset('/resources/images/appimages/camera.png') }}'
 
                                     @endisset>
                             </div>
@@ -4203,7 +4203,7 @@
             enableExif: false,
             viewport: {
                 width: 260,
-                height: 320,
+                height: 260,
                 type: 'square'
             },
             boundary: {

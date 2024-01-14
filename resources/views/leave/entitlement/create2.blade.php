@@ -46,9 +46,8 @@
                                                     <div class="form-label-group in-border mt-3">
                                                         <select form="myform"
                                                             class="custom-select w-100 form-control select2 company_type"
-                                                            onchange="getCompany(this.value)"
-
-                                                            id="company_type" name="company_type">
+                                                            onchange="getCompany(this.value)" id="company_type"
+                                                            name="company_type">
                                                             <option value="">Choose...</option>
                                                             <option value="BU">BU</option>
                                                             <option value="SBU">SBU</option>
@@ -74,10 +73,16 @@
 
                                                     <div class="form-label-group in-border mt-3">
 
-                                                        <select name="leave_period" form="myform" id="leave_period"  class="form-control select2">
+                                                        <select name="leave_period" form="myform" id="leave_period"
+                                                            class="form-control select2">
                                                             <option value="">Choose...</option>
                                                             @foreach ($leavePeriods as $lp)
-                                                                <option value="{{ $lp->id }}">From - {{ date_format(date_create($lp->from_date),'d/M/Y') }} - To - {{ date_format(date_create($lp->to_date),'d/M/Y') }}</option>
+                                                                <option value="{{ $lp->id }}">From -
+                                                                    {{ date_format(date_create($lp->from_date), 'd/M/Y') }}
+                                                                    -
+                                                                    To -
+                                                                    {{ date_format(date_create($lp->to_date), 'd/M/Y') }}
+                                                                </option>
                                                             @endforeach
                                                         </select>
                                                         <label for="from_date">Leave Periods</label>
@@ -114,10 +119,15 @@
                                                 <div class="col-md-12 col-sm-12 col-lg-12  field-remove-company mt-3">
                                                     <div class="form-label-group in-border mt-3">
                                                         <select form="myform" class="custom-select w-100 form-control"
-                                                            id="leave_type" onchange="getAllCompanyEmployee($('#company_id').val())" name="leave_type" readonly>
-                                                            <option selected value="All" carry-forward-status="All">All</option>
+                                                            id="leave_type"
+                                                            onchange="getAllCompanyEmployee($('#company_id').val())"
+                                                            name="leave_type" readonly>
+                                                            <option selected value="All" carry-forward-status="All">All
+                                                            </option>
                                                             @foreach ($leave_types as $lt)
-                                                                <option value="{{ $lt->id }}" carry-forward-status="{{ $lt->carry_forward }}">{{ $lt->leave_name }}
+                                                                <option value="{{ $lt->id }}"
+                                                                    carry-forward-status="{{ $lt->carry_forward }}">
+                                                                    {{ $lt->leave_name }}
                                                                 </option>
                                                             @endforeach
                                                         </select>
@@ -132,7 +142,9 @@
                                                             <div class="form-check me-2 mt-2 mt-sm-0">
                                                                 <input id="radio-switch-5" class="form-check-input"
                                                                     type="radio" form="myform" checked
-                                                                    name="employee_status" onchange="getAllCompanyEmployee($('#company_id').val())" value="non_prorata">
+                                                                    name="employee_status"
+                                                                    onchange="getAllCompanyEmployee($('#company_id').val())"
+                                                                    value="non_prorata">
                                                                 <label class="form-check-label"
                                                                     for="radio-switch-5"><b>Non Pro rata</b></label>
                                                             </div>
@@ -141,7 +153,9 @@
                                                             <div class="form-check me-2">
                                                                 <input id="prorata" form="myform"
                                                                     class="form-check-input" type="radio"
-                                                                    name="employee_status" onchange="getAllCompanyEmployee($('#company_id').val())" value="prodata">
+                                                                    name="employee_status"
+                                                                    onchange="getAllCompanyEmployee($('#company_id').val())"
+                                                                    value="prodata">
                                                                 <label class="form-check-label" for="prodata"><b>Pro
                                                                         rata</b></label>
                                                             </div>
@@ -155,7 +169,8 @@
 
                                                         <div class="form-check mt-3">
                                                             <input id="checkbox-switch-1" class="form-check-input"
-                                                                type="checkbox" form="myform" value="carry_forward" disabled>
+                                                                type="checkbox" form="myform" value="carry_forward"
+                                                                disabled>
                                                             <label class="form-check-label"
                                                                 for="checkbox-switch-1"><b>Carry
                                                                     Forward</b></label>
@@ -197,16 +212,22 @@
                                                     </div>
                                                 </div>
                                                 {{-- check request type --}}
-                                                <input type="hidden" name="type" value="staff">
+                                                <input type="hidden" id="fAction" name="type" value="staff">
 
                                                 <div class="col-md-12">
 
                                                     <div class="form-label-group in-border mt-3">
 
-                                                        <select name="leave_period" required form="myform2" id="leave_period1"  class="form-control select2">
+                                                        <select name="leave_period" required form="myform2"
+                                                            id="leave_period1" class="form-control select2">
                                                             <option value="">Choose...</option>
                                                             @foreach ($leavePeriods as $lp)
-                                                                <option value="{{ $lp->id }}">From - {{ date_format(date_create($lp->from_date),'d/M/Y') }} - To - {{ date_format(date_create($lp->to_date),'d/M/Y') }}</option>
+                                                                <option value="{{ $lp->id }}">From -
+                                                                    {{ date_format(date_create($lp->from_date), 'd/M/Y') }}
+                                                                    -
+                                                                    To -
+                                                                    {{ date_format(date_create($lp->to_date), 'd/M/Y') }}
+                                                                </option>
                                                             @endforeach
                                                         </select>
                                                         <label for="from_date">Leave Periods</label>
@@ -229,8 +250,8 @@
                                                             <div class="form-check me-2 mt-2 mt-sm-0">
                                                                 <input id="manual" form="myform2"
                                                                     class="form-check-input" type="radio"
-                                                                    onchange="employeeDetails($('#emp_mid').val())"
-                                                                    checked name="policy_type" value="non_policy_base">
+                                                                    onchange="employeeDetails($('#emp_mid').val())" checked
+                                                                    name="policy_type" value="non_policy_base">
                                                                 <label class="form-check-label" for="manual"><b>Non
                                                                         Policy Based</b></label>
                                                             </div>
@@ -244,9 +265,12 @@
                                                             onchange="employeeDetails($('#emp_mid').val())"
                                                             class="custom-select w-100 form-control" id="leave_type1"
                                                             name="leave_type" readonly>
-                                                            <option selected value="All" carry-forward-status-1="All">All</option>
+                                                            <option selected value="All" carry-forward-status-1="All">
+                                                                All</option>
                                                             @foreach ($leave_types as $lt)
-                                                                <option value="{{ $lt->short_code }}" carry-forward-status-1="{{ $lt->carry_forward }}">{{ $lt->leave_name }}
+                                                                <option value="{{ $lt->short_code }}"
+                                                                    carry-forward-status-1="{{ $lt->carry_forward }}">
+                                                                    {{ $lt->leave_name }}
                                                                 </option>
                                                             @endforeach
                                                         </select>
@@ -260,21 +284,19 @@
                                                         <div class="d-flex flex-coloumn flex-sm-row mt-2">
                                                             <div class="form-check me-2 mt-2 mt-sm-0">
                                                                 <input id="radio-switch-5" class="form-check-input"
-                                                                    type="radio" form="myform2" checked
-                                                                    name="prodata_type" value="non_prorata"
-                                                                    onchange="employeeDetails($('#emp_mid').val())">
+                                                                    type="radio" form="myform2" name="prodata_type"
+                                                                    value="non_prorata" onchange="pRo_Change(this.value)">
                                                                 <label class="form-check-label"
-                                                                    for="radio-switch-5"><b>Non Pro rata</b></label>
+                                                                    for="radio-switch-5"><b>Non Pro Data</b></label>
                                                             </div>
                                                             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
                                                             <div class="form-check me-2">
                                                                 <input id="prodata" class="form-check-input"
                                                                     type="radio" form="myform2" name="prodata_type"
-                                                                    value="prorata"
-                                                                    onchange="employeeDetails($('#emp_mid').val())">
+                                                                    value="prorata" onchange="pRo_Change(this.value)">
                                                                 <label class="form-check-label" for="prodata"><b>Pro
-                                                                        rata</b></label>
+                                                                        Data</b></label>
                                                             </div>
 
                                                         </div>
@@ -286,7 +308,8 @@
 
                                                         <div class="form-check mt-3">
                                                             <input id="checkbox-switch-1" class="form-check-input"
-                                                                type="checkbox" form="myform2" value="carry forward" disabled>
+                                                                type="checkbox" form="myform2" value="carry forward"
+                                                                disabled>
                                                             <label class="form-check-label"
                                                                 for="checkbox-switch-1"><b>Carry Forward</b></label>
                                                         </div>
@@ -340,39 +363,51 @@
 
 @section('script')
     <script>
-
         $(document).ready(function() {
             $('.select2').select2();
         });
 
-        $(document).ready(function() {
-            $("#company_type").select2({
+        var aType = '';
+        var aEMP_ID = '';
+        var aPriod_id = '';
+        var aLeaveType = '';
+        var aProNonPro = '';
 
+        function pRo_Change(val) {
+            aType = $('#fAction').val();
+            aEMP_ID = $('#emp_mid').val();
+            aPriod_id = $('#leave_period1').val();
+            aLeaveType = $('#leave_type1').val();
+            aProNonPro = val;
+
+            var allInputs = $("#myform2").serialize();
+
+            $.ajax({
+                beforeSend: function() {
+                    $('#spinShowHide').show();
+                },
+                error: function(res) {
+                    $('#spinShowHide').hide();
+                },
+                complete: function() {
+                    $('#spinShowHide').hide();
+                },
+                type: 'POST',
+                url: "{{ route('store.leave-entitlement') }}", // Route
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: allInputs,
+                success: function(res) {
+                    if (res.types == 'e') {
+                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+                    } else {
+
+                    }
+                }
             });
-            $("#leave_type1").select2({
 
-            });
-        });
-
-        $(document).ready(function() {
-            $("#company_id").select2({
-
-            });
-
-        });
-
-        $(document).ready(function() {
-            $("#employee_id").select2({
-
-            });
-
-        });
-
-        $(document).ready(function() {
-            $("#leave_type").select2({
-
-            });
-        });
+        }
 
         function switch_to_primary(el) {
             $(".company").removeClass("btn-outline-primary");
@@ -413,7 +448,7 @@
 
         function getAllCompanyEmployee(com_id) {
             var company_type = $("#company_type").val();
-            if(com_id == ''){
+            if (com_id == '') {
                 message('Choose Company type or Company first.', '#FF0000', 'white', 'error', 'error');
             }
 
@@ -421,10 +456,9 @@
 
             var carry_forward_status = $('option:selected', '#leave_type').attr('carry-forward-status');
 
-            if((carry_forward_status == 1) || (carry_forward_status=='All') ){
+            if ((carry_forward_status == 1) || (carry_forward_status == 'All')) {
                 $('.carry_forward').show();
-            }
-            else{
+            } else {
                 $('.carry_forward').hide();
 
             }
@@ -444,7 +478,8 @@
                 complete: function() {
                     $("#llogo").removeClass("spinner");
                 },
-                url: window.location.origin +`/company-employee-entitlement-details/${company_type}/${com_id}/${leave_type}/${policy_type}/${prodata_type}`,
+                url: window.location.origin +
+                    `/company-employee-entitlement-details/${company_type}/${com_id}/${leave_type}/${policy_type}/${prodata_type}`,
                 type: 'GET',
                 cache: false,
                 dataType: 'json',
@@ -550,7 +585,7 @@
             return true;
         }
 
-        function companyEntitlementSave(){
+        function companyEntitlementSave() {
             var allInputs = $("#myform").serialize();
 
             if (firstValue == allInputs) {
@@ -651,10 +686,9 @@
 
             var carry_forward_status = $('option:selected', '#leave_type1').attr('carry-forward-status-1');
 
-            if((carry_forward_status == 1) || (carry_forward_status=='All') ){
+            if ((carry_forward_status == 1) || (carry_forward_status == 'All')) {
                 $('.carry_forward1').show();
-            }
-            else{
+            } else {
                 $('.carry_forward1').hide();
 
             }
@@ -681,7 +715,8 @@
                 complete: function() {
                     $("#llogo").removeClass("spinner");
                 },
-                url: window.location.origin +`/employee-entitlement-details/${emp_id}/${leave_type}/${policy_type}/${prodata_type}/${leave_period}`,
+                url: window.location.origin +
+                    `/employee-entitlement-details/${emp_id}/${leave_type}/${policy_type}/${prodata_type}/${leave_period}`,
                 type: 'GET',
                 cache: false,
                 dataType: 'json',
@@ -696,5 +731,4 @@
             });
         }
     </script>
-
 @endsection

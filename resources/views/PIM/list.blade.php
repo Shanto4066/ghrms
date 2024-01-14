@@ -106,7 +106,7 @@
                             var html = '';
                             html +=
                                 '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img alt="userImage" src="' + image_path + '" onerror="this.src=' +
+                            html += '<img alt="userImage" class="rounded-circle" data-action="zoom" src="' + image_path + '" onerror="this.src=' +
                                 man + '" >';
                             return html;
                         } else if (row.gender == 'Female') {
@@ -196,13 +196,14 @@
                     }
                 },
                 {
+                    width: '20%',
                     render: function(data, type, row) {
                         var idd = "'" + row.id + "'";
 
                         var vname_en = "'" + row.name_en + "'";
 
                         var html = '';
-                        html += '<div class="row justify-content-center align-items-center">';
+                        html += '<div class="row justify-content-center align-items-center m-0 p-0">';
 
                         html += '<a href="/pimindexNew/' + row.id +
                             '" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px">';

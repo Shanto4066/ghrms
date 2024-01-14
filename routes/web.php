@@ -172,7 +172,7 @@ Route::group(['middleware' => ['auth']], function () {
 
     // Change Password
     Route::get('/cp', [CpController::class, 'index'])->name('cp');
-    Route::get('/cp-action', [CpController::class, 'ops'])->name('cpa');
+    Route::post('/cp-action', [CpController::class, 'ops'])->name('cpa');
 
     // Profile
     Route::get('/profile', [ProfileController::class, 'index'])->name('goProfile');
