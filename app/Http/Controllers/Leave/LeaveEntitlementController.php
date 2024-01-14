@@ -2,15 +2,15 @@
 
 namespace App\Http\Controllers\Leave;
 
-use App\Models\emp\Emp;
-use Illuminate\Http\Request;
-use App\Models\Leave\LeaveType;
-use Yajra\DataTables\DataTables;
-use App\Models\Leave\LeavePeriod;
-use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Validator;
+use App\Models\emp\Emp;
 use App\Models\LeaveEntitlement\LeaveEntitlement;
+use App\Models\Leave\LeavePeriod;
+use App\Models\Leave\LeaveType;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Yajra\DataTables\DataTables;
 
 class LeaveEntitlementController extends Controller
 {
@@ -35,11 +35,11 @@ class LeaveEntitlementController extends Controller
         if ($request->ajax()) {
             // $data = LeaveEntitlement::latest()->get();
             $data = DB::table('leave_entitlements')
-                    ->join('emps','leave_entitlements.emp_mid','=','emps.id')
-                    ->join('leave_types','leave_entitlements.leave_type_id','=','leave_types.id')
-                    ->join('users','leave_entitlements.created_by','=','users.id')
-                    ->select('leave_entitlements.*', 'emps.full_name as full_name', 'leave_types.leave_name as leave_name', 'users.name as createdBy')
-                    ->get();
+                ->join('emps', 'leave_entitlements.emp_mid', '=', 'emps.id')
+                ->join('leave_types', 'leave_entitlements.leave_type_id', '=', 'leave_types.id')
+                ->join('users', 'leave_entitlements.created_by', '=', 'users.id')
+                ->select('leave_entitlements.*', 'emps.full_name as full_name', 'leave_types.leave_name as leave_name', 'users.name as createdBy')
+                ->get();
 
             return DataTables::of($data)
                 ->addIndexColumn()
@@ -54,7 +54,7 @@ class LeaveEntitlementController extends Controller
      */
     public function create(Request $request)
     {
-        $employees = Emp::where('status', 'Active')->where('emp_type','<>',9)->Where('emp_type','<>',10)->get();
+        $employees = Emp::where('status', 'Active')->where('emp_type', '<>', 9)->Where('emp_type', '<>', 10)->get();
         $leavePeriods = LeavePeriod::where('status', 1)->get();
         // dd($employees);
         return view('leave.entitlement.create', ['employees' => $employees, 'leavePeriods' => $leavePeriods]);
@@ -62,7 +62,7 @@ class LeaveEntitlementController extends Controller
 
     public function create2(Request $request)
     {
-        $employees = Emp::where('status', 'Active')->where('emp_type','<>',9)->Where('emp_type','<>',10)->get();
+        $employees = Emp::where('status', 'Active')->where('emp_type', '<>', 9)->Where('emp_type', '<>', 10)->get();
         $leavePeriods = LeavePeriod::where('status', 1)->get();
         // dd($employees);
         return view('leave.entitlement.create2', ['employees' => $employees, 'leavePeriods' => $leavePeriods]);
@@ -71,18 +71,19 @@ class LeaveEntitlementController extends Controller
     public function employeeDetails(Request $request)
     {
 
-        $leave_period = $lastLeavePeriodDate= $to_date_LeavePeriodDate='';
+        // dd($request->leave_type);
+        $leave_period = $lastLeavePeriodDate = $to_date_LeavePeriodDate = '';
         $leave_period = $request->leave_period;
 
         $employee_id = $request->emp_id;
         $leave_type = $request->leave_type;
-
+        // dd($leave_type);
         $policy_type = $request->policy_type;
         $prodata_type = $request->prodata_type;
 
         $lts = [];
         $value = '';
-        if($leave_period){
+        if ($leave_period) {
 
             $leavePeriodDetails = LeavePeriod::where('id', $leave_period)->first();
             $lastLeavePeriodDate = $leavePeriodDetails->from_date;
@@ -95,7 +96,7 @@ class LeaveEntitlementController extends Controller
 
             $lts = LeaveType::get();
         } else {
-            $lts = LeaveType::where('short_code', $leave_type)->get();
+            $lts = LeaveType::where('leave_name', $leave_type)->get();
 
         }
 
@@ -105,38 +106,66 @@ class LeaveEntitlementController extends Controller
 
                 $lts = LeaveType::get();
             } else {
-                $lts = LeaveType::where('short_code', $leave_type)->get();
+                $lts = LeaveType::where('leave_name', $leave_type)->get();
 
             }
-        } else {
+            $page = View('leave.entitlement.ajax.tableBody', [
+
+                'lts' => $lts,
+                'emp' => $employeeHistory,
+                'value' => $value,
+                'lastLeavePeriodDate' => $lastLeavePeriodDate,
+                'prodata_type' => $prodata_type,
+                'to_date_LeavePeriodDate' => $to_date_LeavePeriodDate,
+            ])->render();
+
+            if ($request->ajax()) {
+                return Response()->json(array(
+                    'success' => false,
+                    'page' => $page,
+                    'messege' => $message ?? '',
+                ));
+            }
+            // dd($prodata_type);
+
+        }
+        else {
+
             $value = 12;
 
             if ($leave_type == "All") {
 
                 $lts = LeaveType::get();
             } else {
-                $lts = LeaveType::where('short_code', $leave_type)->get();
+                $lts = LeaveType::where('leave_name', $leave_type)->get();
 
             }
             // $message = "Feature is under construction. Please keep patience.";
-        }
 
-        $page = View('leave.entitlement.ajax.tableBody', [
+            $results = DB::select("select full_name,date_format(doj,'%d-%b-%y') doj,et_name,ifnull(sum(AL),0) AL,ifnull(sum(CL),0) CL,ifnull(sum(SL),0) SL,ifnull(sum(ML),0) ML from (
+                SELECT e.full_name,e.doj ,e.emp_type,et.name et_name,
+                if(e.emp_type =1,0 ,leave_cal(e.doj,lp.from_date,MAX(CASE WHEN lt.leave_name = 'Annual Leave' THEN number_of_days END))) 'AL',
+                leave_cal(e.doj,lp.from_date,MAX(CASE WHEN lt.leave_name = 'Casual Leave' THEN number_of_days END)) 'CL',
+                leave_cal(e.doj,lp.from_date,MAX(CASE WHEN lt.leave_name = 'Sick Leave' THEN number_of_days END)) 'SL',
+                leave_cal(e.doj,lp.from_date,MAX(CASE WHEN lt.leave_name = 'Maternity Leave' THEN number_of_days END)) 'ML'
+                FROM emps e, leave_types lt,leave_periods lp,employment_types et where e.emp_type=et.id and if(e.gender ='Male',gender_specification<>'female',1) and
+                if(upper(?)=upper('all'),lt.leave_name,upper(?))=if(upper(?)=upper('all'),lt.leave_name,lt.leave_name)
+                and e.id =? and lp.status =1
+                GROUP BY lt.leave_name,e.doj) x,employment_types et2 where x.emp_type=et2.id group by full_name", [$leave_type, $leave_type, $leave_type, $employee_id]);
 
-            'lts' => $lts,
-            'emp' => $employeeHistory,
-            'value' => $value,
-            'lastLeavePeriodDate'=> $lastLeavePeriodDate,
-            'prodata_type'=>$prodata_type,
-            'to_date_LeavePeriodDate'=>$to_date_LeavePeriodDate
-        ])->render();
+            $page = View('leave.entitlement.ajax.tableBody_pro', [
+                'lts' => $lts,
+                'results' => $results[0],
 
-        if ($request->ajax()) {
-            return Response()->json(array(
-                'success' => false,
-                'page' => $page,
-                'messege' => $message ?? '',
-            ));
+            ])->render();
+
+            if ($request->ajax()) {
+                return Response()->json(array(
+                    'success' => false,
+                    'page' => $page,
+                    'messege' => $message ?? '',
+                ));
+            }
         }
 
     }
@@ -152,13 +181,13 @@ class LeaveEntitlementController extends Controller
         $prodata_type = $request->prodata_type;
 
         if ($company_type == 'BU') {
-            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type','<>',9)->where('emp_type','<>',10)->paginate(10);
+            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->paginate(10);
 
         } elseif ($company_type == 'SBU') {
-            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type','<>',9)->where('emp_type','<>',10)->paginate(10);
+            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->paginate(10);
 
         } elseif ($company_type = "BO") {
-            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type','<>',9)->where('emp_type','<>',10)->paginate(10);
+            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->paginate(10);
 
         }
         if ($leave_type == "All") {
@@ -240,10 +269,9 @@ class LeaveEntitlementController extends Controller
 
                             foreach ($lts as $lt) {
 
+                                $check_type = explode(',', $lt->emp_type);
 
-                                $check_type = explode(',',$lt->emp_type);
-
-                                if (!in_array($employeeHistory->emp_type,$check_type)){
+                                if (!in_array($employeeHistory->emp_type, $check_type)) {
                                     $leaveEntitle = new LeaveEntitlement;
                                     $leaveEntitle->emp_mid = $employee_id;
                                     $leaveEntitle->leave_type_id = $lt->id;
@@ -256,12 +284,12 @@ class LeaveEntitlementController extends Controller
                             }
                         } else {
                             $lt = LeaveType::where('short_code', $leave_type)->where('gender_specification', '<>', 'female')->first();
-                            if($lt == null){
+                            if ($lt == null) {
                                 return response()->json(['messege' => 'Somting Went To Wrong.', 'types' => 'e']);
-                            }else{
+                            } else {
 
-                                $check_type = explode(',',$lt->emp_type);
-                                if (!in_array($employeeHistory->emp_type,$check_type)){
+                                $check_type = explode(',', $lt->emp_type);
+                                if (!in_array($employeeHistory->emp_type, $check_type)) {
                                     $leaveEntitle = new LeaveEntitlement;
                                     $leaveEntitle->emp_mid = $employee_id;
                                     $leaveEntitle->leave_type_id = $lt->id;
@@ -269,12 +297,11 @@ class LeaveEntitlementController extends Controller
                                     $leaveEntitle->to_date = $leave_period->to_date;
                                     $leaveEntitle->allocation = $lt->number_of_days;
                                     $leaveEntitle->save();
-                                }else{
+                                } else {
                                     return response()->json(['messege' => 'Somting Went To Wrong.', 'types' => 'e']);
 
                                 }
                             }
-
 
                         }
                     } else if (strtoupper($employeeHistory->gender) == 'FEMALE') {
@@ -284,8 +311,8 @@ class LeaveEntitlementController extends Controller
                             $lts = LeaveType::where('gender_specification', '<>', 'male')->get();
 
                             foreach ($lts as $lt) {
-                                $check_type = explode(',',$lt->emp_type);
-                                if (!in_array($employeeHistory->emp_type,$check_type)){
+                                $check_type = explode(',', $lt->emp_type);
+                                if (!in_array($employeeHistory->emp_type, $check_type)) {
                                     $leaveEntitle = new LeaveEntitlement;
                                     $leaveEntitle->emp_mid = $employee_id;
                                     $leaveEntitle->leave_type_id = $lt->id;
@@ -298,14 +325,13 @@ class LeaveEntitlementController extends Controller
                             }
                         } else {
 
-
                             $lt = LeaveType::where('short_code', $leave_type)->where('gender_specification', '<>', 'male')->first();
-                            if($lt == null){
+                            if ($lt == null) {
                                 return response()->json(['messege' => 'Somting Went To Wrong.', 'types' => 'e']);
-                            }else{
-                                $check_type = explode(',',$lt->emp_type);
+                            } else {
+                                $check_type = explode(',', $lt->emp_type);
 
-                                if (!in_array($employeeHistory->emp_type,$check_type)){
+                                if (!in_array($employeeHistory->emp_type, $check_type)) {
                                     $leaveEntitle = new LeaveEntitlement;
                                     $leaveEntitle->emp_mid = $employee_id;
                                     $leaveEntitle->leave_type_id = $lt->id;
@@ -313,7 +339,7 @@ class LeaveEntitlementController extends Controller
                                     $leaveEntitle->to_date = $leave_period->to_date;
                                     $leaveEntitle->allocation = $lt->number_of_days;
                                     $leaveEntitle->save();
-                                }else{
+                                } else {
                                     return response()->json(['messege' => 'Somting Went To Wrong.', 'types' => 'e']);
 
                                 }
@@ -357,18 +383,16 @@ class LeaveEntitlementController extends Controller
 
         if ($policy_type == 'non_policy_base') {
             if ($prodata_type == "non_prorata") {
-                $employees = Emp::where('company_type', $company_type)->where('emp_type','<>',9)->where('emp_type','<>',10)->where('company_id', $company_id)->get();
+                $employees = Emp::where('company_type', $company_type)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->where('company_id', $company_id)->get();
                 foreach ($employees as $employeeHistory) {
-
 
                     if (strtoupper($employeeHistory->gender) == 'MALE') {
                         if ($leave_type == "All") {
                             $lts = LeaveType::where('gender_specification', '<>', 'female')->get();
 
-
                             foreach ($lts as $lt) {
-                                $check_type = explode(',',$lt->emp_type);
-                                if (!in_array($employeeHistory->emp_type,$check_type)){
+                                $check_type = explode(',', $lt->emp_type);
+                                if (!in_array($employeeHistory->emp_type, $check_type)) {
 
                                     $leaveEntitle = new LeaveEntitlement;
                                     $leaveEntitle->emp_mid = $employeeHistory->id;
@@ -383,8 +407,8 @@ class LeaveEntitlementController extends Controller
                             $lt = LeaveType::where('id', $leave_type)->where('gender_specification', '<>', 'female')->first();
 
                             if ($lt) {
-                                $check_type = explode(',',$lt->emp_type);
-                                if (!in_array($employeeHistory->emp_type,$check_type)){
+                                $check_type = explode(',', $lt->emp_type);
+                                if (!in_array($employeeHistory->emp_type, $check_type)) {
                                     $leaveEntitle = new LeaveEntitlement;
                                     $leaveEntitle->emp_mid = $employeeHistory->id;
                                     $leaveEntitle->leave_type_id = $lt->id;
@@ -402,8 +426,8 @@ class LeaveEntitlementController extends Controller
                             $lts = LeaveType::where('gender_specification', '<>', 'male')->get();
 
                             foreach ($lts as $lt) {
-                                $check_type = explode(',',$lt->emp_type);
-                                if (!in_array($employeeHistory->emp_type,$check_type)){
+                                $check_type = explode(',', $lt->emp_type);
+                                if (!in_array($employeeHistory->emp_type, $check_type)) {
                                     $leaveEntitle = new LeaveEntitlement;
                                     $leaveEntitle->emp_mid = $employeeHistory->id;
                                     $leaveEntitle->leave_type_id = $lt->id;
@@ -416,8 +440,8 @@ class LeaveEntitlementController extends Controller
                         } else {
                             $lt = LeaveType::where('id', $leave_type)->where('gender_specification', '<>', 'male')->first();
                             if ($lt) {
-                                $check_type = explode(',',$lt->emp_type);
-                                if (!in_array($employeeHistory->emp_type,$check_type)){
+                                $check_type = explode(',', $lt->emp_type);
+                                if (!in_array($employeeHistory->emp_type, $check_type)) {
                                     $leaveEntitle = new LeaveEntitlement;
                                     $leaveEntitle->emp_mid = $employeeHistory->id;
                                     $leaveEntitle->leave_type_id = $lt->id;
@@ -433,7 +457,6 @@ class LeaveEntitlementController extends Controller
             }
             return response()->json(['messege' => 'Successfully Saved.', 'types' => 's']);
         }
-
 
     }
 

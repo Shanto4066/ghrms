@@ -410,35 +410,52 @@
                                                         </h4>
                                                     </div>
                                                 </div>
+
                                                 <div class="row mt-2">
-                                                    <div class="col-md-3 col-sm-3 col-lg-3">
-                                                        <div class="col-md-4 col-sm-4 col-lg-4">
-                                                            <h4 class="resume-lang-name font-weight-bold">
-                                                                <span style="font-weight: 500;">Date Of Birth:
-                                                                    {{ date_format(new DateTime($emp->dob), 'd-M-Y') }}</span>
+                                                    <div class="col-md-4 col-sm-4 col-lg-4">
+                                                        <h4 class="resume-lang-name font-weight-bold">
+                                                            <span style="font-weight: 500;">Date Of Birth:
+                                                                {{ date_format(new DateTime($emp->dob), 'd-M-Y') }}</span>
 
-                                                            </h4>
-                                                        </div>
-                                                        <div class="col-md-3 col-sm-3 col-lg-3">
-                                                            <h4 class="resume-lang-name font-weight-bold">
-                                                                <span style="font-weight: 500;">Birth Place:
-                                                                    {{ $emp->birth_place }}</span>
+                                                        </h4>
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-4 col-lg-4">
+                                                        <h4 class="resume-lang-name font-weight-bold">
+                                                            <span style="font-weight: 500;">Birth Place:
+                                                                {{ $emp->birth_place ?? '-'}}</span>
 
-                                                            </h4>
-                                                        </div>
-                                                        <div class="col-md-3 col-sm-3 col-lg-3">
-                                                            <h4 class="resume-lang-name font-weight-bold">
-                                                                <span style="font-weight: 500;">Marital Status :
-                                                                    {{ $emp->marital_status }}</span>
+                                                        </h4>
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-4 col-lg-4">
+                                                        <h4 class="resume-lang-name font-weight-bold">
+                                                            <span style="font-weight: 500;">Marital Status :
+                                                                {{ $emp->marital_status }}</span>
 
-                                                            </h4>
-                                                        </div>
+                                                        </h4>
                                                     </div>
                                                 </div>
                                                 <div class="row mt-2">
+                                                    <div class="col-md-4 col-sm-4 col-lg-4">
+                                                        <h4 class="resume-lang-name font-weight-bold">
+                                                            <span style="font-weight: 500;">Blood Group:
+                                                                {{ $emp->blood_group ?? '-'}}</span>
 
-                                                </div>
-                                                <div class="row mt-2">
+                                                        </h4>
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-4 col-lg-4">
+                                                        <h4 class="resume-lang-name font-weight-bold">
+                                                            <span style="font-weight: 500;">Religion:
+                                                                {{ $emp->religion ?? '-'}}</span>
+
+                                                        </h4>
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-4 col-lg-4">
+                                                        <h4 class="resume-lang-name font-weight-bold">
+                                                            <span style="font-weight: 500;">Nationality:
+                                                                {{ $emp->nationality ?? '-'}}</span>
+
+                                                        </h4>
+                                                    </div>
 
                                                 </div>
                                                 <div class="row mt-2">
