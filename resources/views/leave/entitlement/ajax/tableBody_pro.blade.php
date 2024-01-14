@@ -1,7 +1,6 @@
 <table class="table table-separate table-head-custom table-checkable table-striped text-nowrap">
     <thead>
         <tr>
-
             <td>Leave Type</td>
             <td>Total </td>
             {{-- <td>Gender</td> --}}
@@ -35,3 +34,7 @@
 
     </tbody>
 </table>
+
+<script>
+
+</script>
