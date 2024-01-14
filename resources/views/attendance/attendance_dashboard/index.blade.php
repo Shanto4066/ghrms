@@ -305,6 +305,7 @@
             //data table
             aTable = $('#EntryTable').DataTable({
                 processing: false,
+                responsive: true,
                 serverSide: false,
                 pageLength: 31,
                 lengthMenu: [[10, 25,31, 50, 100, -1], [10, 25,31, 50, 100, "All"]],
