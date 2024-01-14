@@ -199,6 +199,21 @@
             border-style: solid;
         }
 
+        fieldset,
+        legend {
+            all: revert;
+        }
+
+        legend {
+            color: #000;
+            font-weight: bold;
+        }
+
+        .field-set-office-contact {
+            border-color: #a74eff73;
+            border-style: solid;
+        }
+
         @media (max-width: 767.98px) {
             .resume-wrapper {
                 padding-top: 0;
@@ -359,22 +374,6 @@
                             <section class="resume-section experience-section mb-5">
                                 <h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Details
                                 </h2>
-                                <style>
-                                    fieldset,
-                                    legend {
-                                        all: revert;
-                                    }
-
-                                    legend {
-                                        color: #000;
-                                        font-weight: bold;
-                                    }
-
-                                    .field-set-office-contact {
-                                        border-color: #a74eff73;
-                                        border-style: solid;
-                                    }
-                                </style>
                                 <div class="resume-section-content">
                                     <form action="" id="form_contact">
 
@@ -422,7 +421,7 @@
                                                     <div class="col-md-4 col-sm-4 col-lg-4">
                                                         <h4 class="resume-lang-name font-weight-bold">
                                                             <span style="font-weight: 500;">Birth Place:
-                                                                {{ $emp->birth_place ?? '-'}}</span>
+                                                                {{ $emp->birth_place ?? 'N/A' }}</span>
 
                                                         </h4>
                                                     </div>
@@ -434,33 +433,79 @@
                                                         </h4>
                                                     </div>
                                                 </div>
+
                                                 <div class="row mt-2">
                                                     <div class="col-md-4 col-sm-4 col-lg-4">
                                                         <h4 class="resume-lang-name font-weight-bold">
                                                             <span style="font-weight: 500;">Blood Group:
-                                                                {{ $emp->blood_group ?? '-'}}</span>
+                                                                {{ $emp->blood_group ?? 'N/A' }}</span>
 
                                                         </h4>
                                                     </div>
                                                     <div class="col-md-4 col-sm-4 col-lg-4">
                                                         <h4 class="resume-lang-name font-weight-bold">
                                                             <span style="font-weight: 500;">Religion:
-                                                                {{ $emp->religion ?? '-'}}</span>
+                                                                {{ $emp->religion ?? 'N/A' }}</span>
 
                                                         </h4>
                                                     </div>
+
                                                     <div class="col-md-4 col-sm-4 col-lg-4">
                                                         <h4 class="resume-lang-name font-weight-bold">
                                                             <span style="font-weight: 500;">Nationality:
-                                                                {{ $emp->nationality ?? '-'}}</span>
+                                                                {{ $emp->nationality ?? 'N/A' }}</span>
 
                                                         </h4>
                                                     </div>
 
                                                 </div>
+
                                                 <div class="row mt-2">
+                                                    <div class="col-md-4 col-sm-4 col-lg-4">
+                                                        <h4 class="resume-lang-name font-weight-bold">
+                                                            <span style="font-weight: 500;">National ID:
+                                                                {{ $emp->nid ?? 'N/A' }}</span>
+
+                                                        </h4>
+                                                    </div>
+
+                                                    <div class="col-md-4 col-sm-4 col-lg-4">
+                                                        <h4 class="resume-lang-name font-weight-bold">
+                                                            <span style="font-weight: 500;">TIN ID:
+                                                                {{ $emp->tin ?? 'N/A' }}</span>
+
+                                                        </h4>
+                                                    </div>
+
+
+                                                    <div class="col-md-4 col-sm-4 col-lg-4">
+                                                        <h4 class="resume-lang-name font-weight-bold">
+                                                            <span style="font-weight: 500;">Passport No:
+                                                                {{ $emp->passrort_no ?? 'N/A' }}</span>
+
+                                                        </h4>
+                                                    </div>
+
+                                                    {{-- <div class="col-md-4 col-sm-4 col-lg-4">
+                                                        <h4 class="resume-lang-name font-weight-bold">
+                                                            <span style="font-weight: 500;">Passport Expiry Date: {{ $emp->passport_expiry  ?? 'N/A' }}</span>
+
+                                                        </h4>
+                                                    </div> --}}
 
                                                 </div>
+
+                                                <div class="row mt-2">
+                                                    <div class="col-md-4 col-sm-4 col-lg-4">
+                                                        <h4 class="resume-lang-name font-weight-bold">
+                                                            <span style="font-weight: 500;">Nationality:
+                                                                {{ $emp->nationality ?? 'N/A' }}</span>
+
+                                                        </h4>
+                                                    </div>
+                                                </div>
+                                                <hr>
+
                                             </div>
                                         </fieldset>
                                     </form>
