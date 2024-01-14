@@ -334,7 +334,8 @@ class LeaveEntitlementController extends Controller
             from leave_types lt, emps e,leave_periods lp,employment_types et
             where e.emp_type=et.id and e.emp_type not in (lt.emp_type) and e.id =? and lp.status =1
             and if(upper(e.gender)='FEMALE',1,lt.gender_specification) = (if(upper(e.gender)='FEMALE',1,'all'))", [$employee_id]);
-                    // dd($results);
+
+
                     foreach ($results as $re)
                     {
                         $lt = LeaveType::where('leave_name', $re->leave_name)->first();
@@ -348,28 +349,6 @@ class LeaveEntitlementController extends Controller
                         $leaveEntitle->allocation = $re->qty;
                         $leaveEntitle->save();
                     }
-                    // if (strtoupper($employeeHistory->gender) == 'MALE') {
-
-                    //     if ($leave_type == "All") {
-
-                    //         $lts = LeaveType::where('gender_specification', '<>', 'female')->get();
-                    //         dd($lts);
-                    //         foreach ($lts as $lt) {
-
-                    //             $check_type = explode(',', $lt->emp_type);
-
-                    //             $leaveEntitle = new LeaveEntitlement;
-                    //             $leaveEntitle->emp_mid = $employee_id;
-                    //             $leaveEntitle->leave_type_id = $lt->id;
-                    //             $leaveEntitle->from_date = $leave_period->from_date;
-                    //             $leaveEntitle->to_date = $leave_period->to_date;
-                    //             $leaveEntitle->allocation = $lt->number_of_days;
-                    //             $leaveEntitle->save();
-                    //         }
-                    //     }
-                    // }
-
-                    // dd($results);
                 }
             }
 
