@@ -96,7 +96,7 @@
                                         </div>
                                         <div class="col-md-12">
                                             <div class="form-label-group in-border mt-3">
-                                                <select class="custom-select w-100 form-control select2 att_status"
+                                                <select class="form-control select2 att_status" style="height: 36px;"
                                                     id="status" name="status" form="attendance-search">
                                                     <option value="">Choose...</option>
                                                     <option value="Present">Present</option>
@@ -266,6 +266,7 @@
                     <div class="modal-header">
                         <i data-feather="plus-square" class="w-5 h-5 me-2"></i>
                         <h2 class="fw-medium fs-base me-auto">Leave Application</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <!-- END: Modal Header -->
                     <!-- BEGIN: Modal Body -->
@@ -562,6 +563,7 @@
                     <div class="modal-header">
                         <i data-feather="plus-square" class="w-5 h-5 me-2"></i>
                         <h2 class="fw-medium fs-base me-auto">Late Application</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <!-- END: Modal Header -->
                     <!-- BEGIN: Modal Body -->
@@ -686,6 +688,7 @@
                 <div class="modal-header w3-indigo">
                     <i data-feather="plus-square" class="w-5 h-5 me-2"></i>
                     <h2 class="fw-medium fs-base me-auto">Late Application Log</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <!-- END: Modal Header -->
                 <!-- BEGIN: Modal Body -->
@@ -771,6 +774,11 @@
             $('.select2').select2();
             $('#status').select2();
             $('#date_form1').val("");
+
+            $("#from_date_multi").val('');
+            $("#to_date_multi").val('');
+            $("#from_date_single").val('');
+
             var status = '';
 
             var mnt = moment().format('MMM');
@@ -781,35 +789,40 @@
             sd = 25 + '-' + cMonth + '-' + yar;
             ed = 26 + '-' + mnt + '-' + 2024;
             $('#date_form1').val(sd + ' - ' + ed);
-
-
-
-
+            attendance_flter(sd, ed, status);
         });
-        setTimeout(function() {
-            attendance_flter(sd, ed, status)
-        }, 1000);
 
 
-        $('.daterangea-picker-multi-date').daterangepicker({
+        $('#date_form1').daterangepicker({
 
-            autoApply: true,
-            showDropdowns: true,
-            locale: {
-                "format": "DD-MMM-YYYY",
+                autoApply: true,
+                showDropdowns: true,
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf(
+                        'month')]
+                },
+                locale: {
+                    "format": "DD-MMM-YYYY",
+                }
+            },
+            function(start, end, label) {
+
+                const from_date = start.format('YYYY-MM-DD');
+                const to_date = end.format('YYYY-MM-DD');
+                const status = $("#status").val();
+
+                sd = from_date;
+                ed = to_date;
+                attendance_flter(from_date, to_date, status);
+
             }
-        });
+        );
 
-        $('.daterangea-picker-multi-date').on('apply.daterangepicker', function(ev, picker) {
-            const from_date = picker.startDate.format('YYYY-MM-DD');
-
-            const to_date = picker.endDate.format('YYYY-MM-DD');
-            const status = $("#status").val();
-
-            sd = from_date;
-            ed = to_date;
-            attendance_flter(from_date, to_date, status);
-        });
 
 
         $('.att_status').on('change', function(e) {
@@ -832,10 +845,12 @@
                 serverSide: false,
                 pageLength: 31,
                 responsive: true,
-
+                columnDefs: [{
+                    "defaultContent": "-",
+                    "targets": "_all",
+                }],
                 lengthMenu: [10, 20, 31, 50, 100, 200, 500],
                 bDestroy: true,
-
 
                 initComplete: function(settings, json) {
 
@@ -969,8 +984,9 @@
                         render: function(data, type, row) {
                             var working_hour = row.working_hour;
                             if (working_hour) {
-                                return moment(row.working_hour, "HH:mm:ss").format("HH") + 'h ' + moment(row
-                                    .working_hour, "HH:mm:ss").format("mm") + 'm';
+                                return moment(row.working_hour, "HH:mm:ss").format("HH") + 'h ' +
+                                    moment(row
+                                        .working_hour, "HH:mm:ss").format("mm") + 'm';
                             } else {
                                 return "0h 0m";
                             }
@@ -1162,18 +1178,18 @@
                     }
                     var action_date = moment(element.created_at).format("DD-MMM-YYYY h:mm:ss")
                     $('#timeline-item').append(`
-                        <div class="timeline-item">
+                    <div class="timeline-item">
 
-                            ${elements}
+                        ${elements}
 
-                            <h3 class="mt-1">By ${element.full_name}</h3>
+                        <h3 class="mt-1">By ${element.full_name}</h3>
 
-                            <p class="mt-1">
-                                ${action_date}
-                            </p>
-                            ${approverNot}
+                        <p class="mt-1">
+                            ${action_date}
+                        </p>
+                        ${approverNot}
 
-                        </div>`);
+                    </div>`);
                 });
             });
         }
@@ -1244,9 +1260,7 @@
 
                             document.getElementById('my_late_form').reset();
 
-                            $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-                                // $.switcher();
-                            });
+                            $('#EntryTable').DataTable().ajax.reload();
                         }
                     }
 
@@ -1254,54 +1268,7 @@
             }
         }
 
-        $('.from_date').daterangepicker({
-            autoApply: true,
-            singleDatePicker: true,
-            locale: {
-                format: "DD-MMM-YYYY",
-            },
-
-        });
-
-
-        $('.daterangea').daterangepicker({
-            autoApply: true,
-            showDropdowns: true,
-            autoUpdateInput: false,
-            "locale": {
-                "format": "DD-MMM-YYYY",
-            }
-        });
-
-
-        $('.daterangea').on('apply.daterangepicker', function(ev, picker) {
-
-            $("#from_date_multi").val(picker.startDate.format('DD-MMM-YYYY'));
-            $("#to_date_multi").val(picker.endDate.format('DD-MMM-YYYY'));
-            daysCalculations();
-        });
-
-
-
-        $(window).load(function() {
-            // executes when complete page is fully loaded, including all frames, objects and images
-            $("#from_date_multi").val('');
-            $("#to_date_multi").val('');
-            $("#from_date_single").val('');
-        });
-
-        $(document).ready(function() {
-            $("#leave_type").select2({
-                dropdownParent: $("#leave_application_modal")
-            });
-            $("#responsible").select2({
-                dropdownParent: $("#leave_application_modal")
-            });
-            $("#approver").select2({
-                dropdownParent: $("#leave_application_modal")
-            });
-        });
-
+        
         function leaveType() {
             var element = $('#leave_type').find('option:selected');
             var responsible_person_status = element.attr("data-responsible-person");

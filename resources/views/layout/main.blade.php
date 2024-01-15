@@ -24,8 +24,6 @@
         <script src="{{ asset('/resources/js/jquery.simpleaccordion.js') }}"></script>
         <script src="{{ asset('/resources/js/stiffChart.js') }}"></script>
 
-        <script src="{{ asset('/resources/plugins/daterangepicker/daterangepicker.js') }}"></script>
-
 
         <!-- DataTables  & Plugins -->
         <script src="{{ asset('/resources/plugins/datatables/jquery.dataTables.min.js') }}"></script>

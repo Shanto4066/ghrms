@@ -48,8 +48,6 @@
         {{-- Company css --}}
         <link rel="stylesheet" href="{{ asset('/resources/css/stiff-chart.css') }}">
 
-        <link rel="stylesheet" href="{{ asset('/resources/plugins/daterangepicker/daterangepicker.css') }}" />
-
         <!-- DataTables -->
         <link rel="stylesheet"
             href="{{ asset('/resources/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css') }}" />
