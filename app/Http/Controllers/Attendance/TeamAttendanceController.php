@@ -26,8 +26,8 @@ class TeamAttendanceController extends Controller
         }else{
             $hobu_id = Auth::user()->emp_id;
             // dd($hobu_id);
-            $data1 = Emp::where('hobu',$hobu_id);
-            $data2 = Emp::where('line_manager',$hobu_id)->union($data1);
+            $data1 = Emp::where('status','Active')->where('hobu',$hobu_id);
+            $data2 = Emp::where('status','Active')->where('line_manager',$hobu_id)->union($data1);
             $emps = $data2->get();
 
         }
@@ -111,7 +111,7 @@ class TeamAttendanceController extends Controller
 
     public function getTeamEmpAttendanceListAjax(Request $request)
     {
-
+        // dd($request->all());
         if ($request->ajax()) {
             $from_date = date_format(date_create($request->from_date), "Y-m-d");
 
@@ -127,13 +127,20 @@ class TeamAttendanceController extends Controller
                     ->groupBy('att_date', 'emp_mid')
                     ->where('att_date', '>=', $date)
                     ->where('att_date', '<', now())
-                    ->where('t_att_status_log.emp_mid', $request->emp_mid)
+
                     ->whereBetween('att_date', [$from_date, $to_date])
 
                     ->orderBy('att_date', 'desc');
                 if ($request->status) {
                     $data->where('t_att_status_log.status', $request->status);
                 }
+                else if ($request->new_employee_id) {
+                    $data->where('t_att_status_log.emp_mid', $request->new_employee_id);
+                }
+                else if($request->emp_mid){
+                    $data->where('t_att_status_log.emp_mid', $request->emp_mid);
+                }
+
                 return DataTables::of($data)
                     ->addIndexColumn()
                     ->make(true);

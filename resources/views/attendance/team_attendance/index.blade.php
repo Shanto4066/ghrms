@@ -320,6 +320,10 @@
                 processing: false,
                 serverSide: false,
                 responsive: true,
+                columnDefs: [{
+                    "defaultContent": "-",
+                    "targets": "_all",
+                }],
                 pageLength: 31,
                 ordering: false,
                 columnDefs: [{
