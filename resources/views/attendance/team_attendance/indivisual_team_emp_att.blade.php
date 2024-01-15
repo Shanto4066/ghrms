@@ -74,7 +74,9 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8 mb-3">
-        <h2 class="fs-lg fw-medium me-auto">Attendance Details Of <span class="py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium">{{ $emp_name->full_name }}</span></h2>
+        <h2 class="fs-lg fw-medium me-auto">Attendance Details Of <span
+                class="py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium">{{ $emp_name->full_name }}</span>
+        </h2>
     </div>
 
     <div class="box p-5">
@@ -413,6 +415,10 @@
                 serverSide: false,
                 responsive: true,
                 pageLength: 31,
+                columnDefs: [{
+                    "defaultContent": "-",
+                    "targets": "_all",
+                }],
                 lengthMenu: [10, 20, 31, 50, 100, 200, 500],
                 bDestroy: true,
                 initComplete: function(settings, json) {
@@ -479,7 +485,7 @@
                 ordering: false,
                 // paging: false,
                 ajax: {
-                    url: "/team-employee-attendance-list-ajax/"+emp_id+"/path",
+                    url: "/team-employee-attendance-list-ajax/" + emp_id + "/path",
                     // url: "{{ route('attendance.get-my-own-attendance') }}",
                     data: {
                         from_date: from_date,
@@ -812,9 +818,5 @@
                 "format": "DD-MMM-YYYY",
             }
         });
-
-
-
-
     </script>
 @endsection
