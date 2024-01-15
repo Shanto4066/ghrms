@@ -77,9 +77,6 @@
         <h2 class="fs-lg fw-medium me-auto">Attendance Details
             {{-- Of <span class="py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium">{{ $emp_name->full_name }}</span> --}}
         </h2>
-        <h2 class="fs-lg fw-medium me-auto">Attendance Details Of <span
-                class="py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium">{{ $emp_name->full_name }}</span>
-        </h2>
     </div>
 
     <div class="box p-5">
