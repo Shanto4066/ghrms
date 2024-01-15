@@ -138,10 +138,9 @@ class TeamAttendanceController extends Controller
                     $data->where('t_att_status_log.emp_mid', $request->new_employee_id);
                 }
                 else if($request->emp_mid){
-                    // dd($request->emp_mid);
                     $data->where('t_att_status_log.emp_mid', $request->emp_mid);
                 }
-                dd($data->get());
+
                 return DataTables::of($data)
                     ->addIndexColumn()
                     ->make(true);
