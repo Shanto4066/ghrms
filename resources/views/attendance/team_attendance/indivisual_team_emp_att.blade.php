@@ -77,6 +77,9 @@
         <h2 class="fs-lg fw-medium me-auto">Attendance Details
             {{-- Of <span class="py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium">{{ $emp_name->full_name }}</span> --}}
         </h2>
+        <h2 class="fs-lg fw-medium me-auto">Attendance Details Of <span
+                class="py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium">{{ $emp_name->full_name }}</span>
+        </h2>
     </div>
 
     <div class="box p-5">
@@ -120,7 +123,8 @@
                                                     id="new_employee_id" name="new_employee_id" form="attendance-search">
                                                     <option value="">Choose...</option>
                                                     @foreach ($emps as $emp)
-                                                        <option value="{{ $emp->id }}" {{ $emp->id ==$emp_mid ?'selected':'' }}>
+                                                        <option value="{{ $emp->id }}"
+                                                            {{ $emp->id == $emp_mid ? 'selected' : '' }}>
                                                             {{ Str::ucfirst($emp->full_name) }}</option>
                                                     @endforeach
                                                 </select>
@@ -382,29 +386,41 @@
             // ed = 26 + '-' + mnt + '-' + yar;
             $('#date_form1').val(sd + ' - ' + ed);
 
-            attendance_flter(sd, ed, status,emps_id);
+            attendance_flter(sd, ed, status, emps_id);
 
         });
 
 
-        $('.daterangea-picker-multi-date').daterangepicker({
+        $('#date_form1').daterangepicker({
 
-            autoApply: true,
-            showDropdowns: true,
-            locale: {
-                "format": "DD-MMM-YYYY",
+                autoApply: true,
+                showDropdowns: true,
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf(
+                        'month')]
+                },
+                locale: {
+                    "format": "DD-MMM-YYYY",
+                }
+            },
+            function(start, end, label) {
+
+                const from_date = start.format('YYYY-MM-DD');
+                const to_date = end.format('YYYY-MM-DD');
+                const employee_id = $("#employee_id").val();
+                const status = $("#status").val();
+                sd = from_date;
+                ed = to_date;
+                attendance_flter(from_date, to_date, status, emps_id);
+
             }
-        });
+        );
 
-        $('.daterangea-picker-multi-date').on('apply.daterangepicker', function(ev, picker) {
-            const from_date = picker.startDate.format('YYYY-MM-DD');
-
-            const to_date = picker.endDate.format('YYYY-MM-DD');
-            const status = $("#status").val();
-            sd = from_date;
-            ed = to_date;
-            attendance_flter(from_date, to_date, status,emps_id);
-        });
 
 
         $('.att_status').on('change', function(e) {
@@ -413,28 +429,25 @@
             var to_d = moment(ed).format('YYYY-MM-DD');
 
             // this function will call after get every value
-            attendance_flter(from_d, to_d, status,emps_id);
+            attendance_flter(from_d, to_d, status, emps_id);
 
         });
 
         $('#new_employee_id').on('change', function(e) {
-            status = $(this).val();
             new_employee_id = $(this).val();
 
             var from_d = moment(sd).format('YYYY-MM-DD');
             var to_d = moment(ed).format('YYYY-MM-DD');
 
             // this function will call after get every value
-            attendance_flter(from_d, to_d, status,new_employee_id);
+            attendance_flter(from_d, to_d, status, new_employee_id);
 
         });
 
         //date range
 
-        function attendance_flter(from_date, to_date, status,new_employee_id) {
-            var emp_id = $("#emp_mid_val").val();
-            // var new_employee_id = $("#new_employee_id").val();
-            // alert(new_employee_id);
+        function attendance_flter(from_date, to_date, status, new_employee_id) {
+
             //data table
             aTable = $('#EntryTable').DataTable({
                 processing: false,
@@ -445,6 +458,10 @@
                     "targets": "_all",
                 }],
                 pageLength: 31,
+                columnDefs: [{
+                    "defaultContent": "-",
+                    "targets": "_all",
+                }],
                 lengthMenu: [10, 20, 31, 50, 100, 200, 500],
                 bDestroy: true,
                 initComplete: function(settings, json) {
@@ -511,12 +528,12 @@
                 ordering: false,
                 // paging: false,
                 ajax: {
-                    url: "/team-employee-attendance-list-ajax/"+emp_id+"/path",
+                    url: "/team-employee-attendance-list-ajax/" + new_employee_id + "/path",
                     data: {
                         from_date: from_date,
                         to_date: to_date,
                         status: status,
-                        new_employee_id:new_employee_id,
+                        new_employee_id: new_employee_id,
                     }
                 },
                 columns: [{
@@ -767,86 +784,82 @@
 
         //late form submit
 
-        var firstValue = $("#my_late_form").serialize();
+        // var firstValue = $("#my_late_form").serialize();
 
-        function LateFromCheck() {
-            const reason = $("#late_reason").val();
+        // function LateFromCheck() {
+        //     const reason = $("#late_reason").val();
 
-            if (reason == '') {
-                message('Reason Field is Empty!', '#FF0000', 'white', 'error', 'Error');
-                document.getElementById("reason").focus();
-                return false;
-            }
+        //     if (reason == '') {
+        //         message('Reason Field is Empty!', '#FF0000', 'white', 'error', 'Error');
+        //         document.getElementById("reason").focus();
+        //         return false;
+        //     }
 
-            lateApplicationSave();
-            return true;
-        }
+        //     lateApplicationSave();
+        //     return true;
+        // }
 
-        function lateApplicationSave() {
-            var allInputs = $("#my_late_form").serialize();
-            if (firstValue == allInputs) {
-                message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
-            } else {
-                $.ajax({
-                    beforeSend: function() {
-                        $('#spinShowHide').show();
-                    },
-                    error: function(res) {
-                        $('#spinShowHide').hide();
-                    },
-                    complete: function() {
-                        $('#spinShowHide').hide();
-                    },
-                    type: 'POST',
-                    url: "{{ route('store.lateAttendanceApplication') }}", // Route
+        // function lateApplicationSave() {
+        //     var allInputs = $("#my_late_form").serialize();
+        //     if (firstValue == allInputs) {
+        //         message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
+        //     } else {
+        //         $.ajax({
+        //             beforeSend: function() {
+        //                 $('#spinShowHide').show();
+        //             },
+        //             error: function(res) {
+        //                 $('#spinShowHide').hide();
+        //             },
+        //             complete: function() {
+        //                 $('#spinShowHide').hide();
+        //             },
+        //             type: 'POST',
+        //             url: "{{ route('store.lateAttendanceApplication') }}", // Route
 
-                    cache: false,
-                    processData: false,
-                    data: allInputs,
+        //             cache: false,
+        //             processData: false,
+        //             data: allInputs,
 
-                    success: function(res) {
-                        if (res.types == 'e') {
-                            message(res.messege, '#FF0000', 'white', 'error', 'error');
-                        } else {
+        //             success: function(res) {
+        //                 if (res.types == 'e') {
+        //                     message(res.messege, '#FF0000', 'white', 'error', 'error');
+        //                 } else {
 
-                            message(res.messege, '#29912b', 'white', 'error', 'Success');
-                            $('#leave_type option:first').prop('selected', true).trigger(
-                                "change"); // reset dropdown value
-
-
-                            document.getElementById('my_late_form').reset();
-
-                            $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-                                // $.switcher();
-                            });
-                        }
-                    }
-
-                });
-            }
-        }
-
-        $('.from_date').daterangepicker({
-            autoApply: true,
-            singleDatePicker: true,
-            locale: {
-                format: "DD-MMM-YYYY",
-            },
-
-        });
+        //                     message(res.messege, '#29912b', 'white', 'error', 'Success');
+        //                     $('#leave_type option:first').prop('selected', true).trigger(
+        //                         "change"); // reset dropdown value
 
 
-        $('.daterangea').daterangepicker({
-            autoApply: true,
-            showDropdowns: true,
-            autoUpdateInput: false,
-            "locale": {
-                "format": "DD-MMM-YYYY",
-            }
-        });
+        //                     document.getElementById('my_late_form').reset();
+
+        //                     $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
+        //                         // $.switcher();
+        //                     });
+        //                 }
+        //             }
+
+        //         });
+        //     }
+        // }
+
+        // $('.from_date').daterangepicker({
+        //     autoApply: true,
+        //     singleDatePicker: true,
+        //     locale: {
+        //         format: "DD-MMM-YYYY",
+        //     },
+
+        // });
 
 
-
-
+        // $('.daterangea').daterangepicker({
+        //     autoApply: true,
+        //     showDropdowns: true,
+        //     autoUpdateInput: false,
+        //     "locale": {
+        //         "format": "DD-MMM-YYYY",
+        //     }
+        // });
     </script>
 @endsection
