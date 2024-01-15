@@ -26,8 +26,8 @@ class TeamAttendanceController extends Controller
         }else{
             $hobu_id = Auth::user()->emp_id;
             // dd($hobu_id);
-            $data1 = Emp::where('status',1)->where('hobu',$hobu_id);
-            $data2 = Emp::where('status',1)->where('line_manager',$hobu_id)->union($data1);
+            $data1 = Emp::where('status','Active')->where('hobu',$hobu_id);
+            $data2 = Emp::where('status','Active')->where('line_manager',$hobu_id)->union($data1);
             $emps = $data2->get();
 
         }
