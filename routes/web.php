@@ -156,7 +156,7 @@ Route::group(['middleware' => ['auth']], function () {
     // team attendance
     Route::get('/my-team-attendance', [TeamAttendanceController::class, 'index'])->name('team-Attendance.my-team-attendance');
     Route::get('/get-my-team-attendance', [TeamAttendanceController::class, 'getMyTeamAttendance'])->name('team-Attendance.get-my-team-attendance');
-    Route::get('/team-employee-attendance-list/{emp_mid}', [TeamAttendanceController::class, 'getTeamEmpAttendanceList'])->name('team-Attendance.getTeamEmpAttendanceList');
+    Route::get('/team-employee-attendance-list/{emp_mid}/{from_date}/{to_date}', [TeamAttendanceController::class, 'getTeamEmpAttendanceList'])->name('team-Attendance.getTeamEmpAttendanceList');
     Route::get('/team-employee-attendance-list-ajax/{emp_mid}/path', [TeamAttendanceController::class, 'getTeamEmpAttendanceListAjax'])->name('team-Attendance.getTeamEmpAttendanceListAjax');
 
     //late attendance application
@@ -172,13 +172,9 @@ Route::group(['middleware' => ['auth']], function () {
 
     // Change Password
     Route::get('/cp', [CpController::class, 'index'])->name('cp');
+    Route::get('/cp-action', [CpController::class, 'ops'])->name('cpa');
+    Route::get('/cp', [CpController::class, 'index'])->name('cp');
     Route::post('/cp-action', [CpController::class, 'ops'])->name('cpa');
-
-    // Profile
-    Route::get('/profile', [ProfileController::class, 'index'])->name('goProfile');
-    Route::post('/store', [ProfileController::class, 'store'])->name('profile_save');
-
-    // Holidays
     Route::get('/go_holidays', [HolidaysController::class, 'index'])->name('go_holidays');
     Route::post('/holidays.store', [HolidaysController::class, 'store'])->name('holidays.store');
     Route::get('/delholidays/{id}', [HolidaysController::class, 'delholidays'])->name('delholidays');
