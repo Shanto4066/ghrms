@@ -119,7 +119,9 @@
 
                     <div class="col-md-9">
                         <div class="card">
+                            <span class="title-of-represent p-5 pb-0"> </span>
                             <div class="card-body">
+
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="row">
@@ -853,7 +855,9 @@
                 bDestroy: true,
 
                 initComplete: function(settings, json) {
+                    // moment(testDate).format('MM/DD/YYYY');
 
+                    $('.title-of-represent').html('<b>Attendance from '+moment(from_date).format('DD-MMM-YYYY')+' To ' +moment(to_date).format('DD-MMM-YYYY')+'</b>');
 
                     var table = $('#EntryTable').DataTable();
 
@@ -1268,7 +1272,7 @@
             }
         }
 
-        
+
         function leaveType() {
             var element = $('#leave_type').find('option:selected');
             var responsible_person_status = element.attr("data-responsible-person");
