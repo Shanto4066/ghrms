@@ -345,8 +345,13 @@
 @section('script')
     <script>
         //select2
-        var sd = '';
-        var ed = '';
+        // from_date_controller
+        // to_date_controller
+        var date1 = "<?php echo $from_date_controller; ?>";
+        var date2 = "<?php echo $to_date_controller; ?>";
+
+        var sd = date1;
+        var ed = date2;
         $(document).ready(function() {
             $('.select2').select2();
             $('#status').select2();
@@ -358,8 +363,8 @@
 
             var cMonth = moment().add(-1, 'months').format('MMM');
 
-            sd = 25 + '-' + cMonth + '-' + yar;
-            ed = 26 + '-' + mnt + '-' + yar;
+            // sd = 25 + '-' + cMonth + '-' + yar;
+            // ed = 26 + '-' + mnt + '-' + yar;
             $('#date_form1').val(sd + ' - ' + ed);
 
             attendance_flter(sd, ed, status);
