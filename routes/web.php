@@ -172,13 +172,9 @@ Route::group(['middleware' => ['auth']], function () {
 
     // Change Password
     Route::get('/cp', [CpController::class, 'index'])->name('cp');
+    Route::get('/cp-action', [CpController::class, 'ops'])->name('cpa');
+    Route::get('/cp', [CpController::class, 'index'])->name('cp');
     Route::post('/cp-action', [CpController::class, 'ops'])->name('cpa');
-
-    // Profile
-    Route::get('/profile', [ProfileController::class, 'index'])->name('goProfile');
-    Route::post('/store', [ProfileController::class, 'store'])->name('profile_save');
-
-    // Holidays
     Route::get('/go_holidays', [HolidaysController::class, 'index'])->name('go_holidays');
     Route::post('/holidays.store', [HolidaysController::class, 'store'])->name('holidays.store');
     Route::get('/delholidays/{id}', [HolidaysController::class, 'delholidays'])->name('delholidays');
