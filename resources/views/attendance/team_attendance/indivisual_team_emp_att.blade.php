@@ -74,7 +74,9 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8 mb-3">
-        <h2 class="fs-lg fw-medium me-auto">Attendance Details Of <span class="py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium">{{ $emp_name->full_name }}</span></h2>
+        <h2 class="fs-lg fw-medium me-auto">Attendance Details
+            {{-- Of <span class="py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium">{{ $emp_name->full_name }}</span> --}}
+        </h2>
     </div>
 
     <div class="box p-5">
@@ -110,6 +112,19 @@
                                                     <option value="Holiday">Holiday</option>
                                                 </select>
                                                 <label for="status">Status</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-label-group in-border mt-3">
+                                                <select class="custom-select w-100 form-control select2 employee_list"
+                                                    id="new_employee_id" name="new_employee_id" form="attendance-search">
+                                                    <option value="">Choose...</option>
+                                                    @foreach ($emps as $emp)
+                                                        <option value="{{ $emp->id }}" {{ $emp->id ==$emp_mid ?'selected':'' }}>
+                                                            {{ Str::ucfirst($emp->full_name) }}</option>
+                                                    @endforeach
+                                                </select>
+                                                <label for="status">Employee</label>
                                             </div>
                                         </div>
                                     </div>
@@ -240,7 +255,7 @@
             <thead>
                 <tr class="intro-y-">
                     <th>SL#</th>
-                    {{-- <th>Employee Name</th> --}}
+                    <th>Employee Name</th>
                     <th>Date</th>
                     <th>Day Name</th>
                     <th>In Time</th>
@@ -349,7 +364,7 @@
         // to_date_controller
         var date1 = "<?php echo $from_date_controller; ?>";
         var date2 = "<?php echo $to_date_controller; ?>";
-
+        var emps_id = '';
         var sd = date1;
         var ed = date2;
         $(document).ready(function() {
@@ -357,7 +372,7 @@
             $('#status').select2();
             $('#date_form1').val("");
             var status = '';
-
+            var emps_id = $("#new_employee_id").val();
             var mnt = moment().format('MMM');
             var yar = moment().format('YYYY');
 
@@ -367,7 +382,7 @@
             // ed = 26 + '-' + mnt + '-' + yar;
             $('#date_form1').val(sd + ' - ' + ed);
 
-            attendance_flter(sd, ed, status);
+            attendance_flter(sd, ed, status,emps_id);
 
         });
 
@@ -388,7 +403,7 @@
             const status = $("#status").val();
             sd = from_date;
             ed = to_date;
-            attendance_flter(from_date, to_date, status);
+            attendance_flter(from_date, to_date, status,emps_id);
         });
 
 
@@ -398,20 +413,37 @@
             var to_d = moment(ed).format('YYYY-MM-DD');
 
             // this function will call after get every value
-            attendance_flter(from_d, to_d, status);
+            attendance_flter(from_d, to_d, status,emps_id);
+
+        });
+
+        $('#new_employee_id').on('change', function(e) {
+            status = $(this).val();
+            new_employee_id = $(this).val();
+
+            var from_d = moment(sd).format('YYYY-MM-DD');
+            var to_d = moment(ed).format('YYYY-MM-DD');
+
+            // this function will call after get every value
+            attendance_flter(from_d, to_d, status,new_employee_id);
 
         });
 
         //date range
 
-        function attendance_flter(from_date, to_date, status) {
+        function attendance_flter(from_date, to_date, status,new_employee_id) {
             var emp_id = $("#emp_mid_val").val();
-
+            // var new_employee_id = $("#new_employee_id").val();
+            // alert(new_employee_id);
             //data table
             aTable = $('#EntryTable').DataTable({
                 processing: false,
                 serverSide: false,
                 responsive: true,
+                columnDefs: [{
+                    "defaultContent": "-",
+                    "targets": "_all",
+                }],
                 pageLength: 31,
                 lengthMenu: [10, 20, 31, 50, 100, 200, 500],
                 bDestroy: true,
@@ -480,24 +512,24 @@
                 // paging: false,
                 ajax: {
                     url: "/team-employee-attendance-list-ajax/"+emp_id+"/path",
-                    // url: "{{ route('attendance.get-my-own-attendance') }}",
                     data: {
                         from_date: from_date,
                         to_date: to_date,
                         status: status,
+                        new_employee_id:new_employee_id,
                     }
                 },
                 columns: [{
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex'
                     },
-                    // {
-                    //     render: function(data, type, row) {
+                    {
+                        render: function(data, type, row) {
 
-                    //         return row.full_name;
+                            return row.full_name;
 
-                    //     }
-                    // },
+                        }
+                    },
                     {
                         render: function(data, type, row) {
 
