@@ -528,7 +528,7 @@
                 ordering: false,
                 // paging: false,
                 ajax: {
-                    url: "/devcosmic/team-employee-attendance-list-ajax/" + new_employee_id + "/path",
+                    url: "/team-employee-attendance-list-ajax/" + new_employee_id + "/path",
                     data: {
                         from_date: from_date,
                         to_date: to_date,
