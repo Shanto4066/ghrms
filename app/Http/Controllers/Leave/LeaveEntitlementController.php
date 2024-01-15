@@ -134,7 +134,7 @@ class LeaveEntitlementController extends Controller
             where e.emp_type=et.id and e.emp_type not in (lt.emp_type) and e.id =? and lp.status =1
             and if(upper(e.gender)='FEMALE',1,lt.gender_specification) = (if(upper(e.gender)='FEMALE',1,'all'))", [$employee_id]);
 
-            dd($results);
+            // dd($results);
 
             $page = View('leave.entitlement.ajax.tableBody_pro', [
                 'results' => $results,
