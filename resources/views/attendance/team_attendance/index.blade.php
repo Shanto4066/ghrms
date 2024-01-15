@@ -97,8 +97,8 @@
 
                                         <div class="col-md-12">
                                             <div class="form-label-group in-border mt-3">
-                                                <select class="custom-select w-100 form-control select2 employee_list"
-                                                    id="employee_id" name="employee_id" form="attendance-search">
+                                                <select class="w-100 form-control select2 employee_list" id="employee_id"
+                                                    name="employee_id" form="attendance-search" style="height: 36px;">
                                                     <option value="">Choose...</option>
                                                     @foreach ($emps as $emp)
                                                         <option value="{{ $emp->id }}">
@@ -257,43 +257,52 @@
 
 @section('script')
     <script>
+        var sd = '';
+        var ed = '';
+        var employee_id = '';
+
         $(document).ready(function() {
             $('.select2').select2();
             $('#status').select2();
             $('#employee_id').select2();
+            sd = moment().format("YYYY-MM-DD");
+            ed = moment().format("YYYY-MM-DD");
 
-            $('#date_form1').val("");
-            var employee_id = '';
-
-            sd = moment().format("DD-MMM-YYYY");
-            ed = moment().format("DD-MMM-YYYY");
-            $('#date_form1').val(sd + ' - ' + ed);
-
+            attendance_flter(sd, ed, employee_id);
 
         });
-        setTimeout(function() {
-            attendance_flter(sd, ed, employee_id)
-        }, 3000);
 
-        $('.daterangea-picker-multi-date').daterangepicker({
 
-            autoApply: true,
-            showDropdowns: true,
-            locale: {
-                "format": "DD-MMM-YYYY",
+
+        $('#date_form1').daterangepicker({
+
+                autoApply: true,
+                showDropdowns: true,
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf(
+                        'month')]
+                },
+                locale: {
+                    "format": "DD-MMM-YYYY",
+                }
+            },
+            function(start, end, label) {
+
+                const from_date = start.format('YYYY-MM-DD');
+                const to_date = end.format('YYYY-MM-DD');
+                const employee_id = $("#employee_id").val();
+
+                sd = from_date;
+                ed = to_date;
+                attendance_flter(from_date, to_date, employee_id);
+
             }
-        });
-
-        $('.daterangea-picker-multi-date').on('apply.daterangepicker', function(ev, picker) {
-            from_date = picker.startDate.format('YYYY-MM-DD');
-
-            to_date = picker.endDate.format('YYYY-MM-DD');
-            sd = from_date;
-            ed = to_date;
-            const employee_id = $("#employee_id").val();
-
-            attendance_flter(from_date, to_date, employee_id);
-        });
+        );
 
         $('.employee_list').on('change', function(e) {
             employee_id = $("#employee_id").val();
@@ -316,17 +325,18 @@
                     "targets": "_all",
                 }],
                 pageLength: 31,
-                lengthMenu: [[10, 25,31, 50, 100, -1], [10, 25,31, 50, 100, "All"]],
+                ordering: false,
+                columnDefs: [{
+                    "defaultContent": "-",
+                    "targets": "_all",
+                }],
+                lengthMenu: [
+                    [10, 25, 31, 50, 100, -1],
+                    [10, 25, 31, 50, 100, "All"]
+                ],
                 bDestroy: true,
                 language: {
                     searchPlaceholder: "Search by anything"
-                },
-                rowCallback: function(row, data, index) {
-
-                    if (data.full_name == '') {
-                        $(row).remove();
-                    }
-
                 },
                 initComplete: function(settings, json) {
 
@@ -334,98 +344,49 @@
 
                     var table = $('#EntryTable').DataTable();
 
-                    if (emp_sl) {
-                        var cPresent = table.rows(function(idx, data, node) {
-                            $('.total-present').html(data.Present);
-                        });
-                        var cAbsent = table.rows(function(idx, data, node) {
 
-                            $('.total-absent').html(data.Absent);
-                        });
+                    var cPresent = table.rows(function(idx, data, node) {
+                        return data.Present > 0 ? true : false;
+                    }).count();
 
-                        var cLate = table.rows(function(idx, data, node) {
+                    var cAbsent = table.rows(function(idx, data, node) {
+                        return data.Absent > 0 ? true : false;
+                    }).count();
 
-                            $('.total-late').html(data.Late);
+                    var cLate = table.rows(function(idx, data, node) {
+                        return data.Late > 0 ? true : false;
+                    }).count();
 
-                        });
+                    var cweekend = table.rows(function(idx, data, node) {
+                        return data.Weekend > 0 ? true : false;
+                    }).count();
 
-                        var cweekend = table.rows(function(idx, data, node) {
+                    var cLateApplied = table.rows(function(idx, data, node) {
+                        return data.Late_Applied > 0 ? true : false;
+                    }).count();
 
-                            $('.total-late-absent').html(data.Weekend);
+                    var cLateApproved = table.rows(function(idx, data, node) {
+                        return data.Late_Approved > 0 ? true : false;
+                    }).count();
 
-                        });
+                    var cHoliday = table.rows(function(idx, data, node) {
+                        return data.Holiday > 0 ? true : false;
+                    }).count();
 
-                        var cLateApplied = table.rows(function(idx, data, node) {
-                            $('.total-late-applied').html(data.Late_Applied);
+                    var cLeave = table.rows(function(idx, data, node) {
+                        return data.Leaveses > 0 ? true : false;
+                    }).count();
 
-                        });
+                    var total_offday = cweekend + cHoliday;
 
-                        var cLateApproved = table.rows(function(idx, data, node) {
+                    $('.total-present').html(cPresent);
+                    $('.total-absent').html(cAbsent);
+                    $('.total-late').html(cLate);
+                    $('.total-late-applied').html(cLateApplied);
+                    $('.total-late-approved').html(cLateApproved);
+                    $('.total-late-absent').html(cweekend);
+                    $('.total-leaves').html(cLeave);
 
-                            $('.total-late-approved').html(data.Late_Approved);
-
-                        });
-
-                        // var cHoliday = table.rows(function(idx, data, node) {
-                        //     return data.Holiday;
-                        //     $('.total-late-absent').html(data.Holiday);
-
-                        var cLeave = table.rows(function(idx, data, node) {
-
-                            $('.total-leaves').html(data.Leaveses);
-                        });
-
-                        var cLeave = table.rows(function(idx, data, node) {
-                            console.log(data);
-                            $('.total-leaves').html(data.Leaveses);
-                        });
-
-                        var cPresent = table.rows(function(idx, data, node) {
-                            return data.Present;
-                        }).sum();
-
-                        var cAbsent = table.rows(function(idx, data, node) {
-                            return data.Absent;
-                        }).sum();
-
-                        var cLate = table.rows(function(idx, data, node) {
-                            return data.Late;
-                        }).sum();
-
-                        var cweekend = table.rows(function(idx, data, node) {
-                            return data.Weekend;
-                        }).sum();
-
-                        var cLateApplied = table.rows(function(idx, data, node) {
-                            return data.Late_Applied;
-                        }).sum();
-
-                        var cLateApproved = table.rows(function(idx, data, node) {
-                            return data.Late_Approved;
-                        }).sum();
-
-                        var cHoliday = table.rows(function(idx, data, node) {
-                            return data.Holiday;
-                        }).sum();
-
-                        var cLeave = table.rows(function(idx, data, node) {
-                            return data.Leaveses;
-                        }).sum();
-
-                        var cLeave = table.rows(function(idx, data, node) {
-                            return data.Leaveses;
-                        }).count();
-
-                        var total_offday = cweekend + cHoliday;
-
-                        $('.total-present').html(cPresent);
-                        $('.total-absent').html(cAbsent);
-                        $('.total-late').html(cLate);
-                        $('.total-late-applied').html(cLateApplied);
-                        $('.total-late-approved').html(cLateApproved);
-                        $('.total-late-absent').html(cweekend);
-                        $('.total-leaves').html(cLeave);
-                    }
 
                     $('.counter-value').each(function() {
                         $(this).prop('Counter', 0).animate({
@@ -439,8 +400,6 @@
                         });
                     });
                 },
-                ordering: false,
-                // paging: false,
                 ajax: {
                     url: "{{ route('team-Attendance.get-my-team-attendance') }}",
                     data: {
@@ -529,7 +488,8 @@
 
 
 
-                            html += '<a href="/team-employee-attendance-list/' + emp_mid +'/'+ from_date +'/'+to_date+
+                            html += '<a href="/team-employee-attendance-list/' + emp_mid + '/' + from_date +
+                                '/' + to_date +
                                 '" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px;">';
                             html += '<i class="fa fa-list-check"></i></a>'
 
