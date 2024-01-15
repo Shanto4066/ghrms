@@ -75,8 +75,10 @@
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8 mb-3">
         <h2 class="fs-lg fw-medium me-auto">Attendance Details
-            {{-- Of <span class="py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium">{{ $emp_name->full_name }}</span> --}}
+            Of <span id="emptitle"
+                class="py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium"> {{ $emp_name->full_name }}</span>
         </h2>
+
     </div>
 
     <div class="box p-5">
@@ -365,7 +367,7 @@
         // to_date_controller
         var date1 = "<?php echo $from_date_controller; ?>";
         var date2 = "<?php echo $to_date_controller; ?>";
-        var emps_id = '';
+        var emps_id = $("#new_employee_id").val();
         var sd = date1;
         var ed = date2;
         $(document).ready(function() {
@@ -373,7 +375,7 @@
             $('#status').select2();
             $('#date_form1').val("");
             var status = '';
-            var emps_id = $("#new_employee_id").val();
+            // var emps_id = $("#new_employee_id").val();
             var mnt = moment().format('MMM');
             var yar = moment().format('YYYY');
 
@@ -424,6 +426,7 @@
             status = $(this).val();
             var from_d = moment(sd).format('YYYY-MM-DD');
             var to_d = moment(ed).format('YYYY-MM-DD');
+            var emps_id = $("#new_employee_id").val();
 
             // this function will call after get every value
             attendance_flter(from_d, to_d, status, emps_id);
@@ -436,6 +439,11 @@
             var from_d = moment(sd).format('YYYY-MM-DD');
             var to_d = moment(ed).format('YYYY-MM-DD');
 
+            var e = document.getElementById("new_employee_id");
+            var value = e.value;
+            var text = e.options[e.selectedIndex].text;
+
+            $('#emptitle').html(text);
             // this function will call after get every value
             attendance_flter(from_d, to_d, status, new_employee_id);
 
@@ -775,88 +783,5 @@
                 });
             });
         }
-
-
-
-
-        //late form submit
-
-        // var firstValue = $("#my_late_form").serialize();
-
-        // function LateFromCheck() {
-        //     const reason = $("#late_reason").val();
-
-        //     if (reason == '') {
-        //         message('Reason Field is Empty!', '#FF0000', 'white', 'error', 'Error');
-        //         document.getElementById("reason").focus();
-        //         return false;
-        //     }
-
-        //     lateApplicationSave();
-        //     return true;
-        // }
-
-        // function lateApplicationSave() {
-        //     var allInputs = $("#my_late_form").serialize();
-        //     if (firstValue == allInputs) {
-        //         message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
-        //     } else {
-        //         $.ajax({
-        //             beforeSend: function() {
-        //                 $('#spinShowHide').show();
-        //             },
-        //             error: function(res) {
-        //                 $('#spinShowHide').hide();
-        //             },
-        //             complete: function() {
-        //                 $('#spinShowHide').hide();
-        //             },
-        //             type: 'POST',
-        //             url: "{{ route('store.lateAttendanceApplication') }}", // Route
-
-        //             cache: false,
-        //             processData: false,
-        //             data: allInputs,
-
-        //             success: function(res) {
-        //                 if (res.types == 'e') {
-        //                     message(res.messege, '#FF0000', 'white', 'error', 'error');
-        //                 } else {
-
-        //                     message(res.messege, '#29912b', 'white', 'error', 'Success');
-        //                     $('#leave_type option:first').prop('selected', true).trigger(
-        //                         "change"); // reset dropdown value
-
-
-        //                     document.getElementById('my_late_form').reset();
-
-        //                     $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-        //                         // $.switcher();
-        //                     });
-        //                 }
-        //             }
-
-        //         });
-        //     }
-        // }
-
-        // $('.from_date').daterangepicker({
-        //     autoApply: true,
-        //     singleDatePicker: true,
-        //     locale: {
-        //         format: "DD-MMM-YYYY",
-        //     },
-
-        // });
-
-
-        // $('.daterangea').daterangepicker({
-        //     autoApply: true,
-        //     showDropdowns: true,
-        //     autoUpdateInput: false,
-        //     "locale": {
-        //         "format": "DD-MMM-YYYY",
-        //     }
-        // });
     </script>
 @endsection
