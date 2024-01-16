@@ -91,8 +91,8 @@
                         <div class="card zoom-in shadow-lg rounded-3">
                             <div class="card-body p-1">
                                 <div class="d-flex justify-content-between p-1">
-                                    <div class="float-left">
-                                        <i class="fa-brands fa-slack fa-2x w3-text-red"></i>
+                                    <div class="float-left hvr-icon-spin">
+                                        <i class="fa-brands fa-slack fa-2x w3-text-red hvr-icon"></i>
                                     </div>
                                 </div>
                                 <div class="box-value mt-3 ">
@@ -109,8 +109,8 @@
                         <div class="card zoom-in shadow-lg rounded-3">
                             <div class="card-body p-1">
                                 <div class="d-flex justify-content-between p-1">
-                                    <div class="float-left">
-                                        <i class="fa-solid fa-location-crosshairs fa-2x w3-text-teal"></i>
+                                    <div class="float-left hvr-icon-spin">
+                                        <i class="fa-solid fa-location-crosshairs fa-2x w3-text-teal hvr-icon"></i>
                                     </div>
                                 </div>
                                 <div class="box-value mt-3 ">
@@ -145,7 +145,7 @@
                         <div class="card zoom-in shadow-lg rounded-3">
                             <div class="card-body p-1">
                                 <div class="d-flex justify-content-between p-1">
-                                    <div class="float-left">
+                                    <div class="float-left hvr-icon-spin">
                                         <i class="fa-regular fa-handshake fa-2x w3-text-brown"></i>
                                     </div>
                                 </div>
@@ -239,7 +239,7 @@
             </div>
 
             <div class="col-sm-12 col-md-3 col-lg-3 h-50">
-                <div class="card shadow-lg rounded-3 h-100">
+                {{-- <div class="card shadow-lg rounded-3 h-100">
                     <div class="card-header">
                         <div class="card-title text-center w3-text-blue-grey text-uppercase">
                             Location Wise Head
@@ -248,7 +248,7 @@
                     <div class="card-body p-1">
                         <canvas id="hBar" width="150" height="100"></canvas>
                     </div>
-                </div>
+                </div> --}}
             </div>
             <div class="col-sm-12 col-md-3 col-lg-3 h-100">
 
@@ -334,76 +334,76 @@
         });
 
 
-        const ctx = document.getElementById('hBar').getContext('2d');
-        var purple_orange_gradient = ctx.createLinearGradient(199, 16, 16, 50);
-        purple_orange_gradient.addColorStop(0, '#01809e');
-        purple_orange_gradient.addColorStop(1, '#02166a');
-        const chart1 = new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: ['Gulshan', 'Banani', 'Uttara', 'Airport', 'CTG'],
-                datasets: [{
-                    backgroundColor: purple_orange_gradient,
-                    hoverBackgroundColor: purple_orange_gradient,
-                    hoverBorderWidth: 2,
-                    hoverBorderColor: '#02166a',
-                    data: [13, 11, 10, 33, 42]
-                }]
-            },
-            options: {
-                responsive: true,
-                indexAxis: 'y',
-                elements: {
-                    bar: {
-                        borderRadius: 5
-                    }
-                },
-                scales: {
-                    y: {
-                        grid: {
-                            display: false
-                        },
-                        ticks: {
-                            color: '#607D8B',
-                            beginAtZero: true,
-                            font: {
-                                size: 10,
-                                family: 'Montserrat',
-                            }
-                        }
-                    },
-                    x: {
-                        display: false,
-                    }
-                },
-                plugins: {
-                    colorschemes: {
-                        scheme: 'brewer.Paired12'
-                    },
-                    legend: {
-                        display: false
-                    },
-                    datalabels: {
-                        color: 'white',
-                        textAlign: 'center',
-                        labels: {
-                            title: {
-                                font: {
-                                    size: 10,
-                                    family: 'Montserrat',
-                                }
-                            }
-                        },
-                        formatter: function(value, ctx) {
-                            var index = ctx.dataIndex;
-                            var label = ctx.chart.data.labels[index];
-                            // return label + '\n' + value;
-                            return value;
-                        }
-                    }
+        // const ctx = document.getElementById('hBar').getContext('2d');
+        // var purple_orange_gradient = ctx.createLinearGradient(199, 16, 16, 50);
+        // purple_orange_gradient.addColorStop(0, '#01809e');
+        // purple_orange_gradient.addColorStop(1, '#02166a');
+        // const chart1 = new Chart(ctx, {
+        //     type: 'bar',
+        //     data: {
+        //         labels: ['Gulshan', 'Banani', 'Uttara', 'Airport', 'CTG'],
+        //         datasets: [{
+        //             backgroundColor: purple_orange_gradient,
+        //             hoverBackgroundColor: purple_orange_gradient,
+        //             hoverBorderWidth: 2,
+        //             hoverBorderColor: '#02166a',
+        //             data: [13, 11, 10, 33, 42]
+        //         }]
+        //     },
+        //     options: {
+        //         responsive: true,
+        //         indexAxis: 'y',
+        //         elements: {
+        //             bar: {
+        //                 borderRadius: 5
+        //             }
+        //         },
+        //         scales: {
+        //             y: {
+        //                 grid: {
+        //                     display: false
+        //                 },
+        //                 ticks: {
+        //                     color: '#607D8B',
+        //                     beginAtZero: true,
+        //                     font: {
+        //                         size: 10,
+        //                         family: 'Montserrat',
+        //                     }
+        //                 }
+        //             },
+        //             x: {
+        //                 display: false,
+        //             }
+        //         },
+        //         plugins: {
+        //             colorschemes: {
+        //                 scheme: 'brewer.Paired12'
+        //             },
+        //             legend: {
+        //                 display: false
+        //             },
+        //             datalabels: {
+        //                 color: 'white',
+        //                 textAlign: 'center',
+        //                 labels: {
+        //                     title: {
+        //                         font: {
+        //                             size: 10,
+        //                             family: 'Montserrat',
+        //                         }
+        //                     }
+        //                 },
+        //                 formatter: function(value, ctx) {
+        //                     var index = ctx.dataIndex;
+        //                     var label = ctx.chart.data.labels[index];
+        //                     // return label + '\n' + value;
+        //                     return value;
+        //                 }
+        //             }
 
-                }
-            }
-        });
+        //         }
+        //     }
+        // });
     </script>
 @endsection

@@ -116,6 +116,7 @@
 
                     <div class="col-md-9">
                         <div class="card">
+                            <span class="title-of-represent p-5 pb-0"> Today's Attendance</span>
                             <div class="card-body">
                                 <div class="row">
                                     <div class="col-md-12">
@@ -326,10 +327,6 @@
                 }],
                 pageLength: 31,
                 ordering: false,
-                columnDefs: [{
-                    "defaultContent": "-",
-                    "targets": "_all",
-                }],
                 lengthMenu: [
                     [10, 25, 31, 50, 100, -1],
                     [10, 25, 31, 50, 100, "All"]
@@ -339,12 +336,11 @@
                     searchPlaceholder: "Search by anything"
                 },
                 initComplete: function(settings, json) {
+                    // $('.title-of-represent').html('Attendance From '+from_date+' To '+to_date);
 
                     emp_sl = $("#employee_id").val();
 
                     var table = $('#EntryTable').DataTable();
-
-
                     var cPresent = table.rows(function(idx, data, node) {
                         return data.Present > 0 ? true : false;
                     }).count();
@@ -386,7 +382,6 @@
                     $('.total-late-approved').html(cLateApproved);
                     $('.total-late-absent').html(cweekend);
                     $('.total-leaves').html(cLeave);
-
 
                     $('.counter-value').each(function() {
                         $(this).prop('Counter', 0).animate({
