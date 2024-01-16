@@ -30,14 +30,20 @@ class TeamAttendanceController extends Controller
             $data2 = Emp::where('status', 'Active')->where('line_manager', $hobu_id)->union($data1);
             $emps = $data2->get();
 
-            // $data = DB::table('v_team_att1')->selectRaw('full_name,emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday"')
-            // ->where('att_date', now()->format('Y-m-d'))->groupBy('full_name')
-            // ->where('emp_mid', $hobu_id)->get();
 
-            // dd($data);
+            $today_att_sum=DB::select('select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,
+            sum(Leaveses) leaves,sum(Weekend) "Weekend",sum(Holiday) "Holiday" from(
+            select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",
+            sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday" from v_team_att1 where att_date=date(now()) and line_manager =?  
+            union ALL 
+            select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",
+            sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday" from v_team_att1 where att_date=date(now()) and hobu =?)C',[ $hobu_id, $hobu_id]);
+
+            // dd($today_att_sum);
+
         }
 
-        return view('attendance.team_attendance.index', compact('emps'));
+        return view('attendance.team_attendance.index', compact('emps','today_att_sum'));
     }
 
     public function getMyTeamAttendance(Request $request)
