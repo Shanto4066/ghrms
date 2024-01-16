@@ -20,18 +20,28 @@ class TeamAttendanceController extends Controller
     public function index()
     {
         $isAdmin = Auth::user()->role_id;
+        $hobu_id = Auth::user()->emp_id;
         if ($isAdmin == 1) {
 
             $empsws = Emp::get();
+
+
         } else {
-            $hobu_id = Auth::user()->emp_id;
             // dd($hobu_id);
             $data1 = Emp::where('status', 'Active')->where('hobu', $hobu_id);
             $data2 = Emp::where('status', 'Active')->where('line_manager', $hobu_id)->union($data1);
             $empsws = $data2->get();
-        }
 
-        return view('attendance.team_attendance.index', compact('empsws'));
+        }
+        $today_att_sum=DB::select('select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,
+        sum(Leaveses) leaves,sum(Weekend) "Weekend",sum(Holiday) "Holiday" from(
+        select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",
+        sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday" from v_team_att1 where att_date=date(now()) and line_manager =?
+        union ALL
+        select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",
+        sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday" from v_team_att1 where att_date=date(now()) and hobu =?)C',[ $hobu_id, $hobu_id]);
+
+        return view('attendance.team_attendance.index', compact('empsws','today_att_sum'));
     }
 
     public function getMyTeamAttendance(Request $request)
@@ -103,19 +113,7 @@ class TeamAttendanceController extends Controller
             ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')->whereBetween('att_date', [$from_date_controller, $to_date_controller])
             ->orderBy('att_date', 'desc')->get();
 
-            $isAdmin = Auth::user()->role_id;
-        if ($isAdmin == 1) {
-
-            $empsws = Emp::get();
-        } else {
-            $hobu_id = Auth::user()->emp_id;
-            // dd($hobu_id);
-            $data1 = Emp::where('status', 'Active')->where('hobu', $hobu_id);
-            $data2 = Emp::where('status', 'Active')->where('line_manager', $hobu_id)->union($data1);
-            $empsws = $data2->get();
-        }
-
-        return view('attendance.team_attendance.indivisual_team_emp_att', compact('attendanceLists', 'emp_mid', 'emp_name', 'from_date_controller', 'to_date_controller','empsws'));
+        return view('attendance.team_attendance.indivisual_team_emp_att', compact('attendanceLists', 'emp_mid', 'emp_name', 'from_date_controller', 'to_date_controller'));
     }
 
     public function getTeamEmpAttendanceListAjax(Request $request)
