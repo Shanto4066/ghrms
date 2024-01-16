@@ -788,8 +788,8 @@
 
             var cMonth = moment().add(-1, 'months').format('MMM');
 
-            sd = 25 + '-' + cMonth + '-' + yar;
-            ed = 26 + '-' + mnt + '-' + 2024;
+            sd = 26 + '-' + cMonth + '-' + yar;
+            ed = 25 + '-' + mnt + '-' + 2024;
             $('#date_form1').val(sd + ' - ' + ed);
             attendance_flter(sd, ed, status);
         });
