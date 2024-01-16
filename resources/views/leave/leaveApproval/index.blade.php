@@ -84,6 +84,48 @@
 
 
     <div class="box p-5">
+        <div class="card mb-2">
+            <div class="card-body">
+                <div class="row">
+                    <form id="leave-search">
+                        <div class="row">
+
+                            <div class="col-md-6">
+                                <div class="form-label-group in-border mt-3">
+                                    <select class="custom-select w-100 form-control select2 " id="employee_id"
+                                        name="employee_id" form="leave-search">
+                                        <option value="">Choose...</option>
+                                        @foreach ($my_empes as $emp)
+                                            <option value="{{ $emp->id }}">
+                                                {{ Str::ucfirst($emp->full_name) }}</option>
+                                        @endforeach
+                                    </select>
+                                    <label for="status">Employee</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-label-group in-border mt-3">
+                                    <select class="custom-select w-100 form-control select2 " id="leave_status"
+                                        name="leave_status" form="leave-search">
+                                        <option value="">Choose...</option>
+                                        <option value="1">Applied</option>
+                                        <option value="2">Request For Revised</option>
+                                        <option value="3">Recommended</option>
+                                        <option value="4">Approved</option>
+                                        <option value="5">Rejected</option>
+                                        <option value="6">Cancel</option>
+                                        <option value="7">Acknowledgment</option>
+                                        <option value="8">Revised</option>
+
+                                    </select>
+                                    <label for="status">Status</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
         <div class="table-responsive">
             <table class="table table-hover table-striped" id="EntryTable" width="100%">
                 <thead>
@@ -984,6 +1026,5 @@
             });
 
         }
-
     </script>
 @endsection
