@@ -62,7 +62,7 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">Late Application List</h2>
+        <h2 class="fs-lg fw-medium me-auto mb-3 mr-5">Late Approval List</h2>
     </div>
 
 
@@ -78,7 +78,7 @@
                                 <div class="form-label-group in-border mt-3">
                                     <select class="custom-select w-100 form-control select2 " id="employee_id"
                                         name="employee_id" form="late-search">
-                                        <option value="">Choose...</option>
+                                        <option value="ALL">ALL</option>
                                         @foreach ($my_empes as $emp)
                                             <option value="{{ $emp->id }}">
                                                 {{ Str::ucfirst($emp->full_name) }}</option>
@@ -91,9 +91,8 @@
                                 <div class="form-label-group in-border mt-3">
                                     <select class="custom-select w-100 form-control select2 " id="leave_status"
                                         name="leave_status" form="late-search">
-                                        <option value="">Choose...</option>
-                                        <option value="Late">Late</option>
-                                        <option value="Late Applied">Late Applied</option>
+                                        <option value="ALL">ALL</option>
+                                        <option selected value="Late Applied">Late Applied</option>
                                         <option value="Late Approved">Late Approved</option>
                                         <option value="Reject">Reject</option>
 
@@ -346,13 +345,15 @@
         });
         var firstValue = $("#my_late_approve_form").serialize();
         //data table
-        aTable = $('#EntryTable').DataTable({
+        var aTable = $('#EntryTable').DataTable({
             processing: false,
             responsive: true,
             serverSide: false,
             pageLength: 30,
             ordering: false,
-            // paging: false,
+            initComplete: function(settings, json) {
+                aTable.columns(7).search('Late Applied').draw();
+            },
             columnDefs: [{
                 "defaultContent": "-",
                 "targets": "_all",
@@ -398,12 +399,12 @@
                     render: function(data, type, row) {
 
                         var intime = row.intime;
-                            if (intime) {
-                                // return moment(row.intime, "HH:mm:ss").format("LT");
-                                return moment(row.intime, "h:mm:ss A").format("HH:mm");
-                            } else {
-                                return "00:00";
-                            }
+                        if (intime) {
+                            // return moment(row.intime, "HH:mm:ss").format("LT");
+                            return moment(row.intime, "h:mm:ss A").format("HH:mm");
+                        } else {
+                            return "00:00";
+                        }
 
                     }
                 },
@@ -565,6 +566,29 @@
                     }
                 },
             ]
+        });
+
+        $('#employee_id').on('change', function() {
+
+            var text = this.options[this.selectedIndex].text;
+            if (text == 'ALL') {
+                aTable.columns(1).search('').draw();
+            } else {
+                aTable.columns(1).search(text).draw();
+            }
+
+        });
+
+
+        $('#leave_status').on('change', function() {
+
+            var text = this.options[this.selectedIndex].text;
+            if (text == 'ALL') {
+                aTable.columns(7).search('').draw();
+            } else {
+                aTable.columns(7).search(text).draw();
+            }
+
         });
 
         // leave application from

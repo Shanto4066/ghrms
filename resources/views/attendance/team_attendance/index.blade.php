@@ -130,7 +130,7 @@
                                                     </div>
                                                     <div class="card-body text-center">
                                                         <h1 class="card-count"> <span
-                                                                class="total-present counter-value">00</span></h1>
+                                                                class="total-present counter-value">{{ $today_att_sum[0]->Present }}</span></h1>
                                                     </div>
                                                 </div>
                                             </div>
@@ -141,7 +141,7 @@
                                                     </div>
                                                     <div class="card-body text-center ">
                                                         <h1 class="card-count"><span
-                                                                class="total-absent counter-value">00</span></h1>
+                                                                class="total-absent counter-value">{{ $today_att_sum[0]->Absent }}</span></h1>
                                                     </div>
                                                 </div>
                                             </div>
@@ -152,7 +152,7 @@
                                                     </div>
                                                     <div class="card-body text-center ">
                                                         <h1 class="card-count"><span
-                                                                class="total-late counter-value">00</span></h1>
+                                                                class="total-late counter-value">{{ $today_att_sum[0]->Late }}</span></h1>
                                                     </div>
                                                 </div>
                                             </div>
@@ -163,7 +163,7 @@
                                                     </div>
                                                     <div class="card-body text-center w3-text-white">
                                                         <h1 class="card-count"><span
-                                                                class="total-late-applied counter-value">00</span>
+                                                                class="total-late-applied counter-value">{{ $today_att_sum[0]->Late_Applied }}</span>
                                                         </h1>
                                                     </div>
                                                 </div>
@@ -179,7 +179,7 @@
                                                     </div>
                                                     <div class="card-body text-center w3-text-white">
                                                         <h1 class="card-count"><span
-                                                                class="total-late-approved counter-value">00</span>
+                                                                class="total-late-approved counter-value">{{ $today_att_sum[0]->Late_Approved }}</span>
                                                         </h1>
                                                     </div>
                                                 </div>
@@ -193,7 +193,7 @@
                                                     </div>
                                                     <div class="card-body text-center">
                                                         <h1 class="card-count"><span
-                                                                class="total-late-reject counter-value">00</span>
+                                                                class="total-late-reject counter-value">0</span>
                                                         </h1>
                                                     </div>
                                                 </div>
@@ -206,7 +206,7 @@
                                                     </div>
                                                     <div class="card-body text-center w3-text-white">
                                                         <h1 class="card-count counter-value"><span
-                                                                class="total-leaves">00</span></h1>
+                                                                class="total-leaves">{{ $today_att_sum[0]->leaves }}</span></h1>
                                                     </div>
                                                 </div>
                                             </div>
@@ -218,7 +218,7 @@
                                                     </div>
                                                     <div class="card-body text-center">
                                                         <h1 class="card-count "><span
-                                                                class="total-late-absent counter-value">00</span>
+                                                                class="total-late-absent counter-value">{{ $today_att_sum[0]->Weekend }}</span>
                                                         </h1>
                                                     </div>
                                                 </div>
@@ -355,63 +355,6 @@
                 },
                 initComplete: function(settings, json) {
                     $('.attendance-date').html('<b>Attendance From '+moment(from_date).format('DD-MMM-YYYY')+' To '+moment(to_date).format('DD-MMM-YYYY')+'</b>');
-
-                    emp_sl = $("#employee_id").val();
-
-                    var table = $('#EntryTable').DataTable();
-                    var cPresent = table.rows(function(idx, data, node) {
-                        return data.Present > 0 ? true : false;
-                    }).count();
-
-                    var cAbsent = table.rows(function(idx, data, node) {
-                        return data.Absent > 0 ? true : false;
-                    }).count();
-
-                    var cLate = table.rows(function(idx, data, node) {
-                        return data.Late > 0 ? true : false;
-                    }).count();
-
-                    var cweekend = table.rows(function(idx, data, node) {
-                        return data.Weekend > 0 ? true : false;
-                    }).count();
-
-                    var cLateApplied = table.rows(function(idx, data, node) {
-                        return data.Late_Applied > 0 ? true : false;
-                    }).count();
-
-                    var cLateApproved = table.rows(function(idx, data, node) {
-                        return data.Late_Approved > 0 ? true : false;
-                    }).count();
-
-                    var cHoliday = table.rows(function(idx, data, node) {
-                        return data.Holiday > 0 ? true : false;
-                    }).count();
-
-                    var cLeave = table.rows(function(idx, data, node) {
-                        return data.Leaveses > 0 ? true : false;
-                    }).count();
-
-                    var total_offday = cweekend + cHoliday;
-
-                    $('.total-present').html(cPresent);
-                    $('.total-absent').html(cAbsent);
-                    $('.total-late').html(cLate);
-                    $('.total-late-applied').html(cLateApplied);
-                    $('.total-late-approved').html(cLateApproved);
-                    $('.total-late-absent').html(cweekend);
-                    $('.total-leaves').html(cLeave);
-
-                    $('.counter-value').each(function() {
-                        $(this).prop('Counter', 0).animate({
-                            Counter: $(this).text()
-                        }, {
-                            duration: 1000,
-                            easing: 'swing',
-                            step: function(now) {
-                                $(this).text(Math.ceil(now));
-                            }
-                        });
-                    });
                 },
                 ajax: {
                     url: "{{ route('team-Attendance.get-my-team-attendance') }}",

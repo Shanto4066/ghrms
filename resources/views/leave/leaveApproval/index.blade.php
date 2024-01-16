@@ -94,7 +94,7 @@
                                 <div class="form-label-group in-border mt-3">
                                     <select class="custom-select w-100 form-control select2 " id="employee_id"
                                         name="employee_id" form="leave-search">
-                                        <option value="">Choose...</option>
+                                        <option value="">ALL</option>
                                         @foreach ($my_empes as $emp)
                                             <option value="{{ $emp->id }}">
                                                 {{ Str::ucfirst($emp->full_name) }}</option>
@@ -107,8 +107,8 @@
                                 <div class="form-label-group in-border mt-3">
                                     <select class="custom-select w-100 form-control select2 " id="leave_status"
                                         name="leave_status" form="leave-search">
-                                        <option value="">Choose...</option>
-                                        <option value="1">Applied</option>
+                                        <option value="">ALL</option>
+                                        <option selected value="1">Applied</option>
                                         <option value="2">Request For Revised</option>
                                         <option value="3">Recommended</option>
                                         <option value="4">Approved</option>
@@ -135,11 +135,8 @@
                         <th width="100">Leave Type</th>
                         <th>From</th>
                         <th>To</th>
-                        {{-- <th>No. Of Days</th> --}}
                         <th>Reason</th>
-                        {{-- <th>Apply Date Time</th> --}}
                         <th>Status</th>
-                        {{-- <th>Approver</th> --}}
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -487,6 +484,7 @@
             }
         });
     </script>
+
     <script type="text/javascript">
         var firstValue = $("#myform").serialize();
         var ListRowID = "";
@@ -600,15 +598,18 @@
         }, 1000);
 
         //DataTable
-        aTable = $('#EntryTable').DataTable({
+        var aTable = $('#EntryTable').DataTable({
             responsive: true,
             processing: false,
             serverSide: false,
+            order: false,
             ajax: "{{ route('get-leave-approval-data') }}",
+            initComplete: function() {
+                // aTable.search('Applied').draw();
+            },
             columnDefs: [{
                 "defaultContent": "-",
                 "targets": "_all",
-                // "orderable": false,
             }],
             columns: [{
                     data: 'DT_RowIndex',
@@ -860,6 +861,29 @@
                 },
             ]
         });
+
+        $('#employee_id').on('change', function() {
+
+            var text = this.options[this.selectedIndex].text;
+            if (text == 'ALL') {
+                aTable.columns(1).search('').draw();
+            } else {
+                aTable.columns(1).search( text ).draw();
+            }
+
+        });
+
+        $('#leave_status').on('change', function() {
+
+            var text = this.options[this.selectedIndex].text;
+            if (text == 'ALL') {
+                aTable.columns(6).search('').draw();
+            } else {
+                aTable.columns(6).search( text ).draw();
+            }
+
+        });
+
 
 
         function application_details_model(idd, from_date, leave_type, days_count, to_date, quarter_declaration, reason,

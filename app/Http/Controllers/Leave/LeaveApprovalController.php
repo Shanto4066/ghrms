@@ -2,19 +2,19 @@
 
 namespace App\Http\Controllers\Leave;
 
-use App\Http\Controllers\Controller;
-use App\Models\Attendance\t_att_status_log as AttStatusLog;
+use DateTime;
+use DatePeriod;
+use DateInterval;
+use Carbon\Carbon;
 use App\Models\emp\Emp;
 use App\Models\Leave\Leave;
-use App\Models\Leave\LeaveApproval;
-use Auth;
-use Carbon\Carbon;
-use DateInterval;
-use DatePeriod;
-use DateTime;
-use DB;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\DB;
+use App\Models\Leave\LeaveApproval;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Attendance\t_att_status_log as AttStatusLog;
 
 class LeaveApprovalController extends Controller
 {
