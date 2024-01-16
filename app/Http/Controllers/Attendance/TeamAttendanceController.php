@@ -146,7 +146,7 @@ class TeamAttendanceController extends Controller
 
                 $data = t_att_status_log::join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
                     ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')
-                    ->groupBy('att_date', 'emp_mid')
+
                     ->where('att_date', '>=', $date)
                     ->where('att_date', '<', now())
 
@@ -160,7 +160,7 @@ class TeamAttendanceController extends Controller
                 } else if ($request->emp_mid) {
                     $data->where('t_att_status_log.emp_mid', $request->emp_mid);
                 }
-
+                $data->groupBy('att_date', 'emp_mid');
                 return DataTables::of($data)
                     ->addIndexColumn()
                     ->make(true);
@@ -170,14 +170,17 @@ class TeamAttendanceController extends Controller
 
                     ->where('att_date', '<', now())
                     ->where('t_att_status_log.emp_mid', $request->emp_mid)
-
-                    ->groupBy('att_date')
                     ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')->whereBetween('att_date', [$from_date, $to_date])
                     ->orderBy('att_date', 'desc');
 
                 if ($request->status) {
                     $data->where('t_att_status_log.status', $request->status);
+                }else if ($request->new_employee_id) {
+                    $data->where('t_att_status_log.emp_mid', $request->new_employee_id);
+                } else if ($request->emp_mid) {
+                    $data->where('t_att_status_log.emp_mid', $request->emp_mid);
                 }
+                $data->groupBy('att_date', 'emp_mid');
                 return DataTables::of($data)
                     ->addIndexColumn()
                     ->make(true);
