@@ -97,11 +97,6 @@
                                         <option value="Late Approved">Late Approved</option>
                                         <option value="Reject">Reject</option>
 
-
-
-
-
-
                                     </select>
                                     <label for="status">Status</label>
                                 </div>
@@ -403,13 +398,12 @@
                     render: function(data, type, row) {
 
                         var intime = row.intime;
-                        if (intime) {
-                            return moment(row.working_hour, "HH:mm:ss").format("HH") + 'h ' + moment(row
-                                .working_hour, "HH:mm:ss").format("mm") + 'm';
-                            // return moment(row.intime, "h:mm:ss A").format("HH:mm");
-                        } else {
-                            return "0h 0m";
-                        }
+                            if (intime) {
+                                // return moment(row.intime, "HH:mm:ss").format("LT");
+                                return moment(row.intime, "h:mm:ss A").format("HH:mm");
+                            } else {
+                                return "00:00";
+                            }
 
                     }
                 },
