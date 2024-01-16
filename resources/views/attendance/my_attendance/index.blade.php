@@ -785,11 +785,12 @@
 
             var mnt = moment().format('MMM');
             var yar = moment().format('YYYY') - 1;
+            var cuyar = moment().format('YYYY');
 
             var cMonth = moment().add(-1, 'months').format('MMM');
 
             sd = 26 + '-' + cMonth + '-' + yar;
-            ed = 25 + '-' + mnt + '-' + 2024;
+            ed = 25 + '-' + mnt + '-' + cuyar;
             $('#date_form1').val(sd + ' - ' + ed);
             attendance_flter(sd, ed, status);
         });
