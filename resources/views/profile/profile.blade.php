@@ -35,7 +35,7 @@
                     </div>
                 </div>
             </div>
-            <div
+            {{-- <div
                 class="mt-6 mt-lg-0 flex-1 d-flex align-items-center justify-content-center px-5 border-top border-lg-0 border-gray-200 dark-border-dark-5 pt-5 pt-lg-0">
                 <div class="text-center rounded-2 w-20 py-3">
                     <div class="fw-medium text-theme-1 dark-text-theme-10 fs-xl">201</div>
@@ -49,7 +49,7 @@
                     <div class="fw-medium text-theme-1 dark-text-theme-10 fs-xl">492</div>
                     <div class="text-gray-600">Reviews</div>
                 </div>
-            </div>
+            </div> --}}
         </div>
         <ul class="nav nav-link-tabs flex-column flex-sm-row justify-content-center justify-content-lg-start"
             role="tablist">
@@ -79,7 +79,7 @@
         <div class="col-3">
 
         </div>
- 
+
         <div class="col-lg-6 col-md-12 box">
             <form id="editForm" method="POST" enctype="multipart/form-data" action="{{ route('profile_save') }}">
                 {{ csrf_field() }}
