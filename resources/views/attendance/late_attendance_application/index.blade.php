@@ -92,14 +92,15 @@
                                     <select class="custom-select w-100 form-control select2 " id="leave_status"
                                         name="leave_status" form="late-search">
                                         <option value="">Choose...</option>
-                                        <option value="1">Applied</option>
-                                        <option value="2">Request For Revised</option>
-                                        <option value="3">Recommended</option>
-                                        <option value="4">Approved</option>
-                                        <option value="5">Rejected</option>
-                                        <option value="6">Cancel</option>
-                                        <option value="7">Acknowledgment</option>
-                                        <option value="8">Revised</option>
+                                        <option value="Late">Late</option>
+                                        <option value="Late Applied">Late Applied</option>
+                                        <option value="Late Approved">Late Approved</option>
+                                        <option value="Reject">Reject</option>
+
+
+
+
+
 
                                     </select>
                                     <label for="status">Status</label>
