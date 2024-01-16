@@ -121,7 +121,7 @@
                                                 <select class="custom-select w-100 form-control select2 employee_list"
                                                     id="new_employee_id" name="new_employee_id" form="attendance-search">
                                                     <option value="">Choose...</option>
-                                                    @foreach ($emps as $emp)
+                                                    @foreach ($empsws as $emp)
                                                         <option value="{{ $emp->id }}"
                                                             {{ $emp->id == $emp_mid ? 'selected' : '' }}>
                                                             {{ Str::ucfirst($emp->full_name) }}</option>
@@ -258,7 +258,7 @@
             <thead>
                 <tr class="intro-y-">
                     <th>SL#</th>
-                    <th>Employee Name</th>
+                    {{-- <th>Employee Name</th> --}}
                     <th>Date</th>
                     <th>Day Name</th>
                     <th>In Time</th>
@@ -549,13 +549,13 @@
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex'
                     },
-                    {
-                        render: function(data, type, row) {
+                    // {
+                    //     render: function(data, type, row) {
 
-                            return row.full_name;
+                    //         return row.full_name;
 
-                        }
-                    },
+                    //     }
+                    // },
                     {
                         render: function(data, type, row) {
 
