@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Attendance;
 
-use App\Http\Controllers\Controller;
-use App\Models\Attendance\t_att_status_log;
 use App\Models\emp\Emp;
-use Auth;
-use DB;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Attendance\t_att_status_log;
 
 class TeamAttendanceController extends Controller
 {
@@ -23,13 +23,18 @@ class TeamAttendanceController extends Controller
         if ($isAdmin == 1) {
 
             $emps = Emp::get();
-        }else{
+        } else {
             $hobu_id = Auth::user()->emp_id;
             // dd($hobu_id);
-            $data1 = Emp::where('status','Active')->where('hobu',$hobu_id);
-            $data2 = Emp::where('status','Active')->where('line_manager',$hobu_id)->union($data1);
+            $data1 = Emp::where('status', 'Active')->where('hobu', $hobu_id);
+            $data2 = Emp::where('status', 'Active')->where('line_manager', $hobu_id)->union($data1);
             $emps = $data2->get();
 
+            // $data = DB::table('v_team_att1')->selectRaw('full_name,emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday"')
+            // ->where('att_date', now()->format('Y-m-d'))->groupBy('full_name')
+            // ->where('emp_mid', $hobu_id)->get();
+
+            // dd($data);
         }
 
         return view('attendance.team_attendance.index', compact('emps'));
@@ -83,7 +88,6 @@ class TeamAttendanceController extends Controller
                     ->addIndexColumn()
                     ->make(true);
             }
-
         }
     }
 
@@ -106,7 +110,6 @@ class TeamAttendanceController extends Controller
             ->orderBy('att_date', 'desc')->get();
 
         return view('attendance.team_attendance.indivisual_team_emp_att', compact('attendanceLists', 'emp_mid', 'emp_name', 'from_date_controller', 'to_date_controller'));
-
     }
 
     public function getTeamEmpAttendanceListAjax(Request $request)
@@ -133,11 +136,9 @@ class TeamAttendanceController extends Controller
                     ->orderBy('att_date', 'desc');
                 if ($request->status) {
                     $data->where('t_att_status_log.status', $request->status);
-                }
-                else if ($request->new_employee_id) {
+                } else if ($request->new_employee_id) {
                     $data->where('t_att_status_log.emp_mid', $request->new_employee_id);
-                }
-                else if($request->emp_mid){
+                } else if ($request->emp_mid) {
                     $data->where('t_att_status_log.emp_mid', $request->emp_mid);
                 }
 
@@ -162,7 +163,6 @@ class TeamAttendanceController extends Controller
                     ->addIndexColumn()
                     ->make(true);
             }
-
         }
     }
 

@@ -335,10 +335,6 @@
                 }],
                 pageLength: 31,
                 ordering: false,
-                columnDefs: [{
-                    "defaultContent": "-",
-                    "targets": "_all",
-                }],
                 lengthMenu: [
                     [10, 25, 31, 50, 100, -1],
                     [10, 25, 31, 50, 100, "All"]
@@ -353,8 +349,6 @@
                     emp_sl = $("#employee_id").val();
 
                     var table = $('#EntryTable').DataTable();
-
-
                     var cPresent = table.rows(function(idx, data, node) {
                         return data.Present > 0 ? true : false;
                     }).count();

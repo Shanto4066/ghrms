@@ -2,18 +2,19 @@
 
 namespace App\Http\Controllers\Attendance;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\emp\Emp;
-use App\Models\LeaveEntitlement\LeaveEntitlement as LeaEnt;
+use Illuminate\Http\Request;
+use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\DB;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+
 
 use App\Models\Attendance\t_att_status_log as AttStatusLog;
+use App\Models\LeaveEntitlement\LeaveEntitlement as LeaEnt;
 use App\Models\Attendance\late_approval_log as LateApprovalLog;
 
-use Auth;
-use DB;
-
-use Yajra\DataTables\DataTables;
 class LateAttendanceApplicationApproveController extends Controller
 {
     /**
