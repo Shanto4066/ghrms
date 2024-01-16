@@ -274,8 +274,17 @@
             $('.select2').select2();
             $('#status').select2();
             $('#employee_id').select2();
-            sd = moment().format("YYYY-MM-DD");
-            ed = moment().format("YYYY-MM-DD");
+            // sd = moment().format("YYYY-MM-DD");
+            // ed = moment().format("YYYY-MM-DD");
+
+            var mnt = moment().format('MMM');
+            var yar = moment().format('YYYY') - 1;
+
+            var cMonth = moment().add(-1, 'months').format('MMM');
+
+            sd = 25 + '-' + cMonth + '-' + yar;
+            ed = 26 + '-' + mnt + '-' + 2024;
+            $('#date_form1').val(sd + ' - ' + ed);
 
             attendance_flter(sd, ed, employee_id);
 
