@@ -100,7 +100,7 @@
                                                 <select class="w-100 form-control select2 employee_list" id="employee_id"
                                                     name="employee_id" form="attendance-search" style="height: 36px;">
                                                     <option value="">Choose...</option>
-                                                    @foreach ($emps as $emp)
+                                                    @foreach ($empsws as $emp)
                                                         <option value="{{ $emp->id }}">
                                                             {{ Str::ucfirst($emp->full_name) }}</option>
                                                     @endforeach
