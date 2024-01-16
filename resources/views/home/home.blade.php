@@ -153,7 +153,7 @@
                                     00
                                 </div>
                                 <div class="box-title mt-3">
-                                    Contractual
+                                    Others
                                 </div>
                             </div>
                         </div>
@@ -168,8 +168,8 @@
                 <div class="card zoom-in shadow-lg rounded-3">
 
                     <div class="card-header">
-                        <div class="card-title text-center w3-text-blue-grey text-uppercase">
-                            Demographic
+                        <div class="card-title text-center w3-text-blue-grey">
+                            Genger Demographic
                         </div>
                     </div>
 
@@ -226,8 +226,8 @@
 
                 <div class="card shadow-lg rounded-3 h-100">
                     <div class="card-header">
-                        <div class="card-title w3-text-blue-grey text-uppercase">
-                            Attend
+                        <div class="card-title w3-text-blue-grey">
+                            Todays Attendance
                         </div>
                     </div>
                     <div class="card-body p-1">

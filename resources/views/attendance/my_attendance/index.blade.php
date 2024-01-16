@@ -902,7 +902,7 @@
                     $('.total-late').html(cLate);
                     $('.total-late-applied').html(cLateApplied);
                     $('.total-late-approved').html(cLateApproved);
-                    $('.total-late-absent').html(cweekend);
+                    $('.total-late-absent').html(total_offday);
                     $('.total-late-reject').html(cReject);
                     $('.total-leave').html(cLeave);
 

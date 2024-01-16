@@ -214,11 +214,11 @@
                                             <div class="col-md-3">
                                                 <div class="card  w3-purple">
                                                     <div class="card-header text-center">
-                                                        <h5 class="card-dashboard"><b>Weekend</b></h5>
+                                                        <h5 class="card-dashboard"><b>Weekend & Holiday</b></h5>
                                                     </div>
                                                     <div class="card-body text-center">
                                                         <h1 class="card-count "><span
-                                                                class="total-late-absent counter-value">{{ $today_att_sum[0]->Weekend }}</span>
+                                                                class="total-late-absent counter-value">{{ ($today_att_sum[0]->Weekend)+($today_att_sum[0]->Holiday) }}</span>
                                                         </h1>
                                                     </div>
                                                 </div>
@@ -355,6 +355,8 @@
                 },
                 initComplete: function(settings, json) {
                     $('.attendance-date').html('<b>Attendance From '+moment(from_date).format('DD-MMM-YYYY')+' To '+moment(to_date).format('DD-MMM-YYYY')+'</b>');
+
+                    
                 },
                 ajax: {
                     url: "{{ route('team-Attendance.get-my-team-attendance') }}",
@@ -375,7 +377,6 @@
 
                         }
                     },
-
 
                     {
 

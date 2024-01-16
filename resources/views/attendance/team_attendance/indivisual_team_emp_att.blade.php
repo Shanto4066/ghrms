@@ -518,9 +518,9 @@
                     $('.total-late').html(cLate);
                     $('.total-late-applied').html(cLateApplied);
                     $('.total-late-approved').html(cLateApproved);
-                    $('.total-late-absent').html(cweekend);
                     $('.total-late-reject').html(cReject);
                     $('.total-leave').html(cLeave);
+                    $('.total-late-absent').html(total_offday);
 
                     $('.counter-value').each(function() {
                         $(this).prop('Counter', 0).animate({
@@ -537,6 +537,7 @@
                 ordering: false,
                 // paging: false,
                 ajax: {
+                    // url: "/devcosmic/team-employee-attendance-list-ajax/" + new_employee_id + "/path",
                     url: "/team-employee-attendance-list-ajax/" + new_employee_id + "/path",
                     data: {
                         from_date: from_date,
