@@ -68,6 +68,48 @@
 
 
     <div class="box p-5">
+        <div class="card mb-2">
+            <div class="card-body">
+                <div class="row">
+                    <form id="late-search">
+                        <div class="row">
+
+                            <div class="col-md-6">
+                                <div class="form-label-group in-border mt-3">
+                                    <select class="custom-select w-100 form-control select2 " id="employee_id"
+                                        name="employee_id" form="late-search">
+                                        <option value="">Choose...</option>
+                                        @foreach ($my_empes as $emp)
+                                            <option value="{{ $emp->id }}">
+                                                {{ Str::ucfirst($emp->full_name) }}</option>
+                                        @endforeach
+                                    </select>
+                                    <label for="status">Employee</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-label-group in-border mt-3">
+                                    <select class="custom-select w-100 form-control select2 " id="leave_status"
+                                        name="leave_status" form="late-search">
+                                        <option value="">Choose...</option>
+                                        <option value="1">Applied</option>
+                                        <option value="2">Request For Revised</option>
+                                        <option value="3">Recommended</option>
+                                        <option value="4">Approved</option>
+                                        <option value="5">Rejected</option>
+                                        <option value="6">Cancel</option>
+                                        <option value="7">Acknowledgment</option>
+                                        <option value="8">Revised</option>
+
+                                    </select>
+                                    <label for="status">Status</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
 
         <table class="table table-hover table-striped" id="EntryTable" width="100%">
             <thead>
@@ -302,7 +344,11 @@
 
 @section('script')
     <script>
-    var firstValue = $("#my_late_approve_form").serialize();
+        $(document).ready(function() {
+            $('.select2').select2();
+
+        });
+        var firstValue = $("#my_late_approve_form").serialize();
         //data table
         aTable = $('#EntryTable').DataTable({
             processing: false,
@@ -498,11 +544,19 @@
                             html += '<i class="fa fa-list-check" ></i></button>';
                         } else if (row.status == 'Reject') {
                             html +=
+                                '<button data-toggle="tooltip" title="Late Application Approve" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="late_apply_approval_modal(' +
+                                idd + ',' + late_date + ',' + intimer + ',' + late_reason + ');">';
+                            html += '<i class="fa fa-list-check" ></i></button>';
+                            html +=
                                 '<button type="button" data-toggle="tooltip" title="Late Apply Log" class="btn btn-sm btn-info hvr-grow m-1" style="width: 30px" onclick="late_apply_log(' +
                                 idd + ',' + full_name + ',' + emp_desig + ',' + emp_dept + ',' +
                                 late_reason + ',' + intimer + ');">';
                             html += '<i class="fa fa-map text-white"></i></button>';
                         } else if (row.status == 'Late Approved') {
+                            html +=
+                                '<button data-toggle="tooltip" title="Late Application Approve" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="late_apply_approval_modal(' +
+                                idd + ',' + late_date + ',' + intimer + ',' + late_reason + ');">';
+                            html += '<i class="fa fa-list-check" ></i></button>';
                             html +=
                                 '<button type="button" data-toggle="tooltip" title="Late Apply Log" class="btn btn-sm btn-info hvr-grow m-1" style="width: 30px" onclick="late_apply_log(' +
                                 idd + ',' + full_name + ',' + emp_desig + ',' + emp_dept + ',' +
@@ -617,7 +671,7 @@
             $('#reasons').val(reason);
         }
 
-        
+
 
         function LateApproveFromCheck() {
 
@@ -677,7 +731,5 @@
                 });
             }
         }
-
-        
     </script>
 @endsection
