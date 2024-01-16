@@ -62,7 +62,7 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto mb-3">Late Approval List</h2>
+        <h2 class="fs-lg fw-medium me-auto mb-3 mr-5">Late Approval List</h2>
     </div>
 
 
@@ -92,7 +92,7 @@
                                     <select class="custom-select w-100 form-control select2 " id="leave_status"
                                         name="leave_status" form="late-search">
                                         <option value="ALL">ALL</option>
-                                        <option value="Late Applied">Late Applied</option>
+                                        <option selected value="Late Applied">Late Applied</option>
                                         <option value="Late Approved">Late Approved</option>
                                         <option value="Reject">Reject</option>
 
