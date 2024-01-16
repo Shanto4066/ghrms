@@ -350,7 +350,7 @@
         });
         var firstValue = $("#my_late_approve_form").serialize();
         //data table
-        aTable = $('#EntryTable').DataTable({
+        var aTable = $('#EntryTable').DataTable({
             processing: false,
             responsive: true,
             serverSide: false,
@@ -570,6 +570,29 @@
                     }
                 },
             ]
+        });
+
+        $('#employee_id').on('change', function() {
+
+            var text = this.options[this.selectedIndex].text;
+            if (text == 'ALL') {
+                aTable.columns(1).search('').draw();
+            } else {
+                aTable.columns(1).search(text).draw();
+            }
+
+        });
+
+
+        $('#leave_status').on('change', function() {
+
+            var text = this.options[this.selectedIndex].text;
+            if (text == 'ALL') {
+                aTable.columns(7).search('').draw();
+            } else {
+                aTable.columns(7).search(text).draw();
+            }
+
         });
 
         // leave application from
