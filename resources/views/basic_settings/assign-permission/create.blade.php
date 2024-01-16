@@ -76,7 +76,9 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-label-group in-border mt-3">
-                                    <select class="custom-select w-100 form-control select2" id="role_id" name="role_id"
+                                    <select @isset($role_id)
+                                        disabled
+                                    @endisset class="custom-select w-100 form-control select2" id="role_id" name="role_id"
                                         required>
                                         <option value="">Select Role</option>
                                         @foreach ($roles as $role)
@@ -109,7 +111,7 @@
                                             @endif
 
                                             <style>
-                                                .table tr td{
+                                                .table tr td {
                                                     width: 10%;
                                                 }
                                             </style>
@@ -135,7 +137,8 @@
                                                                             <td class="table-primary">
                                                                                 <input type="checkbox" name="permisssions[]"
                                                                                     value="{{ $lastSubMenu['title'] }}-Create"
-                                                                                    id="" @isset($role_permissions)
+                                                                                    id=""
+                                                                                    @isset($role_permissions)
                                                                                     @if (in_array($lastSubMenu['title'] . '-Create', $role_permissions))
                                                                                         checked
                                                                                     @endif
@@ -192,7 +195,8 @@
                                                                             <b>
                                                                                 {{ $lastSubMenu['title'] }}
                                                                             </b>
-                                                                            <table class="table table-sm table-bordered mt-2 mb-2">
+                                                                            <table
+                                                                                class="table table-sm table-bordered mt-2 mb-2">
                                                                                 <tbody>
                                                                                     <tr>
                                                                                         <td class="table-primary">
