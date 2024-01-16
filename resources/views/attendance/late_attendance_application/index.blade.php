@@ -62,7 +62,7 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">Late Application List</h2>
+        <h2 class="fs-lg fw-medium me-auto mb-3">Late Approval List</h2>
     </div>
 
 
@@ -78,7 +78,7 @@
                                 <div class="form-label-group in-border mt-3">
                                     <select class="custom-select w-100 form-control select2 " id="employee_id"
                                         name="employee_id" form="late-search">
-                                        <option value="">Choose...</option>
+                                        <option value="ALL">ALL</option>
                                         @foreach ($my_empes as $emp)
                                             <option value="{{ $emp->id }}">
                                                 {{ Str::ucfirst($emp->full_name) }}</option>
@@ -91,8 +91,7 @@
                                 <div class="form-label-group in-border mt-3">
                                     <select class="custom-select w-100 form-control select2 " id="leave_status"
                                         name="leave_status" form="late-search">
-                                        <option value="">Choose...</option>
-                                        <option value="Late">Late</option>
+                                        <option value="ALL">ALL</option>
                                         <option value="Late Applied">Late Applied</option>
                                         <option value="Late Approved">Late Approved</option>
                                         <option value="Reject">Reject</option>
@@ -352,7 +351,9 @@
             serverSide: false,
             pageLength: 30,
             ordering: false,
-            // paging: false,
+            initComplete: function(settings, json) {
+                aTable.columns(7).search('Late Applied').draw();
+            },
             columnDefs: [{
                 "defaultContent": "-",
                 "targets": "_all",
@@ -398,12 +399,12 @@
                     render: function(data, type, row) {
 
                         var intime = row.intime;
-                            if (intime) {
-                                // return moment(row.intime, "HH:mm:ss").format("LT");
-                                return moment(row.intime, "h:mm:ss A").format("HH:mm");
-                            } else {
-                                return "00:00";
-                            }
+                        if (intime) {
+                            // return moment(row.intime, "HH:mm:ss").format("LT");
+                            return moment(row.intime, "h:mm:ss A").format("HH:mm");
+                        } else {
+                            return "00:00";
+                        }
 
                     }
                 },

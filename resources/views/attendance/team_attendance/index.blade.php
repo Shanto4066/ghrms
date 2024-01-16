@@ -345,63 +345,6 @@
                 },
                 initComplete: function(settings, json) {
                     $('.attendance-date').html('<b>Attendance From '+moment(from_date).format('DD-MMM-YYYY')+' To '+moment(to_date).format('DD-MMM-YYYY')+'</b>');
-
-                    // emp_sl = $("#employee_id").val();
-
-                    // var table = $('#EntryTable').DataTable();
-                    // var cPresent = table.rows(function(idx, data, node) {
-                    //     return data.Present > 0 ? true : false;
-                    // }).count();
-
-                    // var cAbsent = table.rows(function(idx, data, node) {
-                    //     return data.Absent > 0 ? true : false;
-                    // }).count();
-
-                    // var cLate = table.rows(function(idx, data, node) {
-                    //     return data.Late > 0 ? true : false;
-                    // }).count();
-
-                    // var cweekend = table.rows(function(idx, data, node) {
-                    //     return data.Weekend > 0 ? true : false;
-                    // }).count();
-
-                    // var cLateApplied = table.rows(function(idx, data, node) {
-                    //     return data.Late_Applied > 0 ? true : false;
-                    // }).count();
-
-                    // var cLateApproved = table.rows(function(idx, data, node) {
-                    //     return data.Late_Approved > 0 ? true : false;
-                    // }).count();
-
-                    // var cHoliday = table.rows(function(idx, data, node) {
-                    //     return data.Holiday > 0 ? true : false;
-                    // }).count();
-
-                    // var cLeave = table.rows(function(idx, data, node) {
-                    //     return data.Leaveses > 0 ? true : false;
-                    // }).count();
-
-                    // var total_offday = cweekend + cHoliday;
-
-                    // $('.total-present').html(cPresent);
-                    // $('.total-absent').html(cAbsent);
-                    // $('.total-late').html(cLate);
-                    // $('.total-late-applied').html(cLateApplied);
-                    // $('.total-late-approved').html(cLateApproved);
-                    // $('.total-late-absent').html(cweekend);
-                    // $('.total-leaves').html(cLeave);
-
-                    // $('.counter-value').each(function() {
-                    //     $(this).prop('Counter', 0).animate({
-                    //         Counter: $(this).text()
-                    //     }, {
-                    //         duration: 1000,
-                    //         easing: 'swing',
-                    //         step: function(now) {
-                    //             $(this).text(Math.ceil(now));
-                    //         }
-                    //     });
-                    // });
                 },
                 ajax: {
                     url: "{{ route('team-Attendance.get-my-team-attendance') }}",
