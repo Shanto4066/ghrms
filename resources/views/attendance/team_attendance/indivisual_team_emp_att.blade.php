@@ -367,9 +367,13 @@
         // to_date_controller
         var date1 = "<?php echo $from_date_controller; ?>";
         var date2 = "<?php echo $to_date_controller; ?>";
+
+        var d1=moment(date1).format('DD-MMM-YYYY');
+        var d2=moment(date2).format('DD-MMM-YYYY');
+
         var emps_id = $("#new_employee_id").val();
-        var sd = date1;
-        var ed = date2;
+        var sd = d1;
+        var ed = d2;
         $(document).ready(function() {
             $('.select2').select2();
             $('#status').select2();
