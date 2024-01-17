@@ -112,6 +112,22 @@
                                                 <label for="status">Status</label>
                                             </div>
                                         </div>
+
+                                        <div class="col-md-12">
+                                            <div class="form-label-group in-border mt-3">
+                                                <select class="custom-select w-100 form-control select2 employee_list"
+                                                    id="new_employee_id" name="new_employee_id" form="attendance-search">
+                                                    <option value="">Choose...</option>
+                                                    @foreach ($empsws as $emp)
+                                                        <option value="{{ $emp->id }}"
+                                                            {{ $emp->id == $emp_mid ? 'selected' : '' }}>
+                                                            {{ Str::ucfirst($emp->full_name) }}</option>
+                                                    @endforeach
+                                                </select>
+                                                <label for="status">Employee</label>
+                                            </div>
+                                        </div>
+
                                     </div>
                                 </form>
                             </div>
@@ -383,6 +399,22 @@
             }
         });
 
+        $('#new_employee_id').on('change', function(e) {
+            new_employee_id = $(this).val();
+
+            var from_d = moment(sd).format('YYYY-MM-DD');
+            var to_d = moment(ed).format('YYYY-MM-DD');
+
+            var e = document.getElementById("new_employee_id");
+            var value = e.value;
+            var text = e.options[e.selectedIndex].text;
+
+            $('#emptitle').html(text);
+            // this function will call after get every value
+            attendance_flter(from_d, to_d, status, new_employee_id);
+
+        });
+
         $('.daterangea-picker-multi-date').on('apply.daterangepicker', function(ev, picker) {
             const from_date = picker.startDate.format('YYYY-MM-DD');
 
@@ -390,7 +422,7 @@
             const status = $("#status").val();
             sd = from_date;
             ed = to_date;
-            attendance_flter(from_date, to_date, status);
+            attendance_flter(from_date, to_date, status,emps_id);
         });
 
 
@@ -400,14 +432,14 @@
             var to_d = moment(ed).format('YYYY-MM-DD');
 
             // this function will call after get every value
-            attendance_flter(from_d, to_d, status);
+            attendance_flter(from_d, to_d, status,emps_id);
 
         });
 
         //date range
 
-        function attendance_flter(from_date, to_date, status) {
-            var emp_id = $("#emp_mid_val").val();
+        function attendance_flter(from_date, to_date, status,emp_id) {
+            // var emp_id = $("#emp_mid_val").val();
 
             //data table
             aTable = $('#EntryTable').DataTable({
@@ -486,6 +518,7 @@
                         from_date: from_date,
                         to_date: to_date,
                         status: status,
+                        emp_id: emp_id,
                     }
                 },
                 columnDefs: [{

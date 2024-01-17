@@ -101,8 +101,20 @@
                                                     name="employee_id" form="attendance-search" style="height: 36px;">
                                                     <option value="">Choose...</option>
                                                     @foreach ($empsws as $emp)
+                                                        {{-- <option value="{{ $emp->id }}">
+                                                            {{ Str::ucfirst($emp->full_name) }}</option> --}}
                                                         <option value="{{ $emp->id }}">
-                                                            {{ Str::ucfirst($emp->full_name) }}</option>
+                                                            {{ Str::ucfirst($emp->full_name) }}
+                                                            [{{ $emp->designation->desig_name ?? '' }},
+                                                            @if ($emp->company_type == 'SBU')
+                                                                {{ $emp->sbuCompany->sbu_name ?? '' }}
+                                                            @elseif ($emp->company_type == 'BU')
+                                                                {{ $emp->buCompany->bu_name ?? '' }}
+                                                            @elseif ($emp->company_type == 'BO')
+                                                                {{ $emp->brandCompany->brand_name ?? '' }}
+                                                            @endif
+                                                            ]
+                                                        </option>
                                                     @endforeach
                                                 </select>
                                                 <label for="status">Employee</label>
@@ -130,7 +142,8 @@
                                                     </div>
                                                     <div class="card-body text-center">
                                                         <h1 class="card-count"> <span
-                                                                class="total-present counter-value">{{ $today_att_sum[0]->Present }}</span></h1>
+                                                                class="total-present counter-value">{{ $today_att_sum[0]->Present }}</span>
+                                                        </h1>
                                                     </div>
                                                 </div>
                                             </div>
@@ -141,7 +154,8 @@
                                                     </div>
                                                     <div class="card-body text-center ">
                                                         <h1 class="card-count"><span
-                                                                class="total-absent counter-value">{{ $today_att_sum[0]->Absent }}</span></h1>
+                                                                class="total-absent counter-value">{{ $today_att_sum[0]->Absent }}</span>
+                                                        </h1>
                                                     </div>
                                                 </div>
                                             </div>
@@ -152,7 +166,8 @@
                                                     </div>
                                                     <div class="card-body text-center ">
                                                         <h1 class="card-count"><span
-                                                                class="total-late counter-value">{{ $today_att_sum[0]->Late }}</span></h1>
+                                                                class="total-late counter-value">{{ $today_att_sum[0]->Late }}</span>
+                                                        </h1>
                                                     </div>
                                                 </div>
                                             </div>
@@ -206,7 +221,8 @@
                                                     </div>
                                                     <div class="card-body text-center w3-text-white">
                                                         <h1 class="card-count counter-value"><span
-                                                                class="total-leaves">{{ $today_att_sum[0]->leaves }}</span></h1>
+                                                                class="total-leaves">{{ $today_att_sum[0]->leaves }}</span>
+                                                        </h1>
                                                     </div>
                                                 </div>
                                             </div>
@@ -218,7 +234,7 @@
                                                     </div>
                                                     <div class="card-body text-center">
                                                         <h1 class="card-count "><span
-                                                                class="total-late-absent counter-value">{{ ($today_att_sum[0]->Weekend)+($today_att_sum[0]->Holiday) }}</span>
+                                                                class="total-late-absent counter-value">{{ $today_att_sum[0]->Weekend + $today_att_sum[0]->Holiday }}</span>
                                                         </h1>
                                                     </div>
                                                 </div>
@@ -354,7 +370,8 @@
                     searchPlaceholder: "Search by anything"
                 },
                 initComplete: function(settings, json) {
-                    $('.attendance-date').html('<b>Attendance From '+moment(from_date).format('DD-MMM-YYYY')+' To '+moment(to_date).format('DD-MMM-YYYY')+'</b>');
+                    $('.attendance-date').html('<b>Attendance From ' + moment(from_date).format('DD-MMM-YYYY') +
+                        ' To ' + moment(to_date).format('DD-MMM-YYYY') + '</b>');
 
 
                 },
@@ -373,8 +390,16 @@
                     {
                         render: function(data, type, row) {
 
-                            return row.full_name;
+                            var fullname = row.full_name;
+                            var desig_names = row.emp_desg;
 
+                            var html = '';
+                            html += '<div class="d-block">';
+                            html += '<div>' + fullname + '</div>';
+                            html += '<div>' + desig_names + '</div>';
+                            html += '</div>';
+
+                            return html;
                         }
                     },
 
