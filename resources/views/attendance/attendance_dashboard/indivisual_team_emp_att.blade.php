@@ -345,24 +345,31 @@
 @section('script')
     <script>
         //select2
-        var sd = '';
-        var ed = '';
+        var date1 = "<?php echo $from_date_controller; ?>";
+        var date2 = "<?php echo $to_date_controller; ?>";
+
+        var d1=moment(date1).format('DD-MMM-YYYY');
+        var d2=moment(date2).format('DD-MMM-YYYY');
+
+        var emps_id = $("#new_employee_id").val();
+        var sd = d1;
+        var ed = d2;
         $(document).ready(function() {
             $('.select2').select2();
             $('#status').select2();
             $('#date_form1').val("");
             var status = '';
-
+            // var emps_id = $("#new_employee_id").val();
             var mnt = moment().format('MMM');
             var yar = moment().format('YYYY');
 
             var cMonth = moment().add(-1, 'months').format('MMM');
 
-            sd = 25 + '-' + cMonth + '-' + yar;
-            ed = 26 + '-' + mnt + '-' + yar;
+            // sd = 25 + '-' + cMonth + '-' + yar;
+            // ed = 26 + '-' + mnt + '-' + yar;
             $('#date_form1').val(sd + ' - ' + ed);
 
-            attendance_flter(sd, ed, status);
+            attendance_flter(sd, ed, status, emps_id);
 
         });
 
@@ -481,6 +488,10 @@
                         status: status,
                     }
                 },
+                columnDefs: [{
+                    "defaultContent": "-",
+                    "targets": "_all",
+                }],
                 columns: [{
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex'

@@ -58,18 +58,22 @@ class AttendanceDashboardController extends Controller
 
     public function getTeamEmpAttendanceList(Request $request)
     {
+        $from_date_controller = date_format(date_create($request->from_date), "Y-m-d");
+        $to_date_controller = date_format(date_create($request->to_date), "Y-m-d");
 
         $emp_mid = $request->emp_mid;
         $emp_name = Emp::where('id', $request->emp_mid)->select('full_name')->first();
 
         $attendanceLists = DB::table('v_team_att1')->where('emp_mid', $emp_mid)->get();
 
-        return view('attendance.attendance_dashboard.indivisual_team_emp_att', compact('attendanceLists', 'emp_mid', 'emp_name'));
+        return view('attendance.attendance_dashboard.indivisual_team_emp_att', compact('attendanceLists', 'emp_mid', 'emp_name', 'from_date_controller', 'to_date_controller'));
 
     }
 
     public function getTeamEmpAttendanceListAjax(Request $request)
     {
+        $from_date_controller = date_format(date_create($request->from_date), "Y-m-d");
+        $to_date_controller = date_format(date_create($request->to_date), "Y-m-d");
 
         if ($request->ajax()) {
             $from_date = date_format(date_create($request->from_date), "Y-m-d");
