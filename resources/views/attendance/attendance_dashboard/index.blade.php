@@ -533,7 +533,8 @@
                             html += '<div class="row align-items-center">';
 
 
-                            html += '<a href="/dashboard-employee-attendance-list/' + emp_mid +
+                            html += '<a href="/dashboard-employee-attendance-list/' + emp_mid + '/' + from_date +
+                                '/' + to_date +
                                 '" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px;">';
                             html += '<i class="fa fa-list-check"></i></a>'
 
