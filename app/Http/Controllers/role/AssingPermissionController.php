@@ -63,7 +63,6 @@ class AssingPermissionController extends Controller
      */
     public function store(Request $request)
     {
-        // dd($request->all());
 
         $validator = validator($request->all(),
             ['role_id' => 'required'],
@@ -128,7 +127,6 @@ class AssingPermissionController extends Controller
      */
     public function update(Request $request, $id)
     {
-
         $validator = validator($request->all(),
             ['role_id' => 'required'],
             ['permisssions' => 'required'],
