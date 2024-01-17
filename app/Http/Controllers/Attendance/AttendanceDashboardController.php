@@ -20,7 +20,15 @@ class AttendanceDashboardController extends Controller
     {
         $emps = Emp::get();
 
-        return view('attendance.attendance_dashboard.index', compact('emps'));
+        $today_att_sum=DB::select('select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,
+        sum(Leaveses) leaves,sum(Weekend) "Weekend",sum(Holiday) "Holiday" from(
+        select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",
+        sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday" from v_team_att1 where att_date=date(now())
+        union ALL
+        select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",
+        sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday" from v_team_att1 where att_date=date(now()))C');
+
+        return view('attendance.attendance_dashboard.index', compact('emps','today_att_sum'));
     }
 
     public function getDashBoardAttendance(Request $request)

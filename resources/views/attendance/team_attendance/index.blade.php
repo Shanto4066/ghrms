@@ -356,7 +356,7 @@
                 initComplete: function(settings, json) {
                     $('.attendance-date').html('<b>Attendance From '+moment(from_date).format('DD-MMM-YYYY')+' To '+moment(to_date).format('DD-MMM-YYYY')+'</b>');
 
-                    
+
                 },
                 ajax: {
                     url: "{{ route('team-Attendance.get-my-team-attendance') }}",
