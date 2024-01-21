@@ -15,19 +15,7 @@ class BuLevelsController extends Controller
 {
     public function index()
     {
-        // $company_bu_levels = company_bu_levels::select('id', 'bu_name as name', 'id as parent')->get();
 
-        // $company_sbu_levels = company_sbu_levels::select('id', 'sbu_name as name', 'bu_id as parent')->get();
-
-        // $company_bu_levels->push($company_sbu_levels);
-        // foreach ($company_sbu_levels as $company_sbu_level) {
-        //     $product = DB::select(DB::raw(' select * from product
-        //            where product_id = '.$id.';'));
-
-        //     $item->push($product);
-        // }
-
-        // return json_encode($company_bu_levels);
 
         $company_bu_levels = company_bu_levels::get();
         $company_sbu_levels = company_sbu_levels::get();

@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\role;
 
-use App\Http\Controllers\Controller;
 use App\Main\SideMenu;
 use App\Models\role\Role;
-use App\Models\role\RolePermission;
-use DB;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\DB;
+use App\Models\role\RolePermission;
+use App\Http\Controllers\Controller;
 
 class AssingPermissionController extends Controller
 {
@@ -97,35 +97,7 @@ class AssingPermissionController extends Controller
 
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+    
     public function update(Request $request, $id)
     {
 
@@ -159,12 +131,7 @@ class AssingPermissionController extends Controller
 
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+   
     public function destroy($id)
     {
         //

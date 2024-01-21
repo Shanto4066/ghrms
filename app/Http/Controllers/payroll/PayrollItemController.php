@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers\payroll;
 
-use App\Http\Controllers\Controller;
 use Carbon\Carbon;
-use DB;
-use Auth;
-use App\Models\payroll\Payroll_item as PayrollItem;
-
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
+
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use App\Models\payroll\Payroll_item as PayrollItem;
 
 class PayrollItemController extends Controller
 {

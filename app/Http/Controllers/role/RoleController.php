@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\role;
 
-use App\Http\Controllers\Controller;
 use App\Models\role\Role;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
-use DB;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
 
 class RoleController extends Controller
 {

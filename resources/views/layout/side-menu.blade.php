@@ -22,7 +22,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="sh1 col-6" style="margin-right: 35px;">GALAXY HRMS</div>
+                <div class="sh1 col-6">Galaxy My Portal</div>
             </div>
 
 

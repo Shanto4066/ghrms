@@ -78,12 +78,13 @@
 
             .sh1 {
                 display: block;
-                margin: 0;
-                line-height: 1em;
+                line-height: 1.2em;
+                margin-top: 7px;
+                margin-right: 25px;
                 font-family: RobofanFree;
                 src: url('{{ asset('/fonts/Robofan Free.otf') }}');
                 font-weight: bold;
-                font-size: 23px;
+                font-size: 17px;
                 background: linear-gradient(to right, #fe8c00 20%, #f83600 50%);
                 background-clip: text;
                 -webkit-background-clip: text;

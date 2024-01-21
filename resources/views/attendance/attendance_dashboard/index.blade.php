@@ -297,7 +297,7 @@
             var to_d = moment(ed).format('YYYY-MM-DD');
 
             attendance_flter(from_d, to_d, employee_id);
-
+ 
         });
 
         function attendance_flter(from_date, to_date, employee_id) {

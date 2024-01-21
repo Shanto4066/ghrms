@@ -227,7 +227,7 @@
                 <div class="card shadow-lg rounded-3 h-100">
                     <div class="card-header">
                         <div class="card-title w3-text-blue-grey">
-                            Todays Attendance
+                            Todays Attendance Summery
                         </div>
                     </div>
                     <div class="card-body p-1">
@@ -262,15 +262,17 @@
 
 @section('script')
     <script>
-
         let pieRes = @json($pieRes);
         var obj = jQuery.parseJSON(pieRes);
 
         const title = [];
         const ctn = [];
         $.each(obj, function(key, value) {
-            title.push(value.status);
-            ctn.push(value.ctn);
+            if (value.status != 'No Status Found') {
+                title.push(value.status);
+                ctn.push(value.ctn);
+            }
+
         });
 
 

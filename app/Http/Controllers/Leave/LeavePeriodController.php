@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers\Leave;
 
-use App\Http\Controllers\Controller;
-use App\Models\Leave\LeavePeriod;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
+use App\Models\Leave\LeavePeriod;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
 use Yajra\DataTables\Facades\DataTables;
-use DB;
 
 class LeavePeriodController extends Controller
 {

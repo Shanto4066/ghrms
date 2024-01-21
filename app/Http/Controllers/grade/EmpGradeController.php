@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers\grade;
 
-use App\Http\Controllers\Controller;
-use App\Models\grade\EmpGrade;
 use Carbon\Carbon;
-use DB;
-use Auth;
-
 use Illuminate\Http\Request;
+use App\Models\grade\EmpGrade;
+
 use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class EmpGradeController extends Controller
 {
