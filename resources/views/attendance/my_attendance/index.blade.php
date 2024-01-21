@@ -602,7 +602,7 @@
                                             class="intime py-1 px-2 rounded-pill fs-xs w3-red text-white cursor-pointer fw-medium"></span>
                                         <br> <br>
                                         <b style="color: #b60707;">Late Time:</b> <span style="font-size: 14px;"
-                                            class="late-time">15 minitues</span>
+                                            class="late_time_cal">15 minitues</span>
                                     </div>
                                 </div>
                             </div>
@@ -1089,13 +1089,14 @@
                             const emp_desig = "'" + row.emp_desig + "'";
                             const emp_dept = "'" + row.emp_dept + "'";
                             const late_reason = "'" + row.late_reason + "'";
+                            const late_time_cal = "'" + row.late_time_cal + "'";
                             var html = '';
                             html += '<div class="row align-items-center">';
                             if (row.status == 'Late') {
 
                                 html +=
                                     '<button data-toggle="tooltip" title="Late Apply" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="late_apply_modal(' +
-                                    idd + ',' + late_date + ',' + intimer + ');">';
+                                    idd + ',' + late_date + ',' + intimer +','+late_time_cal+ ');">';
                                 html += '<i class="fa fa-list-check" ></i></button>';
                             }
                             // else if (row.status == 'Absent') {
@@ -1201,7 +1202,7 @@
 
 
         //late application
-        function late_apply_modal(id, late_date, in_time) {
+        function late_apply_modal(id, late_date, in_time,late_time_cal) {
             $('#late_application_modal').modal('show');
             const date_time = moment(late_date).format("DD-MMM-YYYY");
             const late_day = moment(late_date).format("ddd");
@@ -1210,6 +1211,7 @@
             $('.late_day').html(late_day);
             $('.intime').html(intime);
             $('#app_id').val(id);
+            $('.late_time_cal').html(late_time_cal);
 
         }
 

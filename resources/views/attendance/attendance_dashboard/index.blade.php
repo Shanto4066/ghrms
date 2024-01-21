@@ -100,9 +100,19 @@
                                                 <select class="custom-select w-100 form-control select2 employee_list"
                                                     id="employee_id" name="employee_id" form="attendance-search">
                                                     <option value="">Choose...</option>
-                                                    @foreach ($emps as $emp)
+                                                    @foreach ($empes as $emp)
                                                         <option value="{{ $emp->id }}">
-                                                            {{ Str::ucfirst($emp->full_name) }}</option>
+                                                            {{ Str::ucfirst($emp->full_name) }}
+                                                            [{{ $emp->designation->desig_name ?? '' }},
+                                                            @if ($emp->company_type == 'SBU')
+                                                                {{ $emp->sbuCompany->sbu_name ?? '' }}
+                                                            @elseif ($emp->company_type == 'BU')
+                                                                {{ $emp->buCompany->bu_name ?? '' }}
+                                                            @elseif ($emp->company_type == 'BO')
+                                                                {{ $emp->brandCompany->brand_name ?? '' }}
+                                                            @endif
+                                                            ]
+                                                        </option>
                                                     @endforeach
                                                 </select>
                                                 <label for="status">Employee</label>
@@ -116,6 +126,7 @@
 
                     <div class="col-md-9">
                         <div class="card">
+                            <span class="title-of-represent p-5 pb-0"> <b>Today's Attendance</b></span>
                             <div class="card-body">
                                 <div class="row">
                                     <div class="col-md-12">
@@ -129,7 +140,8 @@
                                                     </div>
                                                     <div class="card-body text-center">
                                                         <h1 class="card-count"> <span
-                                                                class="total-present counter-value">00</span></h1>
+                                                                class="total-present counter-value">{{ $today_att_sum[0]->Present }}</span>
+                                                        </h1>
                                                     </div>
                                                 </div>
                                             </div>
@@ -140,7 +152,8 @@
                                                     </div>
                                                     <div class="card-body text-center ">
                                                         <h1 class="card-count"><span
-                                                                class="total-absent counter-value">00</span></h1>
+                                                                class="total-absent counter-value">{{ $today_att_sum[0]->Absent }}</span>
+                                                        </h1>
                                                     </div>
                                                 </div>
                                             </div>
@@ -151,7 +164,8 @@
                                                     </div>
                                                     <div class="card-body text-center ">
                                                         <h1 class="card-count"><span
-                                                                class="total-late counter-value">00</span></h1>
+                                                                class="total-late counter-value">{{ $today_att_sum[0]->Late }}</span>
+                                                        </h1>
                                                     </div>
                                                 </div>
                                             </div>
@@ -162,7 +176,7 @@
                                                     </div>
                                                     <div class="card-body text-center w3-text-white">
                                                         <h1 class="card-count"><span
-                                                                class="total-late-applied counter-value">00</span>
+                                                                class="total-late-applied counter-value">{{ $today_att_sum[0]->Late_Applied }}</span>
                                                         </h1>
                                                     </div>
                                                 </div>
@@ -178,7 +192,7 @@
                                                     </div>
                                                     <div class="card-body text-center w3-text-white">
                                                         <h1 class="card-count"><span
-                                                                class="total-late-approved counter-value">00</span>
+                                                                class="total-late-approved counter-value">{{ $today_att_sum[0]->Late_Approved }}</span>
                                                         </h1>
                                                     </div>
                                                 </div>
@@ -192,7 +206,7 @@
                                                     </div>
                                                     <div class="card-body text-center">
                                                         <h1 class="card-count"><span
-                                                                class="total-late-reject counter-value">00</span>
+                                                                class="total-late-reject counter-value">0</span>
                                                         </h1>
                                                     </div>
                                                 </div>
@@ -205,7 +219,8 @@
                                                     </div>
                                                     <div class="card-body text-center w3-text-white">
                                                         <h1 class="card-count counter-value"><span
-                                                                class="total-leaves">00</span></h1>
+                                                                class="total-leaves">{{ $today_att_sum[0]->leaves }}</span>
+                                                        </h1>
                                                     </div>
                                                 </div>
                                             </div>
@@ -213,11 +228,11 @@
                                             <div class="col-md-3">
                                                 <div class="card  w3-purple">
                                                     <div class="card-header text-center">
-                                                        <h5 class="card-dashboard"><b>Weekend</b></h5>
+                                                        <h5 class="card-dashboard"><b>Weekend & Holiday</b></h5>
                                                     </div>
                                                     <div class="card-body text-center">
                                                         <h1 class="card-count "><span
-                                                                class="total-late-absent counter-value">00</span>
+                                                                class="total-late-absent counter-value">{{ $today_att_sum[0]->Weekend + $today_att_sum[0]->Holiday }}</span>
                                                         </h1>
                                                     </div>
                                                 </div>
@@ -266,9 +281,17 @@
             $('#date_form1').val("");
             var employee_id = '';
 
-            sd = moment().format("DD-MMM-YYYY");
-            ed = moment().format("DD-MMM-YYYY");
+            var mnt = moment().format('MMM');
+            var yar = moment().format('YYYY') - 1;
+            var cuyar = moment().format('YYYY');
+
+            var cMonth = moment().add(-1, 'months').format('MMM');
+
+            sd = 26 + '-' + cMonth + '-' + yar;
+            ed = 25 + '-' + mnt + '-' + cuyar;
             $('#date_form1').val(sd + ' - ' + ed);
+            attendance_flter(sd, ed, employee_id);
+
         });
 
         $('.daterangea-picker-multi-date').daterangepicker({
@@ -308,7 +331,10 @@
                 responsive: true,
                 serverSide: false,
                 pageLength: 31,
-                lengthMenu: [[10, 25,31, 50, 100, -1], [10, 25,31, 50, 100, "All"]],
+                lengthMenu: [
+                    [10, 25, 31, 50, 100, -1],
+                    [10, 25, 31, 50, 100, "All"]
+                ],
                 bDestroy: true,
                 language: {
                     searchPlaceholder: "Search by anything"
@@ -441,15 +467,28 @@
                         employee_id: employee_id,
                     }
                 },
+                columnDefs: [{
+                    "defaultContent": "-",
+                    "targets": "_all",
+                }],
                 columns: [{
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex'
                     },
                     {
+
                         render: function(data, type, row) {
 
-                            return row.full_name;
+                            var fullname = row.full_name;
+                            var desig_names = row.emp_desg;
 
+                            var html = '';
+                            html += '<div class="d-block">';
+                            html += '<div>' + fullname + '</div>';
+                            html += '<div>' + desig_names + '</div>';
+                            html += '</div>';
+
+                            return html;
                         }
                     },
 
@@ -520,7 +559,9 @@
                             html += '<div class="row align-items-center">';
 
 
-                            html += '<a href="/dashboard-employee-attendance-list/' + emp_mid +
+                            html += '<a href="/dashboard-employee-attendance-list/' + emp_mid + '/' +
+                                from_date +
+                                '/' + to_date +
                                 '" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px;">';
                             html += '<i class="fa fa-list-check"></i></a>'
 

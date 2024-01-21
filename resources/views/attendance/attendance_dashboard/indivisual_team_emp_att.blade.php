@@ -112,6 +112,22 @@
                                                 <label for="status">Status</label>
                                             </div>
                                         </div>
+
+                                        <div class="col-md-12">
+                                            <div class="form-label-group in-border mt-3">
+                                                <select class="custom-select w-100 form-control select2 employee_list"
+                                                    id="new_employee_id" name="new_employee_id" form="attendance-search">
+                                                    <option value="">Choose...</option>
+                                                    @foreach ($empsws as $emp)
+                                                        <option value="{{ $emp->id }}"
+                                                            {{ $emp->id == $emp_mid ? 'selected' : '' }}>
+                                                            {{ Str::ucfirst($emp->full_name) }}</option>
+                                                    @endforeach
+                                                </select>
+                                                <label for="status">Employee</label>
+                                            </div>
+                                        </div>
+
                                     </div>
                                 </form>
                             </div>
@@ -345,24 +361,31 @@
 @section('script')
     <script>
         //select2
-        var sd = '';
-        var ed = '';
+        var date1 = "<?php echo $from_date_controller; ?>";
+        var date2 = "<?php echo $to_date_controller; ?>";
+
+        var d1=moment(date1).format('DD-MMM-YYYY');
+        var d2=moment(date2).format('DD-MMM-YYYY');
+
+        var emps_id = $("#new_employee_id").val();
+        var sd = d1;
+        var ed = d2;
         $(document).ready(function() {
             $('.select2').select2();
             $('#status').select2();
             $('#date_form1').val("");
             var status = '';
-
+            // var emps_id = $("#new_employee_id").val();
             var mnt = moment().format('MMM');
             var yar = moment().format('YYYY');
 
             var cMonth = moment().add(-1, 'months').format('MMM');
 
-            sd = 25 + '-' + cMonth + '-' + yar;
-            ed = 26 + '-' + mnt + '-' + yar;
+            // sd = 25 + '-' + cMonth + '-' + yar;
+            // ed = 26 + '-' + mnt + '-' + yar;
             $('#date_form1').val(sd + ' - ' + ed);
 
-            attendance_flter(sd, ed, status);
+            attendance_flter(sd, ed, status, emps_id);
 
         });
 
@@ -376,6 +399,22 @@
             }
         });
 
+        $('#new_employee_id').on('change', function(e) {
+            new_employee_id = $(this).val();
+
+            var from_d = moment(sd).format('YYYY-MM-DD');
+            var to_d = moment(ed).format('YYYY-MM-DD');
+
+            var e = document.getElementById("new_employee_id");
+            var value = e.value;
+            var text = e.options[e.selectedIndex].text;
+
+            $('#emptitle').html(text);
+            // this function will call after get every value
+            attendance_flter(from_d, to_d, status, new_employee_id);
+
+        });
+
         $('.daterangea-picker-multi-date').on('apply.daterangepicker', function(ev, picker) {
             const from_date = picker.startDate.format('YYYY-MM-DD');
 
@@ -383,7 +422,7 @@
             const status = $("#status").val();
             sd = from_date;
             ed = to_date;
-            attendance_flter(from_date, to_date, status);
+            attendance_flter(from_date, to_date, status,emps_id);
         });
 
 
@@ -393,14 +432,14 @@
             var to_d = moment(ed).format('YYYY-MM-DD');
 
             // this function will call after get every value
-            attendance_flter(from_d, to_d, status);
+            attendance_flter(from_d, to_d, status,emps_id);
 
         });
 
         //date range
 
-        function attendance_flter(from_date, to_date, status) {
-            var emp_id = $("#emp_mid_val").val();
+        function attendance_flter(from_date, to_date, status,emp_id) {
+            // var emp_id = $("#emp_mid_val").val();
 
             //data table
             aTable = $('#EntryTable').DataTable({
@@ -479,8 +518,13 @@
                         from_date: from_date,
                         to_date: to_date,
                         status: status,
+                        emp_id: emp_id,
                     }
                 },
+                columnDefs: [{
+                    "defaultContent": "-",
+                    "targets": "_all",
+                }],
                 columns: [{
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex'

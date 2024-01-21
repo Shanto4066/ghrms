@@ -58,7 +58,9 @@ class LateAttendanceApplicationApproveController extends Controller
 
                 $data = DB::table('t_att_status_log')
                     ->join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
-                    ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')
+                    ->join('add_shifts as ads', 'ads.id', '=', 'emps.shift_id')
+
+                    ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,f_gracetime_cal(t_att_status_log.intime,ads.in_Time) as late_time_cal')
                     ->groupBy('att_date', 'emp_mid')
                     ->where('att_date', '>=', $date)
                     ->where('att_date', '<', now())
@@ -71,6 +73,7 @@ class LateAttendanceApplicationApproveController extends Controller
                 $me = Auth::user()->emp_id;
                 $data = DB::table('t_att_status_log')
                     ->join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
+                    ->join('add_shifts as ads', 'ads.id', '=', 'emps.shift_id')
                     ->where('t_att_status_log.approver_id', $me)
                     ->where('t_att_status_log.status', 'Late Applied')
                     ->orWhere('t_att_status_log.status', 'Reject')
@@ -79,7 +82,7 @@ class LateAttendanceApplicationApproveController extends Controller
                 // ->where('att_date','<',now())
                 // ->groupBy('att_date')
                     ->where('t_att_status_log.late_reason', '<>', null)
-                    ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')->orderBy('att_date', 'desc');
+                    ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,f_gracetime_cal(t_att_status_log.intime,ads.in_Time) as late_time_cal')->orderBy('att_date', 'desc');
             }
 
             return DataTables::of($data)

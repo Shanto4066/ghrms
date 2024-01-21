@@ -76,6 +76,9 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-label-group in-border mt-3">
+                                    @isset($role_id)
+                                        <input hidden type="text" name="role_id" value="{{ $role_id }}">
+                                    @endisset
                                     <select @isset($role_id)
                                         disabled
                                     @endisset class="custom-select w-100 form-control select2" id="role_id" name="role_id"

@@ -363,8 +363,7 @@
 @section('script')
     <script>
         //select2
-        // from_date_controller
-        // to_date_controller
+
         var date1 = "<?php echo $from_date_controller; ?>";
         var date2 = "<?php echo $to_date_controller; ?>";
 

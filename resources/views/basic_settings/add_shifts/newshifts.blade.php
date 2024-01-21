@@ -8,21 +8,6 @@
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
         <h2 class="fs-lg fw-medium me-auto">Work Sheet</h2>
         <div class="w-sm-auto d-flex mb-3">
-
-            {{-- <div class="row" id="spinShowHide" style="display: none">
-                        <div class="container position-relative text-center">
-                            <div class="row hvr-icon-spin">
-                                <div class="logo">
-                                    <img src="{{ URL::asset('/resources/images/appimages/l1.png') }}" alt="profile Pic"
-                                        height="35" width="35" id="nslogo" class="hvr-icon spinner" />
-                                </div>
-                                <div class="position-absolute top-0 start-0"><img
-                                        src="{{ URL::asset('/resources/images/appimages/l2.png') }}" height="35"
-                                        width="35">
-                                </div>
-                            </div>
-                        </div>
-                    </div> --}}
             <button href="javascript:;" onclick="new_button()" class="btn-hover-sm color-5 hvr-grow"><i data-feather="plus"
                     class="w-6 h-6"></i> New</button>
         </div>
@@ -156,11 +141,11 @@
                     <th>Sn#</th>
                     <th>Shift Name</th>
                     <th>Types</th>
-                    <th>Grace</th>
                     {{-- <th>Date Start</th> --}}
                     {{-- <th>Date End</th> --}}
                     <th>Time Start</th>
                     <th>Time End</th>
+                    <th>Grace</th>
                     <th>OT Start</th>
                     <th>Actions</th>
                 </tr>
@@ -216,18 +201,7 @@
                 document.getElementById("In_Time_Grace_period").focus();
                 return false;
             }
-            // var Start_date = document.getElementById('Start_date').value;
-            // if (Start_date == '') {
-            //     message('Start date Field is Empty!', '#FF0000', 'white', 'error', 'Error');
-            //     document.getElementById("Start_date").focus();
-            //     return false;
-            // }
-            // var End_date = document.getElementById('End_date').value;
-            // if (End_date == '') {
-            //     message('End date Field is Empty!', '#FF0000', 'white', 'error', 'Error');
-            //     document.getElementById("End_date").focus();
-            //     return false;
-            // }
+
             var In_Time = document.getElementById('In_Time').value;
             if (In_Time == '') {
                 message('In Time Field is Empty!', '#FF0000', 'white', 'error', 'Error');
@@ -264,25 +238,8 @@
                         data: 'hours_type',
                         name: 'hours_type'
                     },
-                    {
-                        render: function(data, type, row) {
-                            return row.in_time_grace_period + ' Minutes';
-                        }
-                    },
-                    // {
-                    //     render: function(data, type, row) {
 
-                    //         return moment(row.start_date).format("DD-MM-YYYY");
 
-                    //     }
-                    // },
-                    // {
-                    //     render: function(data, type, row) {
-
-                    //         return moment(row.end_date).format("DD-MM-YYYY");
-
-                    //     }
-                    // },
                     {
                         render: function(data, type, row) {
                             return time_format(row.in_Time);
@@ -291,6 +248,11 @@
                     {
                         render: function(data, type, row) {
                             return time_format(row.out_time);
+                        }
+                    },
+                    {
+                        render: function(data, type, row) {
+                            return row.in_time_grace_period + ' Minutes';
                         }
                     },
                     {

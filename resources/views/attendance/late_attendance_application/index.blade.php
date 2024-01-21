@@ -256,7 +256,7 @@
                                             class="intime py-1 px-2 rounded-pill fs-xs w3-red text-white cursor-pointer fw-medium"></span>
                                         <br> <br>
                                         <b style="color: #b60707;">Late Time:</b> <span style="font-size: 14px;"
-                                            class="late-time">15 minitues</span>
+                                            class="late_time"></span>
                                     </div>
                                 </div>
                             </div>
@@ -523,6 +523,7 @@
                         const emp_desig = "'" + row.emp_desig + "'";
                         const emp_dept = "'" + row.emp_dept + "'";
                         const late_reason = "'" + row.late_reason + "'";
+                        const late_time_cal = "'" + row.late_time_cal + "'";
                         var html = '';
                         html += '<div class="row align-items-center">';
                         if (row.status == 'Late') {
@@ -536,12 +537,12 @@
 
                             html +=
                                 '<button data-toggle="tooltip" title="Late Application Approve" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="late_apply_approval_modal(' +
-                                idd + ',' + late_date + ',' + intimer + ',' + late_reason + ');">';
+                                idd + ',' + late_date + ',' + intimer + ',' + late_reason +','+late_time_cal+ ');">';
                             html += '<i class="fa fa-list-check" ></i></button>';
                         } else if (row.status == 'Reject') {
                             html +=
                                 '<button data-toggle="tooltip" title="Late Application Approve" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="late_apply_approval_modal(' +
-                                idd + ',' + late_date + ',' + intimer + ',' + late_reason + ');">';
+                                idd + ',' + late_date + ',' + intimer + ',' + late_reason +','+late_time_cal+ ');">';
                             html += '<i class="fa fa-list-check" ></i></button>';
                             html +=
                                 '<button type="button" data-toggle="tooltip" title="Late Apply Log" class="btn btn-sm btn-info hvr-grow m-1" style="width: 30px" onclick="late_apply_log(' +
@@ -551,7 +552,7 @@
                         } else if (row.status == 'Late Approved') {
                             html +=
                                 '<button data-toggle="tooltip" title="Late Application Approve" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="late_apply_approval_modal(' +
-                                idd + ',' + late_date + ',' + intimer + ',' + late_reason + ');">';
+                                idd + ',' + late_date + ',' + intimer + ',' + late_reason +','+late_time_cal+ ');">';
                             html += '<i class="fa fa-list-check" ></i></button>';
                             html +=
                                 '<button type="button" data-toggle="tooltip" title="Late Apply Log" class="btn btn-sm btn-info hvr-grow m-1" style="width: 30px" onclick="late_apply_log(' +
@@ -678,13 +679,14 @@
 
         }
 
-        function late_apply_approval_modal(id, late_date, in_time, reason) {
+        function late_apply_approval_modal(id, late_date, in_time, reason,late_time_cal) {
             $('#late_apply_approval_modal').modal('show');
             const date_time = moment(late_date).format("DD-MMM-YYYY");
             const late_day = moment(late_date).format("ddd");
             const intime = moment(in_time, "h:mm:ss A").format("HH:mm");
             $('.late_date').html(date_time);
             $('.late_day').html(late_day);
+            $('.late_time').html(late_time_cal);
             $('.intime').html(intime);
             $('#app_id_2').val(id);
             $('#reasons').val(reason);
