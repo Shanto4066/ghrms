@@ -94,6 +94,16 @@
                                                 <label for="date">Date</label>
                                             </div>
                                         </div>
+                                        <div class="col-md-12">
+                                            <div class="form-label-group in-border mt-3">
+                                                <select class="custom-select w-100 form-control select2 company_list"
+                                                    id="compny_id" name="compny_id" form="attendance-search">
+                                                    <option value="">Choose...</option>
+
+                                                </select>
+                                                <label for="company">Company</label>
+                                            </div>
+                                        </div>
 
                                         <div class="col-md-12">
                                             <div class="form-label-group in-border mt-3">
@@ -120,6 +130,18 @@
                                                 <label for="status">Employee</label>
                                             </div>
                                         </div>
+
+                                        <div class="col-md-12">
+                                            <div class="form-label-group in-border mt-3">
+                                                <select class="custom-select w-100 form-control select2 department_list"
+                                                    id="deprt_id" name="deprt_id" form="attendance-search">
+                                                    <option value="">Choose...</option>
+
+                                                </select>
+                                                <label for="deprt">Department</label>
+                                            </div>
+                                        </div>
+
                                     </div>
                                 </form>
                             </div>
