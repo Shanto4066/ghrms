@@ -71,7 +71,9 @@ class TeamAttendanceController extends Controller
             } else {
                 $me = Auth::user()->emp_id;
 
-                $data1 = DB::table('v_team_att1')->selectRaw('full_name,emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday"')->whereBetween('att_date', [$from_date, $to_date])
+                $data1 = DB::table('v_team_att1')
+                ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
+                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",emp_designation(emps.designation_id) as emp_desg')->whereBetween('att_date', [$from_date, $to_date])
                     ->groupBy('full_name')
                     ->where('line_manager', $me);
 
@@ -189,5 +191,5 @@ class TeamAttendanceController extends Controller
         }
     }
 
-    
+
 }
