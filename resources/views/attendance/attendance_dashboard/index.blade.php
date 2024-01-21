@@ -134,7 +134,10 @@
                                                 <select class="custom-select w-100 form-control select2 department_list"
                                                     id="deprt_id" name="deprt_id" form="attendance-search">
                                                     <option value="">Choose...</option>
-
+                                                    @foreach ($departments as $dprt)
+                                                        <option value="{{ $dprt->id }}">{{ $dprt->depart_name }}
+                                                        </option>
+                                                    @endforeach
                                                 </select>
                                                 <label for="deprt">Department</label>
                                             </div>
@@ -341,7 +344,7 @@
             var to_d = moment(ed).format('YYYY-MM-DD');
 
             attendance_flter(from_d, to_d, employee_id);
- 
+
         });
 
         function attendance_flter(from_date, to_date, employee_id) {

@@ -136,7 +136,9 @@
                                                 <select class="custom-select w-100 form-control select2 department_list"
                                                     id="deprt_id" name="deprt_id" form="attendance-search">
                                                     <option value="">Choose...</option>
-
+                                                    @foreach ($departments as $dprt)
+                                                        <option value="{{ $dprt->id }}">{{ $dprt->depart_name }}</option>
+                                                    @endforeach
                                                 </select>
                                                 <label for="deprt">Department</label>
                                             </div>
