@@ -20,7 +20,8 @@ class AttendanceDashboardController extends Controller
     public function index()
     {
         $empes = Emp::get();
-
+        // $companies = ;
+        // $departments = ;
         $today_att_sum=DB::select('select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,
         sum(Leaveses) leaves,sum(Weekend) "Weekend",sum(Holiday) "Holiday" from(
         select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",
