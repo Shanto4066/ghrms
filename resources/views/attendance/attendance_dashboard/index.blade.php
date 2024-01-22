@@ -384,57 +384,57 @@
 
             var company_type = $("#company_type").val();
 
-            // if (employee_id == '') {
+            if (employee_id == '') {
 
-            //     $.ajax({
-            //         beforeSend: function() {
-            //             $("#llogo").addClass("spinner");
-            //         },
-            //         error: function(res) {
-            //             $("#llogo").removeClass("spinner");
+                $.ajax({
+                    beforeSend: function() {
+                        $("#llogo").addClass("spinner");
+                    },
+                    error: function(res) {
+                        $("#llogo").removeClass("spinner");
 
-            //             var errorMessage = res.status + ': ' + res.statusText
-            //             message(errorMessage, '#FF0000', 'white', 'error', 'Error');
-            //         },
-            //         complete: function() {
-            //             $("#llogo").removeClass("spinner");
-            //         },
-            //         type: 'GET',
-            //         url: "{{ route('getEmployeeByCompanytypeAndId') }}", // Route
-            //         data: {
+                        var errorMessage = res.status + ': ' + res.statusText
+                        message(errorMessage, '#FF0000', 'white', 'error', 'Error');
+                    },
+                    complete: function() {
+                        $("#llogo").removeClass("spinner");
+                    },
+                    type: 'GET',
+                    url: "{{ route('getEmployeeByCompanytypeAndId') }}", // Route
+                    data: {
 
-            //             'com_id': com_id,
-            //             'company_type': company_type,
-            //         },
-            //         success: function(res) {
+                        'com_id': com_id,
+                        'company_type': company_type,
+                    },
+                    success: function(res) {
 
-            //             // $("#machine_id").val(res[0][0]['maid']);
-            //             var len = 0;
-            //             if (res.data != null) {
-            //                 len = res.data.length;
+                        // $("#machine_id").val(res[0][0]['maid']);
+                        var len = 0;
+                        if (res.data != null) {
+                            len = res.data.length;
 
-            //                 $("#employee_id").empty();
-            //             }
+                            $("#employee_id").empty();
+                        }
 
-            //             if (len > 0) {
-            //                 for (var i = 0; i < len; i++) {
-            //                     console.log(res.data[i]);
-            //                     var id = res.data[i].ids;
-            //                     var name = res.data[i].full_name;
-            //                     var desig_name = res.data[i].desig_name;
+                        if (len > 0) {
+                            for (var i = 0; i < len; i++) {
+                                console.log(res.data[i]);
+                                var id = res.data[i].ids;
+                                var name = res.data[i].full_name;
+                                var desig_name = res.data[i].desig_name;
 
-            //                     var option = "<option value='" + id + "' data-value='" + desig_name +
-            //                         "'>" + name +
-            //                         " [" + desig_name +
-            //                         " ] " + "</option>";
+                                var option = "<option value='" + id + "' data-value='" + desig_name +
+                                    "'>" + name +
+                                    " [" + desig_name +
+                                    " ] " + "</option>";
 
-            //                     $("#employee_id").append(option).trigger('change');
-            //                 }
-            //             }
+                                $("#employee_id").append(option).trigger('change');
+                            }
+                        }
 
-            //         }
-            //     });
-            // }
+                    }
+                });
+            }
 
             attendance_flter(from_d, to_d, employee_id, com_id, deprt_id);
 

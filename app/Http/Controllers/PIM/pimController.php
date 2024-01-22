@@ -591,10 +591,10 @@ class pimController extends Controller
     {
         // $mid = DB::select('select ifnull(max(machine_id),100000)+1 maid from emps');
 
-        $data = Emp::select('emps.id as ids', 'emps.full_name', 'company_id', 'designations.desig_name as desig_name, as compan_name')->join('designations', 'designations.id', '=', 'emps.designation_id');
+        $data = Emp::select('emps.id as ids', 'emps.full_name', 'designations.desig_name as desig_name, as compan_name')
+        ->join('designations', 'designations.id', '=', 'emps.designation_id');
         if ($request->company_type == 'BU') {
             $data = $data->where('company_type', $request->company_type)->where('company_id', $request->com_id)->get();
-            // dd($data);
             return response()->json(['data' => $data]);
         } elseif ($request->company_type == 'SBU') {
             $data = $data->where('company_type', $request->company_type)->where('company_id', $request->com_id)->get();
