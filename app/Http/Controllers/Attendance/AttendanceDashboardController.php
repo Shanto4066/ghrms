@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Attendance;
 
+use App\Http\Controllers\Controller;
+use App\Models\Attendance\t_att_status_log;
 use App\Models\emp\Emp;
 use Illuminate\Http\Request;
-use Yajra\DataTables\DataTables;
-use Illuminate\Support\Facades\DB;
-use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
-use App\Models\Attendance\t_att_status_log;
+use Illuminate\Support\Facades\DB;
+use Yajra\DataTables\DataTables;
 
 class AttendanceDashboardController extends Controller
 {
@@ -20,9 +20,12 @@ class AttendanceDashboardController extends Controller
     public function index()
     {
         $empes = Emp::get();
-        // $companies = ;
-        // $departments = ;
-        $today_att_sum=DB::select('select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,
+
+        // $companies = DB::table('company_bu_levels as comp')->select('comp.id','comp.bu_name')->get();
+        // $csls = DB::table('company_sbu_levels as csl')->select('csl.id','csl.sbu_name')->get();
+        // $cbls = DB::table('company_brand_levels as cbl')->select('cbl.id','cbl.brand_name')->get();
+
+        $today_att_sum = DB::select('select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,
         sum(Leaveses) leaves,sum(Weekend) "Weekend",sum(Holiday) "Holiday" from(
         select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",
         sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday" from v_team_att1 where att_date=date(now())
@@ -30,7 +33,7 @@ class AttendanceDashboardController extends Controller
         select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",
         sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday" from v_team_att1 where att_date=date(now()))C');
 
-        return view('attendance.attendance_dashboard.index', compact('empes','today_att_sum'));
+        return view('attendance.attendance_dashboard.index', compact('empes', 'today_att_sum'));
     }
 
     public function getDashBoardAttendance(Request $request)
@@ -47,12 +50,25 @@ class AttendanceDashboardController extends Controller
             $isAdmin = Auth::user()->role_id;
 
             $data = DB::table('v_team_att1')
-            ->join('emps','emps.id','v_team_att1.emp_mid')
-            ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",emp_designation(emps.designation_id) as emp_desg')->whereBetween('att_date', [$from_date, $to_date])->groupBy('full_name');
+                ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
+                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",emp_designation(emps.designation_id) as emp_desg')->whereBetween('att_date', [$from_date, $to_date])->groupBy('full_name');
             if ($request->employee_id) {
                 $data->where('emp_mid', $request->employee_id)->get();
             }
-            // dd($data->get());
+            if ($request->com_id) {
+                if ($request->com_types == 'BU') {
+                    $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
+                }
+                if ($request->com_types == 'SBU') {
+                    $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
+                }
+                if ($request->com_types == 'BO') {
+                    $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
+                }
+            }
+            if($request->deprt_id){
+                $data->where('emps.department_id', $request->deprt_id)->get();
+            }
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->make(true);
@@ -71,7 +87,7 @@ class AttendanceDashboardController extends Controller
         $attendanceLists = DB::table('v_team_att1')->where('emp_mid', $emp_mid)->get();
         $empsws = Emp::get();
 
-        return view('attendance.attendance_dashboard.indivisual_team_emp_att', compact('attendanceLists', 'emp_mid', 'emp_name', 'from_date_controller', 'to_date_controller','empsws'));
+        return view('attendance.attendance_dashboard.indivisual_team_emp_att', compact('attendanceLists', 'emp_mid', 'emp_name', 'from_date_controller', 'to_date_controller', 'empsws'));
 
     }
 
@@ -99,8 +115,7 @@ class AttendanceDashboardController extends Controller
                 ->orderBy('att_date', 'desc');
             if ($request->status) {
                 $data->where('t_att_status_log.status', $request->status);
-            }
-            else if ($request->emp_id){
+            } else if ($request->emp_id) {
                 $data->where('t_att_status_log.emp_id', $request->emp_id);
 
             }
