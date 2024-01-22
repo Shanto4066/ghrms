@@ -94,35 +94,16 @@
                                                 <label for="date">Date</label>
                                             </div>
                                         </div>
-                                        {{-- <div class="col-md-12">
+                                        <div class="col-md-12">
                                             <div class="form-label-group in-border mt-3">
-                                                <select form="form_general" class="custom-select w-100 form-control select2"
-                                                    onchange="getCompany(this.value)" id="company_type" name="company_type">
-                                                    <option value="Choose...">Choose...</option>
+                                                <select class="custom-select w-100 form-control select2 company_list"
+                                                    id="compny_id" name="compny_id" form="attendance-search">
+                                                    <option value="">Choose...</option>
 
-                                                    <option
-                                                        @isset($emp){{ $emp->company_type == 'BU' ? 'selected' : '' }}                                                @endisset
-                                                        value="BU">BU</option>
-                                                    <option
-                                                        @isset($emp){{ $emp->company_type == 'SBU' ? 'selected' : '' }}                                                @endisset
-                                                        value="SBU">SBU</option>
-                                                    <option
-                                                        @isset($emp){{ $emp->company_type == 'BO' ? 'selected' : '' }}                                                @endisset
-                                                        value="BO">BO</option>
                                                 </select>
-                                                <label for="company_type">Company Type</label>
+                                                <label for="company">Company</label>
                                             </div>
-                                        </div> --}}
-                                        {{-- <div class="col-md-12">
-                                            <div class="form-label-group in-border mt-3">
-                                                <select form="form_general"
-                                                    class="custom-select w-100 form-control select2 com_list"
-                                                    id="company_ids" name="company_ids">
-                                                    <option selected value="">Choose...</option>
-                                                </select>
-                                                <label for="company_ids">Company Name</label>
-                                            </div>
-                                        </div> --}}
+                                        </div>
 
                                         <div class="col-md-12">
                                             <div class="form-label-group in-border mt-3">
@@ -130,7 +111,8 @@
                                                     name="employee_id" form="attendance-search" style="height: 36px;">
                                                     <option value="">Choose...</option>
                                                     @foreach ($empsws as $emp)
-
+                                                        {{-- <option value="{{ $emp->id }}">
+                                                            {{ Str::ucfirst($emp->full_name) }}</option> --}}
                                                         <option value="{{ $emp->id }}">
                                                             {{ Str::ucfirst($emp->full_name) }}
                                                             [{{ $emp->designation->desig_name ?? '' }},
@@ -329,8 +311,6 @@
         var ed = '';
         var employee_id = '';
 
-        var com_id = '';
-        var deprt_id = '';
         $(document).ready(function() {
             $('.select2').select2();
             $('#status').select2();
@@ -348,7 +328,7 @@
             ed = 25 + '-' + mnt + '-' + cuyar;
             $('#date_form1').val(sd + ' - ' + ed);
 
-            attendance_flter(sd, ed, employee_id,com_id,deprt_id);
+            attendance_flter(sd, ed, employee_id);
 
         });
 
@@ -376,246 +356,141 @@
                 const from_date = start.format('YYYY-MM-DD');
                 const to_date = end.format('YYYY-MM-DD');
                 const employee_id = $("#employee_id").val();
-                // deprt_id = $("#deprt_id").val();
+
                 sd = from_date;
                 ed = to_date;
-                attendance_flter(from_date, to_date, employee_id,com_id,deprt_id);
+                attendance_flter(from_date, to_date, employee_id);
 
             }
         );
 
-        function getCompany(type) {
-
-            if (type == 'Choose...') {
-                $("#company_ids").empty();
-                var option = "<option value=''>Choose...</option>";
-                $("#company_ids").append(option).trigger('change');
-            }
-
-            $.ajax({
-                beforeSend: function() {
-                    $("#llogo").addClass("spinner");
-                },
-                error: function(res) {
-                    $("#llogo").removeClass("spinner");
-
-                    var errorMessage = res.status + ': ' + res.statusText
-                    message(errorMessage, '#FF0000', 'white', 'error', 'Error');
-                },
-                complete: function() {
-                    $("#llogo").removeClass("spinner");
-                },
-                type: 'GET',
-                url: "{{ route('pimgetCompany') }}", // Route
-                data: {
-                    'pType': type
-                },
-                success: function(res) {
-
-                    // $("#machine_id").val(res[0][0]['maid']);
-                    var len = 0;
-                    if (res.data != null) {
-                        len = res.data.length;
-
-                        $("#company_ids").empty();
-                    }
-
-                    if (len > 0) {
-                        for (var i = 0; i < len; i++) {
-                            var id = res.data[i].id;
-                            var name = res.data[i].name;
-                            var cod = res.data[i].cod;
-
-                            var option = "<option value='" + id + "' data-value='" + cod + "'>" + name +
-                                " | " +
-                                cod.replace('-', '') + "</option>";
-
-                            $("#company_ids").append(option).trigger('change');
-                        }
-                    }
-
-                }
-            });
-        }
-
         $('.employee_list').on('change', function(e) {
             employee_id = $("#employee_id").val();
-            com_id = $("#company_ids").val();
-            deprt_id = $("#deprt_id").val();
-
             var from_d = moment(sd).format('YYYY-MM-DD');
             var to_d = moment(ed).format('YYYY-MM-DD');
 
-            attendance_flter(from_d, to_d, employee_id,com_id,deprt_id);
+            attendance_flter(from_d, to_d, employee_id);
 
         });
 
-        $('.com_list').on('change', function(e) {
-            com_id = $("#company_ids").val();
-            employee_id = $("#employee_id").val();
+        function attendance_flter(from_date, to_date, employee_id) {
 
-            var from_d = moment(sd).format('YYYY-MM-DD');
-            var to_d = moment(ed).format('YYYY-MM-DD');
-            deprt_id = $("#deprt_id").val();
-
-            attendance_flter(from_d, to_d, employee_id,com_id,deprt_id);
-
-        });
-        $('.department_list').on('change', function(e) {
-            com_id = $("#company_ids").val();
-            employee_id = $("#employee_id").val();
-            deprt_id = $("#deprt_id").val();
-
-            var from_d = moment(sd).format('YYYY-MM-DD');
-            var to_d = moment(ed).format('YYYY-MM-DD');
-
-            attendance_flter(from_d, to_d, employee_id,com_id,deprt_id);
-
-        });
-
-        function attendance_flter(from_date, to_date, employee_id,com_id,deprt_id) {
-            var com_types = $('#company_type').val();
             //data table
             aTable = $('#EntryTable').DataTable({
-                processing: false,
-                serverSide: false,
-                responsive: true,
-                columnDefs: [{
-                    "defaultContent": "-",
-                    "targets": "_all",
-                }],
-                pageLength: 31,
-                ordering: false,
-                lengthMenu: [
-                    [10, 25, 31, 50, 100, -1],
-                    [10, 25, 31, 50, 100, "All"]
-                ],
-                bDestroy: true,
-                language: {
-                    searchPlaceholder: "Search by anything"
-                },
-                initComplete: function(settings, json) {
-                    $('.attendance-date').html('<b>Attendance From ' + moment(from_date).format('DD-MMM-YYYY') +
-                        ' To ' + moment(to_date).format('DD-MMM-YYYY') + '</b>');
-
-
-                },
-                ajax: {
-                    url: "{{ route('team-Attendance.get-my-team-attendance') }}",
-                    data: {
-                        from_date: from_date,
-                        to_date: to_date,
-                        employee_id: employee_id,
-                        com_id: com_id,
-                        com_types: com_types,
-                        deprt_id: deprt_id,
-                    }
-                },
-                columns: [{
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex'
+                    processing: false,
+                    serverSide: false,
+                    responsive: true,
+                    columnDefs: [{
+                        "defaultContent": "-",
+                        "targets": "_all",
+                    }],
+                    pageLength: 31,
+                    ordering: false,
+                    lengthMenu: [
+                        [10, 25, 31, 50, 100, -1],
+                        [10, 25, 31, 50, 100, "All"]
+                    ],
+                    bDestroy: true,
+                    language: {
+                        searchPlaceholder: "Search by anything"
                     },
-                    {
-                        render: function(data, type, row) {
+                    initComplete: function(settings, json) {
+                        $('.attendance-date').html('<b>Attendance From ' + moment(from_date).format('DD-MMM-YYYY') +
+                            ' To ' + moment(to_date).format('DD-MMM-YYYY') + '</b>');
 
-                            var fullname = row.full_name;
-                            var desig_names = row.emp_desg;
-                            var emp_comp = row.emp_company_name;
 
-                            var html = '';
-                            html += '<div class="d-block">';
-                            html += '<div>' + fullname + '</div>';
-                            html += '<div>' + desig_names + '</div>';
-                            html += '<div><b>' + emp_comp + '</b></div>';
-                            html += '</div>';
-
-                            return html;
+                    },
+                    ajax: {
+                        url: "{{ route('team-Attendance.get-my-team-attendance') }}",
+                        data: {
+                            from_date: from_date,
+                            to_date: to_date,
+                            employee_id: employee_id,
                         }
                     },
+                    columns: [{
+                            data: 'DT_RowIndex',
+                            name: 'DT_RowIndex'
+                        },
+                        {
+                            render: function(data, type, row) {
 
-                    {
+                                var fullname = row.full_name;
+                                var desig_names = row.emp_desg;
 
-                        render: function(data, type, row) {
+                                var html = '';
+                                html += '<div class="d-block">';
+                                html += '<div>' + fullname + '</div>';
+                                html += '<div>' + desig_names + '</div>'; >
+                                ' + fullname + ' < /div>';
+                                html += '<div>' + desig_names + '</div>';
+                                render: function(data, type, row) {
+                                    return row.Late;
 
-                            return row.Present;
+                                }
 
-                        }
-                    },
-                    {
+                            },
+                            {
+                                data: 'Late_Applied',
+                                name: 'Late_Applied'
 
-                        render: function(data, type, row) {
-                            return row.Absent;
+                            },
+                            {
+                                data: 'Late_Approved',
+                                name: 'Late_Approved'
 
+                            },
+                            {
+                                render: function(data, type, row) {
 
-                        }
-                    },
-                    {
-                        render: function(data, type, row) {
-                            return row.Late;
+                                    if (row.Leaveses != '') {
 
-                        }
+                                        return row.Leaveses;
+                                    } else {
+                                        return '-';
+                                    }
 
-                    },
-                    {
-                        data: 'Late_Applied',
-                        name: 'Late_Applied'
+                                }
+                            },
+                            {
+                                render: function(data, type, row) {
+                                    return row.Weekend;
 
-                    },
-                    {
-                        data: 'Late_Approved',
-                        name: 'Late_Approved'
+                                }
+                            },
+                            {
+                                render: function(data, type, row) {
+                                    return row.Holiday;
 
-                    },
-                    {
-                        render: function(data, type, row) {
+                                }
+                            },
+                            {
+                                render: function(data, type, row) {
 
-                            if (row.Leaveses != '') {
-
-                                return row.Leaveses;
-                            } else {
-                                return '-';
-                            }
-
-                        }
-                    },
-                    {
-                        render: function(data, type, row) {
-                            return row.Weekend;
-
-                        }
-                    },
-                    {
-                        render: function(data, type, row) {
-                            return row.Holiday;
-
-                        }
-                    },
-                    {
-                        render: function(data, type, row) {
-
-                            var emp_mid = row.emp_mid;
-                            // console.log(emp_mid);
-                            var html = '';
-                            html += '<div class="row align-items-center">';
+                                    var emp_mid = row.emp_mid;
+                                    // console.log(emp_mid);
+                                    var html = '';
+                                    html += '<div class="row align-items-center">';
 
 
 
-                            html += '<a href="/team-employee-attendance-list/' + emp_mid + '/' + from_date +
-                                '/' + to_date +
-                                '" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px;">';
-                            html += '<i class="fa fa-list-check"></i></a>'
+                                    html += '<a href="/team-employee-attendance-list/' + emp_mid + '/' +
+                                        from_date +
+                                        '/' + to_date +
+                                        '" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px;">';
+                                    html += '<i class="fa fa-list-check"></i></a>'
 
-                            // html +=
-                            //     '<button data-toggle="tooltip" title="Late Apply" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="employee_attendance_list(' +
-                            //     idd + ',' + emp_mid + ');">';
-                            // html += '<i class="fa fa-list-check"></i></button>';
+                                    // html +=
+                                    //     '<button data-toggle="tooltip" title="Late Apply" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="employee_attendance_list(' +
+                                    //     idd + ',' + emp_mid + ');">';
+                                    // html += '<i class="fa fa-list-check"></i></button>';
 
-                            html += '</div>';
-                            return html;
-                        }
-                    },
-                ]
-            });
-        };
+                                    html += '</div>';
+                                    return html;
+                                }
+                            },
+                        ]
+                    });
+            };
     </script>
 @endsection
