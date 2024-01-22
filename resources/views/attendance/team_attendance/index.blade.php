@@ -94,7 +94,8 @@
                                                 <label for="date">Date</label>
                                             </div>
                                         </div>
-                                        <div class="col-md-12">
+
+                                        {{-- <div class="col-md-12">
                                             <div class="form-label-group in-border mt-3">
                                                 <select form="form_general" class="custom-select w-100 form-control select2"
                                                     onchange="getCompany(this.value)" id="company_type" name="company_type">
@@ -122,7 +123,7 @@
                                                 </select>
                                                 <label for="company_ids">Company Name</label>
                                             </div>
-                                        </div>
+                                        </div> --}}
 
                                         <div class="col-md-12">
                                             <div class="form-label-group in-border mt-3">
@@ -413,7 +414,6 @@
                 },
                 success: function(res) {
 
-                    // $("#machine_id").val(res[0][0]['maid']);
                     var len = 0;
                     if (res.data != null) {
                         len = res.data.length;
