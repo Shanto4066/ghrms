@@ -64,6 +64,20 @@ class TeamAttendanceController extends Controller
                 if ($request->employee_id) {
                     $data->where('emp_mid', $request->employee_id)->get();
                 }
+                if ($request->com_id) {
+                    if ($request->com_types == 'BU') {
+                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
+                    }
+                    if ($request->com_types == 'SBU') {
+                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
+                    }
+                    if ($request->com_types == 'BO') {
+                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
+                    }
+                }
+                if ($request->deprt_id) {
+                    $data->where('emps.department_id', $request->deprt_id)->get();
+                }
 
                 return DataTables::of($data)
                     ->addIndexColumn()
@@ -72,24 +86,52 @@ class TeamAttendanceController extends Controller
                 $me = Auth::user()->emp_id;
 
                 $data1 = DB::table('v_team_att1')
-                ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
-                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",emp_designation(emps.designation_id) as emp_desg')->whereBetween('v_team_att1.att_date', [$from_date, $to_date])
+                    ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
+                    ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",emp_designation(emps.designation_id) as emp_desg')->whereBetween('v_team_att1.att_date', [$from_date, $to_date])
                     ->groupBy('v_team_att1.full_name')
                     ->where('emps.line_manager', $me);
 
                 if ($request->employee_id) {
                     $data1->where('v_team_att1.emp_mid', $request->employee_id);
                 }
+                if ($request->com_id) {
+                    if ($request->com_types == 'BU') {
+                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
+                    }
+                    if ($request->com_types == 'SBU') {
+                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
+                    }
+                    if ($request->com_types == 'BO') {
+                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
+                    }
+                }
+                if ($request->deprt_id) {
+                    $data->where('emps.department_id', $request->deprt_id)->get();
+                }
 
                 $data = DB::table('v_team_att1')
-                ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
-                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",emp_designation(emps.designation_id) as emp_desg')
-                ->whereBetween('att_date', [$from_date, $to_date])
-                ->groupBy('v_team_att1.full_name')
+                    ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
+                    ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",emp_designation(emps.designation_id) as emp_desg')
+                    ->whereBetween('att_date', [$from_date, $to_date])
+                    ->groupBy('v_team_att1.full_name')
                     ->where('emps.hobu', $me)
                     ->union($data1);
                 if ($request->employee_id) {
                     $data->where('v_team_att1.emp_mid', $request->employee_id);
+                }
+                if ($request->com_id) {
+                    if ($request->com_types == 'BU') {
+                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
+                    }
+                    if ($request->com_types == 'SBU') {
+                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
+                    }
+                    if ($request->com_types == 'BO') {
+                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
+                    }
+                }
+                if ($request->deprt_id) {
+                    $data->where('emps.department_id', $request->deprt_id)->get();
                 }
 
                 return DataTables::of($data)
@@ -193,6 +235,5 @@ class TeamAttendanceController extends Controller
             }
         }
     }
-
 
 }

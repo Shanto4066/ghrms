@@ -96,12 +96,31 @@
                                         </div>
                                         <div class="col-md-12">
                                             <div class="form-label-group in-border mt-3">
-                                                <select class="custom-select w-100 form-control select2 company_list"
-                                                    id="compny_id" name="compny_id" form="attendance-search">
-                                                    <option value="">Choose...</option>
+                                                <select form="form_general" class="custom-select w-100 form-control select2"
+                                                    onchange="getCompany(this.value)" id="company_type" name="company_type">
+                                                    <option value="Choose...">Choose...</option>
 
+                                                    <option
+                                                        @isset($emp){{ $emp->company_type == 'BU' ? 'selected' : '' }}                                                @endisset
+                                                        value="BU">BU</option>
+                                                    <option
+                                                        @isset($emp){{ $emp->company_type == 'SBU' ? 'selected' : '' }}                                                @endisset
+                                                        value="SBU">SBU</option>
+                                                    <option
+                                                        @isset($emp){{ $emp->company_type == 'BO' ? 'selected' : '' }}                                                @endisset
+                                                        value="BO">BO</option>
                                                 </select>
-                                                <label for="company">Company</label>
+                                                <label for="company_type">Company Type</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-label-group in-border mt-3">
+                                                <select form="form_general"
+                                                    class="custom-select w-100 form-control select2 com_list"
+                                                    id="company_ids" name="company_ids">
+                                                    <option selected value="">Choose...</option>
+                                                </select>
+                                                <label for="company_ids">Company Name</label>
                                             </div>
                                         </div>
 
@@ -137,7 +156,8 @@
                                                     id="deprt_id" name="deprt_id" form="attendance-search">
                                                     <option value="">Choose...</option>
                                                     @foreach ($departments as $dprt)
-                                                        <option value="{{ $dprt->id }}">{{ $dprt->depart_name }}</option>
+                                                        <option value="{{ $dprt->id }}">{{ $dprt->depart_name }}
+                                                        </option>
                                                     @endforeach
                                                 </select>
                                                 <label for="deprt">Department</label>
@@ -310,6 +330,8 @@
         var ed = '';
         var employee_id = '';
 
+        var com_id = '';
+        var deprt_id = '';
         $(document).ready(function() {
             $('.select2').select2();
             $('#status').select2();
@@ -327,7 +349,7 @@
             ed = 25 + '-' + mnt + '-' + cuyar;
             $('#date_form1').val(sd + ' - ' + ed);
 
-            attendance_flter(sd, ed, employee_id);
+            attendance_flter(sd, ed, employee_id,com_id,deprt_id);
 
         });
 
@@ -355,25 +377,105 @@
                 const from_date = start.format('YYYY-MM-DD');
                 const to_date = end.format('YYYY-MM-DD');
                 const employee_id = $("#employee_id").val();
-
+                // deprt_id = $("#deprt_id").val();
                 sd = from_date;
                 ed = to_date;
-                attendance_flter(from_date, to_date, employee_id);
+                attendance_flter(from_date, to_date, employee_id,com_id,deprt_id);
 
             }
         );
 
+        function getCompany(type) {
+
+            if (type == 'Choose...') {
+                $("#company_ids").empty();
+                var option = "<option value=''>Choose...</option>";
+                $("#company_ids").append(option).trigger('change');
+            }
+
+            $.ajax({
+                beforeSend: function() {
+                    $("#llogo").addClass("spinner");
+                },
+                error: function(res) {
+                    $("#llogo").removeClass("spinner");
+
+                    var errorMessage = res.status + ': ' + res.statusText
+                    message(errorMessage, '#FF0000', 'white', 'error', 'Error');
+                },
+                complete: function() {
+                    $("#llogo").removeClass("spinner");
+                },
+                type: 'GET',
+                url: "{{ route('pimgetCompany') }}", // Route
+                data: {
+                    'pType': type
+                },
+                success: function(res) {
+
+                    // $("#machine_id").val(res[0][0]['maid']);
+                    var len = 0;
+                    if (res.data != null) {
+                        len = res.data.length;
+
+                        $("#company_ids").empty();
+                    }
+
+                    if (len > 0) {
+                        for (var i = 0; i < len; i++) {
+                            var id = res.data[i].id;
+                            var name = res.data[i].name;
+                            var cod = res.data[i].cod;
+
+                            var option = "<option value='" + id + "' data-value='" + cod + "'>" + name +
+                                " | " +
+                                cod.replace('-', '') + "</option>";
+
+                            $("#company_ids").append(option).trigger('change');
+                        }
+                    }
+
+                }
+            });
+        }
+
         $('.employee_list').on('change', function(e) {
             employee_id = $("#employee_id").val();
+            com_id = $("#company_ids").val();
+            deprt_id = $("#deprt_id").val();
+
             var from_d = moment(sd).format('YYYY-MM-DD');
             var to_d = moment(ed).format('YYYY-MM-DD');
 
-            attendance_flter(from_d, to_d, employee_id);
+            attendance_flter(from_d, to_d, employee_id,com_id,deprt_id);
 
         });
 
-        function attendance_flter(from_date, to_date, employee_id) {
+        $('.com_list').on('change', function(e) {
+            com_id = $("#company_ids").val();
+            employee_id = $("#employee_id").val();
 
+            var from_d = moment(sd).format('YYYY-MM-DD');
+            var to_d = moment(ed).format('YYYY-MM-DD');
+            deprt_id = $("#deprt_id").val();
+
+            attendance_flter(from_d, to_d, employee_id,com_id,deprt_id);
+
+        });
+        $('.department_list').on('change', function(e) {
+            com_id = $("#company_ids").val();
+            employee_id = $("#employee_id").val();
+            deprt_id = $("#deprt_id").val();
+
+            var from_d = moment(sd).format('YYYY-MM-DD');
+            var to_d = moment(ed).format('YYYY-MM-DD');
+
+            attendance_flter(from_d, to_d, employee_id,com_id,deprt_id);
+
+        });
+
+        function attendance_flter(from_date, to_date, employee_id,com_id,deprt_id) {
+            var com_types = $('#company_type').val();
             //data table
             aTable = $('#EntryTable').DataTable({
                 processing: false,
@@ -405,6 +507,9 @@
                         from_date: from_date,
                         to_date: to_date,
                         employee_id: employee_id,
+                        com_id: com_id,
+                        com_types: com_types,
+                        deprt_id: deprt_id,
                     }
                 },
                 columns: [{
