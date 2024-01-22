@@ -115,7 +115,8 @@
                                         </div>
                                         <div class="col-md-12">
                                             <div class="form-label-group in-border mt-3">
-                                                <select form="form_general" class="custom-select w-100 form-control select2 com_list"
+                                                <select form="form_general"
+                                                    class="custom-select w-100 form-control select2 com_list"
                                                     id="company_ids" name="company_ids">
                                                     <option selected value="">Choose...</option>
                                                 </select>
@@ -334,7 +335,7 @@
             sd = 26 + '-' + cMonth + '-' + yar;
             ed = 25 + '-' + mnt + '-' + cuyar;
             $('#date_form1').val(sd + ' - ' + ed);
-            attendance_flter(sd, ed, employee_id,com_id,deprt_id);
+            attendance_flter(sd, ed, employee_id, com_id, deprt_id);
 
         });
 
@@ -356,7 +357,7 @@
             const employee_id = $("#employee_id").val();
             deprt_id = $("#deprt_id").val();
 
-            attendance_flter(from_date, to_date, employee_id,com_id,deprt_id);
+            attendance_flter(from_date, to_date, employee_id, com_id, deprt_id);
         });
 
         $('.employee_list').on('change', function(e) {
@@ -366,7 +367,7 @@
             com_id = $("#company_ids").val();
             deprt_id = $("#deprt_id").val();
 
-            attendance_flter(from_d, to_d, employee_id,com_id,deprt_id);
+            attendance_flter(from_d, to_d, employee_id, com_id, deprt_id);
 
         });
         $('.com_list').on('change', function(e) {
@@ -377,7 +378,7 @@
             var to_d = moment(ed).format('YYYY-MM-DD');
             deprt_id = $("#deprt_id").val();
 
-            attendance_flter(from_d, to_d, employee_id,com_id,deprt_id);
+            attendance_flter(from_d, to_d, employee_id, com_id, deprt_id);
 
         });
         $('.department_list').on('change', function(e) {
@@ -388,7 +389,7 @@
             var from_d = moment(sd).format('YYYY-MM-DD');
             var to_d = moment(ed).format('YYYY-MM-DD');
 
-            attendance_flter(from_d, to_d, employee_id,com_id,deprt_id);
+            attendance_flter(from_d, to_d, employee_id, com_id, deprt_id);
 
         });
 
@@ -446,7 +447,7 @@
             });
         }
 
-        function attendance_flter(from_date, to_date, employee_id,com_id,deprt_id) {
+        function attendance_flter(from_date, to_date, employee_id, com_id, deprt_id) {
             var com_types = $('#company_type').val();
 
             //data table
@@ -608,11 +609,12 @@
 
                             var fullname = row.full_name;
                             var desig_names = row.emp_desg;
-
+                            var emp_comp = row.emp_company_name;
                             var html = '';
                             html += '<div class="d-block">';
                             html += '<div>' + fullname + '</div>';
                             html += '<div>' + desig_names + '</div>';
+                            html += '<div><b>' + emp_comp + '</b></div>';
                             html += '</div>';
 
                             return html;

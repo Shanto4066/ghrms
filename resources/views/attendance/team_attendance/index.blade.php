@@ -521,11 +521,13 @@
 
                             var fullname = row.full_name;
                             var desig_names = row.emp_desg;
+                            var emp_comp = row.emp_company_name;
 
                             var html = '';
                             html += '<div class="d-block">';
                             html += '<div>' + fullname + '</div>';
                             html += '<div>' + desig_names + '</div>';
+                            html += '<div><b>' + emp_comp + '</b></div>';
                             html += '</div>';
 
                             return html;
