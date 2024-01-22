@@ -94,7 +94,7 @@
                                                 <label for="date">Date</label>
                                             </div>
                                         </div>
-                                        <div class="col-md-12">
+                                        {{-- <div class="col-md-12">
                                             <div class="form-label-group in-border mt-3">
                                                 <select form="form_general" class="custom-select w-100 form-control select2"
                                                     onchange="getCompany(this.value)" id="company_type" name="company_type">
@@ -112,8 +112,8 @@
                                                 </select>
                                                 <label for="company_type">Company Type</label>
                                             </div>
-                                        </div>
-                                        <div class="col-md-12">
+                                        </div> --}}
+                                        {{-- <div class="col-md-12">
                                             <div class="form-label-group in-border mt-3">
                                                 <select form="form_general"
                                                     class="custom-select w-100 form-control select2 com_list"
@@ -122,7 +122,7 @@
                                                 </select>
                                                 <label for="company_ids">Company Name</label>
                                             </div>
-                                        </div>
+                                        </div> --}}
 
                                         <div class="col-md-12">
                                             <div class="form-label-group in-border mt-3">
@@ -130,8 +130,7 @@
                                                     name="employee_id" form="attendance-search" style="height: 36px;">
                                                     <option value="">Choose...</option>
                                                     @foreach ($empsws as $emp)
-                                                        {{-- <option value="{{ $emp->id }}">
-                                                            {{ Str::ucfirst($emp->full_name) }}</option> --}}
+
                                                         <option value="{{ $emp->id }}">
                                                             {{ Str::ucfirst($emp->full_name) }}
                                                             [{{ $emp->designation->desig_name ?? '' }},
