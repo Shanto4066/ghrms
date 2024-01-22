@@ -463,6 +463,7 @@
             attendance_flter(from_d, to_d, employee_id,com_id,deprt_id);
 
         });
+
         $('.department_list').on('change', function(e) {
             com_id = $("#company_ids").val();
             employee_id = $("#employee_id").val();

@@ -221,6 +221,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('/pimindexNew/{emp?}', [pimController::class, 'indexNew'])->name('pimindexNew');
     Route::get('/pim-profile-view/{emp}', [pimController::class, 'pimProfileView'])->name('pimProfileView');
     Route::get('/getCompany', [pimController::class, 'getCompany'])->name('pimgetCompany');
+    Route::get('/getEmployeeByCompanytypeAndId', [pimController::class, 'getEmployeeByCompanytypeAndId'])->name('getEmployeeByCompanytypeAndId');
     Route::get('/getMaxEmpCode', [pimController::class, 'getMaxEmpCode'])->name('pimgetMaxEmpCode');
     Route::get('/getEmps', [pimController::class, 'getData'])->name('pimgetEmps');
     Route::get('/updateUserStatus', [pimController::class, 'updateUserStatus'])->name('pimupdateUserStatus');
