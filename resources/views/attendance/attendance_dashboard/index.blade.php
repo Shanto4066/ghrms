@@ -398,6 +398,7 @@
                     },
                     dataType: 'json',
                     success: function(res) {
+                        console.log('m');
                         $(".employee_list").empty();
                         $('.employee_list').append('<option value="">Choose...</option>');
                         $.each(res.data, function(i, value) {
