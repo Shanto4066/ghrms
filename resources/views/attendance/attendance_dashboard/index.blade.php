@@ -126,7 +126,7 @@
 
                                         <div class="col-md-12">
                                             <div class="form-label-group in-border mt-3">
-                                                <select class="custom-select w-100 form-control select2 employee_list"
+                                                <select class="custom-select w-100 form-control  employee_list"
                                                     id="employee_id" name="employee_id" form="attendance-search">
                                                     <option value="">Choose...</option>
                                                     @foreach ($empes as $emp)
@@ -384,53 +384,31 @@
 
             var company_type = $("#company_type").val();
 
+
+
             if (employee_id == '') {
 
+
                 $.ajax({
-                    beforeSend: function() {
-                        $("#llogo").addClass("spinner");
-                    },
-                    error: function(res) {
-                        $("#llogo").removeClass("spinner");
-
-                        var errorMessage = res.status + ': ' + res.statusText
-                        message(errorMessage, '#FF0000', 'white', 'error', 'Error');
-                    },
-                    complete: function() {
-                        $("#llogo").removeClass("spinner");
-                    },
-                    type: 'GET',
-                    url: "{{ route('getEmployeeByCompanytypeAndId') }}", // Route
+                    type: 'get',
+                    url: '{{ route('getEmployeeByCompanytypeAndId') }}',
                     data: {
-
                         'com_id': com_id,
                         'company_type': company_type,
                     },
+                    dataType: 'json',
                     success: function(res) {
-
-                        // $("#machine_id").val(res[0][0]['maid']);
-                        var len = 0;
-                        if (res.data != null) {
-                            len = res.data.length;
-
-                            $("#employee_id").empty();
-                        }
-
-                        if (len > 0) {
-                            for (var i = 0; i < len; i++) {
-                                console.log(res.data[i]);
-                                var id = res.data[i].ids;
-                                var name = res.data[i].full_name;
-                                var desig_name = res.data[i].desig_name;
-
-                                var option = "<option value='" + id + "' data-value='" + desig_name +
-                                    "'>" + name +
-                                    " [" + desig_name +
-                                    " ] " + "</option>";
-
-                                $("#employee_id").append(option).trigger('change');
-                            }
-                        }
+                        $(".employee_list").empty();
+                        $('.employee_list').append('<option value="">Choose...</option>');
+                        $.each(res.data, function(i, value) {
+                            console.log(value);
+                            $('.employee_list').append($('<option>', {
+                                value: value.ids,
+                                text: value.full_name+' ['+ value.desig_name  +','+value.emp_cmp_name+']'
+                            }));
+                        });
+                    },
+                    error: function() {
 
                     }
                 });
@@ -455,6 +433,9 @@
 
         function getCompany(type) {
 
+
+            $(".employee_list").empty();
+            $('.employee_list').append('<option value="">Choose...</option>');
             if (type == 'Choose...') {
                 $("#company_ids").empty();
                 var option = "<option value=''>Choose...</option>";

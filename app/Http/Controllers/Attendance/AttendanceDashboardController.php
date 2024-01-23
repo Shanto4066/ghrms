@@ -34,7 +34,7 @@ class AttendanceDashboardController extends Controller
 
     public function getDashBoardAttendance(Request $request)
     {
-        // dd($request->all());
+
 
         if ($request->ajax()) {
             $from_date = date_format(date_create($request->from_date), "Y-m-d");
