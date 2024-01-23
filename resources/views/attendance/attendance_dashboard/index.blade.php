@@ -401,7 +401,7 @@
                         $(".employee_list").empty();
                         $('.employee_list').append('<option value="">Choose...</option>');
                         $.each(res.data, function(i, value) {
-                            console.log(value);
+
                             $('.employee_list').append($('<option>', {
                                 value: value.ids,
                                 text: value.full_name+' ['+ value.desig_name  +','+value.emp_cmp_name+']'
