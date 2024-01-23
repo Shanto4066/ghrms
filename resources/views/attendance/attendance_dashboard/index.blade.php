@@ -427,10 +427,9 @@
                     }
                 });
             }
-            // setTimeout(function() {
+
 
             attendance_flter(from_d, to_d, employee_id, com_id, deprt_id);
-            // }, 2000);
 
 
         });
