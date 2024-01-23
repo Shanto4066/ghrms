@@ -390,6 +390,18 @@
 
 
                 $.ajax({
+                    beforeSend: function() {
+                        $("#llogo").addClass("spinner");
+                    },
+                    error: function(res) {
+                        $("#llogo").removeClass("spinner");
+
+                        var errorMessage = res.status + ': ' + res.statusText
+                        message(errorMessage, '#FF0000', 'white', 'error', 'Error');
+                    },
+                    complete: function() {
+                        $("#llogo").removeClass("spinner");
+                    },
                     type: 'get',
                     url: '{{ route('getEmployeeByCompanytypeAndId') }}',
                     data: {
@@ -398,14 +410,15 @@
                     },
                     dataType: 'json',
                     success: function(res) {
-                        console.log('m');
+
                         $(".employee_list").empty();
                         $('.employee_list').append('<option value="">Choose...</option>');
                         $.each(res.data, function(i, value) {
 
                             $('.employee_list').append($('<option>', {
                                 value: value.ids,
-                                text: value.full_name+' ['+ value.desig_name  +','+value.emp_cmp_name+']'
+                                text: value.full_name + ' [' + value.desig_name +
+                                    ',' + value.emp_cmp_name + ']'
                             }));
                         });
                     },

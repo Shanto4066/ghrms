@@ -589,9 +589,8 @@ class pimController extends Controller
 
     public function getEmployeeByCompanytypeAndId(Request $request)
     {
-        // $mid = DB::select('select ifnull(max(machine_id),100000)+1 maid from emps');
 
-            $data = DB::table('emps')
+        $data = DB::table('emps')
             ->join('designations', 'designations.id', '=', 'emps.designation_id')
             ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
             ->select('emps.id as ids', 'emps.full_name as full_name', 'designations.desig_name as desig_name','v_emp_info.company as emp_cmp_name');
