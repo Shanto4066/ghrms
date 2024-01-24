@@ -22,6 +22,7 @@
             role="button" aria-expanded="false" data-bs-toggle="dropdown">
             <img alt="userImage"
             @php
+                $me = Auth::user();
                 $emp = $me->emp_detail;
             @endphp
             @isset($emp)
