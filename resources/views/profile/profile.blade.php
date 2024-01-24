@@ -71,8 +71,7 @@
                         @else
                             src='{{ asset('resources/images/appimages/man.png') }}'
 
-                        @endisset
-                                    >
+                        @endisset>
                 </div>
                 <div class="ms-5">
                     <div class="w-24 w-sm-40 truncate white-space-sm-wrap fw-medium fs-lg">{{ Auth::user()->name }}</div>
@@ -181,8 +180,19 @@
 
                         <div class="w-40 h-40 w-sm-24 h-sm-24 flex-none w-lg-80 h-lg-80 image-fit position-relative ">
                             <img alt="Rubick"id="blah" class="rounded-circle border border-info p-1"
-                                src="{{ asset(Auth::user()->photo) }}"
-                                onerror="this.src='resources/images/appimages/man.png'">
+                                @isset($emp)
+
+                            @if ($emp->image_path)
+
+                                src="{{ asset('/public/' . $emp->image_path) }}"
+                                @else
+                                src='{{ asset('resources/images/appimages/man.png') }}'
+
+                            @endif
+                        @else
+                            src='{{ asset('resources/images/appimages/man.png') }}'
+
+                        @endisset>
                         </div>
 
                     </a>
