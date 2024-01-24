@@ -13,7 +13,9 @@ class ProfileController extends Controller
 {
     public function index()
     {
-        return view('profile.profile');
+        $me = Auth::user();
+
+        return view('profile.profile',compact('me'));
     }
 
     public function store(Request $request)

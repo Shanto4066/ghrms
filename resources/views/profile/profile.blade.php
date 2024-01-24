@@ -2,6 +2,51 @@
 
 @section('subhead')
     <title>Profile</title>
+    <style>
+        /* Style the tab */
+        .tab {
+            float: left;
+            border: 1px solid #ccc;
+            background-color: #f1f1f1;
+            width: 30%;
+            height: 300px;
+        }
+
+        /* Style the buttons inside the tab */
+        .tab button {
+            display: block;
+            background-color: inherit;
+            color: black;
+            padding: 22px 16px;
+            width: 100%;
+            border: none;
+            outline: none;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 17px;
+        }
+
+        /* Change background color of buttons on hover */
+        .tab button:hover {
+            background-color: #ddd;
+        }
+
+        /* Create an active/current "tab button" class */
+        .tab button.active {
+            background-color: #ccc;
+        }
+
+        /* Style the tab content */
+        .tabcontent {
+            float: left;
+            padding: 0px 12px;
+            border: 1px solid #ccc;
+            width: 70%;
+            border-left: none;
+            height: 300px;
+        }
+    </style>
 @endsection
 
 @section('subcontent')
@@ -9,9 +54,25 @@
     <div class="intro-y box px-5 pt-5 mt-5">
         <div class="d-flex flex-column flex-lg-row border-bottom border-gray-200 dark-border-dark-5 pb-5 mx-n5">
             <div class="d-flex flex-1 px-5 align-items-center justify-content-center justify-content-lg-start">
+                @php
+                    $emp = $me->emp_detail;
+                @endphp
                 <div class="w-20 h-20 w-sm-24 h-sm-24 flex-none w-lg-32 h-lg-32 image-fit position-relative">
                     <img alt="Rubick" class="rounded-circle"
-                        src="{{ asset(Auth::user()->photo) }}" onerror="this.src='resources/images/appimages/man.png'">
+                        @isset($emp)
+
+                            @if ($emp->image_path)
+
+                                src="{{ asset('/public/' . $emp->image_path) }}"
+                                @else
+                                src='{{ asset('resources/images/appimages/man.png') }}'
+
+                            @endif
+                        @else
+                            src='{{ asset('resources/images/appimages/man.png') }}'
+
+                        @endisset
+                                    >
                 </div>
                 <div class="ms-5">
                     <div class="w-24 w-sm-40 truncate white-space-sm-wrap fw-medium fs-lg">{{ Auth::user()->name }}</div>
@@ -23,7 +84,8 @@
                 <div class="fw-medium text-center text-lg-start mt-lg-3">Contact Details</div>
                 <div class="d-flex flex-column justify-content-center align-items-center align-items-lg-start mt-4">
                     <div class="truncate white-space-sm-wrap d-flex align-items-center">
-                        <i data-feather="mail" class="w-4 h-4 me-2"></i> {{ Auth::user()->email }}, {{ Auth::user()->personal_email }}
+                        <i data-feather="mail" class="w-4 h-4 me-2"></i> {{ Auth::user()->email }},
+                        {{ Auth::user()->personal_email }}
                     </div>
                     <div class="truncate white-space-sm-wrap d-flex align-items-center mt-3">
                         <i data-feather="phone" class="w-4 h-4 me-2"></i> {{ Auth::user()->personal_mobile }},
@@ -31,7 +93,8 @@
                     </div>
                     <div class="truncate white-space-sm-wrap d-flex align-items-center mt-3">
                         <i data-feather="facebook" class="w-4 h-4 me-2"></i>
-                        <a href="https://www.facebook.com/{{ Auth::user()->facebook_id }}" target="_blank">www.facebook.com/{{ Auth::user()->facebook_id }}</a>
+                        <a href="https://www.facebook.com/{{ Auth::user()->facebook_id }}"
+                            target="_blank">www.facebook.com/{{ Auth::user()->facebook_id }}</a>
                     </div>
                 </div>
             </div>
@@ -55,8 +118,8 @@
             role="tablist">
             <li id="dashboard-tab" class="nav-item" role="presentation">
                 <a href="javascript:;" class="nav-link px-0 me-sm-8 active" data-bs-toggle="pill"
-                    data-bs-target="#dashboard" role="tab" aria-controls="dashboard-tab"
-                    aria-selected="false">Dashboard</a>
+                    data-bs-target="#dashboard" onclick="showdivabout();" role="tab" aria-controls="dashboard-tab"
+                    aria-selected="false">About</a>
             </li>
             <li id="account-and-profile-tab" class="nav-item" role="presentation">
                 <a href="javascript:;" class="nav-link px-0 me-sm-8" data-bs-toggle="pill"
@@ -75,12 +138,38 @@
     </div>
     <!-- END: Profile Info -->
 
-    <div class="row px-5 pt-5 mt-5 hidden" id="divedit">
-        <div class="col-3">
+    <div class="row px-5 pt-5 mt-5" id="pim_about">
 
+        <div class="col-lg-12 col-md-12 box">
+            <div class="card m-3">
+                <div class="card-body">
+                    <div class="tab">
+                        <button class="tablinks" onclick="openCity(event, 'London')" id="defaultOpen">London</button>
+                        <button class="tablinks" onclick="openCity(event, 'Paris')">Paris</button>
+                        <button class="tablinks" onclick="openCity(event, 'Tokyo')">Tokyo</button>
+                    </div>
+
+                    <div id="London" class="tabcontent">
+                        <h3>London</h3>
+                        <p>London is the capital city of England.</p>
+                    </div>
+
+                    <div id="Paris" class="tabcontent">
+                        <h3>Paris</h3>
+                        <p>Paris is the capital of France.</p>
+                    </div>
+
+                    <div id="Tokyo" class="tabcontent">
+                        <h3>Tokyo</h3>
+                        <p>Tokyo is the capital of Japan.</p>
+                    </div>
+                </div>
+            </div>
         </div>
+    </div>
 
-        <div class="col-lg-6 col-md-12 box">
+    <div class="row px-5 pt-5 mt-5 hidden" id="divedit">
+        <div class="col-lg-6 col-md-12 offset-3 box">
             <form id="editForm" method="POST" enctype="multipart/form-data" action="{{ route('profile_save') }}">
                 {{ csrf_field() }}
                 <center>
@@ -92,7 +181,8 @@
 
                         <div class="w-40 h-40 w-sm-24 h-sm-24 flex-none w-lg-80 h-lg-80 image-fit position-relative ">
                             <img alt="Rubick"id="blah" class="rounded-circle border border-info p-1"
-                                src="{{ asset(Auth::user()->photo) }}" onerror="this.src='resources/images/appimages/man.png'">
+                                src="{{ asset(Auth::user()->photo) }}"
+                                onerror="this.src='resources/images/appimages/man.png'">
                         </div>
 
                     </a>
@@ -107,23 +197,26 @@
                     </div>
                     <div class="mt-3">
                         <label for="pEmail">Personal Email</label>
-                        <input id="pEmail" onkeyup="ValidEmailCheck(this);" value="{{ Auth::user()->personal_email }}" name="personal_email" type="email" class="form-control"
-                            placeholder="Personal Email">
+                        <input id="pEmail" onkeyup="ValidEmailCheck(this);"
+                            value="{{ Auth::user()->personal_email }}" name="personal_email" type="email"
+                            class="form-control" placeholder="Personal Email">
                     </div>
                     <div class="mt-3">
                         <label for="oMobile">Office Mobile</label>
-                        <input id="oMobile" onkeyup="ValidMobileCheck(this);" value="{{ Auth::user()->official_mobile }}" name="official_mobile" type="text" class="form-control"
-                            placeholder="Office Mobile">
+                        <input id="oMobile" onkeyup="ValidMobileCheck(this);"
+                            value="{{ Auth::user()->official_mobile }}" name="official_mobile" type="text"
+                            class="form-control" placeholder="Office Mobile">
                     </div>
                     <div class="mt-3">
                         <label for="pMobile">Personal Mobile</label>
-                        <input id="pMobile" onkeyup="ValidMobileCheck(this);" value="{{ Auth::user()->personal_mobile }}" name="personal_mobile" type="text" class="form-control"
-                            placeholder="Personal Mobile">
+                        <input id="pMobile" onkeyup="ValidMobileCheck(this);"
+                            value="{{ Auth::user()->personal_mobile }}" name="personal_mobile" type="text"
+                            class="form-control" placeholder="Personal Mobile">
                     </div>
                     <div class="mt-3">
                         <label for="present_address">Present Address</label>
-                        <input id="pAddress" value="{{ Auth::user()->present_address }}" name="present_address" type="text" class="form-control"
-                            placeholder="Present Address">
+                        <input id="pAddress" value="{{ Auth::user()->present_address }}" name="present_address"
+                            type="text" class="form-control" placeholder="Present Address">
                     </div>
 
                     <div class="input-group mt-3">
@@ -131,7 +224,8 @@
                             <span class="input-group-text">www.facebook.com/</span>
                         </div>
                         <input type="text" name="facebook_id" class="form-control"
-                        value="{{ Auth::user()->facebook_id }}" placeholder="Write here only facebook id" autocomplete="off">
+                            value="{{ Auth::user()->facebook_id }}" placeholder="Write here only facebook id"
+                            autocomplete="off">
                     </div>
 
                     <div class="text-end mt-3">
@@ -141,19 +235,13 @@
 
                 </div>
 
-        </div>
-        </form>
-        <div class="col-3">
-
+            </form>
         </div>
     </div>
 @endsection
 
 @section('script')
     <script type="text/javascript">
-
-
-
         $(document).ready(function() {
             $('#editForm').submit(function(e) {
                 // e.preventDefault();
@@ -177,10 +265,14 @@
             val = $(el).val();
             id = $(el).attr('id');
             if (isValidEmailAddress(val)) {
-                $('#' + id).css({"color": "green"});
+                $('#' + id).css({
+                    "color": "green"
+                });
                 $('#proSubmit').prop('disabled', false);
             } else {
-                $('#' + id).css({ "color": "red"});
+                $('#' + id).css({
+                    "color": "red"
+                });
                 $('#proSubmit').prop('disabled', true);
             }
         }
@@ -189,10 +281,14 @@
             val = $(el).val();
             id = $(el).attr('id');
             if (isValidmobile(val)) {
-                $('#' + id).css({"color": "green"});
+                $('#' + id).css({
+                    "color": "green"
+                });
                 $('#proSubmit').prop('disabled', false);
             } else {
-                $('#' + id).css({ "color": "red"});
+                $('#' + id).css({
+                    "color": "red"
+                });
                 $('#proSubmit').prop('disabled', true);
             }
         }
@@ -200,6 +296,14 @@
 
         function showdivedit() {
             $("#divedit").removeClass("hidden");
+            $("#pim_about").addClass("hidden");
+
+        }
+
+        function showdivabout() {
+            $("#pim_about").removeClass("hidden");
+            $("#divedit").addClass("hidden");
+
         }
 
         function iSize() {
@@ -229,11 +333,14 @@
             }
         }
 
-        @if (!empty($errors->all())) @foreach ($errors->all() as $eerror)
+        @if (!empty($errors->all()))
+            @foreach ($errors->all() as $eerror)
                 message("{{ $eerror }}", '#FF0000', 'white', 'error', 'Error');
-            @endforeach @endif
+            @endforeach
+        @endif
 
-        @if (Session::has('messege')) var type = "{{ Session::get('alert-type') }}"
+        @if (Session::has('messege'))
+            var type = "{{ Session::get('alert-type') }}"
             var mess = "{{ Session::get('messege') }}"
             switch (type) {
                 case 's':
@@ -242,6 +349,23 @@
                 case 'e':
                     message(mess, '#FF0000', 'white', 'error', 'Error');
                     break;
-            } @endif
+            }
+        @endif
+
+        // vertical tab
+        function openCity(evt, cityName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tablinks");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(cityName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+        document.getElementById("defaultOpen").click();
     </script>
 @endsection
