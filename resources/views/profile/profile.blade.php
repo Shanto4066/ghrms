@@ -75,7 +75,25 @@
                 </div>
                 <div class="ms-5">
                     <div class="w-24 w-sm-40 truncate white-space-sm-wrap fw-medium fs-lg">{{ Auth::user()->name }}</div>
-                    <div class="text-gray-600">{{ Auth::user()->user_type }}</div>
+                    <div class="text-gray-900">{{ $emp->emp_code }} | Machine ID# {{ $emp->machine_id }}</div>
+                    <div class="text-gray-600">
+                        @if ($emp->gender == 'MALE')
+                            <i class="fa fa-mars fa-fw me-2" data-fa-transform="grow-3"></i>{{ $emp->gender ?? '' }}
+                        @else
+                            <i class="fa fa-venus fa-fw me-2" data-fa-transform="grow-3"></i>{{ $emp->gender ?? '' }}
+                        @endif
+                    </div>
+                    <div class="text-gray-900">{{ $emp->designation->desig_name ?? '' }}</div>
+                    <div class="text-gray-900">{{ $emp->department->depart_name ?? '' }}</div>
+                    <div class="text-gray-900">
+                        @if ($emp->company_type == 'SBU')
+                            {{ $emp->sbuCompany->sbu_name ?? '' }}
+                        @elseif ($emp->company_type == 'BU')
+                            {{ $emp->buCompany->bu_name ?? '' }}
+                        @elseif ($emp->company_type == 'BO')
+                            {{ $emp->brandCompany->brand_name ?? '' }}
+                        @endif
+                    </div>
                 </div>
             </div>
             <div
@@ -143,14 +161,35 @@
             <div class="card m-3">
                 <div class="card-body">
                     <div class="tab">
-                        <button class="tablinks" onclick="openCity(event, 'London')" id="defaultOpen">London</button>
-                        <button class="tablinks" onclick="openCity(event, 'Paris')">Paris</button>
-                        <button class="tablinks" onclick="openCity(event, 'Tokyo')">Tokyo</button>
+                        <button class="tablinks" onclick="openCity(event,'London')" id="defaultOpen">General</button>
+                        <button class="tablinks" onclick="openCity(event,'Paris')">Contacts</button>
+                        <button class="tablinks" onclick="openCity(event,'Tokyo')">Education</button>
                     </div>
 
                     <div id="London" class="tabcontent">
-                        <h3>London</h3>
-                        <p>London is the capital city of England.</p>
+                        <div class="row mt-2">
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4>Here is some data</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4>Here is some data</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4>Here is some data</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <div id="Paris" class="tabcontent">
@@ -304,18 +343,6 @@
         }
 
 
-        function showdivedit() {
-            $("#divedit").removeClass("hidden");
-            $("#pim_about").addClass("hidden");
-
-        }
-
-        function showdivabout() {
-            $("#pim_about").removeClass("hidden");
-            $("#divedit").addClass("hidden");
-
-        }
-
         function iSize() {
             var input = document.getElementById('upload');
             var file = input.files;
@@ -361,6 +388,19 @@
                     break;
             }
         @endif
+
+
+        // top tab on off
+        function showdivedit() {
+            $("#divedit").removeClass("hidden");
+            $("#pim_about").addClass("hidden");
+        }
+
+        function showdivabout() {
+            $("#pim_about").removeClass("hidden");
+            $("#divedit").addClass("hidden");
+        }
+        //end top tab on off
 
         // vertical tab
         function openCity(evt, cityName) {
