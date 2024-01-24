@@ -18,26 +18,45 @@
     <!-- BEGIN: Account Menu -->
     <div class="intro-x dropdown w-8 h-8">
 
-        <div class="dropdown-toggle w-8 h-8 rounded-pill overflow-hidden shadow-lg image-fit zoom-in border border-primary border-1" role="button"
-            aria-expanded="false" data-bs-toggle="dropdown">
-            <img alt="userImage" src="{{ asset('') }}{{ Auth::user()->photo }}" onerror="this.src='{{ asset('resources/images/appimages/man.png') }}'" >
+        <div class="dropdown-toggle w-8 h-8 rounded-pill overflow-hidden shadow-lg image-fit zoom-in border border-primary border-1"
+            role="button" aria-expanded="false" data-bs-toggle="dropdown">
+            <img alt="userImage"
+            @php
+                $emp = $me->emp_detail;
+            @endphp
+            @isset($emp)
+
+                @if ($emp->image_path)
+
+                    src="{{ asset('/public/'.$emp->image_path) }}"
+                    @else
+                    src='{{ asset('resources/images/appimages/man.png') }}'
+
+                @endif
+            @else
+                src='{{ asset('resources/images/appimages/man.png') }}'
+            @endisset
+                >
         </div>
         <div class="dropdown-menu w-56">
             <ul class="dropdown-content bg-theme-26 dark-bg-dark-6 text-white">
                 <li class="p-2">
                     <div class="fw-medium text-white">{{ Auth::user()->name }}</div>
-                    <div class="fs-xs text-theme-28 mt-0.5 dark-text-gray-600">{{ Auth::user()->role->name_en ?? '' }}</div>
+                    <div class="fs-xs text-theme-28 mt-0.5 dark-text-gray-600">{{ Auth::user()->role->name_en ?? '' }}
+                    </div>
                 </li>
                 <li>
                     <hr class="dropdown-divider border-theme-27 dark-border-dark-3">
                 </li>
                 <li>
-                    <a href="{{ route('goProfile') }}" class="dropdown-item text-white bg-theme-1-hover dark-bg-dark-3-hover">
+                    <a href="{{ route('goProfile') }}"
+                        class="dropdown-item text-white bg-theme-1-hover dark-bg-dark-3-hover">
                         <i data-feather="user" class="w-4 h-4 me-2"></i> Profile
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('cp') }}" class="dropdown-item text-white bg-theme-1-hover dark-bg-dark-3-hover">
+                    <a href="{{ route('cp') }}"
+                        class="dropdown-item text-white bg-theme-1-hover dark-bg-dark-3-hover">
                         <i data-feather="lock" class="w-4 h-4 me-2"></i> Change Password
                     </a>
                 </li>
