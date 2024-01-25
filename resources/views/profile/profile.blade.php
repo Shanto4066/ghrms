@@ -3,48 +3,19 @@
 @section('subhead')
     <title>Profile</title>
     <style>
-        /* Style the tab */
-        .tab {
-            float: left;
-            border: 1px solid #ccc;
-            background-color: #f1f1f1;
-            width: 30%;
-            height: 300px;
+        .nav .nav-item button.active {
+            background-color: transparent;
+            color: var(--bs-info) !important;
         }
 
-        /* Style the buttons inside the tab */
-        .tab button {
-            display: block;
-            background-color: inherit;
-            color: black;
-            padding: 22px 16px;
-            width: 100%;
-            border: none;
-            outline: none;
-            text-align: left;
-            cursor: pointer;
-            transition: 0.3s;
-            font-size: 17px;
-        }
-
-        /* Change background color of buttons on hover */
-        .tab button:hover {
-            background-color: #ddd;
-        }
-
-        /* Create an active/current "tab button" class */
-        .tab button.active {
-            background-color: #ccc;
-        }
-
-        /* Style the tab content */
-        .tabcontent {
-            float: left;
-            padding: 0px 12px;
-            border: 1px solid #ccc;
-            width: 70%;
-            border-left: none;
-            height: 300px;
+        .nav .nav-item button.active::after {
+            content: "";
+            border-right: 4px solid var(--bs-info);
+            height: 100%;
+            position: absolute;
+            right: -1px;
+            top: 0;
+            border-radius: 5px 0 0 5px;
         }
     </style>
 @endsection
@@ -158,48 +129,197 @@
     <div class="row px-5 pt-5 mt-5" id="pim_about">
 
         <div class="col-lg-12 col-md-12 box">
-            <div class="card m-3">
-                <div class="card-body">
-                    <div class="tab">
-                        <button class="tablinks" onclick="openCity(event,'London')" id="defaultOpen">General</button>
-                        <button class="tablinks" onclick="openCity(event,'Paris')">Contacts</button>
-                        <button class="tablinks" onclick="openCity(event,'Tokyo')">Education</button>
-                    </div>
-
-                    <div id="London" class="tabcontent">
+            <div class="p-5 d-flex ">
+                <ul class="nav nav-pills flex-column nav-pills border-end border-3 me-3 align-items-end" id="pills-tab"
+                    role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link text-primary fw-semibold active position-relative" id="pills-home-tab"
+                            data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab"
+                            aria-controls="pills-home" aria-selected="true">General</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link text-primary fw-semibold position-relative" id="pills-contacts-tab"
+                            data-bs-toggle="pill" data-bs-target="#pills-contacts" type="button" role="tab"
+                            aria-controls="pills-contacts" aria-selected="false">Contacts</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link text-primary fw-semibold position-relative" id="pills-education-tab"
+                            data-bs-toggle="pill" data-bs-target="#pills-education" type="button" role="tab"
+                            aria-controls="pills-education" aria-selected="false">Education</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link text-primary fw-semibold position-relative" id="pills-training-tab"
+                            data-bs-toggle="pill" data-bs-target="#pills-training" type="button" role="tab"
+                            aria-controls="pills-training" aria-selected="false">Training</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link text-primary fw-semibold position-relative" id="pills-lang-tab"
+                            data-bs-toggle="pill" data-bs-target="#pills-lang" type="button" role="tab"
+                            aria-controls="pills-lang" aria-selected="false">Language</button>
+                    </li>
+                </ul>
+                <div class="tab-content border rounded-3 border-primary p-3  " style="width: 100%;"
+                    id="pills-tabContent">
+                    <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
+                        aria-labelledby="pills-home-tab">
                         <div class="row mt-2">
                             <div class="col-md-12">
                                 <div class="card">
                                     <div class="card-body">
-                                        <h4>Here is some data</h4>
+                                        <div class="row">
+                                            <div class="col-md-11">
+                                                <h4> <i class="fa fa-heart fa-2x text-danger"></i> <span
+                                                        style="font-size: 16px;"> Your Maritarial Status is Single</span>
+                                                </h4>
+                                            </div>
+                                            <div class="col-md-1">
+                                                <i class="fa fa-edit fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-11">
+                                                <h4> <i class="fa fa-droplet fa-2x text-danger"></i> <span
+                                                        style="font-size: 16px;"> Your Blood Group is A+</span>
+                                                </h4>
+
+                                            </div>
+                                            <div class="col-md-1">
+                                                <i class="fa fa-edit fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-11">
+                                                <h4> <i class="fa fa-tag fa-2x w3-text-green"></i> <span
+                                                        style="font-size: 16px;"> Your TIN Number is 3w2334hf1</span>
+                                                </h4>
+
+                                            </div>
+                                            <div class="col-md-1">
+                                                <i class="fa fa-edit fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-11">
+                                                <h4> <i class="fa fa-calendar-days fa-2x w3-text-teal"></i> <span
+                                                        style="font-size: 16px;"> Your Passport Expiry Date is 01 Januray 2027</span>
+                                                </h4>
+
+                                            </div>
+                                            <div class="col-md-1">
+                                                <i class="fa fa-edit fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-11">
+                                                <h4> <i class="fa fa-passport fa-2x text-info"></i> <span
+                                                        style="font-size: 16px;"> Your Passport Numner is 2EEEPO439873HHBD</span>
+                                                </h4>
+
+                                            </div>
+                                            <div class="col-md-1">
+                                                <i class="fa fa-edit fa-2x"></i>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-12 mt-3">
                                 <div class="card">
                                     <div class="card-body">
-                                        <h4>Here is some data</h4>
+                                        <div class="row">
+                                            <div class="col-md-11">
+                                                <h4> <i class="fa fa-calendar-days fa-2x w3-text-teal"></i> <span
+                                                        style="font-size: 16px;"> Your Passport Expiry Date is 01 Januray 2027</span>
+                                                </h4>
+
+                                            </div>
+                                            <div class="col-md-1">
+                                                <i class="fa fa-edit fa-2x"></i>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-12 mt-3">
-                                <div class="card">
-                                    <div class="card-body">
-                                        <h4>Here is some data</h4>
-                                    </div>
-                                </div>
-                            </div>
+
                         </div>
                     </div>
+                    <div class="tab-pane fade" id="pills-contacts" role="tabpanel" aria-labelledby="pills-contacts-tab">
+                        <div class="row">
+                            <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-11">
+                                                <h4> <i class="fa fa-mobile fa-2x w3-text-blue"></i> <span
+                                                        style="font-size: 16px;"> Personal Contact 01518643843 </span>
+                                                </h4>
 
-                    <div id="Paris" class="tabcontent">
-                        <h3>Paris</h3>
-                        <p>Paris is the capital of France.</p>
+                                            </div>
+                                            <div class="col-md-1">
+                                                <i class="fa fa-edit fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-11">
+                                                <h4> <i class="fa fa-envelope fa-2x w3-text-blue"></i> <span
+                                                        style="font-size: 16px;"> Your Email Address asdadk@gmail.com </span>
+                                                </h4>
+                                            </div>
+                                            <div class="col-md-1">
+                                                <i class="fa fa-edit fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="pills-education" role="tabpanel"
+                        aria-labelledby="pills-education-tab">
+                        Education
                     </div>
 
-                    <div id="Tokyo" class="tabcontent">
-                        <h3>Tokyo</h3>
-                        <p>Tokyo is the capital of Japan.</p>
+                    <div class="tab-pane fade" id="pills-training" role="tabpanel" aria-labelledby="pills-training-tab">
+                        training
+                    </div>
+
+                    <div class="tab-pane fade" id="pills-lang" role="tabpanel" aria-labelledby="pills-lang-tab">
+                        Language
                     </div>
                 </div>
             </div>
