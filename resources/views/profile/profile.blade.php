@@ -367,7 +367,7 @@
 
                                                     {{ date_format(new DateTime($emp->passport_expiry), 'd-m-Y')  }}
                                                     @else
-                                                    'Blank'
+                                                    Blank
                                                     @endif
                                                 </span>
                                                 </h4>
