@@ -181,7 +181,7 @@
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Shift is
-                                                        {{ $emp->empShift->shift_name ?? '' }}
+                                                        {{ $emp->empShift->shift_name ?? 'Blank' }}
                                                     </span>
                                                 </h4>
                                             </div>
