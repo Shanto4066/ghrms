@@ -12,6 +12,7 @@ use App\Models\emp\EmploymentType;
 use App\Models\designations;
 use App\Models\departments;
 use App\Models\User;
+use App\Models\add_shifts\add_shifts;
 
 class Emp extends Model
 {
@@ -53,5 +54,10 @@ class Emp extends Model
     public function user()
     {
         return $this->belongsTo(User::class,'id','emp_id');
+    }
+
+    public function empShift()
+    {
+        return $this->belongsTo(add_shifts::class,'shift_id','id');
     }
 }
