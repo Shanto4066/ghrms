@@ -430,35 +430,21 @@
                     </div>
                     <div class="tab-pane fade" id="pills-contacts" role="tabpanel" aria-labelledby="pills-contacts-tab">
                         <div class="row">
+
                             <div class="col-md-12 mt-3">
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="row">
-                                            <div class="col-md-11">
-                                                <h4> <i class="fa fa-mobile fa-2x w3-text-blue"></i> <span
-                                                        class="card-body-text"> Personal Contact 01518643843 </span>
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                                                <i class="fa fa-phone fa-2x w3-text-gray"></i>
+                                            </div>
+
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4>
+                                                    <span class="card-body-text">
+                                                        Office Contact: {{ $emp->present_address }}</span>
                                                 </h4>
 
-                                            </div>
-                                            <div class="col-md-1">
-                                                <div
-                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
-                                                    <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-12 mt-3">
-                                <div class="card">
-                                    <div class="card-body">
-                                        <div class="row">
-                                            <div class="col-md-11">
-                                                <h4> <i class="fa fa-envelope fa-2x w3-text-blue"></i> <span
-                                                        class="card-body-text"> Your Email Address asdadk@gmail.com
-                                                    </span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
@@ -472,6 +458,8 @@
                                     </div>
                                 </div>
                             </div>
+
+
 
                         </div>
                     </div>
