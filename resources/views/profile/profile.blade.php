@@ -208,8 +208,8 @@
                                                 <h4> <span class="card-body-text"> Your Date of Birth is
                                                     {{ date_format(new DateTime($emp->dob), 'd-M-Y') }}</span>
                                                     @if($emp->birth_place)
-                                                        <span class="card-body-text"> (Birth Place is
-                                                            {{ $emp->birth_place }})</span>
+                                                        <span class="card-body-text"> (Birth in
+                                                            {{ $emp->birth_place ?? 'Blank'}})</span>
                                                     @endif
                                                 </h4>
                                             </div>
@@ -234,7 +234,7 @@
 
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
-                                                <h4> <span class="card-body-text"> Your Religion is {{ $emp->religion }}</span>
+                                                <h4> <span class="card-body-text"> Your Religion is {{ $emp->religion ?? 'Blank'}}</span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
@@ -258,7 +258,7 @@
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Maritarial Status is
-                                                    {{ $emp->marital_status }}</span>
+                                                    {{ $emp->marital_status ?? 'Blank' }}</span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
@@ -283,7 +283,7 @@
                                                 <i class="fa fa-droplet fa-2x text-danger"></i>
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
-                                                <h4> <span class="card-body-text"> Your Blood Group is {{ $emp->blood_group }}</span>
+                                                <h4> <span class="card-body-text"> Your Blood Group is {{ $emp->blood_group ?? "Blank"}}</span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
@@ -307,7 +307,7 @@
                                             </div>
 
                                             <div class="col-md-10 text-start p-0 py-1">
-                                                <h4> <span class="card-body-text"> Your NID Number is {{ $emp->nid }}</span>
+                                                <h4> <span class="card-body-text"> Your NID Number is {{ $emp->nid ?? 'Blank'}}</span>
                                                 </h4>
                                             </div>
 
@@ -332,7 +332,7 @@
                                             </div>
 
                                             <div class="col-md-10 text-start p-0 py-1">
-                                                <h4> <span class="card-body-text"> Your TIN Number is {{ $emp->tin }}</span>
+                                                <h4> <span class="card-body-text"> Your TIN Number is {{ $emp->tin ?? 'Blank'}}</span>
                                                 </h4>
                                             </div>
 
