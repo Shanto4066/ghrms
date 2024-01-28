@@ -362,7 +362,14 @@
                                                         Passport Number is
                                                         {{ $emp->passrort_no ?? 'Blank' }}</span>
                                                 </h4>
-                                                <h4> <span class="card-body-text"> Expire on {{ date_format(new DateTime($emp->passport_expiry), 'd-m-Y') }}</span>
+                                                <h4> <span class="card-body-text"> Expire on
+                                                    @if ($emp->passport_expiry)
+
+                                                    {{ date_format(new DateTime($emp->passport_expiry), 'd-m-Y')  }}
+                                                    @else
+                                                    'Blank'
+                                                    @endif
+                                                </span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
