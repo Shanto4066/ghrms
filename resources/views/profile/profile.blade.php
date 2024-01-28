@@ -360,7 +360,7 @@
                                                 <h4>
                                                     <span class="card-body-text">
                                                         Passport Number is
-                                                        {{ $emp->passrort_no ?? '-' }}</span>
+                                                        {{ $emp->passrort_no ?? 'Blank' }}</span>
                                                 </h4>
                                                 <h4> <span class="card-body-text"> Expire on {{ date_format(new DateTime($emp->passport_expiry), 'd-m-Y') }}</span>
                                                 </h4>
@@ -414,7 +414,7 @@
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4>
                                                     <span class="card-body-text">
-                                                        From {{ $emp->district ?? '-' }} ,{{ $emp->division ?? '-' }}</span>
+                                                        From {{ $emp->district ?? 'Blank' }} ,{{ $emp->division ?? 'Blank' }}</span>
                                                 </h4>
                                             </div>
 
@@ -434,7 +434,7 @@
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4>
                                                     <span class="card-body-text">
-                                                        Permanent Address: {{ $emp->permanent_address ?? '-' }}</span>
+                                                        Permanent Address: {{ $emp->permanent_address ?? 'Blank' }}</span>
                                                 </h4>
                                             </div>
 
