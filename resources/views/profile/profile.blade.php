@@ -362,7 +362,7 @@
                                                         Passport Number is
                                                         {{ $emp->passrort_no ?? '-' }}</span>
                                                 </h4>
-                                                <h4> <span class="card-body-text"> Passport Expiry Date is {{ date_format(new DateTime($emp->passport_expiry), 'd-m-Y') }}</span>
+                                                <h4> <span class="card-body-text"> Expire on {{ date_format(new DateTime($emp->passport_expiry), 'd-m-Y') }}</span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
@@ -388,7 +388,7 @@
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4>
                                                     <span class="card-body-text">
-                                                        Present Adress: {{ $emp->present_address }}</span>
+                                                        Lives in {{ $emp->present_address }}</span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
@@ -398,6 +398,26 @@
                                                 </div>
 
                                             </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                                                <i class="fa fa-house fa-2x w3-text-lime"></i>
+                                            </div>
+
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4>
+                                                    <span class="card-body-text">
+                                                        From {{ $emp->district ?? '-' }} ,{{ $emp->division ?? '-' }}</span>
+                                                </h4>
+                                            </div>
+
                                         </div>
                                     </div>
                                 </div>
