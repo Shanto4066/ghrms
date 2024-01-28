@@ -3,6 +3,14 @@
 @section('subhead')
     <title>Profile</title>
     <style>
+        .edit-button-profile{
+            height: 30px;
+            width:30px;
+            background: aliceblue;
+        }
+        .card-body-text{
+            font-size: 16px;
+        }
         .nav .nav-item button.active {
             background-color: transparent;
             color: var(--bs-info) !important;
@@ -46,14 +54,6 @@
                 </div>
                 <div class="ms-5">
                     <div class="w-24 w-sm-40 truncate white-space-sm-wrap fw-medium fs-lg">{{ Auth::user()->name }}</div>
-                    <div class="text-gray-900">{{ $emp->emp_code }} | Machine ID# {{ $emp->machine_id }}</div>
-                    <div class="text-gray-600">
-                        @if ($emp->gender == 'MALE')
-                            <i class="fa fa-mars fa-fw me-2" data-fa-transform="grow-3"></i>{{ $emp->gender ?? '' }}
-                        @else
-                            <i class="fa fa-venus fa-fw me-2" data-fa-transform="grow-3"></i>{{ $emp->gender ?? '' }}
-                        @endif
-                    </div>
                     <div class="text-gray-900">{{ $emp->designation->desig_name ?? '' }}</div>
                     <div class="text-gray-900">{{ $emp->department->depart_name ?? '' }}</div>
                     <div class="text-gray-900">
@@ -65,6 +65,15 @@
                             {{ $emp->brandCompany->brand_name ?? '' }}
                         @endif
                     </div>
+                    <div class="text-gray-900">{{ $emp->emp_code }} | Machine ID# {{ $emp->machine_id }}</div>
+                    <div class="text-gray-600">
+                        @if ($emp->gender == 'MALE')
+                            <i class="fa fa-mars fa-fw me-2" data-fa-transform="grow-3"></i>{{ $emp->gender ?? '' }}
+                        @else
+                            <i class="fa fa-venus fa-fw me-2" data-fa-transform="grow-3"></i>{{ $emp->gender ?? '' }}
+                        @endif
+                    </div>
+
                 </div>
             </div>
             <div
@@ -163,17 +172,77 @@
                     <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
                         aria-labelledby="pills-home-tab">
                         <div class="row mt-2">
-                            <div class="col-md-12">
+                            <div class="col-md-12 mt-2">
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="row">
-                                            <div class="col-md-11">
-                                                <h4> <i class="fa fa-heart fa-2x text-danger"></i> <span
-                                                        style="font-size: 16px;"> Your Maritarial Status is Single</span>
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                                                <i class="fa fa-clock fa-2x w3-text-deep-orange"></i>
+                                            </div>
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4> <span class="card-body-text"> Your Shift is
+                                                        General
+                                                    </span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <i class="fa fa-edit fa-2x"></i>
+                                                <div
+                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
+                                                    <i class="fa fa-pencil" class="card-body-text"></i>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-2">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                                                <i class="fa fa-cake-candles fa-2x w3-text-blue"></i>
+                                            </div>
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4> <span class="card-body-text"> Your Date of Birth is
+                                                    {{ date_format(new DateTime($emp->dob), 'd-M-Y') }}</span>
+                                                    @if($emp->birth_place)
+                                                        <span class="card-body-text"> (Birth Place is
+                                                            {{ $emp->birth_place }})</span>
+                                                    @endif
+                                                </h4>
+                                            </div>
+                                            <div class="col-md-1">
+                                                <div
+                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
+                                                    <i class="fa fa-pencil" class="card-body-text"></i>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-2">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                                                <i class="fa fa-place-of-worship fa-2x w3-text-yellow"></i>
+
+                                            </div>
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4> <span class="card-body-text"> Your Religion is {{ $emp->religion }}</span>
+                                                </h4>
+                                            </div>
+                                            <div class="col-md-1">
+                                                <div
+                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
+                                                    <i class="fa fa-pencil" class="card-body-text"></i>
+                                                </div>
+
                                             </div>
                                         </div>
                                     </div>
@@ -184,14 +253,20 @@
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="row">
-                                            <div class="col-md-11">
-                                                <h4> <i class="fa fa-droplet fa-2x text-danger"></i> <span
-                                                        style="font-size: 16px;"> Your Blood Group is A+</span>
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                                                <i class="fa fa-heart fa-2x text-danger"></i>
+                                            </div>
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4> <span class="card-body-text"> Your Maritarial Status is
+                                                    {{ $emp->marital_status }}</span>
                                                 </h4>
-
                                             </div>
                                             <div class="col-md-1">
-                                                <i class="fa fa-edit fa-2x"></i>
+                                                <div
+                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
+                                                    <i class="fa fa-pencil" class="card-body-text"></i>
+                                                </div>
+
                                             </div>
                                         </div>
                                     </div>
@@ -202,14 +277,21 @@
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="row">
-                                            <div class="col-md-11">
-                                                <h4> <i class="fa fa-tag fa-2x w3-text-green"></i> <span
-                                                        style="font-size: 16px;"> Your TIN Number is 3w2334hf1</span>
-                                                </h4>
 
+
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                                                <i class="fa fa-droplet fa-2x text-danger"></i>
+                                            </div>
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4> <span class="card-body-text"> Your Blood Group is {{ $emp->blood_group }}</span>
+                                                </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <i class="fa fa-edit fa-2x"></i>
+                                                <div
+                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
+                                                    <i class="fa fa-pencil" class="card-body-text"></i>
+                                                </div>
+
                                             </div>
                                         </div>
                                     </div>
@@ -220,14 +302,75 @@
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="row">
-                                            <div class="col-md-11">
-                                                <h4> <i class="fa fa-calendar-days fa-2x w3-text-teal"></i> <span
-                                                        style="font-size: 16px;"> Your Passport Expiry Date is 01 Januray 2027</span>
-                                                </h4>
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                                                <i class="fa fa-id-card fa-2x w3-text-deep-purple"></i>
+                                            </div>
 
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4> <span class="card-body-text"> Your NID Number is {{ $emp->nid }}</span>
+                                                </h4>
+                                            </div>
+
+                                            {{-- <div class="col-md-1">
+                                                <div
+                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
+                                                    <i class="fa fa-pencil" class="card-body-text"></i>
+                                                </div>
+
+                                            </div> --}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                                                <i class="fa fa-tag fa-2x w3-text-green"></i>
+                                            </div>
+
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4> <span class="card-body-text"> Your TIN Number is {{ $emp->tin }}</span>
+                                                </h4>
+                                            </div>
+
+                                            {{-- <div class="col-md-1">
+                                                <div
+                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
+                                                    <i class="fa fa-pencil" class="card-body-text"></i>
+                                                </div>
+
+                                            </div> --}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                                                <i class="fa fa-passport fa-2x w3-text-teal"></i>
+                                            </div>
+
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4>
+                                                    <span class="card-body-text">
+                                                        Passport Number is
+                                                        {{ $emp->passrort_no ?? '-' }}</span>
+                                                </h4>
+                                                <h4> <span class="card-body-text"> Passport Expiry Date is {{ date_format(new DateTime($emp->passport_expiry), 'd-m-Y') }}</span>
+                                                </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <i class="fa fa-edit fa-2x"></i>
+                                                <div
+                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
+                                                    <i class="fa fa-pencil" class="card-body-text"></i>
+                                                </div>
+
                                             </div>
                                         </div>
                                     </div>
@@ -238,37 +381,51 @@
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="row">
-                                            <div class="col-md-11">
-                                                <h4> <i class="fa fa-passport fa-2x text-info"></i> <span
-                                                        style="font-size: 16px;"> Your Passport Numner is 2EEEPO439873HHBD</span>
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                                                <i class="fa fa-house fa-2x w3-text-gray"></i>
+                                            </div>
+
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4>
+                                                    <span class="card-body-text">
+                                                        Present Adress: {{ $emp->present_address }}</span>
                                                 </h4>
 
+                                                </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <i class="fa fa-edit fa-2x"></i>
+                                                <div
+                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
+                                                    <i class="fa fa-pencil" class="card-body-text"></i>
+                                                </div>
+
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+
                             <div class="col-md-12 mt-3">
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="row">
-                                            <div class="col-md-11">
-                                                <h4> <i class="fa fa-calendar-days fa-2x w3-text-teal"></i> <span
-                                                        style="font-size: 16px;"> Your Passport Expiry Date is 01 Januray 2027</span>
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                                                <i class="fa fa-house fa-2x w3-text-lime"></i>
+                                            </div>
+
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4>
+                                                    <span class="card-body-text">
+                                                        Permanent Address: {{ $emp->permanent_address ?? '-' }}</span>
                                                 </h4>
 
+                                                </h4>
                                             </div>
-                                            <div class="col-md-1">
-                                                <i class="fa fa-edit fa-2x"></i>
-                                            </div>
+
                                         </div>
                                     </div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                     <div class="tab-pane fade" id="pills-contacts" role="tabpanel" aria-labelledby="pills-contacts-tab">
@@ -279,12 +436,16 @@
                                         <div class="row">
                                             <div class="col-md-11">
                                                 <h4> <i class="fa fa-mobile fa-2x w3-text-blue"></i> <span
-                                                        style="font-size: 16px;"> Personal Contact 01518643843 </span>
+                                                        class="card-body-text"> Personal Contact 01518643843 </span>
                                                 </h4>
 
                                             </div>
                                             <div class="col-md-1">
-                                                <i class="fa fa-edit fa-2x"></i>
+                                                <div
+                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
+                                                    <i class="fa fa-pencil" class="card-body-text"></i>
+                                                </div>
+
                                             </div>
                                         </div>
                                     </div>
@@ -296,11 +457,16 @@
                                         <div class="row">
                                             <div class="col-md-11">
                                                 <h4> <i class="fa fa-envelope fa-2x w3-text-blue"></i> <span
-                                                        style="font-size: 16px;"> Your Email Address asdadk@gmail.com </span>
+                                                        class="card-body-text"> Your Email Address asdadk@gmail.com
+                                                    </span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <i class="fa fa-edit fa-2x"></i>
+                                                <div
+                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
+                                                    <i class="fa fa-pencil" class="card-body-text"></i>
+                                                </div>
+
                                             </div>
                                         </div>
                                     </div>
