@@ -521,7 +521,7 @@
                                                 <i class="fa fa-user fa-2x"></i>
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
-                                                <h4> <span class="card-body-text"> Your Line Manager is
+                                                <h4> <span class="card-body-text"> Your Head Of Business Unit is
                                                         <b>{{ $emp->hobuDetail->full_name ?? 'Blank' }}</b>
                                                     </span>
                                                 </h4>
@@ -554,6 +554,9 @@
                                                 <i class="fa fa-briefcase fa-2x"></i>
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
+                                                <h4 class="" style="font-size: 18px; "><b>Office Contact</b></h4>
+                                                <hr>
+
                                                 <h4> <span class="card-body-text">
                                                         Mobile: {{ $emp->contact_info->office_mobile ?? '' }}
                                                     </span>
@@ -589,6 +592,9 @@
                                                 <i class="fa fa-crown  fa-2x"></i>
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
+                                                <h4 class="" style="font-size: 18px; "><b>Personal Contact</b></h4>
+                                                <hr>
+
                                                 <h4> <span class="card-body-text">
                                                         Mobile: {{ $emp->contact_info->personal_mobile ?? 'N/A' }}
                                                     </span>
@@ -626,6 +632,9 @@
                                                 <i class="fa fa-comment fa-2x"></i>
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
+                                                <h4 class="" style="font-size: 18px; "><b>Social Media</b></h4>
+                                                <hr>
+
                                                 <h4> <span class="card-body-text">
                                                         <i class="fab fa-linkedin"></i>
                                                         <a target="_blank"
@@ -664,7 +673,8 @@
 
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
-                                                <h4 class="text-danger pb-2" style="font-size: 18px; ">Emergency</h4>
+                                                <h4 class="" style="font-size: 18px; "><b>Emergency Contact</b></h4>
+                                                <hr>
                                                 <h4> <span class="card-body-text">
                                                         Name: {{ $emp->contact_info->emergency_name ?? 'N/A' }}
                                                     </span>
