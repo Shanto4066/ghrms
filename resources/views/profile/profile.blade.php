@@ -69,16 +69,17 @@
                 <div class="d-flex flex-column justify-content-center align-items-center align-items-lg-start mt-4">
                     <div class="truncate white-space-sm-wrap d-flex align-items-center">
                         <i data-feather="mail" class="w-4 h-4 me-2"></i> {{ Auth::user()->email }},
-                        {{ Auth::user()->personal_email }}
+
+
+                        {{ $emp->contact_info->office_email }}
                     </div>
                     <div class="truncate white-space-sm-wrap d-flex align-items-center mt-3">
-                        <i data-feather="phone" class="w-4 h-4 me-2"></i> {{ Auth::user()->personal_mobile }},
-                        {{ Auth::user()->official_mobile }}
+                        <i data-feather="phone" class="w-4 h-4 me-2"></i> {{ $emp->contact_info->office_mobile }}
                     </div>
                     <div class="truncate white-space-sm-wrap d-flex align-items-center mt-3">
                         <i data-feather="facebook" class="w-4 h-4 me-2"></i>
-                        <a href="https://www.facebook.com/{{ Auth::user()->facebook_id }}"
-                            target="_blank">www.facebook.com/{{ Auth::user()->facebook_id }}</a>
+                        <a href="{{ $emp->contact_info->facebook ?? '-' }}"
+                            target="_blank">{{ $emp->contact_info->facebook ?? '-' }}</a>
                     </div>
                 </div>
             </div>
