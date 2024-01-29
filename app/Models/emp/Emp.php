@@ -9,9 +9,13 @@ use App\Models\company\company_brand_levels;
 use App\Models\company\company_bu_levels;
 use App\Models\company\company_sbu_levels;
 use App\Models\emp\EmploymentType;
+use App\Models\emp\emp_contact;
+use App\Models\emp\emp_education;
+use App\Models\emp\emp_training;
 use App\Models\designations;
 use App\Models\departments;
 use App\Models\User;
+use App\Models\add_shifts\add_shifts;
 
 class Emp extends Model
 {
@@ -53,5 +57,40 @@ class Emp extends Model
     public function user()
     {
         return $this->belongsTo(User::class,'id','emp_id');
+    }
+
+    public function empShift()
+    {
+        return $this->belongsTo(add_shifts::class,'shift_id','id');
+    }
+
+    public function lineManager()
+    {
+        return $this->belongsTo(emp::class,'line_manager','id');
+    }
+
+    public function hobuDetail()
+    {
+        return $this->belongsTo(emp::class,'hobu','id');
+    }
+
+    public function contact_info()
+    {
+        return $this->belongsTo(emp_contact::class,'id','emp_mid');
+    }
+
+    public function edu_infos()
+    {
+        return $this->hasMany(emp_education::class,'emp_mid','id');
+    }
+
+    public function edu_trainings()
+    {
+        return $this->hasMany(emp_training::class,'emp_mid','id');
+    }
+
+    public function edu_languages()
+    {
+        return $this->hasMany(emp_language::class,'emp_mid','id');
     }
 }

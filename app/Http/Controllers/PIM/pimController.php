@@ -2,27 +2,26 @@
 
 namespace App\Http\Controllers\PIM;
 
-use App\Models\User;
-use App\Models\emp\Emp;
-use App\Models\role\Role;
-use Illuminate\Http\Request;
-use App\Models\emp\emp_health;
-use App\Models\emp\emp_contact;
-use App\Models\emp\emp_language;
-use App\Models\emp\emp_training;
-use Yajra\DataTables\DataTables;
-use App\Models\emp\emp_education;
-use App\Models\emp\emp_reference;
-use App\Models\emp\emp_employment;
-use App\Models\emp\EmploymentType;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\URL;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Hash;
+use App\Models\company\company_brand_levels;
 use App\Models\company\company_bu_levels;
 use App\Models\company\company_sbu_levels;
-use App\Models\company\company_brand_levels;
+use App\Models\emp\Emp;
+use App\Models\emp\EmploymentType;
+use App\Models\emp\emp_contact;
+use App\Models\emp\emp_education;
+use App\Models\emp\emp_employment;
+use App\Models\emp\emp_health;
+use App\Models\emp\emp_language;
+use App\Models\emp\emp_reference;
+use App\Models\emp\emp_training;
+use App\Models\role\Role;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Hash;
+use Yajra\DataTables\DataTables;
 
 class pimController extends Controller
 {
@@ -64,7 +63,7 @@ class pimController extends Controller
             ]
         );
 
-            return response()->json(['messege' => 'Password Change Successfully', 'types' => 's']);
+        return response()->json(['messege' => 'Password Change Successfully', 'types' => 's']);
 
     }
 
@@ -99,7 +98,7 @@ class pimController extends Controller
 
                 $image_path = public_path('public/resources/images/userimages/');
                 if (!File::exists($image_path)) {
-                    File::makeDirectory($image_path,0777,true);
+                    File::makeDirectory($image_path, 0777, true);
                 }
 
                 $request_image->move($image_path, $image_name);
@@ -219,7 +218,7 @@ class pimController extends Controller
 
                 $image_path = public_path('public/resources/images/userimages/');
                 if (!File::exists($image_path)) {
-                    File::makeDirectory($image_path,0777,true);
+                    File::makeDirectory($image_path, 0777, true);
                 }
 
                 $request_image->move($image_path, $image_name);
@@ -309,7 +308,7 @@ class pimController extends Controller
                 $image_path = public_path('public/resources/files/certificates/');
 
                 if (!File::exists($image_path)) {
-                    File::makeDirectory($image_path,0777,true);
+                    File::makeDirectory($image_path, 0777, true);
                 }
 
                 $request->merge([
@@ -336,7 +335,7 @@ class pimController extends Controller
                 $image_path = public_path('public/resources/files/certificates/');
 
                 if (!File::exists($image_path)) {
-                    File::makeDirectory($image_path,0777,true);
+                    File::makeDirectory($image_path, 0777, true);
                 }
 
                 $request->merge([
@@ -370,7 +369,7 @@ class pimController extends Controller
 
                 $image_path = public_path('public/resources/files/training_certificates/');
                 if (!File::exists($image_path)) {
-                    File::makeDirectory($image_path,0777,true);
+                    File::makeDirectory($image_path, 0777, true);
                 }
 
                 $request_image->move($image_path, $image_name);
@@ -389,7 +388,7 @@ class pimController extends Controller
 
                 $image_path = public_path('public/resources/files/training_certificates/');
                 if (!File::exists($image_path)) {
-                    File::makeDirectory($image_path,0777,true);
+                    File::makeDirectory($image_path, 0777, true);
                 }
 
                 $request_image->move($image_path, $image_name);
@@ -588,6 +587,32 @@ class pimController extends Controller
         }
     }
 
+    public function getEmployeeByCompanytypeAndId(Request $request)
+    {
+
+        $data = DB::table('emps')
+            ->join('designations', 'designations.id', '=', 'emps.designation_id')
+            ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
+            ->select('emps.id as ids', 'emps.full_name as full_name', 'designations.desig_name as desig_name','v_emp_info.company as emp_cmp_name');
+
+
+        if ($request->company_type == 'BU') {
+            $data = $data->where('emps.company_type', $request->company_type)->where('emps.company_id', $request->com_id)->get();
+
+            return response()->json(['data' => $data]);
+        } elseif ($request->company_type == 'SBU') {
+            $data = $data->where('emps.company_type', $request->company_type)->where('emps.company_id', $request->com_id)->get();
+
+            return response()->json(['data' => $data]);
+        } elseif ($request->company_type == 'BO') {
+            $data = $data->where('emps.company_type', $request->company_type)->where('emps.company_id', $request->com_id)->get();
+
+            return response()->json(['data' => $data]);
+        } else {
+            return response()->json(['data' => null]);
+        }
+    }
+
     //Table Data for DataTable
     public function getData(Request $request)
     {
@@ -597,7 +622,6 @@ class pimController extends Controller
                 ->selectRaw('id,machine_id,emp_code,full_name,desig_name,depart_name,company,image_path,gender,emp_type,emp_status as estatuski,blood_group,doj,job_age,office_mobile,office_email,personal_mobile,personal_email,office_extension,confirmation_date,marital_status')
                 ->orderByDesc('id')
                 ->get();
-
 
             return DataTables::of($data)
                 ->addIndexColumn()
@@ -620,7 +644,6 @@ class pimController extends Controller
     {
         $EmpMaxCode = DB::select('select if(max(SUBSTRING(emp_code,-3)) is null,concat(?,"001"),concat(?,LPAD(max(SUBSTRING(emp_code,-3))+1,3,0))) mcode from emps where lpad(emp_code,3,"*")=?', [$request->dashcode, $request->dashcode, $request->dashcode]);
 
-
         return response()->json([$EmpMaxCode]);
     }
 
@@ -628,7 +651,7 @@ class pimController extends Controller
     {
         $emp_id = $request->emp;
         $emp = Emp::where('id', $emp_id)->first();
-        $user_info = User::where('emp_id',$emp_id)->first();
+        $user_info = User::where('emp_id', $emp_id)->first();
         $emp = Emp::where('id', $request->emp)->first();
         $emp_edus = emp_education::where('emp_mid', $request->emp)->get();
         $emp_trainings = emp_training::where('emp_mid', $request->emp)->get();
@@ -638,6 +661,6 @@ class pimController extends Controller
         $emp_contact = emp_contact::where('emp_mid', $request->emp)->first();
         $emp_health = emp_health::where('emp_mid', $request->emp)->first();
 
-        return view('PIM.profile_view',compact('user_info','emp','emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health'));
+        return view('PIM.profile_view', compact('user_info', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health'));
     }
 }

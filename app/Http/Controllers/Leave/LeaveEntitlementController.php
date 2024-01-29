@@ -20,11 +20,6 @@ class LeaveEntitlementController extends Controller
         $employees = Emp::where('status', 'Active')->get();
         return view('leave.entitlement.index', ['employees' => $employees]);
     }
-    public function index2()
-    {
-        $employees = Emp::where('status', 'Active')->get();
-        return view('leave.entitlement.index2', ['employees' => $employees]);
-    }
 
     public function getLeaveEntitlement(Request $request)
     {
@@ -50,14 +45,6 @@ class LeaveEntitlementController extends Controller
         $leavePeriods = LeavePeriod::where('status', 1)->get();
         // dd($employees);
         return view('leave.entitlement.create', ['employees' => $employees, 'leavePeriods' => $leavePeriods]);
-    }
-
-    public function create2(Request $request)
-    {
-        $employees = Emp::where('status', 'Active')->where('emp_type', '<>', 9)->Where('emp_type', '<>', 10)->get();
-        $leavePeriods = LeavePeriod::where('status', 1)->get();
-        // dd($employees);
-        return view('leave.entitlement.create2', ['employees' => $employees, 'leavePeriods' => $leavePeriods]);
     }
 
     public function employeeDetails(Request $request)
@@ -451,5 +438,5 @@ class LeaveEntitlementController extends Controller
 
     }
 
-   
+
 }

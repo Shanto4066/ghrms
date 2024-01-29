@@ -103,7 +103,8 @@
                         <td class="text-center">{{ $loop->iteration++ }}</td>
                         <td id="dname" style="cursor: pointer"
                             onclick="edit_model('{{ $holiday->id }}','{{ $holiday->name }}','{{ $holiday->date }}');"
-                            class="text-left">{{ $holiday->date }}</td>
+                            class="text-left">
+                            {{ date_format(new DateTime($holiday->date), 'd-M-Y') }}</td>
                         <td class="text-center">{{ $holiday->name }}</td>
                         <td class="text-center">{{ @$holiday->createdBy->name }}</td>
                         <td class="text-center">{{ $holiday->created_at->format('d-M-Y h:i A') }}</td>
