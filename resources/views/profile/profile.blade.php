@@ -3,12 +3,13 @@
 @section('subhead')
     <title>Profile</title>
     <style>
-        .edit-button-profile{
+        .edit-button-profile {
             height: 30px;
-            width:30px;
+            width: 30px;
             background: aliceblue;
         }
-        .card-body-text{
+
+        .card-body-text {
             font-size: 16px;
         }
     </style>
@@ -104,10 +105,9 @@
                     data-bs-target="#dashboard" onclick="showdivabout();" role="tab" aria-controls="dashboard-tab"
                     aria-selected="false">General</a>
             </li>
-            <li id="account-and-profile-tab" class="nav-item" role="presentation">
-                <a href="javascript:;" class="nav-link px-0 me-sm-8" data-bs-toggle="pill"
-                    data-bs-target="#account-and-profile" role="tab" aria-controls="account-and-profile-tab"
-                    aria-selected="false">Services</a>
+            <li id="service-tab" class="nav-item" role="presentation">
+                <a href="javascript:;" onclick="showdivSevice();" class="nav-link px-0 me-sm-8" data-bs-toggle="pill"
+                    data-bs-target="#service" role="tab" aria-controls="service-tab" aria-selected="false">Services</a>
             </li>
             <li id="account-and-profile-tab" class="nav-item" role="presentation">
                 <a href="javascript:;" class="nav-link px-0 me-sm-8" data-bs-toggle="pill"
@@ -134,7 +134,7 @@
 
         <div class="col-lg-12 col-md-12 box">
             <div class="p-5 d-flex">
-                <div class="card"  style="border-color: #34328f;">
+                <div class="card" style="border-color: #34328f;">
                     <div class="card-body">
                         <div class="row mt-2">
                             <div class="col-md-12 mt-2">
@@ -165,15 +165,16 @@
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Date of Birth is
-                                                    {{ date_format(new DateTime($emp->dob), 'd-M-Y') }}</span>
-                                                    @if($emp->birth_place)
+                                                        {{ date_format(new DateTime($emp->dob), 'd-M-Y') }}</span>
+                                                    @if ($emp->birth_place)
                                                         <span class="card-body-text"> (Birth in
-                                                            {{ $emp->birth_place ?? 'Blank'}})</span>
+                                                            {{ $emp->birth_place ?? 'Blank' }})</span>
                                                     @endif
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
+                                                <div
+                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
                                                 </div>
 
@@ -192,7 +193,8 @@
 
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
-                                                <h4> <span class="card-body-text"> Your Religion is {{ $emp->religion ?? 'Blank'}}</span>
+                                                <h4> <span class="card-body-text"> Your Religion is
+                                                        {{ $emp->religion ?? 'Blank' }}</span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
@@ -216,7 +218,7 @@
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Maritarial Status is
-                                                    {{ $emp->marital_status ?? 'Blank' }}</span>
+                                                        {{ $emp->marital_status ?? 'Blank' }}</span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
@@ -241,7 +243,8 @@
                                                 <i class="fa fa-droplet fa-2x"></i>
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
-                                                <h4> <span class="card-body-text"> Your Blood Group is {{ $emp->blood_group ?? "Blank"}}</span>
+                                                <h4> <span class="card-body-text"> Your Blood Group is
+                                                        {{ $emp->blood_group ?? 'Blank' }}</span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
@@ -265,7 +268,8 @@
                                             </div>
 
                                             <div class="col-md-10 text-start p-0 py-1">
-                                                <h4> <span class="card-body-text"> Your NID Number is {{ $emp->nid ?? 'Blank'}}</span>
+                                                <h4> <span class="card-body-text"> Your NID Number is
+                                                        {{ $emp->nid ?? 'Blank' }}</span>
                                                 </h4>
                                             </div>
 
@@ -284,7 +288,8 @@
                                             </div>
 
                                             <div class="col-md-10 text-start p-0 py-1">
-                                                <h4> <span class="card-body-text"> Your TIN Number is {{ $emp->tin ?? 'Blank'}}</span>
+                                                <h4> <span class="card-body-text"> Your TIN Number is
+                                                        {{ $emp->tin ?? 'Blank' }}</span>
                                                 </h4>
                                             </div>
 
@@ -315,17 +320,17 @@
                                                         {{ $emp->passrort_no ?? 'Blank' }}</span>
                                                 </h4>
                                                 <h4> <span class="card-body-text"> Expire on
-                                                    @if ($emp->passport_expiry)
-
-                                                    {{ date_format(new DateTime($emp->passport_expiry), 'd-m-Y')  }}
-                                                    @else
-                                                    Blank
-                                                    @endif
-                                                </span>
+                                                        @if ($emp->passport_expiry)
+                                                            {{ date_format(new DateTime($emp->passport_expiry), 'd-M-Y') }}
+                                                        @else
+                                                            Blank
+                                                        @endif
+                                                    </span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center mt-2">
+                                                <div
+                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center mt-2">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
                                                 </div>
 
@@ -372,7 +377,8 @@
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4>
                                                     <span class="card-body-text">
-                                                        From {{ $emp->district ?? 'Blank' }} ,{{ $emp->division ?? 'Blank' }}</span>
+                                                        From {{ $emp->district ?? 'Blank' }}
+                                                        ,{{ $emp->division ?? 'Blank' }}</span>
                                                 </h4>
                                             </div>
 
@@ -406,6 +412,129 @@
             </div>
         </div>
     </div>
+    {{-- service tab data --}}
+    <div class="row px-5 pt-5 mt-5 hidden" id="service">
+        <div class="col-lg-12 col-md-12 box">
+            <div class="p-5 d-flex">
+                <div class="card" style="border-color: #34328f;">
+                    <div class="card-body">
+                        <div class="row mt-2">
+
+                            <div class="col-md-12 mt-2">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                                                <i class="fa fa-handshake fa-2x"></i>
+
+                                            </div>
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4> <span class="card-body-text"> Your Are
+                                                        {{ $emp->employmentType->name ?? 'Blank' }} Employee
+                                                    </span>
+                                                </h4>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                                                <i class="fa fa-calendar-days fa-2x"></i>
+                                            </div>
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4> <span class="card-body-text"> Your Joining Date was
+                                                    @if ($emp->doj)
+                                                        <b>{{ date_format(new DateTime($emp->doj), 'd-M-Y') }}</b>
+                                                        (Probation Months <b>{{ $emp->probation_month }}</b> )
+                                                        @else
+                                                            Blank
+                                                        @endif
+
+                                                    </span>
+                                                </h4>
+                                                <h4 class="pt-2"> <span class="card-body-text"> Confirmation on
+                                                    @if ($emp->confirmation_date)
+                                                        <b>{{ date_format(new DateTime($emp->confirmation_date), 'd-M-Y') }}</b>
+                                                        @else
+                                                            Blank
+                                                        @endif
+
+                                                    </span>
+                                                </h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+
+                                                <i class="fa fa-bangladeshi-taka-sign fa-2x"></i>
+                                            </div>
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4> <span class="card-body-text"> Your Gross Salaray
+                                                        <b><i class="fa fa-bangladeshi-taka-sign"></i> {{ $emp->gross_salary ?? 'Blank' }}</b>
+                                                    </span>
+                                                </h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+
+                                                <i class="fa fa-circle-user fa-2x"></i>
+                                            </div>
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4> <span class="card-body-text"> Your Line Manager is
+                                                        <b>{{ $emp->lineManager->full_name ?? 'Blank' }}</b>
+                                                    </span>
+                                                </h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                                                <i class="fa fa-user fa-2x"></i>
+                                            </div>
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4> <span class="card-body-text"> Your Line Manager is
+                                                        <b>{{ $emp->hobuDetail->full_name ?? 'Blank' }}</b>
+                                                    </span>
+                                                </h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 
     <div class="row px-5 pt-5 mt-5 hidden" id="divedit">
         <div class="col-lg-6 col-md-12 offset-3 box">
@@ -595,11 +724,22 @@
         function showdivedit() {
             $("#divedit").removeClass("hidden");
             $("#pim_about").addClass("hidden");
+            $("#service").addClass('hidden');
+
         }
 
         function showdivabout() {
             $("#pim_about").removeClass("hidden");
             $("#divedit").addClass("hidden");
+            $("#service").addClass('hidden');
+
+        }
+
+        function showdivSevice() {
+            $("#service").removeClass('hidden');
+            $("#divedit").addClass("hidden");
+            $("#pim_about").addClass("hidden");
+
         }
         //end top tab on off
 

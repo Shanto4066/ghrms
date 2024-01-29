@@ -60,4 +60,14 @@ class Emp extends Model
     {
         return $this->belongsTo(add_shifts::class,'shift_id','id');
     }
+
+    public function lineManager()
+    {
+        return $this->belongsTo(emp::class,'line_manager','id');
+    }
+
+    public function hobuDetail()
+    {
+        return $this->belongsTo(emp::class,'hobu','id');
+    }
 }
