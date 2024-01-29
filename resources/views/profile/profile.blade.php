@@ -107,6 +107,11 @@
             <li id="account-and-profile-tab" class="nav-item" role="presentation">
                 <a href="javascript:;" class="nav-link px-0 me-sm-8" data-bs-toggle="pill"
                     data-bs-target="#account-and-profile" role="tab" aria-controls="account-and-profile-tab"
+                    aria-selected="false">Services</a>
+            </li>
+            <li id="account-and-profile-tab" class="nav-item" role="presentation">
+                <a href="javascript:;" class="nav-link px-0 me-sm-8" data-bs-toggle="pill"
+                    data-bs-target="#account-and-profile" role="tab" aria-controls="account-and-profile-tab"
                     aria-selected="false">Contacts</a>
             </li>
             <li id="activities-tab" class="nav-item" role="presentation">
@@ -145,13 +150,7 @@
                                                     </span>
                                                 </h4>
                                             </div>
-                                            <div class="col-md-1">
-                                                <div
-                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
-                                                    <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
 
-                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -270,13 +269,7 @@
                                                 </h4>
                                             </div>
 
-                                            {{-- <div class="col-md-1">
-                                                <div
-                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
-                                                    <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
 
-                                            </div> --}}
                                         </div>
                                     </div>
                                 </div>
@@ -295,13 +288,13 @@
                                                 </h4>
                                             </div>
 
-                                            {{-- <div class="col-md-1">
+                                            <div class="col-md-1">
                                                 <div
                                                     class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
                                                 </div>
 
-                                            </div> --}}
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -332,8 +325,7 @@
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div
-                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
+                                                <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center mt-2">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
                                                 </div>
 
@@ -348,7 +340,7 @@
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
-                                                <i class="fa fa-house fa-2x"></i>
+                                                <i class="fa fa-location fa-2x"></i>
                                             </div>
 
                                             <div class="col-md-10 text-start p-0 py-1">
@@ -374,7 +366,7 @@
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
-                                                <i class="fa fa-house fa-2x"></i>
+                                                <i class="fa fa-location-dot fa-2x"></i>
                                             </div>
 
                                             <div class="col-md-10 text-start p-0 py-1">
