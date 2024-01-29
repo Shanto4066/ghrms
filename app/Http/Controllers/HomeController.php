@@ -24,7 +24,7 @@ class HomeController extends Controller
         (SELECT COUNT(id) Probationary from emps e WHERE e.emp_type =1) Probationary,
         (SELECT COUNT(id) Permanent from emps e WHERE e.emp_type =8) Permanent from dual');
 
-        $query_result=DB::select('select status,count(*) ctn FROM t_att_status_log tasl WHERE DATE(tasl.att_date)=DATE(NOW()) group by status');
+        $query_result=DB::select('select status,count(*) ctn FROM t_att_status_log tasl WHERE DATE(tasl.att_date)=DATE(NOW()) and status not in ("Processing..")  group by status');
         $pieRes=json_encode($query_result);
 
         // dd($pieRes);

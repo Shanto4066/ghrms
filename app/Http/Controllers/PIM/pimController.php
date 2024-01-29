@@ -594,7 +594,7 @@ class pimController extends Controller
         if ($request->ajax()) {
 
             $data = DB::table('v_emp_info')
-                ->selectRaw('id,machine_id,emp_code,full_name,desig_name,depart_name,company,image_path,gender,emp_type,emp_status as estatuski,blood_group')
+                ->selectRaw('id,machine_id,emp_code,full_name,desig_name,depart_name,company,image_path,gender,emp_type,emp_status as estatuski,blood_group,doj,job_age,office_mobile,office_email,personal_mobile,personal_email,office_extension,confirmation_date,marital_status')
                 ->orderByDesc('id')
                 ->get();
 

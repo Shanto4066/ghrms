@@ -3,6 +3,15 @@
 @section('subhead')
     <title>PIM User</title>
     <style>
+        .titles
+        {
+            font-weight: 500;
+        }
+        .titles_blue
+        {
+            color: cornflowerblue;
+            font-size: 11px;
+        }
 
     </style>
 @endsection
@@ -10,7 +19,7 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">P I M</h2>
+        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Personnel Information Management</h2>
         <div class="w-sm-auto d-flex mb-3">
             <button href="javascript:;" onclick="new_button()" class="btn-hover-sm color-5 hvr-grow"><i data-feather="plus"
                     class="w-6 h-6"></i> New</button>
@@ -28,9 +37,9 @@
                     <tr class="intro-y">
                         <th>SL#</th>
                         <th>Image</th>
-                        <th>IDs</th>
-                        <th>Full Name</th>
-                        <th>Department</th>
+                        <th>Employee Details</th>
+                        <th>Service Details</th>
+                        <th>Contact Details</th>
                         <th>Status</th>
                         <th>Actions</th>
                     </tr>
@@ -73,6 +82,10 @@
                 {
                     targets: [1, 2, 3, 4, 6],
                     orderable: false
+                },
+                {
+                    targets: [2],
+                    width: '5%',
                 }
                 // {
                 //     targets: 5,
@@ -130,30 +143,17 @@
                 {
                     render: function(data, type, row) {
 
-                        var emp_code = row.emp_code;
-                        var macid = row.machine_id;
+                        var full_name = row.full_name||'Empty';
+                        var emp_code = row.emp_code||'Empty';
+                        var macid = row.machine_id||'Empty';
+                        var marital_status = row.marital_status||'Empty';
+                        var blood = row.blood_group||'Empty';
 
                         var html = '';
                         html += '<div class="d-block">';
-                        html += '<div>' + emp_code + '</div>';
-                        html += '<div>' + macid + '</div>';
-                        html += '</div>';
-
-                        return html;
-                    }
-                },
-                {
-
-                    render: function(data, type, row) {
-
-                        var full_name = row.full_name;
-                        var desig_name = row.desig_name;
-                        var emp_code = row.emp_code;
-
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div>' + full_name + '</div>';
-                        html += '<div>' + desig_name + '</div>';
+                        html += '<div class="titles" >' + full_name + '</div>';
+                        html += '<div class="titles_blue">' + emp_code + ' | '+macid+'</div>';
+                        html += '<div class="titles" >' + marital_status + ' | <p class="badge bg-success text-white">'+blood+'</p></div>';
                         html += '</div>';
 
                         return html;
@@ -162,16 +162,38 @@
                 {
                     render: function(data, type, row) {
 
-                        var depart_name = row.depart_name;
-                        var company = row.company;
+                        var desig_name = row.desig_name||'Empty';
+                        var depart_name = row.depart_name||'Empty';
+                        var company = row.company||'Empty';
+                        var doj = row.doj||'Empty';
+                        var job_age = row.job_age||'Empty';
 
                         var html = '';
                         html += '<div class="d-block">';
-                        html += '<div>' + depart_name + '</div>';
-                        html += '<div>' + company + '</div>';
+                        html += '<div class="titles" >' + desig_name + ' - '+depart_name+'</div>';
+                        html += '<div class="titles_blue">' + company + '</div>';
+                        html += '<div class="titles" >' + doj + ' | '+job_age+'</div>';
                         html += '</div>';
 
                         return html;
+                    }
+                },
+                {
+                    render: function(data, type, row) {
+
+                        var office_email = row.office_email||'Empty';
+                        var office_mobile = row.office_mobile||'Empty';
+                        var personal_mobile = row.personal_mobile||'Empty';
+                        var office_extension = row.office_extension||'Empty';
+
+                        var html = '';
+                        html += '<div class="d-block">';
+                        html += '<div class="titles">' + office_email + '</div>';
+                        html += '<div class="titles_blue" >' + office_mobile + ' </div>';
+                        html += '<div class="titles" > Ext : ' + office_extension + '</div>';
+                        html += '</div>';
+                        return html;
+
                     }
                 },
                 {
@@ -179,19 +201,20 @@
 
                         var emp_type = row.emp_type;
                         var estatus = row.estatuski;
-                        var blood = row.blood_group;
+                        var confirmation_date = row.confirmation_date;
 
                         var html = '';
                         html += '<div class="d-block">';
-                        html += '<div>' + emp_type + '</div>';
+                        html += '<div class="titles">' + emp_type + '</div>';
+                        html += '<div class="titles_blue" >' + confirmation_date + '</div>';
                         if (estatus=='Active') {
-                            html += '<div class="badge rounded-pill bg-info" style="font-size: .6rm" >' + estatus + '</div><div class="badge rounded-pill bg-success" style="font-size: .6rm" >' + blood + '</div>';
+                            html += '<div class="titles_blue badge bg-info text-white" >' + estatus + '</div>';
                         } else {
-                            html += '<div class="badge rounded-pill bg-danger" style="font-size: .6rm" >' + estatus + '</div><div class="badge rounded-pill bg-success" style="font-size: .6rm" >' + blood + '</div>';
+                            html += '<div class="titles_blue badge bg-danger text-white" >' + estatus + '</div>';
                         }
-
+                        
+                        
                         html += '</div>';
-
                         return html;
                     }
                 },
@@ -200,26 +223,14 @@
                     render: function(data, type, row) {
                         var idd = "'" + row.id + "'";
 
-                        var vname_en = "'" + row.name_en + "'";
-
                         var html = '';
-                        html += '<div class="row justify-content-center align-items-center m-0 p-0">';
-
-                        html += '<a href="/pimindexNew/' + row.id +
-                            '" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px">';
-                        html += '<i class="ri-arrow-up-line"></i> | EDIT</a>'
-
-                        html +=
-                            '<a href="/pim-profile-view/' + row.id +
-                            '" class="btn btn-sm btn-info hvr-grow m-1" style="width: 80px;color:#fff;">';
-                        html += '<i class="fa fa-user"></i> | Profile</a>';
-
-                        // html +=
-                        //     '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
-                        //     idd + ');">';
-                        // html += '<i class="ri-arrow-up-line"></i> | DEL</button>';
+                        html += '<div class="d-flex justify-content-center align-items-center">';
+                        html += '<div><a href="/pimindexNew/' + row.idd +'" class="btn btn-sm btn-primary hvr-grow m-1" ><i class="fa fa-edit"></i></a></div>';
+                        html += '<div><a href="/pim-profile-view/' + row.idd +'" class="btn btn-sm btn-warning hvr-grow m-1" ><i class="fa fa-user text-white"></i></a></div>';
+                        html += '<div><a href="#" class="btn btn-sm btn-info hvr-grow m-1" ><i class="fa fa-flag text-white"></i></a></div>';
                         html += '</div>';
                         return html;
+
                     }
                 },
             ]

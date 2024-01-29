@@ -1,115 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
-    <meta charset="utf-8">
-    <meta name="author" content="Galaxy Bangaldesh">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="HR">
-    <title>GHRMS</title>
-    <link rel="icon" href="{{ url('/resources/images/appimages/hr.png') }}">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
-    <link rel="stylesheet" href="{{ asset('/resources/css/resetpass.css') }}">
-    <link rel="stylesheet" href="{{ asset('/resources/css/btn.css') }}">
-    <link rel="stylesheet" href="{{ asset('/resources/css/hover-min.css') }}">
-    <link rel="stylesheet" href="{{ asset('/resources/css/chkbox.css') }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="author" content="Galaxy Bangaldesh">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="description" content="HR">
+        <title>GHRMS</title>
+        <link rel="icon" href="{{ url('/resources/images/appimages/hr.png') }}">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet"
+            integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
+        <link rel="stylesheet" href="{{ asset('/resources/css/resetpass.css') }}">
+        <link rel="stylesheet" href="{{ asset('/resources/css/btn.css') }}">
+        <link rel="stylesheet" href="{{ asset('/resources/css/hover-min.css') }}">
+        <link rel="stylesheet" href="{{ asset('/resources/css/chkbox.css') }}">
 
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
-    <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.css">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+        <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 
-    <link rel="stylesheet" href="{{ asset('/resources/css/hover-min.css') }}">
-    <link rel="stylesheet" href="{{ asset('/resources/css/wickedcss.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('/resources/css/hover-min.css') }}">
+        <link rel="stylesheet" href="{{ asset('/resources/css/wickedcss.min.css') }}">
 
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-    <style>
-        @font-face {
-            font-family: 'RobofanFree';
-            src: url("{{ asset('/fonts/RobofanFree.otf') }}");
-        }
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+        <style>
+            @font-face {
+                font-family: 'RobofanFree';
+                src: url("{{ asset('/fonts/RobofanFree.otf') }}");
+            }
 
-        /* @font-face {
+            /* @font-face {
             font-family: 'Montserrat';
             src: url("{{ asset('/fonts/Montserrat.ttf') }}");
         } */
-    </style>
+        </style>
 
-</head>
+    </head>
 
-<body style="background-color: #34328F">
-    <section class="h-100 w-100 fadeInDown">
-        <div class="container h-100 w-100">
-            <div class="row justify-content-sm-center h-100">
-                <div class="col-xxl-4 col-xl-5 col-lg-5 col-md-7 col-sm-9">
-                    <div class="text-center" style="margin-top: 150px;">
+    <body style="background-color: #34328F">
+        <section class="h-100 w-100 fadeInDown">
+            <div class="container h-100 w-100">
+                <div class="row justify-content-sm-center h-100">
+                    <div class="col-xxl-4 col-xl-5 col-lg-5 col-md-7 col-sm-9">
+                        <div class="text-center" style="margin-top: 150px;">
 
-                    </div>
-                    <div class="card shadow-lg">
-                        <div class="card-body p-4">
+                        </div>
+                        <div class="card shadow-lg">
+                            <div class="card-body p-4">
 
-                            <div class="d-flex justify-content-center align-items-center">
-                                <div class="row row hvr-icon-spin text-center">
-                                    <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6">
-                                        <img src="{{ asset('/resources/images/appimages/l1.png') }}" alt="profile Pic"
-                                            height="70" width="70" id="llogo" class="hvr-icon" />
-                                    </div>
-                                    <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6 position-absolute top-0 start-0">
-                                        <img src="{{ asset('/resources/images/appimages/l2.png') }}" height="70"
-                                            width="70">
+                                <div class="d-flex justify-content-center align-items-center">
+                                    <div class="row row hvr-icon-spin text-center">
+                                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6">
+                                            <img src="{{ asset('/resources/images/appimages/l1.png') }}"
+                                                alt="profile Pic" height="70" width="70" id="llogo"
+                                                class="hvr-icon" />
+                                        </div>
+                                        <div
+                                            class="col-sm-12 col-md-12 col-lg-6 col-xl-6 position-absolute top-0 start-0">
+                                            <img src="{{ asset('/resources/images/appimages/l2.png') }}" height="70"
+                                                width="70">
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="text-center">
-                                <h1 class="text-center mb-4 mt-4 sh1">Reset</h1>
-                            </div>
-
-
-                            <form method="POST" action="{{ route('password.email') }}">
-                                @csrf
-
-                                <div class="form-group mb-3">
-                                    <input type="email" id="email" class="onsubmit form-style fadeIn second" name="email"
-                                        placeholder="Enter Registred Email" form="myform"
-                                        value="{{ old('email') }}">
-                                    <i class="bi bi-envelope-fill pi input-icon uil uil-at"></i>
-                                </div>
-
-                  
                                 <div class="text-center">
-  
-                                    <button type="submit" id="SubmitBtn" class="btn-hover color-1 hvr-grow text-center">
-                                        Send Reset Link
-                                    </button>
+                                    <h1 class="text-center mb-4 mt-4 sh1">RESET</h1>
                                 </div>
-                            </form>
-                        </div>
-                        <div class="card-footer py-3 border-0">
-                            <div class="text-center">
-                                <a class="underlineHover" href="{{ route('login') }}">Back Login</a>
+
+
+                                <form id="myform">
+                                    @csrf
+
+                                    <div class="form-group mb-3">
+                                        <input type="email" id="email" class="onsubmit form-style fadeIn second"
+                                            name="email" placeholder="Enter Registred Email" form="myform"
+                                            value="{{ old('email') }}">
+                                        <i class="bi bi-envelope-fill pi input-icon uil uil-at"></i>
+                                    </div>
+
+
+                                    <div class="text-center">
+
+                                        <button type="button" onclick="save();" form="myform" id="SubmitBtn"
+                                            class="btn-hover color-1 hvr-grow text-center">
+                                            Send Reset Link
+                                        </button>
+                                    </div>
+                                </form>
+
+
+                            </div>
+                            <div class="card-footer py-3 border-0">
+                                <div class="text-center">
+                                    <a class="underlineHover" href="{{ route('login') }}">Back Login</a>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="text-center mt-5 text-muted">
+                        <div class="text-center mt-5 text-muted">
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.js"></script>
-    <script src="{{ asset('resources/js/myfunctions.js') }}"></script>
-    <script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.js"></script>
+        <script src="{{ asset('resources/js/myfunctions.js') }}"></script>
+        <script>
+            function save() {
 
-        @if (session('status'))
-        message("{{ session('status') }}", '#FF0000', 'white', 'error', 'error');
-        @endif
+                var allInputs = $("#myform").serialize();
+                console.log(allInputs);
 
-    </script>
-</body>
+                $.ajax({
+                    beforeSend: function() {
+                        $('#spinShowHide').show();
+                    },
+                    error: function(res) {
+                        $('#spinShowHide').hide();
+
+                        const ErrowArray = res.responseJSON['message'];
+                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+   
+                    },
+                    complete: function() {
+                        $('#spinShowHide').hide();
+                    },
+                    type: 'POST',
+                    url: "{{ route('password.email') }}", // Route
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    data: allInputs,
+                    success: function(res) {
+                        message(message, '#FF0000', 'white', 'error', 'error');
+                    }
+                });
+
+
+            }
+        </script>
+    </body>
 
 </html>

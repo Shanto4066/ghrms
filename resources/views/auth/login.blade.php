@@ -119,6 +119,7 @@
                     <div class="w-75 shadow-lg"
                         style="background-color: #7d8eef26; margin-left: 5%; height: 13%; border-radius: 10px;">
                         <div class="row h-100 text-center justify-content-center align-items-center">
+                            
                             <div class="col-2 border-secondary border-right border-info">
                                 <div class="boximg ">
                                     <img src="{{ url('/resources/images/appimages/ava.png') }}" height="25"
@@ -128,6 +129,7 @@
                                     aviation
                                 </div>
                             </div>
+
                             <div class="col-2 border-secondary border-right border-info">
                                 <div class="boximg">
                                     <img src="{{ url('/resources/images/appimages/tra.png') }}" height="25"
