@@ -68,18 +68,18 @@
                 <div class="fw-medium text-center text-lg-start mt-lg-3">Contact Details</div>
                 <div class="d-flex flex-column justify-content-center align-items-center align-items-lg-start mt-4">
                     <div class="truncate white-space-sm-wrap d-flex align-items-center">
-                        <i data-feather="mail" class="w-4 h-4 me-2"></i> {{ Auth::user()->email }},
+                        <i data-feather="mail" class="w-4 h-4 me-2"></i>
 
 
-                        {{ $emp->contact_info->office_email }}
+                        {{ $emp->contact_info->office_email ?? 'N/A' }}
                     </div>
                     <div class="truncate white-space-sm-wrap d-flex align-items-center mt-3">
-                        <i data-feather="phone" class="w-4 h-4 me-2"></i> {{ $emp->contact_info->office_mobile }}
+                        <i data-feather="phone" class="w-4 h-4 me-2"></i> {{ $emp->contact_info->office_mobile  ?? '-'}}
                     </div>
                     <div class="truncate white-space-sm-wrap d-flex align-items-center mt-3">
                         <i data-feather="facebook" class="w-4 h-4 me-2"></i>
-                        <a href="{{ $emp->contact_info->facebook ?? '-' }}"
-                            target="_blank">{{ $emp->contact_info->facebook ?? '-' }}</a>
+                        <a href="{{ $emp->contact_info->facebook ?? 'N/A' }}"
+                            target="_blank">{{ $emp->contact_info->facebook ?? 'N/A' }}</a>
                     </div>
                 </div>
             </div>
