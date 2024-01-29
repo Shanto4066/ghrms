@@ -109,18 +109,19 @@
                 <a href="javascript:;" onclick="showdivSevice();" class="nav-link px-0 me-sm-8" data-bs-toggle="pill"
                     data-bs-target="#service" role="tab" aria-controls="service-tab" aria-selected="false">Services</a>
             </li>
-            <li id="account-and-profile-tab" class="nav-item" role="presentation">
-                <a href="javascript:;" class="nav-link px-0 me-sm-8" data-bs-toggle="pill"
-                    data-bs-target="#account-and-profile" role="tab" aria-controls="account-and-profile-tab"
+            <li id="contact-info-tab" class="nav-item" role="presentation">
+                <a href="javascript:;" onclick="showcontact_info()" class="nav-link px-0 me-sm-8" data-bs-toggle="pill"
+                    data-bs-target="#contact-info" role="tab" aria-controls="contact-info-tab"
                     aria-selected="false">Contacts</a>
             </li>
-            <li id="activities-tab" class="nav-item" role="presentation">
-                <a href="javascript:;" class="nav-link px-0 me-sm-8" data-bs-toggle="pill" data-bs-target="#activities"
-                    role="tab" aria-controls="activities-tab" aria-selected="false">Education</a>
+            <li id="education-tab" class="nav-item" role="presentation">
+                <a href="javascript:;" class="nav-link px-0 me-sm-8" data-bs-toggle="pill" data-bs-target="#education"
+                    role="tab" aria-controls="education-tab" onclick="showeducation_info();"
+                    aria-selected="false">Education</a>
             </li>
-            <li id="activities-tab" class="nav-item" role="presentation">
-                <a href="javascript:;" class="nav-link px-0 me-sm-8" data-bs-toggle="pill" data-bs-target="#activities"
-                    role="tab" aria-controls="activities-tab" aria-selected="false">Training</a>
+            <li id="training-tab" class="nav-item" role="presentation">
+                <a href="javascript:;" class="nav-link px-0 me-sm-8" data-bs-toggle="pill" data-bs-target="#training"
+                    role="tab" aria-controls="training-tab" onclick="showtraining_info();" aria-selected="false">Training</a>
             </li>
             <li id="tasks-tab" class="nav-item" role="presentation">
                 <a href="javascript:;" class="nav-link px-0 me-sm-8" onclick="showdivedit();" data-bs-toggle="pill"
@@ -131,7 +132,6 @@
     <!-- END: Profile Info -->
 
     <div class="row px-5 pt-5 mt-5" id="pim_about">
-
         <div class="col-lg-12 col-md-12 box">
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f;">
@@ -412,6 +412,7 @@
             </div>
         </div>
     </div>
+
     {{-- service tab data --}}
     <div class="row px-5 pt-5 mt-5 hidden" id="service">
         <div class="col-lg-12 col-md-12 box">
@@ -449,9 +450,9 @@
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Joining Date was
-                                                    @if ($emp->doj)
-                                                        <b>{{ date_format(new DateTime($emp->doj), 'd-M-Y') }}</b>
-                                                        (Probation Months <b>{{ $emp->probation_month }}</b> )
+                                                        @if ($emp->doj)
+                                                            <b>{{ date_format(new DateTime($emp->doj), 'd-M-Y') }}</b>
+                                                            (Probation Months <b>{{ $emp->probation_month }}</b> )
                                                         @else
                                                             Blank
                                                         @endif
@@ -459,8 +460,8 @@
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2"> <span class="card-body-text"> Confirmation on
-                                                    @if ($emp->confirmation_date)
-                                                        <b>{{ date_format(new DateTime($emp->confirmation_date), 'd-M-Y') }}</b>
+                                                        @if ($emp->confirmation_date)
+                                                            <b>{{ date_format(new DateTime($emp->confirmation_date), 'd-M-Y') }}</b>
                                                         @else
                                                             Blank
                                                         @endif
@@ -483,7 +484,8 @@
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Gross Salaray
-                                                        <b><i class="fa fa-bangladeshi-taka-sign"></i> {{ $emp->gross_salary ?? 'Blank' }}</b>
+                                                        <b><i class="fa fa-bangladeshi-taka-sign"></i>
+                                                            {{ $emp->gross_salary ?? 'Blank' }}</b>
                                                     </span>
                                                 </h4>
                                             </div>
@@ -535,10 +537,273 @@
         </div>
     </div>
 
+    {{-- contact information --}}
+    <div class="row px-5 pt-5 mt-5 hidden" id="contact_info">
+        <div class="col-lg-12 col-md-12 box">
+            <div class="p-5 d-flex">
+                <div class="card" style="border-color: #34328f; width:100%;">
+                    <div class="card-body">
+                        <div class="row mt-2">
+
+                            <div class="col-md-12 mt-2">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+
+                                                <i class="fa fa-briefcase fa-2x"></i>
+                                            </div>
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4> <span class="card-body-text">
+                                                        Mobile: {{ $emp->contact_info->office_mobile ?? '' }}
+                                                    </span>
+                                                </h4>
+                                                <h4 class="pt-2">
+                                                    <span class="card-body-text">
+                                                        Mail: {{ $emp->contact_info->office_email ?? '' }}
+                                                    </span>
+                                                </h4>
+                                                <h4 class="pt-2">
+                                                    <span class="card-body-text">
+                                                        Phone: {{ $emp->contact_info->office_phone ?? 'N/A' }}
+                                                    </span>
+                                                </h4>
+                                                <h4 class="pt-2">
+                                                    <span class="card-body-text">
+                                                        Extention: {{ $emp->contact_info->office_extension ?? 'N/A' }}
+                                                    </span>
+                                                </h4>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-2">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+
+                                                <i class="fa fa-crown  fa-2x"></i>
+                                            </div>
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4> <span class="card-body-text">
+                                                        Mobile: {{ $emp->contact_info->personal_mobile ?? 'N/A' }}
+                                                    </span>
+                                                </h4>
+                                                <h4 class="pt-2">
+                                                    <span class="card-body-text">
+                                                        Mail: {{ $emp->contact_info->personal_email ?? 'N/A' }}
+                                                    </span>
+                                                </h4>
+                                                <h4 class="pt-2">
+                                                    <span class="card-body-text">
+                                                        Phone: {{ $emp->contact_info->home_phone ?? 'N/A' }}
+                                                    </span>
+                                                </h4>
+
+                                            </div>
+                                            <div class="col-md-1">
+                                                <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                    style="margin-top:25px;">
+                                                    <i class="fa fa-pencil" class="card-body-text"></i>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+
+                                                <i class="fa fa-comment fa-2x"></i>
+                                            </div>
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4> <span class="card-body-text">
+                                                        <i class="fab fa-linkedin"></i>
+                                                        <a target="_blank"
+                                                            href="{{ $emp->contact_info->linkedin ?? '' }}">{{ $emp->contact_info->linkedin ?? '' }}</a>
+
+                                                    </span>
+                                                </h4>
+                                                <h4 class="pt-2"> <span class="card-body-text">
+
+                                                        <i class="fab fa-facebook"></i>
+                                                        <a target="_blank"
+                                                            href="{{ $emp->contact_info->facebook ?? '' }}">{{ $emp->contact_info->facebook ?? '' }}</a>
+                                                    </span>
+                                                </h4>
+                                            </div>
+
+                                            <div class="col-md-1">
+                                                <div
+                                                    class="mt-3 edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
+                                                    <i class="fa fa-pencil" class="card-body-text"></i>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+
+                                                <i class="fa fa-star fa-2x"></i>
+
+                                            </div>
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4 class="text-danger pb-2" style="font-size: 18px; ">Emergency</h4>
+                                                <h4> <span class="card-body-text">
+                                                        Name: {{ $emp->contact_info->emergency_name ?? 'N/A' }}
+                                                    </span>
+                                                </h4>
+                                                <h4> <span class="card-body-text">
+                                                        Relation: {{ $emp->contact_info->emergency_relation ?? 'N/A' }}
+                                                    </span>
+                                                </h4>
+                                                <h4> <span class="card-body-text">
+                                                        Mobile: {{ $emp->contact_info->emergency_mobile ?? 'N/A' }}
+                                                    </span>
+                                                </h4>
+                                                <h4> <span class="card-body-text">
+                                                        Phone: {{ $emp->contact_info->emergency_phone ?? 'N/A' }}
+                                                    </span>
+                                                </h4>
+                                                <h4> <span class="card-body-text">
+                                                        Email: {{ $emp->contact_info->emergency_email ?? 'N/A' }}
+                                                    </span>
+                                                </h4>
+                                            </div>
+                                            <div class="col-md-1">
+                                                <div style="margin-top: 50px;"
+                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
+                                                    <i class="fa fa-pencil" class="card-body-text"></i>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    {{-- education tab data --}}
+    <div class="row px-5 pt-5 mt-5 hidden" id="education_info">
+        <div class="col-lg-12 col-md-12 box">
+            <div class="p-5 d-flex">
+                <div class="card" style="border-color: #34328f; width:100%;">
+                    <div class="card-body">
+                        <div class="row mt-2">
+                            <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Education</a>
+                            @foreach ($emp->edu_infos as $edu)
+                                <div class="col-md-12 mt-2">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div
+                                                    class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+
+                                                    <i class="fa fa-graduation-cap fa-2x"></i>
+                                                </div>
+                                                <div class="col-md-10 text-start p-0 py-1">
+                                                    <h4> <span class="card-body-text"> Studied
+                                                            {{ $edu->degree_name }} at  <b>{{ $edu->institute_name }}</b>
+                                                        </span>
+                                                    </h4>
+                                                    <h4>{{ $edu->passing_year }}</h4>
+                                                </div>
+                                                <div class="col-md-1">
+                                                    <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                        style="margin-top:5px;">
+                                                        <i class="fa fa-pencil" class="card-body-text"></i>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- training tab data --}}
+    <div class="row px-5 pt-5 mt-5 hidden" id="training_info">
+        <div class="col-lg-12 col-md-12 box">
+            <div class="p-5 d-flex">
+                <div class="card" style="border-color: #34328f; width:100%;">
+                    <div class="card-body">
+                        <div class="row mt-2">
+                            <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Training</a>
+                            @foreach ($emp->edu_trainings as $training)
+                                <div class="col-md-12 mt-2">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div
+                                                    class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+
+                                                    <i class="fa fa-certificate fa-2x"></i>
+                                                </div>
+                                                <div class="col-md-10 text-start p-0 py-1">
+                                                    <h4> <span class="card-body-text">
+                                                        {{ $training->traning_name }}
+                                                        From {{ $training->institute_name }}
+
+                                                        </span>
+                                                    </h4>
+                                                    <h4 class="mt-2">
+
+                                                        {{ date_format(new DateTime($training->start_date), 'd-M-Y') }} to {{ date_format(new DateTime($training->to_date), 'd-M-Y') }} ({{ $training->duration }})
+                                                    </h4>
+                                                </div>
+                                                <div class="col-md-1">
+                                                    <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                        style="margin-top:5px;">
+                                                        <i class="fa fa-pencil" class="card-body-text"></i>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div class="row px-5 pt-5 mt-5 hidden" id="divedit">
-        <div class="col-lg-6 col-md-12 offset-3 box">
-            <form id="editForm" method="POST" enctype="multipart/form-data" action="{{ route('profile_save') }}">
+        <div class="col-lg-12 col-md-12 box">
+            {{-- <form id="editForm" method="POST" enctype="multipart/form-data" action="{{ route('profile_save') }}">
                 {{ csrf_field() }}
                 <center>
                     <input type="file" id="upload" accept=".png,.jpg,.jpeg,.gif,.tif" class="form-control"
@@ -614,7 +879,51 @@
 
                 </div>
 
-            </form>
+            </form> --}}
+
+            <div class="p-5 d-flex">
+                <div class="card" style="border-color: #34328f; width:100%;">
+                    <div class="card-body">
+                        <div class="row mt-2">
+                            <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Language</a>
+                            @foreach ($emp->edu_languages as $lang)
+                                <div class="col-md-12 mt-2">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div
+                                                    class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+
+                                                    <i class="fa fa-language fa-2x"></i>
+                                                </div>
+                                                <div class="col-md-10 text-start p-0 py-1">
+                                                    <h4> <span class="card-body-text">
+                                                        {{ $lang->language_name }}
+
+                                                        </span>
+                                                    </h4>
+                                                    <h4 class="mt-2">
+
+                                                        {{ $lang->proficiency }}
+                                                    </h4>
+                                                </div>
+                                                <div class="col-md-1">
+                                                    <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                        style="margin-top:5px;">
+                                                        <i class="fa fa-pencil" class="card-body-text"></i>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 @endsection
@@ -725,6 +1034,9 @@
             $("#divedit").removeClass("hidden");
             $("#pim_about").addClass("hidden");
             $("#service").addClass('hidden');
+            $('#education_info').addClass("hidden");
+            $('#training_info').addClass("hidden");
+            $("#contact_info").addClass('hidden');
 
         }
 
@@ -732,6 +1044,9 @@
             $("#pim_about").removeClass("hidden");
             $("#divedit").addClass("hidden");
             $("#service").addClass('hidden');
+            $('#education_info').addClass("hidden");
+            $('#training_info').addClass("hidden");
+            $("#contact_info").addClass('hidden');
 
         }
 
@@ -739,6 +1054,38 @@
             $("#service").removeClass('hidden');
             $("#divedit").addClass("hidden");
             $("#pim_about").addClass("hidden");
+            $("#contact_info").addClass('hidden');
+            $('#education_info').addClass("hidden");
+            $('#training_info').addClass("hidden");
+
+        }
+
+        function showcontact_info() {
+            $("#contact_info").removeClass('hidden');
+            $("#divedit").addClass("hidden");
+            $("#pim_about").addClass("hidden");
+            $("#service").addClass('hidden');
+            $('#education_info').addClass("hidden");
+            $('#training_info').addClass("hidden");
+
+        }
+
+        function showeducation_info() {
+            $('#education_info').removeClass("hidden");
+            $("#divedit").addClass("hidden");
+            $("#pim_about").addClass("hidden");
+            $("#service").addClass('hidden');
+            $("#contact_info").addClass('hidden');
+            $('#training_info').addClass("hidden");
+
+        }
+        function showtraining_info() {
+            $('#training_info').removeClass("hidden");
+            $("#divedit").addClass("hidden");
+            $("#pim_about").addClass("hidden");
+            $("#service").addClass('hidden');
+            $("#contact_info").addClass('hidden');
+            $('#education_info').addClass("hidden");
 
         }
         //end top tab on off

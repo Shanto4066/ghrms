@@ -235,14 +235,7 @@ class SideMenu
                         ],
                         'title' => 'Entitlements',
                     ],
-                    'leave_entitlement2' => [
-                        'icon' => 'airplay',
-                        'route_name' => 'leave_entitlement2',
-                        'params' => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title' => 'Entitlements2',
-                    ],
+
 
                     'leave_application' => [
                         'icon' => 'airplay',
