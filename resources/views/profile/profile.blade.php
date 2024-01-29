@@ -11,20 +11,6 @@
         .card-body-text{
             font-size: 16px;
         }
-        .nav .nav-item button.active {
-            background-color: transparent;
-            color: var(--bs-info) !important;
-        }
-
-        .nav .nav-item button.active::after {
-            content: "";
-            border-right: 4px solid var(--bs-info);
-            height: 100%;
-            position: absolute;
-            right: -1px;
-            top: 0;
-            border-radius: 5px 0 0 5px;
-        }
     </style>
 @endsection
 
@@ -116,20 +102,24 @@
             <li id="dashboard-tab" class="nav-item" role="presentation">
                 <a href="javascript:;" class="nav-link px-0 me-sm-8 active" data-bs-toggle="pill"
                     data-bs-target="#dashboard" onclick="showdivabout();" role="tab" aria-controls="dashboard-tab"
-                    aria-selected="false">About</a>
+                    aria-selected="false">General</a>
             </li>
             <li id="account-and-profile-tab" class="nav-item" role="presentation">
                 <a href="javascript:;" class="nav-link px-0 me-sm-8" data-bs-toggle="pill"
                     data-bs-target="#account-and-profile" role="tab" aria-controls="account-and-profile-tab"
-                    aria-selected="false">Account & Profile</a>
+                    aria-selected="false">Contacts</a>
             </li>
             <li id="activities-tab" class="nav-item" role="presentation">
                 <a href="javascript:;" class="nav-link px-0 me-sm-8" data-bs-toggle="pill" data-bs-target="#activities"
-                    role="tab" aria-controls="activities-tab" aria-selected="false">Activities</a>
+                    role="tab" aria-controls="activities-tab" aria-selected="false">Education</a>
+            </li>
+            <li id="activities-tab" class="nav-item" role="presentation">
+                <a href="javascript:;" class="nav-link px-0 me-sm-8" data-bs-toggle="pill" data-bs-target="#activities"
+                    role="tab" aria-controls="activities-tab" aria-selected="false">Training</a>
             </li>
             <li id="tasks-tab" class="nav-item" role="presentation">
                 <a href="javascript:;" class="nav-link px-0 me-sm-8" onclick="showdivedit();" data-bs-toggle="pill"
-                    data-bs-target="#tasks" role="tab" aria-controls="tasks-tab" aria-selected="true">Edit</a>
+                    data-bs-target="#tasks" role="tab" aria-controls="tasks-tab" aria-selected="true">Language</a>
             </li>
         </ul>
     </div>
@@ -138,46 +128,16 @@
     <div class="row px-5 pt-5 mt-5" id="pim_about">
 
         <div class="col-lg-12 col-md-12 box">
-            <div class="p-5 d-flex ">
-                <ul class="nav nav-pills flex-column nav-pills border-end border-3 me-3 align-items-end" id="pills-tab"
-                    role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link text-primary fw-semibold active position-relative" id="pills-home-tab"
-                            data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab"
-                            aria-controls="pills-home" aria-selected="true">General</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link text-primary fw-semibold position-relative" id="pills-contacts-tab"
-                            data-bs-toggle="pill" data-bs-target="#pills-contacts" type="button" role="tab"
-                            aria-controls="pills-contacts" aria-selected="false">Contacts</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link text-primary fw-semibold position-relative" id="pills-education-tab"
-                            data-bs-toggle="pill" data-bs-target="#pills-education" type="button" role="tab"
-                            aria-controls="pills-education" aria-selected="false">Education</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link text-primary fw-semibold position-relative" id="pills-training-tab"
-                            data-bs-toggle="pill" data-bs-target="#pills-training" type="button" role="tab"
-                            aria-controls="pills-training" aria-selected="false">Training</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link text-primary fw-semibold position-relative" id="pills-lang-tab"
-                            data-bs-toggle="pill" data-bs-target="#pills-lang" type="button" role="tab"
-                            aria-controls="pills-lang" aria-selected="false">Language</button>
-                    </li>
-                </ul>
-                <div class="tab-content border rounded-3 border-primary p-3  " style="width: 100%;"
-                    id="pills-tabContent">
-                    <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
-                        aria-labelledby="pills-home-tab">
+            <div class="p-5 d-flex">
+                <div class="card"  style="border-color: #34328f;">
+                    <div class="card-body">
                         <div class="row mt-2">
                             <div class="col-md-12 mt-2">
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
-                                                <i class="fa fa-clock fa-2x w3-text-deep-orange"></i>
+                                                <i class="fa fa-clock fa-2x"></i>
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Shift is
@@ -202,7 +162,7 @@
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
-                                                <i class="fa fa-cake-candles fa-2x w3-text-blue"></i>
+                                                <i class="fa fa-cake-candles fa-2x"></i>
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Date of Birth is
@@ -214,8 +174,7 @@
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div
-                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
+                                                <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
                                                 </div>
 
@@ -230,7 +189,7 @@
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
-                                                <i class="fa fa-place-of-worship fa-2x w3-text-yellow"></i>
+                                                <i class="fa fa-place-of-worship fa-2x"></i>
 
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
@@ -254,7 +213,7 @@
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
-                                                <i class="fa fa-heart fa-2x text-danger"></i>
+                                                <i class="fa fa-heart fa-2x"></i>
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Maritarial Status is
@@ -280,7 +239,7 @@
 
 
                                             <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
-                                                <i class="fa fa-droplet fa-2x text-danger"></i>
+                                                <i class="fa fa-droplet fa-2x"></i>
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Blood Group is {{ $emp->blood_group ?? "Blank"}}</span>
@@ -303,7 +262,7 @@
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
-                                                <i class="fa fa-id-card fa-2x w3-text-deep-purple"></i>
+                                                <i class="fa fa-id-card fa-2x"></i>
                                             </div>
 
                                             <div class="col-md-10 text-start p-0 py-1">
@@ -328,7 +287,7 @@
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
-                                                <i class="fa fa-tag fa-2x w3-text-green"></i>
+                                                <i class="fa fa-tag fa-2x"></i>
                                             </div>
 
                                             <div class="col-md-10 text-start p-0 py-1">
@@ -353,7 +312,7 @@
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
-                                                <i class="fa fa-passport fa-2x w3-text-teal"></i>
+                                                <i class="fa fa-passport fa-2x"></i>
                                             </div>
 
                                             <div class="col-md-10 text-start p-0 py-1">
@@ -389,7 +348,7 @@
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
-                                                <i class="fa fa-house fa-2x w3-text-gray"></i>
+                                                <i class="fa fa-house fa-2x"></i>
                                             </div>
 
                                             <div class="col-md-10 text-start p-0 py-1">
@@ -415,7 +374,7 @@
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
-                                                <i class="fa fa-house fa-2x w3-text-lime"></i>
+                                                <i class="fa fa-house fa-2x"></i>
                                             </div>
 
                                             <div class="col-md-10 text-start p-0 py-1">
@@ -435,7 +394,7 @@
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
-                                                <i class="fa fa-house fa-2x w3-text-lime"></i>
+                                                <i class="fa fa-house fa-2x"></i>
                                             </div>
 
                                             <div class="col-md-10 text-start p-0 py-1">
@@ -450,77 +409,6 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="tab-pane fade" id="pills-contacts" role="tabpanel" aria-labelledby="pills-contacts-tab">
-                        <div class="row">
-
-                            <div class="col-md-12 mt-3">
-                                <div class="card">
-                                    <div class="card-body">
-                                        <div class="row">
-                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
-                                                <i class="fa fa-phone fa-2x w3-text-gray"></i>
-                                            </div>
-
-                                            <div class="col-md-10 text-start p-0 py-1">
-                                                <h4>
-                                                    <span class="card-body-text">
-                                                        Office Contact: {{ $emp->present_address }}</span>
-                                                </h4>
-
-                                                </h4>
-                                            </div>
-                                            <div class="col-md-1">
-                                                <div
-                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
-                                                    <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-md-12 mt-3">
-                                <div class="card">
-                                    <div class="card-body">
-                                        <div class="row">
-                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
-                                                <i class="fa fa-phone fa-2x w3-text-gray"></i>
-                                            </div>
-
-                                            <div class="col-md-10 text-start p-0 py-1">
-                                                <h4>
-                                                    <span class="card-body-text">
-                                                        Mobile: {{ $emp->present_address }}</span>
-                                                </h4>
-                                            </div>
-                                            <div class="col-md-1">
-                                                <div
-                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
-                                                    <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                    <div class="tab-pane fade" id="pills-education" role="tabpanel"
-                        aria-labelledby="pills-education-tab">
-                        Education
-                    </div>
-
-                    <div class="tab-pane fade" id="pills-training" role="tabpanel" aria-labelledby="pills-training-tab">
-                        training
-                    </div>
-
-                    <div class="tab-pane fade" id="pills-lang" role="tabpanel" aria-labelledby="pills-lang-tab">
-                        Language
                     </div>
                 </div>
             </div>
