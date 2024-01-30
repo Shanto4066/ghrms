@@ -175,19 +175,19 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-12 mt-2" >
+                            <div class="col-md-12 mt-2">
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
                                                 <i class="fa fa-cake-candles fa-2x"></i>
                                             </div>
-                                            <div class="col-md-10 text-start p-0 py-1" >
+                                            <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text "> Your Date of Birth is
-                                                    <span class="date-of-birth">
+                                                        <span class="date-of-birth">
 
-                                                        {{ date_format(new DateTime($emp->dob), 'd-M-Y') }}
-                                                    </span>
+                                                            {{ date_format(new DateTime($emp->dob), 'd-M-Y') }}
+                                                        </span>
                                                     </span>
                                                     @if ($emp->birth_place)
                                                         <span class="card-body-text"> (Birth in
@@ -219,10 +219,10 @@
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Religion is
-                                                    <span class="religion">
+                                                        <span class="religion">
 
-                                                        {{ $emp->religion ?? 'Blank' }}
-                                                    </span>
+                                                            {{ $emp->religion ?? 'Blank' }}
+                                                        </span>
                                                     </span>
                                                 </h4>
                                             </div>
@@ -248,10 +248,10 @@
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Maritarial Status is
-                                                    <span class="marital_status">
+                                                        <span class="marital_status">
 
-                                                        {{ $emp->marital_status ?? 'Blank' }}
-                                                    </span>
+                                                            {{ $emp->marital_status ?? 'Blank' }}
+                                                        </span>
                                                     </span>
                                                 </h4>
                                             </div>
@@ -280,10 +280,10 @@
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Blood Group is
-                                                    <span class="blood_group">
-                                                        {{ $emp->blood_group ?? 'Blank' }}
-                                                    </span>
+                                                        <span class="blood_group">
+                                                            {{ $emp->blood_group ?? 'Blank' }}
                                                         </span>
+                                                    </span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
@@ -330,17 +330,24 @@
 
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your TIN Number is
-                                                        {{ $emp->tin ?? 'Blank' }}</span>
+                                                        <span class="tin_no">
+
+                                                            {{ $emp->tin ?? 'Blank' }}
+                                                        </span>
+
+                                                    </span>
                                                 </h4>
                                             </div>
 
                                             <div class="col-md-1">
-                                                <div
+                                                <button onclick="tin_no_edit();"
                                                     class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
 
                                             </div>
+                                            @include('profile.modal.tinNoModal')
+
                                         </div>
                                     </div>
                                 </div>
@@ -358,11 +365,19 @@
                                                 <h4>
                                                     <span class="card-body-text">
                                                         Passport Number is
-                                                        {{ $emp->passrort_no ?? 'Blank' }}</span>
+                                                        <span class="passport_no">
+
+                                                            {{ $emp->passrort_no ?? 'Blank' }}
+                                                        </span>
+
+                                                    </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text"> Expire on
                                                         @if ($emp->passport_expiry)
+                                                        <span class="passport_expiry">
+
                                                             {{ date_format(new DateTime($emp->passport_expiry), 'd-M-Y') }}
+                                                        </span>
                                                         @else
                                                             Blank
                                                         @endif
@@ -370,10 +385,11 @@
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div
+                                                <button onclick="passport_edit_modal();"
                                                     class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center mt-2">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
+                                                @include('profile.modal.passportModal')
 
                                             </div>
                                         </div>
@@ -392,16 +408,21 @@
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4>
                                                     <span class="card-body-text">
-                                                        Lives in {{ $emp->present_address }}</span>
+                                                        Lives in
+                                                        <span class="present_address">{{ $emp->present_address }}</span>
+
+                                                    </span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div
+                                                <button onclick="present_address_edit();"
                                                     class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
 
                                             </div>
+                                            @include('profile.modal.presentAddressModal')
+
                                         </div>
                                     </div>
                                 </div>
@@ -1008,9 +1029,30 @@
                 cancelLabel: 'Clear'
             },
         });
+
         $('input[name="date_of_birth"]').on('apply.daterangepicker', function(ev, picker) {
             $(this).val(picker.startDate.format('DD-MMM-Y'));
         });
+
+        $('#passport_expiry').daterangepicker({
+            singleDatePicker: true,
+            autoApply: true,
+            showDropdowns: true,
+            autoUpdateInput: false,
+            minDate: new Date(),
+
+            locale: {
+                format: "DD-MMM-YYYY",
+                cancelLabel: 'Clear'
+            },
+        });
+
+
+        $('input[name="passport_expiry"]').on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD-MMM-Y'));
+        });
+
+
 
         $(document).ready(function() {
             $('#editForm').submit(function(e) {
@@ -1197,10 +1239,21 @@
             $('#maritiarial_modal').modal('show');
         }
 
-        function blood_group_edit()
-        {
+        function blood_group_edit() {
             $('#blood_group_modal').modal('show');
+        }
 
+        function tin_no_edit() {
+            $('#tin_no_modal').modal('show');
+        }
+
+        function passport_edit_modal() {
+            $("#passport_modal").modal('show');
+        }
+
+        function present_address_edit()
+        {
+            $("#present_address_modal").modal('show');
         }
 
         // data save
@@ -1209,9 +1262,13 @@
         function FromsCheck() {
             var this_emp_id = $('#this_emp_id').val();
             var dob = $('#date_of_birth').val();
+            var passport_expiry = $('#passport_expiry').val();
+            var passport_no = $('#passport_no').val();
             var religion = $('#religion').val();
+            var tin_no = $('#tin_no').val();
             var marital_status = $('#marital_status').val();
             var blood_group = $('#blood_group').val();
+            var present_address = $('#present_address').val();
             // alert(dob);
             $.ajax({
                 beforeSend: function() {
@@ -1244,6 +1301,10 @@
                     'this_emp_id': this_emp_id,
                     'marital_status': marital_status,
                     'blood_group': blood_group,
+                    'tin_no': tin_no,
+                    'passport_expiry': passport_expiry,
+                    'passport_no': passport_no,
+                    'present_address': present_address,
                 },
                 success: function(res) {
                     if (res.types == 'e') {
@@ -1254,15 +1315,26 @@
                         $('#religion_modal').modal('hide');
                         $('#maritiarial_modal').modal('hide');
                         $('#blood_group_modal').modal('hide');
+                        $('#tin_no_modal').modal('hide');
+                        $('#passport_modal').modal('hide');
+                        $('#present_address_modal').modal('hide');
 
                         document.getElementById('myform').reset();
 
-                        $('.date-of-birth').html(res.dob);
                         $('#date_of_birth').val(res.dob);
+                        $('#tin_no').val(res.tin_no);
+                        $('#passport_no').val(res.passport_no);
+                        $('#passport_expiry').val(res.passport_expiry);
+                        $('#present_address').val(res.present_address);
 
+                        $('.date-of-birth').html(res.dob);
                         $('.religion').html(res.religion);
                         $('.marital_status').html(res.marital_status);
                         $('.blood_group').html(res.blood_group);
+                        $('.tin_no').html(res.tin_no);
+                        $('.passport_no').html(res.passport_no);
+                        $('.passport_expiry').html(res.passport_expiry);
+                        $('.present_address').html(res.present_address);
 
                         message(res.mes, '#29912b', 'white', 'error', 'Success');
                     }

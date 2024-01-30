@@ -679,8 +679,17 @@ class pimController extends Controller
         // marital_status save;
         $emp->marital_status = $request->marital_status;
 
+        //tin no save;
+        $emp->tin = $request->tin_no;
+
+        //passport details save;
+        $emp->passrort_no = $request->passport_no;
+        $passport_expiry = date_format(date_create($request->passport_expiry), "Y-m-d");
+        $emp->passport_expiry = $passport_expiry;
+
         // blood_group save;
         $emp->blood_group = $request->blood_group;
+        $emp->present_address = $request->present_address;
 
 
 
@@ -692,6 +701,10 @@ class pimController extends Controller
             'religion'=>$emp->religion,
             'marital_status'=>$emp->marital_status,
             'blood_group' => $emp->blood_group,
+            'tin_no' => $emp->tin,
+            'passport_no'=>$emp->passport_no,
+            'present_address'=>$emp->present_address,
+            'passport_expiry'=>date_format(date_create($emp->passport_expiry), "d-M-Y"),
         ]);
 
     }
