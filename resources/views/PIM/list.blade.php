@@ -7,10 +7,38 @@
         {
             font-weight: 500;
         }
+        .rSummery
+        {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
         .titles_blue
         {
             color: cornflowerblue;
             font-size: 11px;
+        }
+        .blue_badge{
+            background-color: rgba(11, 90, 238, 0.23);
+            color: #017efb;
+            text-align: center;
+            border-radius: 4px;
+            font-weight: 500;
+            overflow: hidden;
+        }
+        .red_badge{
+            background-color: rgba(255, 0, 0, 0.303);
+            color: rgb(255, 6, 6);
+            text-align: center;
+            border-radius: 4px;
+            font-weight: 500;
+            overflow: hidden;
+        }
+        .form-control:focus {
+            border-color: #34328F;
+            box-shadow: 0 0 0 0rem rgba(40, 167, 69, 0.25);
+        } 
+        .table.dataTable td.fixed_width {
+            width:10px;
         }
 
     </style>
@@ -27,22 +55,70 @@
 
     </div>
 
+    <div class="intro-y box mb-2 px-5">
+
+        <div class="row">
+
+            <div class="col-md-8 p-1">
+                <div class="row">
+                    <div class="col-md-3 m-1">
+                        {{-- <p class="titles">Department</p> --}}
+                        <select class="form-select select2" id="pCompany">
+                            <option value="">All Company</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 m-1">
+                        {{-- <p class="titles">Department</p> --}}
+                        <select class="form-select select2" id="pEmp">
+                            <option value="">All Employee</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 m-1">
+                        {{-- <p class="titles">Department</p> --}}
+                        <select class="form-select select2" id="pDept" >
+                            <option value="">All Department</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 m-1">
+                        {{-- <p class="titles">Department</p> --}}
+                        <select class="form-select select2" id="pDesig">
+                            <option value="">All Desingation</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 m-1">
+                        {{-- <p class="titles">Department</p> --}}
+                        <select class="form-select select2" id="pType">
+                            <option value="">All Type</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 m-1">
+                        {{-- <p class="titles">Department</p> --}}
+                        <select class="form-select select2" id="pStatus">
+                            <option value="">All Status</option>
+                        </select>
+                    </div>
+                    <div class="col-md-12 m-1 text-start">
+                        <p class="badge bg-info rSummery" id="vCtn">Filter Summery</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+                
+            </div>
+
+        </div>
+
+    </div>
+
     <div class="box p-5">
 
         <div class="table-responsive">
 
-            {{-- <table class="table-hover table table-striped" id="EntryTable" width="100%"> --}}
-            <table id="EntryTable" width="100%" class="table table-responsive table-bordered table-striped table-hover">
+            <table id="EntryTable" width="100%" class="table table-responsive border table-bordered table-striped table-hover">
                 <thead>
-                    <tr class="intro-y">
-                        <th>SL#</th>
-                        <th>Image</th>
-                        <th>Employee Details</th>
-                        <th>Service Details</th>
-                        <th>Contact Details</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
                 </thead>
                 <tbody>
 
@@ -53,6 +129,9 @@
 @endsection
 @section('script')
     <script type="text/javascript">
+
+        $('.select2').select2();
+
         var firstValue = $("#myform").serialize();
         var ListRowID = "";
         //Call New Form
@@ -68,25 +147,71 @@
             autoWidth: false,
             stateSave: true,
             responsive: true,
+            ordering: false,
+            destroy: true,
             pagingType: "full_numbers",
+            language: { 
+			search: '', 
+            searchPlaceholder: "Anything..",
+			zeroRecords: 'No Employee found'
+		    },
             // rowCallback: function(row, data) {
             //     $('input.editor-active', row).prop('checked', data.status_numaric == 1).bootstrapToggle({
             //         size: 'mini'
             //     });
             // },
-            ajax: "{{ route('pimgetEmps') }}",
+            initComplete: function(row, data) {
+                var api = this.api();
+                var sk=api.column(0).data().unique().count();
+                console.log(sk);
+                var info = api.page.info();
+                var rowstot = info.recordsTotal;
+
+                aTable.columns(5).search('Active', true, false, false).draw(false);
+
+                api.column(0).data().unique().sort().each( function ( d, j ) {
+                    $("#pCompany").append(new Option(d, d));
+                } );
+                api.column(1).data().unique().sort().each( function ( d, j ) {
+                    $("#pEmp").append(new Option(d, d));
+                } );
+                api.column(2).data().unique().sort().each( function ( d, j ) {
+                    $("#pDept").append(new Option(d.replace('&amp;',''), d.replace('&amp;','')));
+                } );
+                api.column(3).data().unique().sort().each( function ( d, j ) {
+                    $("#pDesig").append(new Option(d.replace('&amp;',''), d.replace('&amp;','')));
+                } );
+                api.column(4).data().unique().sort().each( function ( d, j ) {
+                    $("#pType").append(new Option(d.replace('&amp;',''), d.replace('&amp;','')));
+                } );
+                api.column(5).data().unique().sort().each( function ( d, j ) {
+                    if (d=='Active') {
+                        $("#pStatus").append( '<option selected value="'+d+'">'+d+'</option>' );
+                    } else {
+                        $("#pStatus").append( '<option value="'+d+'">'+d+'</option>' );
+                    }
+                } );
+
+                var info = aTable.page.info();
+                var tRecord = info.recordsTotal;
+                var fRecord=aTable.rows( {search:'applied'} ).count();
+                $('#vCtn').html('Found '+fRecord+' in '+tRecord);
+
+            },
+            ajax : {
+                beforeSend: function(){
+                    $('#llogo').addClass('spinner');
+                },
+                complete: function(){
+                    $('#llogo').removeClass('spinner');
+                },
+                type: 'GET',
+                url: "{{ route('pimgetEmps') }}"
+            },
             columnDefs: [{
                     "defaultContent": "-",
                     "targets": "_all",
-                },
-                {
-                    targets: [1, 2, 3, 4, 6],
-                    orderable: false
-                },
-                {
-                    targets: [2],
-                    width: '5%',
-                }
+                },{ "visible": false, "targets": 0 },
                 // {
                 //     targets: 5,
                 //     "width": "3px",
@@ -104,16 +229,46 @@
 
             ],
             columns: [{
-                    width: '5%',
+                    className:'never',
+                    visible: false,
+                    data: 'company',
+                },{
+                    className:'never',
+                    visible: false,
+                    data: 'full_name',
+                },{
+                    className:'never',
+                    visible: false,
+                    data: 'depart_name',
+                },{
+                    className:'never',
+                    visible: false,
+                    data: 'desig_name',
+                },{
+                    className:'never',
+                    visible: false,
+                    data: 'emp_type',
+                },{
+                    className:'never',
+                    visible: false,
+                    data: 'estatuski',
+                },{
+                    className:'never',
+                    title: 'ID',
+                    width: '2%',
                     data: 'id',
-                    name: 'id'
                 },
                 {
+                    title:'Image',
                     render: function(data, type, row) {
 
                         var man = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
                         var wman = "'" + "{{ asset('resources/images/appimages/female.svg') }}" + "'";
-                        var image_path = '{{ asset('') }}' +'/public/'+ row.image_path;
+                        var image_path='';
+                        if (row.image_path!= null) {
+                            
+                            image_path = '{{ asset('') }}' +'public/'+ row.image_path;
+                        }
 
                         if (row.gender == 'Male') {
                             var html = '';
@@ -141,6 +296,7 @@
                     }
                 },
                 {
+                    title:'Employee Details',
                     render: function(data, type, row) {
 
                         var full_name = row.full_name||'Empty';
@@ -160,6 +316,8 @@
                     }
                 },
                 {
+                    width: '10',
+                    title:'Service Details',
                     render: function(data, type, row) {
 
                         var desig_name = row.desig_name||'Empty';
@@ -179,6 +337,7 @@
                     }
                 },
                 {
+                    title:'Contact Details',
                     render: function(data, type, row) {
 
                         var office_email = row.office_email||'Empty';
@@ -197,6 +356,7 @@
                     }
                 },
                 {
+                    title:'Status',
                     render: function(data, type, row) {
 
                         var emp_type = row.emp_type;
@@ -208,9 +368,9 @@
                         html += '<div class="titles">' + emp_type + '</div>';
                         html += '<div class="titles_blue" >' + confirmation_date + '</div>';
                         if (estatus=='Active') {
-                            html += '<div class="titles_blue badge bg-info text-white" >' + estatus + '</div>';
+                            html += '<div class="blue_badge" >' + estatus + '</div>';
                         } else {
-                            html += '<div class="titles_blue badge bg-danger text-white" >' + estatus + '</div>';
+                            html += '<div class="red_badge" >' + estatus + '</div>';
                         }
                         
                         
@@ -220,6 +380,7 @@
                 },
                 {
                     width: '20%',
+                    title:'Actions',
                     render: function(data, type, row) {
                         var idd = "'" + row.id + "'";
 
@@ -234,6 +395,82 @@
                     }
                 },
             ]
+        });
+
+        $('#pCompany').on('change', function() {
+            if (this.value == '') {
+                aTable.columns(0).search('', true, false, false).draw(false);
+            } else {
+                aTable.columns(0).search(this.value, true, false, false).draw(false);
+            }
+            var info = aTable.page.info();
+            var tRecord = info.recordsTotal;
+            var fRecord=aTable.rows( {search:'applied'} ).count();
+            $('#vCtn').html('Found '+fRecord+' in '+tRecord);
+            aTable.state.clear();
+        });
+        $('#pEmp').on('change', function() {
+            if (this.value == '') {
+                aTable.columns(1).search('', true, false, false).draw(false);
+            } else {
+                aTable.columns(1).search(this.value, true, false, false).draw(false);
+            }
+            var info = aTable.page.info();
+            var tRecord = info.recordsTotal;
+            var fRecord=aTable.rows( {search:'applied'} ).count();
+            $('#vCtn').html('Found '+fRecord+' in '+tRecord);
+            aTable.state.clear();
+        });
+        $('#pDept').on('change', function() {
+            
+            if (this.value == '') {
+                aTable.columns(2).search('', true, false, false).draw(false);
+            } else {
+                aTable.columns(2).search(this.value, true, false, false).draw(false);
+            }
+            var info = aTable.page.info();
+            var tRecord = info.recordsTotal;
+            var fRecord=aTable.rows( {search:'applied'} ).count();
+            $('#vCtn').html('Found '+fRecord+' in '+tRecord);
+            aTable.state.clear();
+        });
+        $('#pDesig').on('change', function() {
+            if (this.value == '') {
+                aTable.columns(3).search('', true, false, false).draw(false);
+            } else {
+                regExSearch = '^' + this.value +'$';
+                console.log(regExSearch);
+                aTable.columns(3).search(regExSearch,  true, false).draw();
+            }
+            var info = aTable.page.info();
+            var tRecord = info.recordsTotal;
+            var fRecord=aTable.rows( {search:'applied'} ).count();
+            $('#vCtn').html('Found '+fRecord+' in '+tRecord);
+            aTable.state.clear();
+        });
+        $('#pType').on('change', function() {
+            if (this.value == '') {
+                aTable.columns(4).search('', true, false, false).draw(false);
+            } else {
+                aTable.columns(4).search(this.value, true, false, false).draw(false);
+            }
+            var info = aTable.page.info();
+            var tRecord = info.recordsTotal;
+            var fRecord=aTable.rows( {search:'applied'} ).count();
+            $('#vCtn').html('Found '+fRecord+' in '+tRecord);
+            aTable.state.clear();
+        });
+        $('#pStatus').on('change', function() {
+            if (this.value == '') {
+                aTable.columns(5).search('', true, false, false).draw(false);
+            } else {
+                aTable.columns(5).search(this.value, true, false, false).draw(false);
+            }
+            var info = aTable.page.info();
+            var tRecord = info.recordsTotal;
+            var fRecord=aTable.rows( {search:'applied'} ).count();
+            $('#vCtn').html('Found '+fRecord+' in '+tRecord);
+            aTable.state.clear();
         });
 
         $('#EntryTable').on('change', 'input.editor-active', function() {
