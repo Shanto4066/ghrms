@@ -35,7 +35,12 @@
 
                             @endif
                         @else
-                            src='{{ asset('resources/images/appimages/man.png') }}'
+                            @if ($emp->gender == 'MALE')
+
+                                src='{{ asset('resources/images/appimages/man.png') }}'
+                            @elseif($emp->gender == 'FEMALE')
+                                src='{{ asset('resources/images/appimages/female.svg') }}'
+                            @endif
 
                         @endisset>
                 </div>
@@ -74,7 +79,7 @@
                         {{ $emp->contact_info->office_email ?? 'N/A' }}
                     </div>
                     <div class="truncate white-space-sm-wrap d-flex align-items-center mt-3">
-                        <i data-feather="phone" class="w-4 h-4 me-2"></i> {{ $emp->contact_info->office_mobile  ?? '-'}}
+                        <i data-feather="phone" class="w-4 h-4 me-2"></i> {{ $emp->contact_info->office_mobile ?? '-' }}
                     </div>
                     <div class="truncate white-space-sm-wrap d-flex align-items-center mt-3">
                         <i data-feather="facebook" class="w-4 h-4 me-2"></i>
@@ -122,7 +127,8 @@
             </li>
             <li id="training-tab" class="nav-item" role="presentation">
                 <a href="javascript:;" class="nav-link px-0 me-sm-8" data-bs-toggle="pill" data-bs-target="#training"
-                    role="tab" aria-controls="training-tab" onclick="showtraining_info();" aria-selected="false">Training</a>
+                    role="tab" aria-controls="training-tab" onclick="showtraining_info();"
+                    aria-selected="false">Training</a>
             </li>
             <li id="tasks-tab" class="nav-item" role="presentation">
                 <a href="javascript:;" class="nav-link px-0 me-sm-8" onclick="showdivedit();" data-bs-toggle="pill"
@@ -559,23 +565,27 @@
                                                 <hr>
 
                                                 <h4> <span class="card-body-text">
-                                                        <i class="fa fa-mobile-alt"></i> {{ $emp->contact_info->office_mobile ?? '' }}
+                                                        <i class="fa fa-mobile-alt"></i>
+                                                        {{ $emp->contact_info->office_mobile ?? '' }}
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2">
                                                     <span class="card-body-text">
-                                                        <i class="fa fa-envelope"></i> {{ $emp->contact_info->office_email ?? '' }}
+                                                        <i class="fa fa-envelope"></i>
+                                                        {{ $emp->contact_info->office_email ?? '' }}
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2">
                                                     <span class="card-body-text">
-                                                        <i class="fa fa-phone"></i> {{ $emp->contact_info->office_phone ?? 'N/A' }}
+                                                        <i class="fa fa-phone"></i>
+                                                        {{ $emp->contact_info->office_phone ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2">
                                                     <span class="card-body-text">
 
-                                                        <i class="fa fa-tty"></i> {{ $emp->contact_info->office_extension ?? 'N/A' }}
+                                                        <i class="fa fa-tty"></i>
+                                                        {{ $emp->contact_info->office_extension ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                             </div>
@@ -598,17 +608,20 @@
                                                 <hr>
 
                                                 <h4> <span class="card-body-text">
-                                                    <i class="fa fa-mobile-alt"></i> {{ $emp->contact_info->personal_mobile ?? 'N/A' }}
+                                                        <i class="fa fa-mobile-alt"></i>
+                                                        {{ $emp->contact_info->personal_mobile ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2">
                                                     <span class="card-body-text">
-                                                        <i class="fa fa-envelope"></i> {{ $emp->contact_info->personal_email ?? 'N/A' }}
+                                                        <i class="fa fa-envelope"></i>
+                                                        {{ $emp->contact_info->personal_email ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2">
                                                     <span class="card-body-text">
-                                                        <i class="fa fa-phone"></i> {{ $emp->contact_info->home_phone ?? 'N/A' }}
+                                                        <i class="fa fa-phone"></i>
+                                                        {{ $emp->contact_info->home_phone ?? 'N/A' }}
                                                     </span>
                                                 </h4>
 
@@ -678,23 +691,28 @@
                                                 <h4 class="" style="font-size: 18px; "><b>Emergency Contact</b></h4>
                                                 <hr>
                                                 <h4> <span class="card-body-text">
-                                                    <i class="fa fa-user"></i> {{ $emp->contact_info->emergency_name ?? 'N/A' }}
+                                                        <i class="fa fa-user"></i>
+                                                        {{ $emp->contact_info->emergency_name ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text">
-                                                    <i class="fa fa-link"></i>{{ $emp->contact_info->emergency_relation ?? 'N/A' }}
+                                                        <i
+                                                            class="fa fa-link"></i>{{ $emp->contact_info->emergency_relation ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text">
-                                                    <i class="fa fa-mobile-alt"></i> {{ $emp->contact_info->emergency_mobile ?? 'N/A' }}
+                                                        <i class="fa fa-mobile-alt"></i>
+                                                        {{ $emp->contact_info->emergency_mobile ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text">
-                                                    <i class="fa fa-phone"></i> {{ $emp->contact_info->emergency_phone ?? 'N/A' }}
+                                                        <i class="fa fa-phone"></i>
+                                                        {{ $emp->contact_info->emergency_phone ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text">
-                                                    <i class="fa fa-envelope"></i> {{ $emp->contact_info->emergency_email ?? 'N/A' }}
+                                                        <i class="fa fa-envelope"></i>
+                                                        {{ $emp->contact_info->emergency_email ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                             </div>
@@ -738,7 +756,7 @@
                                                 </div>
                                                 <div class="col-md-10 text-start p-0 py-1">
                                                     <h4> <span class="card-body-text"> Studied
-                                                            {{ $edu->degree_name }} at  <b>{{ $edu->institute_name }}</b>
+                                                            {{ $edu->degree_name }} at <b>{{ $edu->institute_name }}</b>
                                                         </span>
                                                     </h4>
                                                     <h4>{{ $edu->passing_year }}</h4>
@@ -754,7 +772,6 @@
                                         </div>
                                     </div>
                                 </div>
-
                             @endforeach
                         </div>
                     </div>
@@ -783,14 +800,16 @@
                                                 </div>
                                                 <div class="col-md-10 text-start p-0 py-1">
                                                     <h4> <span class="card-body-text">
-                                                        {{ $training->traning_name }}
-                                                        From {{ $training->institute_name }}
+                                                            {{ $training->traning_name }}
+                                                            From {{ $training->institute_name }}
 
                                                         </span>
                                                     </h4>
                                                     <h4 class="mt-2">
 
-                                                        {{ date_format(new DateTime($training->start_date), 'd-M-Y') }} to {{ date_format(new DateTime($training->to_date), 'd-M-Y') }} ({{ $training->duration }})
+                                                        {{ date_format(new DateTime($training->start_date), 'd-M-Y') }} to
+                                                        {{ date_format(new DateTime($training->to_date), 'd-M-Y') }}
+                                                        ({{ $training->duration }})
                                                     </h4>
                                                 </div>
                                                 <div class="col-md-1">
@@ -804,7 +823,6 @@
                                         </div>
                                     </div>
                                 </div>
-
                             @endforeach
                         </div>
                     </div>
@@ -910,7 +928,7 @@
                                                 </div>
                                                 <div class="col-md-10 text-start p-0 py-1">
                                                     <h4> <span class="card-body-text">
-                                                        {{ $lang->language_name }}
+                                                            {{ $lang->language_name }}
 
                                                         </span>
                                                     </h4>
@@ -930,7 +948,6 @@
                                         </div>
                                     </div>
                                 </div>
-
                             @endforeach
                         </div>
                     </div>
@@ -1091,6 +1108,7 @@
             $('#training_info').addClass("hidden");
 
         }
+
         function showtraining_info() {
             $('#training_info').removeClass("hidden");
             $("#divedit").addClass("hidden");
