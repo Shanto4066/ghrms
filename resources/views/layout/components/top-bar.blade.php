@@ -38,12 +38,7 @@ $me = Auth::user();
 
                 @endif
             @else
-            @if ($emp->gender == 'MALE')
-
-            src='{{ asset('resources/images/appimages/man.png') }}'
-        @elseif($emp->gender == 'FEMALE')
             src='{{ asset('resources/images/appimages/female.svg') }}'
-        @endif
             @endisset>
         </div>
         <div class="dropdown-menu w-56">

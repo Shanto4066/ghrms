@@ -663,4 +663,11 @@ class pimController extends Controller
 
         return view('PIM.profile_view', compact('user_info', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health'));
     }
+
+    public function emp_profile_data_store(Request $request)
+    {
+        $emp = Emp::where('id', $request->this_emp_id)->first();
+        dd($emp);
+
+    }
 }

@@ -3,6 +3,11 @@
 @section('subhead')
     <title>Profile</title>
     <style>
+        .select2 {
+            width: 100% !important;
+            padding: 0;
+        }
+
         .edit-button-profile {
             height: 30px;
             width: 30px;
@@ -143,12 +148,14 @@
     </div>
     <!-- END: Profile Info -->
 
+    {{-- General tab data --}}
     <div class="row px-3 pt-5 mt-5" id="pim_about">
         <div class="col-lg-12 col-md-12 box">
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f;">
                     <div class="card-body">
                         <div class="row mt-2">
+
                             <div class="col-md-12 mt-2">
                                 <div class="card">
                                     <div class="card-body">
@@ -185,12 +192,14 @@
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div
+                                                <button onclick="dob_edit_button();"
                                                     class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
 
                                             </div>
+                                            {{-- date of birth modal --}}
+                                            @include('profile.modal.birthDateModal')
                                         </div>
                                     </div>
                                 </div>
@@ -210,12 +219,14 @@
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div
+                                                <button onclick="religion_edit_button();"
                                                     class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
 
                                             </div>
+                                            @include('profile.modal.religionModal')
+
                                         </div>
                                     </div>
                                 </div>
@@ -418,6 +429,7 @@
                                     </div>
                                 </div>
                             </div>
+
                         </div>
                     </div>
                 </div>
@@ -836,6 +848,8 @@
         </div>
     </div>
 
+
+    {{-- language tab data --}}
     <div class="row px-3 pt-5 mt-5 hidden" id="divedit">
         <div class="col-lg-12 col-md-12 box">
             {{-- <form id="editForm" method="POST" enctype="multipart/form-data" action="{{ route('profile_save') }}">
@@ -964,6 +978,22 @@
 
 @section('script')
     <script type="text/javascript">
+        $('#date_of_birth').daterangepicker({
+            singleDatePicker: true,
+            autoApply: true,
+            showDropdowns: true,
+            autoUpdateInput: false,
+            maxDate: new Date(),
+
+            locale: {
+                format: "DD-MMM-YYYY",
+                cancelLabel: 'Clear'
+            },
+        });
+        $('input[name="date_of_birth"]').on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD-MMM-Y'));
+        });
+
         $(document).ready(function() {
             $('#editForm').submit(function(e) {
                 // e.preventDefault();
@@ -979,6 +1009,10 @@
                 }
                 return true;
 
+            });
+
+            $("#religion").select2({
+                dropdownParent: $("#religion_modal")
             });
         });
 
@@ -1125,20 +1159,64 @@
         }
         //end top tab on off
 
-        // vertical tab
-        function openCity(evt, cityName) {
-            var i, tabcontent, tablinks;
-            tabcontent = document.getElementsByClassName("tabcontent");
-            for (i = 0; i < tabcontent.length; i++) {
-                tabcontent[i].style.display = "none";
-            }
-            tablinks = document.getElementsByClassName("tablinks");
-            for (i = 0; i < tablinks.length; i++) {
-                tablinks[i].className = tablinks[i].className.replace(" active", "");
-            }
-            document.getElementById(cityName).style.display = "block";
-            evt.currentTarget.className += " active";
+        function dob_edit_button() {
+            $('#dob_modal').modal('show');
         }
-        document.getElementById("defaultOpen").click();
+
+        function religion_edit_button() {
+            $('#religion_modal').modal('show');
+        }
+
+        // data save
+
+
+        function FromsCheck() {
+            var this_emp_id = $('#this_emp_id').val();
+            var dob = $('#date_of_birth').val();
+            var religion = $('#religion').val();
+            // alert(dob);
+            $.ajax({
+                beforeSend: function() {
+                    $('#llogo').show();
+                },
+                error: function(res) {
+                    $('#llogo').hide();
+                    const ErrowArray = res.responseJSON['message'];
+                    const EE = res.responseJSON['exception'];
+                    const msgs = ErrowArray.split(':');
+                    if (EE == 'ErrorException') {
+
+                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                    } else {
+                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                    }
+                },
+                complete: function() {
+                    $('#llogo').hide();
+                },
+                type: 'POST',
+                url: "{{ route('emp-profile-own-data-store') }}",
+
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: {
+                    'dob': dob,
+                    'religion': religion,
+                    'this_emp_id': this_emp_id,
+                },
+                success: function(res) {
+                    if (res.types == 'e') {
+                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+
+                    } else {
+
+
+
+                        message(res.messege, '#29912b', 'white', 'error', 'Success');
+                    }
+                }
+            });
+        }
     </script>
 @endsection
