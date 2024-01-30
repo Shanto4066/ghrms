@@ -38,7 +38,10 @@ $me = Auth::user();
 
                 @endif
             @else
-            src='{{ asset('resources/images/appimages/female.svg') }}'
+
+
+            src='{{ asset('resources/images/appimages/man.png') }}'
+
             @endisset>
         </div>
         <div class="dropdown-menu w-56">
