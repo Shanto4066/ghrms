@@ -175,16 +175,20 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-12 mt-2">
+                            <div class="col-md-12 mt-2" >
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
                                                 <i class="fa fa-cake-candles fa-2x"></i>
                                             </div>
-                                            <div class="col-md-10 text-start p-0 py-1">
-                                                <h4> <span class="card-body-text"> Your Date of Birth is
-                                                        {{ date_format(new DateTime($emp->dob), 'd-M-Y') }}</span>
+                                            <div class="col-md-10 text-start p-0 py-1" >
+                                                <h4> <span class="card-body-text "> Your Date of Birth is
+                                                    <span class="date-of-birth">
+
+                                                        {{ date_format(new DateTime($emp->dob), 'd-M-Y') }}
+                                                    </span>
+                                                    </span>
                                                     @if ($emp->birth_place)
                                                         <span class="card-body-text"> (Birth in
                                                             {{ $emp->birth_place ?? 'Blank' }})</span>
@@ -215,7 +219,11 @@
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Religion is
-                                                        {{ $emp->religion ?? 'Blank' }}</span>
+                                                    <span class="religion">
+
+                                                        {{ $emp->religion ?? 'Blank' }}
+                                                    </span>
+                                                    </span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
@@ -1207,13 +1215,20 @@
                 },
                 success: function(res) {
                     if (res.types == 'e') {
-                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+                        message(res.mes, '#FF0000', 'white', 'error', 'error');
 
                     } else {
+                        $('#dob_modal').modal('hide');
+                        $('#religion_modal').modal('hide');
 
+                        document.getElementById('myform').reset();
 
+                        $('.date-of-birth').html(res.dob);
+                        $('#date_of_birth').val(res.dob);
 
-                        message(res.messege, '#29912b', 'white', 'error', 'Success');
+                        $('.religion').html(res.religion);
+
+                        message(res.mes, '#29912b', 'white', 'error', 'Success');
                     }
                 }
             });

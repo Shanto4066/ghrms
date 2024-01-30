@@ -667,7 +667,21 @@ class pimController extends Controller
     public function emp_profile_data_store(Request $request)
     {
         $emp = Emp::where('id', $request->this_emp_id)->first();
-        dd($emp);
+
+        //date of birth save;
+        $dateofbirth = date_format(date_create($request->dob), "Y-m-d");
+        $emp->dob = $dateofbirth;
+
+        // religion save;
+        $emp->religion = $request->religion;
+
+        $emp->save();
+
+        return response()->json([
+            'mes' => 'Update Success.', 'types' => 's',
+            'dob'=>date_format(date_create($emp->dob), "d-M-Y"),
+            'religion'=>$emp->religion,
+        ]);
 
     }
 }
