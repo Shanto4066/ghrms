@@ -365,7 +365,7 @@
                                                 <h4>
                                                     <span class="card-body-text">
                                                         Passport Number is
-                                                        <span class="passport_no">
+                                                        <span id="passport_no1">
 
                                                             {{ $emp->passrort_no ?? 'Blank' }}
                                                         </span>
@@ -665,30 +665,44 @@
 
                                                 <h4> <span class="card-body-text">
                                                         <i class="fa fa-mobile-alt"></i>
-                                                        {{ $emp->contact_info->personal_mobile ?? 'N/A' }}
+                                                        <span class="personal_mobile">
+
+                                                            {{ $emp->contact_info->personal_mobile ?? 'N/A' }}
+
+                                                        </span>
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2">
                                                     <span class="card-body-text">
                                                         <i class="fa fa-envelope"></i>
-                                                        {{ $emp->contact_info->personal_email ?? 'N/A' }}
+                                                        <span class="personal_email">
+
+                                                            {{ $emp->contact_info->personal_email ?? 'N/A' }}
+                                                        </span>
+
+
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2">
                                                     <span class="card-body-text">
                                                         <i class="fa fa-phone"></i>
-                                                        {{ $emp->contact_info->home_phone ?? 'N/A' }}
+                                                        <span class="home_phone">
+
+                                                            {{ $emp->contact_info->home_phone ?? 'N/A' }}
+                                                        </span>
                                                     </span>
                                                 </h4>
 
                                             </div>
                                             <div class="col-md-1">
-                                                <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                <button onclick="personal_contact_edit();" class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
                                                     style="margin-top:25px;">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
 
                                             </div>
+                                            @include('profile.modal.personalContactModal')
+
                                         </div>
                                     </div>
                                 </div>
@@ -709,7 +723,12 @@
                                                 <h4> <span class="card-body-text">
                                                         <i class="fab fa-linkedin"></i>
                                                         <a target="_blank"
-                                                            href="{{ $emp->contact_info->linkedin ?? '' }}">{{ $emp->contact_info->linkedin ?? '' }}</a>
+                                                            href="{{ $emp->contact_info->linkedin ?? '' }}">
+                                                            <span class="linkedin">
+
+                                                                {{ $emp->contact_info->linkedin ?? '' }}
+                                                            </span>
+                                                        </a>
 
                                                     </span>
                                                 </h4>
@@ -717,16 +736,22 @@
 
                                                         <i class="fab fa-facebook"></i>
                                                         <a target="_blank"
-                                                            href="{{ $emp->contact_info->facebook ?? '' }}">{{ $emp->contact_info->facebook ?? '' }}</a>
+                                                            href="{{ $emp->contact_info->facebook ?? '' }}">
+                                                            <span class="facebook">
+
+                                                                {{ $emp->contact_info->facebook ?? '' }}
+                                                            </span>
+                                                        </a>
                                                     </span>
                                                 </h4>
                                             </div>
 
                                             <div class="col-md-1">
-                                                <div
+                                                <button onclick="social_media_edit();"
                                                     class="mt-3 edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
+                                                @include('profile.modal.socialMediaModal')
 
                                             </div>
                                         </div>
@@ -891,83 +916,6 @@
     {{-- language tab data --}}
     <div class="row px-3 pt-5 mt-5 hidden" id="divedit">
         <div class="col-lg-12 col-md-12 box">
-            {{-- <form id="editForm" method="POST" enctype="multipart/form-data" action="{{ route('profile_save') }}">
-                {{ csrf_field() }}
-                <center>
-                    <input type="file" id="upload" accept=".png,.jpg,.jpeg,.gif,.tif" class="form-control"
-                        name="proimage" onchange="readURL(this); iSize();"
-                        style="visibility: hidden; width: 1px; height: 1px" />
-                    <a href="" onclick="document.getElementById('upload').click(); return false">
-
-
-                        <div class="w-40 h-40 w-sm-24 h-sm-24 flex-none w-lg-80 h-lg-80 image-fit position-relative ">
-                            <img alt="Rubick"id="blah" class="rounded-circle border border-info p-1"
-                                @isset($emp)
-
-                            @if ($emp->image_path)
-
-                                src="{{ asset('/public/' . $emp->image_path) }}"
-                                @else
-                                src='{{ asset('resources/images/appimages/man.png') }}'
-
-                            @endif
-                        @else
-                            src='{{ asset('resources/images/appimages/man.png') }}'
-
-                        @endisset>
-                        </div>
-
-                    </a>
-                    <h2 class="fw-medium fs-base me-auto mt-1" id="imageSize"> 0 KB</h2>
-                </center>
-
-                <div class="row align-items-center">
-                    <div class="mt-3">
-                        <label for="oEmail">Office Email</label>
-                        <input id="oEmail" onkeyup="ValidEmailCheck(this);" name="Office_Email" type="email"
-                            class="form-control" value="{{ Auth::user()->email }}" placeholder="Office Email">
-                    </div>
-                    <div class="mt-3">
-                        <label for="pEmail">Personal Email</label>
-                        <input id="pEmail" onkeyup="ValidEmailCheck(this);"
-                            value="{{ Auth::user()->personal_email }}" name="personal_email" type="email"
-                            class="form-control" placeholder="Personal Email">
-                    </div>
-                    <div class="mt-3">
-                        <label for="oMobile">Office Mobile</label>
-                        <input id="oMobile" onkeyup="ValidMobileCheck(this);"
-                            value="{{ Auth::user()->official_mobile }}" name="official_mobile" type="text"
-                            class="form-control" placeholder="Office Mobile">
-                    </div>
-                    <div class="mt-3">
-                        <label for="pMobile">Personal Mobile</label>
-                        <input id="pMobile" onkeyup="ValidMobileCheck(this);"
-                            value="{{ Auth::user()->personal_mobile }}" name="personal_mobile" type="text"
-                            class="form-control" placeholder="Personal Mobile">
-                    </div>
-                    <div class="mt-3">
-                        <label for="present_address">Present Address</label>
-                        <input id="pAddress" value="{{ Auth::user()->present_address }}" name="present_address"
-                            type="text" class="form-control" placeholder="Present Address">
-                    </div>
-
-                    <div class="input-group mt-3">
-                        <div class="input-group-prepend">
-                            <span class="input-group-text">www.facebook.com/</span>
-                        </div>
-                        <input type="text" name="facebook_id" class="form-control"
-                            value="{{ Auth::user()->facebook_id }}" placeholder="Write here only facebook id"
-                            autocomplete="off">
-                    </div>
-
-                    <div class="text-end mt-3">
-                        <button type="submit" disabled id="proSubmit" class="btn-hover-sm color-5 hvr-grow m-3"><i
-                                data-feather="save" class="w-5 h-5"></i> Save</button>
-                    </div>
-
-                </div>
-
-            </form> --}}
 
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f; width:100%;">
@@ -1256,6 +1204,17 @@
             $("#present_address_modal").modal('show');
         }
 
+        function personal_contact_edit()
+        {
+            $("#personal_contact_modal").modal('show');
+        }
+
+        function social_media_edit()
+        {
+            $("#social_media_modal").modal('show');
+
+        }
+
         // data save
 
 
@@ -1269,6 +1228,15 @@
             var marital_status = $('#marital_status').val();
             var blood_group = $('#blood_group').val();
             var present_address = $('#present_address').val();
+
+            var personal_mobile = $('#personal_mobile').val();
+            var home_phone = $('#home_phone').val();
+            var personal_email = $('#personal_email').val();
+
+
+            var linkedin = $('#linkedin').val();
+            var facebook = $('#facebook').val();
+
             // alert(dob);
             $.ajax({
                 beforeSend: function() {
@@ -1305,6 +1273,13 @@
                     'passport_expiry': passport_expiry,
                     'passport_no': passport_no,
                     'present_address': present_address,
+
+                    'personal_mobile': personal_mobile,
+                    'home_phone': home_phone,
+                    'personal_email': personal_email,
+                    'linkedin':linkedin,
+                    'facebook':facebook
+
                 },
                 success: function(res) {
                     if (res.types == 'e') {
@@ -1318,6 +1293,8 @@
                         $('#tin_no_modal').modal('hide');
                         $('#passport_modal').modal('hide');
                         $('#present_address_modal').modal('hide');
+                        $('#personal_contact_modal').modal('hide');
+                        $('#social_media_modal').modal('hide');
 
                         document.getElementById('myform').reset();
 
@@ -1326,16 +1303,27 @@
                         $('#passport_no').val(res.passport_no);
                         $('#passport_expiry').val(res.passport_expiry);
                         $('#present_address').val(res.present_address);
+                        $('#linkedin').val(res.linkedin);
+                        $('#facebook').val(res.facebook);
+
+                        $('#personal_mobile').val(res.personal_mobile);
+                        $('#home_phone').val(res.home_phone);
+                        $('#personal_email').val(res.personal_email);
 
                         $('.date-of-birth').html(res.dob);
                         $('.religion').html(res.religion);
                         $('.marital_status').html(res.marital_status);
                         $('.blood_group').html(res.blood_group);
                         $('.tin_no').html(res.tin_no);
-                        $('.passport_no').html(res.passport_no);
+                        $('#passport_no1').html(res.passport_no);
                         $('.passport_expiry').html(res.passport_expiry);
                         $('.present_address').html(res.present_address);
 
+                        $('.personal_mobile').html(res.personal_mobile);
+                        $('.home_phone').html(res.home_phone);
+                        $('.personal_email').html(res.personal_email);
+                        $('.linkedin').html(res.linkedin);
+                        $('.facebook').html(res.facebook);
                         message(res.mes, '#29912b', 'white', 'error', 'Success');
                     }
                 }

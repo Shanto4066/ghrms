@@ -691,6 +691,29 @@ class pimController extends Controller
         $emp->blood_group = $request->blood_group;
         $emp->present_address = $request->present_address;
 
+        $emp_cont = $emp->contact_info;
+
+        if($emp_cont){
+            $emp_cont->personal_mobile = $request->personal_mobile ? $request->personal_mobile : $emp_cont->personal_mobile;
+            $emp_cont->home_phone =  $request->home_phone ?? $emp_cont->home_phone;
+            $emp_cont->personal_email =  $request->personal_email ?? $emp_cont->personal_email;
+            $emp_cont->linkedin =  $request->linkedin ?? $emp_cont->linkedin;
+            $emp_cont->facebook =  $request->facebook ?? $emp_cont->facebook;
+
+            $emp_cont->save();
+        }else{
+            $emp_cont = new emp_contact;
+            $emp_cont->emp_mid = $request->this_emp_id;
+            $emp_cont->personal_mobile = $request->personal_mobile;
+
+            $emp_cont->home_phone = $request->home_phone;
+            $emp_cont->personal_email = $request->personal_email;
+
+            $emp_cont->linkedin =  $request->linkedin;
+            $emp_cont->facebook =  $request->facebook;
+
+            $emp_cont->save();
+        }
 
 
         $emp->save();
@@ -702,9 +725,15 @@ class pimController extends Controller
             'marital_status'=>$emp->marital_status,
             'blood_group' => $emp->blood_group,
             'tin_no' => $emp->tin,
-            'passport_no'=>$emp->passport_no,
+            'passport_no'=>$emp->passrort_no,
             'present_address'=>$emp->present_address,
             'passport_expiry'=>date_format(date_create($emp->passport_expiry), "d-M-Y"),
+            'personal_mobile'=>$emp_cont->personal_mobile,
+            'home_phone'=>$emp_cont->home_phone,
+            'personal_email'=>$emp_cont->personal_email,
+
+            'linkedin'=>$emp_cont->linkedin,
+            'facebook'=>$emp_cont->facebook,
         ]);
 
     }
