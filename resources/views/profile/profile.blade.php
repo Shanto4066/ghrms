@@ -559,22 +559,23 @@
                                                 <hr>
 
                                                 <h4> <span class="card-body-text">
-                                                        Mobile: {{ $emp->contact_info->office_mobile ?? '' }}
+                                                        <i class="fa fa-mobile-alt"></i> {{ $emp->contact_info->office_mobile ?? '' }}
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2">
                                                     <span class="card-body-text">
-                                                        Mail: {{ $emp->contact_info->office_email ?? '' }}
+                                                        <i class="fa fa-envelope"></i> {{ $emp->contact_info->office_email ?? '' }}
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2">
                                                     <span class="card-body-text">
-                                                        Phone: {{ $emp->contact_info->office_phone ?? 'N/A' }}
+                                                        <i class="fa fa-phone"></i> {{ $emp->contact_info->office_phone ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2">
                                                     <span class="card-body-text">
-                                                        Extention: {{ $emp->contact_info->office_extension ?? 'N/A' }}
+
+                                                        <i class="fa fa-tty"></i> {{ $emp->contact_info->office_extension ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                             </div>
@@ -597,17 +598,17 @@
                                                 <hr>
 
                                                 <h4> <span class="card-body-text">
-                                                        Mobile: {{ $emp->contact_info->personal_mobile ?? 'N/A' }}
+                                                    <i class="fa fa-mobile-alt"></i> {{ $emp->contact_info->personal_mobile ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2">
                                                     <span class="card-body-text">
-                                                        Mail: {{ $emp->contact_info->personal_email ?? 'N/A' }}
+                                                        <i class="fa fa-envelope"></i> {{ $emp->contact_info->personal_email ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2">
                                                     <span class="card-body-text">
-                                                        Phone: {{ $emp->contact_info->home_phone ?? 'N/A' }}
+                                                        <i class="fa fa-phone"></i> {{ $emp->contact_info->home_phone ?? 'N/A' }}
                                                     </span>
                                                 </h4>
 
@@ -677,23 +678,23 @@
                                                 <h4 class="" style="font-size: 18px; "><b>Emergency Contact</b></h4>
                                                 <hr>
                                                 <h4> <span class="card-body-text">
-                                                        Name: {{ $emp->contact_info->emergency_name ?? 'N/A' }}
+                                                    <i class="fa fa-user"></i> {{ $emp->contact_info->emergency_name ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text">
-                                                        Relation: {{ $emp->contact_info->emergency_relation ?? 'N/A' }}
+                                                    <i class="fa fa-link"></i>{{ $emp->contact_info->emergency_relation ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text">
-                                                        Mobile: {{ $emp->contact_info->emergency_mobile ?? 'N/A' }}
+                                                    <i class="fa fa-mobile-alt"></i> {{ $emp->contact_info->emergency_mobile ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text">
-                                                        Phone: {{ $emp->contact_info->emergency_phone ?? 'N/A' }}
+                                                    <i class="fa fa-phone"></i> {{ $emp->contact_info->emergency_phone ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text">
-                                                        Email: {{ $emp->contact_info->emergency_email ?? 'N/A' }}
+                                                    <i class="fa fa-envelope"></i> {{ $emp->contact_info->emergency_email ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                             </div>
