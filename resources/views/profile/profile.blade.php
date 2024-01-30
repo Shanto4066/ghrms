@@ -132,7 +132,7 @@
     </div>
     <!-- END: Profile Info -->
 
-    <div class="row px-5 pt-5 mt-5" id="pim_about">
+    <div class="row px-3 pt-5 mt-5" id="pim_about">
         <div class="col-lg-12 col-md-12 box">
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f;">
@@ -415,7 +415,7 @@
     </div>
 
     {{-- service tab data --}}
-    <div class="row px-5 pt-5 mt-5 hidden" id="service">
+    <div class="row px-3 pt-5 mt-5 hidden" id="service">
         <div class="col-lg-12 col-md-12 box">
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f;">
@@ -539,7 +539,7 @@
     </div>
 
     {{-- contact information --}}
-    <div class="row px-5 pt-5 mt-5 hidden" id="contact_info">
+    <div class="row px-3 pt-5 mt-5 hidden" id="contact_info">
         <div class="col-lg-12 col-md-12 box">
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f; width:100%;">
@@ -719,7 +719,7 @@
 
 
     {{-- education tab data --}}
-    <div class="row px-5 pt-5 mt-5 hidden" id="education_info">
+    <div class="row px-3 pt-5 mt-5 hidden" id="education_info">
         <div class="col-lg-12 col-md-12 box">
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f; width:100%;">
@@ -764,7 +764,7 @@
     </div>
 
     {{-- training tab data --}}
-    <div class="row px-5 pt-5 mt-5 hidden" id="training_info">
+    <div class="row px-3 pt-5 mt-5 hidden" id="training_info">
         <div class="col-lg-12 col-md-12 box">
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f; width:100%;">
@@ -813,7 +813,7 @@
         </div>
     </div>
 
-    <div class="row px-5 pt-5 mt-5 hidden" id="divedit">
+    <div class="row px-3 pt-5 mt-5 hidden" id="divedit">
         <div class="col-lg-12 col-md-12 box">
             {{-- <form id="editForm" method="POST" enctype="multipart/form-data" action="{{ route('profile_save') }}">
                 {{ csrf_field() }}
