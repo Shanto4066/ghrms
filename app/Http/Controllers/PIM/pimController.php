@@ -663,4 +663,78 @@ class pimController extends Controller
 
         return view('PIM.profile_view', compact('user_info', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health'));
     }
+
+    public function emp_profile_data_store(Request $request)
+    {
+        // dd($request->marital_status);
+        $emp = Emp::where('id', $request->this_emp_id)->first();
+
+        //date of birth save;
+        $dateofbirth = date_format(date_create($request->dob), "Y-m-d");
+        $emp->dob = $dateofbirth;
+
+        // religion save;
+        $emp->religion = $request->religion;
+
+        // marital_status save;
+        $emp->marital_status = $request->marital_status;
+
+        //tin no save;
+        $emp->tin = $request->tin_no;
+
+        //passport details save;
+        $emp->passrort_no = $request->passport_no;
+        $passport_expiry = date_format(date_create($request->passport_expiry), "Y-m-d");
+        $emp->passport_expiry = $passport_expiry;
+
+        // blood_group save;
+        $emp->blood_group = $request->blood_group;
+        $emp->present_address = $request->present_address;
+
+        $emp_cont = $emp->contact_info;
+
+        if($emp_cont){
+            $emp_cont->personal_mobile = $request->personal_mobile ? $request->personal_mobile : $emp_cont->personal_mobile;
+            $emp_cont->home_phone =  $request->home_phone ?? $emp_cont->home_phone;
+            $emp_cont->personal_email =  $request->personal_email ?? $emp_cont->personal_email;
+            $emp_cont->linkedin =  $request->linkedin ?? $emp_cont->linkedin;
+            $emp_cont->facebook =  $request->facebook ?? $emp_cont->facebook;
+
+            $emp_cont->save();
+        }else{
+            $emp_cont = new emp_contact;
+            $emp_cont->emp_mid = $request->this_emp_id;
+            $emp_cont->personal_mobile = $request->personal_mobile;
+
+            $emp_cont->home_phone = $request->home_phone;
+            $emp_cont->personal_email = $request->personal_email;
+
+            $emp_cont->linkedin =  $request->linkedin;
+            $emp_cont->facebook =  $request->facebook;
+
+            $emp_cont->save();
+        }
+
+
+        $emp->save();
+
+        return response()->json([
+            'mes' => 'Update Success.', 'types' => 's',
+            'dob'=>date_format(date_create($emp->dob), "d-M-Y"),
+            'religion'=>$emp->religion,
+            'marital_status'=>$emp->marital_status,
+            'blood_group' => $emp->blood_group,
+            'tin_no' => $emp->tin,
+            'passport_no'=>$emp->passrort_no,
+            'present_address'=>$emp->present_address,
+            'passport_expiry'=>date_format(date_create($emp->passport_expiry), "d-M-Y"),
+            'personal_mobile'=>$emp_cont->personal_mobile,
+            'home_phone'=>$emp_cont->home_phone,
+            'personal_email'=>$emp_cont->personal_email,
+
+            'linkedin'=>$emp_cont->linkedin,
+            'facebook'=>$emp_cont->facebook,
+        ]);
+
+    }
 }

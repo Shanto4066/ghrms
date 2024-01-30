@@ -3,6 +3,11 @@
 @section('subhead')
     <title>Profile</title>
     <style>
+        .select2 {
+            width: 100% !important;
+            padding: 0;
+        }
+
         .edit-button-profile {
             height: 30px;
             width: 30px;
@@ -31,11 +36,21 @@
 
                                 src="{{ asset('/public/' . $emp->image_path) }}"
                                 @else
+                                @if ($emp->gender == 'MALE')
+
                                 src='{{ asset('resources/images/appimages/man.png') }}'
+                            @elseif($emp->gender == 'FEMALE')
+                                src='{{ asset('resources/images/appimages/female.svg') }}'
+                            @endif
 
                             @endif
                         @else
-                            src='{{ asset('resources/images/appimages/man.png') }}'
+                            @if ($emp->gender == 'MALE')
+
+                                src='{{ asset('resources/images/appimages/man.png') }}'
+                            @elseif($emp->gender == 'FEMALE')
+                                src='{{ asset('resources/images/appimages/female.svg') }}'
+                            @endif
 
                         @endisset>
                 </div>
@@ -68,18 +83,18 @@
                 <div class="fw-medium text-center text-lg-start mt-lg-3">Contact Details</div>
                 <div class="d-flex flex-column justify-content-center align-items-center align-items-lg-start mt-4">
                     <div class="truncate white-space-sm-wrap d-flex align-items-center">
-                        <i data-feather="mail" class="w-4 h-4 me-2"></i> {{ Auth::user()->email }},
+                        <i data-feather="mail" class="w-4 h-4 me-2"></i>
 
 
-                        {{ $emp->contact_info->office_email }}
+                        {{ $emp->contact_info->office_email ?? 'N/A' }}
                     </div>
                     <div class="truncate white-space-sm-wrap d-flex align-items-center mt-3">
-                        <i data-feather="phone" class="w-4 h-4 me-2"></i> {{ $emp->contact_info->office_mobile }}
+                        <i data-feather="phone" class="w-4 h-4 me-2"></i> {{ $emp->contact_info->office_mobile ?? '-' }}
                     </div>
                     <div class="truncate white-space-sm-wrap d-flex align-items-center mt-3">
                         <i data-feather="facebook" class="w-4 h-4 me-2"></i>
-                        <a href="{{ $emp->contact_info->facebook ?? '-' }}"
-                            target="_blank">{{ $emp->contact_info->facebook ?? '-' }}</a>
+                        <a href="{{ $emp->contact_info->facebook ?? 'N/A' }}"
+                            target="_blank">{{ $emp->contact_info->facebook ?? 'N/A' }}</a>
                     </div>
                 </div>
             </div>
@@ -122,7 +137,8 @@
             </li>
             <li id="training-tab" class="nav-item" role="presentation">
                 <a href="javascript:;" class="nav-link px-0 me-sm-8" data-bs-toggle="pill" data-bs-target="#training"
-                    role="tab" aria-controls="training-tab" onclick="showtraining_info();" aria-selected="false">Training</a>
+                    role="tab" aria-controls="training-tab" onclick="showtraining_info();"
+                    aria-selected="false">Training</a>
             </li>
             <li id="tasks-tab" class="nav-item" role="presentation">
                 <a href="javascript:;" class="nav-link px-0 me-sm-8" onclick="showdivedit();" data-bs-toggle="pill"
@@ -132,12 +148,14 @@
     </div>
     <!-- END: Profile Info -->
 
-    <div class="row px-5 pt-5 mt-5" id="pim_about">
+    {{-- General tab data --}}
+    <div class="row px-3 pt-5 mt-5" id="pim_about">
         <div class="col-lg-12 col-md-12 box">
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f;">
                     <div class="card-body">
                         <div class="row mt-2">
+
                             <div class="col-md-12 mt-2">
                                 <div class="card">
                                     <div class="card-body">
@@ -165,8 +183,12 @@
                                                 <i class="fa fa-cake-candles fa-2x"></i>
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
-                                                <h4> <span class="card-body-text"> Your Date of Birth is
-                                                        {{ date_format(new DateTime($emp->dob), 'd-M-Y') }}</span>
+                                                <h4> <span class="card-body-text "> Your Date of Birth is
+                                                        <span class="date-of-birth">
+
+                                                            {{ date_format(new DateTime($emp->dob), 'd-M-Y') }}
+                                                        </span>
+                                                    </span>
                                                     @if ($emp->birth_place)
                                                         <span class="card-body-text"> (Birth in
                                                             {{ $emp->birth_place ?? 'Blank' }})</span>
@@ -174,12 +196,14 @@
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div
+                                                <button onclick="dob_edit_button();"
                                                     class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
 
                                             </div>
+                                            {{-- date of birth modal --}}
+                                            @include('profile.modal.birthDateModal')
                                         </div>
                                     </div>
                                 </div>
@@ -195,16 +219,21 @@
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Religion is
-                                                        {{ $emp->religion ?? 'Blank' }}</span>
+                                                        <span class="religion">
+
+                                                            {{ $emp->religion ?? 'Blank' }}
+                                                        </span>
+                                                    </span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div
+                                                <button onclick="religion_edit_button();"
                                                     class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
 
                                             </div>
+                                            @include('profile.modal.religionModal')
                                         </div>
                                     </div>
                                 </div>
@@ -219,16 +248,22 @@
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Maritarial Status is
-                                                        {{ $emp->marital_status ?? 'Blank' }}</span>
+                                                        <span class="marital_status">
+
+                                                            {{ $emp->marital_status ?? 'Blank' }}
+                                                        </span>
+                                                    </span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div
+                                                <button onclick="maritiarial_status_edit_button();"
                                                     class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
 
                                             </div>
+                                            @include('profile.modal.maritiarialModal')
+
                                         </div>
                                     </div>
                                 </div>
@@ -245,16 +280,21 @@
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Blood Group is
-                                                        {{ $emp->blood_group ?? 'Blank' }}</span>
+                                                        <span class="blood_group">
+                                                            {{ $emp->blood_group ?? 'Blank' }}
+                                                        </span>
+                                                    </span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div
+                                                <button onclick="blood_group_edit();"
                                                     class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
 
                                             </div>
+                                            @include('profile.modal.bloodGroupModal')
+
                                         </div>
                                     </div>
                                 </div>
@@ -290,17 +330,24 @@
 
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your TIN Number is
-                                                        {{ $emp->tin ?? 'Blank' }}</span>
+                                                        <span class="tin_no">
+
+                                                            {{ $emp->tin ?? 'Blank' }}
+                                                        </span>
+
+                                                    </span>
                                                 </h4>
                                             </div>
 
                                             <div class="col-md-1">
-                                                <div
+                                                <button onclick="tin_no_edit();"
                                                     class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
 
                                             </div>
+                                            @include('profile.modal.tinNoModal')
+
                                         </div>
                                     </div>
                                 </div>
@@ -318,11 +365,19 @@
                                                 <h4>
                                                     <span class="card-body-text">
                                                         Passport Number is
-                                                        {{ $emp->passrort_no ?? 'Blank' }}</span>
+                                                        <span id="passport_no1">
+
+                                                            {{ $emp->passrort_no ?? 'Blank' }}
+                                                        </span>
+
+                                                    </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text"> Expire on
                                                         @if ($emp->passport_expiry)
+                                                        <span class="passport_expiry">
+
                                                             {{ date_format(new DateTime($emp->passport_expiry), 'd-M-Y') }}
+                                                        </span>
                                                         @else
                                                             Blank
                                                         @endif
@@ -330,10 +385,11 @@
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div
+                                                <button onclick="passport_edit_modal();"
                                                     class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center mt-2">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
+                                                @include('profile.modal.passportModal')
 
                                             </div>
                                         </div>
@@ -352,16 +408,21 @@
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4>
                                                     <span class="card-body-text">
-                                                        Lives in {{ $emp->present_address }}</span>
+                                                        Lives in
+                                                        <span class="present_address">{{ $emp->present_address }}</span>
+
+                                                    </span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div
+                                                <button onclick="present_address_edit();"
                                                     class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
 
                                             </div>
+                                            @include('profile.modal.presentAddressModal')
+
                                         </div>
                                     </div>
                                 </div>
@@ -407,6 +468,7 @@
                                     </div>
                                 </div>
                             </div>
+
                         </div>
                     </div>
                 </div>
@@ -415,7 +477,7 @@
     </div>
 
     {{-- service tab data --}}
-    <div class="row px-5 pt-5 mt-5 hidden" id="service">
+    <div class="row px-3 pt-5 mt-5 hidden" id="service">
         <div class="col-lg-12 col-md-12 box">
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f;">
@@ -539,7 +601,7 @@
     </div>
 
     {{-- contact information --}}
-    <div class="row px-5 pt-5 mt-5 hidden" id="contact_info">
+    <div class="row px-3 pt-5 mt-5 hidden" id="contact_info">
         <div class="col-lg-12 col-md-12 box">
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f; width:100%;">
@@ -559,22 +621,27 @@
                                                 <hr>
 
                                                 <h4> <span class="card-body-text">
-                                                        Mobile: {{ $emp->contact_info->office_mobile ?? '' }}
+                                                        <i class="fa fa-mobile-alt"></i>
+                                                        {{ $emp->contact_info->office_mobile ?? '' }}
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2">
                                                     <span class="card-body-text">
-                                                        Mail: {{ $emp->contact_info->office_email ?? '' }}
+                                                        <i class="fa fa-envelope"></i>
+                                                        {{ $emp->contact_info->office_email ?? '' }}
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2">
                                                     <span class="card-body-text">
-                                                        Phone: {{ $emp->contact_info->office_phone ?? 'N/A' }}
+                                                        <i class="fa fa-phone"></i>
+                                                        {{ $emp->contact_info->office_phone ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2">
                                                     <span class="card-body-text">
-                                                        Extention: {{ $emp->contact_info->office_extension ?? 'N/A' }}
+
+                                                        <i class="fa fa-tty"></i>
+                                                        {{ $emp->contact_info->office_extension ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                             </div>
@@ -597,28 +664,45 @@
                                                 <hr>
 
                                                 <h4> <span class="card-body-text">
-                                                        Mobile: {{ $emp->contact_info->personal_mobile ?? 'N/A' }}
+                                                        <i class="fa fa-mobile-alt"></i>
+                                                        <span class="personal_mobile">
+
+                                                            {{ $emp->contact_info->personal_mobile ?? 'N/A' }}
+
+                                                        </span>
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2">
                                                     <span class="card-body-text">
-                                                        Mail: {{ $emp->contact_info->personal_email ?? 'N/A' }}
+                                                        <i class="fa fa-envelope"></i>
+                                                        <span class="personal_email">
+
+                                                            {{ $emp->contact_info->personal_email ?? 'N/A' }}
+                                                        </span>
+
+
                                                     </span>
                                                 </h4>
                                                 <h4 class="pt-2">
                                                     <span class="card-body-text">
-                                                        Phone: {{ $emp->contact_info->home_phone ?? 'N/A' }}
+                                                        <i class="fa fa-phone"></i>
+                                                        <span class="home_phone">
+
+                                                            {{ $emp->contact_info->home_phone ?? 'N/A' }}
+                                                        </span>
                                                     </span>
                                                 </h4>
 
                                             </div>
                                             <div class="col-md-1">
-                                                <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                <button onclick="personal_contact_edit();" class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
                                                     style="margin-top:25px;">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
 
                                             </div>
+                                            @include('profile.modal.personalContactModal')
+
                                         </div>
                                     </div>
                                 </div>
@@ -639,7 +723,12 @@
                                                 <h4> <span class="card-body-text">
                                                         <i class="fab fa-linkedin"></i>
                                                         <a target="_blank"
-                                                            href="{{ $emp->contact_info->linkedin ?? '' }}">{{ $emp->contact_info->linkedin ?? '' }}</a>
+                                                            href="{{ $emp->contact_info->linkedin ?? '' }}">
+                                                            <span class="linkedin">
+
+                                                                {{ $emp->contact_info->linkedin ?? '' }}
+                                                            </span>
+                                                        </a>
 
                                                     </span>
                                                 </h4>
@@ -647,16 +736,22 @@
 
                                                         <i class="fab fa-facebook"></i>
                                                         <a target="_blank"
-                                                            href="{{ $emp->contact_info->facebook ?? '' }}">{{ $emp->contact_info->facebook ?? '' }}</a>
+                                                            href="{{ $emp->contact_info->facebook ?? '' }}">
+                                                            <span class="facebook">
+
+                                                                {{ $emp->contact_info->facebook ?? '' }}
+                                                            </span>
+                                                        </a>
                                                     </span>
                                                 </h4>
                                             </div>
 
                                             <div class="col-md-1">
-                                                <div
+                                                <button onclick="social_media_edit();"
                                                     class="mt-3 edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
+                                                @include('profile.modal.socialMediaModal')
 
                                             </div>
                                         </div>
@@ -677,23 +772,28 @@
                                                 <h4 class="" style="font-size: 18px; "><b>Emergency Contact</b></h4>
                                                 <hr>
                                                 <h4> <span class="card-body-text">
-                                                        Name: {{ $emp->contact_info->emergency_name ?? 'N/A' }}
+                                                        <i class="fa fa-user"></i>
+                                                        {{ $emp->contact_info->emergency_name ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text">
-                                                        Relation: {{ $emp->contact_info->emergency_relation ?? 'N/A' }}
+                                                        <i
+                                                            class="fa fa-link"></i>{{ $emp->contact_info->emergency_relation ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text">
-                                                        Mobile: {{ $emp->contact_info->emergency_mobile ?? 'N/A' }}
+                                                        <i class="fa fa-mobile-alt"></i>
+                                                        {{ $emp->contact_info->emergency_mobile ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text">
-                                                        Phone: {{ $emp->contact_info->emergency_phone ?? 'N/A' }}
+                                                        <i class="fa fa-phone"></i>
+                                                        {{ $emp->contact_info->emergency_phone ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text">
-                                                        Email: {{ $emp->contact_info->emergency_email ?? 'N/A' }}
+                                                        <i class="fa fa-envelope"></i>
+                                                        {{ $emp->contact_info->emergency_email ?? 'N/A' }}
                                                     </span>
                                                 </h4>
                                             </div>
@@ -718,43 +818,47 @@
 
 
     {{-- education tab data --}}
-    <div class="row px-5 pt-5 mt-5 hidden" id="education_info">
+    <div class="row px-3 pt-5 mt-5 hidden" id="education_info">
         <div class="col-lg-12 col-md-12 box">
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f; width:100%;">
                     <div class="card-body">
                         <div class="row mt-2">
-                            <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Education</a>
-                            @foreach ($emp->edu_infos as $edu)
-                                <div class="col-md-12 mt-2">
-                                    <div class="card">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div
-                                                    class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                            {{-- <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Education</a> --}}
+                            @if ($emp->edu_infos->count() > 0)
 
-                                                    <i class="fa fa-graduation-cap fa-2x"></i>
-                                                </div>
-                                                <div class="col-md-10 text-start p-0 py-1">
-                                                    <h4> <span class="card-body-text"> Studied
-                                                            {{ $edu->degree_name }} at  <b>{{ $edu->institute_name }}</b>
-                                                        </span>
-                                                    </h4>
-                                                    <h4>{{ $edu->passing_year }}</h4>
-                                                </div>
-                                                <div class="col-md-1">
-                                                    <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
-                                                        style="margin-top:5px;">
-                                                        <i class="fa fa-pencil" class="card-body-text"></i>
+                                @foreach ($emp->edu_infos as $edu)
+                                    <div class="col-md-12 mt-2">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div
+                                                        class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+
+                                                        <i class="fa fa-graduation-cap fa-2x"></i>
                                                     </div>
+                                                    <div class="col-md-10 text-start p-0 py-1">
+                                                        <h4> <span class="card-body-text"> Studied
+                                                                {{ $edu->degree_name }} at <b>{{ $edu->institute_name }}</b>
+                                                            </span>
+                                                        </h4>
+                                                        <h4>{{ $edu->passing_year }}</h4>
+                                                    </div>
+                                                    {{-- <div class="col-md-1">
+                                                        <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                            style="margin-top:5px;">
+                                                            <i class="fa fa-pencil" class="card-body-text"></i>
+                                                        </div>
 
+                                                    </div> --}}
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-
-                            @endforeach
+                                @endforeach
+                            @else
+                            <p class="text-center">No Data Found</p>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -763,48 +867,54 @@
     </div>
 
     {{-- training tab data --}}
-    <div class="row px-5 pt-5 mt-5 hidden" id="training_info">
+    <div class="row px-3 pt-5 mt-5 hidden" id="training_info">
         <div class="col-lg-12 col-md-12 box">
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f; width:100%;">
                     <div class="card-body">
                         <div class="row mt-2">
-                            <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Training</a>
-                            @foreach ($emp->edu_trainings as $training)
-                                <div class="col-md-12 mt-2">
-                                    <div class="card">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div
-                                                    class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                            {{-- <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Training</a> --}}
+                            @if ($emp->edu_trainings->count() > 0)
 
-                                                    <i class="fa fa-certificate fa-2x"></i>
-                                                </div>
-                                                <div class="col-md-10 text-start p-0 py-1">
-                                                    <h4> <span class="card-body-text">
-                                                        {{ $training->traning_name }}
-                                                        From {{ $training->institute_name }}
+                                @foreach ($emp->edu_trainings as $training)
+                                    <div class="col-md-12 mt-2">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div
+                                                        class="col-md-1 d-flex align-items-center justify-content-center mr-0">
 
-                                                        </span>
-                                                    </h4>
-                                                    <h4 class="mt-2">
-
-                                                        {{ date_format(new DateTime($training->start_date), 'd-M-Y') }} to {{ date_format(new DateTime($training->to_date), 'd-M-Y') }} ({{ $training->duration }})
-                                                    </h4>
-                                                </div>
-                                                <div class="col-md-1">
-                                                    <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
-                                                        style="margin-top:5px;">
-                                                        <i class="fa fa-pencil" class="card-body-text"></i>
+                                                        <i class="fa fa-certificate fa-2x"></i>
                                                     </div>
+                                                    <div class="col-md-10 text-start p-0 py-1">
+                                                        <h4> <span class="card-body-text">
+                                                                {{ $training->traning_name }}
+                                                                From {{ $training->institute_name }}
 
+                                                            </span>
+                                                        </h4>
+                                                        <h4 class="mt-2">
+
+                                                            {{ date_format(new DateTime($training->start_date), 'd-M-Y') }} to
+                                                            {{ date_format(new DateTime($training->to_date), 'd-M-Y') }}
+                                                            ({{ $training->duration }})
+                                                        </h4>
+                                                    </div>
+                                                    {{-- <div class="col-md-1">
+                                                        <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                            style="margin-top:5px;">
+                                                            <i class="fa fa-pencil" class="card-body-text"></i>
+                                                        </div>
+
+                                                    </div> --}}
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-
-                            @endforeach
+                                @endforeach
+                            @else
+                                    <p class="text-center">No Data Found</p>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -812,85 +922,10 @@
         </div>
     </div>
 
-    <div class="row px-5 pt-5 mt-5 hidden" id="divedit">
+
+    {{-- language tab data --}}
+    <div class="row px-3 pt-5 mt-5 hidden" id="divedit">
         <div class="col-lg-12 col-md-12 box">
-            {{-- <form id="editForm" method="POST" enctype="multipart/form-data" action="{{ route('profile_save') }}">
-                {{ csrf_field() }}
-                <center>
-                    <input type="file" id="upload" accept=".png,.jpg,.jpeg,.gif,.tif" class="form-control"
-                        name="proimage" onchange="readURL(this); iSize();"
-                        style="visibility: hidden; width: 1px; height: 1px" />
-                    <a href="" onclick="document.getElementById('upload').click(); return false">
-
-
-                        <div class="w-40 h-40 w-sm-24 h-sm-24 flex-none w-lg-80 h-lg-80 image-fit position-relative ">
-                            <img alt="Rubick"id="blah" class="rounded-circle border border-info p-1"
-                                @isset($emp)
-
-                            @if ($emp->image_path)
-
-                                src="{{ asset('/public/' . $emp->image_path) }}"
-                                @else
-                                src='{{ asset('resources/images/appimages/man.png') }}'
-
-                            @endif
-                        @else
-                            src='{{ asset('resources/images/appimages/man.png') }}'
-
-                        @endisset>
-                        </div>
-
-                    </a>
-                    <h2 class="fw-medium fs-base me-auto mt-1" id="imageSize"> 0 KB</h2>
-                </center>
-
-                <div class="row align-items-center">
-                    <div class="mt-3">
-                        <label for="oEmail">Office Email</label>
-                        <input id="oEmail" onkeyup="ValidEmailCheck(this);" name="Office_Email" type="email"
-                            class="form-control" value="{{ Auth::user()->email }}" placeholder="Office Email">
-                    </div>
-                    <div class="mt-3">
-                        <label for="pEmail">Personal Email</label>
-                        <input id="pEmail" onkeyup="ValidEmailCheck(this);"
-                            value="{{ Auth::user()->personal_email }}" name="personal_email" type="email"
-                            class="form-control" placeholder="Personal Email">
-                    </div>
-                    <div class="mt-3">
-                        <label for="oMobile">Office Mobile</label>
-                        <input id="oMobile" onkeyup="ValidMobileCheck(this);"
-                            value="{{ Auth::user()->official_mobile }}" name="official_mobile" type="text"
-                            class="form-control" placeholder="Office Mobile">
-                    </div>
-                    <div class="mt-3">
-                        <label for="pMobile">Personal Mobile</label>
-                        <input id="pMobile" onkeyup="ValidMobileCheck(this);"
-                            value="{{ Auth::user()->personal_mobile }}" name="personal_mobile" type="text"
-                            class="form-control" placeholder="Personal Mobile">
-                    </div>
-                    <div class="mt-3">
-                        <label for="present_address">Present Address</label>
-                        <input id="pAddress" value="{{ Auth::user()->present_address }}" name="present_address"
-                            type="text" class="form-control" placeholder="Present Address">
-                    </div>
-
-                    <div class="input-group mt-3">
-                        <div class="input-group-prepend">
-                            <span class="input-group-text">www.facebook.com/</span>
-                        </div>
-                        <input type="text" name="facebook_id" class="form-control"
-                            value="{{ Auth::user()->facebook_id }}" placeholder="Write here only facebook id"
-                            autocomplete="off">
-                    </div>
-
-                    <div class="text-end mt-3">
-                        <button type="submit" disabled id="proSubmit" class="btn-hover-sm color-5 hvr-grow m-3"><i
-                                data-feather="save" class="w-5 h-5"></i> Save</button>
-                    </div>
-
-                </div>
-
-            </form> --}}
 
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f; width:100%;">
@@ -909,7 +944,7 @@
                                                 </div>
                                                 <div class="col-md-10 text-start p-0 py-1">
                                                     <h4> <span class="card-body-text">
-                                                        {{ $lang->language_name }}
+                                                            {{ $lang->language_name }}
 
                                                         </span>
                                                     </h4>
@@ -929,7 +964,6 @@
                                         </div>
                                     </div>
                                 </div>
-
                             @endforeach
                         </div>
                     </div>
@@ -941,6 +975,43 @@
 
 @section('script')
     <script type="text/javascript">
+        $('#date_of_birth').daterangepicker({
+            singleDatePicker: true,
+            autoApply: true,
+            showDropdowns: true,
+            autoUpdateInput: false,
+            maxDate: new Date(),
+
+            locale: {
+                format: "DD-MMM-YYYY",
+                cancelLabel: 'Clear'
+            },
+        });
+
+        $('input[name="date_of_birth"]').on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD-MMM-Y'));
+        });
+
+        $('#passport_expiry').daterangepicker({
+            singleDatePicker: true,
+            autoApply: true,
+            showDropdowns: true,
+            autoUpdateInput: false,
+            minDate: new Date(),
+
+            locale: {
+                format: "DD-MMM-YYYY",
+                cancelLabel: 'Clear'
+            },
+        });
+
+
+        $('input[name="passport_expiry"]').on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD-MMM-Y'));
+        });
+
+
+
         $(document).ready(function() {
             $('#editForm').submit(function(e) {
                 // e.preventDefault();
@@ -957,6 +1028,18 @@
                 return true;
 
             });
+
+            $("#religion").select2({
+                dropdownParent: $("#religion_modal")
+            });
+
+            $("#marital_status").select2({
+                dropdownParent: $("#maritiarial_modal")
+            });
+            $("#blood_group").select2({
+                dropdownParent: $("#blood_group_modal")
+            });
+
         });
 
 
@@ -1090,6 +1173,7 @@
             $('#training_info').addClass("hidden");
 
         }
+
         function showtraining_info() {
             $('#training_info').removeClass("hidden");
             $("#divedit").addClass("hidden");
@@ -1101,20 +1185,159 @@
         }
         //end top tab on off
 
-        // vertical tab
-        function openCity(evt, cityName) {
-            var i, tabcontent, tablinks;
-            tabcontent = document.getElementsByClassName("tabcontent");
-            for (i = 0; i < tabcontent.length; i++) {
-                tabcontent[i].style.display = "none";
-            }
-            tablinks = document.getElementsByClassName("tablinks");
-            for (i = 0; i < tablinks.length; i++) {
-                tablinks[i].className = tablinks[i].className.replace(" active", "");
-            }
-            document.getElementById(cityName).style.display = "block";
-            evt.currentTarget.className += " active";
+        function dob_edit_button() {
+            $('#dob_modal').modal('show');
         }
-        document.getElementById("defaultOpen").click();
+
+        function religion_edit_button() {
+            $('#religion_modal').modal('show');
+        }
+
+        function maritiarial_status_edit_button() {
+            $('#maritiarial_modal').modal('show');
+        }
+
+        function blood_group_edit() {
+            $('#blood_group_modal').modal('show');
+        }
+
+        function tin_no_edit() {
+            $('#tin_no_modal').modal('show');
+        }
+
+        function passport_edit_modal() {
+            $("#passport_modal").modal('show');
+        }
+
+        function present_address_edit()
+        {
+            $("#present_address_modal").modal('show');
+        }
+
+        function personal_contact_edit()
+        {
+            $("#personal_contact_modal").modal('show');
+        }
+
+        function social_media_edit()
+        {
+            $("#social_media_modal").modal('show');
+
+        }
+
+        // data save
+
+
+        function FromsCheck() {
+            var this_emp_id = $('#this_emp_id').val();
+            var dob = $('#date_of_birth').val();
+            var passport_expiry = $('#passport_expiry').val();
+            var passport_no = $('#passport_no').val();
+            var religion = $('#religion').val();
+            var tin_no = $('#tin_no').val();
+            var marital_status = $('#marital_status').val();
+            var blood_group = $('#blood_group').val();
+            var present_address = $('#present_address').val();
+
+            var personal_mobile = $('#personal_mobile').val();
+            var home_phone = $('#home_phone').val();
+            var personal_email = $('#personal_email').val();
+
+
+            var linkedin = $('#linkedin').val();
+            var facebook = $('#facebook').val();
+
+            // alert(dob);
+            $.ajax({
+                beforeSend: function() {
+                    $('#llogo').show();
+                },
+                error: function(res) {
+                    $('#llogo').hide();
+                    const ErrowArray = res.responseJSON['message'];
+                    const EE = res.responseJSON['exception'];
+                    const msgs = ErrowArray.split(':');
+                    if (EE == 'ErrorException') {
+
+                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                    } else {
+                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                    }
+                },
+                complete: function() {
+                    $('#llogo').hide();
+                },
+                type: 'POST',
+                url: "{{ route('emp-profile-own-data-store') }}",
+
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: {
+                    'dob': dob,
+                    'religion': religion,
+                    'this_emp_id': this_emp_id,
+                    'marital_status': marital_status,
+                    'blood_group': blood_group,
+                    'tin_no': tin_no,
+                    'passport_expiry': passport_expiry,
+                    'passport_no': passport_no,
+                    'present_address': present_address,
+
+                    'personal_mobile': personal_mobile,
+                    'home_phone': home_phone,
+                    'personal_email': personal_email,
+                    'linkedin':linkedin,
+                    'facebook':facebook
+
+                },
+                success: function(res) {
+                    if (res.types == 'e') {
+                        message(res.mes, '#FF0000', 'white', 'error', 'error');
+
+                    } else {
+                        $('#dob_modal').modal('hide');
+                        $('#religion_modal').modal('hide');
+                        $('#maritiarial_modal').modal('hide');
+                        $('#blood_group_modal').modal('hide');
+                        $('#tin_no_modal').modal('hide');
+                        $('#passport_modal').modal('hide');
+                        $('#present_address_modal').modal('hide');
+                        $('#personal_contact_modal').modal('hide');
+                        $('#social_media_modal').modal('hide');
+
+                        document.getElementById('myform').reset();
+
+                        $('#date_of_birth').val(res.dob);
+                        $('#tin_no').val(res.tin_no);
+                        $('#passport_no').val(res.passport_no);
+                        $('#passport_expiry').val(res.passport_expiry);
+                        $('#present_address').val(res.present_address);
+                        $('#linkedin').val(res.linkedin);
+                        $('#facebook').val(res.facebook);
+
+                        $('#personal_mobile').val(res.personal_mobile);
+                        $('#home_phone').val(res.home_phone);
+                        $('#personal_email').val(res.personal_email);
+
+                        $('.date-of-birth').html(res.dob);
+                        $('.religion').html(res.religion);
+                        $('.marital_status').html(res.marital_status);
+                        $('.blood_group').html(res.blood_group);
+                        $('.tin_no').html(res.tin_no);
+                        $('#passport_no1').html(res.passport_no);
+                        $('.passport_expiry').html(res.passport_expiry);
+                        $('.present_address').html(res.present_address);
+
+                        $('.personal_mobile').html(res.personal_mobile);
+                        $('.home_phone').html(res.home_phone);
+                        $('.personal_email').html(res.personal_email);
+                        $('.linkedin').html(res.linkedin);
+                        $('.facebook').html(res.facebook);
+                        message(res.mes, '#29912b', 'white', 'error', 'Success');
+                    }
+                }
+            });
+        }
     </script>
 @endsection

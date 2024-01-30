@@ -20,24 +20,29 @@
 
         <div class="dropdown-toggle w-8 h-8 rounded-pill overflow-hidden shadow-lg image-fit zoom-in border border-primary border-1"
             role="button" aria-expanded="false" data-bs-toggle="dropdown">
-            <img alt="userImage"
-            @php
-                $me = Auth::user();
-                $emp = $me->emp_detail;
-            @endphp
-            @isset($emp)
+            <img alt="userImage" @php
+$me = Auth::user();
+                $emp = $me->emp_detail; @endphp
+                @isset($emp)
 
                 @if ($emp->image_path)
 
-                    src="{{ asset('/public/'.$emp->image_path) }}"
+                    src="{{ asset('/public/' . $emp->image_path) }}"
                     @else
-                    src='{{ asset('resources/images/appimages/man.png') }}'
+                    @if ($emp->gender == 'MALE')
+
+                                src='{{ asset('resources/images/appimages/man.png') }}'
+                            @elseif($emp->gender == 'FEMALE')
+                                src='{{ asset('resources/images/appimages/female.svg') }}'
+                            @endif
 
                 @endif
             @else
-                src='{{ asset('resources/images/appimages/man.png') }}'
-            @endisset
-                >
+
+
+            src='{{ asset('resources/images/appimages/man.png') }}'
+
+            @endisset>
         </div>
         <div class="dropdown-menu w-56">
             <ul class="dropdown-content bg-theme-26 dark-bg-dark-6 text-white">
