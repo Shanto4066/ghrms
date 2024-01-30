@@ -824,36 +824,41 @@
                 <div class="card" style="border-color: #34328f; width:100%;">
                     <div class="card-body">
                         <div class="row mt-2">
-                            <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Education</a>
-                            @foreach ($emp->edu_infos as $edu)
-                                <div class="col-md-12 mt-2">
-                                    <div class="card">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div
-                                                    class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                            {{-- <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Education</a> --}}
+                            @if ($emp->edu_infos->count() > 0)
 
-                                                    <i class="fa fa-graduation-cap fa-2x"></i>
-                                                </div>
-                                                <div class="col-md-10 text-start p-0 py-1">
-                                                    <h4> <span class="card-body-text"> Studied
-                                                            {{ $edu->degree_name }} at <b>{{ $edu->institute_name }}</b>
-                                                        </span>
-                                                    </h4>
-                                                    <h4>{{ $edu->passing_year }}</h4>
-                                                </div>
-                                                <div class="col-md-1">
-                                                    <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
-                                                        style="margin-top:5px;">
-                                                        <i class="fa fa-pencil" class="card-body-text"></i>
+                                @foreach ($emp->edu_infos as $edu)
+                                    <div class="col-md-12 mt-2">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div
+                                                        class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+
+                                                        <i class="fa fa-graduation-cap fa-2x"></i>
                                                     </div>
+                                                    <div class="col-md-10 text-start p-0 py-1">
+                                                        <h4> <span class="card-body-text"> Studied
+                                                                {{ $edu->degree_name }} at <b>{{ $edu->institute_name }}</b>
+                                                            </span>
+                                                        </h4>
+                                                        <h4>{{ $edu->passing_year }}</h4>
+                                                    </div>
+                                                    {{-- <div class="col-md-1">
+                                                        <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                            style="margin-top:5px;">
+                                                            <i class="fa fa-pencil" class="card-body-text"></i>
+                                                        </div>
 
+                                                    </div> --}}
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                            @endforeach
+                                @endforeach
+                            @else
+                            <p class="text-center">No Data Found</p>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -868,43 +873,48 @@
                 <div class="card" style="border-color: #34328f; width:100%;">
                     <div class="card-body">
                         <div class="row mt-2">
-                            <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Training</a>
-                            @foreach ($emp->edu_trainings as $training)
-                                <div class="col-md-12 mt-2">
-                                    <div class="card">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div
-                                                    class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                            {{-- <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Training</a> --}}
+                            @if ($emp->edu_trainings->count() > 0)
 
-                                                    <i class="fa fa-certificate fa-2x"></i>
-                                                </div>
-                                                <div class="col-md-10 text-start p-0 py-1">
-                                                    <h4> <span class="card-body-text">
-                                                            {{ $training->traning_name }}
-                                                            From {{ $training->institute_name }}
+                                @foreach ($emp->edu_trainings as $training)
+                                    <div class="col-md-12 mt-2">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div
+                                                        class="col-md-1 d-flex align-items-center justify-content-center mr-0">
 
-                                                        </span>
-                                                    </h4>
-                                                    <h4 class="mt-2">
-
-                                                        {{ date_format(new DateTime($training->start_date), 'd-M-Y') }} to
-                                                        {{ date_format(new DateTime($training->to_date), 'd-M-Y') }}
-                                                        ({{ $training->duration }})
-                                                    </h4>
-                                                </div>
-                                                <div class="col-md-1">
-                                                    <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
-                                                        style="margin-top:5px;">
-                                                        <i class="fa fa-pencil" class="card-body-text"></i>
+                                                        <i class="fa fa-certificate fa-2x"></i>
                                                     </div>
+                                                    <div class="col-md-10 text-start p-0 py-1">
+                                                        <h4> <span class="card-body-text">
+                                                                {{ $training->traning_name }}
+                                                                From {{ $training->institute_name }}
 
+                                                            </span>
+                                                        </h4>
+                                                        <h4 class="mt-2">
+
+                                                            {{ date_format(new DateTime($training->start_date), 'd-M-Y') }} to
+                                                            {{ date_format(new DateTime($training->to_date), 'd-M-Y') }}
+                                                            ({{ $training->duration }})
+                                                        </h4>
+                                                    </div>
+                                                    {{-- <div class="col-md-1">
+                                                        <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                            style="margin-top:5px;">
+                                                            <i class="fa fa-pencil" class="card-body-text"></i>
+                                                        </div>
+
+                                                    </div> --}}
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                            @endforeach
+                                @endforeach
+                            @else
+                                    <p class="text-center">No Data Found</p>
+                            @endif
                         </div>
                     </div>
                 </div>
