@@ -31,7 +31,12 @@
 
                                 src="{{ asset('/public/' . $emp->image_path) }}"
                                 @else
+                                @if ($emp->gender == 'MALE')
+
                                 src='{{ asset('resources/images/appimages/man.png') }}'
+                            @elseif($emp->gender == 'FEMALE')
+                                src='{{ asset('resources/images/appimages/female.svg') }}'
+                            @endif
 
                             @endif
                         @else
