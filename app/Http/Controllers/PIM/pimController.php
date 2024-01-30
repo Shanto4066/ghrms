@@ -666,6 +666,7 @@ class pimController extends Controller
 
     public function emp_profile_data_store(Request $request)
     {
+        // dd($request->marital_status);
         $emp = Emp::where('id', $request->this_emp_id)->first();
 
         //date of birth save;
@@ -675,12 +676,22 @@ class pimController extends Controller
         // religion save;
         $emp->religion = $request->religion;
 
+        // marital_status save;
+        $emp->marital_status = $request->marital_status;
+
+        // blood_group save;
+        $emp->blood_group = $request->blood_group;
+
+
+
         $emp->save();
 
         return response()->json([
             'mes' => 'Update Success.', 'types' => 's',
             'dob'=>date_format(date_create($emp->dob), "d-M-Y"),
             'religion'=>$emp->religion,
+            'marital_status'=>$emp->marital_status,
+            'blood_group' => $emp->blood_group,
         ]);
 
     }

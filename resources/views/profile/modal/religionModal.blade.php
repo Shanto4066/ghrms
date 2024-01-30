@@ -28,7 +28,7 @@
                     </div>
 
                     <div class="g-col-12 mt-10">
-                        <label for="name_en">Date Of Birth</label>
+                        <label for="name_en">Religion</label>
                         <select class="custom-select w-100 form-control select2" form="form_general" id="religion"
                             name="religion">
 

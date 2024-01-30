@@ -234,7 +234,6 @@
 
                                             </div>
                                             @include('profile.modal.religionModal')
-
                                         </div>
                                     </div>
                                 </div>
@@ -249,16 +248,22 @@
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Maritarial Status is
-                                                        {{ $emp->marital_status ?? 'Blank' }}</span>
+                                                    <span class="marital_status">
+
+                                                        {{ $emp->marital_status ?? 'Blank' }}
+                                                    </span>
+                                                    </span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div
+                                                <button onclick="maritiarial_status_edit_button();"
                                                     class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
 
                                             </div>
+                                            @include('profile.modal.maritiarialModal')
+
                                         </div>
                                     </div>
                                 </div>
@@ -275,16 +280,21 @@
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Blood Group is
-                                                        {{ $emp->blood_group ?? 'Blank' }}</span>
+                                                    <span class="blood_group">
+                                                        {{ $emp->blood_group ?? 'Blank' }}
+                                                    </span>
+                                                        </span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div
+                                                <button onclick="blood_group_edit();"
                                                     class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
 
                                             </div>
+                                            @include('profile.modal.bloodGroupModal')
+
                                         </div>
                                     </div>
                                 </div>
@@ -1022,6 +1032,14 @@
             $("#religion").select2({
                 dropdownParent: $("#religion_modal")
             });
+
+            $("#marital_status").select2({
+                dropdownParent: $("#maritiarial_modal")
+            });
+            $("#blood_group").select2({
+                dropdownParent: $("#blood_group_modal")
+            });
+
         });
 
 
@@ -1175,6 +1193,16 @@
             $('#religion_modal').modal('show');
         }
 
+        function maritiarial_status_edit_button() {
+            $('#maritiarial_modal').modal('show');
+        }
+
+        function blood_group_edit()
+        {
+            $('#blood_group_modal').modal('show');
+
+        }
+
         // data save
 
 
@@ -1182,6 +1210,8 @@
             var this_emp_id = $('#this_emp_id').val();
             var dob = $('#date_of_birth').val();
             var religion = $('#religion').val();
+            var marital_status = $('#marital_status').val();
+            var blood_group = $('#blood_group').val();
             // alert(dob);
             $.ajax({
                 beforeSend: function() {
@@ -1212,6 +1242,8 @@
                     'dob': dob,
                     'religion': religion,
                     'this_emp_id': this_emp_id,
+                    'marital_status': marital_status,
+                    'blood_group': blood_group,
                 },
                 success: function(res) {
                     if (res.types == 'e') {
@@ -1220,6 +1252,8 @@
                     } else {
                         $('#dob_modal').modal('hide');
                         $('#religion_modal').modal('hide');
+                        $('#maritiarial_modal').modal('hide');
+                        $('#blood_group_modal').modal('hide');
 
                         document.getElementById('myform').reset();
 
@@ -1227,6 +1261,8 @@
                         $('#date_of_birth').val(res.dob);
 
                         $('.religion').html(res.religion);
+                        $('.marital_status').html(res.marital_status);
+                        $('.blood_group').html(res.blood_group);
 
                         message(res.mes, '#29912b', 'white', 'error', 'Success');
                     }
