@@ -291,7 +291,7 @@
                             $("#llogo").addClass("spinner");
                         },
                         error: function(res) {
-                            message('User or password is wrong !', '#FF0000', 'white', 'error', 'error');
+                            message(res, '#FF0000', 'white', 'error', 'error');
                             $("#llogo").removeClass("spinner");
                             $('#password').val('');
 
