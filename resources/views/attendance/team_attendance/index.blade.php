@@ -347,9 +347,17 @@
 
             var cMonth = moment().add(-1, 'months').format('MMM');
 
-            sd = 26 + '-' + cMonth + '-' + yar;
-            ed = 25 + '-' + mnt + '-' + cuyar;
-            $('#date_form1').val(sd + ' - ' + ed);
+            var cMonthp = moment().add(1, 'months').format('MMM');
+            var lastdate = moment(moment().format('YYYY')+'-'+moment().format('MMM')+'-'+'26','DD-MM-YYYY');
+            if (moment() > lastdate) {
+                sd = 26 + '-' + cMonth + '-' + cuyar;
+                ed = 25 + '-' + mnt + '-' + cuyar;
+                $('#date_form1').val(sd + ' - ' + ed);
+            } else {
+                sd = 25 + '-' + mnt + '-' + cuyar;
+                ed = 26 + '-' + cMonthp + '-' + cuyar;
+                $('#date_form1').val(sd + ' - ' + ed);
+            }
 
             attendance_flter(sd, ed, employee_id,com_id,deprt_id);
 

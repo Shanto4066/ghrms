@@ -1241,7 +1241,6 @@
         }
         // data save
 
-
         function FromsCheck() {
             var this_emp_id = $('#this_emp_id').val();
             var dob = $('#date_of_birth').val();
@@ -1541,6 +1540,7 @@
             var allInputs = $("#myImageform").serialize();
             var formData = new FormData(myImageform);
             // alert()
+            console.log(formData);
             formData.append('CropImage', cropImage);
 
 
@@ -1550,15 +1550,7 @@
                 },
                 error: function(res) {
                     $('#llogo').hide();
-                    const ErrowArray = res.responseJSON['message'];
-                    const EE = res.responseJSON['exception'];
-                    const msgs = ErrowArray.split(':');
-                    if (EE == 'ErrorException') {
-
-                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
-                    } else {
-                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
-                    }
+                    message(res, '#FF0000', 'white', 'error', 'Error');
                 },
                 complete: function() {
                     $('#llogo').hide();
