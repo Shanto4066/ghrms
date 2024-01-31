@@ -255,7 +255,8 @@
             </div>
 
         </div>
-
+        
+        @routes
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.js"></script>
@@ -291,13 +292,15 @@
                             $("#llogo").addClass("spinner");
                         },
                         error: function(res) {
-                            message('User or password is wrong !', '#FF0000', 'white', 'error', 'error');
+                            console.log(res);
+                            const ErrowArray = res.responseJSON['message'];
+                            message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
                             $("#llogo").removeClass("spinner");
                             $('#password').val('');
 
                         },
                         complete: function() {
-                            $('#spinShowHide').hide();
+                            $("#llogo").removeClass("spinner");
                         },
 
                         type: 'POST',
@@ -305,13 +308,7 @@
                         data: allInputs,
 
                         success: function(res) {
-                            console.log(res);
-                            if (res.types == 'e') {
-                                message(res.messege, '#FF0000', 'white', 'error', 'error');
-                            } else {
-                                window.location.href = "/home";
-
-                            }
+                            window.location.href = route('home');
                         }
                     });
                 }

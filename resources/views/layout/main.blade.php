@@ -1,7 +1,7 @@
 @extends('../layout/base')
 
 @section('body')
-
+    
     <body class="main">
         @yield('content')
         {{-- @include('../layout/components/dark-mode-switcher') --}}
@@ -9,6 +9,7 @@
             <div class="loading-icon"></div>
         </div>
         <!-- BEGIN: JS Assets-->
+        @routes
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
         <script src="{{ asset('dist/js/app.js') }}"></script>
