@@ -40,7 +40,7 @@
                     <div class="mt-3 fw-medium">
                         <label for="brand_name">Brand Name</label>
                         <input id="brand_name" name="brand_name" type="text" value="{{ old('bu_name') ?? $company_brand_levels->brand_name}}"
-                            onkeyup="this.value = initCap(this.value);" class="form-control"
+                             class="form-control"
                             placeholder="Enter Brand Name">
                             <input type="text" id="id" name="id" hidden value="{{ old('id') ?? $company_brand_levels->id}}" >
                     </div>
