@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use Auth;
 
 class RoleController extends Controller
 {
@@ -60,9 +61,19 @@ class RoleController extends Controller
     {
         if ($request->ajax()) {
             // $data = Role::latest()->get();
-            $data = DB::table('roles')
-            ->join('users','roles.created_by','=','users.id')
-            ->select('roles.*','users.name as createdBy');
+            $isAdmin = Auth::user()->role_id;
+            if (($isAdmin == 1)) {
+                $data = DB::table('roles')
+                ->join('users','roles.created_by','=','users.id')
+                ->select('roles.*','users.name as createdBy');
+            }
+            else{
+
+                $data = DB::table('roles')
+                ->join('users','roles.created_by','=','users.id')
+                ->where('id','<>',1)
+                ->select('roles.*','users.name as createdBy');
+            }
 
             return DataTables::of($data)
                 ->addIndexColumn()
