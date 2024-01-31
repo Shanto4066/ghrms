@@ -48,26 +48,29 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::authenticateUsing(function (Request $request) {
 
             $user = User::where('email', $request->email)
-                // ->orWhere('username', $request->email)
                 ->orWhere('official_mobile', $request->email)
                 ->orWhere('personal_mobile', $request->email)
                 ->orWhere('staff_id', $request->email)
                 ->first();
 
-            if ($user && Hash::check($request->password, $user->password)) {
-
-                if ($request->remember === null) {
-                    setcookie('login_email', $request->email, 100);
-                    setcookie('login_pass', $request->password, 100);
-                } else {
-                    setcookie('login_email', $request->email, time() + 60 * 60 * 24 * 100);
-                    setcookie('login_pass', $request->password, time() + 60 * 60 * 24 * 100);
-                }
-
-                return $user;
-
+            if (!$user) {
+                throw ValidationException::withMessages(['messege' => 'User does not exist.']);
             } else {
-                throw ValidationException::withMessages(['messege' => 'Username or Password Wrong.']);
+                if (Hash::check($request->password, $user->password)) {
+
+                    if ($request->remember === null) {
+                        setcookie('login_email', $request->email, 100);
+                        setcookie('login_pass', $request->password, 100);
+                    } else {
+                        setcookie('login_email', $request->email, time() + 60 * 60 * 24 * 100);
+                        setcookie('login_pass', $request->password, time() + 60 * 60 * 24 * 100);
+                    }
+    
+                    return $user;
+    
+                } else {
+                    throw ValidationException::withMessages(['messege' => 'Password is wrong.']);
+                }
             }
 
         });
