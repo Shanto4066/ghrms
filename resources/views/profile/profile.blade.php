@@ -22,39 +22,71 @@
 
 @section('subcontent')
     <!-- BEGIN: Profile Info -->
-    <div class="intro-y box px-5 pt-5 mt-5">
+    <div class="intro-y box px-5 mt-5">
+        @php
+            $emp = $me->emp_detail;
+        @endphp
         <div class="d-flex flex-column flex-lg-row border-bottom border-gray-200 dark-border-dark-5 pb-5 mx-n5">
             <div class="d-flex flex-1 px-5 align-items-center justify-content-center justify-content-lg-start">
-                @php
-                    $emp = $me->emp_detail;
-                @endphp
+                <form id="myImageform">
+                    <div id="imageModel" class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="exampleModalLabel">Select Face by drag and zoom</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="d-block justify-content-center align-items-center m-2">
+                                        <div class="w-100 h-100 p-2" id="image_demo">
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="hidden" name="img_emp_id" form="myImageform" id="img_emp_id"
+                                    value="{{ $emp->id }}">
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    <button type="button" onclick="imageCheck();" form="myImageform"
+                                        class="btn btn-primary crop_image">Crop</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
                 <div class="w-20 h-20 w-sm-24 h-sm-24 flex-none w-lg-32 h-lg-32 image-fit position-relative">
-                    <img alt="Rubick" class="rounded-circle"
+
+                    <input type="file" id="upload" accept=".png,.jpg,.jpeg,.gif,.tif" class="form-control"
+                        name="proimage" onchange="readURL(this);" style="visibility: hidden; width: 1px; height: 1px" />
+                    <a href="" onclick="document.getElementById('upload').click(); return false">
+                        <div class="w-32 h-32 flex-none image-fit position-relative">
+                            <img alt="Rubick" id="blah"
+                                onerror="this.src={{ asset('resources/images/appimages/camera.png') }}"
+                                class="rounded-circle border border-info p-1"
+                                @isset($emp)
+
+                                        @if ($emp->image_path)
+
+                                            src="{{ asset('/public/' . $emp->image_path) }}"
+                                            @else
+                                            src='{{ asset('/resources/images/appimages/camera.png') }}'
+
+                                        @endif
+                                    @else
+                                    src='{{ asset('/resources/images/appimages/camera.png') }}'
+
+                                    @endisset>
+                        </div>
+                    </a>
+                    <h2 class="fw-medium fs-base me-auto mt-3 text-white" id="imageSize">
                         @isset($emp)
+                            {{ ucfirst($emp->full_name) }}
+                        @endisset
+                    </h2>
 
-                            @if ($emp->image_path)
-
-                                src="{{ asset('/public/' . $emp->image_path) }}"
-                                @else
-                                @if ($emp->gender == 'MALE')
-
-                                src='{{ asset('resources/images/appimages/man.png') }}'
-                            @elseif($emp->gender == 'FEMALE')
-                                src='{{ asset('resources/images/appimages/female.svg') }}'
-                            @endif
-
-                            @endif
-                        @else
-                            @if ($emp->gender == 'MALE')
-
-                                src='{{ asset('resources/images/appimages/man.png') }}'
-                            @elseif($emp->gender == 'FEMALE')
-                                src='{{ asset('resources/images/appimages/female.svg') }}'
-                            @endif
-
-                        @endisset>
                 </div>
-                <div class="ms-5">
+                <div class="ms-5 pt-4">
                     <div class="w-24 w-sm-40 truncate white-space-sm-wrap fw-medium fs-lg">{{ Auth::user()->name }}</div>
                     <div class="text-gray-900">{{ $emp->designation->desig_name ?? '' }}</div>
                     <div class="text-gray-900">{{ $emp->department->depart_name ?? '' }}</div>
@@ -79,7 +111,7 @@
                 </div>
             </div>
             <div
-                class="mt-6 mt-lg-0 flex-1 dark-text-gray-300 px-5 border-start border-end border-gray-200 dark-border-dark-5 border-top border-top-lg-0 pt-5 pt-lg-0">
+                class="mt-5 mt-lg-0 flex-1 dark-text-gray-300 px-5 border-start border-end border-gray-200 dark-border-dark-5 border-top border-top-lg-0 pt-5 pt-lg-2">
                 <div class="fw-medium text-center text-lg-start mt-lg-3">Contact Details</div>
                 <div class="d-flex flex-column justify-content-center align-items-center align-items-lg-start mt-4">
                     <div class="truncate white-space-sm-wrap d-flex align-items-center">
@@ -98,21 +130,7 @@
                     </div>
                 </div>
             </div>
-            {{-- <div
-                class="mt-6 mt-lg-0 flex-1 d-flex align-items-center justify-content-center px-5 border-top border-lg-0 border-gray-200 dark-border-dark-5 pt-5 pt-lg-0">
-                <div class="text-center rounded-2 w-20 py-3">
-                    <div class="fw-medium text-theme-1 dark-text-theme-10 fs-xl">201</div>
-                    <div class="text-gray-600">Orders</div>
-                </div>
-                <div class="text-center rounded-2 w-20 py-3">
-                    <div class="fw-medium text-theme-1 dark-text-theme-10 fs-xl">1k</div>
-                    <div class="text-gray-600">Purchases</div>
-                </div>
-                <div class="text-center rounded-2 w-20 py-3">
-                    <div class="fw-medium text-theme-1 dark-text-theme-10 fs-xl">492</div>
-                    <div class="text-gray-600">Reviews</div>
-                </div>
-            </div> --}}
+
         </div>
         <ul class="nav nav-link-tabs flex-column flex-sm-row justify-content-center justify-content-lg-start"
             role="tablist">
@@ -123,7 +141,8 @@
             </li>
             <li id="service-tab" class="nav-item" role="presentation">
                 <a href="javascript:;" onclick="showdivSevice();" class="nav-link px-0 me-sm-8" data-bs-toggle="pill"
-                    data-bs-target="#service" role="tab" aria-controls="service-tab" aria-selected="false">Services</a>
+                    data-bs-target="#service" role="tab" aria-controls="service-tab"
+                    aria-selected="false">Services</a>
             </li>
             <li id="contact-info-tab" class="nav-item" role="presentation">
                 <a href="javascript:;" onclick="showcontact_info()" class="nav-link px-0 me-sm-8" data-bs-toggle="pill"
@@ -374,10 +393,10 @@
                                                 </h4>
                                                 <h4> <span class="card-body-text"> Expire on
                                                         @if ($emp->passport_expiry)
-                                                        <span class="passport_expiry">
+                                                            <span class="passport_expiry">
 
-                                                            {{ date_format(new DateTime($emp->passport_expiry), 'd-M-Y') }}
-                                                        </span>
+                                                                {{ date_format(new DateTime($emp->passport_expiry), 'd-M-Y') }}
+                                                            </span>
                                                         @else
                                                             Blank
                                                         @endif
@@ -695,7 +714,8 @@
 
                                             </div>
                                             <div class="col-md-1">
-                                                <button onclick="personal_contact_edit();" class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                <button onclick="personal_contact_edit();"
+                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
                                                     style="margin-top:25px;">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
                                                 </button>
@@ -773,37 +793,48 @@
                                                 <hr>
                                                 <h4> <span class="card-body-text">
                                                         <i class="fa fa-user"></i>
-                                                        {{ $emp->contact_info->emergency_name ?? 'N/A' }}
+                                                        <span class="emergency_name">
+
+                                                            {{ $emp->contact_info->emergency_name ?? 'N/A' }}
+                                                        </span>
                                                     </span>
                                                 </h4>
-                                                <h4> <span class="card-body-text">
-                                                        <i
-                                                            class="fa fa-link"></i>{{ $emp->contact_info->emergency_relation ?? 'N/A' }}
+                                                <h4 class="mt-2"> <span class="card-body-text">
+                                                        <i class="fa fa-link"></i>
+                                                        <span class="emergency_relation">
+                                                            {{ $emp->contact_info->emergency_relation ?? 'N/A' }}
+                                                        </span>
                                                     </span>
                                                 </h4>
-                                                <h4> <span class="card-body-text">
+                                                <h4 class="mt-2"> <span class="card-body-text">
                                                         <i class="fa fa-mobile-alt"></i>
-                                                        {{ $emp->contact_info->emergency_mobile ?? 'N/A' }}
+                                                        <span class="emergency_mobile">
+                                                            {{ $emp->contact_info->emergency_mobile ?? 'N/A' }}</span>
                                                     </span>
                                                 </h4>
-                                                <h4> <span class="card-body-text">
+                                                <h4 class="mt-2"> <span class="card-body-text">
                                                         <i class="fa fa-phone"></i>
-                                                        {{ $emp->contact_info->emergency_phone ?? 'N/A' }}
+                                                        <span
+                                                            class="emergency_phone">{{ $emp->contact_info->emergency_phone ?? 'N/A' }}</span>
                                                     </span>
                                                 </h4>
-                                                <h4> <span class="card-body-text">
+                                                <h4 class="mt-2"> <span class="card-body-text">
                                                         <i class="fa fa-envelope"></i>
-                                                        {{ $emp->contact_info->emergency_email ?? 'N/A' }}
+                                                        <span
+                                                            class="emergency_email">{{ $emp->contact_info->emergency_email ?? 'N/A' }}</span>
                                                     </span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div style="margin-top: 50px;"
+                                                <button onclick="emergency_contact_edit();" style="margin-top: 50px;"
                                                     class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
 
                                             </div>
+
+                                            @include('profile.modal.emergencyContactModal')
+
                                         </div>
                                     </div>
                                 </div>
@@ -826,7 +857,6 @@
                         <div class="row mt-2">
                             {{-- <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Education</a> --}}
                             @if ($emp->edu_infos->count() > 0)
-
                                 @foreach ($emp->edu_infos as $edu)
                                     <div class="col-md-12 mt-2">
                                         <div class="card">
@@ -839,7 +869,8 @@
                                                     </div>
                                                     <div class="col-md-10 text-start p-0 py-1">
                                                         <h4> <span class="card-body-text"> Studied
-                                                                {{ $edu->degree_name }} at <b>{{ $edu->institute_name }}</b>
+                                                                {{ $edu->degree_name }} at
+                                                                <b>{{ $edu->institute_name }}</b>
                                                             </span>
                                                         </h4>
                                                         <h4>{{ $edu->passing_year }}</h4>
@@ -857,7 +888,7 @@
                                     </div>
                                 @endforeach
                             @else
-                            <p class="text-center">No Data Found</p>
+                                <p class="text-center">No Data Found</p>
                             @endif
                         </div>
                     </div>
@@ -875,7 +906,6 @@
                         <div class="row mt-2">
                             {{-- <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Training</a> --}}
                             @if ($emp->edu_trainings->count() > 0)
-
                                 @foreach ($emp->edu_trainings as $training)
                                     <div class="col-md-12 mt-2">
                                         <div class="card">
@@ -895,7 +925,8 @@
                                                         </h4>
                                                         <h4 class="mt-2">
 
-                                                            {{ date_format(new DateTime($training->start_date), 'd-M-Y') }} to
+                                                            {{ date_format(new DateTime($training->start_date), 'd-M-Y') }}
+                                                            to
                                                             {{ date_format(new DateTime($training->to_date), 'd-M-Y') }}
                                                             ({{ $training->duration }})
                                                         </h4>
@@ -913,7 +944,7 @@
                                     </div>
                                 @endforeach
                             @else
-                                    <p class="text-center">No Data Found</p>
+                                <p class="text-center">No Data Found</p>
                             @endif
                         </div>
                     </div>
@@ -922,55 +953,27 @@
         </div>
     </div>
 
-
     {{-- language tab data --}}
     <div class="row px-3 pt-5 mt-5 hidden" id="divedit">
         <div class="col-lg-12 col-md-12 box">
-
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f; width:100%;">
                     <div class="card-body">
                         <div class="row mt-2">
-                            <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Language</a>
-                            @foreach ($emp->edu_languages as $lang)
-                                <div class="col-md-12 mt-2">
-                                    <div class="card">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div
-                                                    class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                            <a href="#" onclick="add_new_language_info();" class="w3-text-blue"><i
+                                    class="fa fa-plus"></i> Add Language</a>
+                            @include('profile.modal.language_add_modal')
+                            <span class="ajax-employee-data-container">
 
-                                                    <i class="fa fa-language fa-2x"></i>
-                                                </div>
-                                                <div class="col-md-10 text-start p-0 py-1">
-                                                    <h4> <span class="card-body-text">
-                                                            {{ $lang->language_name }}
-
-                                                        </span>
-                                                    </h4>
-                                                    <h4 class="mt-2">
-
-                                                        {{ $lang->proficiency }}
-                                                    </h4>
-                                                </div>
-                                                <div class="col-md-1">
-                                                    <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
-                                                        style="margin-top:5px;">
-                                                        <i class="fa fa-pencil" class="card-body-text"></i>
-                                                    </div>
-
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
+                                @include('profile.ajax.lang_file')
+                            </span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
 @endsection
 
 @section('script')
@@ -1010,7 +1013,7 @@
             $(this).val(picker.startDate.format('DD-MMM-Y'));
         });
 
-
+        var lan_id = '';
 
         $(document).ready(function() {
             $('#editForm').submit(function(e) {
@@ -1039,6 +1042,7 @@
             $("#blood_group").select2({
                 dropdownParent: $("#blood_group_modal")
             });
+
 
         });
 
@@ -1209,22 +1213,32 @@
             $("#passport_modal").modal('show');
         }
 
-        function present_address_edit()
-        {
+        function present_address_edit() {
             $("#present_address_modal").modal('show');
         }
 
-        function personal_contact_edit()
-        {
+        function personal_contact_edit() {
             $("#personal_contact_modal").modal('show');
         }
 
-        function social_media_edit()
-        {
+        function social_media_edit() {
             $("#social_media_modal").modal('show');
 
         }
 
+        function emergency_contact_edit() {
+            $("#emergency_contact_modal").modal('show');
+
+        }
+
+        function language_edit(id) {
+            $("#language_edit_modal" + id).modal('show');
+            lan_id = id;
+        }
+
+        function add_new_language_info() {
+            $("#language_add_modal").modal('show');
+        }
         // data save
 
 
@@ -1243,9 +1257,19 @@
             var home_phone = $('#home_phone').val();
             var personal_email = $('#personal_email').val();
 
-
             var linkedin = $('#linkedin').val();
             var facebook = $('#facebook').val();
+
+            var emergency_name = $('#emergency_name').val();
+            var emergency_relation = $('#emergency_relation').val();
+            var emergency_mobile = $('#emergency_mobile').val();
+            var emergency_phone = $('#emergency_phone').val();
+            var emergency_email = $('#emergency_email').val();
+
+            var language_id = $('#language_id' + lan_id).val();
+            var language_name = $("#language_name" + language_id).val();
+
+            var language_proficiency = $('#language_proficiency' + language_id).val();
 
             // alert(dob);
             $.ajax({
@@ -1287,8 +1311,17 @@
                     'personal_mobile': personal_mobile,
                     'home_phone': home_phone,
                     'personal_email': personal_email,
-                    'linkedin':linkedin,
-                    'facebook':facebook
+                    'linkedin': linkedin,
+                    'facebook': facebook,
+                    'emergency_name': emergency_name,
+                    'emergency_relation': emergency_relation,
+                    'emergency_mobile': emergency_mobile,
+                    'emergency_phone': emergency_phone,
+                    'emergency_email': emergency_email,
+
+                    'language_name': language_name,
+                    'language_proficiency': language_proficiency,
+                    'language_id': language_id,
 
                 },
                 success: function(res) {
@@ -1305,6 +1338,8 @@
                         $('#present_address_modal').modal('hide');
                         $('#personal_contact_modal').modal('hide');
                         $('#social_media_modal').modal('hide');
+                        $('#emergency_contact_modal').modal('hide');
+                        $('#language_edit_modal' + language_id).modal('hide');
 
                         document.getElementById('myform').reset();
 
@@ -1320,6 +1355,15 @@
                         $('#home_phone').val(res.home_phone);
                         $('#personal_email').val(res.personal_email);
 
+                        $('#emergency_name').val(res.emergency_name);
+                        $('#emergency_relation').val(res.emergency_relation);
+                        $('#emergency_mobile').val(res.emergency_mobile);
+                        $('#emergency_email').val(res.emergency_email);
+                        $('#emergency_phone').val(res.emergency_phone);
+
+                        $('#language_name' + language_id).val(res.language_name);
+                        $('#language_proficiency' + language_id).val(res.language_proficiency);
+
                         $('.date-of-birth').html(res.dob);
                         $('.religion').html(res.religion);
                         $('.marital_status').html(res.marital_status);
@@ -1334,7 +1378,213 @@
                         $('.personal_email').html(res.personal_email);
                         $('.linkedin').html(res.linkedin);
                         $('.facebook').html(res.facebook);
+
+                        $('.emergency_name').html(res.emergency_name);
+                        $('.emergency_relation').html(res.emergency_relation);
+                        $('.emergency_mobile').html(res.emergency_mobile);
+                        $('.emergency_email').html(res.emergency_email);
+                        $('.emergency_phone').html(res.emergency_phone);
+
+                        $('.language_name' + language_id).html(res.language_name);
+                        $('.language_proficiency' + language_id).html(res.language_proficiency);
                         message(res.mes, '#29912b', 'white', 'error', 'Success');
+                    }
+                }
+            });
+        }
+
+        //language save
+        function LangFromsCheck() {
+            var this_emp_id = $('#this_emp_id').val();
+
+            var language_name = $("#language_name").val();
+
+            var language_proficiency = $('#language_proficiency').val();
+
+            $.ajax({
+                beforeSend: function() {
+                    $('#llogo').show();
+                },
+                error: function(res) {
+                    $('#llogo').hide();
+                    const ErrowArray = res.responseJSON['message'];
+                    const EE = res.responseJSON['exception'];
+                    const msgs = ErrowArray.split(':');
+                    if (EE == 'ErrorException') {
+
+                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                    } else {
+                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                    }
+                },
+                complete: function() {
+                    $('#llogo').hide();
+                },
+                type: 'POST',
+                url: "{{ route('emp-profile-language-data-store') }}",
+
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: {
+                    'emp_mid': this_emp_id,
+                    'language_name': language_name,
+                    'proficiency': language_proficiency
+
+                },
+                success: function(res) {
+                    if (res.types == 'e') {
+                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+
+                    } else {
+
+                        $('#language_add_modal').modal('hide');
+
+                        document.getElementById('mylanaddform').reset();
+                        $(".ajax-employee-data-container").empty().append(res.page);
+
+                        message(res.messege, '#29912b', 'white', 'error', 'Success');
+                    }
+                }
+            });
+        }
+
+        var cropImage;
+
+        // pro img
+        function readURL(input) {
+
+            $('#imageModel').modal('show');
+            var sizeBoundary = window.innerWidth > 512 ? 512 : 256;
+            var sizeViewPort = 256;
+
+            var reader = new FileReader();
+            reader.onload = function(event) {
+                image_crop.croppie('bind', {
+                    url: event.target.result
+                }).then(function() {
+                    // console.log('jQuery bind complete');
+                    var img = new Image();
+                    img.src = reader.result;
+
+                    var minXY = img.height < img.width ? img.height : img.width;
+
+                    var aux = minXY <= sizeViewPort ? sizeViewPort * 2 : minXY;
+
+                    var min = minXY <= sizeViewPort ? 0 : sizeViewPort / aux;
+                    var max = minXY <= sizeViewPort ? 0 : aux / sizeViewPort;
+
+
+
+                    var scale = minXY <= sizeViewPort ? sizeViewPort / minXY : 1;
+                    var x = minXY <= sizeViewPort ? sizeViewPort - (img.width * scale / 2) : (sizeViewPort - ((
+                        img.width * scale) / (sizeBoundary / sizeViewPort))) / 2;
+                    var y = minXY <= sizeViewPort ? sizeViewPort - (img.height * scale / 2) : (sizeViewPort - ((
+                        img.height * scale) / (sizeBoundary / sizeViewPort))) / 2;
+
+                    var originX = minXY <= sizeViewPort ? 0 : img.width * scale / 2;
+                    var originY = minXY <= sizeViewPort ? 0 : img.height * scale / 2;
+
+                    $('.cr-image').css("opacity", "1");
+                    $('.cr-image').css("transform", "translate3d(" + x + "px, " + y + "px, 0px) scale(" +
+                        scale + ")");
+                    $('.cr-image').css("transform-origin", "" + originX + "px " + originY + "px 0px");
+                    $('.cr-slider').attr({
+                        'min': min,
+                        'max': max,
+                        'aria-valuenow': scale
+                    });
+                });
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+
+        image_crop = $('#image_demo').croppie({
+            enableExif: false,
+            viewport: {
+                width: 260,
+                height: 260,
+                type: 'square'
+            },
+            boundary: {
+                width: 400,
+                height: 450
+            }
+        });
+
+
+        $('.crop_image').click(function(event) {
+            image_crop.croppie('result', {
+                type: 'blob',
+                size: 'viewport',
+                format: 'png'
+            }).then(function(response) {
+
+                var blobData = response;
+                var url = window.URL || window.webkitURL;
+                var src = url.createObjectURL(response);
+
+                $('#blah').attr("src", src);
+
+                $('#imageModel').modal('hide');
+                cropImage = response;
+            });
+
+
+        });
+
+
+        // save image
+        function imageCheck() {
+
+
+            var allInputs = $("#myImageform").serialize();
+            var formData = new FormData(myImageform);
+            // alert()
+            formData.append('CropImage', cropImage);
+
+
+            $.ajax({
+                beforeSend: function() {
+                    $('#llogo').show();
+                },
+                error: function(res) {
+                    $('#llogo').hide();
+                    const ErrowArray = res.responseJSON['message'];
+                    const EE = res.responseJSON['exception'];
+                    const msgs = ErrowArray.split(':');
+                    if (EE == 'ErrorException') {
+
+                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                    } else {
+                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                    }
+                },
+                complete: function() {
+                    $('#llogo').hide();
+                },
+                type: 'POST',
+                url: "{{ route('uploadUserImage') }}",
+                cache: false,
+                contentType: false,
+                processData: false,
+
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+
+                success: function(res) {
+                    if (res.types == 'e') {
+                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+
+                    } else {
+
+                        $('#language_add_modal').modal('hide');
+
+                        document.getElementById('mylanaddform').reset();
+                        $(".ajax-employee-data-container").empty().append(res.page);
+
+                        message(res.messege, '#29912b', 'white', 'error', 'Success');
                     }
                 }
             });
