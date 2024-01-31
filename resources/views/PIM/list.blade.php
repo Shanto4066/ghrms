@@ -163,12 +163,13 @@
             initComplete: function(row, data) {
                 var api = this.api();
                 var sk=api.column(0).data().unique().count();
-                console.log(sk);
                 var info = api.page.info();
                 var rowstot = info.recordsTotal;
 
+                // Select2 status defult value set and search
                 aTable.columns(5).search('Active', true, false, false).draw(false);
 
+                // Generating select2 value and lavel from data
                 api.column(0).data().unique().sort().each( function ( d, j ) {
                     $("#pCompany").append(new Option(d, d));
                 } );
@@ -192,6 +193,7 @@
                     }
                 } );
 
+                //Show Totals
                 var info = aTable.page.info();
                 var tRecord = info.recordsTotal;
                 var fRecord=aTable.rows( {search:'applied'} ).count();
@@ -382,12 +384,12 @@
                     width: '20%',
                     title:'Actions',
                     render: function(data, type, row) {
-                        var idd = "'" + row.id + "'";
-
+                        var eUrl=route('pimindexNew',row.id);
+                        var pUrl=route('pimProfileView',row.id);
                         var html = '';
                         html += '<div class="d-flex justify-content-center align-items-center">';
-                        html += '<div><a href="/pimindexNew/' + row.id +'" class="btn btn-sm btn-primary hvr-grow m-1" ><i class="fa fa-edit"></i></a></div>';
-                        html += '<div><a href="/pim-profile-view/' + row.id +'" class="btn btn-sm btn-warning hvr-grow m-1" ><i class="fa fa-user text-white"></i></a></div>';
+                        html += '<div><a href="' + eUrl +'" class="btn btn-sm btn-primary hvr-grow m-1" ><i class="fa fa-edit"></i></a></div>';
+                        html += '<div><a href="' + pUrl +'" class="btn btn-sm btn-warning hvr-grow m-1" ><i class="fa fa-user text-white"></i></a></div>';
                         html += '<div><a href="#" class="btn btn-sm btn-info hvr-grow m-1" ><i class="fa fa-flag text-white"></i></a></div>';
                         html += '</div>';
                         return html;
@@ -397,11 +399,13 @@
             ]
         });
 
+        // all select2 value change trigger
         $('#pCompany').on('change', function() {
             if (this.value == '') {
                 aTable.columns(0).search('', true, false, false).draw(false);
             } else {
-                aTable.columns(0).search(this.value, true, false, false).draw(false);
+                regExSearch = '^' + this.value +'$';
+                aTable.columns(0).search(regExSearch,  true, false).draw();
             }
             var info = aTable.page.info();
             var tRecord = info.recordsTotal;
@@ -413,7 +417,8 @@
             if (this.value == '') {
                 aTable.columns(1).search('', true, false, false).draw(false);
             } else {
-                aTable.columns(1).search(this.value, true, false, false).draw(false);
+                regExSearch = '^' + this.value +'$';
+                aTable.columns(1).search(regExSearch,  true, false).draw();
             }
             var info = aTable.page.info();
             var tRecord = info.recordsTotal;
@@ -426,7 +431,8 @@
             if (this.value == '') {
                 aTable.columns(2).search('', true, false, false).draw(false);
             } else {
-                aTable.columns(2).search(this.value, true, false, false).draw(false);
+                regExSearch = '^' + this.value +'$';
+                aTable.columns(2).search(regExSearch,  true, false).draw();
             }
             var info = aTable.page.info();
             var tRecord = info.recordsTotal;
@@ -439,7 +445,6 @@
                 aTable.columns(3).search('', true, false, false).draw(false);
             } else {
                 regExSearch = '^' + this.value +'$';
-                console.log(regExSearch);
                 aTable.columns(3).search(regExSearch,  true, false).draw();
             }
             var info = aTable.page.info();
@@ -452,7 +457,8 @@
             if (this.value == '') {
                 aTable.columns(4).search('', true, false, false).draw(false);
             } else {
-                aTable.columns(4).search(this.value, true, false, false).draw(false);
+                regExSearch = '^' + this.value +'$';
+                aTable.columns(4).search(regExSearch,  true, false).draw();
             }
             var info = aTable.page.info();
             var tRecord = info.recordsTotal;
@@ -464,7 +470,8 @@
             if (this.value == '') {
                 aTable.columns(5).search('', true, false, false).draw(false);
             } else {
-                aTable.columns(5).search(this.value, true, false, false).draw(false);
+                regExSearch = '^' + this.value +'$';
+                aTable.columns(5).search(regExSearch,  true, false).draw();
             }
             var info = aTable.page.info();
             var tRecord = info.recordsTotal;
