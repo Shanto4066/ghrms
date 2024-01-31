@@ -599,7 +599,7 @@
                                         <b>Day:</b> <span style="font-size: 14px;" class="late_day"></span>
                                         <br>
                                         <b>In Time:</b> <span style="font-size: 14px;"
-                                            class="intime py-1 px-2 rounded-pill fs-xs w3-red text-white cursor-pointer fw-medium"></span>
+                                            class="intime badge w3-small w3-red text-white"></span>
                                         <br> <br>
                                         <b style="color: #b60707;">Late Time:</b> <span style="font-size: 14px;"
                                             class="late_time_cal">15 minitues</span>
@@ -735,7 +735,7 @@
                                                     <span class="new_appication_total_days"></span> Day(s)
                                                     <p>
                                                         <span
-                                                            class="mb-1 py-1 px-2 rounded-pill fs-xs bg-info text-white cursor-pointer fw-medium">Applied</span>
+                                                            class="mb-1 badge w3-small bg-info text-white">Applied</span>
                                                         <br><span class="new_appication_created_date"></span>
                                                     </p>
                                                 </div> --}}
@@ -1004,74 +1004,74 @@
                             if (status == 'Present') {
 
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-green text-white cursor-pointer fw-medium"> ';
+                                    '<span class="badge w3-small w3-green"> ';
                                 html += row.status;
                                 html += ' </span>';
                             } else if (status == 'Absent') {
 
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-red text-white cursor-pointer fw-medium"> ';
+                                    '<span class="badge w3-small w3-red text-white"> ';
                                 html += row.status;
                                 html += ' </span>';
                             } else if (status == "Late") {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-orange text-white cursor-pointer fw-medium">';
+                                    '<span class="badge w3-small w3-orange text-white">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == "Late Absent") {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-yellow text-white cursor-pointer fw-medium">';
+                                    '<span class="badge w3-small w3-yellow text-white">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == "Late Applied") {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-gray text-white cursor-pointer fw-medium">';
+                                    '<span class="badge w3-small w3-gray text-white">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == "Late Approved") {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium">';
+                                    '<span class="badge w3-small w3-teal text-white">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == "Leave") {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-lime text-white cursor-pointer fw-medium">';
+                                    '<span class="badge w3-small w3-lime text-white">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == 'Weekend') {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-blue text-white cursor-pointer fw-medium">';
+                                    '<span class="badge w3-small w3-blue text-white">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == 'Holiday') {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-cyan text-white cursor-pointer fw-medium">';
+                                    '<span class="badge w3-small w3-cyan text-white">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == 'Reject') {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs btn-danger text-white cursor-pointer fw-medium">';
+                                    '<span class="badge w3-small btn-danger text-white">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-indigo text-white cursor-pointer fw-medium">';
+                                    '<span class="badge w3-small w3-indigo text-white">';
                                 html += row.status;
 
                                 html += ' </span>';
@@ -1155,17 +1155,17 @@
 
                     if (element.status == 'Late Applied') {
                         var elements =
-                            "<span class='mb-1 py-1 px-2 rounded-pill fs-xs w3-deep-orange text-white cursor-pointer fw-medium'>";
+                            "<span class='mb-1 badge w3-small w3-deep-orange text-white'>";
                         elements += "Late Applied";
                     }
                     if (element.status == 'Late Approved') {
                         var elements =
-                            "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium'>";
+                            "<span class='mb-1 badge w3-small bg-success text-white'>";
                         elements += "Late Approved";
                     }
                     if (element.status == 'Reject') {
                         var elements =
-                            "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium'>";
+                            "<span class='mb-1 badge w3-small bg-danger text-white'>";
                         elements += "Rejected";
                     }
 
