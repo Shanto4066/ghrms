@@ -237,6 +237,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('/cp_index', [pimController::class, 'cp_index'])->name('pim_cp_index');
     Route::post('/change_pass', [pimController::class, 'change_pass'])->name('change_pass');
     Route::post('/emp-profile-data-save', [pimController::class, 'emp_profile_data_store'])->name('emp-profile-own-data-store');
+    Route::post('/emp-profile-language-data-store', [pimController::class, 'languageStoreByUser'])->name('emp-profile-language-data-store');
 
     // weekend Management
     Route::get('/weekend-list', [WeekendController::class, 'index'])->name('weekend.index');

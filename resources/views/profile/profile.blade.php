@@ -374,10 +374,10 @@
                                                 </h4>
                                                 <h4> <span class="card-body-text"> Expire on
                                                         @if ($emp->passport_expiry)
-                                                        <span class="passport_expiry">
+                                                            <span class="passport_expiry">
 
-                                                            {{ date_format(new DateTime($emp->passport_expiry), 'd-M-Y') }}
-                                                        </span>
+                                                                {{ date_format(new DateTime($emp->passport_expiry), 'd-M-Y') }}
+                                                            </span>
                                                         @else
                                                             Blank
                                                         @endif
@@ -695,7 +695,8 @@
 
                                             </div>
                                             <div class="col-md-1">
-                                                <button onclick="personal_contact_edit();" class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                <button onclick="personal_contact_edit();"
+                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
                                                     style="margin-top:25px;">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
                                                 </button>
@@ -779,27 +780,29 @@
                                                         </span>
                                                     </span>
                                                 </h4>
-                                                <h4> <span class="card-body-text">
-                                                        <i
-                                                            class="fa fa-link"></i>
-                                                            <span class="emergency_relation">
-                                                                {{ $emp->contact_info->emergency_relation ?? 'N/A' }}
-                                                            </span>
+                                                <h4 class="mt-2"> <span class="card-body-text">
+                                                        <i class="fa fa-link"></i>
+                                                        <span class="emergency_relation">
+                                                            {{ $emp->contact_info->emergency_relation ?? 'N/A' }}
+                                                        </span>
                                                     </span>
                                                 </h4>
-                                                <h4> <span class="card-body-text">
+                                                <h4 class="mt-2"> <span class="card-body-text">
                                                         <i class="fa fa-mobile-alt"></i>
-                                                       <span class="emergency_mobile"> {{ $emp->contact_info->emergency_mobile ?? 'N/A' }}</span>
+                                                        <span class="emergency_mobile">
+                                                            {{ $emp->contact_info->emergency_mobile ?? 'N/A' }}</span>
                                                     </span>
                                                 </h4>
-                                                <h4> <span class="card-body-text">
+                                                <h4 class="mt-2"> <span class="card-body-text">
                                                         <i class="fa fa-phone"></i>
-                                                        <span class="emergency_phone">{{ $emp->contact_info->emergency_phone ?? 'N/A' }}</span>
+                                                        <span
+                                                            class="emergency_phone">{{ $emp->contact_info->emergency_phone ?? 'N/A' }}</span>
                                                     </span>
                                                 </h4>
-                                                <h4> <span class="card-body-text">
+                                                <h4 class="mt-2"> <span class="card-body-text">
                                                         <i class="fa fa-envelope"></i>
-                                                        <span class="emergency_email">{{ $emp->contact_info->emergency_email ?? 'N/A' }}</span>
+                                                        <span
+                                                            class="emergency_email">{{ $emp->contact_info->emergency_email ?? 'N/A' }}</span>
                                                     </span>
                                                 </h4>
                                             </div>
@@ -835,7 +838,6 @@
                         <div class="row mt-2">
                             {{-- <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Education</a> --}}
                             @if ($emp->edu_infos->count() > 0)
-
                                 @foreach ($emp->edu_infos as $edu)
                                     <div class="col-md-12 mt-2">
                                         <div class="card">
@@ -848,7 +850,8 @@
                                                     </div>
                                                     <div class="col-md-10 text-start p-0 py-1">
                                                         <h4> <span class="card-body-text"> Studied
-                                                                {{ $edu->degree_name }} at <b>{{ $edu->institute_name }}</b>
+                                                                {{ $edu->degree_name }} at
+                                                                <b>{{ $edu->institute_name }}</b>
                                                             </span>
                                                         </h4>
                                                         <h4>{{ $edu->passing_year }}</h4>
@@ -866,7 +869,7 @@
                                     </div>
                                 @endforeach
                             @else
-                            <p class="text-center">No Data Found</p>
+                                <p class="text-center">No Data Found</p>
                             @endif
                         </div>
                     </div>
@@ -884,7 +887,6 @@
                         <div class="row mt-2">
                             {{-- <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Training</a> --}}
                             @if ($emp->edu_trainings->count() > 0)
-
                                 @foreach ($emp->edu_trainings as $training)
                                     <div class="col-md-12 mt-2">
                                         <div class="card">
@@ -904,7 +906,8 @@
                                                         </h4>
                                                         <h4 class="mt-2">
 
-                                                            {{ date_format(new DateTime($training->start_date), 'd-M-Y') }} to
+                                                            {{ date_format(new DateTime($training->start_date), 'd-M-Y') }}
+                                                            to
                                                             {{ date_format(new DateTime($training->to_date), 'd-M-Y') }}
                                                             ({{ $training->duration }})
                                                         </h4>
@@ -922,7 +925,7 @@
                                     </div>
                                 @endforeach
                             @else
-                                    <p class="text-center">No Data Found</p>
+                                <p class="text-center">No Data Found</p>
                             @endif
                         </div>
                     </div>
@@ -931,63 +934,26 @@
         </div>
     </div>
 
-
     {{-- language tab data --}}
     <div class="row px-3 pt-5 mt-5 hidden" id="divedit">
         <div class="col-lg-12 col-md-12 box">
-
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f; width:100%;">
                     <div class="card-body">
                         <div class="row mt-2">
-                            <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Language</a>
-                            @foreach ($emp->edu_languages as $lang)
-                                <div class="col-md-12 mt-2">
-                                    <div class="card">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div
-                                                    class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                            <a href="#" onclick="add_new_language_info();" class="w3-text-blue"><i class="fa fa-plus"></i> Add Language</a>
+                            @include('profile.modal.language_add_modal')
+                            <span class="ajax-employee-data-container">
 
-                                                    <i class="fa fa-language fa-2x"></i>
-                                                </div>
-                                                <div class="col-md-10 text-start p-0 py-1">
-                                                    <h4> <span class="card-body-text">
-                                                        <span class="language_name{{ $lang->id }}">
-
-
-                                                            {{ $lang->language_name }}
-                                                        </span>
-
-                                                        </span>
-                                                    </h4>
-                                                    <h4 class="mt-2">
-                                                        <span class="language_proficiency{{ $lang->id }}">
-
-                                                            {{ $lang->proficiency }}
-                                                        </span>
-                                                    </h4>
-                                                </div>
-                                                <div class="col-md-1">
-                                                    <button onclick="language_edit({{ $lang->id }});" class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
-                                                        style="margin-top:5px;">
-                                                        <i class="fa fa-pencil" class="card-body-text"></i>
-                                                    </button>
-
-                                                </div>
-                                                @include('profile.modal.languageModal')
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
+                                @include('profile.ajax.lang_file')
+                            </span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
 @endsection
 
 @section('script')
@@ -1227,32 +1193,33 @@
             $("#passport_modal").modal('show');
         }
 
-        function present_address_edit()
-        {
+        function present_address_edit() {
             $("#present_address_modal").modal('show');
         }
 
-        function personal_contact_edit()
-        {
+        function personal_contact_edit() {
             $("#personal_contact_modal").modal('show');
         }
 
-        function social_media_edit()
-        {
+        function social_media_edit() {
             $("#social_media_modal").modal('show');
 
         }
 
-        function emergency_contact_edit(){
+        function emergency_contact_edit() {
             $("#emergency_contact_modal").modal('show');
 
         }
 
-        function language_edit(id){
-            $("#language_edit_modal"+id).modal('show');
+        function language_edit(id) {
+            $("#language_edit_modal" + id).modal('show');
             lan_id = id;
         }
 
+        function add_new_language_info()
+        {
+            $("#language_add_modal").modal('show');
+        }
         // data save
 
 
@@ -1271,10 +1238,8 @@
             var home_phone = $('#home_phone').val();
             var personal_email = $('#personal_email').val();
 
-
             var linkedin = $('#linkedin').val();
             var facebook = $('#facebook').val();
-
 
             var emergency_name = $('#emergency_name').val();
             var emergency_relation = $('#emergency_relation').val();
@@ -1282,12 +1247,10 @@
             var emergency_phone = $('#emergency_phone').val();
             var emergency_email = $('#emergency_email').val();
 
+            var language_id = $('#language_id' + lan_id).val();
+            var language_name = $("#language_name" + language_id).val();
 
-            var language_id = $('#language_id'+lan_id).val();
-            var language_name = $("#language_name"+language_id).val();
-
-
-            var language_proficiency = $('#language_proficiency'+language_id).val();
+            var language_proficiency = $('#language_proficiency' + language_id).val();
 
             // alert(dob);
             $.ajax({
@@ -1329,17 +1292,17 @@
                     'personal_mobile': personal_mobile,
                     'home_phone': home_phone,
                     'personal_email': personal_email,
-                    'linkedin':linkedin,
-                    'facebook':facebook,
+                    'linkedin': linkedin,
+                    'facebook': facebook,
                     'emergency_name': emergency_name,
                     'emergency_relation': emergency_relation,
                     'emergency_mobile': emergency_mobile,
                     'emergency_phone': emergency_phone,
                     'emergency_email': emergency_email,
 
-                    'language_name':language_name,
-                    'language_proficiency':language_proficiency,
-                    'language_id':language_id,
+                    'language_name': language_name,
+                    'language_proficiency': language_proficiency,
+                    'language_id': language_id,
 
                 },
                 success: function(res) {
@@ -1357,7 +1320,7 @@
                         $('#personal_contact_modal').modal('hide');
                         $('#social_media_modal').modal('hide');
                         $('#emergency_contact_modal').modal('hide');
-                        $('#language_edit_modal'+language_id).modal('hide');
+                        $('#language_edit_modal' + language_id).modal('hide');
 
                         document.getElementById('myform').reset();
 
@@ -1379,8 +1342,8 @@
                         $('#emergency_email').val(res.emergency_email);
                         $('#emergency_phone').val(res.emergency_phone);
 
-                        $('#language_name'+language_id).val(res.language_name);
-                        $('#language_proficiency'+language_id).val(res.language_proficiency);
+                        $('#language_name' + language_id).val(res.language_name);
+                        $('#language_proficiency' + language_id).val(res.language_proficiency);
 
                         $('.date-of-birth').html(res.dob);
                         $('.religion').html(res.religion);
@@ -1403,9 +1366,67 @@
                         $('.emergency_email').html(res.emergency_email);
                         $('.emergency_phone').html(res.emergency_phone);
 
-                        $('.language_name'+language_id).html(res.language_name);
-                        $('.language_proficiency'+language_id).html(res.language_proficiency);
+                        $('.language_name' + language_id).html(res.language_name);
+                        $('.language_proficiency' + language_id).html(res.language_proficiency);
                         message(res.mes, '#29912b', 'white', 'error', 'Success');
+                    }
+                }
+            });
+        }
+
+        //language save
+        function LangFromsCheck()
+        {
+            var this_emp_id = $('#this_emp_id').val();
+
+            var language_name = $("#language_name").val();
+
+            var language_proficiency = $('#language_proficiency').val();
+
+            $.ajax({
+                beforeSend: function() {
+                    $('#llogo').show();
+                },
+                error: function(res) {
+                    $('#llogo').hide();
+                    const ErrowArray = res.responseJSON['message'];
+                    const EE = res.responseJSON['exception'];
+                    const msgs = ErrowArray.split(':');
+                    if (EE == 'ErrorException') {
+
+                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                    } else {
+                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                    }
+                },
+                complete: function() {
+                    $('#llogo').hide();
+                },
+                type: 'POST',
+                url: "{{ route('emp-profile-language-data-store') }}",
+
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: {
+                    'emp_mid':this_emp_id,
+                    'language_name': language_name,
+                    'proficiency': language_proficiency,
+                    'type':'added_by_user'
+
+                },
+                success: function(res) {
+                    if (res.types == 'e') {
+                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+
+                    } else {
+
+                        $('#language_add_modal').modal('hide');
+
+                        document.getElementById('mylanaddform').reset();
+                        $(".ajax-employee-data-container").empty().append(res.page);
+
+                        message(res.messege, '#29912b', 'white', 'error', 'Success');
                     }
                 }
             });

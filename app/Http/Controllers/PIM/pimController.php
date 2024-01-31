@@ -593,8 +593,7 @@ class pimController extends Controller
         $data = DB::table('emps')
             ->join('designations', 'designations.id', '=', 'emps.designation_id')
             ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
-            ->select('emps.id as ids', 'emps.full_name as full_name', 'designations.desig_name as desig_name','v_emp_info.company as emp_cmp_name');
-
+            ->select('emps.id as ids', 'emps.full_name as full_name', 'designations.desig_name as desig_name', 'v_emp_info.company as emp_cmp_name');
 
         if ($request->company_type == 'BU') {
             $data = $data->where('emps.company_type', $request->company_type)->where('emps.company_id', $request->com_id)->get();
@@ -664,9 +663,26 @@ class pimController extends Controller
         return view('PIM.profile_view', compact('user_info', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health'));
     }
 
+    public function languageStoreByUser(Request $request)
+    {
+        $rowId = $request->emp_mid;
+
+        emp_language::create($request->all());
+        $emp = Emp::where('id', $rowId)->first();
+
+        $page = View('profile.ajax.lang_file', [
+            'emp' => $emp,
+        ])->render();
+
+        if ($request->ajax()) {
+
+            return response()->json(['messege' => 'Successfully Saved.', 'types' => 's','page' => $page,]);
+        }
+
+    }
+
     public function emp_profile_data_store(Request $request)
     {
-
 
         $emp = Emp::where('id', $request->this_emp_id)->first();
 
@@ -694,12 +710,12 @@ class pimController extends Controller
 
         $emp_cont = $emp->contact_info;
 
-        if($emp_cont){
+        if ($emp_cont) {
             $emp_cont->personal_mobile = $request->personal_mobile ? $request->personal_mobile : $emp_cont->personal_mobile;
-            $emp_cont->home_phone =  $request->home_phone ?? $emp_cont->home_phone;
-            $emp_cont->personal_email =  $request->personal_email ?? $emp_cont->personal_email;
-            $emp_cont->linkedin =  $request->linkedin ?? $emp_cont->linkedin;
-            $emp_cont->facebook =  $request->facebook ?? $emp_cont->facebook;
+            $emp_cont->home_phone = $request->home_phone ?? $emp_cont->home_phone;
+            $emp_cont->personal_email = $request->personal_email ?? $emp_cont->personal_email;
+            $emp_cont->linkedin = $request->linkedin ?? $emp_cont->linkedin;
+            $emp_cont->facebook = $request->facebook ?? $emp_cont->facebook;
 
             $emp_cont->emergency_name = $request->emergency_name ?? $emp_cont->emergency_name;
             $emp_cont->emergency_relation = $request->emergency_relation ?? $emp_cont->emergency_relation;
@@ -708,7 +724,7 @@ class pimController extends Controller
             $emp_cont->emergency_email = $request->emergency_email ?? $emp_cont->emergency_email;
 
             $emp_cont->save();
-        }else{
+        } else {
             $emp_cont = new emp_contact;
             $emp_cont->emp_mid = $request->this_emp_id;
             $emp_cont->personal_mobile = $request->personal_mobile;
@@ -716,8 +732,8 @@ class pimController extends Controller
             $emp_cont->home_phone = $request->home_phone;
             $emp_cont->personal_email = $request->personal_email;
 
-            $emp_cont->linkedin =  $request->linkedin;
-            $emp_cont->facebook =  $request->facebook;
+            $emp_cont->linkedin = $request->linkedin;
+            $emp_cont->facebook = $request->facebook;
 
             $emp_cont->emergency_name = $request->emergency_name;
             $emp_cont->emergency_relation = $request->emergency_relation;
@@ -728,44 +744,41 @@ class pimController extends Controller
             $emp_cont->save();
         }
 
-        $lang = emp_language::where('emp_mid',$request->this_emp_id)->first();
-        if($request->language_id)
-        {
-            $lang = emp_language::where('id',$request->language_id)->where('emp_mid',$request->this_emp_id)->first();
-
+        $lang = emp_language::where('emp_mid', $request->this_emp_id)->first();
+        if ($request->language_id) {
+            $lang = emp_language::where('id', $request->language_id)->where('emp_mid', $request->this_emp_id)->first();
 
             $lang->language_name = $request->language_name;
             $lang->proficiency = $request->language_proficiency;
             $lang->save();
         }
 
-
         $emp->save();
 
         return response()->json([
             'mes' => 'Update Success.', 'types' => 's',
-            'dob'=>date_format(date_create($emp->dob), "d-M-Y"),
-            'religion'=>$emp->religion,
-            'marital_status'=>$emp->marital_status,
+            'dob' => date_format(date_create($emp->dob), "d-M-Y"),
+            'religion' => $emp->religion,
+            'marital_status' => $emp->marital_status,
             'blood_group' => $emp->blood_group,
             'tin_no' => $emp->tin,
-            'passport_no'=>$emp->passrort_no,
-            'present_address'=>$emp->present_address,
-            'passport_expiry'=>date_format(date_create($emp->passport_expiry), "d-M-Y"),
-            'personal_mobile'=>$emp_cont->personal_mobile,
-            'home_phone'=>$emp_cont->home_phone,
-            'personal_email'=>$emp_cont->personal_email,
+            'passport_no' => $emp->passrort_no,
+            'present_address' => $emp->present_address,
+            'passport_expiry' => date_format(date_create($emp->passport_expiry), "d-M-Y"),
+            'personal_mobile' => $emp_cont->personal_mobile,
+            'home_phone' => $emp_cont->home_phone,
+            'personal_email' => $emp_cont->personal_email,
 
-            'linkedin'=>$emp_cont->linkedin,
-            'facebook'=>$emp_cont->facebook,
+            'linkedin' => $emp_cont->linkedin,
+            'facebook' => $emp_cont->facebook,
 
-            'emergency_name'=>$emp_cont->emergency_name,
-            'emergency_relation'=>$emp_cont->emergency_relation,
-            'emergency_mobile'=>$emp_cont->emergency_mobile,
-            'emergency_email'=>$emp_cont->emergency_email,
-            'emergency_phone'=>$emp_cont->emergency_phone,
-            'language_name'=>$lang->language_name,
-            'language_proficiency'=>$lang->proficiency,
+            'emergency_name' => $emp_cont->emergency_name,
+            'emergency_relation' => $emp_cont->emergency_relation,
+            'emergency_mobile' => $emp_cont->emergency_mobile,
+            'emergency_email' => $emp_cont->emergency_email,
+            'emergency_phone' => $emp_cont->emergency_phone,
+            'language_name' => $lang->language_name,
+            'language_proficiency' => $lang->proficiency,
         ]);
 
     }
