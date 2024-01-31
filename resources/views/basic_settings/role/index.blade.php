@@ -45,11 +45,11 @@
 
                         <div class="g-col-12 mt-10">
                             <label for="name_en"> Enter Role Name</label>
-                            <input type="text" form="myform" onkeyup="this.value = initCap(this.value);"
+                            <input type="text" form="myform"
                                 class="form-control flex-1 text-center mt-1" name="name_en" id="name_en"
                                 placeholder="Enter Role name" value="{{ old('name_en') }}">
 
-                            <input type="text" hidden form="myform" onkeyup="this.value = initCap(this.value);"
+                            <input type="text" hidden form="myform"
                                 class="form-control flex-1 text-center" name="id" id="id" placeholder="id"
                                 value="{{ old('id') }}">
                         </div>
