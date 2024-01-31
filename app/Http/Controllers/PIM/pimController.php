@@ -681,6 +681,11 @@ class pimController extends Controller
 
     }
 
+    public function uploadUserImage(Request $request)
+    {
+        dd($request->all());
+    }
+
     public function emp_profile_data_store(Request $request)
     {
 
