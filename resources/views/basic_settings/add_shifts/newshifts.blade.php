@@ -49,7 +49,7 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="Shift_name">Shift Name <span style="color: red">*</span></label>
-                                    <input type="text" form="myform" onkeyup="this.value = initCap(this.value);"
+                                    <input type="text" form="myform"
                                         class="form-control" name="Shift_name" id="Shift_name"
                                         placeholder="Day Shift/Night Shift" value="{{ old('Shift_name') }}">
                                     <input type="text" form="myform" id="id" name="id" value="0"
