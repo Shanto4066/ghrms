@@ -38,7 +38,7 @@
                     <div class="mt-3 fw-medium">
                         <label for="brand_name">Brand Name</label>
                         <input id="brand_name" name="brand_name" type="text" value="{{ old('brand_name') }}"
-                            onkeyup="this.value = initCap(this.value);" class="form-control"
+                             class="form-control"
                             placeholder="Enter Brand Name">
                             <input type="text" id="sbu_id" name="sbu_id" hidden value="{{ $sbuId }}" >
                     </div>

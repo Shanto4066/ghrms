@@ -38,7 +38,7 @@
                     </div>
                     <input type="hidden" name="language_id" id="language_id" value="">
                     <div class="g-col-12 mt-10">
-                        <label for="name_en">Language</label>
+                        <label for="name_en">Proficiency</label>
                         <select class="custom-select w-100 form-control " id="language_proficiency"
                             form="form_language" name="proficiency">
                             <option value="" selected>Choose...</option>

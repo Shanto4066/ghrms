@@ -33,8 +33,7 @@
                 <div class="col-lg-3 col-md-6">
                     <div class="mt-3 fw-medium">
                         <label for="sbu_name">Company Name</label>
-                        <input id="sbu_name" name="sbu_name" type="text" value="{{ old('sbu_name') ?? $company_sbu_levels->sbu_name}}"
-                            onkeyup="this.value = initCap(this.value);" class="form-control"
+                        <input id="sbu_name" name="sbu_name" type="text" value="{{ old('sbu_name') ?? $company_sbu_levels->sbu_name}}"  class="form-control"
                             placeholder="Enter Company Name">
                             <input type="text" id="sbuID" name="sbuID" value="{{ old('id') ?? $company_sbu_levels->id}}" hidden>
                     </div>
