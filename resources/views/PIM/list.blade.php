@@ -386,8 +386,8 @@
 
                         var html = '';
                         html += '<div class="d-flex justify-content-center align-items-center">';
-                        html += '<div><a href="/pimindexNew/' + row.idd +'" class="btn btn-sm btn-primary hvr-grow m-1" ><i class="fa fa-edit"></i></a></div>';
-                        html += '<div><a href="/pim-profile-view/' + row.idd +'" class="btn btn-sm btn-warning hvr-grow m-1" ><i class="fa fa-user text-white"></i></a></div>';
+                        html += '<div><a href="/pimindexNew/' + row.id +'" class="btn btn-sm btn-primary hvr-grow m-1" ><i class="fa fa-edit"></i></a></div>';
+                        html += '<div><a href="/pim-profile-view/' + row.id +'" class="btn btn-sm btn-warning hvr-grow m-1" ><i class="fa fa-user text-white"></i></a></div>';
                         html += '<div><a href="#" class="btn btn-sm btn-info hvr-grow m-1" ><i class="fa fa-flag text-white"></i></a></div>';
                         html += '</div>';
                         return html;
