@@ -384,12 +384,11 @@
                     width: '20%',
                     title:'Actions',
                     render: function(data, type, row) {
-                        var eUrl=route('pimindexNew',row.id);
-                        var pUrl=route('pimProfileView',row.id);
+                        var idd = "'" + row.id + "'";
                         var html = '';
                         html += '<div class="d-flex justify-content-center align-items-center">';
-                        html += '<div><a href="' + eUrl +'" class="btn btn-sm btn-primary hvr-grow m-1" ><i class="fa fa-edit"></i></a></div>';
-                        html += '<div><a href="' + pUrl +'" class="btn btn-sm btn-warning hvr-grow m-1" ><i class="fa fa-user text-white"></i></a></div>';
+                        html += '<div><button class="btn btn-sm btn-primary hvr-grow m-1" onclick="CallEdit('+idd+',1)" ><i class="fa fa-edit"></i></button></div>';
+                        html += '<div><button class="btn btn-sm btn-warning hvr-grow m-1" onclick="CallEdit('+idd+',2)" ><i class="fa fa-user text-white"></i></button></div>';
                         html += '<div><a href="#" class="btn btn-sm btn-info hvr-grow m-1" ><i class="fa fa-flag text-white"></i></a></div>';
                         html += '</div>';
                         return html;
@@ -575,5 +574,16 @@
                 }
             });
         }
+
+        function CallEdit(eid,ty) {
+            aTable.state.save(true);
+            if (ty==1) {
+                window.location.href =route('pimindexNew',eid);
+            } else {
+                window.location.href =route('pimProfileView',eid);
+            }
+            
+        }
+
     </script>
 @endsection
