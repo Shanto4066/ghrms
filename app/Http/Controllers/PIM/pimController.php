@@ -666,7 +666,7 @@ class pimController extends Controller
 
     public function emp_profile_data_store(Request $request)
     {
-        // dd($request->marital_status);
+
         $emp = Emp::where('id', $request->this_emp_id)->first();
 
         //date of birth save;
@@ -700,6 +700,12 @@ class pimController extends Controller
             $emp_cont->linkedin =  $request->linkedin ?? $emp_cont->linkedin;
             $emp_cont->facebook =  $request->facebook ?? $emp_cont->facebook;
 
+            $emp_cont->emergency_name = $request->emergency_name ?? $emp_cont->emergency_name;
+            $emp_cont->emergency_relation = $request->emergency_relation ?? $emp_cont->emergency_relation;
+            $emp_cont->emergency_mobile = $request->emergency_mobile ?? $emp_cont->emergency_mobile;
+            $emp_cont->emergency_phone = $request->emergency_phone ?? $emp_cont->emergency_phone;
+            $emp_cont->emergency_email = $request->emergency_email ?? $emp_cont->emergency_email;
+
             $emp_cont->save();
         }else{
             $emp_cont = new emp_contact;
@@ -711,6 +717,12 @@ class pimController extends Controller
 
             $emp_cont->linkedin =  $request->linkedin;
             $emp_cont->facebook =  $request->facebook;
+
+            $emp_cont->emergency_name = $request->emergency_name;
+            $emp_cont->emergency_relation = $request->emergency_relation;
+            $emp_cont->emergency_mobile = $request->emergency_mobile;
+            $emp_cont->emergency_phone = $request->emergency_phone;
+            $emp_cont->emergency_email = $request->emergency_email;
 
             $emp_cont->save();
         }
@@ -734,6 +746,12 @@ class pimController extends Controller
 
             'linkedin'=>$emp_cont->linkedin,
             'facebook'=>$emp_cont->facebook,
+
+            'emergency_name'=>$emp_cont->emergency_name,
+            'emergency_relation'=>$emp_cont->emergency_relation,
+            'emergency_mobile'=>$emp_cont->emergency_mobile,
+            'emergency_email'=>$emp_cont->emergency_email,
+            'emergency_phone'=>$emp_cont->emergency_phone
         ]);
 
     }

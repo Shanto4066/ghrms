@@ -773,37 +773,46 @@
                                                 <hr>
                                                 <h4> <span class="card-body-text">
                                                         <i class="fa fa-user"></i>
-                                                        {{ $emp->contact_info->emergency_name ?? 'N/A' }}
+                                                        <span class="emergency_name">
+
+                                                            {{ $emp->contact_info->emergency_name ?? 'N/A' }}
+                                                        </span>
                                                     </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text">
                                                         <i
-                                                            class="fa fa-link"></i>{{ $emp->contact_info->emergency_relation ?? 'N/A' }}
+                                                            class="fa fa-link"></i>
+                                                            <span class="emergency_relation">
+                                                                {{ $emp->contact_info->emergency_relation ?? 'N/A' }}
+                                                            </span>
                                                     </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text">
                                                         <i class="fa fa-mobile-alt"></i>
-                                                        {{ $emp->contact_info->emergency_mobile ?? 'N/A' }}
+                                                       <span class="emergency_mobile"> {{ $emp->contact_info->emergency_mobile ?? 'N/A' }}</span>
                                                     </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text">
                                                         <i class="fa fa-phone"></i>
-                                                        {{ $emp->contact_info->emergency_phone ?? 'N/A' }}
+                                                        <span class="emergency_phone">{{ $emp->contact_info->emergency_phone ?? 'N/A' }}</span>
                                                     </span>
                                                 </h4>
                                                 <h4> <span class="card-body-text">
                                                         <i class="fa fa-envelope"></i>
-                                                        {{ $emp->contact_info->emergency_email ?? 'N/A' }}
+                                                        <span class="emergency_email">{{ $emp->contact_info->emergency_email ?? 'N/A' }}</span>
                                                     </span>
                                                 </h4>
                                             </div>
                                             <div class="col-md-1">
-                                                <div style="margin-top: 50px;"
+                                                <button onclick="emergency_contact_edit();" style="margin-top: 50px;"
                                                     class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </div>
+                                                </button>
 
                                             </div>
+
+                                            @include('profile.modal.emergencyContactModal')
+
                                         </div>
                                     </div>
                                 </div>
@@ -1225,6 +1234,11 @@
 
         }
 
+        function emergency_contact_edit(){
+            $("#emergency_contact_modal").modal('show');
+
+        }
+
         // data save
 
 
@@ -1246,6 +1260,13 @@
 
             var linkedin = $('#linkedin').val();
             var facebook = $('#facebook').val();
+
+
+            var emergency_name = $('#emergency_name').val();
+            var emergency_relation = $('#emergency_relation').val();
+            var emergency_mobile = $('#emergency_mobile').val();
+            var emergency_phone = $('#emergency_phone').val();
+            var emergency_email = $('#emergency_email').val();
 
             // alert(dob);
             $.ajax({
@@ -1288,7 +1309,12 @@
                     'home_phone': home_phone,
                     'personal_email': personal_email,
                     'linkedin':linkedin,
-                    'facebook':facebook
+                    'facebook':facebook,
+                    'emergency_name': emergency_name,
+                    'emergency_relation': emergency_relation,
+                    'emergency_mobile': emergency_mobile,
+                    'emergency_phone': emergency_phone,
+                    'emergency_email': emergency_email
 
                 },
                 success: function(res) {
@@ -1305,6 +1331,7 @@
                         $('#present_address_modal').modal('hide');
                         $('#personal_contact_modal').modal('hide');
                         $('#social_media_modal').modal('hide');
+                        $('#emergency_contact_modal').modal('hide');
 
                         document.getElementById('myform').reset();
 
@@ -1320,6 +1347,12 @@
                         $('#home_phone').val(res.home_phone);
                         $('#personal_email').val(res.personal_email);
 
+                        $('#emergency_name').val(res.emergency_name);
+                        $('#emergency_relation').val(res.emergency_relation);
+                        $('#emergency_mobile').val(res.emergency_mobile);
+                        $('#emergency_email').val(res.emergency_email);
+                        $('#emergency_phone').val(res.emergency_phone);
+
                         $('.date-of-birth').html(res.dob);
                         $('.religion').html(res.religion);
                         $('.marital_status').html(res.marital_status);
@@ -1334,6 +1367,12 @@
                         $('.personal_email').html(res.personal_email);
                         $('.linkedin').html(res.linkedin);
                         $('.facebook').html(res.facebook);
+
+                        $('.emergency_name').html(res.emergency_name);
+                        $('.emergency_relation').html(res.emergency_relation);
+                        $('.emergency_mobile').html(res.emergency_mobile);
+                        $('.emergency_email').html(res.emergency_email);
+                        $('.emergency_phone').html(res.emergency_phone);
                         message(res.mes, '#29912b', 'white', 'error', 'Success');
                     }
                 }
