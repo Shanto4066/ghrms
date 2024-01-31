@@ -1222,7 +1222,6 @@
         }
         // data save
 
-
         function FromsCheck() {
             var this_emp_id = $('#this_emp_id').val();
             var dob = $('#date_of_birth').val();
