@@ -39,7 +39,7 @@ class AttendanceController extends Controller
             $date = \Carbon\Carbon::today()->subDays(30);
 
             $isAdmin = Auth::user()->role_id;
-            if (($isAdmin == 1) or ($isAdmin == 6)) {
+            if (($isAdmin == 1)) {
 
                 // $data = DB::table('t_att_status_log')
                 $data = t_att_status_log::join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
