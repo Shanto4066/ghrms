@@ -22,71 +22,39 @@
 
 @section('subcontent')
     <!-- BEGIN: Profile Info -->
-    <div class="intro-y box px-5 mt-5">
-        @php
-            $emp = $me->emp_detail;
-        @endphp
+    <div class="intro-y box px-5 pt-5 mt-5">
         <div class="d-flex flex-column flex-lg-row border-bottom border-gray-200 dark-border-dark-5 pb-5 mx-n5">
             <div class="d-flex flex-1 px-5 align-items-center justify-content-center justify-content-lg-start">
-                <form id="myImageform">
-                    <div id="imageModel" class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
-                        aria-hidden="true">
-                        <div class="modal-dialog">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="exampleModalLabel">Select Face by drag and zoom</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                        aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <div class="d-block justify-content-center align-items-center m-2">
-                                        <div class="w-100 h-100 p-2" id="image_demo">
-                                        </div>
-                                    </div>
-                                </div>
-                                <input type="hidden" name="img_emp_id" form="myImageform" id="img_emp_id"
-                                    value="{{ $emp->id }}">
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                    <button type="button" onclick="imageCheck();" form="myImageform"
-                                        class="btn btn-primary crop_image">Crop</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </form>
+                @php
+                    $emp = $me->emp_detail;
+                @endphp
                 <div class="w-20 h-20 w-sm-24 h-sm-24 flex-none w-lg-32 h-lg-32 image-fit position-relative">
-
-                    <input type="file" id="upload" accept=".png,.jpg,.jpeg,.gif,.tif" class="form-control"
-                        name="proimage" onchange="readURL(this);" style="visibility: hidden; width: 1px; height: 1px" />
-                    <a href="" onclick="document.getElementById('upload').click(); return false">
-                        <div class="w-32 h-32 flex-none image-fit position-relative">
-                            <img alt="Rubick" id="blah"
-                                onerror="this.src={{ asset('resources/images/appimages/camera.png') }}"
-                                class="rounded-circle border border-info p-1"
-                                @isset($emp)
-
-                                        @if ($emp->image_path)
-
-                                            src="{{ asset('/public/' . $emp->image_path) }}"
-                                            @else
-                                            src='{{ asset('/resources/images/appimages/camera.png') }}'
-
-                                        @endif
-                                    @else
-                                    src='{{ asset('/resources/images/appimages/camera.png') }}'
-
-                                    @endisset>
-                        </div>
-                    </a>
-                    <h2 class="fw-medium fs-base me-auto mt-3 text-white" id="imageSize">
+                    <img alt="Rubick" class="rounded-circle"
                         @isset($emp)
-                            {{ ucfirst($emp->full_name) }}
-                        @endisset
-                    </h2>
 
+                            @if ($emp->image_path)
+
+                                src="{{ asset('/public/' . $emp->image_path) }}"
+                                @else
+                                @if ($emp->gender == 'MALE')
+
+                                src='{{ asset('resources/images/appimages/man.png') }}'
+                            @elseif($emp->gender == 'FEMALE')
+                                src='{{ asset('resources/images/appimages/female.svg') }}'
+                            @endif
+
+                            @endif
+                        @else
+                            @if ($emp->gender == 'MALE')
+
+                                src='{{ asset('resources/images/appimages/man.png') }}'
+                            @elseif($emp->gender == 'FEMALE')
+                                src='{{ asset('resources/images/appimages/female.svg') }}'
+                            @endif
+
+                        @endisset>
                 </div>
-                <div class="ms-5 pt-4">
+                <div class="ms-5">
                     <div class="w-24 w-sm-40 truncate white-space-sm-wrap fw-medium fs-lg">{{ Auth::user()->name }}</div>
                     <div class="text-gray-900">{{ $emp->designation->desig_name ?? '' }}</div>
                     <div class="text-gray-900">{{ $emp->department->depart_name ?? '' }}</div>
@@ -111,7 +79,7 @@
                 </div>
             </div>
             <div
-                class="mt-5 mt-lg-0 flex-1 dark-text-gray-300 px-5 border-start border-end border-gray-200 dark-border-dark-5 border-top border-top-lg-0 pt-5 pt-lg-2">
+                class="mt-6 mt-lg-0 flex-1 dark-text-gray-300 px-5 border-start border-end border-gray-200 dark-border-dark-5 border-top border-top-lg-0 pt-5 pt-lg-0">
                 <div class="fw-medium text-center text-lg-start mt-lg-3">Contact Details</div>
                 <div class="d-flex flex-column justify-content-center align-items-center align-items-lg-start mt-4">
                     <div class="truncate white-space-sm-wrap d-flex align-items-center">
@@ -130,7 +98,21 @@
                     </div>
                 </div>
             </div>
-
+            {{-- <div
+                class="mt-6 mt-lg-0 flex-1 d-flex align-items-center justify-content-center px-5 border-top border-lg-0 border-gray-200 dark-border-dark-5 pt-5 pt-lg-0">
+                <div class="text-center rounded-2 w-20 py-3">
+                    <div class="fw-medium text-theme-1 dark-text-theme-10 fs-xl">201</div>
+                    <div class="text-gray-600">Orders</div>
+                </div>
+                <div class="text-center rounded-2 w-20 py-3">
+                    <div class="fw-medium text-theme-1 dark-text-theme-10 fs-xl">1k</div>
+                    <div class="text-gray-600">Purchases</div>
+                </div>
+                <div class="text-center rounded-2 w-20 py-3">
+                    <div class="fw-medium text-theme-1 dark-text-theme-10 fs-xl">492</div>
+                    <div class="text-gray-600">Reviews</div>
+                </div>
+            </div> --}}
         </div>
         <ul class="nav nav-link-tabs flex-column flex-sm-row justify-content-center justify-content-lg-start"
             role="tablist">
@@ -141,8 +123,7 @@
             </li>
             <li id="service-tab" class="nav-item" role="presentation">
                 <a href="javascript:;" onclick="showdivSevice();" class="nav-link px-0 me-sm-8" data-bs-toggle="pill"
-                    data-bs-target="#service" role="tab" aria-controls="service-tab"
-                    aria-selected="false">Services</a>
+                    data-bs-target="#service" role="tab" aria-controls="service-tab" aria-selected="false">Services</a>
             </li>
             <li id="contact-info-tab" class="nav-item" role="presentation">
                 <a href="javascript:;" onclick="showcontact_info()" class="nav-link px-0 me-sm-8" data-bs-toggle="pill"
@@ -960,8 +941,7 @@
                 <div class="card" style="border-color: #34328f; width:100%;">
                     <div class="card-body">
                         <div class="row mt-2">
-                            <a href="#" onclick="add_new_language_info();" class="w3-text-blue"><i
-                                    class="fa fa-plus"></i> Add Language</a>
+                            <a href="#" onclick="add_new_language_info();" class="w3-text-blue"><i class="fa fa-plus"></i> Add Language</a>
                             @include('profile.modal.language_add_modal')
                             <span class="ajax-employee-data-container">
 
@@ -1236,7 +1216,8 @@
             lan_id = id;
         }
 
-        function add_new_language_info() {
+        function add_new_language_info()
+        {
             $("#language_add_modal").modal('show');
         }
         // data save
@@ -1394,7 +1375,8 @@
         }
 
         //language save
-        function LangFromsCheck() {
+        function LangFromsCheck()
+        {
             var this_emp_id = $('#this_emp_id').val();
 
             var language_name = $("#language_name").val();
@@ -1427,152 +1409,12 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 data: {
-                    'emp_mid': this_emp_id,
+                    'emp_mid':this_emp_id,
                     'language_name': language_name,
-                    'proficiency': language_proficiency
+                    'proficiency': language_proficiency,
+                    'type':'added_by_user'
 
                 },
-                success: function(res) {
-                    if (res.types == 'e') {
-                        message(res.messege, '#FF0000', 'white', 'error', 'error');
-
-                    } else {
-
-                        $('#language_add_modal').modal('hide');
-
-                        document.getElementById('mylanaddform').reset();
-                        $(".ajax-employee-data-container").empty().append(res.page);
-
-                        message(res.messege, '#29912b', 'white', 'error', 'Success');
-                    }
-                }
-            });
-        }
-
-        var cropImage;
-
-        // pro img
-        function readURL(input) {
-
-            $('#imageModel').modal('show');
-            var sizeBoundary = window.innerWidth > 512 ? 512 : 256;
-            var sizeViewPort = 256;
-
-            var reader = new FileReader();
-            reader.onload = function(event) {
-                image_crop.croppie('bind', {
-                    url: event.target.result
-                }).then(function() {
-                    // console.log('jQuery bind complete');
-                    var img = new Image();
-                    img.src = reader.result;
-
-                    var minXY = img.height < img.width ? img.height : img.width;
-
-                    var aux = minXY <= sizeViewPort ? sizeViewPort * 2 : minXY;
-
-                    var min = minXY <= sizeViewPort ? 0 : sizeViewPort / aux;
-                    var max = minXY <= sizeViewPort ? 0 : aux / sizeViewPort;
-
-
-
-                    var scale = minXY <= sizeViewPort ? sizeViewPort / minXY : 1;
-                    var x = minXY <= sizeViewPort ? sizeViewPort - (img.width * scale / 2) : (sizeViewPort - ((
-                        img.width * scale) / (sizeBoundary / sizeViewPort))) / 2;
-                    var y = minXY <= sizeViewPort ? sizeViewPort - (img.height * scale / 2) : (sizeViewPort - ((
-                        img.height * scale) / (sizeBoundary / sizeViewPort))) / 2;
-
-                    var originX = minXY <= sizeViewPort ? 0 : img.width * scale / 2;
-                    var originY = minXY <= sizeViewPort ? 0 : img.height * scale / 2;
-
-                    $('.cr-image').css("opacity", "1");
-                    $('.cr-image').css("transform", "translate3d(" + x + "px, " + y + "px, 0px) scale(" +
-                        scale + ")");
-                    $('.cr-image').css("transform-origin", "" + originX + "px " + originY + "px 0px");
-                    $('.cr-slider').attr({
-                        'min': min,
-                        'max': max,
-                        'aria-valuenow': scale
-                    });
-                });
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-
-        image_crop = $('#image_demo').croppie({
-            enableExif: false,
-            viewport: {
-                width: 260,
-                height: 260,
-                type: 'square'
-            },
-            boundary: {
-                width: 400,
-                height: 450
-            }
-        });
-
-
-        $('.crop_image').click(function(event) {
-            image_crop.croppie('result', {
-                type: 'blob',
-                size: 'viewport',
-                format: 'png'
-            }).then(function(response) {
-
-                var blobData = response;
-                var url = window.URL || window.webkitURL;
-                var src = url.createObjectURL(response);
-
-                $('#blah').attr("src", src);
-
-                $('#imageModel').modal('hide');
-                cropImage = response;
-            });
-
-
-        });
-
-
-        // save image
-        function imageCheck() {
-
-
-            var allInputs = $("#myImageform").serialize();
-            var formData = new FormData(myImageform);
-            // alert()
-            formData.append('CropImage', cropImage);
-
-
-            $.ajax({
-                beforeSend: function() {
-                    $('#llogo').show();
-                },
-                error: function(res) {
-                    $('#llogo').hide();
-                    const ErrowArray = res.responseJSON['message'];
-                    const EE = res.responseJSON['exception'];
-                    const msgs = ErrowArray.split(':');
-                    if (EE == 'ErrorException') {
-
-                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
-                    } else {
-                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
-                    }
-                },
-                complete: function() {
-                    $('#llogo').hide();
-                },
-                type: 'POST',
-                url: "{{ route('uploadUserImage') }}",
-                cache: false,
-                contentType: false,
-                processData: false,
-
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-
                 success: function(res) {
                     if (res.types == 'e') {
                         message(res.messege, '#FF0000', 'white', 'error', 'error');
