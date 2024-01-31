@@ -667,6 +667,7 @@ class pimController extends Controller
     public function emp_profile_data_store(Request $request)
     {
 
+
         $emp = Emp::where('id', $request->this_emp_id)->first();
 
         //date of birth save;
@@ -727,6 +728,17 @@ class pimController extends Controller
             $emp_cont->save();
         }
 
+        $lang = emp_language::where('emp_mid',$request->this_emp_id)->first();
+        if($request->language_id)
+        {
+            $lang = emp_language::where('id',$request->language_id)->where('emp_mid',$request->this_emp_id)->first();
+
+
+            $lang->language_name = $request->language_name;
+            $lang->proficiency = $request->language_proficiency;
+            $lang->save();
+        }
+
 
         $emp->save();
 
@@ -751,7 +763,9 @@ class pimController extends Controller
             'emergency_relation'=>$emp_cont->emergency_relation,
             'emergency_mobile'=>$emp_cont->emergency_mobile,
             'emergency_email'=>$emp_cont->emergency_email,
-            'emergency_phone'=>$emp_cont->emergency_phone
+            'emergency_phone'=>$emp_cont->emergency_phone,
+            'language_name'=>$lang->language_name,
+            'language_proficiency'=>$lang->proficiency,
         ]);
 
     }

@@ -953,22 +953,30 @@
                                                 </div>
                                                 <div class="col-md-10 text-start p-0 py-1">
                                                     <h4> <span class="card-body-text">
+                                                        <span class="language_name{{ $lang->id }}">
+
+
                                                             {{ $lang->language_name }}
+                                                        </span>
 
                                                         </span>
                                                     </h4>
                                                     <h4 class="mt-2">
+                                                        <span class="language_proficiency{{ $lang->id }}">
 
-                                                        {{ $lang->proficiency }}
+                                                            {{ $lang->proficiency }}
+                                                        </span>
                                                     </h4>
                                                 </div>
                                                 <div class="col-md-1">
-                                                    <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                    <button onclick="language_edit({{ $lang->id }});" class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
                                                         style="margin-top:5px;">
                                                         <i class="fa fa-pencil" class="card-body-text"></i>
-                                                    </div>
+                                                    </button>
 
                                                 </div>
+                                                @include('profile.modal.languageModal')
+
                                             </div>
                                         </div>
                                     </div>
@@ -1019,7 +1027,7 @@
             $(this).val(picker.startDate.format('DD-MMM-Y'));
         });
 
-
+        var lan_id = '';
 
         $(document).ready(function() {
             $('#editForm').submit(function(e) {
@@ -1048,6 +1056,7 @@
             $("#blood_group").select2({
                 dropdownParent: $("#blood_group_modal")
             });
+
 
         });
 
@@ -1239,6 +1248,11 @@
 
         }
 
+        function language_edit(id){
+            $("#language_edit_modal"+id).modal('show');
+            lan_id = id;
+        }
+
         // data save
 
 
@@ -1267,6 +1281,13 @@
             var emergency_mobile = $('#emergency_mobile').val();
             var emergency_phone = $('#emergency_phone').val();
             var emergency_email = $('#emergency_email').val();
+
+
+            var language_id = $('#language_id'+lan_id).val();
+            var language_name = $("#language_name"+language_id).val();
+
+
+            var language_proficiency = $('#language_proficiency'+language_id).val();
 
             // alert(dob);
             $.ajax({
@@ -1314,7 +1335,11 @@
                     'emergency_relation': emergency_relation,
                     'emergency_mobile': emergency_mobile,
                     'emergency_phone': emergency_phone,
-                    'emergency_email': emergency_email
+                    'emergency_email': emergency_email,
+
+                    'language_name':language_name,
+                    'language_proficiency':language_proficiency,
+                    'language_id':language_id,
 
                 },
                 success: function(res) {
@@ -1332,6 +1357,7 @@
                         $('#personal_contact_modal').modal('hide');
                         $('#social_media_modal').modal('hide');
                         $('#emergency_contact_modal').modal('hide');
+                        $('#language_edit_modal'+language_id).modal('hide');
 
                         document.getElementById('myform').reset();
 
@@ -1353,6 +1379,9 @@
                         $('#emergency_email').val(res.emergency_email);
                         $('#emergency_phone').val(res.emergency_phone);
 
+                        $('#language_name'+language_id).val(res.language_name);
+                        $('#language_proficiency'+language_id).val(res.language_proficiency);
+
                         $('.date-of-birth').html(res.dob);
                         $('.religion').html(res.religion);
                         $('.marital_status').html(res.marital_status);
@@ -1373,6 +1402,9 @@
                         $('.emergency_mobile').html(res.emergency_mobile);
                         $('.emergency_email').html(res.emergency_email);
                         $('.emergency_phone').html(res.emergency_phone);
+
+                        $('.language_name'+language_id).html(res.language_name);
+                        $('.language_proficiency'+language_id).html(res.language_proficiency);
                         message(res.mes, '#29912b', 'white', 'error', 'Success');
                     }
                 }
