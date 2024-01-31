@@ -71,7 +71,7 @@ class RoleController extends Controller
 
                 $data = DB::table('roles')
                 ->join('users','roles.created_by','=','users.id')
-                ->where('id','<>',1)
+                ->where('roles.id','<>',1)
                 ->select('roles.*','users.name as createdBy');
             }
 
