@@ -308,12 +308,6 @@
                         data: allInputs,
 
                         success: function(res) {
-                            // console.log(res);
-                            // if (res.types == 'e') {
-                            //     message(res.messege, '#FF0000', 'white', 'error', 'error');
-                            // } else {
-                            //     window.location.href = route('home');
-                            // }
                             window.location.href = route('home');
                         }
                     });
