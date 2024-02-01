@@ -48,10 +48,30 @@
         <h2 class="fs-lg fw-medium me-auto">Contact Directory</h2>
     </div>
 
+    <div class="intro-y box mb-2 px-5">
 
-    <!-- END: New Order Modal hvr-grow-->
+        <div class="row">
 
+            <div class="col-md-8 p-1">
+                <div class="row">
+                    <div class="col-md-6 m-1">
+                        {{-- <p class="titles">Department</p> --}}
+                        <input type="text" placeholder="Search By Anything" name="query" id="query" class="form-control">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+            </div>
+
+        </div>
+
+    </div>
     <div class="box p-5">
+
         <div class="card">
             <div class="card-body">
                 <div class="space-between">
@@ -69,18 +89,20 @@
 
 @section('script')
     <script>
+        var queries = '';
         window.onload = function() {
             setTimeout(function() {
-                employeeContactDetails();
+                employeeContactDetails(queries);
             }, 100);
         };
 
-        function employeeContactDetails() {
-            var this_emp_id = $('#this_emp_id').val();
+        $('#query').on('search keyup',function(){
+            queries = $(this).val();
+            employeeContactDetails(queries);
+        });
 
-            var language_name = $("#language_name").val();
+        function employeeContactDetails(queries) {
 
-            var language_proficiency = $('#language_proficiency').val();
 
             $.ajax({
                 beforeSend: function() {
@@ -108,10 +130,7 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 data: {
-                    'emp_mid': this_emp_id,
-                    'language_name': language_name,
-                    'proficiency': language_proficiency,
-                    'type': 'added_by_user'
+                    'queries': queries,
 
                 },
                 success: function(res) {
@@ -128,5 +147,8 @@
                 }
             });
         }
+
+
+
     </script>
 @endsection
