@@ -5,8 +5,16 @@
     <div class="col-md-4 mt-2 mt-md-3">
         <div class="card-contact">
             <div class="img-placeholder">
-                <img
-                    src="{{ asset('').'public/'.$emp_data->img_link }}">
+                @if ($emp_data->img_link)
+                <img src="{{ asset('').'public/'.$emp_data->img_link }}">
+
+                @else
+                    @if ($emp_data->gndr == 'MALE')
+                    {{ asset('resources/images/appimages/man.png') }}
+                    @else
+                    {{ asset('resources/images/appimages/female.svg') }}
+                    @endif
+                @endif
 
             </div>
             <div class="mobile-space">
