@@ -28,7 +28,8 @@
         .img-placeholder {
             position: relative;
             max-height: 100px;
-            overflow: hidden;
+            /* overflow: hidden; */
+            margin-top: 15px;
             border-radius: 5px;
             box-shadow: 1px 1px 16px -6px rgba(0, 0, 0, 0.75);
             -webkit-box-shadow: 1px 1px 16px -6px rgba(0, 0, 0, 0.75);
