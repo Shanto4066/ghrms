@@ -17,7 +17,7 @@
                     @endif
 
                     @if ($emp_data->office_extension)
-                        <p class="py-1"><i class="fa fa-phone"></i> {{ $emp_data->office_extension }}</p>
+                        <p class="py-1"><i class="fa-solid fa-blender-phone"></i> {{ $emp_data->office_extension }}</p>
                     @endif
                 </div>
                 <div class="mobile-space">
