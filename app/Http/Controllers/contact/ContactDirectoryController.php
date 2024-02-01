@@ -43,10 +43,11 @@ class ContactDirectoryController extends Controller
     public function getContactDirectory(Request $request)
     {
         $con_dire_emps = DB::table('v_emp_info')
-                ->join('emps', 'v_emp_info.id', '=', 'emps.id')
-                ->join('branches', 'branches.id', '=', 'emps.office_location')
                 ->where('v_emp_info.emp_status','Active')
-                ->selectRaw('v_emp_info.id as id,v_emp_info.emp_code as emp_code,v_emp_info.full_name as fullName,v_emp_info.desig_name as desig_name,v_emp_info.depart_name as depart_name,v_emp_info.company as company,v_emp_info.image_path as img_link,v_emp_info.office_email as office_email,v_emp_info.office_extension as office_extension,branches.branch_name as off_location,emps.gender as gndr')
+                ->join('emps', 'v_emp_info.id', '=', 'emps.id')
+                ->leftjoin('branches', 'branches.id', '=', 'emps.office_location')
+                ->leftjoin('emp_contacts', 'emp_contacts.emp_mid', '=', 'emps.id')
+                ->selectRaw('v_emp_info.id as id,v_emp_info.emp_code as emp_code,v_emp_info.full_name as fullName,v_emp_info.desig_name as desig_name,v_emp_info.depart_name as depart_name,v_emp_info.company as company,v_emp_info.image_path as img_link,v_emp_info.office_email as office_email,v_emp_info.office_extension as office_extension,branches.branch_name as off_location,emps.gender as gndr,v_emp_info.office_mobile as office_mobile,emp_contacts.office_phone as office_phone')
                 ->orderByDesc('id')
                 ->get();
 

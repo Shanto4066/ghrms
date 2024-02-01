@@ -8,7 +8,7 @@
         }
 
         .card-contact {
-            min-height: 192px;
+            min-height: 200px;
             border: 1px solid #eee;
             border-radius: 5px;
             padding: 20px;
@@ -32,10 +32,7 @@
                 position: absolute;
                 max-height: 100px;
                 margin-top: 10px;
-                border-radius: 5px;
-                box-shadow: 1px 1px 16px -6px rgba(0, 0, 0, 0.75);
-                -webkit-box-shadow: 1px 1px 16px -6px rgba(0, 0, 0, 0.75);
-                -moz-box-shadow: 1px 1px 16px -6px rgba(0, 0, 0, 0.75);
+
             }
 
             .mobile-space {
