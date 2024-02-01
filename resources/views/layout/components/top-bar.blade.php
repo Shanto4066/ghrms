@@ -7,6 +7,11 @@
     <!-- END: Breadcrumb -->
 
     <div class="-intro-x" style="margin-right: 10px;">
+        <a href="{{ route('contactDirectory.index') }}"  title="Contact Directory" class="cursor-pointer dark-bg-dark-2 border w3-green rounded-pill p-1 w-33 h-9 d-flex align-items-center justify-content-center">
+            <i class="fa fa-address-book m-2 "></i>
+        </a>
+    </div>
+    <div class="-intro-x" style="margin-right: 10px;">
         <div data-url="{{ route('dark-mode-switcher') }}"
             class="dark-mode-switcher cursor-pointer dark-bg-dark-2 border rounded-pill p-1 w-33 h-9 d-flex align-items-center justify-content-center">
             <i class="bi bi-brightness-high m-2"></i>

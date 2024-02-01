@@ -29,6 +29,7 @@ use App\Http\Controllers\Attendance\AttendanceDashboardController;
 use App\Http\Controllers\Attendance\TeamAttendanceController;
 use App\Http\Controllers\Attendance\LateAttendanceApplicationController;
 use App\Http\Controllers\Attendance\LateAttendanceApplicationApproveController;
+use App\Http\Controllers\contact\ContactDirectoryController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\role\RoleController;
 use App\Http\Controllers\role\PermissionController;
@@ -297,6 +298,9 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('/store-branch', [BranchController::class, 'store'])->name('store.branch');
     Route::get('/destroy-branch', [BranchController::class, 'destroy'])->name('destroy-branch');
 
+    // Contact Directory
+    Route::get('/contact-directory-list', [ContactDirectoryController::class, 'index'])->name('contactDirectory.index');
+    Route::get('/get-contact-directory-data', [ContactDirectoryController::class, 'getContactDirectory'])->name('get-contact-directory-data');
 });
 Route::middleware('auth')->group(function () {
     Route::get('logout1', [AuthController::class, 'logout'])->name('logout1');
