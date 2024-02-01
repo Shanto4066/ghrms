@@ -113,12 +113,12 @@
                     const ErrowArray = res.responseJSON['message'];
                     const EE = res.responseJSON['exception'];
                     const msgs = ErrowArray.split(':');
-                    if (EE == 'ErrorException') {
+                    // if (EE == 'ErrorException') {
 
-                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
-                    } else {
-                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
-                    }
+                    //     message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                    // } else {
+                    //     message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                    // }
                 },
                 complete: function() {
                     // $('#llogo').hide();
