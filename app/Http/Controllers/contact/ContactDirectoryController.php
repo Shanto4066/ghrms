@@ -1,0 +1,106 @@
+<?php
+
+namespace App\Http\Controllers\contact;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\emp\Emp;
+use Illuminate\Support\Facades\DB;
+
+class ContactDirectoryController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $con_dire_emps = [];
+        return view('contact_directory.index',compact('con_dire_emps'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+    public function getContactDirectory(Request $request)
+    {
+        $con_dire_emps = DB::table('v_emp_info')
+                ->join('emps', 'v_emp_info.id', '=', 'emps.id')
+                ->join('branches', 'branches.id', '=', 'emps.office_location')
+                ->selectRaw('v_emp_info.id as id,v_emp_info.emp_code as emp_code,v_emp_info.full_name as fullName,v_emp_info.desig_name as desig_name,v_emp_info.depart_name as depart_name,v_emp_info.company as company,v_emp_info.image_path as img_link,v_emp_info.office_email as office_email,v_emp_info.office_extension as office_extension,branches.branch_name as off_location')
+                ->orderByDesc('id')
+                ->get();
+
+        $page = View('contact_directory.ajax.boxcard', [
+            'con_dire_emps' => $con_dire_emps,
+        ])->render();
+
+        if ($request->ajax()) {
+
+            return response()->json(['types' => 's','page' => $page,]);
+        }
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}
