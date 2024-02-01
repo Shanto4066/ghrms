@@ -10,9 +10,11 @@
 
                 @else
                     @if ($emp_data->gndr == 'MALE')
-                    {{ asset('resources/images/appimages/man.png') }}
+                    <img src="{{ asset('resources/images/appimages/man.png') }}">
+
                     @else
-                    {{ asset('resources/images/appimages/female.svg') }}
+                    <img src="{{ asset('resources/images/appimages/female.svg') }}">
+
                     @endif
                 @endif
 
