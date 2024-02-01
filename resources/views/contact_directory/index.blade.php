@@ -99,7 +99,7 @@
                     }
                 },
                 complete: function() {
-                    $('#llogo').hide();
+                    // $('#llogo').hide();
                 },
                 type: 'get',
                 url: "{{ route('get-contact-directory-data') }}",
