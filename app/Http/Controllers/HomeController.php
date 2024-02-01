@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
@@ -13,6 +14,9 @@ class HomeController extends Controller
 
     public function index()
     {
+
+        $emp_mid = Auth::user()->emp_id;
+
         $topData = DB::select('select 
         (SELECT COUNT(id) ttl_emp from emps e) ttl_emp,
         (SELECT COUNT(id) yes_emp from emps e WHERE e.status ="Active") yes_emp,
@@ -27,7 +31,17 @@ class HomeController extends Controller
         $query_result=DB::select('select status,count(*) ctn FROM t_att_status_log tasl WHERE DATE(tasl.att_date)=DATE(NOW()) and status not in ("Processing..")  group by status');
         $pieRes=json_encode($query_result);
 
+        $pInfo=DB::select('select e.f_name,image_path,emp_designation(e.designation_id) desig,
+        CASE
+            WHEN time(now())>"04:59:00" and time(now())<"11:59:00" THEN "Good morning"
+            WHEN time(now())>"12:00:00" and time(now())<"16:59:00" THEN "Good afternoon"
+            ELSE "Good evening"
+        end as greetings,time_format(intime,"%h:%i") intime,time_format(outtime,"%h:%i") outtime, if (time_format(intime,"%h:%i")=time_format(outtime,"%h:%i"),"00:00",time_format(working_hour,"%h:%i")) working_hour
+        from emps e ,users u,t_att_status_log tasl  
+        where e.id =u.emp_id and u.emp_id =tasl.emp_mid and tasl.att_date="2024-01-29" and e.id =?',[$emp_mid]);
+        // $pInfo=json_encode($personal_info);
+
         // dd($pieRes);
-        return view('home.home',compact('topData','pieRes')); 
+        return view('home.home',compact('topData','pieRes','pInfo')); 
     }
 }

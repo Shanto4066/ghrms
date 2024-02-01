@@ -1,0 +1,64 @@
+@font-face {
+    font-family: 'Montserrat';
+    src: url("{{ asset('/fonts/montserrat/Montserrat-Regular.fft') }}");
+}
+@font-face {
+    font-family: 'RobofanFree';
+    src: url("{{ asset('/fonts/RobofanFree.otf') }}");
+}
+.counter{
+    color: #fff;
+    background: linear-gradient(#F3652F,#ED4D36);
+    font-family: Montserrat;
+    text-align: center;
+    width: 130px;
+    padding: 0 0 13px;
+    margin: 0 auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+}
+.counter .counter-value{
+    color: #F3652F;
+    background: rgba(255,255,255,0.9);
+    font-size: 30px;
+    padding: 5px 10px 7px;
+    margin: 0 0 10px;
+    border-radius: 10px 10px 0 0;
+    display: block;
+}
+.counter h3{
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.counter.purple{ background: linear-gradient(#87358A,#c471ed); }
+.counter.purple .counter-value{ color: #87358A; }
+
+.counter.pink{ background: linear-gradient(#E45490,#D2276A); }
+.counter.pink .counter-value{ color: #E45490; }
+
+.counter.blue{ background: linear-gradient(#408FCA,#404E9F); }
+.counter.blue .counter-value{ color: #408FCA; }
+
+.counter.green{ background: linear-gradient(#11998e,#07d455); }
+.counter.green .counter-value{ color: #11998e; }
+
+.counter.gray{ background: linear-gradient(#606c88,#3f4c6b); }
+.counter.gray .counter-value{ color: #606c88; }
+
+.counter.red{ background: linear-gradient(#FF416C,#FF4B2B); }
+.counter.red .counter-value{ color: #FF416C; }
+
+.counter.yellow{ background: linear-gradient(#FFE000,#e6b105); }
+.counter.yellow .counter-value{ color: #FFE000; }
+
+.counter.ba{ background: linear-gradient(#00C9FF,#267871); }
+.counter.ba .counter-value{ color: #00C9FF; }
+
+@media screen and (max-width:990px){
+    .counter{ margin-bottom: 40px; }
+}   
