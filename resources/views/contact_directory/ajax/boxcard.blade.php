@@ -12,13 +12,7 @@
                             <img src="{{ asset('resources/images/appimages/female.svg') }}">
                         @endif
                     @endif
-                    @if ($emp_data->office_phone)
-                        <p class="py-1"><i class="fa fa-phone"></i> {{ $emp_data->office_phone }}</p>
-                    @endif
 
-                    @if ($emp_data->office_extension)
-                        <p class="py-1"><i class="fa-solid fa-blender-phone"></i> {{ $emp_data->office_extension }}</p>
-                    @endif
                 </div>
                 <div class="mobile-space">
                     <h3><b><i>{{ $emp_data->fullName }}</i></b></h3>
@@ -37,6 +31,13 @@
                         <p class="py-1"><i class="fa fa-mobile"></i> <a
                                 href="">{{ $emp_data->office_mobile }}</a>
                         </p>
+                    @endif
+                    @if ($emp_data->office_phone)
+                        <p class="py-1"><i class="fa fa-phone"></i> {{ $emp_data->office_phone }}</p>
+                    @endif
+
+                    @if ($emp_data->office_extension)
+                        <p class="py-1"><i class="fa-solid fa-blender-phone"></i> {{ $emp_data->office_extension }}</p>
                     @endif
 
                 </div>

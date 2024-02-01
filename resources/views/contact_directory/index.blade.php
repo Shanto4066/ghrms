@@ -8,7 +8,7 @@
         }
 
         .card-contact {
-            min-height: 200px;
+            min-height: 240px;
             border: 1px solid #eee;
             border-radius: 5px;
             padding: 20px;
