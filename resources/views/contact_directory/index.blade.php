@@ -25,12 +25,12 @@
             transform: translateY(-15%);
         }
 
+        /* overflow: hidden; */
+        /* border-radius: 5px; */
         .img-placeholder {
             position: relative;
-            max-height: 100px;
-            /* overflow: hidden; */
+            max-height: 85px;
             margin-top: 15px;
-            border-radius: 5px;
             box-shadow: 1px 1px 16px -6px rgba(0, 0, 0, 0.75);
             -webkit-box-shadow: 1px 1px 16px -6px rgba(0, 0, 0, 0.75);
             -moz-box-shadow: 1px 1px 16px -6px rgba(0, 0, 0, 0.75);
@@ -69,7 +69,7 @@
                 <div class="space-between">
                     <span class="ajax-employee-contact-directory-data-container">
 
-                            @include('contact_directory.ajax.boxcard')
+                        @include('contact_directory.ajax.boxcard')
 
                     </span>
                 </div>
