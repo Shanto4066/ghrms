@@ -60,6 +60,7 @@
 
         {{-- On Screen Image Edit --}}
         <link rel="stylesheet" href="{{ asset('/resources/css/croppie.css') }}">
+        <link rel="stylesheet" href="{{ asset('/resources/css/attance_counter.css') }}">
 
 
         <!-- END: CSS Assets-->
