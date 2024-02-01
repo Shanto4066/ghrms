@@ -25,16 +25,7 @@
             transform: translateY(-15%);
         }
 
-        /* overflow: hidden; */
-        /* border-radius: 5px; */
-        .img-placeholder {
-            position: relative;
-            max-height: 85px;
-            margin-top: 15px;
-            box-shadow: 1px 1px 16px -6px rgba(0, 0, 0, 0.75);
-            -webkit-box-shadow: 1px 1px 16px -6px rgba(0, 0, 0, 0.75);
-            -moz-box-shadow: 1px 1px 16px -6px rgba(0, 0, 0, 0.75);
-        }
+
 
         @media screen and (max-width: 767px) {
             .img-placeholder {

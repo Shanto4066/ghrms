@@ -4,7 +4,7 @@
 
     <div class="col-md-4 mt-2 mt-md-3">
         <div class="card-contact">
-            <div class="img-placeholder-">
+            <div class="img-placeholder mt-5">
                 @if ($emp_data->img_link)
                 <img src="{{ asset('').'public/'.$emp_data->img_link }}">
 
