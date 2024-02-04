@@ -338,7 +338,7 @@
                                         <img src="{{ asset('resources/images/appimages/man.png') }}" height="100" width="100"
                                         class="object-fit-cover border rounded mx-auto d-block " data-action="zoom"
                                         alt="...">
-                                    @else
+                                    @elseif($emp_data->gndr == 'FEMALE')
                                         <img src="{{ asset('resources/images/appimages/female.svg') }}" height="100" width="100"
                                         class="object-fit-cover border rounded mx-auto d-block " data-action="zoom"
                                         alt="...">
