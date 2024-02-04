@@ -779,12 +779,14 @@
             var cMonthp = moment().add(1, 'months').format('MMM');
             var lastdate = moment(moment().format('YYYY')+'-'+moment().format('MMM')+'-'+'26','DD-MM-YYYY');
             if (moment() > lastdate) {
-                sd = 26 + '-' + cMonth + '-' + cuyar;
-                ed = 25 + '-' + mnt + '-' + cuyar;
-                $('#date_form1').val(sd + ' - ' + ed);
-            } else {
                 sd = 26 + '-' + mnt + '-' + cuyar;
                 ed = 25 + '-' + cMonthp + '-' + cuyar;
+                $('#date_form1').val(sd + ' - ' + ed);
+            } else {
+                sd = 26 + '-' + cMonth + '-' + cuyar;
+                ed = 25 + '-' + mnt + '-' + cuyar;
+
+
                 $('#date_form1').val(sd + ' - ' + ed);
             }
 
