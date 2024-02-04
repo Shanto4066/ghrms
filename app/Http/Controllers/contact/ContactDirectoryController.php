@@ -53,7 +53,7 @@ class ContactDirectoryController extends Controller
                 ->orderByDesc('id');
                 if($request->queries){
                     $con_dire_emps->where('v_emp_info.full_name','like', "%{$request->queries}%");
-                    // $con_dire_emps->orWhere('v_emp_info.desig_name','like', "%{$request->queries}%");
+                    $con_dire_emps->orWhere('v_emp_info.desig_name','like', "%{$request->queries}%");
                     // $con_dire_emps->orWhere('v_emp_info.depart_name','like', "%{$request->queries}%");
                     // $con_dire_emps->orWhere('v_emp_info.company','like', "%{$request->queries}%");
                     // $con_dire_emps->orWhere('v_emp_info.office_email','like', "%{$request->queries}%");
