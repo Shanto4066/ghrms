@@ -328,9 +328,9 @@
                                 @endphp
 
 
-                                @if ($emp_data->img_link)
+                                @if ($emp_data->image_path)
 
-                                    <img src="{{ asset('') . 'public/' . $emp_data->img_link }}" height="100" width="100"
+                                    <img src="{{ asset('') . 'public/' . $emp_data->image_path }}" height="100" width="100"
                                     class="object-fit-cover border rounded mx-auto d-block " data-action="zoom"
                                     alt="...">
                                 @else
