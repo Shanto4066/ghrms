@@ -324,7 +324,7 @@
 
                                 @php
                                     $me = Auth::user();
-                                $emp_data = $me->emp_detail;
+                                    $emp_data = $me->emp_detail;
                                 @endphp
 
 
