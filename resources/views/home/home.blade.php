@@ -35,7 +35,7 @@
             text-align: left;
         }
 
-        .green_badge{
+        .green_badge {
             background-color: #4caf4f55;
             color: #4CAF50;
             text-align: center;
@@ -47,7 +47,8 @@
             margin-right: auto;
             overflow: hidden;
         }
-        .red_badge{
+
+        .red_badge {
             background-color: #ff416d59;
             color: #FF416C;
             text-align: center;
@@ -59,7 +60,8 @@
             font-weight: 500;
             overflow: hidden;
         }
-        .purple_badge{
+
+        .purple_badge {
             background-color: #408eca61;
             color: #408FCA;
             text-align: center;
@@ -77,7 +79,7 @@
     <title>Home</title>
 @endsection
 
-@if (Auth::user()->role_id==1)
+@if (Auth::user()->role_id == 1)
     @section('subcontent')
         <div class="row">
             <div class="row mt-3" style="height: 20%">
@@ -299,7 +301,7 @@
     @section('subcontent')
         <div class="row mt-2">
             <div class="col-md-9">
-                
+
             </div>
             <div class="col-md-3  dark:border-darkmode-400">
                 <div class="intro-y box  dark:border-darkmode-400">
@@ -311,14 +313,34 @@
                                     <p>{{ $pInfo[0]->greetings }}</p>
                                 </div>
                                 <div class="float-right">
-                                    <button type="button" class="btn btn-outline-secondary"><i class="fa-regular fa-bell"></i></button>
-                                    <button type="button" class="btn btn-outline-secondary"><i class="fa-regular fa-comment-dots"></i></button>
+                                    <button type="button" class="btn btn-outline-secondary"><i
+                                            class="fa-regular fa-bell"></i></button>
+                                    <button type="button" class="btn btn-outline-secondary"><i
+                                            class="fa-regular fa-comment-dots"></i></button>
                                 </div>
                             </div>
 
                             <div class="text-center m-1">
-                                <img src="public/resources/images/appimages/man.png" height="100" width="100" class="object-fit-cover border rounded mx-auto d-block " data-action="zoom" alt="...">
-                                
+
+                                @php
+                                    $me = Auth::user();
+                                $emp_data = $me->emp_detail;
+                                @endphp
+
+
+                                @if ($emp_data->img_link)
+
+                                    <img src="{{ asset('') . 'public/' . $emp_data->img_link }}" height="100" width="100"
+                                    class="object-fit-cover border rounded mx-auto d-block " data-action="zoom"
+                                    alt="...">
+                                @else
+                                    @if ($emp_data->gndr == 'MALE')
+                                        <img src="{{ asset('resources/images/appimages/man.png') }}">
+                                    @else
+                                        <img src="{{ asset('resources/images/appimages/female.svg') }}">
+                                    @endif
+                                @endif
+
                             </div>
                             <div class="text-center mt-1">
                                 <b>{{ $pInfo[0]->f_name }}</b><br>
