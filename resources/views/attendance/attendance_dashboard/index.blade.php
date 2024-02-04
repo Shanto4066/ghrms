@@ -189,13 +189,13 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-3">
-                                                <div class="card w3-blue-gray ">
+                                                <div class="card w3-blue-gray">
                                                     <div class="card-header text-center ">
                                                         <h3 class="card-dashboard"><b>Absent</b></h3>
                                                     </div>
                                                     <div class="card-body text-center ">
                                                         <h1 class="card-count"><span
-                                                                class="total-absent counter-value">{{ $today_att_sum[0]->Absent }}</span>
+                                                                class="total-absent- counter-value">{{ $today_att_sum[0]->Absent }}</span>
                                                         </h1>
                                                     </div>
                                                 </div>
