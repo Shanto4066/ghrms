@@ -335,9 +335,13 @@
                                     alt="...">
                                 @else
                                     @if ($emp_data->gndr == 'MALE')
-                                        <img src="{{ asset('resources/images/appimages/man.png') }}">
+                                        <img src="{{ asset('resources/images/appimages/man.png') }}" height="100" width="100"
+                                        class="object-fit-cover border rounded mx-auto d-block " data-action="zoom"
+                                        alt="...">
                                     @else
-                                        <img src="{{ asset('resources/images/appimages/female.svg') }}">
+                                        <img src="{{ asset('resources/images/appimages/female.svg') }}" height="100" width="100"
+                                        class="object-fit-cover border rounded mx-auto d-block " data-action="zoom"
+                                        alt="...">
                                     @endif
                                 @endif
 
