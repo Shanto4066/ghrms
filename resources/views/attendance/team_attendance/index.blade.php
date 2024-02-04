@@ -81,7 +81,7 @@
         <div class="card mb-2">
             <div class="card-body">
                 <div class="row">
-                    <div class="col-md-3">
+                    <div class="col-md-5">
                         <div class="card">
                             <div class="card-body" style="min-height: 200px;">
                                 <form id="attendance-search">
@@ -171,11 +171,11 @@
                         </div>
                     </div>
 
-                    <div class="col-md-9">
+                    <div class="col-md-7">
                         <div class="card">
                             <span class="title-of-represent p-5 pb-0"> <b>Today's Attendance</b></span>
                             <div class="card-body">
-                                <div class="row">
+                                {{-- <div class="row">
                                     <div class="col-md-12">
                                         <div class="row">
                                             <div class="col-md-3">
@@ -216,7 +216,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            {{-- complete --}}
+
                                             <div class="col-md-3">
                                                 <div class="card w3-deep-purple ">
                                                     <div class="card-header text-center w3-text-white">
@@ -288,6 +288,79 @@
 
                                         </div>
                                     </div>
+                                </div> --}}
+
+                                <div class="row m-1">
+
+                                    <div class="col-md-3 hvr-grow" id="pres">
+                                        <div class="counter green">
+                                            <span class="counter-value">{{ $today_att_sum[0]->Present ?? '0' }}</span>
+                                            <h3>Present</h3>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3 hvr-grow" id="abse">
+                                        <div class="counter red">
+                                            <span class="counter-value">{{ $today_att_sum[0]->Absent ?? '0' }}</span>
+                                            <h3>Absent</h3>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-3 hvr-grow" id="lates">
+                                        <div class="counter purple">
+                                            <span class="counter-value">{{ $today_att_sum[0]->Late ?? '0' }}</span>
+                                            <h3>Late</h3>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3 hvr-grow" id="late_app">
+                                        <div class="counter pink">
+                                            <span class="counter-value">{{ $today_att_sum[0]->Late_Applied ?? '0' }}</span>
+                                            <h3>Late Applied</h3>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="row m-1">
+                                    <div class="col-md-3 mt-3 hvr-grow">
+
+                                        <div class="counter blue" id="late_appr">
+                                            <span class="counter-value">{{ $today_att_sum[0]->Late_Approved  ?? 0}}</span>
+                                            <h3>Late Approved</h3>
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="col-md-3 mt-3 hvr-grow">
+
+                                        <div class="counter gray">
+                                            <span class="counter-value">0</span>
+                                            <h3>Late Rejected</h3>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-3 mt-3 hvr-grow" id="leav">
+
+                                        <div class="counter yellow">
+                                            <span class="counter-value">{{ $today_att_sum[0]->leaves ?? 0}}</span>
+                                            <h3>Leave</h3>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-3 mt-3 hvr-grow" id="offdays">
+
+                                        <div class="counter ba">
+                                            <span class="counter-value">{{ $today_att_sum[0]->Weekend + $today_att_sum[0]->Holiday ?? 0}}</span>
+                                            <h3 >off Days</h3>
+                                        </div>
+
+                                    </div>
+
                                 </div>
                             </div>
                         </div>
