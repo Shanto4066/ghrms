@@ -183,7 +183,7 @@
                                                     </div>
                                                     <div class="card-body text-center">
                                                         <h1 class="card-count"> <span
-                                                                class="total-present counter-value">{{ $today_att_sum[0]->Present }}</span>
+                                                                class="total-present- counter-value">{{ $today_att_sum[0]->Present }}</span>
                                                         </h1>
                                                     </div>
                                                 </div>
