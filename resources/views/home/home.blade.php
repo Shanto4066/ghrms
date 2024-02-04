@@ -334,11 +334,11 @@
                                     class="object-fit-cover border rounded mx-auto d-block " data-action="zoom"
                                     alt="...">
                                 @else
-                                    @if ($emp_data->gndr == 'MALE')
+                                    @if ($emp_data->gender == 'MALE')
                                         <img src="{{ asset('resources/images/appimages/man.png') }}" height="100" width="100"
                                         class="object-fit-cover border rounded mx-auto d-block " data-action="zoom"
                                         alt="...">
-                                    @elseif($emp_data->gndr == 'FEMALE')
+                                    @elseif($emp_data->gender == 'FEMALE')
                                         <img src="{{ asset('resources/images/appimages/female.svg') }}" height="100" width="100"
                                         class="object-fit-cover border rounded mx-auto d-block " data-action="zoom"
                                         alt="...">
