@@ -327,14 +327,23 @@
             var deprt_id = '';
 
             var mnt = moment().format('MMM');
-            var yar = moment().format('YYYY') - 1;
             var cuyar = moment().format('YYYY');
 
             var cMonth = moment().add(-1, 'months').format('MMM');
 
-            sd = 26 + '-' + cMonth + '-' + yar;
-            ed = 25 + '-' + mnt + '-' + cuyar;
-            $('#date_form1').val(sd + ' - ' + ed);
+            var cMonthp = moment().add(1, 'months').format('MMM');
+            var lastdate = moment(moment().format('YYYY')+'-'+moment().format('MMM')+'-'+'26','DD-MM-YYYY');
+            if (moment() > lastdate) {
+                sd = 26 + '-' + mnt + '-' + cuyar;
+                ed = 25 + '-' + cMonthp + '-' + cuyar;
+                $('#date_form1').val(sd + ' - ' + ed);
+            } else {
+                sd = 26 + '-' + cMonth + '-' + cuyar;
+                ed = 25 + '-' + mnt + '-' + cuyar;
+
+
+                $('#date_form1').val(sd + ' - ' + ed);
+            }
             attendance_flter(sd, ed, employee_id, com_id, deprt_id);
 
         });
