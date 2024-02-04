@@ -195,7 +195,7 @@
                                                     </div>
                                                     <div class="card-body text-center ">
                                                         <h1 class="card-count"><span
-                                                                class="total-absent-1 counter-value">{{ $today_att_sum[0]->Absent }}</span>
+                                                                class="total-absent counter-value">{{ $today_att_sum[0]->Absent }}</span>
                                                         </h1>
                                                     </div>
                                                 </div>
@@ -547,117 +547,7 @@
                     }
 
                 },
-                initComplete: function(settings, json) {
 
-                    emp_sl = $("#employee_id").val();
-
-                    var table = $('#EntryTable').DataTable();
-
-                    if (emp_sl) {
-                        var cPresent = table.rows(function(idx, data, node) {
-                            $('.total-present').html(data.Present);
-                        });
-                        var cAbsent = table.rows(function(idx, data, node) {
-
-                            $('.total-absent').html(data.Absent);
-                        });
-
-                        var cLate = table.rows(function(idx, data, node) {
-
-                            $('.total-late').html(data.Late);
-
-                        });
-
-                        var cweekend = table.rows(function(idx, data, node) {
-
-                            $('.total-late-absent').html(data.Weekend);
-
-                        });
-
-                        var cLateApplied = table.rows(function(idx, data, node) {
-                            $('.total-late-applied').html(data.Late_Applied);
-
-                        });
-
-                        var cLateApproved = table.rows(function(idx, data, node) {
-
-                            $('.total-late-approved').html(data.Late_Approved);
-
-                        });
-
-                        // var cHoliday = table.rows(function(idx, data, node) {
-                        //     return data.Holiday;
-                        //     $('.total-late-absent').html(data.Holiday);
-
-                        var cLeave = table.rows(function(idx, data, node) {
-
-                            $('.total-leaves').html(data.Leaveses);
-                        });
-
-                        var cLeave = table.rows(function(idx, data, node) {
-                            console.log(data);
-                            $('.total-leaves').html(data.Leaveses);
-                        });
-
-                        var cPresent = table.rows(function(idx, data, node) {
-                            return data.Present;
-                        }).sum();
-
-                        var cAbsent = table.rows(function(idx, data, node) {
-                            return data.Absent;
-                        }).sum();
-
-                        var cLate = table.rows(function(idx, data, node) {
-                            return data.Late;
-                        }).sum();
-
-                        var cweekend = table.rows(function(idx, data, node) {
-                            return data.Weekend;
-                        }).sum();
-
-                        var cLateApplied = table.rows(function(idx, data, node) {
-                            return data.Late_Applied;
-                        }).sum();
-
-                        var cLateApproved = table.rows(function(idx, data, node) {
-                            return data.Late_Approved;
-                        }).sum();
-
-                        var cHoliday = table.rows(function(idx, data, node) {
-                            return data.Holiday;
-                        }).sum();
-
-                        var cLeave = table.rows(function(idx, data, node) {
-                            return data.Leaveses;
-                        }).sum();
-
-                        var cLeave = table.rows(function(idx, data, node) {
-                            return data.Leaveses;
-                        }).count();
-
-                        var total_offday = cweekend + cHoliday;
-
-                        $('.total-present').html(cPresent);
-                        $('.total-absent').html(cAbsent);
-                        $('.total-late').html(cLate);
-                        $('.total-late-applied').html(cLateApplied);
-                        $('.total-late-approved').html(cLateApproved);
-                        $('.total-late-absent').html(cweekend);
-                        $('.total-leaves').html(cLeave);
-                    }
-
-                    $('.counter-value').each(function() {
-                        $(this).prop('Counter', 0).animate({
-                            Counter: $(this).text()
-                        }, {
-                            duration: 1000,
-                            easing: 'swing',
-                            step: function(now) {
-                                $(this).text(Math.ceil(now));
-                            }
-                        });
-                    });
-                },
                 ordering: false,
                 // paging: false,
                 ajax: {
