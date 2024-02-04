@@ -195,7 +195,7 @@
                                                     </div>
                                                     <div class="card-body text-center ">
                                                         <h1 class="card-count"><span
-                                                                class="total-absent- counter-value">{{ $today_att_sum[0]->Absent }}</span>
+                                                                class="total-absent-1 counter-value">{{ $today_att_sum[0]->Absent }}</span>
                                                         </h1>
                                                     </div>
                                                 </div>
