@@ -354,8 +354,8 @@
                 ed = 25 + '-' + mnt + '-' + cuyar;
                 $('#date_form1').val(sd + ' - ' + ed);
             } else {
-                sd = 25 + '-' + mnt + '-' + cuyar;
-                ed = 26 + '-' + cMonthp + '-' + cuyar;
+                sd = 26 + '-' + mnt + '-' + cuyar;
+                ed = 25 + '-' + cMonthp + '-' + cuyar;
                 $('#date_form1').val(sd + ' - ' + ed);
             }
 
