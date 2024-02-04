@@ -610,10 +610,10 @@
                 processing: false,
                 responsive: true,
                 serverSide: false,
-                pageLength: 31,
+                pageLength:50,
                 lengthMenu: [
-                    [10, 25, 31, 50, 100, -1],
-                    [10, 25, 31, 50, 100, "All"]
+                    [10, 25, 50, 100, -1],
+                    [10, 25, 50, 100, "All"]
                 ],
                 bDestroy: true,
                 language: {

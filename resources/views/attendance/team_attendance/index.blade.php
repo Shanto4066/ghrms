@@ -567,11 +567,11 @@
                     "defaultContent": "-",
                     "targets": "_all",
                 }],
-                pageLength: 31,
+                pageLength: 50,
                 ordering: false,
                 lengthMenu: [
-                    [10, 25, 31, 50, 100, -1],
-                    [10, 25, 31, 50, 100, "All"]
+                    [10, 25, 50, 100, -1],
+                    [10, 25, 50, 100, "All"]
                 ],
                 bDestroy: true,
                 language: {
