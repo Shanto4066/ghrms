@@ -57,10 +57,10 @@ class ContactDirectoryController extends Controller
                     $con_dire_emps->orWhere('v_emp_info.depart_name','like', "%{$request->queries}%");
                     $con_dire_emps->orWhere('v_emp_info.company','like', "%{$request->queries}%");
                     $con_dire_emps->orWhere('v_emp_info.office_email','like', "%{$request->queries}%");
-                    $con_dire_emps->orWhere('v_emp_info.office_extension','like', "%{$request->queries}%");
+                    // $con_dire_emps->orWhere('v_emp_info.office_extension','like', "%{$request->queries}%");
                     $con_dire_emps->orWhere('branches.branch_name','like', "%{$request->queries}%");
-                    $con_dire_emps->orWhere('v_emp_info.office_mobile','like', "%{$request->queries}%");
-                    $con_dire_emps->orWhere('emp_contacts.office_phone','like', "%{$request->queries}%");
+                    // $con_dire_emps->orWhere('v_emp_info.office_mobile','like', "%{$request->queries}%");
+                    // $con_dire_emps->orWhere('emp_contacts.office_phone','like', "%{$request->queries}%");
                 }
 
         $datas =  $con_dire_emps->get();
