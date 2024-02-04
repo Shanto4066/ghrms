@@ -359,6 +359,7 @@
 
         $('.daterangea-picker-multi-date').on('apply.daterangepicker', function(ev, picker) {
             from_date = picker.startDate.format('YYYY-MM-DD');
+            com_id = $("#company_ids").val();
 
             to_date = picker.endDate.format('YYYY-MM-DD');
             sd = from_date;
