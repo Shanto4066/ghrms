@@ -1645,7 +1645,7 @@
                                                     <td>{{ $item->payroll_item->item_name }}</td>
                                                     <td>
 
-                                                        {{ $salary = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
+                                                        <i class="fa-solid fa-bangladeshi-taka-sign"></i>  {{ $salary = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
                                                     </td>
                                                 </tbody>
                                             </table>
@@ -1660,7 +1660,7 @@
                                                     <td>{{ $item->payroll_item->item_name }}</td>
                                                     <td>
 
-                                                        {{ $deduction = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
+                                                        <i class="fa-solid fa-bangladeshi-taka-sign"></i>  {{ $deduction = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
                                                     </td>
                                                 </tbody>
                                             </table>
@@ -1676,7 +1676,7 @@
                                                     <td>{{ $item->payroll_item->item_name }}</td>
                                                     <td>
 
-                                                        {{ $allowance = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
+                                                        <i class="fa-solid fa-bangladeshi-taka-sign"></i>  {{ $allowance = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
                                                     </td>
                                                 </tbody>
                                             </table>
