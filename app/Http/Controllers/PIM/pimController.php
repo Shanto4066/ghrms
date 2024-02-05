@@ -780,10 +780,10 @@ class pimController extends Controller
             'emergency_name' => $emp_cont->emergency_name,
             'emergency_relation' => $emp_cont->emergency_relation,
             'emergency_mobile' => $emp_cont->emergency_mobile,
-            'emergency_email' => $emp_cont->emergency_email,
-            'emergency_phone' => $emp_cont->emergency_phone,
-            'language_name' => $lang->language_name,
-            'language_proficiency' => $lang->proficiency,
+            'emergency_email' => $emp_cont->emergency_email ?? '',
+            'emergency_phone' => $emp_cont->emergency_phone ?? '',
+            'language_name' => $lang->language_name ?? '',
+            'language_proficiency' => $lang->proficiency ?? '',
         ]);
 
     }
