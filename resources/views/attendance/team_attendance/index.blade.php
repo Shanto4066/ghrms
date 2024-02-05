@@ -386,7 +386,7 @@
                 <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable" width="100%">
                     <thead>
                         <tr class="intro-y-">
-                            <th>SL#</th>
+                            {{-- <th>SL#</th> --}}
                             <th>Employee Name</th>
                             <th> Present </th>
                             <th>Absent</th>
@@ -617,10 +617,11 @@
                         deprt_id: deprt_id,
                     }
                 },
-                columns: [{
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex'
-                    },
+                columns: [
+                    // {
+                    //     data: 'DT_RowIndex',
+                    //     name: 'DT_RowIndex'
+                    // },
                     {
                         render: function(data, type, row) {
 
