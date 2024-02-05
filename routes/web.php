@@ -89,7 +89,6 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('/destroy-role', [RoleController::class, 'destroy'])->name('destroy-role');
 
     //Permission
-    Route::get('/permissions', [PermissionController::class, 'index'])->name('perm');
     Route::get('/get-permission-data', [PermissionController::class, 'getPermission'])->name('get-permission-data');
     Route::post('/store.permission', [PermissionController::class, 'store'])->name('store.permission');
     Route::get('/update-perms-status', [PermissionController::class, 'updatePermStatus'])->name('update-perms-status');

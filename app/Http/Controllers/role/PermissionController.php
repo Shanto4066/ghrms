@@ -13,9 +13,7 @@ class PermissionController extends Controller
 
     public function index()
     {
-        $perms = Permission::orderBy('id', 'DESC')->get();
 
-        return view('basic_settings.permission.index', compact('perms'));
     }
 
     public function getPermission(Request $request)
