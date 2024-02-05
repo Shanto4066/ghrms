@@ -67,7 +67,16 @@
                 height: 100px;
                 margin: 0px 0 0 105px;
             }
+
+            .first {
+                order: 2;
+            }
+
+            .second {
+                order: 1;
+            }
         }
+
     </style>
 @endsection
 
@@ -81,7 +90,7 @@
         <div class="card mb-2">
             <div class="card-body">
                 <div class="row">
-                    <div class="col-md-5">
+                    <div class="col-md-5 first">
                         <div class="card">
                             <div class="card-body" style="min-height: 200px;">
                                 <form id="attendance-search">
@@ -167,7 +176,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-7">
+                    <div class="col-md-7 second">
                         <div class="card">
                             <span class="title-of-represent p-5 pb-0"> <b>Today's Attendance</b></span>
                             <div class="card-body">
@@ -610,7 +619,7 @@
                 processing: false,
                 responsive: true,
                 serverSide: false,
-                pageLength:50,
+                pageLength:25,
                 lengthMenu: [
                     [10, 25, 50, 100, -1],
                     [10, 25, 50, 100, "All"]

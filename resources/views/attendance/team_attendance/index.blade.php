@@ -67,6 +67,13 @@
                 height: 100px;
                 margin: 0px 0 0 105px;
             }
+            .first {
+                order: 2;
+            }
+
+            .second {
+                order: 1;
+            }
         }
     </style>
 @endsection
@@ -81,7 +88,7 @@
         <div class="card mb-2">
             <div class="card-body">
                 <div class="row">
-                    <div class="col-md-5">
+                    <div class="col-md-5 first">
                         <div class="card">
                             <div class="card-body" style="min-height: 200px;">
                                 <form id="attendance-search">
@@ -171,7 +178,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-7">
+                    <div class="col-md-7 second">
                         <div class="card">
                             <span class="title-of-represent p-5 pb-0"> <b>Today's Attendance</b></span>
                             <div class="card-body">
@@ -327,7 +334,7 @@
                                     <div class="col-md-3 mt-3 hvr-grow">
 
                                         <div class="counter blue" id="late_appr">
-                                            <span class="counter-value">{{ $today_att_sum[0]->Late_Approved  ?? 0}}</span>
+                                            <span class="counter-value">{{ $today_att_sum[0]->Late_Approved ?? 0 }}</span>
                                             <h3>Late Approved</h3>
                                         </div>
 
@@ -346,7 +353,7 @@
                                     <div class="col-md-3 mt-3 hvr-grow" id="leav">
 
                                         <div class="counter yellow">
-                                            <span class="counter-value">{{ $today_att_sum[0]->leaves ?? 0}}</span>
+                                            <span class="counter-value">{{ $today_att_sum[0]->leaves ?? 0 }}</span>
                                             <h3>Leave</h3>
                                         </div>
 
@@ -355,8 +362,9 @@
                                     <div class="col-md-3 mt-3 hvr-grow" id="offdays">
 
                                         <div class="counter ba">
-                                            <span class="counter-value">{{ $today_att_sum[0]->Weekend + $today_att_sum[0]->Holiday ?? 0}}</span>
-                                            <h3 >off Days</h3>
+                                            <span
+                                                class="counter-value">{{ $today_att_sum[0]->Weekend + $today_att_sum[0]->Holiday ?? 0 }}</span>
+                                            <h3>off Days</h3>
                                         </div>
 
                                     </div>
@@ -418,7 +426,8 @@
             var cMonth = moment().add(-1, 'months').format('MMM');
 
             var cMonthp = moment().add(1, 'months').format('MMM');
-            var lastdate = moment(moment().format('YYYY')+'-'+moment().format('MMM')+'-'+'26','DD-MM-YYYY');
+            var lastdate = moment(moment().format('YYYY') + '-' + moment().format('MMM') + '-' + '26',
+            'DD-MM-YYYY');
             if (moment() > lastdate) {
                 sd = 26 + '-' + mnt + '-' + cuyar;
                 ed = 25 + '-' + cMonthp + '-' + cuyar;
@@ -431,7 +440,7 @@
                 $('#date_form1').val(sd + ' - ' + ed);
             }
 
-            attendance_flter(sd, ed, employee_id,com_id,deprt_id);
+            attendance_flter(sd, ed, employee_id, com_id, deprt_id);
 
         });
 
@@ -462,7 +471,7 @@
                 // deprt_id = $("#deprt_id").val();
                 sd = from_date;
                 ed = to_date;
-                attendance_flter(from_date, to_date, employee_id,com_id,deprt_id);
+                attendance_flter(from_date, to_date, employee_id, com_id, deprt_id);
 
             }
         );
@@ -528,7 +537,7 @@
             var from_d = moment(sd).format('YYYY-MM-DD');
             var to_d = moment(ed).format('YYYY-MM-DD');
 
-            attendance_flter(from_d, to_d, employee_id,com_id,deprt_id);
+            attendance_flter(from_d, to_d, employee_id, com_id, deprt_id);
 
         });
 
@@ -540,7 +549,7 @@
             var to_d = moment(ed).format('YYYY-MM-DD');
             deprt_id = $("#deprt_id").val();
 
-            attendance_flter(from_d, to_d, employee_id,com_id,deprt_id);
+            attendance_flter(from_d, to_d, employee_id, com_id, deprt_id);
 
         });
 
@@ -552,11 +561,11 @@
             var from_d = moment(sd).format('YYYY-MM-DD');
             var to_d = moment(ed).format('YYYY-MM-DD');
 
-            attendance_flter(from_d, to_d, employee_id,com_id,deprt_id);
+            attendance_flter(from_d, to_d, employee_id, com_id, deprt_id);
 
         });
 
-        function attendance_flter(from_date, to_date, employee_id,com_id,deprt_id) {
+        function attendance_flter(from_date, to_date, employee_id, com_id, deprt_id) {
             var com_types = $('#company_type').val();
             //data table
             aTable = $('#EntryTable').DataTable({
@@ -567,7 +576,7 @@
                     "defaultContent": "-",
                     "targets": "_all",
                 }],
-                pageLength: 50,
+                pageLength: 25,
                 ordering: false,
                 lengthMenu: [
                     [10, 25, 50, 100, -1],
@@ -580,8 +589,6 @@
                 initComplete: function(settings, json) {
                     $('.attendance-date').html('<b>Attendance From ' + moment(from_date).format('DD-MMM-YYYY') +
                         ' To ' + moment(to_date).format('DD-MMM-YYYY') + '</b>');
-
-
                 },
                 ajax: {
                     url: "{{ route('team-Attendance.get-my-team-attendance') }}",
