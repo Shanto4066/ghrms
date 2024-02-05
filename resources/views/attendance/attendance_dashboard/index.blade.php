@@ -427,7 +427,7 @@
                 // ed = 25 + '-' + cMonthp + '-' + cuyar;
 
                 //last 30 days
-                sd = moment().subtract(30, 'days').format("DD-MMM-YY");
+                sd = moment().subtract(29, 'days').format("DD-MMM-YY");
                 ed = moment().format("DD-MMM-YY");
                 $('#date_form1').val(sd + ' - ' + ed);
             } else {
@@ -436,7 +436,7 @@
                 // ed = 25 + '-' + mnt + '-' + cuyar;
 
                 // last 30 days
-                sd = moment().subtract(30, 'days').format("DD-MMM-YY");
+                sd = moment().subtract(29, 'days').format("DD-MMM-YY");
                 ed = moment().format("DD-MMM-YY");
 
                 $('#date_form1').val(sd + ' - ' + ed);
