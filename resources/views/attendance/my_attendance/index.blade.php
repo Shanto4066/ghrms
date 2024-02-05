@@ -794,13 +794,13 @@
 
 
                 //last 30 days
-                sd = moment().subtract(30, 'days').format("DD-MMM-YY");
+                sd = moment().subtract(29, 'days').format("DD-MMM-YY");
                 ed = moment().format("DD-MMM-YY");
                 $('#date_form1').val(sd + ' - ' + ed);
             } else {
 
                 // last 30 days
-                sd = moment().subtract(30, 'days').format("DD-MMM-YY");
+                sd = moment().subtract(29, 'days').format("DD-MMM-YY");
                 ed = moment().format("DD-MMM-YY");
 
                 $('#date_form1').val(sd + ' - ' + ed);
