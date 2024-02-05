@@ -858,13 +858,13 @@
             aTable = $('#EntryTable').DataTable({
                 processing: false,
                 serverSide: false,
-                pageLength: 31,
+                pageLength: 30,
                 responsive: true,
                 columnDefs: [{
                     "defaultContent": "-",
                     "targets": "_all",
                 }],
-                lengthMenu: [10, 20, 31, 50, 100, 200, 500],
+                lengthMenu: [10, 20, 30, 50, 100, 200, 500],
                 bDestroy: true,
 
                 initComplete: function(settings, json) {
