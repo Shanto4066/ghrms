@@ -383,7 +383,7 @@
                 <span class="attendance-date"></span>
             </div>
             <div class="card-body">
-                <table class="table table-hover table-striped" id="EntryTable" width="100%">
+                <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable" width="100%">
                     <thead>
                         <tr class="intro-y-">
                             <th>SL#</th>
