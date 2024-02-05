@@ -12,4 +12,10 @@ class Payroll_item extends Model
     use CreatedUpdatedBy;
 
     protected $fillable = ['code', 'item_name', 'type', 'status', 'created_by', 'updated_by'];
+
+    public function itemDetail()
+    {
+        return $this->belongsTo(Payroll_details::class,'id','payroll_item_id');
+
+    }
 }

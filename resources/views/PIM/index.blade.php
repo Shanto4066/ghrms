@@ -201,12 +201,14 @@
                             name="proimage" onchange="readURL(this);" style="visibility: hidden; width: 1px; height: 1px" />
                         <a href="" onclick="document.getElementById('upload').click(); return false">
                             <div class="w-32 h-32 flex-none image-fit position-relative">
-                                <img alt="Rubick" id="blah" onerror="this.src={{ asset('resources/images/appimages/camera.png') }}" class="rounded-circle border border-info p-1"
+                                <img alt="Rubick" id="blah"
+                                    onerror="this.src={{ asset('resources/images/appimages/camera.png') }}"
+                                    class="rounded-circle border border-info p-1"
                                     @isset($emp)
 
                                         @if ($emp->image_path)
 
-                                            src="{{ asset('/public/'.$emp->image_path) }}"
+                                            src="{{ asset('/public/' . $emp->image_path) }}"
                                             @else
                                             src='{{ asset('/resources/images/appimages/camera.png') }}'
 
@@ -1221,13 +1223,13 @@
                                                 <input form="form_service" type="text" id="confirmation_date"
                                                     @isset($emp)
                                                     {{-- value="{{ $emp->confirmation_date }}" --}}
-                                                        @if($emp->confirmation_date)
+                                                        @if ($emp->confirmation_date)
 
                                                         value="{{ date_format(new DateTime($emp->confirmation_date), 'd-M-Y') }}"
                                                         @endif
                                                     @endisset
-                                                    class=" form-control" placeholder=""
-                                                    name="confirmation_date" autocomplete="off">
+                                                    class=" form-control" placeholder="" name="confirmation_date"
+                                                    autocomplete="off">
 
                                                 <label for="confirmation_date">Confirmation Date</label>
                                             </div>
@@ -1624,10 +1626,63 @@
                         </div>
 
                     </div>
-
+                    @php
+                        $salary = 0;
+                        $deduction = 0;
+                        $allowance = 0;
+                    @endphp
                     {{-- Salary --}}
                     <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="Salary">
-                        Salary
+                        <div class="card">
+                            <div class="card-body">
+                                <h3 class="w3-text-red">Salary</h3> <br>
+                        @foreach ($payRoll->payrole_details as $item)
+                            @if ($item->payroll_item->type == 1)
+                            <table class="table table-hover">
+                                <tbody>
+                                    <td>{{ $item->payroll_item->item_name }}</td>
+                                    <td>
+
+                                         {{ $salary = ($emp->gross_salary * $item->payroll_item->itemDetail->percent)/100}}
+                                    </td>
+                                </tbody>
+                            </table>
+
+                            @endif
+                        @endforeach
+                        <br>
+                        <h3 class="w3-text-green">Deduction</h3> <br>
+                        @foreach ($payRoll->payrole_details as $item)
+                            @if ($item->payroll_item->type == 3)
+                            <table class="table table-hover">
+                                <tbody>
+                                    <td>{{ $item->payroll_item->item_name }}</td>
+                                    <td>
+
+                                        {{ $deduction = ($emp->gross_salary * $item->payroll_item->itemDetail->percent)/100}}
+                                    </td>
+                                </tbody>
+                            </table>
+                            @endif
+                        @endforeach
+                        <br>
+
+                        <h3 class="w3-text-blue">Allowance</h3>
+                        @foreach ($payRoll->payrole_details as $item)
+                            @if ($item->payroll_item->type == 2)
+                            <table class="table table-hover">
+                                <tbody>
+                                    <td>{{ $item->payroll_item->item_name }}</td>
+                                    <td>
+
+                                        {{ $allowance = ($emp->gross_salary * $item->payroll_item->itemDetail->percent)/100}}
+                                    </td>
+                                </tbody>
+                            </table>
+                            @endif
+                        @endforeach
+                            </div>
+                        </div>
                     </div>
 
                     {{-- contact --}}
@@ -2264,8 +2319,10 @@
                                             <tr>
                                                 <td class="text-center">{{ $loop->index + 1 }}</td>
                                                 <td class="text-center">{{ ucfirst($employment->employer_name) }}</td>
-                                                <td class="text-center">{{ date_format(new DateTime($employment->join_date), 'd-M-Y') }}</td>
-                                                <td class="text-center">{{ date_format(new DateTime($employment->left_date), 'd-M-Y') }} </td>
+                                                <td class="text-center">
+                                                    {{ date_format(new DateTime($employment->join_date), 'd-M-Y') }}</td>
+                                                <td class="text-center">
+                                                    {{ date_format(new DateTime($employment->left_date), 'd-M-Y') }} </td>
                                                 <td class="text-center">{{ $employment->duration }}</td>
 
                                                 <td class="text-center">{{ ucfirst($employment->designation) }}</td>
@@ -4244,11 +4301,20 @@
 
         });
 
-        var emp_id = '<?php if (isset($emp)) { $emp_id = $emp->id; echo $emp_id; } ?>';
+        var emp_id = '<?php if (isset($emp)) {
+            $emp_id = $emp->id;
+            echo $emp_id;
+        } ?>';
 
         if (emp_id) {
-            var company_type = '<?php if (isset($emp)) { $company_type = $emp->company_type; echo $company_type; } ?>';
-            var company_id = '<?php if (isset($emp)) { $company_id = $emp->company_id; echo $company_id;} ?>';
+            var company_type = '<?php if (isset($emp)) {
+                $company_type = $emp->company_type;
+                echo $company_type;
+            } ?>';
+            var company_id = '<?php if (isset($emp)) {
+                $company_id = $emp->company_id;
+                echo $company_id;
+            } ?>';
 
             setTimeout(function() {
                 $("#company_id").val(company_id).trigger('change');
@@ -4406,11 +4472,11 @@
         function FromsCheck() {
             var btn = document.getElementById('gnr_form');
             var x = ['company_id', 'company_type', 'country', 'dob', 'emp_code', 'f_name', 'full_name', 'gender',
-            'machine_id', 'marital_status', 'shift_id', 'role_id'
-        ];
-        if (EmptyValueFocus(x)) {
-            // btn.disabled = true;
-            save();
+                'machine_id', 'marital_status', 'shift_id', 'role_id'
+            ];
+            if (EmptyValueFocus(x)) {
+                // btn.disabled = true;
+                save();
             }
 
         }
@@ -4418,10 +4484,10 @@
         function serviceFormCheck() {
             var btn = document.getElementById('serv_form');
             var y = ['designation', 'department', 'employee_type', 'joining_date', 'line_man', 'hobu',
-            'office_location'
-        ];
+                'office_location'
+            ];
 
-        if (EmptyValueFocus(y)) {
+            if (EmptyValueFocus(y)) {
                 // btn.disabled = true;
                 serviceSave();
             }

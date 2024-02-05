@@ -30,4 +30,9 @@ class Payroll_master extends Model
     {
         return $this->belongsTo(company_brand_levels::class, 'company_id', 'id');
     }
+
+    public function payrole_details()
+    {
+        return $this->hasMany(Payroll_details::class,'payroll_master_id','id')->groupBy('payroll_item_id');
+    }
 }

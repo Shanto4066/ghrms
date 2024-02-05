@@ -38,7 +38,7 @@ class HomeController extends Controller
             ELSE "Good evening"
         end as greetings,time_format(intime,"%h:%i") intime,time_format(outtime,"%h:%i") outtime, if (time_format(intime,"%h:%i")=time_format(outtime,"%h:%i"),"00:00",time_format(working_hour,"%h:%i")) working_hour
         from emps e ,users u,t_att_status_log tasl
-        where e.id =u.emp_id and u.emp_id =tasl.emp_mid and tasl.att_date="2024-01-29" and e.id =?',[$emp_mid]);
+        where e.id =u.emp_id and u.emp_id =tasl.emp_mid and tasl.att_date=curdate() and e.id =?',[$emp_mid]);
         // $pInfo=json_encode($personal_info);
 
         // dd($pieRes);
