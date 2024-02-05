@@ -1682,7 +1682,8 @@
                                             </table>
                                         @endif
                                     @endforeach
-
+                                @else
+                                <p class="text-center w3-text-red">Payroll Policy Not Configured.</p>
                                 @endisset
                             </div>
                         </div>
