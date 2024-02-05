@@ -422,13 +422,22 @@
             var cMonthp = moment().add(1, 'months').format('MMM');
             var lastdate = moment(moment().format('YYYY')+'-'+moment().format('MMM')+'-'+'26','DD-MM-YYYY');
             if (moment() > lastdate) {
-                sd = 26 + '-' + mnt + '-' + cuyar;
-                ed = 25 + '-' + cMonthp + '-' + cuyar;
+                // example 26-jan-2024 to 25-feb-2024
+                // sd = 26 + '-' + mnt + '-' + cuyar;
+                // ed = 25 + '-' + cMonthp + '-' + cuyar;
+
+                //last 30 days
+                sd = moment().subtract(30, 'days').format("DD-MMM-YY");
+                ed = moment().format("DD-MMM-YY");
                 $('#date_form1').val(sd + ' - ' + ed);
             } else {
-                sd = 26 + '-' + cMonth + '-' + cuyar;
-                ed = 25 + '-' + mnt + '-' + cuyar;
+                // example 26-jan-2024 to 25-feb-2024
+                // sd = 26 + '-' + cMonth + '-' + cuyar;
+                // ed = 25 + '-' + mnt + '-' + cuyar;
 
+                // last 30 days
+                sd = moment().subtract(30, 'days').format("DD-MMM-YY");
+                ed = moment().format("DD-MMM-YY");
 
                 $('#date_form1').val(sd + ' - ' + ed);
             }
