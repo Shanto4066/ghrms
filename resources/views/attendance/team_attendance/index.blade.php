@@ -378,33 +378,34 @@
             </div>
         </div>
 
-        <div class="card">
+        {{-- <div class="card">
             <div class="card-header text-center">
                 <span class="attendance-date"></span>
             </div>
             <div class="card-body">
-                <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable" width="100%">
-                    <thead>
-                        <tr class="intro-y-">
-                            {{-- <th>SL#</th> --}}
-                            <th>Employee Name</th>
-                            <th> Present </th>
-                            <th>Absent</th>
-                            <th>Late</th>
-                            <th>Late Applied</th>
-                            <th>Late Approved</th>
-                            <th>Leave</th>
-                            <th>Weekend</th>
-                            <th>Holiday</th>
-                            <th>Details</th>
-                        </tr>
-                    </thead>
-                    <tbody>
 
-                    </tbody>
-                </table>
             </div>
-        </div>
+        </div> --}}
+        <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable" width="100%">
+            <thead>
+                <tr class="intro-y-">
+                    {{-- <th>SL#</th> --}}
+                    <th>Employee Name</th>
+                    <th> Present </th>
+                    <th>Absent</th>
+                    <th>Late</th>
+                    <th>Late Applied</th>
+                    <th>Late Approved</th>
+                    <th>Leave</th>
+                    <th>Weekend</th>
+                    <th>Holiday</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
     </div>
 @endsection
 
