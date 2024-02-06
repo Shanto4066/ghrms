@@ -383,7 +383,6 @@
                 <tr class="intro-y-">
                     {{-- <th>SL#</th> --}}
                     <th>Employee Name</th>
-
                     <th> Present </th>
                     <th>Absent</th>
                     <th>Late</th>

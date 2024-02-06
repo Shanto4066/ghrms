@@ -32,15 +32,15 @@
                         <div class="fs-xl fw-medium text-center mt-3 mb-3 intro-x">Change Password</div>
 
                         <div>
-                            <input id="oldpass" form="myform" type="password" class="form-control"
+                            <input name="oldpass" id="oldpass" form="myform" type="password" class="form-control"
                                 placeholder="Old Password">
                         </div>
                         <div class="mt-3">
-                            <input id="newpass" form="myform" type="password" class="form-control"
+                            <input name="newpass" id="newpass" form="myform" type="password" class="form-control"
                                 placeholder="New Password">
                         </div>
                         <div class="mt-3">
-                            <input id="rnewpass" form="myform" type="password" class="form-control" placeholder="Retype">
+                            <input name="rnewpass" id="rnewpass" form="myform" type="password" class="form-control" placeholder="Retype">
                         </div>
 
                         <div class="side-nav__devider my-2"></div>
@@ -70,7 +70,6 @@
         function save() {
 
             var allInputs = $("#myform").serialize();
-
 
             // if (firstValue == allInputs) {
             //     message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
