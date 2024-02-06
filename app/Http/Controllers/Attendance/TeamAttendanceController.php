@@ -33,13 +33,13 @@ class TeamAttendanceController extends Controller
             $empsws = $data2->get();
 
         }
-        $today_att_sum = DB::select('select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,
+        $today_att_sum = DB::select('select  sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,
         sum(Leaveses) leaves,sum(Weekend) "Weekend",sum(Holiday) "Holiday" from(
-        select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",
-        sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday" from v_team_att1 where att_date=date(now()) and line_manager =?
-        union ALL
-        select sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",
-        sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday" from v_team_att1 where att_date=date(now()) and hobu =?)C', [$hobu_id, $hobu_id]);
+        select full_name, sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",
+        sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday" from v_team_att1 where att_date=date(now()) and hobu =? group by full_name 
+        union
+        select full_name, sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",
+        sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday" from v_team_att1 where att_date=date(now()) and line_manager =? group by full_name)C ', [$hobu_id, $hobu_id]);
 
         return view('attendance.team_attendance.index', compact('empsws', 'today_att_sum'));
     }
