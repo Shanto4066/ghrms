@@ -35,6 +35,7 @@ use App\Http\Controllers\role\RoleController;
 use App\Http\Controllers\role\PermissionController;
 use App\Http\Controllers\role\AssingPermissionController;
 use App\Http\Controllers\Weekend\WeekendController;
+use App\Http\Controllers\Reports\ReportController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
@@ -113,7 +114,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('/Createdesig', [DesignationsController::class, 'Createdesig'])->name('Createdesig');
     Route::post('/desig.store', [DesignationsController::class, 'store'])->name('desig.store');
     Route::get('/del_desig/{id}', [DesignationsController::class, 'DEL_DESG'])->name('del_desig');
-    Route::get('downdesig/{filename}', [DesignationsController::class, 'downdesig'])->name('desig.downdesig');
+    Route::get('downdesig/{filename?}', [DesignationsController::class, 'downdesig'])->name('desig.downdesig');
     Route::get('/update_desig', [DesignationsController::class, 'UPDATE_DESIG'])->name('update_desig');
     Route::post('/update_desig_single', [DesignationsController::class, 'update_desig_single'])->name('update_desig_single');
     Route::post('/all_edit_save', [DesignationsController::class, 'all_edit_save'])->name('all_edit_save');
@@ -300,6 +301,10 @@ Route::group(['middleware' => ['auth']], function () {
     // Contact Directory
     Route::get('/contact-directory-list', [ContactDirectoryController::class, 'index'])->name('contactDirectory.index');
     Route::get('/get-contact-directory-data', [ContactDirectoryController::class, 'getContactDirectory'])->name('get-contact-directory-data');
+
+    // reports
+    Route::get('/all-reports', [ReportController::class, 'index'])->name('system.reports.index');
+
 });
 Route::middleware('auth')->group(function () {
     Route::get('logout1', [AuthController::class, 'logout'])->name('logout1');
