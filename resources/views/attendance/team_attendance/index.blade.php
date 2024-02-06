@@ -317,19 +317,6 @@
             var lastdate = moment(moment().format('YYYY') + '-' + moment().format('MMM') + '-' + '26',
                 'DD-MM-YYYY');
 
-
-            // if (moment() > lastdate) {
-            //     sd = 26 + '-' + mnt + '-' + cuyar;
-            //     ed = 25 + '-' + cMonthp + '-' + cuyar;
-            //     $('#date_form1').val(sd + ' - ' + ed);
-            // } else {
-            //     sd = 26 + '-' + cMonth + '-' + cuyar;
-            //     ed = 25 + '-' + mnt + '-' + cuyar;
-
-
-            //     $('#date_form1').val(sd + ' - ' + ed);
-            // }
-
             if (moment() > lastdate) {
                 //last 30 days
                 sd = moment().subtract(29, 'days').format("DD-MMM-YY");
@@ -487,12 +474,13 @@
                 ],
                 bDestroy: true,
                 language: {
+                    search: '',
                     searchPlaceholder: "Search by anything"
                 },
                 initComplete: function(settings, json) {
                     $('.attendance-date').html('<b>Attendance From ' + moment(from_date).format('DD-MMM-YYYY') +
                         ' To ' + moment(to_date).format('DD-MMM-YYYY') + '</b>');
-                },
+                }, 
                 ajax: {
                     url: "{{ route('team-Attendance.get-my-team-attendance') }}",
                     data: {
