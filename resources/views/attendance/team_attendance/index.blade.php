@@ -279,10 +279,10 @@
                     <th>Employee Name</th>
                     <th> Present </th>
                     <th>Absent</th>
-                    <th>Late</th>
-                    <th>Late Applied</th>
-                    <th>Late Approved</th>
-                    <th>Late Rejected</th>
+                    <th>Late[L]</th>
+                    <th>L-Applied</th>
+                    <th>L-Approved</th>
+                    <th>L-Rejected</th>
                     <th>Leave</th>
                     <th>Weekend</th>
                     <th>Holiday</th>
