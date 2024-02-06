@@ -18,7 +18,8 @@
                     @foreach ($helps as $item)
 
                     <div class="col-md-12">
-                        <embed src="{{ asset('public/'.$item->attachment_path) }}" width="100%" height="700" alt="pdf" />
+                        <iframe src="{{ asset('public/'.$item->attachment_path) }}" width="100%" height="700" alt="pdf"></iframe>
+
                     </div>
                     @endforeach
                 </div>
