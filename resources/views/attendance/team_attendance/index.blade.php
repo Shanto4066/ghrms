@@ -231,7 +231,7 @@
                                     <div class="col-md-3 mt-3 hvr-grow">
 
                                         <div class="counter gray">
-                                            <span class="counter-value">0</span>
+                                            <span class="counter-value">{{ $today_att_sum[0]->LR ?? 0 }}</span>
                                             <h3>Late Rejected</h3>
                                         </div>
 
@@ -282,6 +282,7 @@
                     <th>Late</th>
                     <th>Late Applied</th>
                     <th>Late Approved</th>
+                    <th>Late Rejected</th>
                     <th>Leave</th>
                     <th>Weekend</th>
                     <th>Holiday</th>
@@ -546,6 +547,11 @@
                     {
                         data: 'Late_Approved',
                         name: 'Late_Approved'
+
+                    },
+                    {
+                        data: 'LR',
+                        name: 'LR'
 
                     },
                     {
