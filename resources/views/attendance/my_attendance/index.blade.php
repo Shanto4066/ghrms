@@ -86,7 +86,7 @@
         .form-control:focus {
             border-color: #34328F;
             box-shadow: 0 0 0 0rem rgba(40, 167, 69, 0.25);
-        } 
+        }
 
     </style>
 @endsection
@@ -189,12 +189,12 @@
 
 
                                             <div class="col-md-3 hvr-grow">
-                                                
+
                                                 <div class="counter gray">
                                                     <span class="total-late-reject counter-value">0</span>
                                                     <h3>Late Rejected</h3>
                                                 </div>
-                                                
+
                                             </div>
 
                                             <div class="col-md-3 hvr-grow" id="leav">
@@ -216,7 +216,7 @@
                                             </div>
 
                                         </div>
-                                    
+
                                 </div>
 
                             </div>
@@ -778,13 +778,31 @@
 
             var cMonthp = moment().add(1, 'months').format('MMM');
             var lastdate = moment(moment().format('YYYY')+'-'+moment().format('MMM')+'-'+'26','DD-MM-YYYY');
+            // if (moment() > lastdate) {
+            //     sd = 26 + '-' + mnt + '-' + cuyar;
+            //     ed = 25 + '-' + cMonthp + '-' + cuyar;
+            //     $('#date_form1').val(sd + ' - ' + ed);
+            // } else {
+            //     sd = 26 + '-' + cMonth + '-' + cuyar;
+            //     ed = 25 + '-' + mnt + '-' + cuyar;
+
+
+            //     $('#date_form1').val(sd + ' - ' + ed);
+            // }
+
             if (moment() > lastdate) {
-                sd = 26 + '-' + cMonth + '-' + cuyar;
-                ed = 25 + '-' + mnt + '-' + cuyar;
+
+
+                //last 30 days
+                sd = moment().subtract(29, 'days').format("DD-MMM-YY");
+                ed = moment().format("DD-MMM-YY");
                 $('#date_form1').val(sd + ' - ' + ed);
             } else {
-                sd = 25 + '-' + mnt + '-' + cuyar;
-                ed = 26 + '-' + cMonthp + '-' + cuyar;
+
+                // last 30 days
+                sd = moment().subtract(29, 'days').format("DD-MMM-YY");
+                ed = moment().format("DD-MMM-YY");
+
                 $('#date_form1').val(sd + ' - ' + ed);
             }
 
@@ -840,13 +858,13 @@
             aTable = $('#EntryTable').DataTable({
                 processing: false,
                 serverSide: false,
-                pageLength: 31,
+                pageLength: 30,
                 responsive: true,
                 columnDefs: [{
                     "defaultContent": "-",
                     "targets": "_all",
                 }],
-                lengthMenu: [10, 20, 31, 50, 100, 200, 500],
+                lengthMenu: [10, 20, 30, 50, 100, 200, 500],
                 bDestroy: true,
 
                 initComplete: function(settings, json) {

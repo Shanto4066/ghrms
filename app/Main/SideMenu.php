@@ -40,14 +40,7 @@ class SideMenu
                                 ],
                                 'title' => 'Roles',
                             ],
-                            // 'perm' => [
-                            //     'icon' => 'airplay',
-                            //     'route_name' => 'perm',
-                            //     'params' => [
-                            //         'layout' => 'side-menu',
-                            //     ],
-                            //     'title' => 'Permissions',
-                            // ],
+
                             'assign-perms' => [
                                 'icon' => 'airplay',
                                 'route_name' => 'assign-perm',
@@ -58,6 +51,116 @@ class SideMenu
                             ],
                         ],
                     ],
+                    'Company' => [
+                        'icon' => '',
+                        'title' => 'Company',
+                        'sub_menu' => [
+
+                            'BU Level' => [
+                                'icon' => '',
+                                'route_name' => 'go_bulevel',
+                                'params' => [
+                                    'layout' => 'side-menu',
+                                ],
+                                'title' => 'BU Level',
+                            ],
+                            'Branch' => [
+                                'icon' => '',
+                                'route_name' => 'branch.index',
+                                'params' => [
+                                    'layout' => 'side-menu',
+                                ],
+                                'title' => 'Branch',
+                            ],
+
+                        ],
+                    ],
+                    'dept' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'dept',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'Departments',
+                    ],
+                    'desig' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'desiglist',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'Designation',
+                    ],
+
+                    'AttenDance' => [
+                        'icon' => '',
+                        'title' => 'Attendance Settings',
+                        'sub_menu' => [
+
+                            'Weekend' => [
+                                'icon' => '',
+                                'route_name' => 'weekend.index',
+                                'params' => [
+                                    'layout' => 'side-menu',
+                                ],
+                                'title' => 'Weekend',
+                            ],
+                            'holidays' => [
+                                'icon' => '',
+                                'route_name' => 'go_holidays',
+                                'params' => [
+                                    'layout' => 'side-menu',
+                                ],
+                                'title' => 'Holidays',
+                            ],
+
+                            'Shifts' => [
+                                'icon' => '',
+                                'route_name' => 'addshifts',
+                                'params' => [
+                                    'layout' => 'side-menu',
+                                ],
+                                'title' => 'Shifts',
+                            ],
+
+
+                        ],
+                    ],
+                    'S.Leaves' => [
+                        'icon' => '',
+                        'title' => 'Leave Settings',
+                        'sub_menu' => [
+
+                            'Leave Type' => [
+                                'icon' => 'airplay',
+                                'route_name' => 'leaveType.index',
+                                'params' => [
+                                    'layout' => 'side-menu',
+                                ],
+                                'title' => 'Leave Type',
+                            ],
+                            'Leave Period' => [
+                                'icon' => 'airplay',
+                                'route_name' => 'leavePeriod.index',
+                                'params' => [
+                                    'layout' => 'side-menu',
+                                ],
+                                'title' => 'Leave Period',
+                            ],
+
+                            'leave_entitlement' => [
+                                'icon' => 'airplay',
+                                'route_name' => 'leave_entitlement',
+                                'params' => [
+                                    'layout' => 'side-menu',
+                                ],
+                                'title' => 'Entitlements',
+                            ],
+
+
+                        ],
+                    ],
+
                     'Payroll' => [
                         'icon' => '',
                         'title' => 'Payroll',
@@ -91,22 +194,6 @@ class SideMenu
                         ],
                     ],
 
-                    'dept' => [
-                        'icon' => 'airplay',
-                        'route_name' => 'dept',
-                        'params' => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title' => 'Departments',
-                    ],
-                    'desig' => [
-                        'icon' => 'airplay',
-                        'route_name' => 'desiglist',
-                        'params' => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title' => 'Designation',
-                    ],
                     'ChangePass' => [
                         'icon' => 'ri-key-2-line',
                         'route_name' => 'pim_cp_index',
@@ -114,62 +201,6 @@ class SideMenu
                             'layout' => 'side-menu',
                         ],
                         'title' => 'Change Password',
-                    ],
-                    'holidays' => [
-                        'icon' => 'airplay',
-                        'route_name' => 'go_holidays',
-                        'params' => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title' => 'Holidays',
-                    ],
-                    'BU Level' => [
-                        'icon' => 'airplay',
-                        'route_name' => 'go_bulevel',
-                        'params' => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title' => 'BU Level',
-                    ],
-                    'Shifts' => [
-                        'icon' => 'airplay',
-                        'route_name' => 'addshifts',
-                        'params' => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title' => 'Shifts',
-                    ],
-                    'Branch' => [
-                        'icon' => 'airplay',
-                        'route_name' => 'branch.index',
-                        'params' => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title' => 'Branch',
-                    ],
-                    'Weekend' => [
-                        'icon' => 'airplay',
-                        'route_name' => 'weekend.index',
-                        'params' => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title' => 'Weekend',
-                    ],
-                    'Leave Type' => [
-                        'icon' => 'airplay',
-                        'route_name' => 'leaveType.index',
-                        'params' => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title' => 'Leave Type',
-                    ],
-                    'Leave Period' => [
-                        'icon' => 'airplay',
-                        'route_name' => 'leavePeriod.index',
-                        'params' => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title' => 'Leave Period',
                     ],
                 ],
             ],
@@ -227,15 +258,6 @@ class SideMenu
                 'icon' => 'calendar',
                 'title' => 'Leave',
                 'sub_menu' => [
-                    'leave_entitlement' => [
-                        'icon' => 'airplay',
-                        'route_name' => 'leave_entitlement',
-                        'params' => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title' => 'Entitlements',
-                    ],
-
 
                     'leave_application' => [
                         'icon' => 'airplay',

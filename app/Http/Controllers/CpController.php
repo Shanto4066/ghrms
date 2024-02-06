@@ -17,7 +17,7 @@ class CpController extends Controller
     public function ops(Request $request)
     {
 
-        dd($request->all());
+        // dd($request->all());
 
         $user = User::where('email', Auth::user()->email)
             // ->orWhere('username', Auth::user()->username)
@@ -30,8 +30,10 @@ class CpController extends Controller
                 $userData = Hash::make($request->rnewpass);
                 try {
                     User::where('id', Auth::user()->id)->update(['password' => $userData]);
+                    return response()->json(['mes' => $e->getMessage()]);
+
                 } catch (\Exception $e) {
-                    return response()->json(['mes' => $e->getMessage(), 'mt' => 'e']);
+                    return response()->json(['mes' => $e->getMessage()]);
             }
         }
 

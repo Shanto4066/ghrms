@@ -16,6 +16,7 @@ use App\Models\emp\emp_language;
 use App\Models\emp\emp_reference;
 use App\Models\emp\emp_training;
 use App\Models\role\Role;
+use App\Models\payroll\Payroll_master;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -41,7 +42,9 @@ class pimController extends Controller
 
         $user_info = User::where('emp_id', $request->emp)->first();
 
-        return view('PIM.index', compact('emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health'));
+        $payRoll = Payroll_master::where('company_type',$emp->company_type)->where('company_id',$emp->company_id)->first();
+
+        return view('PIM.index', compact('emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health','payRoll'));
     }
 
     public function index()
@@ -780,10 +783,10 @@ class pimController extends Controller
             'emergency_name' => $emp_cont->emergency_name,
             'emergency_relation' => $emp_cont->emergency_relation,
             'emergency_mobile' => $emp_cont->emergency_mobile,
-            'emergency_email' => $emp_cont->emergency_email,
-            'emergency_phone' => $emp_cont->emergency_phone,
-            'language_name' => $lang->language_name,
-            'language_proficiency' => $lang->proficiency,
+            'emergency_email' => $emp_cont->emergency_email ?? '',
+            'emergency_phone' => $emp_cont->emergency_phone ?? '',
+            'language_name' => $lang->language_name ?? '',
+            'language_proficiency' => $lang->proficiency ?? '',
         ]);
 
     }

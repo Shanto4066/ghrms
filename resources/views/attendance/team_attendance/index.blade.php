@@ -67,6 +67,14 @@
                 height: 100px;
                 margin: 0px 0 0 105px;
             }
+
+            .first {
+                order: 2;
+            }
+
+            .second {
+                order: 1;
+            }
         }
     </style>
 @endsection
@@ -81,7 +89,7 @@
         <div class="card mb-2">
             <div class="card-body">
                 <div class="row">
-                    <div class="col-md-3">
+                    <div class="col-md-5 first">
                         <div class="card">
                             <div class="card-body" style="min-height: 200px;">
                                 <form id="attendance-search">
@@ -171,11 +179,11 @@
                         </div>
                     </div>
 
-                    <div class="col-md-9">
+                    <div class="col-md-7 second">
                         <div class="card">
                             <span class="title-of-represent p-5 pb-0"> <b>Today's Attendance</b></span>
                             <div class="card-body">
-                                <div class="row">
+                                {{-- <div class="row">
                                     <div class="col-md-12">
                                         <div class="row">
                                             <div class="col-md-3">
@@ -216,7 +224,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            {{-- complete --}}
+
                                             <div class="col-md-3">
                                                 <div class="card w3-deep-purple ">
                                                     <div class="card-header text-center w3-text-white">
@@ -288,6 +296,80 @@
 
                                         </div>
                                     </div>
+                                </div> --}}
+
+                                <div class="row m-1">
+
+                                    <div class="col-md-3 hvr-grow" id="pres">
+                                        <div class="counter green">
+                                            <span class="counter-value">{{ $today_att_sum[0]->Present ?? '0' }}</span>
+                                            <h3>Present</h3>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3 hvr-grow" id="abse">
+                                        <div class="counter red">
+                                            <span class="counter-value">{{ $today_att_sum[0]->Absent ?? '0' }}</span>
+                                            <h3>Absent</h3>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-3 hvr-grow" id="lates">
+                                        <div class="counter purple">
+                                            <span class="counter-value">{{ $today_att_sum[0]->Late ?? '0' }}</span>
+                                            <h3>Late</h3>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3 hvr-grow" id="late_app">
+                                        <div class="counter pink">
+                                            <span class="counter-value">{{ $today_att_sum[0]->Late_Applied ?? '0' }}</span>
+                                            <h3>Late Applied</h3>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="row m-1">
+                                    <div class="col-md-3 mt-3 hvr-grow">
+
+                                        <div class="counter blue" id="late_appr">
+                                            <span class="counter-value">{{ $today_att_sum[0]->Late_Approved ?? 0 }}</span>
+                                            <h3>Late Approved</h3>
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="col-md-3 mt-3 hvr-grow">
+
+                                        <div class="counter gray">
+                                            <span class="counter-value">0</span>
+                                            <h3>Late Rejected</h3>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-3 mt-3 hvr-grow" id="leav">
+
+                                        <div class="counter yellow">
+                                            <span class="counter-value">{{ $today_att_sum[0]->leaves ?? 0 }}</span>
+                                            <h3>Leave</h3>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-3 mt-3 hvr-grow" id="offdays">
+
+                                        <div class="counter ba">
+                                            <span
+                                                class="counter-value">{{ $today_att_sum[0]->Weekend + $today_att_sum[0]->Holiday ?? 0 }}</span>
+                                            <h3>off Days</h3>
+                                        </div>
+
+                                    </div>
+
                                 </div>
                             </div>
                         </div>
@@ -296,33 +378,34 @@
             </div>
         </div>
 
-        <div class="card">
+        {{-- <div class="card">
             <div class="card-header text-center">
                 <span class="attendance-date"></span>
             </div>
             <div class="card-body">
-                <table class="table table-hover table-striped" id="EntryTable" width="100%">
-                    <thead>
-                        <tr class="intro-y-">
-                            <th>SL#</th>
-                            <th>Employee Name</th>
-                            <th> Present </th>
-                            <th>Absent</th>
-                            <th>Late</th>
-                            <th>Late Applied</th>
-                            <th>Late Approved</th>
-                            <th>Leave</th>
-                            <th>Weekend</th>
-                            <th>Holiday</th>
-                            <th>Details</th>
-                        </tr>
-                    </thead>
-                    <tbody>
 
-                    </tbody>
-                </table>
             </div>
-        </div>
+        </div> --}}
+        <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable" width="100%">
+            <thead>
+                <tr class="intro-y-">
+                    {{-- <th>SL#</th> --}}
+                    <th>Employee Name</th>
+                    <th> Present </th>
+                    <th>Absent</th>
+                    <th>Late</th>
+                    <th>Late Applied</th>
+                    <th>Late Approved</th>
+                    <th>Leave</th>
+                    <th>Weekend</th>
+                    <th>Holiday</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
     </div>
 @endsection
 
@@ -338,28 +421,43 @@
             $('.select2').select2();
             $('#status').select2();
             $('#employee_id').select2();
-            // sd = moment().format("YYYY-MM-DD");
-            // ed = moment().format("YYYY-MM-DD");
 
             var mnt = moment().format('MMM');
-            var yar = moment().format('YYYY') - 1;
             var cuyar = moment().format('YYYY');
 
             var cMonth = moment().add(-1, 'months').format('MMM');
 
             var cMonthp = moment().add(1, 'months').format('MMM');
-            var lastdate = moment(moment().format('YYYY')+'-'+moment().format('MMM')+'-'+'26','DD-MM-YYYY');
+            var lastdate = moment(moment().format('YYYY') + '-' + moment().format('MMM') + '-' + '26',
+                'DD-MM-YYYY');
+
+
+            // if (moment() > lastdate) {
+            //     sd = 26 + '-' + mnt + '-' + cuyar;
+            //     ed = 25 + '-' + cMonthp + '-' + cuyar;
+            //     $('#date_form1').val(sd + ' - ' + ed);
+            // } else {
+            //     sd = 26 + '-' + cMonth + '-' + cuyar;
+            //     ed = 25 + '-' + mnt + '-' + cuyar;
+
+
+            //     $('#date_form1').val(sd + ' - ' + ed);
+            // }
+
             if (moment() > lastdate) {
-                sd = 26 + '-' + cMonth + '-' + cuyar;
-                ed = 25 + '-' + mnt + '-' + cuyar;
+                //last 30 days
+                sd = moment().subtract(29, 'days').format("DD-MMM-YY");
+                ed = moment().format("DD-MMM-YY");
                 $('#date_form1').val(sd + ' - ' + ed);
             } else {
-                sd = 25 + '-' + mnt + '-' + cuyar;
-                ed = 26 + '-' + cMonthp + '-' + cuyar;
+                // last 30 days
+                sd = moment().subtract(29, 'days').format("DD-MMM-YY");
+                ed = moment().format("DD-MMM-YY");
+
                 $('#date_form1').val(sd + ' - ' + ed);
             }
 
-            attendance_flter(sd, ed, employee_id,com_id,deprt_id);
+            attendance_flter(sd, ed, employee_id, com_id, deprt_id);
 
         });
 
@@ -390,7 +488,7 @@
                 // deprt_id = $("#deprt_id").val();
                 sd = from_date;
                 ed = to_date;
-                attendance_flter(from_date, to_date, employee_id,com_id,deprt_id);
+                attendance_flter(from_date, to_date, employee_id, com_id, deprt_id);
 
             }
         );
@@ -456,7 +554,7 @@
             var from_d = moment(sd).format('YYYY-MM-DD');
             var to_d = moment(ed).format('YYYY-MM-DD');
 
-            attendance_flter(from_d, to_d, employee_id,com_id,deprt_id);
+            attendance_flter(from_d, to_d, employee_id, com_id, deprt_id);
 
         });
 
@@ -468,7 +566,7 @@
             var to_d = moment(ed).format('YYYY-MM-DD');
             deprt_id = $("#deprt_id").val();
 
-            attendance_flter(from_d, to_d, employee_id,com_id,deprt_id);
+            attendance_flter(from_d, to_d, employee_id, com_id, deprt_id);
 
         });
 
@@ -480,11 +578,11 @@
             var from_d = moment(sd).format('YYYY-MM-DD');
             var to_d = moment(ed).format('YYYY-MM-DD');
 
-            attendance_flter(from_d, to_d, employee_id,com_id,deprt_id);
+            attendance_flter(from_d, to_d, employee_id, com_id, deprt_id);
 
         });
 
-        function attendance_flter(from_date, to_date, employee_id,com_id,deprt_id) {
+        function attendance_flter(from_date, to_date, employee_id, com_id, deprt_id) {
             var com_types = $('#company_type').val();
             //data table
             aTable = $('#EntryTable').DataTable({
@@ -495,11 +593,11 @@
                     "defaultContent": "-",
                     "targets": "_all",
                 }],
-                pageLength: 31,
+                pageLength: 25,
                 ordering: false,
                 lengthMenu: [
-                    [10, 25, 31, 50, 100, -1],
-                    [10, 25, 31, 50, 100, "All"]
+                    [10, 25, 50, 100, -1],
+                    [10, 25, 50, 100, "All"]
                 ],
                 bDestroy: true,
                 language: {
@@ -508,8 +606,6 @@
                 initComplete: function(settings, json) {
                     $('.attendance-date').html('<b>Attendance From ' + moment(from_date).format('DD-MMM-YYYY') +
                         ' To ' + moment(to_date).format('DD-MMM-YYYY') + '</b>');
-
-
                 },
                 ajax: {
                     url: "{{ route('team-Attendance.get-my-team-attendance') }}",
@@ -522,10 +618,11 @@
                         deprt_id: deprt_id,
                     }
                 },
-                columns: [{
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex'
-                    },
+                columns: [
+                    // {
+                    //     data: 'DT_RowIndex',
+                    //     name: 'DT_RowIndex'
+                    // },
                     {
                         render: function(data, type, row) {
 

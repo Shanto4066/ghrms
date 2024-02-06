@@ -17,7 +17,7 @@ class HomeController extends Controller
 
         $emp_mid = Auth::user()->emp_id;
 
-        $topData = DB::select('select 
+        $topData = DB::select('select
         (SELECT COUNT(id) ttl_emp from emps e) ttl_emp,
         (SELECT COUNT(id) yes_emp from emps e WHERE e.status ="Active") yes_emp,
         (SELECT COUNT(id) no_emp from emps e WHERE e.status ="Inactive") no_emp,
@@ -37,11 +37,11 @@ class HomeController extends Controller
             WHEN time(now())>"12:00:00" and time(now())<"16:59:00" THEN "Good afternoon"
             ELSE "Good evening"
         end as greetings,time_format(intime,"%h:%i") intime,time_format(outtime,"%h:%i") outtime, if (time_format(intime,"%h:%i")=time_format(outtime,"%h:%i"),"00:00",time_format(working_hour,"%h:%i")) working_hour
-        from emps e ,users u,t_att_status_log tasl  
-        where e.id =u.emp_id and u.emp_id =tasl.emp_mid and tasl.att_date="2024-01-29" and e.id =?',[$emp_mid]);
+        from emps e ,users u,t_att_status_log tasl
+        where e.id =u.emp_id and u.emp_id =tasl.emp_mid and tasl.att_date=curdate() and e.id =?',[$emp_mid]);
         // $pInfo=json_encode($personal_info);
 
         // dd($pieRes);
-        return view('home.home',compact('topData','pieRes','pInfo')); 
+        return view('home.home',compact('topData','pieRes','pInfo'));
     }
 }
