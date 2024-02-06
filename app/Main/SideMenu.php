@@ -286,6 +286,15 @@ class SideMenu
                 ],
             ],
 
+            'Reports' => [
+                'icon' => 'file-text',
+                'route_name' => 'system.reports.index',
+                'params' => [
+                    'layout' => 'side-menu',
+                ],
+                'title' => 'Reports',
+            ],
+
             'inbox' => [
                 'icon' => 'inbox',
                 'route_name' => 'inbox',
