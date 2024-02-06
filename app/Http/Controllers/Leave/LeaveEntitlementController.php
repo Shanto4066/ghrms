@@ -142,13 +142,13 @@ class LeaveEntitlementController extends Controller
         $prodata_type = $request->prodata_type;
 
         if ($company_type == 'BU') {
-            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->paginate(10);
+            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->get();
 
         } elseif ($company_type == 'SBU') {
-            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->paginate(10);
+            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->get();
 
         } elseif ($company_type = "BO") {
-            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->paginate(10);
+            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->get();
 
         }
         if ($leave_type == "All") {
