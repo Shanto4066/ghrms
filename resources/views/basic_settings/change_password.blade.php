@@ -71,9 +71,6 @@
 
             var allInputs = $("#myform").serialize();
 
-            // if (firstValue == allInputs) {
-            //     message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
-            // } else {
                 $.ajax({
                     beforeSend: function() {
                         $("#cplogo").addClass("spinner");
@@ -92,14 +89,13 @@
                     data: allInputs,
                     success: function(res) {
                         if (res.mt == 'e') {
-                            message(res.mes, '#FF0000', 'white', 'error', 'Error');
+                            message(res.mes, '#FF0000', 'white', 'error', 'error');
                         } else {
-                            message(res.mes, '#FF0000', 'white', 'error', 'Error');
+                            message(res.mes, '#29912b', 'white', 'error', 'Success');
                             // window.location = "/logout";
                         }
                     }
                 });
-            // }
 
         }
 

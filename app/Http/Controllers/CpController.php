@@ -26,26 +26,27 @@ class CpController extends Controller
             ->first();
 
 
-            if ($user && Hash::check($request->oldpass, $user->password)) {
-                $userData = Hash::make($request->rnewpass);
-                try {
-                    User::where('id', Auth::user()->id)->update(['password' => $userData]);
-                    return response()->json(['mes' => $e->getMessage()]);
+            // if ($user && Hash::check($request->oldpass, $user->password)) {
 
-                } catch (\Exception $e) {
-                    return response()->json(['mes' => $e->getMessage()]);
-            }
+            //         $userData = Hash::make($request->rnewpass);
+            //         try {
+            //             User::where('id', Auth::user()->id)->update(['password' => $userData]);
+            //             return response()->json(['mes' => "Password has changed."]);
+
+            //         } catch (\Exception $e) {
+            //             return response()->json(['mes' => $e->getMessage()]);
+            //     }
+            // }
+
+
+
+        if ($user && Hash::check($request->oldpass, $user->password)) {
+            $userData = Hash::make($request->rnewpass);
+            User::where('id', Auth::user()->id)->update(['password' => $userData]);
+
+            return response()->json(['mes' => 'Successfully Updated.', 'mt' => 's']);
+        } else {
+            return response()->json(['mes' => 'Old Password is Wrong!.', 'mt' => 'e']);
         }
-
-
-
-        // if ($user && Hash::check($request->oldpass, $user->password)) {
-        //     $userData = Hash::make($request->rnewpass);
-        //     User::where('id', Auth::user()->id)->update(['password' => $userData]);
-
-        //     return response()->json(['mes' => 'Successfully Updated.', 'mt' => 's']);
-        // } else {
-        //     return response()->json(['mes' => 'Old Password is Wrong!.', 'mt' => 'e']);
-        // }
     }
 }
