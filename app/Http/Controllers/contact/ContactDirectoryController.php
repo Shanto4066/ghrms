@@ -52,15 +52,8 @@ class ContactDirectoryController extends Controller
                 ->selectRaw('v_emp_info.id as id,v_emp_info.emp_code as emp_code,v_emp_info.full_name as fullName,v_emp_info.desig_name as desig_name,v_emp_info.depart_name as depart_name,v_emp_info.company as company,v_emp_info.image_path as img_link,v_emp_info.office_email as office_email,v_emp_info.office_extension as office_extension,branches.branch_name as off_location,emps.gender as gndr,v_emp_info.office_mobile as office_mobile,emp_contacts.office_phone as office_phone')
                 ->orderByDesc('id');
                 if($request->queries){
-                    $con_dire_emps->where('v_emp_info.full_name','like', "%{$request->queries}%");
-                    $con_dire_emps->orWhere('v_emp_info.desig_name','like', "%{$request->queries}%");
-                    $con_dire_emps->orWhere('v_emp_info.depart_name','like', "%{$request->queries}%");
-                    $con_dire_emps->orWhere('v_emp_info.company','like', "%{$request->queries}%");
-                    $con_dire_emps->orWhere('v_emp_info.office_email','like', "%{$request->queries}%");
-                    $con_dire_emps->orWhere('v_emp_info.office_extension','like', "%{$request->queries}%");
-                    $con_dire_emps->orWhere('branches.branch_name','like', "%{$request->queries}%");
-                    $con_dire_emps->orWhere('v_emp_info.office_mobile','like', "%{$request->queries}%");
-                    $con_dire_emps->orWhere('emp_contacts.office_phone','like', "%{$request->queries}%");
+                    $con_dire_emps->where('v_emp_info.full_name','like', "%$request->queries%");
+                    $con_dire_emps->orWhere('v_emp_info.desig_name','like', "%$request->queries%");
                 }
 
         $datas =  $con_dire_emps->get();
