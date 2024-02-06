@@ -181,7 +181,7 @@
 
                     <div class="col-md-7 second">
                         <div class="card">
-                            <span class="title-of-represent p-5 pb-0"> <b>Today's Attendance</b></span>
+                            <span class="card-header text-center"> <b>Today's ({{ date('d-M-y , l') }}) Attendance Person</b></span>
                             <div class="card-body">
 
                                 <div class="row m-1">
