@@ -313,6 +313,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('/help-update/{help}', [HelpController::class, 'update'])->name('help.update');
     Route::get('/create-help', [HelpController::class, 'create'])->name('help.create');
     Route::post('/create-help-store', [HelpController::class, 'store'])->name('help.store');
+    Route::get('/delete/{help}', [HelpController::class, 'delete'])->name('help.delete');
 
 });
 Route::middleware('auth')->group(function () {

@@ -159,8 +159,12 @@ class HelpController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function delete(Help $help)
     {
-        //
+        $help->delete();
+        $notify = ['messege' => 'Successfully Deleted', 'alert-type' => 's'];
+
+        return redirect()->route('help.index')->with($notify);
+
     }
 }

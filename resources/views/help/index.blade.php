@@ -88,7 +88,7 @@
             if (ty == 1) {
                 window.location.href = route('help.edit', eid);
             } else {
-                window.location.href = route('pimProfileView', eid);
+                window.location.href = route('help.delete', eid);
             }
 
         }
