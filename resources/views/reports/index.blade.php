@@ -24,18 +24,6 @@
                 </ul>
             </div>
 
-            <div class="col-md-3" style="padding: 10px; min-height: 400px; margin-right: 15px;">
-                <h3 style="font-size: 18px;" class="mb-3">Attendance Report </h3>
-                <ul>
-                    <li>
-                        <a href="" style="font-size: 14px;">- Custom Attendance Report</a>
-                    </li>
-                    <li>
-                        <a href="" style="font-size: 14px;">- Others Report</a>
-                    </li>
-                </ul>
-            </div>
-
         </div>
     </div>
 @endsection
