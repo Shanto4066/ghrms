@@ -1,0 +1,33 @@
+@extends('../layout/' . $layout)
+
+@section('subhead')
+    <title>Help Desk</title>
+@endsection
+
+
+@section('subcontent')
+    <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
+        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Help Desk</h2>
+
+    </div>
+
+    <div class="box p-5" style="min-height: 550px;">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    @foreach ($helps as $item)
+
+                    <div class="col-md-12">
+                        <embed src="{{ asset($item->attachment_path) }}" width="100%" height="700" alt="pdf" />
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+@section('script')
+    <script type="text/javascript">
+
+    </script>
+@endsection

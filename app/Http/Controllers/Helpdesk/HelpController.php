@@ -161,10 +161,25 @@ class HelpController extends Controller
      */
     public function delete(Help $help)
     {
+
+
+        if ($help->attachment_path) {
+            $filePath = public_path() . $help->attachment_path;
+            File::delete($filePath);
+        }
+
         $help->delete();
+
         $notify = ['messege' => 'Successfully Deleted', 'alert-type' => 's'];
 
         return redirect()->route('help.index')->with($notify);
 
+    }
+
+    public function shows()
+    {
+        $helps = Help::where('status',1)->get();
+
+        return view('help.shows',compact('helps'));
     }
 }

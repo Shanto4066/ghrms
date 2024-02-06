@@ -314,6 +314,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('/create-help', [HelpController::class, 'create'])->name('help.create');
     Route::post('/create-help-store', [HelpController::class, 'store'])->name('help.store');
     Route::get('/delete/{help}', [HelpController::class, 'delete'])->name('help.delete');
+    Route::get('/help-me', [HelpController::class, 'shows'])->name('help.shows');
 
 });
 Route::middleware('auth')->group(function () {
