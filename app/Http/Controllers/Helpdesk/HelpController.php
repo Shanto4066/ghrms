@@ -79,7 +79,7 @@ class HelpController extends Controller
         } else {
             $help = new Help;
             $help->title = $request->title;
-            $help->attachment_path = '/resources/files/help/'.$fileName;
+            // $help->attachment_path = '/resources/files/help/'.$fileName;
             // $help->file_name = $fileName;
             $help->details = Purifier::clean($request->get('details'));
             $help->created_by =  Auth::user()->id;
