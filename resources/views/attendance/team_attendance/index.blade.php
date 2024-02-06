@@ -159,7 +159,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-md-12">
+                                        {{-- <div class="col-md-12">
                                             <div class="form-label-group in-border mt-3">
                                                 <select class="custom-select w-100 form-control select2 department_list"
                                                     id="deprt_id" name="deprt_id" form="attendance-search">
@@ -171,7 +171,7 @@
                                                 </select>
                                                 <label for="deprt">Department</label>
                                             </div>
-                                        </div>
+                                        </div> --}}
 
                                     </div>
                                 </form>
@@ -183,120 +183,6 @@
                         <div class="card">
                             <span class="title-of-represent p-5 pb-0"> <b>Today's Attendance</b></span>
                             <div class="card-body">
-                                {{-- <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="row">
-                                            <div class="col-md-3">
-                                                <div class="card w3-green ">
-                                                    <div class="card-header text-center">
-                                                        <h3 class="card-dashboard">
-                                                            <b>Present</b>
-                                                        </h3>
-                                                    </div>
-                                                    <div class="card-body text-center">
-                                                        <h1 class="card-count"> <span
-                                                                class="total-present counter-value">{{ $today_att_sum[0]->Present }}</span>
-                                                        </h1>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="card w3-blue-gray ">
-                                                    <div class="card-header text-center ">
-                                                        <h3 class="card-dashboard"><b>Absent</b></h3>
-                                                    </div>
-                                                    <div class="card-body text-center ">
-                                                        <h1 class="card-count"><span
-                                                                class="total-absent counter-value">{{ $today_att_sum[0]->Absent }}</span>
-                                                        </h1>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="card w3-teal ">
-                                                    <div class="card-header text-center ">
-                                                        <h3 class="card-dashboard"><b>Late</b></h3>
-                                                    </div>
-                                                    <div class="card-body text-center ">
-                                                        <h1 class="card-count"><span
-                                                                class="total-late counter-value">{{ $today_att_sum[0]->Late }}</span>
-                                                        </h1>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <div class="card w3-deep-purple ">
-                                                    <div class="card-header text-center w3-text-white">
-                                                        <h5 class="card-dashboard"><b>Late Applied</b></h5>
-                                                    </div>
-                                                    <div class="card-body text-center w3-text-white">
-                                                        <h1 class="card-count"><span
-                                                                class="total-late-applied counter-value">{{ $today_att_sum[0]->Late_Applied }}</span>
-                                                        </h1>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12 mt-3">
-                                        <div class="row">
-                                            <div class="col-md-3">
-                                                <div class="card  w3-indigo">
-                                                    <div class="card-header text-center w3-text-white">
-                                                        <h5 class="card-dashboard"><b>Late Approved</b></h5>
-                                                    </div>
-                                                    <div class="card-body text-center w3-text-white">
-                                                        <h1 class="card-count"><span
-                                                                class="total-late-approved counter-value">{{ $today_att_sum[0]->Late_Approved }}</span>
-                                                        </h1>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-
-                                            <div class="col-md-3">
-                                                <div class="card w3-red ">
-                                                    <div class="card-header text-center">
-                                                        <h5 class="card-dashboard"><b>Late Rejected</b></h5>
-                                                    </div>
-                                                    <div class="card-body text-center">
-                                                        <h1 class="card-count"><span
-                                                                class="total-late-reject counter-value">0</span>
-                                                        </h1>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <div class="card w3-cyan ">
-                                                    <div class="card-header text-center w3-text-white">
-                                                        <h5 class="card-dashboard"><b>Leave</b></h5>
-                                                    </div>
-                                                    <div class="card-body text-center w3-text-white">
-                                                        <h1 class="card-count counter-value"><span
-                                                                class="total-leaves">{{ $today_att_sum[0]->leaves }}</span>
-                                                        </h1>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <div class="card  w3-purple">
-                                                    <div class="card-header text-center">
-                                                        <h5 class="card-dashboard"><b>Weekend & Holiday</b></h5>
-                                                    </div>
-                                                    <div class="card-body text-center">
-                                                        <h1 class="card-count "><span
-                                                                class="total-late-absent counter-value">{{ $today_att_sum[0]->Weekend + $today_att_sum[0]->Holiday }}</span>
-                                                        </h1>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                </div> --}}
 
                                 <div class="row m-1">
 

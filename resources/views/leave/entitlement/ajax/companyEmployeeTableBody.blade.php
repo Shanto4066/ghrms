@@ -52,15 +52,7 @@
                     @endforeach
                 </tr>
             @endforeach
-            <div class="ajax-pagination-area">
 
-
-                {{ $employeeHistory->appends([
-                    'employeeHistory' => isset($employeeHistory) ? $employeeHistory : null
-                    ])->render()
-                }}
-
-            </div>
         @endisset
     </tbody>
 </table>
