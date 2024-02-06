@@ -41,7 +41,7 @@ class LeaveEntitlementController extends Controller
 
     public function create(Request $request)
     {
-        $employees = Emp::where('status', 'Active')->where('emp_type', '<>', 9)->Where('emp_type', '<>', 10)->get();
+        $employees = Emp::where('status', 'Active')->where('emp_type', '<>', 9)->Where('emp_type', '<>', 10)->where('status','Active')->get();
         $leavePeriods = LeavePeriod::where('status', 1)->get();
         // dd($employees);
         return view('leave.entitlement.create', ['employees' => $employees, 'leavePeriods' => $leavePeriods]);
@@ -142,13 +142,13 @@ class LeaveEntitlementController extends Controller
         $prodata_type = $request->prodata_type;
 
         if ($company_type == 'BU') {
-            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->get();
+            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->where('status','Active')->get();
 
         } elseif ($company_type == 'SBU') {
-            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->get();
+            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->where('status','Active')->get();
 
         } elseif ($company_type = "BO") {
-            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->get();
+            $employeeHistory = Emp::where('company_type', $company_type)->where('company_id', $com_id)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->where('status','Active')->get();
 
         }
         if ($leave_type == "All") {
@@ -361,7 +361,7 @@ class LeaveEntitlementController extends Controller
 
         if ($policy_type == 'non_policy_base') {
             if ($prodata_type == "non_prorata") {
-                $employees = Emp::where('company_type', $company_type)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->where('company_id', $company_id)->get();
+                $employees = Emp::where('company_type', $company_type)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->where('status','Active')->where('company_id', $company_id)->get();
                 foreach ($employees as $employeeHistory) {
 
                     if (strtoupper($employeeHistory->gender) == 'MALE') {
