@@ -303,9 +303,8 @@
             <div class="col-md-9">
 
             </div>
-            <div class="col-md-3  dark:border-darkmode-400">
-                <div class="intro-y box  dark:border-darkmode-400">
-                    <div class="card shadow-lg rounded-3">
+            <div class="col-md-3">
+                    <div class="card shadow-lg rounded-3 dark-bg-dark-2">
                         <div class="card-body p-1">
                             <div class="d-flex justify-content-between p-1">
                                 <div class="float-left">
@@ -366,7 +365,6 @@
                             </div>
                         </div>
                     </div>
-                </div>
             </div>
         </div>
     @endsection
