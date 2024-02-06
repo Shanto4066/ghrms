@@ -507,9 +507,9 @@
 
                             var html = '';
                             html += '<div class="d-block">';
-                            html += '<div>' + fullname + '</div>';
+                            html += '<div><b>' + fullname + '</b></div>';
                             html += '<div>' + desig_names + '</div>';
-                            html += '<div><b>' + emp_comp + '</b></div>';
+                            html += '<div>' + emp_comp + '</div>';
                             html += '</div>';
 
                             return html;

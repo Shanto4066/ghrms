@@ -37,13 +37,13 @@ class AttendanceDashboardController extends Controller
             $to_date = date_format(date_create($request->to_date), "Y-m-d");
 
             $date = \Carbon\Carbon::today()->subDays(30);
-
+ 
             $isAdmin = Auth::user()->role_id;
 
             $data = DB::table('v_team_att1')
                 ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
                 ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
-                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')->whereBetween('att_date', [$from_date, $to_date])->groupBy('full_name');
+                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')->whereBetween('att_date', [$from_date, $to_date])->groupBy('full_name');
             if ($request->employee_id) {
                 $data->where('emp_mid', $request->employee_id)->get();
             }

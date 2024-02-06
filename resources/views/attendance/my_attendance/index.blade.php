@@ -139,7 +139,7 @@
 
                     <div class="col-md-7">
                         <div class="card">
-                            <span class="title-of-represent p-2 pb-0"> </span>
+                            <span class="title-of-represent card-header text-center"> </span>
                             <div class="card-body">
 
                                 <div class="row">

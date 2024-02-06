@@ -76,7 +76,6 @@
                 order: 1;
             }
         }
-
     </style>
 @endsection
 
@@ -298,14 +297,14 @@
 
                                     <div class="col-md-3 hvr-grow" id="pres">
                                         <div class="counter green">
-                                            <span class="counter-value">{{ $today_att_sum[0]->Present ?? '0'}}</span>
+                                            <span class="counter-value">{{ $today_att_sum[0]->Present ?? '0' }}</span>
                                             <h3>Present</h3>
                                         </div>
                                     </div>
 
                                     <div class="col-md-3 hvr-grow" id="abse">
                                         <div class="counter red">
-                                            <span class="counter-value">{{ $today_att_sum[0]->Absent ?? '0'}}</span>
+                                            <span class="counter-value">{{ $today_att_sum[0]->Absent ?? '0' }}</span>
                                             <h3>Absent</h3>
                                         </div>
                                     </div>
@@ -313,14 +312,14 @@
 
                                     <div class="col-md-3 hvr-grow" id="lates">
                                         <div class="counter purple">
-                                            <span class="counter-value">{{ $today_att_sum[0]->Late ?? '0'}}</span>
+                                            <span class="counter-value">{{ $today_att_sum[0]->Late ?? '0' }}</span>
                                             <h3>Late</h3>
                                         </div>
                                     </div>
 
                                     <div class="col-md-3 hvr-grow" id="late_app">
                                         <div class="counter pink">
-                                            <span class="counter-value">{{ $today_att_sum[0]->Late_Applied ?? '0'}}</span>
+                                            <span class="counter-value">{{ $today_att_sum[0]->Late_Applied ?? '0' }}</span>
                                             <h3>Late Applied</h3>
                                         </div>
                                     </div>
@@ -331,7 +330,8 @@
                                     <div class="col-md-3 mt-3 hvr-grow">
 
                                         <div class="counter blue" id="late_appr">
-                                            <span class="counter-value">{{ $today_att_sum[0]->Late_Approved ?? '0'}}</span>
+                                            <span
+                                                class="counter-value">{{ $today_att_sum[0]->Late_Approved ?? '0' }}</span>
                                             <h3>Late Approved</h3>
                                         </div>
 
@@ -341,7 +341,7 @@
                                     <div class="col-md-3 mt-3 hvr-grow">
 
                                         <div class="counter gray">
-                                            <span class="counter-value">{{ $today_att_sum[0]->LR ?? '0'}}</span>
+                                            <span class="counter-value">{{ $today_att_sum[0]->LR ?? '0' }}</span>
                                             <h3>Late Rejected</h3>
                                         </div>
 
@@ -352,7 +352,7 @@
                                         <div class="counter yellow">
                                             <span class="counter-value">
 
-                                                {{ $today_att_sum[0]->leaves ?? '0'}}
+                                                {{ $today_att_sum[0]->leaves ?? '0' }}
                                             </span>
                                             <h3>Leave</h3>
                                         </div>
@@ -365,7 +365,7 @@
                                             <span class="counter-value">
                                                 {{ $today_att_sum[0]->Weekend + $today_att_sum[0]->Holiday }}
                                             </span>
-                                            <h3 >off Days</h3>
+                                            <h3>off Days</h3>
                                         </div>
 
                                     </div>
@@ -376,19 +376,29 @@
                         </div>
                     </div>
                 </div>
+                {{-- <div class="row mt-5 text-center">
+                    <div class="col-md-2">LA=Late Applied</div>
+                    <div class="col-md-2"></div>
+                    <div class="col-md-2"></div>
+                </div> --}}
             </div>
         </div>
-        <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable" width="100%">
+        <table class="table table-sm table-responsive border table-bordered table-striped table-hover" id="EntryTable"
+            width="100%">
             <thead>
+                {{-- <tr class="">
+                    <th colspan="3"></th>
+                    <th class="text-center" colspan="4">Late</th>
+                    <th colspan="4"></th>
+                </tr> --}}
                 <tr class="intro-y-">
-                    {{-- <th>SL#</th> --}}
                     <th>Employee Name</th>
                     <th> Present </th>
                     <th>Absent</th>
-                    <th>Late</th>
-                    <th>Late Applied</th>
-                    <th>Late Approved</th>
-                    <th>Late Rejected</th>
+                    <th>Late(L)</th>
+                    <th>L-Applied</th>
+                    <th>L-Approved</th>
+                    <th>L-Rejected</th>
                     <th>Leave</th>
                     <th>Weekend</th>
                     <th>Holiday</th>
@@ -420,7 +430,8 @@
             var cMonth = moment().add(-1, 'months').format('MMM');
 
             var cMonthp = moment().add(1, 'months').format('MMM');
-            var lastdate = moment(moment().format('YYYY')+'-'+moment().format('MMM')+'-'+'26','DD-MM-YYYY');
+            var lastdate = moment(moment().format('YYYY') + '-' + moment().format('MMM') + '-' + '26',
+            'DD-MM-YYYY');
             if (moment() > lastdate) {
                 // example 26-jan-2024 to 25-feb-2024
                 // sd = 26 + '-' + mnt + '-' + cuyar;
@@ -628,7 +639,7 @@
                 processing: false,
                 responsive: true,
                 serverSide: false,
-                pageLength:25,
+                pageLength: 25,
                 lengthMenu: [
                     [10, 25, 50, 100, -1],
                     [10, 25, 50, 100, "All"]
@@ -644,117 +655,6 @@
                     }
 
                 },
-                // initComplete: function(settings, json) {
-
-                //     emp_sl = $("#employee_id").val();
-
-                //     var table = $('#EntryTable').DataTable();
-
-                //     if (emp_sl) {
-                //         var cPresent = table.rows(function(idx, data, node) {
-                //             $('.total-present').html(data.Present);
-                //         });
-                //         var cAbsent = table.rows(function(idx, data, node) {
-
-                //             $('.total-absent').html(data.Absent);
-                //         });
-
-                //         var cLate = table.rows(function(idx, data, node) {
-
-                //             $('.total-late').html(data.Late);
-
-                //         });
-
-                //         var cweekend = table.rows(function(idx, data, node) {
-
-                //             $('.total-late-absent').html(data.Weekend);
-
-                //         });
-
-                //         var cLateApplied = table.rows(function(idx, data, node) {
-                //             $('.total-late-applied').html(data.Late_Applied);
-
-                //         });
-
-                //         var cLateApproved = table.rows(function(idx, data, node) {
-
-                //             $('.total-late-approved').html(data.Late_Approved);
-
-                //         });
-
-                //         // var cHoliday = table.rows(function(idx, data, node) {
-                //         //     return data.Holiday;
-                //         //     $('.total-late-absent').html(data.Holiday);
-
-                //         var cLeave = table.rows(function(idx, data, node) {
-
-                //             $('.total-leaves').html(data.Leaveses);
-                //         });
-
-                //         var cLeave = table.rows(function(idx, data, node) {
-                //             console.log(data);
-                //             $('.total-leaves').html(data.Leaveses);
-                //         });
-
-                //         var cPresent = table.rows(function(idx, data, node) {
-                //             return data.Present;
-                //         }).sum();
-
-                //         var cAbsent = table.rows(function(idx, data, node) {
-                //             return data.Absent;
-                //         }).sum();
-
-                //         var cLate = table.rows(function(idx, data, node) {
-                //             return data.Late;
-                //         }).sum();
-
-                //         var cweekend = table.rows(function(idx, data, node) {
-                //             return data.Weekend;
-                //         }).sum();
-
-                //         var cLateApplied = table.rows(function(idx, data, node) {
-                //             return data.Late_Applied;
-                //         }).sum();
-
-                //         var cLateApproved = table.rows(function(idx, data, node) {
-                //             return data.Late_Approved;
-                //         }).sum();
-
-                //         var cHoliday = table.rows(function(idx, data, node) {
-                //             return data.Holiday;
-                //         }).sum();
-
-                //         var cLeave = table.rows(function(idx, data, node) {
-                //             return data.Leaveses;
-                //         }).sum();
-
-                //         var cLeave = table.rows(function(idx, data, node) {
-                //             return data.Leaveses;
-                //         }).count();
-
-                //         var total_offday = cweekend + cHoliday;
-
-                //         $('.total-present').html(cPresent);
-                //         $('.total-absent').html(cAbsent);
-                //         $('.total-late').html(cLate);
-                //         $('.total-late-applied').html(cLateApplied);
-                //         $('.total-late-approved').html(cLateApproved);
-                //         $('.total-late-absent').html(cweekend);
-                //         $('.total-leaves').html(cLeave);
-                //     }
-
-                //     $('.counter-value').each(function() {
-                //         $(this).prop('Counter', 0).animate({
-                //             Counter: $(this).text()
-                //         }, {
-                //             duration: 1000,
-                //             easing: 'swing',
-                //             step: function(now) {
-                //                 $(this).text(Math.ceil(now));
-                //             }
-                //         });
-                //     });
-                // },
                 ordering: false,
                 // paging: false,
                 ajax: {
@@ -827,6 +727,11 @@
                     {
                         data: 'Late_Approved',
                         name: 'Late_Approved'
+
+                    },
+                    {
+                        data: 'LR',
+                        name: 'LR'
 
                     },
                     {
