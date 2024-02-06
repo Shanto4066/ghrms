@@ -40,26 +40,27 @@ class AttendanceDashboardController extends Controller
  
             $isAdmin = Auth::user()->role_id;
 
-            $data = DB::table('v_team_att1')
-                ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
-                ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
-                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')->whereBetween('att_date', [$from_date, $to_date])->groupBy('full_name');
+            $data = DB::table('v_team_att1 as vta')
+                ->join('v_emp_info as vei', 'vei.id', 'vta.emp_mid')
+                ->selectRaw('vta.full_name,vta.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",
+                sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR"
+                ,vei.company  as emp_company_name, vei.desig_name emp_desg ')->whereBetween('vta.att_date', [$from_date, $to_date])->groupBy('vta.emp_mid');
             if ($request->employee_id) {
-                $data->where('emp_mid', $request->employee_id)->get();
+                $data->where('vta.emp_mid', $request->employee_id)->get();
             }
-            if ($request->com_id) {
-                if ($request->com_types == 'BU') {
-                    $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
-                }
-                if ($request->com_types == 'SBU') {
-                    $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
-                }
-                if ($request->com_types == 'BO') {
-                    $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
-                }
-            }
+            // if ($request->com_id) {
+            //     if ($request->com_types == 'BU') {
+            //         $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
+            //     }
+            //     if ($request->com_types == 'SBU') {
+            //         $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
+            //     }
+            //     if ($request->com_types == 'BO') {
+            //         $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
+            //     }
+            // }
             if ($request->deprt_id) {
-                $data->where('emps.department_id', $request->deprt_id)->get();
+                $data->where('vei.department_id', $request->deprt_id)->get();
             }
             return DataTables::of($data)
                 ->addIndexColumn()

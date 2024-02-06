@@ -104,31 +104,10 @@
                                         </div>
                                         <div class="col-md-12">
                                             <div class="form-label-group in-border mt-3">
-                                                <select form="form_general" class="custom-select w-100 form-control select2"
-                                                    onchange="getCompany(this.value)" id="company_type" name="company_type">
-                                                    <option value="Choose...">Choose...</option>
-
-                                                    <option
-                                                        @isset($emp){{ $emp->company_type == 'BU' ? 'selected' : '' }}                                                @endisset
-                                                        value="BU">BU</option>
-                                                    <option
-                                                        @isset($emp){{ $emp->company_type == 'SBU' ? 'selected' : '' }}                                                @endisset
-                                                        value="SBU">SBU</option>
-                                                    <option
-                                                        @isset($emp){{ $emp->company_type == 'BO' ? 'selected' : '' }}                                                @endisset
-                                                        value="BO">BO</option>
+                                                <select class="form-select select2" id="pCompany">
+                                                    <option value="">All Company</option>
                                                 </select>
                                                 <label for="company_type">Company Type</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <div class="form-label-group in-border mt-3">
-                                                <select form="form_general"
-                                                    class="custom-select w-100 form-control select2 com_list"
-                                                    id="company_ids" name="company_ids">
-                                                    <option selected value="">Choose...</option>
-                                                </select>
-                                                <label for="company_ids">Company Name</label>
                                             </div>
                                         </div>
 
@@ -177,121 +156,8 @@
 
                     <div class="col-md-7 second">
                         <div class="card">
-                            <span class="title-of-represent p-5 pb-0"> <b>Today's Attendance</b></span>
+                            <span class="card-header text-center"> <b>Today's ({{ date('d-M-y , l') }}) Attendance Person</b></span>
                             <div class="card-body">
-                                {{-- <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="row">
-                                            <div class="col-md-3">
-                                                <div class="card w3-green ">
-                                                    <div class="card-header text-center">
-                                                        <h3 class="card-dashboard">
-                                                            <b>Present</b>
-                                                        </h3>
-                                                    </div>
-                                                    <div class="card-body text-center">
-                                                        <h1 class="card-count"> <span
-                                                                class="total-present- counter-value">{{ $today_att_sum[0]->Present }}</span>
-                                                        </h1>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="card w3-blue-gray">
-                                                    <div class="card-header text-center ">
-                                                        <h3 class="card-dashboard"><b>Absent</b></h3>
-                                                    </div>
-                                                    <div class="card-body text-center ">
-                                                        <h1 class="card-count"><span
-                                                                class="total-absent counter-value">{{ $today_att_sum[0]->Absent }}</span>
-                                                        </h1>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="card w3-teal ">
-                                                    <div class="card-header text-center ">
-                                                        <h3 class="card-dashboard"><b>Late</b></h3>
-                                                    </div>
-                                                    <div class="card-body text-center ">
-                                                        <h1 class="card-count"><span
-                                                                class="total-late counter-value">{{ $today_att_sum[0]->Late }}</span>
-                                                        </h1>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="card w3-deep-purple ">
-                                                    <div class="card-header text-center w3-text-white">
-                                                        <h5 class="card-dashboard"><b>Late Applied</b></h5>
-                                                    </div>
-                                                    <div class="card-body text-center w3-text-white">
-                                                        <h1 class="card-count"><span
-                                                                class="total-late-applied counter-value">{{ $today_att_sum[0]->Late_Applied }}</span>
-                                                        </h1>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12 mt-3">
-                                        <div class="row">
-                                            <div class="col-md-3">
-                                                <div class="card  w3-indigo">
-                                                    <div class="card-header text-center w3-text-white">
-                                                        <h5 class="card-dashboard"><b>Late Approved</b></h5>
-                                                    </div>
-                                                    <div class="card-body text-center w3-text-white">
-                                                        <h1 class="card-count"><span
-                                                                class="total-late-approved counter-value">{{ $today_att_sum[0]->Late_Approved }}</span>
-                                                        </h1>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-
-                                            <div class="col-md-3">
-                                                <div class="card w3-red ">
-                                                    <div class="card-header text-center">
-                                                        <h5 class="card-dashboard"><b>Late Rejected</b></h5>
-                                                    </div>
-                                                    <div class="card-body text-center">
-                                                        <h1 class="card-count"><span
-                                                                class="total-late-reject counter-value">0</span>
-                                                        </h1>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <div class="card w3-cyan ">
-                                                    <div class="card-header text-center w3-text-white">
-                                                        <h5 class="card-dashboard"><b>Leave</b></h5>
-                                                    </div>
-                                                    <div class="card-body text-center w3-text-white">
-                                                        <h1 class="card-count counter-value"><span
-                                                                class="total-leaves">{{ $today_att_sum[0]->leaves }}</span>
-                                                        </h1>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <div class="card  w3-purple">
-                                                    <div class="card-header text-center">
-                                                        <h5 class="card-dashboard"><b>Weekend & Holiday</b></h5>
-                                                    </div>
-                                                    <div class="card-body text-center">
-                                                        <h1 class="card-count "><span
-                                                                class="total-late-absent counter-value">{{ $today_att_sum[0]->Weekend + $today_att_sum[0]->Holiday }}</span>
-                                                        </h1>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                </div> --}}
 
                                 <div class="row m-1">
 
@@ -376,34 +242,13 @@
                         </div>
                     </div>
                 </div>
-                {{-- <div class="row mt-5 text-center">
-                    <div class="col-md-2">LA=Late Applied</div>
-                    <div class="col-md-2"></div>
-                    <div class="col-md-2"></div>
-                </div> --}}
+                
             </div>
         </div>
         <table class="table table-sm table-responsive border table-bordered table-striped table-hover" id="EntryTable"
             width="100%">
             <thead>
-                {{-- <tr class="">
-                    <th colspan="3"></th>
-                    <th class="text-center" colspan="4">Late</th>
-                    <th colspan="4"></th>
-                </tr> --}}
-                <tr class="intro-y-">
-                    <th>Employee Name</th>
-                    <th> Present </th>
-                    <th>Absent</th>
-                    <th>Late(L)</th>
-                    <th>L-Applied</th>
-                    <th>L-Approved</th>
-                    <th>L-Rejected</th>
-                    <th>Leave</th>
-                    <th>Weekend</th>
-                    <th>Holiday</th>
-                    <th>Details</th>
-                </tr>
+
             </thead>
             <tbody>
 
@@ -646,7 +491,17 @@
                 ],
                 bDestroy: true,
                 language: {
+                    search:'',
                     searchPlaceholder: "Search by anything"
+                },
+                initComplete: function(row, data) {
+                    var api = this.api();
+
+                    // Generating select2 value and lavel from data
+                    api.column(0).data().unique().sort().each( function ( d, j ) {
+                        $("#pCompany").append(new Option(d, d));
+                    } );
+
                 },
                 rowCallback: function(row, data, index) {
 
@@ -669,16 +524,17 @@
                     }
                 },
                 columnDefs: [{
-                    "defaultContent": "-",
+                    "defaultContent": "0",
                     "targets": "_all",
                 }],
                 columns: [
-                    // {
-                    //     data: 'DT_RowIndex',
-                    //     name: 'DT_RowIndex'
-                    // },
                     {
-
+                        className:'never',
+                        visible: false,
+                        data: 'emp_company_name',
+                    },
+                    {
+                        title:'Employee Info',
                         render: function(data, type, row) {
 
                             var fullname = row.full_name;
@@ -697,68 +553,50 @@
 
 
                     {
-
-                        render: function(data, type, row) {
-
-                            return row.Present;
-
-                        }
+                        title:'Present',
+                        data: 'Present',
                     },
                     {
-
-                        render: function(data, type, row) {
-                            return row.Absent;
-
-
-                        }
+                        title:'Abesnt',
+                        data: 'Abesnt',
                     },
                     {
-                        render: function(data, type, row) {
-                            return row.Late;
-
-                        }
+                        title:'Late [L]',
+                        data: 'Late',
 
                     },
                     {
+                        title:'L-Applied',
                         data: 'Late_Applied',
                         name: 'Late_Applied'
 
                     },
                     {
+                        title:'L-Approved',
                         data: 'Late_Approved',
                         name: 'Late_Approved'
 
                     },
                     {
+                        title:'L-Rejected',
                         data: 'LR',
                         name: 'LR'
 
                     },
                     {
-                        render: function(data, type, row) {
-
-                            if (row.Leaveses != '') {
-
-                                return row.Leaveses;
-                            } else {
-                                return '-';
-                            }
-
-                        }
+                        title:'Leaves',
+                        date:'Leaveses'
                     },
                     {
-                        render: function(data, type, row) {
-                            return row.Weekend;
-
-                        }
+                        title:'Weekend',
+                        date:'Weekend'
                     },
                     {
-                        render: function(data, type, row) {
-                            return row.Holiday;
-
-                        }
+                        title:'Holidays',
+                        data:'Holiday'
                     },
                     {
+                        title:'Details',
                         render: function(data, type, row) {
 
                             var emp_mid = row.emp_mid;
@@ -785,5 +623,15 @@
                 ]
             });
         };
+
+        $('#pCompany').on('change', function() {
+            if (this.value == '') {
+                aTable.columns(0).search('', true, false, false).draw(false);
+            } else {
+                regExSearch = '^' + this.value +'$';
+                aTable.columns(0).search(regExSearch,  true, false).draw();
+            }
+            aTable.state.clear();
+        });
     </script>
 @endsection
