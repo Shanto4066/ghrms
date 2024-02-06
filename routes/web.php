@@ -36,6 +36,7 @@ use App\Http\Controllers\role\PermissionController;
 use App\Http\Controllers\role\AssingPermissionController;
 use App\Http\Controllers\Weekend\WeekendController;
 use App\Http\Controllers\Reports\ReportController;
+use App\Http\Controllers\Helpdesk\HelpController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
@@ -304,6 +305,16 @@ Route::group(['middleware' => ['auth']], function () {
 
     // reports
     Route::get('/all-reports', [ReportController::class, 'index'])->name('system.reports.index');
+
+    //help
+    Route::get('/all-help-list', [HelpController::class, 'index'])->name('help.index');
+    Route::get('/get-help-all-data', [HelpController::class, 'getdata'])->name('help.getdata');
+    Route::get('/help-edit/{id}', [HelpController::class, 'edit'])->name('help.edit');
+    Route::post('/help-update/{help}', [HelpController::class, 'update'])->name('help.update');
+    Route::get('/create-help', [HelpController::class, 'create'])->name('help.create');
+    Route::post('/create-help-store', [HelpController::class, 'store'])->name('help.store');
+    Route::get('/delete/{help}', [HelpController::class, 'delete'])->name('help.delete');
+    Route::get('/help-me', [HelpController::class, 'shows'])->name('help.shows');
 
 });
 Route::middleware('auth')->group(function () {

@@ -194,6 +194,15 @@ class SideMenu
                         ],
                     ],
 
+                    'Help-desk' => [
+                        'icon' => 'ri-key-2-line',
+                        'route_name' => 'help.index',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'Help Setting',
+                    ],
+
                     'ChangePass' => [
                         'icon' => 'ri-key-2-line',
                         'route_name' => 'pim_cp_index',
