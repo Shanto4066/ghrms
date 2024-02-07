@@ -771,40 +771,9 @@
 
             var status = '';
 
-            var mnt = moment().format('MMM');
-            var cuyar = moment().format('YYYY');
-
-            var cMonth = moment().add(-1, 'months').format('MMM');
-
-            var cMonthp = moment().add(1, 'months').format('MMM');
-            var lastdate = moment(moment().format('YYYY')+'-'+moment().format('MMM')+'-'+'26','DD-MM-YYYY');
-            // if (moment() > lastdate) {
-            //     sd = 26 + '-' + mnt + '-' + cuyar;
-            //     ed = 25 + '-' + cMonthp + '-' + cuyar;
-            //     $('#date_form1').val(sd + ' - ' + ed);
-            // } else {
-            //     sd = 26 + '-' + cMonth + '-' + cuyar;
-            //     ed = 25 + '-' + mnt + '-' + cuyar;
-
-
-            //     $('#date_form1').val(sd + ' - ' + ed);
-            // }
-
-            if (moment() > lastdate) {
-
-
-                //last 30 days
-                sd = moment().subtract(29, 'days').format("DD-MMM-YY");
-                ed = moment().format("DD-MMM-YY");
-                $('#date_form1').val(sd + ' - ' + ed);
-            } else {
-
-                // last 30 days
-                sd = moment().subtract(29, 'days').format("DD-MMM-YY");
-                ed = moment().format("DD-MMM-YY");
-
-                $('#date_form1').val(sd + ' - ' + ed);
-            }
+            sd = moment().subtract(29, 'days').format("DD-MMM-YY");
+            ed = moment().format("DD-MMM-YY");
+            // $('#date_form1').val(sd + ' - ' + ed);
 
 
             attendance_flter(sd, ed, status);
@@ -814,6 +783,8 @@
 
                 autoApply: true,
                 showDropdowns: true,
+                startDate: moment().subtract(29, 'days').format("DD-MMM-YY"),
+                endDate: moment().format("DD-MMM-YY"),
                 ranges: {
                     'Today': [moment(), moment()],
                     'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
@@ -839,6 +810,7 @@
 
             }
         );
+
 
         $('.att_status').on('change', function(e) {
             status = $(this).val();

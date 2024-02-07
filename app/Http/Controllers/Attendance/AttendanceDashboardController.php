@@ -30,15 +30,9 @@ class AttendanceDashboardController extends Controller
     public function getDashBoardAttendance(Request $request)
     {
 
-
-        if ($request->ajax()) {
             $from_date = date_format(date_create($request->from_date), "Y-m-d");
-
             $to_date = date_format(date_create($request->to_date), "Y-m-d");
-
-            $date = \Carbon\Carbon::today()->subDays(30);
  
-            $isAdmin = Auth::user()->role_id;
 
             $data = DB::table('v_team_att1 as vta')
                 ->join('v_emp_info as vei', 'vei.id', 'vta.emp_mid')
@@ -48,17 +42,7 @@ class AttendanceDashboardController extends Controller
             if ($request->employee_id) {
                 $data->where('vta.emp_mid', $request->employee_id)->get();
             }
-            // if ($request->com_id) {
-            //     if ($request->com_types == 'BU') {
-            //         $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
-            //     }
-            //     if ($request->com_types == 'SBU') {
-            //         $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
-            //     }
-            //     if ($request->com_types == 'BO') {
-            //         $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
-            //     }
-            // }
+           
             if ($request->deprt_id) {
                 $data->where('vei.department_id', $request->deprt_id)->get();
             }
@@ -66,7 +50,7 @@ class AttendanceDashboardController extends Controller
                 ->addIndexColumn()
                 ->make(true);
 
-        }
+        
     }
 
     public function getTeamEmpAttendanceList(Request $request)

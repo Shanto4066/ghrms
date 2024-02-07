@@ -103,36 +103,6 @@
                                             </div>
                                         </div>
 
-                                        {{-- <div class="col-md-12">
-                                            <div class="form-label-group in-border mt-3">
-                                                <select form="form_general" class="custom-select w-100 form-control select2"
-                                                    onchange="getCompany(this.value)" id="company_type" name="company_type">
-                                                    <option value="Choose...">Choose...</option>
-
-                                                    <option
-                                                        @isset($emp){{ $emp->company_type == 'BU' ? 'selected' : '' }}                                                @endisset
-                                                        value="BU">BU</option>
-                                                    <option
-                                                        @isset($emp){{ $emp->company_type == 'SBU' ? 'selected' : '' }}                                                @endisset
-                                                        value="SBU">SBU</option>
-                                                    <option
-                                                        @isset($emp){{ $emp->company_type == 'BO' ? 'selected' : '' }}                                                @endisset
-                                                        value="BO">BO</option>
-                                                </select>
-                                                <label for="company_type">Company Type</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <div class="form-label-group in-border mt-3">
-                                                <select form="form_general"
-                                                    class="custom-select w-100 form-control select2 com_list"
-                                                    id="company_ids" name="company_ids">
-                                                    <option selected value="">Choose...</option>
-                                                </select>
-                                                <label for="company_ids">Company Name</label>
-                                            </div>
-                                        </div> --}}
-
                                         <div class="col-md-12">
                                             <div class="form-label-group in-border mt-3">
                                                 <select class="w-100 form-control select2 employee_list" id="employee_id"
@@ -158,20 +128,6 @@
                                                 <label for="status">Employee</label>
                                             </div>
                                         </div>
-
-                                        {{-- <div class="col-md-12">
-                                            <div class="form-label-group in-border mt-3">
-                                                <select class="custom-select w-100 form-control select2 department_list"
-                                                    id="deprt_id" name="deprt_id" form="attendance-search">
-                                                    <option value="">Choose...</option>
-                                                    @foreach ($departments as $dprt)
-                                                        <option value="{{ $dprt->id }}">{{ $dprt->depart_name }}
-                                                        </option>
-                                                    @endforeach
-                                                </select>
-                                                <label for="deprt">Department</label>
-                                            </div>
-                                        </div> --}}
 
                                     </div>
                                 </form>
@@ -274,20 +230,7 @@
         </div> --}}
         <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable" width="100%">
             <thead>
-                <tr class="intro-y-">
-                    {{-- <th>SL#</th> --}}
-                    <th>Employee Name</th>
-                    <th> Present </th>
-                    <th>Absent</th>
-                    <th>Late[L]</th>
-                    <th>L-Applied</th>
-                    <th>L-Approved</th>
-                    <th>L-Rejected</th>
-                    <th>Leave</th>
-                    <th>Weekend</th>
-                    <th>Holiday</th>
-                    <th>Details</th>
-                </tr>
+
             </thead>
             <tbody>
 
@@ -309,27 +252,8 @@
             $('#status').select2();
             $('#employee_id').select2();
 
-            var mnt = moment().format('MMM');
-            var cuyar = moment().format('YYYY');
-
-            var cMonth = moment().add(-1, 'months').format('MMM');
-
-            var cMonthp = moment().add(1, 'months').format('MMM');
-            var lastdate = moment(moment().format('YYYY') + '-' + moment().format('MMM') + '-' + '26',
-                'DD-MM-YYYY');
-
-            if (moment() > lastdate) {
-                //last 30 days
-                sd = moment().subtract(29, 'days').format("DD-MMM-YY");
-                ed = moment().format("DD-MMM-YY");
-                $('#date_form1').val(sd + ' - ' + ed);
-            } else {
-                // last 30 days
-                sd = moment().subtract(29, 'days').format("DD-MMM-YY");
-                ed = moment().format("DD-MMM-YY");
-
-                $('#date_form1').val(sd + ' - ' + ed);
-            }
+            sd = moment().subtract(29, 'days').format("DD-MMM-YY");
+            ed = moment().format("DD-MMM-YY");
 
             attendance_flter(sd, ed, employee_id, com_id, deprt_id);
 
@@ -338,7 +262,8 @@
 
 
         $('#date_form1').daterangepicker({
-
+                startDate: moment().subtract(29, 'days').format("DD-MMM-YY"),
+                endDate: moment().format("DD-MMM-YY"),
                 autoApply: true,
                 showDropdowns: true,
                 ranges: {
@@ -464,7 +389,7 @@
                 serverSide: false,
                 responsive: true,
                 columnDefs: [{
-                    "defaultContent": "-",
+                    "defaultContent": "0",
                     "targets": "_all",
                 }],
                 pageLength: 25,
@@ -494,11 +419,8 @@
                     }
                 },
                 columns: [
-                    // {
-                    //     data: 'DT_RowIndex',
-                    //     name: 'DT_RowIndex'
-                    // },
                     {
+                        title: 'Employee Info',
                         render: function(data, type, row) {
 
                             var fullname = row.full_name;
@@ -514,89 +436,62 @@
 
                             return html;
                         }
-                    },
+                        },
+                        {
+                            title: 'Present',
+                            data: 'Present',
+                        },
+                        {
+                            title: 'Abesnt',
+                            data: 'Abesnt',
+                        },
+                        {
+                            title: 'Late [L]',
+                            data: 'Late',
 
-                    {
+                        },
+                        {
+                            title: 'L-Applied',
+                            data: 'Late_Applied',
+                            name: 'Late_Applied'
 
-                        render: function(data, type, row) {
+                        },
+                        {
+                            title: 'L-Approved',
+                            data: 'Late_Approved',
+                            name: 'Late_Approved'
 
-                            return row.Present;
+                        },
+                        {
+                            title: 'L-Rejected',
+                            data: 'LR',
+                            name: 'LR'
 
-                        }
-                    },
-                    {
-
-                        render: function(data, type, row) {
-                            return row.Absent;
-
-
-                        }
-                    },
-                    {
-                        render: function(data, type, row) {
-                            return row.Late;
-
-                        }
-
-                    },
-                    {
-                        data: 'Late_Applied',
-                        name: 'Late_Applied'
-
-                    },
-                    {
-                        data: 'Late_Approved',
-                        name: 'Late_Approved'
-
-                    },
-                    {
-                        data: 'LR',
-                        name: 'LR'
-
-                    },
-                    {
-                        render: function(data, type, row) {
-
-                            if (row.Leaveses != '') {
-
-                                return row.Leaveses;
-                            } else {
-                                return '-';
-                            }
-
-                        }
-                    },
-                    {
-                        render: function(data, type, row) {
-                            return row.Weekend;
-
-                        }
-                    },
-                    {
-                        render: function(data, type, row) {
-                            return row.Holiday;
-
-                        }
-                    },
-                    {
+                        },
+                        {
+                            title: 'Leaves',
+                            date: 'Leaveses'
+                        },
+                        {
+                            title: 'Weekend',
+                            date: 'Weekend'
+                        },
+                        {
+                            title: 'Holidays',
+                            data: 'Holiday'
+                        },
+                        {
+                        title: 'Details',
                         render: function(data, type, row) {
 
                             var emp_mid = row.emp_mid;
-                            // console.log(emp_mid);
+                            var vSD = "'" + from_date + "'";
+                            var vED = "'" + to_date + "'";
+
                             var html = '';
                             html += '<div class="row align-items-center">';
-
-
-
-                            html += '<a href="/team-employee-attendance-list/' + emp_mid + '/' + from_date +
-                                '/' + to_date +
-                                '" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px;">';
-                            html += '<i class="fa fa-list-check"></i></a>'
-
-                            // html +=
-                            //     '<button data-toggle="tooltip" title="Late Apply" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="employee_attendance_list(' +
-                            //     idd + ',' + emp_mid + ');">';
-                            // html += '<i class="fa fa-list-check"></i></button>';
+                            html += '<button onclick="Calldetails('+emp_mid+','+vSD+','+vED+')" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px;">';
+                            html += '<i class="fa fa-list-check"></i></button>'
 
                             html += '</div>';
                             return html;
@@ -605,5 +500,10 @@
                 ]
             });
         };
+
+        function Calldetails(emp_mid,from_date,to_date) {
+            window.location.href =route('team-Attendance.getTeamEmpAttendanceList',[emp_mid,from_date,to_date]);
+            // window.location.href =route('desiglist');
+        }
     </script>
 @endsection

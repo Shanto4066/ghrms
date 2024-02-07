@@ -50,101 +50,64 @@ class TeamAttendanceController extends Controller
     {
         // dd($request->all());
 
-        if ($request->ajax()) {
-            $from_date = date_format(date_create($request->from_date), "Y-m-d");
+        $from_date = date_format(date_create($request->from_date), "Y-m-d");
+        $to_date = date_format(date_create($request->to_date), "Y-m-d");
 
-            $to_date = date_format(date_create($request->to_date), "Y-m-d");
+        $isAdmin = Auth::user()->role_id;
+        if ($isAdmin == 1) {
 
-            $date = \Carbon\Carbon::today()->subDays(30);
-
-            $isAdmin = Auth::user()->role_id;
-            if ($isAdmin == 1) {
-
-                $data = DB::table('v_team_att1')
-                    ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
-                    ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
-                    ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')->whereBetween('att_date', [$from_date, $to_date])->groupBy('full_name');
-                if ($request->employee_id) {
-                    $data->where('emp_mid', $request->employee_id)->get();
-                }
-                if ($request->com_id) {
-                    if ($request->com_types == 'BU') {
-                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
-                    }
-                    if ($request->com_types == 'SBU') {
-                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
-                    }
-                    if ($request->com_types == 'BO') {
-                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
-                    }
-                }
-                if ($request->deprt_id) {
-                    $data->where('emps.department_id', $request->deprt_id)->get();
-                }
-
-                return DataTables::of($data)
-                    ->addIndexColumn()
-                    ->make(true);
-            } else {
-                $me = Auth::user()->emp_id;
-
-                $data1 = DB::table('v_team_att1')
-                    ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
-                    ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
-
-                    ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')->whereBetween('v_team_att1.att_date', [$from_date, $to_date])
-                    ->groupBy('v_team_att1.full_name')
-                    ->where('emps.line_manager', $me);
-
-                if ($request->employee_id) {
-                    $data1->where('v_team_att1.emp_mid', $request->employee_id);
-                }
-                if ($request->com_id) {
-                    if ($request->com_types == 'BU') {
-                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
-                    }
-                    if ($request->com_types == 'SBU') {
-                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
-                    }
-                    if ($request->com_types == 'BO') {
-                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
-                    }
-                }
-                if ($request->deprt_id) {
-                    $data->where('emps.department_id', $request->deprt_id)->get();
-                }
-
-                $data = DB::table('v_team_att1')
-                    ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
-                    ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
-                    ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')
-                    ->whereBetween('att_date', [$from_date, $to_date])
-                    ->groupBy('v_team_att1.full_name')
-                    ->where('emps.hobu', $me)
-                    ->union($data1);
-                if ($request->employee_id) {
-                    $data->where('v_team_att1.emp_mid', $request->employee_id);
-                }
-                if ($request->com_id) {
-                    if ($request->com_types == 'BU') {
-                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
-                    }
-                    if ($request->com_types == 'SBU') {
-                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
-                    }
-                    if ($request->com_types == 'BO') {
-                        $data->where('emps.company_type', $request->com_types)->where('emps.company_id', $request->com_id)->get();
-                    }
-                }
-                if ($request->deprt_id) {
-                    $data->where('emps.department_id', $request->deprt_id)->get();
-                }
-
-                return DataTables::of($data)
-                    ->addIndexColumn()
-                    ->make(true);
+            $data = DB::table('v_team_att1')
+                ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
+                ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
+                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')->whereBetween('att_date', [$from_date, $to_date])->groupBy('full_name');
+            if ($request->employee_id) {
+                $data->where('emp_mid', $request->employee_id)->get();
             }
+            if ($request->deprt_id) {
+                $data->where('emps.department_id', $request->deprt_id)->get();
+            }
+
+            return DataTables::of($data)->addIndexColumn()->make(true);
+        } else {
+            $me = Auth::user()->emp_id;
+
+            $data1 = DB::table('v_team_att1')
+                ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
+                ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
+
+                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')->whereBetween('v_team_att1.att_date', [$from_date, $to_date])
+                ->groupBy('v_team_att1.full_name')
+                ->where('emps.line_manager', $me);
+
+            if ($request->employee_id) {
+                $data1->where('v_team_att1.emp_mid', $request->employee_id)->get();
+            }
+
+            if ($request->deprt_id) {
+                $data1->where('emps.department_id', $request->deprt_id)->get();
+            }
+
+            $data = DB::table('v_team_att1')
+                ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
+                ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
+                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')
+                ->whereBetween('att_date', [$from_date, $to_date])
+                ->groupBy('v_team_att1.full_name')
+                ->where('emps.hobu', $me)
+                ->union($data1);
+            if ($request->employee_id) {
+                $data->where('v_team_att1.emp_mid', $request->employee_id);
+            }
+
+            if ($request->deprt_id) {
+                $data->where('emps.department_id', $request->deprt_id)->get();
+            }
+
+            return DataTables::of($data)
+                ->addIndexColumn()
+                ->make(true);
         }
+        
     }
 
     public function getTeamEmpAttendanceList(Request $request)
@@ -185,58 +148,24 @@ class TeamAttendanceController extends Controller
     public function getTeamEmpAttendanceListAjax(Request $request)
     {
         // dd($request->all());
-        if ($request->ajax()) {
+        
             $from_date = date_format(date_create($request->from_date), "Y-m-d");
-
             $to_date = date_format(date_create($request->to_date), "Y-m-d");
 
-            $date = \Carbon\Carbon::today()->subDays(30);
-
-            $isAdmin = Auth::user()->role_id;
-            if ($isAdmin == 1) {
-
-                $data = t_att_status_log::join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
-                    ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')
-
-                    ->where('att_date', '>=', $date)
-                    ->where('att_date', '<', now())
-
-                    ->whereBetween('att_date', [$from_date, $to_date])
-
-                    ->orderBy('att_date', 'desc');
+            $data = DB::table('t_att_status_log as al')
+                ->join('v_emp_info as vei', 'vei.id', 'al.emp_mid')
+                ->selectRaw('al.att_date,al.intime,outtime,working_hour,status,full_name,desig_name,depart_name')->whereBetween('al.att_date', [$from_date, $to_date])
+                ->orderBy('att_date', 'desc');
                 if ($request->status) {
-                    $data->where('t_att_status_log.status', $request->status);
-                } else if ($request->new_employee_id) {
-                    $data->where('t_att_status_log.emp_mid', $request->new_employee_id);
-                } else if ($request->emp_mid) {
-                    $data->where('t_att_status_log.emp_mid', $request->emp_mid);
+                    $data->where('al.status', $request->status)->get();
                 }
-                $data->groupBy('att_date', 'emp_mid');
-                return DataTables::of($data)
-                    ->addIndexColumn()
-                    ->make(true);
-            } else {
-                $me = Auth::user()->emp_id;
-                $data = t_att_status_log::join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
-
-                    ->where('att_date', '<', now())
-                    ->where('t_att_status_log.emp_mid', $request->emp_mid)
-                    ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')->whereBetween('att_date', [$from_date, $to_date])
-                    ->orderBy('att_date', 'desc');
-
-                if ($request->status) {
-                    $data->where('t_att_status_log.status', $request->status);
-                } else if ($request->new_employee_id) {
-                    $data->where('t_att_status_log.emp_mid', $request->new_employee_id);
-                } else if ($request->emp_mid) {
-                    $data->where('t_att_status_log.emp_mid', $request->emp_mid);
+                if ($request->new_employee_id) {
+                    $data->where('al.emp_mid', $request->new_employee_id)->get();
                 }
-                $data->groupBy('att_date', 'emp_mid');
-                return DataTables::of($data)
-                    ->addIndexColumn()
-                    ->make(true);
-            }
-        }
+            // dd(json_encode($data));
+
+            return DataTables::of($data)->addIndexColumn()->make(true);
+        
     }
 
 }
