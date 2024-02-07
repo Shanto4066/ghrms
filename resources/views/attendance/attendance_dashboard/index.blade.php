@@ -156,7 +156,8 @@
 
                     <div class="col-md-7 second">
                         <div class="card">
-                            <span class="card-header text-center"> <b>Today's ({{ date('d-M-y , l') }}) Attendance Person</b></span>
+                            <span class="card-header text-center"> <b>Today's ({{ date('d-M-y , l') }}) Attendance
+                                    Person</b></span>
                             <div class="card-body">
 
                                 <div class="row m-1">
@@ -259,69 +260,55 @@
 
 @section('script')
     <script>
+        var sd = '';
+        var ed = '';
         $(document).ready(function() {
             $('.select2').select2();
             $('#status').select2();
             $('#employee_id').select2();
 
-            $('#date_form1').val("");
             var employee_id = '';
             var com_id = '';
             var deprt_id = '';
 
-            var mnt = moment().format('MMM');
-            var cuyar = moment().format('YYYY');
-
-            var cMonth = moment().add(-1, 'months').format('MMM');
-
-            var cMonthp = moment().add(1, 'months').format('MMM');
-            var lastdate = moment(moment().format('YYYY') + '-' + moment().format('MMM') + '-' + '26',
-            'DD-MM-YYYY');
-            if (moment() > lastdate) {
-                // example 26-jan-2024 to 25-feb-2024
-                // sd = 26 + '-' + mnt + '-' + cuyar;
-                // ed = 25 + '-' + cMonthp + '-' + cuyar;
-
-                //last 30 days
-                sd = moment().subtract(29, 'days').format("DD-MMM-YY");
-                ed = moment().format("DD-MMM-YY");
-                $('#date_form1').val(sd + ' - ' + ed);
-            } else {
-                // example 26-jan-2024 to 25-feb-2024
-                // sd = 26 + '-' + cMonth + '-' + cuyar;
-                // ed = 25 + '-' + mnt + '-' + cuyar;
-
-                // last 30 days
-                sd = moment().subtract(29, 'days').format("DD-MMM-YY");
-                ed = moment().format("DD-MMM-YY");
-
-                $('#date_form1').val(sd + ' - ' + ed);
-            }
+            sd = moment().subtract(29, 'days').format("DD-MMM-YY");
+            ed = moment().format("DD-MMM-YY");
             attendance_flter(sd, ed, employee_id, com_id, deprt_id);
 
         });
 
-        $('.daterangea-picker-multi-date').daterangepicker({
+        $('#date_form1').daterangepicker({
+                autoApply: true,
+                showDropdowns: true,
+                startDate: moment().subtract(29, 'days').format("DD-MMM-YY"),
+                endDate: moment().format("DD-MMM-YY"),
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf(
+                        'month')]
+                },
+                locale: {
+                    "format": "DD-MMM-YYYY",
+                }
+            },
+            function(start, end, label) {
 
-            autoApply: true,
-            showDropdowns: true,
-            locale: {
-                "format": "DD-MMM-YYYY",
+                com_id = $("#company_ids").val();
+                const employee_id = $("#employee_id").val();
+                deprt_id = $("#deprt_id").val();
+                const status = $("#status").val();
+
+                const from_date = start.format('YYYY-MM-DD');
+                const to_date = end.format('YYYY-MM-DD');
+                sd = from_date;
+                ed = to_date;
+                attendance_flter(from_date, to_date, employee_id, com_id, deprt_id);
             }
-        });
-
-        $('.daterangea-picker-multi-date').on('apply.daterangepicker', function(ev, picker) {
-            from_date = picker.startDate.format('YYYY-MM-DD');
-            com_id = $("#company_ids").val();
-
-            to_date = picker.endDate.format('YYYY-MM-DD');
-            sd = from_date;
-            ed = to_date;
-            const employee_id = $("#employee_id").val();
-            deprt_id = $("#deprt_id").val();
-
-            attendance_flter(from_date, to_date, employee_id, com_id, deprt_id);
-        });
+        );
 
         $('.employee_list').on('change', function(e) {
 
@@ -332,68 +319,6 @@
             deprt_id = $("#deprt_id").val();
 
             attendance_flter(from_d, to_d, employee_id, com_id, deprt_id);
-
-        });
-
-        $('.com_list').on('change', function(e) {
-
-            com_id = $("#company_ids").val();
-            employee_id = $("#employee_id").val();
-
-
-            var from_d = moment(sd).format('YYYY-MM-DD');
-            var to_d = moment(ed).format('YYYY-MM-DD');
-            deprt_id = $("#deprt_id").val();
-
-            var company_type = $("#company_type").val();
-
-
-
-            if (employee_id == '') {
-
-
-                $.ajax({
-                    beforeSend: function() {
-                        $("#llogo").addClass("spinner");
-                    },
-                    error: function(res) {
-                        $("#llogo").removeClass("spinner");
-
-                        var errorMessage = res.status + ': ' + res.statusText
-                        message(errorMessage, '#FF0000', 'white', 'error', 'Error');
-                    },
-                    complete: function() {
-                        $("#llogo").removeClass("spinner");
-                    },
-                    type: 'get',
-                    url: '{{ route('getEmployeeByCompanytypeAndId') }}',
-                    data: {
-                        'com_id': com_id,
-                        'company_type': company_type,
-                    },
-                    dataType: 'json',
-                    success: function(res) {
-
-                        $(".employee_list").empty();
-                        $('.employee_list').append('<option value="">Choose...</option>');
-                        $.each(res.data, function(i, value) {
-
-                            $('.employee_list').append($('<option>', {
-                                value: value.ids,
-                                text: value.full_name + ' [' + value.desig_name +
-                                    ',' + value.emp_cmp_name + ']'
-                            }));
-                        });
-                    },
-                    error: function() {
-
-                    }
-                });
-            }
-
-
-            attendance_flter(from_d, to_d, employee_id, com_id, deprt_id);
-
 
         });
 
@@ -409,62 +334,6 @@
 
         });
 
-        function getCompany(type) {
-
-
-            $(".employee_list").empty();
-            $('.employee_list').append('<option value="">Choose...</option>');
-            if (type == 'Choose...') {
-                $("#company_ids").empty();
-                var option = "<option value=''>Choose...</option>";
-                $("#company_ids").append(option).trigger('change');
-            }
-
-            $.ajax({
-                beforeSend: function() {
-                    $("#llogo").addClass("spinner");
-                },
-                error: function(res) {
-                    $("#llogo").removeClass("spinner");
-
-                    var errorMessage = res.status + ': ' + res.statusText
-                    message(errorMessage, '#FF0000', 'white', 'error', 'Error');
-                },
-                complete: function() {
-                    $("#llogo").removeClass("spinner");
-                },
-                type: 'GET',
-                url: "{{ route('pimgetCompany') }}", // Route
-                data: {
-                    'pType': type
-                },
-                success: function(res) {
-
-                    // $("#machine_id").val(res[0][0]['maid']);
-                    var len = 0;
-                    if (res.data != null) {
-                        len = res.data.length;
-
-                        $("#company_ids").empty();
-                    }
-
-                    if (len > 0) {
-                        for (var i = 0; i < len; i++) {
-                            var id = res.data[i].id;
-                            var name = res.data[i].name;
-                            var cod = res.data[i].cod;
-
-                            var option = "<option value='" + id + "' data-value='" + cod + "'>" + name +
-                                " | " +
-                                cod.replace('-', '') + "</option>";
-
-                            $("#company_ids").append(option).trigger('change');
-                        }
-                    }
-
-                }
-            });
-        }
 
         function getEmployeeNameList($type) {
             if (type == 'Choose...') {
@@ -491,16 +360,16 @@
                 ],
                 bDestroy: true,
                 language: {
-                    search:'',
+                    search: '',
                     searchPlaceholder: "Search by anything"
                 },
                 initComplete: function(row, data) {
                     var api = this.api();
 
                     // Generating select2 value and lavel from data
-                    api.column(0).data().unique().sort().each( function ( d, j ) {
+                    api.column(0).data().unique().sort().each(function(d, j) {
                         $("#pCompany").append(new Option(d, d));
-                    } );
+                    });
 
                 },
                 rowCallback: function(row, data, index) {
@@ -527,14 +396,13 @@
                     "defaultContent": "0",
                     "targets": "_all",
                 }],
-                columns: [
-                    {
-                        className:'never',
+                columns: [{
+                        className: 'never',
                         visible: false,
                         data: 'emp_company_name',
                     },
                     {
-                        title:'Employee Info',
+                        title: 'Employee Info',
                         render: function(data, type, row) {
 
                             var fullname = row.full_name;
@@ -550,53 +418,51 @@
                             return html;
                         }
                     },
-
-
                     {
-                        title:'Present',
+                        title: 'Present',
                         data: 'Present',
                     },
                     {
-                        title:'Abesnt',
+                        title: 'Abesnt',
                         data: 'Abesnt',
                     },
                     {
-                        title:'Late [L]',
+                        title: 'Late [L]',
                         data: 'Late',
 
                     },
                     {
-                        title:'L-Applied',
+                        title: 'L-Applied',
                         data: 'Late_Applied',
                         name: 'Late_Applied'
 
                     },
                     {
-                        title:'L-Approved',
+                        title: 'L-Approved',
                         data: 'Late_Approved',
                         name: 'Late_Approved'
 
                     },
                     {
-                        title:'L-Rejected',
+                        title: 'L-Rejected',
                         data: 'LR',
                         name: 'LR'
 
                     },
                     {
-                        title:'Leaves',
-                        date:'Leaveses'
+                        title: 'Leaves',
+                        date: 'Leaveses'
                     },
                     {
-                        title:'Weekend',
-                        date:'Weekend'
+                        title: 'Weekend',
+                        date: 'Weekend'
                     },
                     {
-                        title:'Holidays',
-                        data:'Holiday'
+                        title: 'Holidays',
+                        data: 'Holiday'
                     },
                     {
-                        title:'Details',
+                        title: 'Details',
                         render: function(data, type, row) {
 
                             var emp_mid = row.emp_mid;
@@ -628,8 +494,8 @@
             if (this.value == '') {
                 aTable.columns(0).search('', true, false, false).draw(false);
             } else {
-                regExSearch = '^' + this.value +'$';
-                aTable.columns(0).search(regExSearch,  true, false).draw();
+                regExSearch = '^' + this.value + '$';
+                aTable.columns(0).search(regExSearch, true, false).draw();
             }
             aTable.state.clear();
         });

@@ -68,6 +68,99 @@
                 margin: 0px 0 0 105px;
             }
         }
+
+        .green_badge {
+            background-color: #4caf4f55;
+            color: #4CAF50;
+            text-align: center;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: .8rem;
+            width: 80px;
+            overflow: hidden;
+        }
+
+        .red_badge {
+            background-color: #ff416d59;
+            color: #FF416C;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .8rem;
+            width: 80px;
+            font-weight: 500;
+            overflow: hidden;
+        }
+
+        .purple_badge {
+            background-color: #87358a60;
+            color: #87358A;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .8rem;
+            width: 80px;
+            font-weight: 500;
+            overflow: hidden;
+        }
+
+        .pink_badge {
+            background-color: #e454905d;
+            color: #E45490;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .8rem;
+            width: 80px;
+            font-weight: 500;
+            overflow: hidden;
+        }
+
+        .blue_badge {
+            background-color: #408eca61;
+            color: #408FCA;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .7rem;
+            width: 80px;
+            font-weight: 800;
+            overflow: hidden;
+        }
+
+        .yell_badge {
+            background-color: #ffe10079;
+            color: #928106;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .8rem;
+            width: 80px;
+            font-weight: 500;
+            overflow: hidden;
+        }
+
+        .fe_badge {
+            background-color: #26787163;
+            color: #267871;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .8rem;
+            width: 80px;
+            font-weight: 500;
+            overflow: hidden;
+        }
+
+        .bb_badge {
+            background-color: #00c8ff6a;
+            color: #067d9e;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .8rem;
+            width: 80px;
+            font-weight: 500;
+            overflow: hidden;
+        }
+
+        .form-control:focus {
+            border-color: #34328F;
+            box-shadow: 0 0 0 0rem rgba(40, 167, 69, 0.25);
+        }
     </style>
 @endsection
 
@@ -75,8 +168,7 @@
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8 mb-3">
         <h2 class="fs-lg fw-medium me-auto">Attendance Details
-            Of <span id="emptitle"
-                class="badge w3-teal text-white w3-small"> {{ $emp_name->full_name }}</span>
+            Of <span id="emptitle" class="badge w3-teal text-white w3-small"> {{ $emp_name->full_name }}</span>
         </h2>
 
     </div>
@@ -206,8 +298,7 @@
                                     <div class="col-md-3 mt-3 hvr-grow" id="offdays">
 
                                         <div class="counter ba">
-                                            <span
-                                                class="counter-value total-late-absent">0</span>
+                                            <span class="counter-value total-late-absent">0</span>
                                             <h3>off Days</h3>
                                         </div>
 
@@ -223,7 +314,8 @@
                 </div>
             </div>
         </div>
-        <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable" width="100%">
+        <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable"
+            width="100%">
             <thead>
                 <tr class="intro-y-">
                     <th>SL#</th>
@@ -324,50 +416,24 @@
     <script>
         //select2
 
-        var date1 = "<?php echo $from_date_controller; ?>";
-        var date2 = "<?php echo $to_date_controller; ?>";
-
-        var d1=moment(date1).format('DD-MMM-YYYY');
-        var d2=moment(date2).format('DD-MMM-YYYY');
-
-        var emps_id = $("#new_employee_id").val();
-        var sd = d1;
-        var ed = d2;
+        var sd = '';
+        var ed = '';
         $(document).ready(function() {
             $('.select2').select2();
             $('#status').select2();
-            $('#date_form1').val("");
             var status = '';
 
-            var mnt = moment().format('MMM');
-            var cuyar = moment().format('YYYY');
+            sd = moment("{{ Request::route('from_date') }}").format('DD-MMM-YYYY');
+            ed = moment("{{ Request::route('to_date') }}").format('DD-MMM-YYYY');
 
-            var cMonth = moment().add(-1, 'months').format('MMM');
-
-            var cMonthp = moment().add(1, 'months').format('MMM');
-            var lastdate = moment(moment().format('YYYY') + '-' + moment().format('MMM') + '-' + '26',
-                'DD-MM-YYYY');
-
-            if (moment() > lastdate) {
-                //last 30 days
-                sd = moment().subtract(29, 'days').format("DD-MMM-YY");
-                ed = moment().format("DD-MMM-YY");
-                $('#date_form1').val(sd + ' - ' + ed);
-            } else {
-                // last 30 days
-                sd = moment().subtract(29, 'days').format("DD-MMM-YY");
-                ed = moment().format("DD-MMM-YY");
-
-                $('#date_form1').val(sd + ' - ' + ed);
-            }
-
-            attendance_flter(sd, ed, status, emps_id);
+            attendance_flter(sd, ed, status, {{ Request::route('emp_mid') }});
 
         });
 
 
         $('#date_form1').daterangepicker({
-
+                startDate: moment("{{ Request::route('from_date') }}").format('DD-MMM-YYYY'),
+                endDate: moment("{{ Request::route('to_date') }}").format('DD-MMM-YYYY'),
                 autoApply: true,
                 showDropdowns: true,
                 ranges: {
@@ -387,12 +453,11 @@
 
                 const from_date = start.format('YYYY-MM-DD');
                 const to_date = end.format('YYYY-MM-DD');
-                const employee_id = $("#employee_id").val();
+                const employee_id = $("#new_employee_id").val();
                 const status = $("#status").val();
                 sd = from_date;
                 ed = to_date;
-                attendance_flter(from_date, to_date, status, emps_id);
-
+                attendance_flter(from_date, to_date, status, employee_id);
             }
         );
 
@@ -421,6 +486,7 @@
 
             $('#emptitle').html(text);
             // this function will call after get every value
+            console.log(from_d, to_d, status, new_employee_id);
             attendance_flter(from_d, to_d, status, new_employee_id);
 
         });
@@ -435,7 +501,7 @@
                 serverSide: false,
                 responsive: true,
                 columnDefs: [{
-                    "defaultContent": "-",
+                    "defaultContent": "0",
                     "targets": "_all",
                 }],
                 pageLength: 30,
@@ -509,8 +575,7 @@
                 ordering: false,
                 // paging: false,
                 ajax: {
-                    // url: "/devcosmic/team-employee-attendance-list-ajax/" + new_employee_id + "/path",
-                    url: "/team-employee-attendance-list-ajax/" + new_employee_id + "/path",
+                    url: "{{ route('team-Attendance.getTeamEmpAttendanceListAjax') }}",
                     data: {
                         from_date: from_date,
                         to_date: to_date,
@@ -522,13 +587,6 @@
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex'
                     },
-                    // {
-                    //     render: function(data, type, row) {
-
-                    //         return row.full_name;
-
-                    //     }
-                    // },
                     {
                         render: function(data, type, row) {
 
@@ -584,80 +642,81 @@
                         }
                     },
                     {
+                        className: 'text-center',
                         render: function(data, type, row) {
                             var status = row.status;
                             var html = '';
                             if (status == 'Present') {
 
                                 html +=
-                                    '<span class="badge w3-green text-white w3-small"> ';
+                                    '<span class="badge green_badge "> ';
                                 html += row.status;
                                 html += ' </span>';
                             } else if (status == 'Absent') {
 
                                 html +=
-                                    '<span class="badge w3-red text-white w3-small"> ';
+                                    '<span class="badge red_badge"> ';
                                 html += row.status;
                                 html += ' </span>';
                             } else if (status == "Late") {
                                 html +=
-                                    '<span class="badge w3-orange text-white w3-small">';
+                                    '<span class="badge purple_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == "Late Absent") {
                                 html +=
-                                    '<span class="badge w3-yellow text-white w3-small">';
+                                    '<span class="badge red_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == "Late Applied") {
                                 html +=
-                                    '<span class="badge w3-gray text-white w3-small">';
+                                    '<span class="badge pink_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == "Late Approved") {
                                 html +=
-                                    '<span class="badge w3-teal text-white w3-small">';
+                                    '<span class="badge blue_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == "Leave") {
                                 html +=
-                                    '<span class="badge w3-lime text-white w3-small">';
+                                    '<span class="badge yell_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == 'Weekend') {
                                 html +=
-                                    '<span class="badge w3-blue text-white w3-small">';
+                                    '<span class="badge fe_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == 'Holiday') {
                                 html +=
-                                    '<span class="badge w3-cyan text-white w3-small">';
+                                    '<span class="badge bb_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == 'Reject') {
                                 html +=
-                                    '<span class="badge btn-danger text-white w3-small">';
+                                    '<span class="badge red_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else {
                                 html +=
-                                    '<span class="badge w3-indigo text-white w3-small">';
+                                    '<span class="badge red_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
@@ -760,5 +819,33 @@
                 });
             });
         }
+
+        $('#pres').on('click', function() {
+            aTable.columns(6).search('Present', true, false).draw();
+        });
+        $('#abse').on('click', function() {
+            aTable.columns(6).search('Absent', true, false).draw();
+        });
+
+        $('#lates').on('click', function() {
+            var searchTerm = '^' + 'Late';
+            aTable.columns(6).search(searchTerm, true, false).draw();
+        });
+
+        $('#late_app').on('click', function() {
+            aTable.columns(6).search('Late Applied', true, false).draw();
+        });
+
+        $('#late_appr').on('click', function() {
+            aTable.columns(6).search('Late Approved', true, false).draw();
+        });
+
+        $('#leav').on('click', function() {
+            aTable.columns(6).search('Leave', true, false).draw();
+        });
+
+        $('#offdays').on('click', function() {
+            aTable.columns(6).search("Weekend|Holiday", true, false).draw();
+        });
     </script>
 @endsection
