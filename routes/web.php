@@ -79,6 +79,8 @@ Route::get('/migrate', function () {
     return Artisan::output();
 });
 
+Route::get('/help-documents', [HelpController::class, 'documents'])->name('help.help-doctuments');
+
 Route::group(['middleware' => ['auth']], function () {
 
     Route::get('/home', [HomeController::class, 'index'])->name('home');
@@ -315,6 +317,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('/create-help-store', [HelpController::class, 'store'])->name('help.store');
     Route::get('/delete/{help}', [HelpController::class, 'delete'])->name('help.delete');
     Route::get('/help-me', [HelpController::class, 'shows'])->name('help.shows');
+
 
 });
 Route::middleware('auth')->group(function () {

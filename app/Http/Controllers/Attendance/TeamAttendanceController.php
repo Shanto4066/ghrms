@@ -36,11 +36,11 @@ class TeamAttendanceController extends Controller
         $today_att_sum = DB::select('select  sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,
         sum(Leaveses) leaves,sum(Weekend) "Weekend",sum(Holiday) "Holiday", sum(LR) "LR" from(
         select full_name, sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",
-        sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR" from v_team_att1 
-        where att_date=date(now()) and hobu =? group by full_name 
+        sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR" from v_team_att1
+        where att_date=date(now()) and hobu =? group by full_name
         union
         select full_name, sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",
-        sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR" from v_team_att1 
+        sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR" from v_team_att1
         where att_date=date(now()) and line_manager =? group by full_name)C ', [$hobu_id, $hobu_id]);
 
         return view('attendance.team_attendance.index', compact('empsws', 'today_att_sum'));

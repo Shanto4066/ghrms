@@ -1,7 +1,7 @@
 @extends('../layout/base')
 
 @section('body')
-    
+
     <body class="main">
         @yield('content')
         {{-- @include('../layout/components/dark-mode-switcher') --}}
