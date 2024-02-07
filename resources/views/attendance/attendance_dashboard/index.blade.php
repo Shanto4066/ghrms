@@ -242,7 +242,7 @@
                         </div>
                     </div>
                 </div>
-                
+
             </div>
         </div>
         <table class="table table-sm table-responsive border table-bordered table-striped table-hover" id="EntryTable"

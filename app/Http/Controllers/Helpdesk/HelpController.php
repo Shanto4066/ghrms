@@ -182,4 +182,11 @@ class HelpController extends Controller
 
         return view('help.shows',compact('helps'));
     }
+
+    public function documents()
+    {
+        $helps = Help::where('status',1)->get();
+
+        return view('help.documentation',compact('helps'));
+    }
 }
