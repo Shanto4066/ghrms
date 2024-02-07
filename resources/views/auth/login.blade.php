@@ -217,10 +217,10 @@
                     </div>
 
                 </div>
-                <div class="fixed-social-media overflow">
+                {{-- <div class="fixed-social-media overflow">
                     <a href="{{ route('help.help-doctuments') }}"><img src="{{ asset('dist/images/appimages/help.png') }}" alt="help"></a>
 
-                </div>
+                </div> --}}
 
 
                 <div class="d-flex align-items-center justify-content-center">
