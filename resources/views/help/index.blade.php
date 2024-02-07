@@ -15,21 +15,24 @@
     </div>
 
     <div class="box p-5" style="min-height: 550px;">
-        <table class="table table-hover table-striped" id="EntryTable" width="100%">
-            <thead>
-                <tr class="intro-y">
-                    <th>SL#</th>
-                    <th>Title</th>
-                    <th>Details</th>
-                    <th>Created By</th>
-                    <th>Created at</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
+        <div class="table-responsive">
 
-            </tbody>
-        </table>
+            <table class="table  table-hover table-striped" id="EntryTable" width="100%">
+                <thead>
+                    <tr class="intro-y">
+                        <th>SL#</th>
+                        <th>Title</th>
+                        {{-- <th>Details</th> --}}
+                        <th>Created By</th>
+                        <th>Created at</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+        </div>
     </div>
 @endsection
 @section('script')
@@ -48,10 +51,10 @@
                     data: 'title',
                     name: 'title'
                 },
-                {
-                    data: 'details',
-                    name: 'details'
-                },
+                // {
+                //     data: 'details',
+                //     name: 'details'
+                // },
                 {
                     data: 'createdBy',
                     name: 'createdBy'
@@ -70,10 +73,12 @@
                         var html = '';
                         html += '<div class="row justify-content-center align-items-center">';
                         html +=
-                            '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px;" onclick="CallEdit('+idd+',1)">';
+                            '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px;" onclick="CallEdit(' +
+                            idd + ',1)">';
                         html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
                         html +=
-                            '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px;" onclick="CallEdit('+idd+',2)">';
+                            '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px;" onclick="CallEdit(' +
+                            idd + ',2)">';
                         html += '<i class="ri-arrow-up-line"></i> | DEL</button>';
                         html += '</div>';
                         return html;
