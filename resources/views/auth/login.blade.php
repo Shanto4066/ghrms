@@ -287,8 +287,8 @@
                             <div class="text-center">
 
                                 <small class="copyright" style="color: #2a2c85;">Developed by
-                                    <span style="font-weight: 600; ">Information Technology</span> <br> </small>
-                                    <span style="font-size: 12px;">Galaxy Bangaldesh</span>
+                                    <span style="font-weight: 600;">Information Technology</span> <br> </small>
+                                    <span style="font-size: 12px; color:#fff">Galaxy Bangaldesh</span>
                             </div>
                         </div>
                     </div>
