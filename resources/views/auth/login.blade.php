@@ -218,7 +218,7 @@
 
                 </div>
                 <div class="fixed-social-media overflow">
-                    <a href="#"><img src="{{ asset('dist/images/appimages/help.png') }}" alt=""></a>
+                    <a href="{{ route('help.help-doctuments') }}"><img src="{{ asset('dist/images/appimages/help.png') }}" alt="help"></a>
 
                 </div>
 
@@ -284,6 +284,12 @@
                                     </div>
                                 </div>
                             </form>
+                            <div class="text-center">
+
+                                <small class="copyright" style="color: #2a2c85;">Developed by
+                                    <span style="font-weight: 600;">Information Technology</span> <br> </small>
+                                    <span style="font-size: 12px;">Galaxy Bangaldesh</span>
+                            </div>
                         </div>
                     </div>
                 </div>
