@@ -209,7 +209,7 @@ class SideMenu
                         'params' => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Change Password',
+                        'title' => 'Change Staff Password',
                     ],
                 ],
             ],
