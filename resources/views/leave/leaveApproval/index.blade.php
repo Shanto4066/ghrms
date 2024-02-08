@@ -135,7 +135,7 @@
                         <th width="100">Leave Type</th>
                         <th>From</th>
                         <th>To</th>
-                        <th>Reason</th>
+                        {{-- <th>Reason</th> --}}
                         <th>Status</th>
                         <th>Actions</th>
                     </tr>
@@ -671,10 +671,10 @@
                 //     name: 'days_count',
                 // },
 
-                {
-                    data: 'reason',
-                    name: 'reason',
-                },
+                // {
+                //     data: 'reason',
+                //     name: 'reason',
+                // },
                 // {
                 //     render: function(data, type, row) {
                 //         return moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
