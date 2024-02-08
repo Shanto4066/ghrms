@@ -81,9 +81,10 @@ Route::get('/migrate', function () {
 
 Route::get('/help-documents', [HelpController::class, 'documents'])->name('help.help-doctuments');
 
-Route::group(['middleware' => ['auth']], function () {
+Route::group(['middleware' => ['auth','web']], function () {
 
     Route::get('/home', [HomeController::class, 'index'])->name('home');
+    Route::get('/lo', [AuthController::class, 'logout'])->name('lo');
 
     //Role
     Route::get('/roles', [RoleController::class, 'index'])->name('role');

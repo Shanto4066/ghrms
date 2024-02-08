@@ -20,7 +20,7 @@
         <link rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.css">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
-        <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 
         <link rel="stylesheet" href="{{ asset('/resources/css/hover-min.css') }}">
         <link rel="stylesheet" href="{{ asset('/resources/css/wickedcss.min.css') }}">
@@ -71,11 +71,12 @@
                                 </div>
 
 
-                                <form id="myform">
+                                <form id="myform" action="{{ route('password.email') }}" method="post"
+                                    onsubmit="return FromsCheck()" required>
                                     @csrf
 
                                     <div class="form-group mb-3">
-                                        <input type="email" id="email" class="onsubmit form-style fadeIn second"
+                                        <input type="email" id="email" class="onsubmit form-style fadeIn second "
                                             name="email" placeholder="Enter Registred Email" form="myform"
                                             value="{{ old('email') }}">
                                         <i class="bi bi-envelope-fill pi input-icon uil uil-at"></i>
@@ -84,13 +85,15 @@
 
                                     <div class="text-center">
 
-                                        <button type="button" onclick="save();" form="myform" id="SubmitBtn"
+                                        <button type="submit" form="myform" id="SubmitBtn"
                                             class="btn-hover color-1 hvr-grow text-center">
                                             Send Reset Link
                                         </button>
                                     </div>
                                 </form>
-
+                                <div class="text-center mt-3">
+                                    <strong class="text-center" id="ms"></strong>
+                                </div>
 
                             </div>
                             <div class="card-footer py-3 border-0">
@@ -105,43 +108,36 @@
                 </div>
             </div>
         </section>
-
+        <script src="{{ asset('/resources/plugins/jquery/jquery.min.js') }}"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.js"></script>
         <script src="{{ asset('resources/js/myfunctions.js') }}"></script>
         <script>
-            function save() {
+            function FromsCheck() {
 
-                var allInputs = $("#myform").serialize();
-                console.log(allInputs);
+                var vEmail = document.getElementById('email').value;
+                if (vEmail == '') {
+                    message('Email Field is Empty!', '#FF0000', 'white', 'error', 'Error');
+                    document.getElementById("email").focus();
+                    return false;
+                }
 
-                $.ajax({
-                    beforeSend: function() {
-                        $('#spinShowHide').show();
-                    },
-                    error: function(res) {
-                        $('#spinShowHide').hide();
+                return true;
 
-                        const ErrowArray = res.responseJSON['message'];
-                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
-   
-                    },
-                    complete: function() {
-                        $('#spinShowHide').hide();
-                    },
-                    type: 'POST',
-                    url: "{{ route('password.email') }}", // Route
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    data: allInputs,
-                    success: function(res) {
-                        message(message, '#FF0000', 'white', 'error', 'error');
-                    }
-                });
+            };
+            @if ($errors->has('email'))
 
+            @endif
 
-            }
+            @if (session('status'))
+                message("{{ session('status') }}", '#29912b', 'white', 'error', 'Success');
+                $('#ms').html("{{ session('status') }}");
+            @endif
+
+            @if (session('message'))
+                message("{{ session('message') }}", '#29912b', 'white', 'error', 'Success');
+                $('#ms').html("{{ session('message') }}");
+            @endif
         </script>
     </body>
 
