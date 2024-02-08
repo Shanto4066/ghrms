@@ -417,7 +417,7 @@
                     <th>From</th>
                     <th>To</th>
                     {{-- <th>No. Of Days</th> --}}
-                    <th>Reason</th>
+                    {{-- <th>Reason</th> --}}
                     {{-- <th>Apply Date Time</th> --}}
                     <th>Status</th>
                     <th>Approver</th>
@@ -1144,10 +1144,10 @@
                     //     name: 'days_count',
                     // },
 
-                    {
-                        data: 'reason',
-                        name: 'reason',
-                    },
+                    // {
+                    //     data: 'reason',
+                    //     name: 'reason',
+                    // },
                     // {
                     //     render: function(data, type, row) {
                     //         return moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");

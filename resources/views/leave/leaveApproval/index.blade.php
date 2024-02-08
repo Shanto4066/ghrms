@@ -135,7 +135,7 @@
                         <th width="100">Leave Type</th>
                         <th>From</th>
                         <th>To</th>
-                        <th>Reason</th>
+                        {{-- <th>Reason</th> --}}
                         <th>Status</th>
                         <th>Actions</th>
                     </tr>
@@ -595,7 +595,7 @@
 
             $('#EntryTable').DataTable().ajax.reload();
 
-        }, 1000);
+        }, 10000);
 
         //DataTable
         var aTable = $('#EntryTable').DataTable({
@@ -671,10 +671,10 @@
                 //     name: 'days_count',
                 // },
 
-                {
-                    data: 'reason',
-                    name: 'reason',
-                },
+                // {
+                //     data: 'reason',
+                //     name: 'reason',
+                // },
                 // {
                 //     render: function(data, type, row) {
                 //         return moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
@@ -794,6 +794,7 @@
                         var last_leave_to_date = "'" + row.last_leave_to_date + "'";
                         var app_created_at = "'" + row.created_at + "'";
                         var leave_available_balance = "'" + row.leave_available_balance + "'";
+                        var gnd = "'" + row.gnd + "'";
 
                         var html = '';
                         html += '<div class="row align-items-center">';
@@ -830,7 +831,7 @@
                                 ',' +
                                 full_name + ',' + emp_desig + ',' + emp_dept + ',' + eid + ',' +
                                 leave_name +
-                                ',' + application_date + ',' + img_link + ');">';
+                                ',' + application_date + ',' + img_link + ','+gnd+');">';
 
 
                             html += '<i class="fa fa-list-check" ></i> </button>';
@@ -848,12 +849,12 @@
 
                         html += '<i class="fa fa-map"></i> </button>';
 
-                        html +=
-                            '<a href="/pimindexNew/' + row.emp_mid +
-                            '" class="btn btn-sm btn-warning w3-text-white hvr-grow m-1" style="width: 30px">';
+                        // html +=
+                        //     '<a href="/pimindexNew/' + row.emp_mid +
+                        //     '" class="btn btn-sm btn-warning w3-text-white hvr-grow m-1" style="width: 30px">';
 
 
-                        html += '<i class="fa fa-user"></i> </a>';
+                        // html += '<i class="fa fa-user"></i> </a>';
 
                         html += '</div>';
                         return html;
@@ -887,7 +888,7 @@
 
 
         function application_details_model(idd, from_date, leave_type, days_count, to_date, quarter_declaration, reason,
-            address, remark, full_name, emp_desig, emp_dept, eid, leave_name, application_date, img_link) {
+            address, remark, full_name, emp_desig, emp_dept, eid, leave_name, application_date, img_link,gnd) {
             $('#leave_application_modal').modal('show');
 
             if ((days_count <= 9) && (days_count != 0.50)) {
@@ -915,7 +916,11 @@
                 $(".half-date").show();
                 $(".show-data").html(quarter_declaration);
             }
+
+
+
             var imageLink = 'public/'+img_link;
+
 
             $("#full_name").html(full_name);
             $("#emp_desig").html(emp_desig);
