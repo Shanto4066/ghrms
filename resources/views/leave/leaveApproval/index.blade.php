@@ -595,7 +595,7 @@
 
             $('#EntryTable').DataTable().ajax.reload();
 
-        }, 1000);
+        }, 10000);
 
         //DataTable
         var aTable = $('#EntryTable').DataTable({
