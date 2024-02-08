@@ -40,14 +40,16 @@
                                 placeholder="New Password">
                         </div>
                         <div class="mt-3">
-                            <input name="rnewpass" id="rnewpass" form="myform" type="password" class="form-control" placeholder="Retype">
+                            <input name="rnewpass" id="rnewpass" form="myform" type="password" class="form-control"
+                                placeholder="Retype">
                         </div>
 
                         <div class="side-nav__devider my-2"></div>
 
                         <div class="modal-footer text-end">
-                            <button type="button" onclick="save();" form="myform" class="btn-hover-sm color-5 hvr-grow"><i
-                                    data-feather="save" class="w-4 h-4"></i> Save</button>
+                            <button type="button" onclick="FromsCheck();" form="myform"
+                                class="btn-hover-sm color-5 hvr-grow"><i data-feather="save" class="w-4 h-4"></i>
+                                Save</button>
                         </div>
                     </form>
                 </div>
@@ -65,37 +67,76 @@
         setTimeout(function() {
             $("#llogo").removeClass("rotateIn");
         }, 3000);
+
+
+        function FromsCheck() {
+
+            var oldpass = $("#oldpass").val();
+            if (oldpass == '') {
+                message('Please Enter Old Password', '#FF0000', 'white', 'error', 'Error');
+                $("#oldpass").focus();
+                return false;
+            }
+
+            var newpass = $("#newpass").val();
+            if (newpass == '') {
+                message('Please Enter New Password', '#FF0000', 'white', 'error', 'Error');
+                $("#newpass").focus();
+                return false;
+            }
+
+            var rnewpass = $("#rnewpass").val();
+            if (rnewpass == '') {
+                message('Please Retype Password', '#FF0000', 'white', 'error', 'Error');
+                $("#rnewpass").focus();
+                return false;
+            }
+
+            if (newpass != rnewpass) {
+                message('oops ! New password and retype password not matched', '#FF0000', 'white', 'error', 'Error');
+                $("#rnewpass").val('');
+                $("#newpass").val('');
+                $("#newpass").focus();
+                return false;
+            }
+
+            save();
+            return true;
+
+        }
+
+
         var firstValue = $("#myform").serialize();
 
         function save() {
 
             var allInputs = $("#myform").serialize();
 
-                $.ajax({
-                    beforeSend: function() {
-                        $("#cplogo").addClass("spinner");
-                    },
-                    error: function(res) {
-                        $("#cplogo").removeClass("spinner");
-                    },
-                    complete: function() {
-                        $("#cplogo").removeClass("spinner");
-                    },
-                    type: 'POST',
-                    url: "{{ route('cpa') }}", // Route
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    data: allInputs,
-                    success: function(res) {
-                        if (res.mt == 'e') {
-                            message(res.mes, '#FF0000', 'white', 'error', 'error');
-                        } else {
-                            message(res.mes, '#29912b', 'white', 'error', 'Success');
-                            // window.location = "/logout";
-                        }
+            $.ajax({
+                beforeSend: function() {
+                    $("#cplogo").addClass("spinner");
+                },
+                error: function(res) {
+                    $("#cplogo").removeClass("spinner");
+                },
+                complete: function() {
+                    $("#cplogo").removeClass("spinner");
+                },
+                type: 'POST',
+                url: "{{ route('cpa') }}", // Route
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: allInputs,
+                success: function(res) {
+                    if (res.mt == 'e') {
+                        message(res.mes, '#FF0000', 'white', 'error', 'error');
+                    } else {
+                        message(res.mes, '#29912b', 'white', 'error', 'Success');
+                        // window.location = "/logout";
                     }
-                });
+                }
+            });
 
         }
 
@@ -114,6 +155,7 @@
                 node.addEventListener('animationend', handleAnimationEnd, {
                     once: true
                 });
-            });
+        });
+
     </script>
 @endsection
