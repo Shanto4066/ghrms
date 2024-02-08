@@ -917,19 +917,9 @@
                 $(".show-data").html(quarter_declaration);
             }
 
-            if(img_link != 'public/null'){
 
-                var imageLink = 'public/'+img_link;
 
-            }else{
-
-                if(gnd=='MALE'){
-                    var imageLink = 'https://myportal.galaxybd.com/resources/images/appimages/man.png';
-
-                }else if (gnd=='FEMALE'){
-                    var imageLink = 'https://myportal.galaxybd.com/resources/images/appimages/female.svg';
-                }
-            }
+            var imageLink = 'public/'+img_link;
 
 
             $("#full_name").html(full_name);
