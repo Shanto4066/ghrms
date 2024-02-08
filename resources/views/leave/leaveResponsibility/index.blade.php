@@ -832,7 +832,7 @@
             $("#emp_dept").html(emp_dept);
             $("#eid").html(eid);
             $("#leave_name").val(leave_name);
-            $("#image_link").attr('src', img_link);
+            $("#image_link").attr('src', 'public/'+img_link+);
 
             document.getElementById("from_date").value = from_date;
             document.getElementById("created_at").value = application_date;
