@@ -917,7 +917,7 @@
                 $(".show-data").html(quarter_declaration);
             }
 
-            if(img_link){
+            if(img_link != null){
                 var imageLink = 'public/'+img_link;
 
             }else{
