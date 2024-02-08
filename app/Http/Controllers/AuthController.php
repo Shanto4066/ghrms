@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Request\LoginRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Session;
 
 class AuthController extends Controller
 {
@@ -44,8 +45,9 @@ class AuthController extends Controller
      */
     public function logout()
     {
+        Session::flush();
         Auth::logout();
 
-        return redirect('login');
+        return redirect('/login');
     }
 }

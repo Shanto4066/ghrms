@@ -131,9 +131,11 @@
                 success: function(res) {
                     if (res.mt == 'e') {
                         message(res.mes, '#FF0000', 'white', 'error', 'error');
+                        $("#oldpass").val('');
+                        $("#oldpass").focus();
                     } else {
                         message(res.mes, '#29912b', 'white', 'error', 'Success');
-                        // window.location = "/logout";
+                        window.location = route('lo');
                     }
                 }
             });
