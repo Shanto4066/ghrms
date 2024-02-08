@@ -924,7 +924,7 @@
 
                 if(gnd=='MALE'){
                     var imageLink = 'https://myportal.galaxybd.com/resources/images/appimages/man.png';
-                    console.log(imageLink);
+
                 }else if (gnd=='FEMALE'){
                     var imageLink = 'https://myportal.galaxybd.com/resources/images/appimages/female.svg';
                 }
