@@ -64,17 +64,19 @@ class LeaveController extends Controller
                     ->join('leave_types', 'leaves.leave_type_id', '=', 'leave_types.id')
                     ->where('emps.id', $my_emp_id)
                     ->where('leaves.created_by', $me->id)
-                    ->selectRaw('leaves.*, emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_last_leave_name(leaves.emp_mid) as last_leave_name,emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')
+                    ->selectRaw('leaves.*, emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_last_leave_name(leaves.emp_mid) as last_leave_name,emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance')
                     ->orderBy('id', 'desc')
                     ->get();
+                    // ,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance
             } else {
 
                 $data = DB::table('leaves')
                     ->join('emps', 'leaves.emp_mid', '=', 'emps.id')
                     ->join('leave_types', 'leaves.leave_type_id', '=', 'leave_types.id')
-                    ->selectRaw('leaves.*, emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_last_leave_name(leaves.emp_mid) as last_leave_name,emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')
+                    ->selectRaw('leaves.*, emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_last_leave_name(leaves.emp_mid) as last_leave_name,emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance')
                     ->orderBy('id', 'desc')
                     ->get();
+                    // ,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance
             }
 
             return DataTables::of($data)->editColumn('from_date', function ($data) {
