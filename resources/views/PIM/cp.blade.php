@@ -183,7 +183,7 @@
                                         style="width: 100%;">
                                         <option selected value="0">Choose...</option>
                                         @foreach ($emps as $emp)
-                                            <option value="{{ $emp->id }}">{{ $emp->full_name }}</option>
+                                            <option value="{{ $emp->id }}">{{ $emp->full_name }} [{{ $emp->emp_code }}]</option>
                                         @endforeach
                                     </select>
                                     <label for="assigned_to">Select Employee Name</label>
@@ -199,15 +199,15 @@
                     </div>
 
                     <div class="card-footer text-end mt-10">
-                        
+
                                 <button type="button" onclick="document.getElementById('myform').reset();"
                                 class="btn-hover-sm color-11 hvr-grow me-5"><i data-feather="x" class="w-5 h-5"></i>
                                 Cancel</button>
-    
-    
+
+
                             <button type="button" onclick="FromsCheck();" form="myform"
                                 class="btn-hover-sm color-5 hvr-grow"><i data-feather="save" class="w-5 h-5"></i>
-                                Save</button>            
+                                Save</button>
                     </div>
                 </form>
             </div>

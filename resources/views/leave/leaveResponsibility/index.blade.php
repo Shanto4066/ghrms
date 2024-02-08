@@ -826,13 +826,14 @@
                 $(".half-date").show();
                 $(".show-data").html(quarter_declaration);
             }
+            var imageLink = 'public/'+img_link;
 
             $("#full_name").html(full_name);
             $("#emp_desig").html(emp_desig);
             $("#emp_dept").html(emp_dept);
             $("#eid").html(eid);
             $("#leave_name").val(leave_name);
-            $("#image_link").attr('src', img_link);
+            $("#image_link").attr('src', imageLink);
 
             document.getElementById("from_date").value = from_date;
             document.getElementById("created_at").value = application_date;

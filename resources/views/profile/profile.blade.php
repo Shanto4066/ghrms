@@ -21,15 +21,47 @@
 @endsection
 
 @section('subcontent')
+    @php
+        $emp = $me->emp_detail;
+    @endphp
     <!-- BEGIN: Profile Info -->
     <div class="intro-y box px-5 pt-5 mt-5">
         <div class="d-flex flex-column flex-lg-row border-bottom border-gray-200 dark-border-dark-5 pb-5 mx-n5">
             <div class="d-flex flex-1 px-5 align-items-center justify-content-center justify-content-lg-start">
-                @php
-                    $emp = $me->emp_detail;
-                @endphp
+
+                <div id="imageModel" class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                    aria-hidden="true">
+                    <form id="img_upload">
+
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="exampleModalLabel">Select Face by drag and zoom</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <input type="text" hidden form="img_upload" class="form-control flex-1 text-center"
+                                    name="my_emp_id" id="my_emp_id" value="{{ $emp->id }}">
+
+                                <div class="modal-body">
+                                    <div class="d-block justify-content-center align-items-center m-2">
+                                        <div class="w-100 h-100 p-2" id="image_demo">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    <button type="button" form="img_upload"
+                                        class="btn btn-primary crop_image">Crop</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
                 <div class="w-20 h-20 w-sm-24 h-sm-24 flex-none w-lg-32 h-lg-32 image-fit position-relative">
-                    <img alt="Rubick" class="rounded-circle"
+                    {{-- version 1.0 --}}
+                    {{-- <img alt="Rubick" class="rounded-circle"
                         @isset($emp)
 
                             @if ($emp->image_path)
@@ -52,7 +84,32 @@
                                 src='{{ asset('resources/images/appimages/female.svg') }}'
                             @endif
 
-                        @endisset>
+                        @endisset> --}}
+
+
+                    <input type="file" id="upload" accept=".png,.jpg,.jpeg,.gif,.tif" class="form-control"
+                        name="proimage" onchange="readURL(this);" style="visibility: hidden; width: 1px; height: 1px" />
+                    <a href="" onclick="document.getElementById('upload').click(); return false">
+                        <div class="w-32 h-32 flex-none image-fit position-relative">
+                            <img alt="Rubick" id="blah"
+                                onerror="this.src={{ asset('resources/images/appimages/camera.png') }}"
+                                class="rounded-circle border border-info p-1"
+                                @isset($emp)
+
+                                    @if ($emp->image_path)
+
+                                        src="{{ asset('/public/' . $emp->image_path) }}"
+                                        @else
+                                        src='{{ asset('/resources/images/appimages/camera.png') }}'
+
+                                    @endif
+                                @else
+                                src='{{ asset('/resources/images/appimages/camera.png') }}'
+
+                                @endisset>
+                        </div>
+                    </a>
+
                 </div>
                 <div class="ms-5">
                     <div class="w-24 w-sm-40 truncate white-space-sm-wrap fw-medium fs-lg">{{ Auth::user()->name }}</div>
@@ -537,7 +594,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-12 mt-3">
+                            {{-- <div class="col-md-12 mt-3">
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="row">
@@ -548,14 +605,15 @@
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Gross Salaray
                                                         <b><i class="fa fa-bangladeshi-taka-sign"></i>
-                                                            {{ $emp->gross_salary ?? 'Blank' }}</b>
+                                                            {{ $emp->gross_salary ?? 'Blank' }}
+                                                        </b>
                                                     </span>
                                                 </h4>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
 
                             <div class="col-md-12 mt-3">
                                 <div class="card">
@@ -941,7 +999,8 @@
                 <div class="card" style="border-color: #34328f; width:100%;">
                     <div class="card-body">
                         <div class="row mt-2">
-                            <a href="#" onclick="add_new_language_info();" class="w3-text-blue"><i class="fa fa-plus"></i> Add Language</a>
+                            <a href="#" onclick="add_new_language_info();" class="w3-text-blue"><i
+                                    class="fa fa-plus"></i> Add Language</a>
                             @include('profile.modal.language_add_modal')
                             <span class="ajax-employee-data-container">
 
@@ -958,6 +1017,8 @@
 
 @section('script')
     <script type="text/javascript">
+        var cropImage;
+
         $('#date_of_birth').daterangepicker({
             singleDatePicker: true,
             autoApply: true,
@@ -996,21 +1057,21 @@
         var lan_id = '';
 
         $(document).ready(function() {
-            $('#editForm').submit(function(e) {
-                // e.preventDefault();
-                var input = document.getElementById('upload');
-                var file = input.files;
-                var fileSize = Math.round((file[0].size / 1024));
+            // $('#editForm').submit(function(e) {
+            //     // e.preventDefault();
+            //     var input = document.getElementById('upload');
+            //     var file = input.files;
+            //     var fileSize = Math.round((file[0].size / 1024));
 
-                if (fileSize < 2048) {
-                    return true;
-                } else {
-                    message('Image Size must be within 1MB', '#FF0000', 'white', 'error', 'Error');
-                    return false;
-                }
-                return true;
+            //     if (fileSize < 2048) {
+            //         return true;
+            //     } else {
+            //         message('Image Size must be within 1MB', '#FF0000', 'white', 'error', 'Error');
+            //         return false;
+            //     }
+            //     return true;
 
-            });
+            // });
 
             $("#religion").select2({
                 dropdownParent: $("#religion_modal")
@@ -1060,51 +1121,33 @@
         }
 
 
-        function iSize() {
-            var input = document.getElementById('upload');
-            var file = input.files;
-            var fileSize = Math.round((file[0].size / 1024));
-            if (fileSize < 2048) {
-                $("#imageSize").html('Size : ' + fileSize + ' KB' + '( Approved Size)');
-                $("#imageSize").css("color", "green");
-                $('#proSubmit').prop('disabled', false);
-            } else {
-                $("#imageSize").html('Size : ' + fileSize + ' KB' + ' (Image Image Size must be within 2048 KB)');
-                $("#imageSize").css("color", "red");
-            }
+        // function iSize() {
+        //     var input = document.getElementById('upload');
+        //     var file = input.files;
+        //     var fileSize = Math.round((file[0].size / 1024));
+        //     if (fileSize < 2048) {
+        //         $("#imageSize").html('Size : ' + fileSize + ' KB' + '( Approved Size)');
+        //         $("#imageSize").css("color", "green");
+        //         $('#proSubmit').prop('disabled', false);
+        //     } else {
+        //         $("#imageSize").html('Size : ' + fileSize + ' KB' + ' (Image Image Size must be within 2048 KB)');
+        //         $("#imageSize").css("color", "red");
+        //     }
 
-        }
+        // }
 
-        function readURL(input) {
+        // function readURL(input) {
 
-            if (input.files && input.files[0]) {
-                var reader = new FileReader();
+        //     if (input.files && input.files[0]) {
+        //         var reader = new FileReader();
 
-                reader.onload = function(e) {
-                    $('#blah').attr('src', e.target.result);
-                };
-                reader.readAsDataURL(input.files[0]);
-            }
-        }
+        //         reader.onload = function(e) {
+        //             $('#blah').attr('src', e.target.result);
+        //         };
+        //         reader.readAsDataURL(input.files[0]);
+        //     }
+        // }
 
-        @if (!empty($errors->all()))
-            @foreach ($errors->all() as $eerror)
-                message("{{ $eerror }}", '#FF0000', 'white', 'error', 'Error');
-            @endforeach
-        @endif
-
-        @if (Session::has('messege'))
-            var type = "{{ Session::get('alert-type') }}"
-            var mess = "{{ Session::get('messege') }}"
-            switch (type) {
-                case 's':
-                    message(mess, '#29912b', 'white', 'success', 'Success');
-                    break;
-                case 'e':
-                    message(mess, '#FF0000', 'white', 'error', 'Error');
-                    break;
-            }
-        @endif
 
 
         // top tab on off
@@ -1216,8 +1259,7 @@
             lan_id = id;
         }
 
-        function add_new_language_info()
-        {
+        function add_new_language_info() {
             $("#language_add_modal").modal('show');
         }
         // data save
@@ -1374,8 +1416,7 @@
         }
 
         //language save
-        function LangFromsCheck()
-        {
+        function LangFromsCheck() {
             var this_emp_id = $('#this_emp_id').val();
 
             var language_name = $("#language_name").val();
@@ -1408,12 +1449,155 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 data: {
-                    'emp_mid':this_emp_id,
+                    'emp_mid': this_emp_id,
                     'language_name': language_name,
                     'proficiency': language_proficiency,
-                    'type':'added_by_user'
+                    'type': 'added_by_user'
 
                 },
+                success: function(res) {
+                    if (res.types == 'e') {
+                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+
+                    } else {
+
+                        $('#language_add_modal').modal('hide');
+
+                        document.getElementById('mylanaddform').reset();
+                        $(".ajax-employee-data-container").empty().append(res.page);
+
+                        message(res.messege, '#29912b', 'white', 'error', 'Success');
+                    }
+                }
+            });
+        }
+
+
+        //image upload
+
+        function readURL(input) {
+
+            $('#imageModel').modal('show');
+            var sizeBoundary = window.innerWidth > 512 ? 512 : 256;
+            var sizeViewPort = 256;
+
+            var reader = new FileReader();
+            reader.onload = function(event) {
+                image_crop.croppie('bind', {
+                    url: event.target.result
+                }).then(function() {
+                    // console.log('jQuery bind complete');
+                    var img = new Image();
+                    img.src = reader.result;
+
+                    var minXY = img.height < img.width ? img.height : img.width;
+
+                    var aux = minXY <= sizeViewPort ? sizeViewPort * 2 : minXY;
+
+                    var min = minXY <= sizeViewPort ? 0 : sizeViewPort / aux;
+                    var max = minXY <= sizeViewPort ? 0 : aux / sizeViewPort;
+
+                    var scale = minXY <= sizeViewPort ? sizeViewPort / minXY : 1;
+                    var x = minXY <= sizeViewPort ? sizeViewPort - (img.width * scale / 2) : (sizeViewPort - ((
+                        img.width * scale) / (sizeBoundary / sizeViewPort))) / 2;
+                    var y = minXY <= sizeViewPort ? sizeViewPort - (img.height * scale / 2) : (sizeViewPort - ((
+                        img.height * scale) / (sizeBoundary / sizeViewPort))) / 2;
+
+                    var originX = minXY <= sizeViewPort ? 0 : img.width * scale / 2;
+                    var originY = minXY <= sizeViewPort ? 0 : img.height * scale / 2;
+
+                    // $('.cr-image').css("opacity", "1");
+                    // $('.cr-image').css("transform", "translate3d(" + x + "px, " + y + "px, 0px) scale(" +
+                    //     scale + ")");
+                    // $('.cr-image').css("transform-origin", "" + originX + "px " + originY + "px 0px");
+                    // $('.cr-slider').attr({
+                    //     'min': min,
+                    //     'max': max,
+                    //     'aria-valuenow': scale
+                    // });
+                });
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+
+        image_crop = $('#image_demo').croppie({
+            enableExif: false,
+            viewport: {
+                width: 260,
+                height: 260,
+                type: 'square'
+            },
+            boundary: {
+                width: 400,
+                height: 450
+            }
+        });
+
+
+        $('.crop_image').click(function(event) {
+            image_crop.croppie('result', {
+                type: 'blob',
+                size: 'viewport',
+                format: 'png'
+            }).then(function(response) {
+                console.log('Res : ' + response);
+
+                var blobData = response;
+                var url = window.URL || window.webkitURL;
+                var src = url.createObjectURL(response);
+
+                $('#blah').attr("src", src);
+
+                $('#imageModel').modal('hide');
+
+                uploadImage(response);
+            });
+
+        });
+
+        // ajax for image upload
+        // uploadUserImage route
+
+        function uploadImage(response) {
+
+            var myeid = $("#my_emp_id").val();
+            var formData = new FormData(img_upload);
+            formData.append('CropImage', response);
+            formData.append('my_emp_id', myeid);
+            console.log(formData);
+
+            $.ajax({
+
+                beforeSend: function() {
+                    $('#llogo').show();
+                },
+                error: function(res) {
+                    $('#llogo').hide();
+                    const ErrowArray = res.responseJSON['message'];
+                    const EE = res.responseJSON['exception'];
+                    const msgs = ErrowArray.split(':');
+                    if (EE == 'ErrorException') {
+
+                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                    } else {
+                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                    }
+                },
+                complete: function() {
+                    $('#llogo').hide();
+                },
+                cache: false,
+                contentType: false,
+                processData: false,
+                type: 'POST',
+                url: "{{ route('uploadUserImage') }}",
+
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+
+                data: formData,
+
                 success: function(res) {
                     if (res.types == 'e') {
                         message(res.messege, '#FF0000', 'white', 'error', 'error');

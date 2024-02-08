@@ -23,6 +23,7 @@ class CpController extends Controller
             // ->orWhere('username', Auth::user()->username)
             ->orWhere('official_mobile', Auth::user()->official_mobile)
             ->orWhere('personal_mobile', Auth::user()->personal_mobile)
+            ->orWhere('staff_id', Auth::user()->staff_id)
             ->first();
 
 

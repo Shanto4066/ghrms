@@ -184,5 +184,5 @@ class LeaveApprovalController extends Controller
 
     }
 
-    
+
 }

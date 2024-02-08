@@ -686,7 +686,41 @@ class pimController extends Controller
 
     public function uploadUserImage(Request $request)
     {
-        dd($request->all());
+        // dd($request->all());
+
+        $rowId = $request->input('my_emp_id');
+
+        $emps = Emp::where(['id' => $rowId]);
+
+        if ($emps->exists()) {
+
+            if ($request->hasFile('CropImage')) {
+                $emps = Emp::find($rowId);
+                if ($emps->image_path) {
+                    $filePath = public_path() . $emps->image_path;
+                    File::delete($filePath);
+                }
+
+                $request_image = $request->file('CropImage');
+                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+
+                $image_path = public_path('public/resources/images/userimages/');
+                if (!File::exists($image_path)) {
+                    File::makeDirectory($image_path, 0777, true);
+                }
+
+                $request_image->move($image_path, $image_name);
+
+                Emp::where('id', $rowId)->update(
+                    [
+                        'image_path' => 'public/resources/images/userimages/' . $image_name,
+
+                    ]
+                );
+
+                return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $rowId]);
+            }
+        }
     }
 
     public function emp_profile_data_store(Request $request)

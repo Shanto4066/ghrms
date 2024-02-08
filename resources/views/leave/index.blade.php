@@ -1326,7 +1326,17 @@
             $('#reason').val(reason);
             $('#leave_id').val(idd);
             $('#leave_address').val(address);
-            $('#remarks').val(remark);
+
+            if (remark != 'null') {
+
+                // document.getElementById("remark").value = remark;
+                $('#remarks').val(remark);
+            } else {
+                // document.getElementById("remark").value = '';
+                $('#remarks').val('');
+
+            }
+
             if (type == 1) {
                 $('.type_value').val(1);
                 $(".single-day").removeClass("btn-outline-primary");
