@@ -848,12 +848,12 @@
 
                         html += '<i class="fa fa-map"></i> </button>';
 
-                        html +=
-                            '<a href="/pimindexNew/' + row.emp_mid +
-                            '" class="btn btn-sm btn-warning w3-text-white hvr-grow m-1" style="width: 30px">';
+                        // html +=
+                        //     '<a href="/pimindexNew/' + row.emp_mid +
+                        //     '" class="btn btn-sm btn-warning w3-text-white hvr-grow m-1" style="width: 30px">';
 
 
-                        html += '<i class="fa fa-user"></i> </a>';
+                        // html += '<i class="fa fa-user"></i> </a>';
 
                         html += '</div>';
                         return html;
