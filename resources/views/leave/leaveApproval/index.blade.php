@@ -794,6 +794,7 @@
                         var last_leave_to_date = "'" + row.last_leave_to_date + "'";
                         var app_created_at = "'" + row.created_at + "'";
                         var leave_available_balance = "'" + row.leave_available_balance + "'";
+                        var gnd = "'" + row.gnd + "'";
 
                         var html = '';
                         html += '<div class="row align-items-center">';
@@ -830,7 +831,7 @@
                                 ',' +
                                 full_name + ',' + emp_desig + ',' + emp_dept + ',' + eid + ',' +
                                 leave_name +
-                                ',' + application_date + ',' + img_link + ');">';
+                                ',' + application_date + ',' + img_link + ','+gnd+');">';
 
 
                             html += '<i class="fa fa-list-check" ></i> </button>';
@@ -887,7 +888,7 @@
 
 
         function application_details_model(idd, from_date, leave_type, days_count, to_date, quarter_declaration, reason,
-            address, remark, full_name, emp_desig, emp_dept, eid, leave_name, application_date, img_link) {
+            address, remark, full_name, emp_desig, emp_dept, eid, leave_name, application_date, img_link,gnd) {
             $('#leave_application_modal').modal('show');
 
             if ((days_count <= 9) && (days_count != 0.50)) {
@@ -915,7 +916,20 @@
                 $(".half-date").show();
                 $(".show-data").html(quarter_declaration);
             }
-            var imageLink = 'public/'+img_link;
+
+            if(img_link){
+                var imageLink = 'public/'+img_link;
+
+            }else{
+
+                if(gnd=='MALE'){
+                    var imageLink = 'https://myportal.galaxybd.com/resources/images/appimages/man.png';
+                    console.log(imageLink);
+                }else if (gnd=='FEMALE'){
+                    var imageLink = 'https://myportal.galaxybd.com/resources/images/appimages/female.svg';
+                }
+            }
+
 
             $("#full_name").html(full_name);
             $("#emp_desig").html(emp_desig);
