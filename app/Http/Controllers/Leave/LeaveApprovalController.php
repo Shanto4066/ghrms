@@ -97,7 +97,7 @@ class LeaveApprovalController extends Controller
                 $data = DB::table('leaves')
                     ->join('emps', 'leaves.emp_mid', '=', 'emps.id')
                     ->join('leave_types', 'leaves.leave_type_id', '=', 'leave_types.id')->join('designations', 'emps.designation_id', '=', 'designations.id')
-                    ->selectRaw('leaves.*,emps.image_path as img_link,emps.emp_code as eid,emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_designation(leaves.emp_mid) as emp_desig,emp_depaerment(leaves.emp_mid) as emp_dept,emp_last_leave_name(leaves.emp_mid) as last_leave_name, emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,desig_name as emp_designation,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance')
+                    ->selectRaw('leaves.*,emps.image_path as img_link,emps.emp_code as eid,emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_designation(leaves.emp_mid) as emp_desig,emp_depaerment(leaves.emp_mid) as emp_dept,emp_last_leave_name(leaves.emp_mid) as last_leave_name, emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,desig_name as emp_designation')
                 // ,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance
                     ->orderBy('id', 'desc')
                     ->get();
