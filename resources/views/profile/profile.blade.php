@@ -594,7 +594,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-12 mt-3">
+                            {{-- <div class="col-md-12 mt-3">
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="row">
@@ -605,14 +605,15 @@
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Your Gross Salaray
                                                         <b><i class="fa fa-bangladeshi-taka-sign"></i>
-                                                            {{ $emp->gross_salary ?? 'Blank' }}</b>
+                                                            {{ $emp->gross_salary ?? 'Blank' }}
+                                                        </b>
                                                     </span>
                                                 </h4>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
 
                             <div class="col-md-12 mt-3">
                                 <div class="card">
@@ -1558,7 +1559,7 @@
         // uploadUserImage route
 
         function uploadImage(response) {
-            console.log('IU : ' + response);
+
             var myeid = $("#my_emp_id").val();
             var formData = new FormData(img_upload);
             formData.append('CropImage', response);
