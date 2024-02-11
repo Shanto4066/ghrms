@@ -67,6 +67,7 @@ class LeaveController extends Controller
                     ->selectRaw('leaves.*, emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_last_leave_name(leaves.emp_mid) as last_leave_name,emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance')
                     ->orderBy('id', 'desc')
                     ->get();
+                    // ,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance
             } else {
 
                 $data = DB::table('leaves')
@@ -75,6 +76,7 @@ class LeaveController extends Controller
                     ->selectRaw('leaves.*, emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_last_leave_name(leaves.emp_mid) as last_leave_name,emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance')
                     ->orderBy('id', 'desc')
                     ->get();
+                    // ,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance
             }
 
             return DataTables::of($data)->editColumn('from_date', function ($data) {
@@ -98,6 +100,7 @@ class LeaveController extends Controller
 
     public function totalAvailableDays(Request $request)
     {
+
         $leave_type = LeaveType::find($request->leave_type);
 
         $from_date = date("Y-m-d", strtotime($request->from_date));
@@ -322,16 +325,27 @@ class LeaveController extends Controller
 
         return $datas;
     }
-    
+
+
     public function store(Request $request)
     {
 
         $validator = validator($request->all(),
             ['approver' => 'required'],
+            ['from_date' => 'required'],
             ['leave_type' => 'required'],
             ['total_number_of_days' => 'required'],
         );
 
+        if($request->from_date== '0000-00-00'){
+            return response()->json(['messege' => 'From date not valid.', 'types' => 'e']);
+        }
+        if($request->to_date== '0000-00-00'){
+            return response()->json(['messege' => 'To date not valid.', 'types' => 'e']);
+        }
+        if($request->total_number_of_days <=0){
+            return response()->json(['messege' => 'Leave days can not be zero or minus value.', 'types' => 'e']);
+        }
         if ($validator->fails()) {
             return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
         }
@@ -367,8 +381,11 @@ class LeaveController extends Controller
                 $leave->approver = $approver;
 
             } elseif ($type == 2) { // multiple date leave
+
                 $from_date = $request->from_date;
                 $to_date = $request->to_date;
+
+
 
                 $intervals = strtotime($to_date) - strtotime($from_date);
                 $leave_type = $request->leave_type;
@@ -572,7 +589,7 @@ class LeaveController extends Controller
 
     }
 
-    
+
     public function destroy(Request $request)
     {
         $del_id = $request->del_id;

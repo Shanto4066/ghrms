@@ -2,19 +2,19 @@
 
 namespace App\Http\Controllers\Leave;
 
-use DateTime;
-use DatePeriod;
-use DateInterval;
-use Carbon\Carbon;
+use App\Http\Controllers\Controller;
+use App\Models\Attendance\t_att_status_log as AttStatusLog;
 use App\Models\emp\Emp;
 use App\Models\Leave\Leave;
-use Illuminate\Http\Request;
-use Yajra\DataTables\DataTables;
-use Illuminate\Support\Facades\DB;
 use App\Models\Leave\LeaveApproval;
-use App\Http\Controllers\Controller;
+use Carbon\Carbon;
+use DateInterval;
+use DatePeriod;
+use DateTime;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\Attendance\t_att_status_log as AttStatusLog;
+use Illuminate\Support\Facades\DB;
+use Yajra\DataTables\DataTables;
 
 class LeaveApprovalController extends Controller
 {
@@ -80,7 +80,7 @@ class LeaveApprovalController extends Controller
                     ->where('approver', $my_emp_id)
                     ->whereNull('leaves.backup_person')
                     ->whereIn('leaves.status', [1, 3, 4, 5, 6])
-                    ->selectRaw('leaves.*,emps.image_path as img_link,emps.gender as gnd,emps.emp_code as eid,emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_last_leave_name(leaves.emp_mid) as last_leave_name, emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance,designations.desig_name as emp_designation');
+                    ->selectRaw('leaves.*,emps.image_path as img_link,emps.gender as gnd,emps.emp_code as eid,emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_last_leave_name(leaves.emp_mid) as last_leave_name, emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,designations.desig_name as emp_designation,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance');
 
                 $dfinal = $data = DB::table('leaves')
                     ->join('emps', 'leaves.emp_mid', '=', 'emps.id')
@@ -88,7 +88,7 @@ class LeaveApprovalController extends Controller
                     ->where('approver', $my_emp_id)
                     ->whereNotNull('leaves.backup_person')
                     ->whereIn('leaves.status', [7, 3, 4, 5, 6])
-                    ->selectRaw('leaves.*,emps.image_path as img_link,emps.gender as gnd,emps.emp_code as eid,emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_last_leave_name(leaves.emp_mid) as last_leave_name, emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance,designations.desig_name as emp_designation')->union($d);
+                    ->selectRaw('leaves.*,emps.image_path as img_link,emps.gender as gnd,emps.emp_code as eid,emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_last_leave_name(leaves.emp_mid) as last_leave_name, emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,designations.desig_name as emp_designation,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance')->union($d);
 
                 $data = $dfinal->orderBy('id', 'desc')->get();
 
@@ -97,7 +97,7 @@ class LeaveApprovalController extends Controller
                 $data = DB::table('leaves')
                     ->join('emps', 'leaves.emp_mid', '=', 'emps.id')
                     ->join('leave_types', 'leaves.leave_type_id', '=', 'leave_types.id')->join('designations', 'emps.designation_id', '=', 'designations.id')
-                    ->selectRaw('leaves.*,emps.image_path as img_link,emps.gender as gnd,emps.emp_code as eid,emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_last_leave_name(leaves.emp_mid) as last_leave_name, emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance,designations.desig_name as emp_designation')
+                    ->selectRaw('leaves.*,emps.image_path as img_link,emps.gender as gnd,emps.emp_code as eid,emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_last_leave_name(leaves.emp_mid) as last_leave_name, emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,designations.desig_name as emp_designation,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance')
                 // ,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance
                     ->orderBy('id', 'desc')
                     ->get();
@@ -138,6 +138,7 @@ class LeaveApprovalController extends Controller
 
     public function store(Request $request)
     {
+
         $leave = Leave::find($request->id);
         $leave->status = $request->status;
         $leave->approver = $request->approver ? $request->approver : $leave->approver;
@@ -153,36 +154,69 @@ class LeaveApprovalController extends Controller
             $leaveApprv->save();
         }
         if ($request->status == 4) {
+
             $from_date = $leave->from_date;
             $to_date = $leave->to_date;
+
             $begin = new DateTime($from_date);
             $end = new DateTime($to_date);
 
             $interval = new DateInterval('P1D');
             $daterange = new DatePeriod($begin, $interval, $end);
 
-            foreach ($daterange as $date) {
+            if ($from_date == $to_date) {
 
-                $timestamp1 = strtotime($date->format("Y-m-d"));
-                $att_logs = AttStatusLog::where('att_date', $timestamp1)->where('emp_mid', $leave->emp_mid)->get();
+                $att_logs = AttStatusLog::where('att_date', $from_date)->where('emp_mid', $leave->emp_mid)->get();
 
                 if ($att_logs) {
                     foreach ($att_logs as $att_log) {
-
-                        if ($att_log == 'Absent') {
+                        if ($att_log->status == 'Absent') {
 
                             $att_log->status = 'Leave';
                             $att_log->save();
                         }
                     }
                 }
+            } else {
 
+                // foreach ($daterange as $date) {
+
+
+                //     $timestamp1 = strtotime($date->format("Y-m-d"));
+
+                //     $att_logs = AttStatusLog::where('att_date', $date->format("Y-m-d"))->where('emp_mid', $leave->emp_mid)->get();
+
+
+                //     if ($att_logs) {
+                //         foreach ($att_logs as $att_log) {
+                //             if ($att_log->status == 'Absent') {
+
+                //                 $att_log->status = 'Leave';
+                //                 // $att_log->save();
+                //             }
+                //         }
+                //     }
+
+                // }
+
+                $att_logs = AttStatusLog::whereBetween('att_date', [$from_date,$to_date])->where('emp_mid', $leave->emp_mid)->get();
+
+
+                    if ($att_logs) {
+                        foreach ($att_logs as $att_log) {
+                            if ($att_log->status == 'Absent') {
+
+                                $att_log->status = 'Leave';
+                                $att_log->save();
+                            }
+                        }
+                    }
             }
+
         }
 
         return response()->json(['messege' => 'Successfully Saved.', 'types' => 's']);
 
     }
-
 
 }

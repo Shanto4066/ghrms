@@ -17,7 +17,8 @@ class ContactDirectoryController extends Controller
     public function index()
     {
         $con_dire_emps = [];
-        return view('contact_directory.index',compact('con_dire_emps'));
+        $count = 0;
+        return view('contact_directory.index',compact('con_dire_emps','count'));
     }
 
     /**
@@ -64,10 +65,12 @@ class ContactDirectoryController extends Controller
                 }
 
         $datas =  $con_dire_emps->get();
+        $c = $con_dire_emps->count();
 
 
         $page = View('contact_directory.ajax.boxcard', [
             'con_dire_emps' => $datas,
+            'count'=>$c
         ])->render();
 
         if ($request->ajax()) {
