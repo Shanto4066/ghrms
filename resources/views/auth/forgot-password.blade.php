@@ -87,7 +87,7 @@
 
                                         <button type="submit" form="myform" id="SubmitBtn"
                                             class="btn-hover color-1 hvr-grow text-center">
-                                            Send Reset Link
+                                            eMail Reset Link
                                         </button>
                                     </div>
                                 </form>
@@ -125,9 +125,7 @@
                 return true;
 
             };
-            @if ($errors->has('email'))
 
-            @endif
 
             @if (session('status'))
                 message("{{ session('status') }}", '#29912b', 'white', 'error', 'Success');
