@@ -1,4 +1,4 @@
-
+<p class="badge bg-info ml-2" style="font-size: 18px;">{{ $count>0 ? 'Found'. $count : '' }} </p>
 <div class="row">
     @foreach ($con_dire_emps as $emp_data)
         <div class="col-md-4 mt-2 mt-md-3">

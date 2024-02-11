@@ -100,6 +100,7 @@ class LeaveController extends Controller
 
     public function totalAvailableDays(Request $request)
     {
+
         $leave_type = LeaveType::find($request->leave_type);
 
         $from_date = date("Y-m-d", strtotime($request->from_date));
@@ -333,7 +334,9 @@ class LeaveController extends Controller
             ['leave_type' => 'required'],
             ['total_number_of_days' => 'required'],
         );
-
+        if($request->total_number_of_days < 1){
+            return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
+        }
         if ($validator->fails()) {
             return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
         }
