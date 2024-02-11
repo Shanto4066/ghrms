@@ -141,7 +141,6 @@ class LeaveApprovalController extends Controller
 
         $leave = Leave::find($request->id);
         $leave->status = $request->status;
-        // dd($leave->emp_mid);
         $leave->approver = $request->approver ? $request->approver : $leave->approver;
         $save = $leave->save();
 
@@ -155,9 +154,9 @@ class LeaveApprovalController extends Controller
             $leaveApprv->save();
         }
         if ($request->status == 4) {
+
             $from_date = $leave->from_date;
             $to_date = $leave->to_date;
-            // $to_date = '2023-11-28';
 
             $begin = new DateTime($from_date);
             $end = new DateTime($to_date);
@@ -166,7 +165,8 @@ class LeaveApprovalController extends Controller
             $daterange = new DatePeriod($begin, $interval, $end);
 
             if ($from_date == $to_date) {
-                $att_logs = AttStatusLog::where('att_date', $date->format("Y-m-d"))->where('emp_mid', $leave->emp_mid)->get();
+
+                $att_logs = AttStatusLog::where('att_date', $from_date)->where('emp_mid', $leave->emp_mid)->get();
 
                 if ($att_logs) {
                     foreach ($att_logs as $att_log) {
@@ -179,11 +179,28 @@ class LeaveApprovalController extends Controller
                 }
             } else {
 
-                foreach ($daterange as $date) {
+                // foreach ($daterange as $date) {
 
-                    $timestamp1 = strtotime($date->format("Y-m-d"));
 
-                    $att_logs = AttStatusLog::where('att_date', $date->format("Y-m-d"))->where('emp_mid', $leave->emp_mid)->get();
+                //     $timestamp1 = strtotime($date->format("Y-m-d"));
+
+                //     $att_logs = AttStatusLog::where('att_date', $date->format("Y-m-d"))->where('emp_mid', $leave->emp_mid)->get();
+
+
+                //     if ($att_logs) {
+                //         foreach ($att_logs as $att_log) {
+                //             if ($att_log->status == 'Absent') {
+
+                //                 $att_log->status = 'Leave';
+                //                 // $att_log->save();
+                //             }
+                //         }
+                //     }
+
+                // }
+
+                $att_logs = AttStatusLog::whereBetween('att_date', [$from_date,$to_date])->where('emp_mid', $leave->emp_mid)->get();
+
 
                     if ($att_logs) {
                         foreach ($att_logs as $att_log) {
@@ -194,8 +211,6 @@ class LeaveApprovalController extends Controller
                             }
                         }
                     }
-
-                }
             }
 
         }
