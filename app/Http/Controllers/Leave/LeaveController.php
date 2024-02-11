@@ -331,6 +331,7 @@ class LeaveController extends Controller
 
         $validator = validator($request->all(),
             ['approver' => 'required'],
+            ['from_date' => 'required'],
             ['leave_type' => 'required'],
             ['total_number_of_days' => 'required'],
         );
