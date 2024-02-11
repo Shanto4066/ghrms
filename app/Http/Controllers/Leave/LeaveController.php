@@ -326,6 +326,7 @@ class LeaveController extends Controller
         return $datas;
     }
 
+
     public function store(Request $request)
     {
 
@@ -335,8 +336,15 @@ class LeaveController extends Controller
             ['leave_type' => 'required'],
             ['total_number_of_days' => 'required'],
         );
-        if($request->total_number_of_days < 1){
-            return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
+
+        if($request->from_date== '0000-00-00'){
+            return response()->json(['messege' => 'From date not valid.', 'types' => 'e']);
+        }
+        if($request->to_date== '0000-00-00'){
+            return response()->json(['messege' => 'To date not valid.', 'types' => 'e']);
+        }
+        if($request->total_number_of_days <=0){
+            return response()->json(['messege' => 'Leave days can not be zero or minus value.', 'types' => 'e']);
         }
         if ($validator->fails()) {
             return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
@@ -373,8 +381,11 @@ class LeaveController extends Controller
                 $leave->approver = $approver;
 
             } elseif ($type == 2) { // multiple date leave
+
                 $from_date = $request->from_date;
                 $to_date = $request->to_date;
+
+
 
                 $intervals = strtotime($to_date) - strtotime($from_date);
                 $leave_type = $request->leave_type;

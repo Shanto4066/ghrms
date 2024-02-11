@@ -171,13 +171,14 @@
                                                     <button type="button" form="myform" name="single_day"
                                                         class="btn btn-outline-primary w-24 d-inline-block single-day btn-primary text-white"
                                                         onclick="switch_to_primary(this)">Single Day</button>
-                                                    <button type="button" form="myform" name="multi_day"
-                                                        class="btn btn-outline-primary w-24 d-inline-block multi-day"
+                                                    <button type="button" form="myform"  name="multi_day"
+                                                        class=" btn btn-outline-primary w-24 d-inline-block multi-day"
                                                         onclick="switch_to_dark(this)">Multi Day</button>
                                                     <button type="button" form="myform" name="half_day"
                                                         class="btn btn-outline-primary w-24 d-inline-block half-day"
                                                         onclick="switch_to_success(this)">Half Day</button>
                                                 </div>
+
                                             </div>
 
 
@@ -520,6 +521,9 @@
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <script>
+
+
+
         $('.from_date').daterangepicker({
             autoApply: true,
             singleDatePicker: true,
@@ -582,6 +586,7 @@
                 if (responsible == '') {
                     message('Responsible Person Field is Empty!', '#FF0000', 'white', 'error', 'Error');
                     document.getElementById("responsible").focus();
+
                     return false;
                 }
                 if (type_value == 2) { // multiplae leave day check
@@ -957,15 +962,17 @@
 
                     message('Invalid Date Input', '#FF0000', 'white', 'error', 'Error');
 
-                } else if (from_date == to_date) {
-                    if ((from_date != "Invalid date") && (to_date != "Invalid date")) {
+                }
+                // else if (from_date == to_date) {
+                //     if ((from_date != "Invalid date") && (to_date != "Invalid date")) {
 
-                        $("#to_date_multi").val('');
+                //         $("#to_date_multi").val('');
 
-                        message('Single Day not applicable.', '#FF0000', 'white', 'error', 'Error');
-                    }
+                //         message('Single Day not applicable.', '#FF0000', 'white', 'error', 'Error');
+                //     }
 
-                } else {
+                // }
+                else {
                     const diffTime = Math.abs(date2 - date1);
                     const totalDays = (Math.ceil(diffTime / (1000 * 60 * 60 * 24))) + 1;
                     if (from_date != 'Invalid date' && to_date != 'Invalid date') {
