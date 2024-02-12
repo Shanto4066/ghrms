@@ -246,14 +246,18 @@
 
             </div>
         </div>
-        <table class="table table-sm  border table-bordered table-striped table-hover" id="EntryTable" width="100%">
-            <thead>
+        <div class="table-responsive">
 
-            </thead>
-            <tbody>
+            <table class="table table-sm  border table-bordered table-striped table-hover" id="EntryTable"
+                width="100%">
+                <thead>
 
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+        </div>
 
 
     </div>
@@ -352,7 +356,7 @@
             //data table
             aTable = $('#EntryTable').DataTable({
 
-                // responsive: true,
+                responsive: true,
                 processing: false,
                 serverSide: false,
 
