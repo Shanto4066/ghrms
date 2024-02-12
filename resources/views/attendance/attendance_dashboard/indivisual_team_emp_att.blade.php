@@ -477,7 +477,8 @@
                 ordering: false,
                 // paging: false,
                 ajax: {
-                    url: "/dashboard-employee-attendance-list-ajax/"+emp_id+"/path",
+
+                    url: "{{ route('attendance.getTeamEmpAttendanceListAjax') }}",
                     data: {
                         from_date: from_date,
                         to_date: to_date,
