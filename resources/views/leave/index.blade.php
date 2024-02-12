@@ -168,12 +168,12 @@
                                             <div class="col-md-8 col-sm-12 mb-3 offset-md-2 ">
 
                                                 <div class="btn-group" role="group" aria-label="Basic example">
-                                                    <button type="button" form="myform" name="single_day"
-                                                        class="btn btn-outline-primary w-24 d-inline-block single-day btn-primary text-white"
-                                                        onclick="switch_to_primary(this)">Single Day</button>
+                                                    {{-- <button type="button" form="myform" name="single_day"
+                                                        class="btn btn-outline-primary w-24 d-inline-block single-day btn-primary- text-white"
+                                                        onclick="switch_to_primary(this)">Single Day</button> --}}
                                                     <button type="button" form="myform"  name="multi_day"
-                                                        class=" btn btn-outline-primary w-24 d-inline-block multi-day"
-                                                        onclick="switch_to_dark(this)">Multi Day</button>
+                                                        class=" btn btn-outline-primary w-24 d-inline-block multi-day btn-primary text-white"
+                                                        onclick="switch_to_dark(this)">Full Day</button>
                                                     <button type="button" form="myform" name="half_day"
                                                         class="btn btn-outline-primary w-24 d-inline-block half-day"
                                                         onclick="switch_to_success(this)">Half Day</button>
@@ -202,7 +202,7 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-12 col-sm-12 col-lg-12 single-date">
+                                            <div class="col-md-12 col-sm-12 col-lg-12 single-date" style="display: none;">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
                                                         <input type="text" form="myform"
@@ -238,7 +238,7 @@
 
 
                                             {{-- version 1 --}}
-                                            <div class="col-md-6 col-sm-6 col-lg-6 multi-date" style="display: none;">
+                                            <div class="col-md-6 col-sm-6 col-lg-6 multi-date" >
                                                 <div class="form-group mt-2">
                                                     <div class="input-group form-label-group in-border">
                                                         <input type="text" form="myform" form="myform"
@@ -250,7 +250,7 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-6 col-sm-6 col-lg-6 multi-date" style="display: none;">
+                                            <div class="col-md-6 col-sm-6 col-lg-6 multi-date" >
                                                 <div class="form-group mt-2">
                                                     <div class="input-group form-label-group in-border">
                                                         <input type="text" form="myform" form="myform"
@@ -797,34 +797,34 @@
         }
 
         // button color change onclick
-        function switch_to_primary(el) {
+        // function switch_to_primary(el) {
 
-            $('.type_value').val(1);
-            $(".single-day").removeClass("btn-outline-primary");
-            $(".single-day").addClass("btn-primary");
-            $(".approver-field").removeClass("col-md-6 col-sm-6 col-lg-6");
-            $(".approver-field").addClass("col-md-12 col-sm-12 col-lg-12");
-            $(".leave-hour").val('');
-            // $(".show-leave-type").show();
+        //     $('.type_value').val(1);
+        //     $(".single-day").removeClass("btn-outline-primary");
+        //     $(".single-day").addClass("btn-primary");
+        //     $(".approver-field").removeClass("col-md-6 col-sm-6 col-lg-6");
+        //     $(".approver-field").addClass("col-md-12 col-sm-12 col-lg-12");
+        //     $(".leave-hour").val('');
+        //     // $(".show-leave-type").show();
 
-            $("#from_date_multi").val('');
-            $("#to_date_multi").val('');
+        //     $("#from_date_multi").val('');
+        //     $("#to_date_multi").val('');
 
-            $(".multi-day").removeClass("btn-primary");
-            $(".multi-day").addClass("btn-outline-primary");
+        //     $(".multi-day").removeClass("btn-primary");
+        //     $(".multi-day").addClass("btn-outline-primary");
 
-            $(".half-day").removeClass("btn-primary");
-            $(".half-day").addClass("btn-outline-primary");
+        //     $(".half-day").removeClass("btn-primary");
+        //     $(".half-day").addClass("btn-outline-primary");
 
-            $(".single-date").show();
+        //     $(".single-date").show();
 
-            $(".multi-date").css('display', 'none');
-            $(".half-day-first").css('display', 'none');
+        //     $(".multi-date").css('display', 'none');
+        //     $(".half-day-first").css('display', 'none');
 
-            $("#total-number-of-days").text("00");
-            $(".total-number-of-days").val("1");
+        //     $("#total-number-of-days").text("00");
+        //     $(".total-number-of-days").val("1");
 
-        }
+        // }
 
         function switch_to_dark(el) {
             $('.type_value').val(2);
@@ -832,6 +832,7 @@
             $("#from_date_single").val('');
             $("#from_date_single").val('');
             $(".leave-hour").val('');
+            $(".single-date").hide();
 
             // $(".show-leave-type").show();
 
@@ -867,6 +868,7 @@
             $("#leave_type").val();
 
             $(".single-day").removeClass("text-white");
+            $(".multi-day").removeClass("text-white");
 
             $(".single-day").removeClass("btn-primary");
             $(".single-day").addClass("btn-outline-primary");
@@ -1083,7 +1085,8 @@
                 $('#leave_type').val('').trigger('change');
                 $('#responsible').val('').trigger('change');
                 $("#leave_id").val('');
-                switch_to_primary();
+                // switch_to_primary();
+                switch_to_dark();
             });
 
         });
@@ -1344,41 +1347,42 @@
 
             }
 
-            if (type == 1) {
-                $('.type_value').val(1);
-                $(".single-day").removeClass("btn-outline-primary");
-                $(".single-day").addClass("btn-primary");
-                $(".leave-hour").val('');
-                // $(".show-leave-type").show();
+            // if (type == 1) {
+            //     $('.type_value').val(1);
+            //     $(".single-day").removeClass("btn-outline-primary");
+            //     $(".single-day").addClass("btn-primary");
+            //     $(".leave-hour").val('');
+            //     // $(".show-leave-type").show();
 
-                $("#from_date_multi").val('');
-                $("#to_date_multi").val('');
+            //     $("#from_date_multi").val('');
+            //     $("#to_date_multi").val('');
 
-                $(".multi-day").removeClass("btn-primary");
-                $(".multi-day").addClass("btn-outline-primary");
+            //     $(".multi-day").removeClass("btn-primary");
+            //     $(".multi-day").addClass("btn-outline-primary");
 
-                $(".half-day").removeClass("btn-primary");
-                $(".half-day").addClass("btn-outline-primary");
+            //     $(".half-day").removeClass("btn-primary");
+            //     $(".half-day").addClass("btn-outline-primary");
 
-                $(".single-date").show();
+            //     $(".single-date").show();
 
-                $(".multi-date").css('display', 'none');
-                $(".half-day-first").css('display', 'none');
+            //     $(".multi-date").css('display', 'none');
+            //     $(".half-day-first").css('display', 'none');
 
-                if (days_count <= 9) {
+            //     if (days_count <= 9) {
 
-                    $("#total-number-of-days").text('0' + days_count);
-                } else {
-                    $("#total-number-of-days").text(days_count);
+            //         $("#total-number-of-days").text('0' + days_count);
+            //     } else {
+            //         $("#total-number-of-days").text(days_count);
 
-                }
+            //     }
 
-                $('#from_date_single').val(from_date);
+            //     $('#from_date_single').val(from_date);
 
-                $('.approver').val(approver).change();
-                $('#responsible').val(responsible).change();
+            //     $('.approver').val(approver).change();
+            //     $('#responsible').val(responsible).change();
 
-            } else if (type == 2) {
+            // } else
+            if ((type == 2) || (type == 1)) {
                 $('.type_value').val(2);
                 $("#from_date_multi").val('');
                 $("#from_date_single").val('');
@@ -1424,6 +1428,7 @@
                 $("#leave_type").val();
 
                 $(".single-day").removeClass("text-white");
+                $(".multi-day").removeClass("text-white");
 
                 $(".single-day").removeClass("btn-primary");
                 $(".single-day").addClass("btn-outline-primary");
