@@ -87,7 +87,7 @@
 
                                         <button type="submit" form="myform" id="SubmitBtn"
                                             class="btn-hover color-1 hvr-grow text-center">
-                                            Send Reset Link
+                                            eMail Reset Link
                                         </button>
                                     </div>
                                 </form>
@@ -114,7 +114,7 @@
         <script src="{{ asset('resources/js/myfunctions.js') }}"></script>
         <script>
             function FromsCheck() {
-
+ 
                 var vEmail = document.getElementById('email').value;
                 if (vEmail == '') {
                     message('Email Field is Empty!', '#FF0000', 'white', 'error', 'Error');
@@ -125,8 +125,11 @@
                 return true;
 
             };
-            @if ($errors->has('email'))
 
+            @if (!empty($errors->all()))
+                @foreach ($errors->all() as $eerror)
+                    message("{{ $eerror }}", '#FF0000', 'white', 'error', 'Error');
+                @endforeach
             @endif
 
             @if (session('status'))
