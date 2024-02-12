@@ -229,15 +229,18 @@
 
             </div>
         </div> --}}
-        <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable"
-            width="100%">
-            <thead>
+        <div class="table-responsive">
 
-            </thead>
-            <tbody>
+            <table class="table border table-bordered table-striped table-hover" id="EntryTable"
+                width="100%">
+                <thead>
 
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+        </div>
     </div>
 @endsection
 
@@ -389,7 +392,7 @@
             aTable = $('#EntryTable').DataTable({
                 processing: false,
                 serverSide: false,
-                responsive: true,
+                // responsive: true,
                 columnDefs: [{
                     "defaultContent": "0",
                     "targets": "_all",
