@@ -4559,7 +4559,7 @@
         function contactFormCheck() {
 
             var btn = document.getElementById('cnt_form');
-            const x = ['office_mobile', 'office_email', 'personal_mobile', 'contact_person_name'];
+            const x = ['office_mobile', 'office_email', 'contact_person_name'];
 
             if (EmptyValueFocus(x)) {
                 // btn.disabled = true;
