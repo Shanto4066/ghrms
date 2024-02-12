@@ -356,7 +356,7 @@
             //data table
             aTable = $('#EntryTable').DataTable({
 
-                responsive: true,
+                // responsive: true,
                 processing: false,
                 serverSide: false,
 
