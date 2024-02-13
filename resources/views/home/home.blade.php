@@ -82,6 +82,9 @@
 @if (Auth::user()->role_id == 1)
     @section('subcontent')
         <div class="row">
+            <marquee behavior="" class="mt-3" direction="right" scrollamount="4" onmouseover="this.stop();" onmouseout="this.start();" style="font-size: 16px;">
+                <mark class="rounded">During Implementation, Please reach out to IT or email to itdept@galaxybd.com for any assistance.<mark>
+            </marquee>
             <div class="row mt-3" style="height: 20%">
 
                 <div class="col-sm-12 col-md-12 col-lg-9 intro-x">
@@ -300,8 +303,12 @@
 @else
     @section('subcontent')
         <div class="row mt-2">
-            <div class="col-md-9">
+            <marquee behavior="" class="mt-3" direction="right" scrollamount="4" onmouseover="this.stop();" onmouseout="this.start();" style="font-size: 16px;">
+                <mark class="rounded">During Implementation, Please reach out to IT or email to itdept@galaxybd.com for any assistance.<mark>
+            </marquee>
+            <!-- Codes by HTMLcodes.ws -->
 
+            <div class="col-md-9">
             </div>
             <div class="col-md-3">
                     <div class="card shadow-lg rounded-3 dark-bg-dark-2">
