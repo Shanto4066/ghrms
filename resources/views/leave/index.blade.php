@@ -315,7 +315,7 @@
                                                 name="total_number_of_days">
 
                                             <input type="hidden" class="type_value" form="myform" name="type"
-                                                id="type" value="1">
+                                                id="type" value="2">
                                             <input type="hidden" class="leave_id" form="myform" name="leave_id"
                                                 id="leave_id" value="0">
                                             <div class="approver-field">

@@ -333,7 +333,7 @@ class LeaveController extends Controller
 
         $validator = validator($request->all(),
             ['approver' => 'required'],
-            ['from_date' => 'required'],
+            // ['from_date' => 'required'],
             ['leave_type' => 'required'],
             ['total_number_of_days' => 'required'],
         );
@@ -362,6 +362,7 @@ class LeaveController extends Controller
         if ($validator->fails()) {
             return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
         }
+
         if ($request->leave_id == 0) {
 
             $type = $request->type;
@@ -423,6 +424,7 @@ class LeaveController extends Controller
                 $leave->backup_person = $backup_person;
                 $leave->is_backup_person_accepted = 'No';
                 $leave->approver = $approver;
+
 
             } elseif ($type == 3) { // half day leave
 
