@@ -276,6 +276,14 @@ class SideMenu
                         ],
                         'title' => 'Leave Application',
                     ],
+                    'inlieu_duty' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'otherLeave.index',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'Other Leave',
+                    ],
                     'leave_responsible' => [
                         'icon' => 'airplay',
                         'route_name' => 'leave_responsible',
@@ -292,6 +300,7 @@ class SideMenu
                         ],
                         'title' => 'Leave Approval',
                     ],
+
                 ],
             ],
 

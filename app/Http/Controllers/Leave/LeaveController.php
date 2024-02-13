@@ -332,14 +332,24 @@ class LeaveController extends Controller
     public function store(Request $request)
     {
 
+
         $validator = validator($request->all(),
             ['approver' => 'required'],
-            ['from_date' => 'required'],
+            // ['from_date' => 'required'],
             ['leave_type' => 'required'],
             ['total_number_of_days' => 'required'],
         );
 
         if($request->from_date== '0000-00-00'){
+            return response()->json(['messege' => 'From date not valid.', 'types' => 'e']);
+        }
+        if($request->from_date_multi== 'Invalid date'){
+            return response()->json(['messege' => 'From date not valid.', 'types' => 'e']);
+        }
+        // if($request->to_date== 'Invalid date'){
+        //     return response()->json(['messege' => 'To date not valid.', 'types' => 'e']);
+        // }
+        if($request->from_date_multi== '0000-00-00'){
             return response()->json(['messege' => 'From date not valid.', 'types' => 'e']);
         }
         if($request->to_date== '0000-00-00'){
@@ -348,9 +358,13 @@ class LeaveController extends Controller
         if($request->total_number_of_days <=0){
             return response()->json(['messege' => 'Leave days can not be zero or minus value.', 'types' => 'e']);
         }
+        if($request->total_number_of_days == null){
+            return response()->json(['messege' => 'From date not valid.', 'types' => 'e']);
+        }
         if ($validator->fails()) {
             return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
         }
+
         if ($request->leave_id == 0) {
 
             $type = $request->type;

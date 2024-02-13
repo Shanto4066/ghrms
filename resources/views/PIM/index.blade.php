@@ -4104,6 +4104,17 @@
             },
         });
 
+        $('#confirmation_date').daterangepicker({
+            singleDatePicker: true,
+            autoApply: true,
+            showDropdowns: true,
+            autoUpdateInput: false,
+            locale: {
+                format: "DD-MMM-YYYY",
+                cancelLabel: 'Clear'
+            },
+        });
+
         $('.join_date').daterangepicker({
             singleDatePicker: true,
             autoApply: true,
@@ -4167,6 +4178,9 @@
         });
 
         $('input[name="joining_date"]').on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD-MMM-Y'));
+        });
+        $('input[name="confirmation_date"]').on('apply.daterangepicker', function(ev, picker) {
             $(this).val(picker.startDate.format('DD-MMM-Y'));
         });
 
@@ -4545,7 +4559,7 @@
         function contactFormCheck() {
 
             var btn = document.getElementById('cnt_form');
-            const x = ['office_mobile', 'office_email', 'personal_mobile', 'contact_person_name'];
+            const x = ['office_mobile', 'office_email', 'contact_person_name'];
 
             if (EmptyValueFocus(x)) {
                 // btn.disabled = true;
@@ -4942,6 +4956,7 @@
             var formData = new FormData(form_service);
             formData.append('joining_date', moment($('#joining_date').val()).format("YYYY-MM-DD"));
             formData.append('due_date', moment($('#due_date').val()).format("YYYY-MM-DD"));
+            formData.append('confirmation_date', moment($('#confirmation_date').val()).format("YYYY-MM-DD"));
             if (serviceValue == allInputs) {
                 message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
             } else {

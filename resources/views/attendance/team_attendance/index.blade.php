@@ -137,7 +137,8 @@
 
                     <div class="col-md-7 second">
                         <div class="card">
-                            <span class="card-header text-center"> <b>Today's ({{ date('d-M-y , l') }}) Attendance Person</b></span>
+                            <span class="card-header text-center"> <b>Today's ({{ date('d-M-y , l') }}) Attendance
+                                    Person</b></span>
                             <div class="card-body">
 
                                 <div class="row m-1">
@@ -228,14 +229,18 @@
 
             </div>
         </div> --}}
-        <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable" width="100%">
-            <thead>
+        <div class="table-responsive">
 
-            </thead>
-            <tbody>
+            <table class="table border table-bordered table-striped table-hover" id="EntryTable"
+                width="100%">
+                <thead>
 
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+        </div>
     </div>
 @endsection
 
@@ -387,7 +392,7 @@
             aTable = $('#EntryTable').DataTable({
                 processing: false,
                 serverSide: false,
-                responsive: true,
+                // responsive: true,
                 columnDefs: [{
                     "defaultContent": "0",
                     "targets": "_all",
@@ -406,7 +411,7 @@
                 initComplete: function(settings, json) {
                     $('.attendance-date').html('<b>Attendance From ' + moment(from_date).format('DD-MMM-YYYY') +
                         ' To ' + moment(to_date).format('DD-MMM-YYYY') + '</b>');
-                }, 
+                },
                 ajax: {
                     url: "{{ route('team-Attendance.get-my-team-attendance') }}",
                     data: {
@@ -418,8 +423,7 @@
                         deprt_id: deprt_id,
                     }
                 },
-                columns: [
-                    {
+                columns: [{
                         title: 'Employee Info',
                         render: function(data, type, row) {
 
@@ -436,51 +440,51 @@
 
                             return html;
                         }
-                        },
-                        {
-                            title: 'Present',
-                            data: 'Present',
-                        },
-                        {
-                            title: 'Abesnt',
-                            data: 'Abesnt',
-                        },
-                        {
-                            title: 'Late [L]',
-                            data: 'Late',
+                    },
+                    {
+                        title: 'Present',
+                        data: 'Present',
+                    },
+                    {
+                        title: 'Abesnt',
+                        data: 'Abesnt',
+                    },
+                    {
+                        title: 'Late [L]',
+                        data: 'Late',
 
-                        },
-                        {
-                            title: 'L-Applied',
-                            data: 'Late_Applied',
-                            name: 'Late_Applied'
+                    },
+                    {
+                        title: 'L-Applied',
+                        data: 'Late_Applied',
+                        name: 'Late_Applied'
 
-                        },
-                        {
-                            title: 'L-Approved',
-                            data: 'Late_Approved',
-                            name: 'Late_Approved'
+                    },
+                    {
+                        title: 'L-Approved',
+                        data: 'Late_Approved',
+                        name: 'Late_Approved'
 
-                        },
-                        {
-                            title: 'L-Rejected',
-                            data: 'LR',
-                            name: 'LR'
+                    },
+                    {
+                        title: 'L-Rejected',
+                        data: 'LR',
+                        name: 'LR'
 
-                        },
-                        {
-                            title: 'Leaves',
-                            date: 'Leaveses'
-                        },
-                        {
-                            title: 'Weekend',
-                            date: 'Weekend'
-                        },
-                        {
-                            title: 'Holidays',
-                            data: 'Holiday'
-                        },
-                        {
+                    },
+                    {
+                        title: 'Leaves',
+                        date: 'Leaveses'
+                    },
+                    {
+                        title: 'Weekend',
+                        date: 'Weekend'
+                    },
+                    {
+                        title: 'Holidays',
+                        data: 'Holiday'
+                    },
+                    {
                         title: 'Details',
                         render: function(data, type, row) {
 
@@ -490,7 +494,8 @@
 
                             var html = '';
                             html += '<div class="row align-items-center">';
-                            html += '<button onclick="Calldetails('+emp_mid+','+vSD+','+vED+')" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px;">';
+                            html += '<button onclick="Calldetails(' + emp_mid + ',' + vSD + ',' + vED +
+                                ')" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px;">';
                             html += '<i class="fa fa-list-check"></i></button>'
 
                             html += '</div>';
@@ -501,8 +506,8 @@
             });
         };
 
-        function Calldetails(emp_mid,from_date,to_date) {
-            window.location.href =route('team-Attendance.getTeamEmpAttendanceList',[emp_mid,from_date,to_date]);
+        function Calldetails(emp_mid, from_date, to_date) {
+            window.location.href = route('team-Attendance.getTeamEmpAttendanceList', [emp_mid, from_date, to_date]);
             // window.location.href =route('desiglist');
         }
     </script>

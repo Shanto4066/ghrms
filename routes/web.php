@@ -14,6 +14,7 @@ use App\Http\Controllers\holidays\HolidaysController;
 use App\Http\Controllers\grade\EmpGradeController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Leave\LeaveController;
+use App\Http\Controllers\Leave\InlieuDutyTravelController;
 use App\Http\Controllers\Leave\LeaveResponsibleController;
 use App\Http\Controllers\payroll\PayrollItemController;
 use App\Http\Controllers\payroll\PayrollMasterController;
@@ -142,9 +143,11 @@ Route::group(['middleware' => ['auth','web']], function () {
     //payroll-policy
     Route::get('/payroll-policy-list', [PayrollMasterController::class, 'index'])->name('payroll.payroll-policy');
     Route::get('/create-new-payroll-policy', [PayrollMasterController::class, 'create'])->name('payroll.createNewPayrollPolicy');
+    Route::get('/edit-payroll-policy/{id}', [PayrollMasterController::class, 'edit'])->name('payroll.edit');
     Route::get('/get-payroll-policy-lists', [PayrollMasterController::class, 'getPayrollPolicyLists'])->name('payroll.get-payroll-policy-lists');
     Route::get('/get-payroll-item-by-{payRollType}-type', [PayrollMasterController::class, 'getPayrollItemByPayrollType'])->name('get-payroll-item-by-payroll-type');
     Route::post('/store-payroll-policy', [PayrollMasterController::class, 'store'])->name('store.payroll-policy');
+    Route::post('/update-payroll-policy/{id}', [PayrollMasterController::class, 'update'])->name('update.payroll-policy');
     Route::get('/update-payroll-policy-master-status', [PayrollMasterController::class, 'updatePayrollPolicyStatus'])->name('update-payroll-policy-master-status');
     Route::get('/destroy-payroll-policy',[PayrollMasterController::class,'destroy'])->name('destroy-payroll-policy');
     Route::get('/payroll-policy-details/{id}',[PayrollMasterController::class,'show'])->name('payroll.details');
@@ -295,6 +298,9 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/leave-responsible-list', [LeaveResponsibleController::class, 'index'])->name('leave_responsible');
     Route::get('/get-leave-app-responsible-person-data', [LeaveResponsibleController::class, 'getLeaveApprovalList'])->name('get-leave-app-responsible-person-data');
     Route::post('/store/leave_responsible', [LeaveResponsibleController::class, 'store'])->name('store.leave_responsible_acceptation');
+
+    // leave for inlieu and duty travel
+    Route::get('/other-leave-index', [InlieuDutyTravelController::class, 'index'])->name('otherLeave.index');
 
     //Branch Management
     Route::get('/branch-list', [BranchController::class, 'index'])->name('branch.index');

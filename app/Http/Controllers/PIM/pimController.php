@@ -273,6 +273,7 @@ class pimController extends Controller
 
     public function serviceStore(Request $request)
     {
+        // dd($request->confirmation_date);
         $new_date = date('Y-m-d', strtotime($request->joining_date . '+' . ($request->probation) . ' month'));
 
         $rowId = $request->id;

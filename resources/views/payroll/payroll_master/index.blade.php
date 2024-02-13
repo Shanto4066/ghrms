@@ -183,7 +183,7 @@
                             html += '<i class="fa fa-eye"></i> </a>';
 
                             html +=
-                                '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
+                                '<button type="button" onclick="editPayroll(' + row.id + ')" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
                                 idd + ',' + code + ',' + item_name + ',' + type + ');">';
                             html += '<i class="fa fa-edit"></i> </button>';
 
@@ -203,6 +203,11 @@
 
         function aChange(rowID) {
             ListRowID = rowID;
+        }
+
+        function editPayroll(id) {
+            window.location.href = route('payroll.edit', [id]);
+
         }
 
         function del(del_id) {

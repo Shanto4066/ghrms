@@ -356,7 +356,7 @@
                     <div class="modal-footer text-end mt-10">
 
                         <button type="button" data-bs-dismiss="modal"
-                            onclick="document.getElementById('myform').reset();"
+                        onclick="closeModal()"
                             class="btn-hover-sm color-11 hvr-grow me-5"><i data-feather="x" class="w-5 h-5"></i>
                             Cancel</button>
 
@@ -440,9 +440,9 @@
                     <!-- END: Modal Body -->
                     <div class="modal-footer text-end mt-10">
 
-                        <button type="button" data-bs-dismiss="modal" class="btn-hover-sm color-11 hvr-grow me-5"><i
-                                data-feather="x" class="w-5 h-5"></i>
-                            Close</button>
+                        <button type="button"  data-bs-dismiss="modal"
+                            class="btn-hover-sm color-11 hvr-grow me-5"><i data-feather="x" class="w-5 h-5"></i>
+                            Close </button>
                     </div>
 
                 </form>
@@ -513,6 +513,15 @@
 
         }
 
+        function closeModal() {
+
+            $('#leave_type option:first').prop('selected', true).trigger(
+                "change"); // reset dropdown value
+
+            $('#status option:first').prop('selected', true).trigger(
+                "change"); // reset dropdown value
+        }
+
         function save() {
 
             var allInputs = $("#myform").serialize();
@@ -549,6 +558,9 @@
 
                             message(res.messege, '#29912b', 'white', 'error', 'Success');
                             $('#leave_type option:first').prop('selected', true).trigger(
+                                "change"); // reset dropdown value
+
+                            $('#status option:first').prop('selected', true).trigger(
                                 "change"); // reset dropdown value
 
                             $('#leave_application_modal').modal('hide');
@@ -831,7 +843,7 @@
                                 ',' +
                                 full_name + ',' + emp_desig + ',' + emp_dept + ',' + eid + ',' +
                                 leave_name +
-                                ',' + application_date + ',' + img_link + ','+gnd+');">';
+                                ',' + application_date + ',' + img_link + ',' + gnd + ');">';
 
 
                             html += '<i class="fa fa-list-check" ></i> </button>';
@@ -869,7 +881,7 @@
             if (text == 'ALL') {
                 aTable.columns(1).search('').draw();
             } else {
-                aTable.columns(1).search( text ).draw();
+                aTable.columns(1).search(text).draw();
             }
 
         });
@@ -880,7 +892,7 @@
             if (text == 'ALL') {
                 aTable.columns(6).search('').draw();
             } else {
-                aTable.columns(6).search( text ).draw();
+                aTable.columns(6).search(text).draw();
             }
 
         });
@@ -888,7 +900,7 @@
 
 
         function application_details_model(idd, from_date, leave_type, days_count, to_date, quarter_declaration, reason,
-            address, remark, full_name, emp_desig, emp_dept, eid, leave_name, application_date, img_link,gnd) {
+            address, remark, full_name, emp_desig, emp_dept, eid, leave_name, application_date, img_link, gnd) {
             $('#leave_application_modal').modal('show');
 
             if ((days_count <= 9) && (days_count != 0.50)) {
@@ -919,7 +931,7 @@
 
 
 
-            var imageLink = 'public/'+img_link;
+            var imageLink = 'public/' + img_link;
 
 
             $("#full_name").html(full_name);

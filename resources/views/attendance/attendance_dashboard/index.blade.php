@@ -82,7 +82,7 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">Attendance Dashboard</h2>
+        <h2 class="fs-lg fw-medium me-auto">Attendance Dashboard </h2>
     </div>
 
     <div class="box p-5">
@@ -246,15 +246,20 @@
 
             </div>
         </div>
-        <table class="table table-sm table-responsive border table-bordered table-striped table-hover" id="EntryTable"
-            width="100%">
-            <thead>
+        <div class="table-responsive">
 
-            </thead>
-            <tbody>
+            <table class="table table-sm  border table-bordered table-striped table-hover" id="EntryTable"
+                width="100%">
+                <thead>
 
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+        </div>
+
+
     </div>
 @endsection
 
@@ -350,9 +355,11 @@
 
             //data table
             aTable = $('#EntryTable').DataTable({
+
+                // responsive: true,
                 processing: false,
-                responsive: true,
                 serverSide: false,
+
                 pageLength: 25,
                 lengthMenu: [
                     [10, 25, 50, 100, -1],
