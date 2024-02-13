@@ -330,7 +330,7 @@ class LeaveController extends Controller
     public function store(Request $request)
     {
 
-        // dd($request->all());
+
         $validator = validator($request->all(),
             ['approver' => 'required'],
             ['from_date' => 'required'],
@@ -341,12 +341,12 @@ class LeaveController extends Controller
         if($request->from_date== '0000-00-00'){
             return response()->json(['messege' => 'From date not valid.', 'types' => 'e']);
         }
-        if($request->from_date== 'Invalid date'){
+        if($request->from_date_multi== 'Invalid date'){
             return response()->json(['messege' => 'From date not valid.', 'types' => 'e']);
         }
-        if($request->to_date== 'Invalid date'){
-            return response()->json(['messege' => 'To date not valid.', 'types' => 'e']);
-        }
+        // if($request->to_date== 'Invalid date'){
+        //     return response()->json(['messege' => 'To date not valid.', 'types' => 'e']);
+        // }
         if($request->from_date_multi== '0000-00-00'){
             return response()->json(['messege' => 'From date not valid.', 'types' => 'e']);
         }

@@ -14,6 +14,7 @@ use App\Http\Controllers\holidays\HolidaysController;
 use App\Http\Controllers\grade\EmpGradeController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Leave\LeaveController;
+use App\Http\Controllers\Leave\InlieuDutyTravelController;
 use App\Http\Controllers\Leave\LeaveResponsibleController;
 use App\Http\Controllers\payroll\PayrollItemController;
 use App\Http\Controllers\payroll\PayrollMasterController;
@@ -296,6 +297,9 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/leave-responsible-list', [LeaveResponsibleController::class, 'index'])->name('leave_responsible');
     Route::get('/get-leave-app-responsible-person-data', [LeaveResponsibleController::class, 'getLeaveApprovalList'])->name('get-leave-app-responsible-person-data');
     Route::post('/store/leave_responsible', [LeaveResponsibleController::class, 'store'])->name('store.leave_responsible_acceptation');
+
+    // leave for inlieu and duty travel
+    Route::get('/other-leave-index', [InlieuDutyTravelController::class, 'index'])->name('otherLeave.index');
 
     //Branch Management
     Route::get('/branch-list', [BranchController::class, 'index'])->name('branch.index');
