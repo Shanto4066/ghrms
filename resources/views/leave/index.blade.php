@@ -174,9 +174,9 @@
                                                     <button type="button" form="myform"  name="multi_day"
                                                         class=" btn btn-outline-primary w-24 d-inline-block multi-day btn-primary text-white"
                                                         onclick="switch_to_dark(this)">Full Day</button>
-                                                    <button type="button" form="myform" name="half_day"
+                                                    {{-- <button type="button" form="myform" name="half_day"
                                                         class="btn btn-outline-primary w-24 d-inline-block half-day"
-                                                        onclick="switch_to_success(this)">Half Day</button>
+                                                        onclick="switch_to_success(this)">Half Day</button> --}}
                                                 </div>
 
                                             </div>

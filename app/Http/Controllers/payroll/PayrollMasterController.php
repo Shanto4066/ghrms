@@ -96,8 +96,8 @@ class PayrollMasterController extends Controller
         $pm->company_id = $request->company_id;
         $pm->effective_date = $effective_date;
         $pm->status = 1;
-        $pmSave = $pm->save();
-        // dd($request->addmore);
+        // $pmSave = $pm->save();
+        dd($request->addmore);
         if($pmSave){
 
             foreach ($request->addmore as $key => $value) {
