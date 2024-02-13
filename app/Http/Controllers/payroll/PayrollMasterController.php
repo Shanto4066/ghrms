@@ -96,12 +96,12 @@ class PayrollMasterController extends Controller
         $pm->company_id = $request->company_id;
         $pm->effective_date = $effective_date;
         $pm->status = 1;
-        // $pmSave = $pm->save();
+        $pmSave = $pm->save();
         // dd($request->addmore);
         if($pmSave){
 
             foreach ($request->addmore as $key => $value) {
-                dd($value);
+                // dd($value);
                 $prd = new PayRollDetails;
                 $prd->type = $value['type'];
                 $prd->payroll_item_id = $value['payroll_item_id'];
@@ -109,8 +109,8 @@ class PayrollMasterController extends Controller
                 $prd->percent = $value['percent'];
                 $prd->flat = $value['flat'];
                 $prd->amount_type = $value['amount_type'];
-                $prd->applied_on = $value['applied_on'];
-                $prd->editable_item = $value['editable_item']=='on' ? '1' : 0;
+                // $prd->applied_on = $value['applied_on'];
+                // $prd->editable_item = $value['editable_item']=='on' ? '1' : 0;
                 $prd->payroll_master_id = $pm->id;
                 $prd->save();
             }
