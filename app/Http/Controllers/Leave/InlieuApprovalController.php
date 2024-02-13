@@ -3,12 +3,13 @@
 namespace App\Http\Controllers\Leave;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Leave\InlieuDutyTravel;
+use App\Models\Leave\InlieuDutyTravelLog;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
-use Carbon\Carbon;
 
 class InlieuApprovalController extends Controller
 {
@@ -47,8 +48,6 @@ class InlieuApprovalController extends Controller
                 ->orderBy('id', 'desc')
                 ->get();
 
-
-
         }
         return DataTables::of($data)->editColumn('for_date', function ($data) {
             $formatedDate = Carbon::createFromFormat('Y-m-d', $data->for_date)->format('d-M-Y');
@@ -59,10 +58,10 @@ class InlieuApprovalController extends Controller
 
             return $formatedDate;
         })->editColumn('leave_date', function ($data) {
-                $formatedDate = Carbon::createFromFormat('Y-m-d', $data->leave_date)->format('d-M-Y');
+            $formatedDate = Carbon::createFromFormat('Y-m-d', $data->leave_date)->format('d-M-Y');
 
-                return $formatedDate;
-            })
+            return $formatedDate;
+        })
             ->addIndexColumn()
             ->make(true);
     }
@@ -85,7 +84,32 @@ class InlieuApprovalController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validator = validator($request->all(),
+            ['status' => 'required'],
+            ['note' => 'required'],
+        );
+        if ($validator->fails()) {
+            return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
+        }
+        if ($request->leave_id > 0) {
+            $leave = InlieuDutyTravel::find($request->leave_id);
+
+
+            $leave->status = $request->status;
+
+            $save = $leave->save();
+
+            if($save)
+            {
+                $log = new InlieuDutyTravelLog;
+                $log->inlieu_id = $leave->id;
+                $log->approver_id = Auth::user()->emp_id;
+                $log->status = $request->status;
+                $log->note = $request->note;
+                $log->save();
+            }
+            return response()->json(['messege' => 'Leave application updated successfully.', 'types' => 's']);
+        }
     }
 
     /**

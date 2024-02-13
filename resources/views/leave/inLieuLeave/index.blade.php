@@ -61,7 +61,7 @@
                                             <div class="col-md-6 col-sm-6 col-lg-6">
                                                 <div class="form-group mt-2">
                                                     <div class="input-group form-label-group in-border">
-                                                        <input type="text" form="myform" form="myform"
+                                                        <input disabled type="text" form="myform" form="myform"
                                                             class="form-control daterange" name="leave_date"
                                                             id="from_date_multi">
                                                         <label for="from_date_multi">Requested Day Off</label>
@@ -73,7 +73,7 @@
                                             <div class="col-md-6 col-sm-6 col-lg-6">
                                                 <div class="form-group mt-2">
                                                     <div class="input-group form-label-group in-border">
-                                                        <input type="text" form="myform" form="myform"
+                                                        <input disabled type="text" form="myform" form="myform"
                                                             class="form-control daterange" name="for_date"
                                                             id="to_date_multi">
                                                         <label for="to_date_multi">In Lieu of Date</label>
@@ -85,7 +85,7 @@
                                             <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <textarea type="text" form="myform" form="myform" class="form-control" name="reason" id="reason"
+                                                        <textarea readonly type="text" form="myform" form="myform" class="form-control" name="reason" id="reason"
                                                             placeholder="Reason" cols="1" rows="1"></textarea>
                                                         <label for="reason">Reason</label>
                                                     </div>
@@ -95,7 +95,7 @@
                                             <div class="col-md-6 col-sm-6 col-lg-6">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <textarea type="text" form="myform" class="form-control" name="leave_address" id="leave_address"
+                                                        <textarea readonly type="text" form="myform" class="form-control" name="leave_address" id="leave_address"
                                                             placeholder="Leave Address" cols="1" rows="1"></textarea>
                                                         <label for="leave_address">Leave Address</label>
                                                     </div>
@@ -106,8 +106,8 @@
                                             <div class="col-md-6 col-sm-6 col-lg-6 " id="space-increase-for-remarks">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <textarea type="text" form="myform" class="form-control" name="remarks" id="remarks" placeholder="Remarks"
-                                                            cols="1" rows="1"></textarea>
+                                                        <textarea readonly type="text" form="myform" class="form-control" name="remarks" id="remarks"
+                                                            placeholder="Remarks" cols="1" rows="1"></textarea>
                                                         <label for="remarks">Remarks</label>
                                                     </div>
 
@@ -118,18 +118,34 @@
                                                 id="type" value="1">
                                             <input type="hidden" class="leave_id" form="myform" name="leave_id"
                                                 id="leave_id" value="0">
-                                            <div class="approver-field">
+
+                                            <div class="col-md-6 col-sm-6 col-lg-6 " id="space-increase-for-remarks">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <select class="form-control approver select2" name="approver"
-                                                            form="myform" id="approver">
-                                                            <option value="" selected>Select One</option>
+                                                        <textarea type="text" form="myform" class="form-control" name="note" id="note" placeholder="Note"
+                                                            cols="1" rows="1"></textarea>
+                                                        <label for="note">Note</label>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                                <div class="form-group mt-2">
+                                                    <div class="form-label-group in-border">
+                                                        <select class="form-control select2" name="status"
+                                                            form="myform" id="status">
+                                                            <option value="">Select One</option>
+
+                                                            {!! leave_status(0, 0, 4, 6) !!}
 
                                                         </select>
-                                                        <label for="approver">Approver</label>
+                                                        <label for="status">Status</label>
                                                     </div>
                                                 </div>
                                             </div>
+
+
 
                                         </div>
                                     </div>
@@ -190,7 +206,7 @@
     <script>
         $(document).ready(function() {
             $('.select2').select2();
-            $("#approver").select2({
+            $("#status").select2({
                 dropdownParent: $("#leave_application_modal")
             });
         });
@@ -252,7 +268,7 @@
         }
 
         function modalClose() {
-            $('#approver option:first').prop('selected', true).trigger(
+            $('#status option:first').prop('selected', true).trigger(
                 "change"); // reset dropdown value
         }
 
@@ -406,14 +422,6 @@
 
                             }
 
-                            if ((row.status == 1)) {
-                                html +=
-                                    '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 30px" onclick="cancel(' +
-                                    idd + ');">';
-                                html += '<i class="fa fa-times"></i> </button>';
-
-                            }
-
                             html += '</div>';
                             return html;
 
@@ -426,6 +434,107 @@
             });
         });
 
+        var firstValue = $("#myform").serialize();
 
+        function FromsCheck() {
+
+            var note = $("#note").val();
+            var status = $("#status").val();
+
+            if (note == '') {
+                message('Note Field is Empty!', '#FF0000', 'white', 'error', 'Error');
+                document.getElementById("note").focus();
+                return false;
+            }
+
+            if (status == '') {
+                message('Status Can Not Be Empty!', '#FF0000', 'white', 'error', 'Error');
+                document.getElementById("status").focus();
+                return false;
+            }
+
+
+            save();
+            return true;
+
+        }
+
+        function save() {
+
+            var allInputs = $("#myform").serialize();
+
+            const value_type = $(".type_value").val();
+
+
+
+            if (firstValue == allInputs) {
+                message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
+            } else {
+                $.ajax({
+                    beforeSend: function() {
+                        $('#spinShowHide').show();
+                    },
+                    error: function(res) {
+                        $('#spinShowHide').hide();
+                    },
+                    complete: function() {
+                        $('#spinShowHide').hide();
+                    },
+                    type: 'POST',
+                    url: "{{ route('inLeiuLeaveApproval.store') }}", // Route
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    // data: formData,
+                    cache: false,
+                    // contentType: false,
+                    processData: false,
+                    data: allInputs,
+                    success: function(res) {
+                        if (res.types == 'e') {
+                            message(res.messege, '#FF0000', 'white', 'error', 'error');
+                        } else {
+
+                            message(res.messege, '#29912b', 'white', 'error', 'Success');
+                            $('#approver option:first').prop('selected', true).trigger(
+                                "change"); // reset dropdown value
+
+                            $('#leave_application_modal').modal('hide');
+
+                            document.getElementById('myform').reset();
+
+                            $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
+                                $.switcher();
+                            });
+                        }
+                    }
+                });
+            }
+
+        }
+
+        function edit(idd, leave_date, for_date, reason, address, remark, approver) {
+            $('#leave_application_modal').modal('show');
+            // from_date
+
+            $('#reason').val(reason);
+            $('#leave_id').val(idd);
+            $('#leave_address').val(address);
+
+            if (remark != 'null') {
+
+                // document.getElementById("remark").value = remark;
+                $('#remarks').val(remark);
+            } else {
+                // document.getElementById("remark").value = '';
+                $('#remarks').val('');
+
+            }
+
+
+            $('#from_date_multi').val(leave_date);
+            $('#to_date_multi').val(for_date);
+
+        }
     </script>
 @endsection

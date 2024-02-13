@@ -102,6 +102,9 @@ class InlieuDutyTravelController extends Controller
             ['for_date' => 'required'],
             ['from_date' => 'required'],
         );
+        if ($validator->fails()) {
+            return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
+        }
         if($request->leave_id >0){
             $leave =  InlieuDutyTravel::find($request->leave_id);
 

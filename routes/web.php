@@ -309,6 +309,7 @@ Route::group(['middleware' => ['auth','web']], function () {
 
     Route::get('/inleiu-leave-approval-index', [InlieuApprovalController::class, 'index'])->name('inLeiuLeaveApproval.index');
     Route::get('/get-in-lieu-leave-approval-data', [InlieuApprovalController::class, 'getInleiuLeaveApplData'])->name('inLeiuLeaveApproval.get-in-lieu-leave-approval-data');
+    Route::post('/inleiu-approval-leave-store', [InlieuApprovalController::class, 'store'])->name('inLeiuLeaveApproval.store');
 
     //Branch Management
     Route::get('/branch-list', [BranchController::class, 'index'])->name('branch.index');
