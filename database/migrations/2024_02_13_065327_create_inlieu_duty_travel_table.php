@@ -13,12 +13,11 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('inlieu_duty_travel', function (Blueprint $table) {
+        Schema::create('leave_inlieu', function (Blueprint $table) {
             $table->bigIncrements('id')->unsigned();
             $table->bigInteger('emp_mid')->unsigned()->nullable();
-            $table->integer('type')->comment('1=inLieu,2=duty Travel')->nullable();
-            $table->date('from_date')->nullable();
-            $table->date('to_date')->nullable();
+            $table->date('leave_date')->nullable();
+            $table->date('for_date')->nullable();
             $table->double('days_count',10, 2)->nullable();
             $table->longText('reason')->nullable();
             $table->longText('leave_address')->nullable();

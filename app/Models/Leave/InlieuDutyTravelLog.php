@@ -8,4 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class InlieuDutyTravelLog extends Model
 {
     use HasFactory;
+
+    protected $table = 'leave_inlieu_logs';
+
 }

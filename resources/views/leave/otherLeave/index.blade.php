@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>Other Leaves</title>
+    <title>In Lieu Leaves</title>
 
     <style>
         .select2 {
@@ -14,7 +14,7 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">Other Leaves</h2>
+        <h2 class="fs-lg fw-medium me-auto">In Lieu Leaves</h2>
         <div class="w-sm-auto d-flex mb-3">
             <button href="javascript:;" onclick="new_button()" class="btn-hover-sm color-5 hvr-grow"><i data-feather="plus"
                     class="w-6 h-6"></i> Apply</button>
@@ -52,91 +52,19 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-md-4">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="card text-center" style="min-height: 180px;">
-                                            <div class="card-body">
-                                                <h4 class="card-title"><b>Total Day(s)</b></h4>
-                                                <div class="circle">
-                                                    <div class="item">
-                                                        <h4 style="font-size: 30px; color:#fff;">
-                                                            <span id="total-number-of-days">00</span>
-                                                        </h4>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
 
-                                    <div class="col-md-12 mt-4 wait-for-selection" style="display: none;">
-                                        <div class="card" style="min-height: 180px; background:#34328f; color: #fff;">
-                                            <div class="card-body">
-                                                <h4 class="card-title">
-                                                    <i class="fa fa-lightbulb" style="color: #07b658;"></i>
-                                                    <span class="leave_of_application_type"></span> Balance: <b><span
-                                                            class="number_of_days_available"></span> Days</b>
-                                                    <br>
-                                                    <hr>
-                                                    <div class="mt-2">
-                                                        <i class="fa fa-shield fa-beat-fade" style="color: #b60707;"></i>
-
-                                                        <b><small class="leave_of_application_type"></small>
-                                                            <small>Policy</small></b>
-                                                    </div>
-
-                                                    <div class="mt-2">
-                                                        Maximum Days For Apply : <b><small class="policy_max_days_apply">
-                                                            </small> Days</b>
-                                                    </div>
-                                                    <div class="mt-2">
-                                                        Deny leave in betweens : <b><small
-                                                                class="deny_leave_in_betweens"></small></b>
-                                                    </div>
-                                                    <div class="mt-2">
-                                                        Allow Exclude Leave Days Count
-                                                        : <b><small class="exclude_leave_days"></small></b>
-                                                    </div>
-                                                    <div class="mt-2">
-                                                        <span id="responsible_person_div" style="display: none;">
-                                                            Responsible Person: <b><small
-                                                                    class="responsible_person"></small></b>
-                                                        </span>
-                                                    </div>
-
-
-                                                </h4>
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-8">
+                            <div class="col-md-8 offset-2">
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="row">
-                                            <div class="col-md-8 col-sm-12 mb-3 offset-md-2 ">
-
-                                                <div class="btn-group" role="group" aria-label="Basic example">
-
-                                                    <button type="button" form="myform" name="multi_day"
-                                                        class=" btn btn-outline-primary w-24 d-inline-block multi-day btn-primary text-white"
-                                                        onclick="switch_to_dark(this)">InLieu </button>
-                                                    <button type="button" form="myform" name="half_day"
-                                                        class="btn btn-outline-primary w-24 d-inline-block half-day"
-                                                        onclick="switch_to_success(this)">Duty Travel</button>
-                                                </div>
-
-                                            </div>
 
                                             <div class="col-md-6 col-sm-6 col-lg-6">
                                                 <div class="form-group mt-2">
                                                     <div class="input-group form-label-group in-border">
                                                         <input type="text" form="myform" form="myform"
-                                                            class="form-control  daterangea" name="from_date_multi"
+                                                            class="form-control daterange" name="leave_date"
                                                             id="from_date_multi">
-                                                        <label for="from_date_multi">From Date</label>
+                                                        <label for="from_date_multi">Requested Day Off</label>
                                                     </div>
 
                                                 </div>
@@ -146,9 +74,9 @@
                                                 <div class="form-group mt-2">
                                                     <div class="input-group form-label-group in-border">
                                                         <input type="text" form="myform" form="myform"
-                                                            class="form-control  daterangea" name="to_date_multi"
+                                                            class="form-control daterange" name="for_date"
                                                             id="to_date_multi">
-                                                        <label for="to_date_multi">To Date</label>
+                                                        <label for="to_date_multi">In Lieu of Date</label>
                                                     </div>
                                                 </div>
                                             </div>
@@ -186,10 +114,6 @@
                                                 </div>
                                             </div>
 
-
-                                            <input type="hidden" class="total-number-of-days" form="myform"
-                                                name="total_number_of_days">
-
                                             <input type="hidden" class="type_value" form="myform" name="type"
                                                 id="type" value="1">
                                             <input type="hidden" class="leave_id" form="myform" name="leave_id"
@@ -224,7 +148,7 @@
                     <!-- BEGIN: Modal Footer -->
                     <div class="modal-footer text-end mt-10">
 
-                        <button type="button" data-bs-dismiss="modal" onclick=""
+                        <button type="button" onclick="modalClose()" data-bs-dismiss="modal" onclick=""
                             class="btn-hover-sm color-11 hvr-grow me-5"><i data-feather="x" class="w-5 h-5"></i>
                             Cancel</button>
 
@@ -244,7 +168,21 @@
 
     <div class="box p-5">
 
+        <table class="table table-hover table-striped" id="EntryTable" width="100%">
+            <thead>
+                <tr class="intro-y-">
+                    <th>SL#</th>
+                    <th>Requested Day Off</th>
+                    <th>In Lieu of Date</th>
+                    <th>Status</th>
+                    <th>Approver</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
 
+            </tbody>
+        </table>
     </div>
 @endsection
 
@@ -256,6 +194,41 @@
     <script>
         $(document).ready(function() {
             $('.select2').select2();
+            $("#approver").select2({
+                dropdownParent: $("#leave_application_modal")
+            });
+        });
+
+
+
+        $('#from_date_multi').daterangepicker({
+            autoApply: true,
+            singleDatePicker: true,
+            // showDropdowns: true,
+            autoUpdateInput: false,
+            locale: {
+                format: "DD-MMM-YYYY",
+            },
+
+        });
+
+        $('#to_date_multi').daterangepicker({
+            autoApply: true,
+            singleDatePicker: true,
+            showDropdowns: true,
+            autoUpdateInput: false,
+            locale: {
+                format: "DD-MMM-YYYY",
+            },
+
+        });
+
+        $('input[name="leave_date"]').on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD-MMM-Y'));
+        });
+
+        $('input[name="for_date"]').on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD-MMM-Y'));
         });
 
         //Call New Form
@@ -284,33 +257,362 @@
 
         }
 
-        function switch_to_success(el) {
-            $('.type_value').val(2);
-            $("#to_date_multi").val('');
-            $("#from_date_multi").val('');
+        function modalClose() {
+            $('#approver option:first').prop('selected', true).trigger(
+                "change"); // reset dropdown value
+        }
 
-            // $(".show-leave-type").hide();
-            $("#leave_type").val();
+        // function switch_to_success(el) {
+        //     $('.type_value').val(2);
+        //     $("#to_date_multi").val('');
+        //     $("#from_date_multi").val('');
 
-
-            $(".multi-day").removeClass("text-white");
-
-
-
-
-            $(".multi-day").removeClass("btn-primary");
-            $(".multi-day").addClass("btn-outline-primary");
-
-            $(".half-day").removeClass("btn-outline-primary");
-            $(".half-day").addClass("btn-primary");
+        //     // $(".show-leave-type").hide();
+        //     $("#leave_type").val();
 
 
-            $(".multi-date").css('display', 'none');
+        //     $(".multi-day").removeClass("text-white");
 
-            $(".half-day-first").css('display', '');
-            $("#total-number-of-days").text("00");
-            $(".total-number-of-days").val("1");
-            $(".l_type").html('Duty Travel Application');
+
+
+
+        //     $(".multi-day").removeClass("btn-primary");
+        //     $(".multi-day").addClass("btn-outline-primary");
+
+        //     $(".half-day").removeClass("btn-outline-primary");
+        //     $(".half-day").addClass("btn-primary");
+
+
+        //     $(".multi-date").css('display', 'none');
+
+        //     $(".half-day-first").css('display', '');
+        //     $("#total-number-of-days").text("00");
+        //     $(".total-number-of-days").val("1");
+        //     $(".l_type").html('Duty Travel Application');
+        // }
+
+
+        function FromsCheck() {
+
+            var from_date_multi = $("#from_date_multi").val();
+            var to_date_multi = $("#to_date_multi").val();
+            var reason = $("#reason").val();
+            var leave_address = $("#leave_address").val();
+            var approver = $("#approver").val();
+
+            if (from_date_multi == '') {
+                message('Requested For Date Field is Empty!', '#FF0000', 'white', 'error', 'Error');
+                document.getElementById("from_date_multi").focus();
+                return false;
+            }
+
+            if (to_date_multi == '') {
+                message('In Lieu Of Date Field is Empty!', '#FF0000', 'white', 'error', 'Error');
+                document.getElementById("to_date_multi").focus();
+                return false;
+            }
+            if (reason == '') {
+                message('Reason Field is Empty!', '#FF0000', 'white', 'error', 'Error');
+                document.getElementById("reason").focus();
+                return false;
+            }
+            if (approver == '') {
+                message('Approver Can Not Be Empty!', '#FF0000', 'white', 'error', 'Error');
+                document.getElementById("approver").focus();
+                return false;
+            }
+
+
+            save();
+            return true;
+
+        }
+        var firstValue = $("#myform").serialize();
+
+        function save() {
+
+            var allInputs = $("#myform").serialize();
+            var formData = new FormData(myform);
+
+            const value_type = $(".type_value").val();
+
+            formData.append('leave_date', moment($('#from_date_multi').val()).format("YYYY-MM-DD"));
+            formData.append('for_date', moment($('#to_date_multi').val()).format("YYYY-MM-DD"));
+
+
+
+            if (firstValue == allInputs) {
+                message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
+            } else {
+                $.ajax({
+                    beforeSend: function() {
+                        $('#spinShowHide').show();
+                    },
+                    error: function(res) {
+                        $('#spinShowHide').hide();
+                    },
+                    complete: function() {
+                        $('#spinShowHide').hide();
+                    },
+                    type: 'POST',
+                    url: "{{ route('otherLeave.store') }}", // Route
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    // data: formData,
+                    cache: false,
+                    contentType: false,
+                    processData: false,
+                    data: formData,
+                    success: function(res) {
+                        if (res.types == 'e') {
+                            message(res.messege, '#FF0000', 'white', 'error', 'error');
+                        } else {
+
+                            message(res.messege, '#29912b', 'white', 'error', 'Success');
+                            $('#approver option:first').prop('selected', true).trigger(
+                                "change"); // reset dropdown value
+
+                            $('#leave_application_modal').modal('hide');
+
+                            document.getElementById('myform').reset();
+
+                            $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
+                                $.switcher();
+                            });
+                        }
+                    }
+                });
+            }
+
+        }
+
+        $(document).ready(function() {
+
+            aTable = $('#EntryTable').DataTable({
+                responsive: true,
+                processing: false,
+                serverSide: false,
+
+                ajax: "{{ route('otherleave.get-in-lieu-leave-application-data') }}",
+                columnDefs: [{
+                    "defaultContent": "-",
+                    "targets": "_all",
+                }],
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex'
+                    },
+
+
+                    {
+                        data: 'leave_date',
+                        name: 'leave_date',
+
+                    },
+                    {
+                        data: 'for_date',
+                        name: 'for_date',
+
+                    },
+
+                    {
+                        data: 'status',
+                        render: function(data, row) {
+                            if (data == 1) {
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-deep-orange text-white cursor-pointer fw-medium">';
+                                html += ' Applied </span>';
+                                html += '<br> <br>';
+                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+                                return html;
+
+                            } else if (data == 2) {
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-theme-13 text-white cursor-pointer fw-medium">';
+                                html += 'Request For Revised </span>';
+                                html += '<br> <br>';
+                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+                                return html;
+                            } else if (data == 3) {
+
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-info text-white cursor-pointer fw-medium">';
+                                html += ' Recommended </span>';
+                                html += '<br> <br>';
+                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+                                return html;
+                            } else if (data == 4) {
+
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
+                                html += ' Approved </span>';
+                                html += '<br> <br>';
+                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+                                return html;
+                            } else if (data == 5) {
+
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium">';
+                                html += ' Rejected </span>';
+                                html += '<br> <br>';
+                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+
+                                return html;
+
+                            } else if (data == 6) {
+
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium">';
+                                html += 'Cancel </span>';
+                                html += '<br> <br>';
+                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+                                return html;
+
+                            } else if (data == 7) {
+
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-info text-white cursor-pointer fw-medium">';
+                                html += 'Acknowledgment </span>';
+                                html += '<br> <br>';
+                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+                                return html;
+
+                            } else if (data == 8) {
+
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-purple text-white cursor-pointer fw-medium">';
+                                html += 'Revised </span>';
+                                html += '<br> <br>';
+                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+                                return html;
+
+                            }
+
+                            return data;
+                        }
+                    },
+
+                    {
+                        data: 'approver_name',
+                        name: 'approver_name',
+                    },
+
+                    {
+                        render: function(data, type, row) {
+                            var idd = "'" + row.id + "'";
+                            var leave_date = "'" + row.leave_date + "'";
+                            var for_date = "'" + row.for_date + "'";
+                            var reason = "'" + row.reason + "'";
+                            var approver = "'" + row.approver + "'";
+                            var address = "'" + row.leave_address + "'";
+                            var remark = "'" + row.remarks + "'";
+
+                            var html = '';
+                            html += '<div class="row align-items-center">';
+
+                            if ((row.status == 1) || (row.status == 2)) {
+                                html +=
+                                    '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
+                                    idd + ',' + leave_date + ',' + for_date + ',' + reason +
+                                    ',' + address + ',' + remark + ',' + approver +
+                                    ');">';
+                                html += '<i class="fa fa-edit"></i> </button>';
+
+                            }
+
+                            if ((row.status == 1)) {
+                                html +=
+                                    '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 30px" onclick="cancel(' +
+                                    idd + ');">';
+                                html += '<i class="fa fa-times"></i> </button>';
+
+                            }
+
+                            html += '</div>';
+                            return html;
+
+
+
+                        }
+                    },
+
+                ],
+            });
+        });
+
+        function edit(idd, leave_date, for_date, reason, address, remark, approver) {
+            $('#leave_application_modal').modal('show');
+            // from_date
+
+            $('#reason').val(reason);
+            $('#leave_id').val(idd);
+            $('#leave_address').val(address);
+
+            if (remark != 'null') {
+
+                // document.getElementById("remark").value = remark;
+                $('#remarks').val(remark);
+            } else {
+                // document.getElementById("remark").value = '';
+                $('#remarks').val('');
+
+            }
+
+            $('.approver').val(approver).change();
+            $('#from_date_multi').val(leave_date);
+            $('#to_date_multi').val(for_date);
+
+        }
+
+        function cancel(del_id) {
+            var numItems = $('#leave_application_modal .ui-switcher').length;
+            if (numItems > 1) {
+                $('#leave_application_modal .ui-switcher').last().remove();
+            }
+
+            $.ajax({
+                beforeSend: function() {
+                    $("#llogo").addClass("spinner");
+                    $("#loading-overlay").show();
+                },
+                error: function(res) {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                    var errorMessage = res.status + ': ' + res.statusText
+                    message(errorMessage, '#FF0000', 'white', 'error', 'Error');
+                },
+                complete: function() {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                },
+                type: 'GET',
+                url: "{{ route('other.destroy-leave') }}", // Route
+                data: {
+                    'del_id': del_id
+                },
+                success: function(res) {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                    if (res.types == 'e') {
+                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+                    } else {
+                        message(res.messege, '#29912b', 'white', 'error', 'Success');
+
+                        $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
+                            $.switcher();
+                        });
+                    }
+                }
+            });
         }
     </script>
 @endsection

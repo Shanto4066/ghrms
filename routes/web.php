@@ -15,6 +15,7 @@ use App\Http\Controllers\grade\EmpGradeController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Leave\LeaveController;
 use App\Http\Controllers\Leave\InlieuDutyTravelController;
+use App\Http\Controllers\Leave\InlieuApprovalController;
 use App\Http\Controllers\Leave\LeaveResponsibleController;
 use App\Http\Controllers\payroll\PayrollItemController;
 use App\Http\Controllers\payroll\PayrollMasterController;
@@ -299,7 +300,15 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/store/leave_responsible', [LeaveResponsibleController::class, 'store'])->name('store.leave_responsible_acceptation');
 
     // leave for inlieu and duty travel
-    Route::get('/other-leave-index', [InlieuDutyTravelController::class, 'index'])->name('otherLeave.index');
+    Route::get('/inleiu-leave-index', [InlieuDutyTravelController::class, 'index'])->name('otherLeave.index');
+    Route::get('/get-in-lieu-leave-application-data', [InlieuDutyTravelController::class, 'getInleiuLeaveApplData'])->name('otherleave.get-in-lieu-leave-application-data');
+    Route::get('/destroy-in-lieu-leave', [InlieuDutyTravelController::class, 'destroy'])->name('other.destroy-leave');
+    Route::post('/inleiu-leave-store', [InlieuDutyTravelController::class, 'store'])->name('otherLeave.store');
+
+    // in lieu leave approval
+
+    Route::get('/inleiu-leave-approval-index', [InlieuApprovalController::class, 'index'])->name('inLeiuLeaveApproval.index');
+    Route::get('/get-in-lieu-leave-approval-data', [InlieuApprovalController::class, 'getInleiuLeaveApplData'])->name('inLeiuLeaveApproval.get-in-lieu-leave-approval-data');
 
     //Branch Management
     Route::get('/branch-list', [BranchController::class, 'index'])->name('branch.index');

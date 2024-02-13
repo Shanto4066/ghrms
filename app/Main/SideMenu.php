@@ -282,7 +282,7 @@ class SideMenu
                         'params' => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Other Leave',
+                        'title' => 'In Lieu Leave',
                     ],
                     'leave_responsible' => [
                         'icon' => 'airplay',
@@ -299,6 +299,15 @@ class SideMenu
                             'layout' => 'side-menu',
                         ],
                         'title' => 'Leave Approval',
+                    ],
+
+                    'inlieu_duty_approval' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'inLeiuLeaveApproval.index',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'In Lieu Leave Approval',
                     ],
 
                 ],

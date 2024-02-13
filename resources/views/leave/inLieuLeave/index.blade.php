@@ -1,0 +1,431 @@
+@extends('../layout/' . $layout)
+
+@section('subhead')
+    <title>In Lieu Leaves</title>
+
+    <style>
+        .select2 {
+            width: 100% !important;
+            padding: 0;
+        }
+    </style>
+@endsection
+
+
+@section('subcontent')
+    <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
+        <h2 class="fs-lg fw-medium me-auto">In Lieu Leaves</h2>
+        <div class="w-sm-auto d-flex mb-3">
+            <button href="javascript:;" onclick="new_button()" class="btn-hover-sm color-5 hvr-grow"><i data-feather="plus"
+                    class="w-6 h-6"></i> Apply</button>
+        </div>
+    </div>
+
+    <!-- BEGIN: New Order Modal -->
+    <form id="myform">
+        <div id="leave_application_modal" class="modal zoomer" data-bs-backdrop="static" data-keyboard="false" tabindex="-1"
+            aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <!-- BEGIN: Modal Header -->
+                    <div class="modal-header">
+                        <i data-feather="plus-square" class="w-5 h-5 me-2"></i>
+                        <h2 class="fw-medium fs-base me-auto"><span class="l_type">In Lieu Application</span></h2>
+                    </div>
+                    <!-- END: Modal Header -->
+                    <!-- BEGIN: Modal Body -->
+                    <div class="modal-body ">
+
+                        <div class="row mb-5" id="spinShowHide" style="display: none">
+                            <div class="container position-relative text-center">
+                                <div class="row hvr-icon-spin">
+                                    <div class="logo">
+                                        <img src="{{ URL::asset('/resources/images/appimages/l1.png') }}" alt="profile Pic"
+                                            height="35" width="35" id="nslogo" class="hvr-icon spinner" />
+                                    </div>
+                                    <div class="position-absolute top-0 start-0"><img
+                                            src="{{ URL::asset('/resources/images/appimages/l2.png') }}" height="35"
+                                            width="35">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-8 offset-2">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+
+                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                                <div class="form-group mt-2">
+                                                    <div class="input-group form-label-group in-border">
+                                                        <input type="text" form="myform" form="myform"
+                                                            class="form-control daterange" name="leave_date"
+                                                            id="from_date_multi">
+                                                        <label for="from_date_multi">Requested Day Off</label>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                                <div class="form-group mt-2">
+                                                    <div class="input-group form-label-group in-border">
+                                                        <input type="text" form="myform" form="myform"
+                                                            class="form-control daterange" name="for_date"
+                                                            id="to_date_multi">
+                                                        <label for="to_date_multi">In Lieu of Date</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {{-- ./ end version 1 --}}
+
+                                            <div class="col-md-12 col-sm-12 col-lg-12">
+                                                <div class="form-group mt-2">
+                                                    <div class="form-label-group in-border">
+                                                        <textarea type="text" form="myform" form="myform" class="form-control" name="reason" id="reason"
+                                                            placeholder="Reason" cols="1" rows="1"></textarea>
+                                                        <label for="reason">Reason</label>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                                <div class="form-group mt-2">
+                                                    <div class="form-label-group in-border">
+                                                        <textarea type="text" form="myform" class="form-control" name="leave_address" id="leave_address"
+                                                            placeholder="Leave Address" cols="1" rows="1"></textarea>
+                                                        <label for="leave_address">Leave Address</label>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6 col-sm-6 col-lg-6 " id="space-increase-for-remarks">
+                                                <div class="form-group mt-2">
+                                                    <div class="form-label-group in-border">
+                                                        <textarea type="text" form="myform" class="form-control" name="remarks" id="remarks" placeholder="Remarks"
+                                                            cols="1" rows="1"></textarea>
+                                                        <label for="remarks">Remarks</label>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <input type="hidden" class="type_value" form="myform" name="type"
+                                                id="type" value="1">
+                                            <input type="hidden" class="leave_id" form="myform" name="leave_id"
+                                                id="leave_id" value="0">
+                                            <div class="approver-field">
+                                                <div class="form-group mt-2">
+                                                    <div class="form-label-group in-border">
+                                                        <select class="form-control approver select2" name="approver"
+                                                            form="myform" id="approver">
+                                                            <option value="" selected>Select One</option>
+
+                                                        </select>
+                                                        <label for="approver">Approver</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <!-- END: Modal Body -->
+                    <!-- BEGIN: Modal Footer -->
+                    <div class="modal-footer text-end mt-10">
+
+                        <button type="button" onclick="modalClose()" data-bs-dismiss="modal" onclick=""
+                            class="btn-hover-sm color-11 hvr-grow me-5"><i data-feather="x" class="w-5 h-5"></i>
+                            Cancel</button>
+
+
+                        <button type="button" onclick="FromsCheck();" form="myform"
+                            class="btn-hover-sm color-5 hvr-grow"><i data-feather="save" class="w-5 h-5"></i>
+                            Save</button>
+                    </div>
+                    <!-- END: Modal Footer -->
+                </div>
+            </div>
+        </div>
+    </form>
+    <!-- END: New Order Modal hvr-grow-->
+
+
+
+    <div class="box p-5">
+
+        <table class="table table-hover table-striped" id="EntryTable" width="100%">
+            <thead>
+                <tr class="intro-y-">
+                    <th>SL#</th>
+                    <th>Applicant</th>
+                    <th>Requested Day Off</th>
+                    <th>In Lieu of Date</th>
+                    <th>Status</th>
+                    <th>Approver</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
+    </div>
+@endsection
+
+@section('script')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-Knob/1.2.13/jquery.knob.min.js"
+        integrity="sha512-NhRZzPdzMOMf005Xmd4JonwPftz4Pe99mRVcFeRDcdCtfjv46zPIi/7ZKScbpHD/V0HB1Eb+ZWigMqw94VUVaw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script>
+        $(document).ready(function() {
+            $('.select2').select2();
+            $("#approver").select2({
+                dropdownParent: $("#leave_application_modal")
+            });
+        });
+
+
+
+        $('#from_date_multi').daterangepicker({
+            autoApply: true,
+            singleDatePicker: true,
+            // showDropdowns: true,
+            autoUpdateInput: false,
+            locale: {
+                format: "DD-MMM-YYYY",
+            },
+
+        });
+
+        $('#to_date_multi').daterangepicker({
+            autoApply: true,
+            singleDatePicker: true,
+            showDropdowns: true,
+            autoUpdateInput: false,
+            locale: {
+                format: "DD-MMM-YYYY",
+            },
+
+        });
+
+        $('input[name="leave_date"]').on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD-MMM-Y'));
+        });
+
+        $('input[name="for_date"]').on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD-MMM-Y'));
+        });
+
+        //Call New Form
+        function new_button() {
+            $('#leave_application_modal').modal('show');
+        }
+
+        // table capsule open
+        function switch_to_dark(el) {
+            $('.type_value').val(1);
+            $("#from_date_multi").val('');
+
+            $(".multi-day").removeClass("btn-outline-primary");
+            $(".multi-day").addClass("btn-primary");
+
+            $(".half-day").removeClass("btn-primary");
+            $(".half-day").addClass("btn-outline-primary");
+
+            $(".multi-date").css('display', '');
+            $(".half-day-first").css('display', 'none');
+            $("#total-number-of-days").text("00");
+            $(".total-number-of-days").val("1");
+            $(".l_type").html('In Leiu Application');
+
+        }
+
+        function modalClose() {
+            $('#approver option:first').prop('selected', true).trigger(
+                "change"); // reset dropdown value
+        }
+
+
+
+        $(document).ready(function() {
+
+            aTable = $('#EntryTable').DataTable({
+                responsive: true,
+                processing: false,
+                serverSide: false,
+
+                ajax: "{{ route('inLeiuLeaveApproval.get-in-lieu-leave-approval-data') }}",
+                columnDefs: [{
+                    "defaultContent": "-",
+                    "targets": "_all",
+                }],
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex'
+                    },
+
+
+
+                    {
+                        data: 'full_name',
+                        name: 'full_name',
+
+                    },
+                    {
+                        data: 'leave_date',
+                        name: 'leave_date',
+
+                    },
+                    {
+                        data: 'for_date',
+                        name: 'for_date',
+
+                    },
+
+                    {
+                        data: 'status',
+                        render: function(data, row) {
+                            if (data == 1) {
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-deep-orange text-white cursor-pointer fw-medium">';
+                                html += ' Applied </span>';
+                                html += '<br> <br>';
+                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+                                return html;
+
+                            } else if (data == 2) {
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-theme-13 text-white cursor-pointer fw-medium">';
+                                html += 'Request For Revised </span>';
+                                html += '<br> <br>';
+                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+                                return html;
+                            } else if (data == 3) {
+
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-info text-white cursor-pointer fw-medium">';
+                                html += ' Recommended </span>';
+                                html += '<br> <br>';
+                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+                                return html;
+                            } else if (data == 4) {
+
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
+                                html += ' Approved </span>';
+                                html += '<br> <br>';
+                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+                                return html;
+                            } else if (data == 5) {
+
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium">';
+                                html += ' Rejected </span>';
+                                html += '<br> <br>';
+                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+
+                                return html;
+
+                            } else if (data == 6) {
+
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium">';
+                                html += 'Cancel </span>';
+                                html += '<br> <br>';
+                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+                                return html;
+
+                            } else if (data == 7) {
+
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-info text-white cursor-pointer fw-medium">';
+                                html += 'Acknowledgment </span>';
+                                html += '<br> <br>';
+                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+                                return html;
+
+                            } else if (data == 8) {
+
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-purple text-white cursor-pointer fw-medium">';
+                                html += 'Revised </span>';
+                                html += '<br> <br>';
+                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+                                return html;
+
+                            }
+
+                            return data;
+                        }
+                    },
+
+                    {
+                        data: 'approver_name',
+                        name: 'approver_name',
+                    },
+
+                    {
+                        render: function(data, type, row) {
+                            var idd = "'" + row.id + "'";
+                            var leave_date = "'" + row.leave_date + "'";
+                            var for_date = "'" + row.for_date + "'";
+                            var reason = "'" + row.reason + "'";
+                            var approver = "'" + row.approver + "'";
+                            var address = "'" + row.leave_address + "'";
+                            var remark = "'" + row.remarks + "'";
+
+                            var html = '';
+                            html += '<div class="row align-items-center">';
+
+                            if ((row.status == 1) || (row.status == 2)) {
+                                html +=
+                                    '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
+                                    idd + ',' + leave_date + ',' + for_date + ',' + reason +
+                                    ',' + address + ',' + remark + ',' + approver +
+                                    ');">';
+                                html += '<i class="fa fa-edit"></i> </button>';
+
+                            }
+
+                            if ((row.status == 1)) {
+                                html +=
+                                    '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 30px" onclick="cancel(' +
+                                    idd + ');">';
+                                html += '<i class="fa fa-times"></i> </button>';
+
+                            }
+
+                            html += '</div>';
+                            return html;
+
+
+
+                        }
+                    },
+
+                ],
+            });
+        });
+
+
+    </script>
+@endsection
