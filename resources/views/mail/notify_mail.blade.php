@@ -17,7 +17,7 @@ Details of the leave application are as follows: <br>
 - Leave Applied On: <b>{{ $created }}</b> <br>
 - Leave type: <b>{{ $leave_type }}</b> <br>
 - Leave Period: <b>{{ $sd }}</b> to <b>{{ $ed }}</b> <br>
-- Leave Days Count: <b>{{ $days_count }}</b> days <br>
+- Leave Days Count: <b>{{ $days_count }}</b> day(s) <br>
 <br>
 During his leave,  <b>{{ $applicant_name }}</b> plans to stay at <b>{{ $location }}</b>, and the reason for the leave is <b>{{ $reson }}</b> .<br>
 As the designated authority for <b>{{ $applicant_name }}</b> , your consent is required for the approval of this leave. Kindly take action in the Galaxy MyPortal leave approval panel at your earliest convenience.<br>
