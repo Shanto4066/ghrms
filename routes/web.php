@@ -141,9 +141,11 @@ Route::group(['middleware' => ['auth','web']], function () {
     //payroll-policy
     Route::get('/payroll-policy-list', [PayrollMasterController::class, 'index'])->name('payroll.payroll-policy');
     Route::get('/create-new-payroll-policy', [PayrollMasterController::class, 'create'])->name('payroll.createNewPayrollPolicy');
+    Route::get('/edit-payroll-policy/{id}', [PayrollMasterController::class, 'edit'])->name('payroll.edit');
     Route::get('/get-payroll-policy-lists', [PayrollMasterController::class, 'getPayrollPolicyLists'])->name('payroll.get-payroll-policy-lists');
     Route::get('/get-payroll-item-by-{payRollType}-type', [PayrollMasterController::class, 'getPayrollItemByPayrollType'])->name('get-payroll-item-by-payroll-type');
     Route::post('/store-payroll-policy', [PayrollMasterController::class, 'store'])->name('store.payroll-policy');
+    Route::post('/update-payroll-policy/{id}', [PayrollMasterController::class, 'update'])->name('update.payroll-policy');
     Route::get('/update-payroll-policy-master-status', [PayrollMasterController::class, 'updatePayrollPolicyStatus'])->name('update-payroll-policy-master-status');
     Route::get('/destroy-payroll-policy',[PayrollMasterController::class,'destroy'])->name('destroy-payroll-policy');
     Route::get('/payroll-policy-details/{id}',[PayrollMasterController::class,'show'])->name('payroll.details');

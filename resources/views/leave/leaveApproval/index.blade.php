@@ -551,6 +551,9 @@
                             $('#leave_type option:first').prop('selected', true).trigger(
                                 "change"); // reset dropdown value
 
+                            $('#status option:first').prop('selected', true).trigger(
+                                "change"); // reset dropdown value
+
                             $('#leave_application_modal').modal('hide');
 
                             document.getElementById('myform').reset();

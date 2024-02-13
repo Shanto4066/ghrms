@@ -22,8 +22,21 @@ class PayrollMasterController extends Controller
     public function create()
     {
         $grades = EmpGrade::where('status', 1)->get();
+        $all_items = PayrollItem::where('type', 1)->get();
+        return view('payroll.payroll_master.create', compact('grades','all_items'));
+    }
 
-        return view('payroll.payroll_master.create', compact('grades'));
+    public function edit(Payroll_master $id)
+    {
+        // dd($id);
+        $grades = EmpGrade::where('status', 1)->get();
+
+        return view('payroll.payroll_master.edit', compact('grades','id'));
+    }
+
+    public function update(Request $request,Payroll_master $id)
+    {
+        dd($request->all());
     }
 
     public function getPayrollItemByPayrollType(Request $request)
@@ -83,12 +96,12 @@ class PayrollMasterController extends Controller
         $pm->company_id = $request->company_id;
         $pm->effective_date = $effective_date;
         $pm->status = 1;
-        $pmSave = $pm->save();
-
+        // $pmSave = $pm->save();
+        // dd($request->addmore);
         if($pmSave){
 
             foreach ($request->addmore as $key => $value) {
-
+                dd($value);
                 $prd = new PayRollDetails;
                 $prd->type = $value['type'];
                 $prd->payroll_item_id = $value['payroll_item_id'];
@@ -96,6 +109,8 @@ class PayrollMasterController extends Controller
                 $prd->percent = $value['percent'];
                 $prd->flat = $value['flat'];
                 $prd->amount_type = $value['amount_type'];
+                $prd->applied_on = $value['applied_on'];
+                $prd->editable_item = $value['editable_item']=='on' ? '1' : 0;
                 $prd->payroll_master_id = $pm->id;
                 $prd->save();
             }
