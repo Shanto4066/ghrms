@@ -219,7 +219,9 @@
                                                     <span class="emp_dept"></span> <br>
 
                                                     <span class="recent-availd-vaccation">
-                                                        <i class="fa fa-lightbulb mt-10" style="color: red;"></i> In Lieu Date  <b><span class="last_leave_total_days"></span></b>
+                                                        <i class="fa fa-lightbulb mt-10" style="color: red;"></i> Working Day Was <br>  <b><span class="last_leave_total_days"></span>
+                                                        (<span class="dayname"></span>)
+                                                        </b>
                                                     </span>
                                                     <br>
                                                     <i class="fa fa-lightbulb mt-10" style="color: #07b658;"></i>
@@ -655,6 +657,8 @@
             $(".last_leave_total_days").html(for_date);
             $(".leave_available_balance").html(leave_date);
             $(".new_appication_created_date").html(created_at);
+            var day_name = moment(for_date).format('ddd');
+            $(".dayname").html(day_name);
 
             if (idd) {
 
