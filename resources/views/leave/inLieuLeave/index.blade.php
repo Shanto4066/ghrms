@@ -226,7 +226,7 @@
                                                     <br>
                                                     <i class="fa fa-lightbulb mt-10" style="color: #07b658;"></i>
 
-                                                    <span class="new_application_leave_type"></span> Requested Day Off: <b><span
+                                                    <span class="new_application_leave_type"></span> Requested Leave For: <b><span
                                                             class="leave_available_balance"></span>
                                                     </b>
                                                 </div>
