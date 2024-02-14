@@ -284,6 +284,14 @@ class SideMenu
                         ],
                         'title' => 'In Lieu Leave',
                     ],
+                    'duty_tour_leave' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'otherLeave.index',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'Duty Travel Leave',
+                    ],
                     'leave_responsible' => [
                         'icon' => 'airplay',
                         'route_name' => 'leave_responsible',

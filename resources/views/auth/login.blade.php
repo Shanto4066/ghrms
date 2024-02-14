@@ -127,8 +127,11 @@
 
     {{-- <span  class="container m-0 p-0"></span> --}}
     <div id="mainlayout" class="row m-0" style="height: 100vh;">
-
+        <marquee behavior="" class="mt-3" direction="right" scrollamount="4" onmouseover="this.stop();" onmouseout="this.start();" style="font-size: 16px;">
+            <mark class="rounded">During Implementation, Please reach out to IT or email to itdept@galaxybd.com for any assistance.<mark>
+        </marquee>
         <div class="col-lg-6 d-none d-lg-block p-1">
+            
             <div class="w-100 h-100">
                 <div class="w-100 row align-items-right" style="height: 20%; margin-left: 5%;">
                     {{-- <div class="mt-4">
@@ -288,7 +291,7 @@
 
                                 <small class="copyright" style="color: #2a2c85;">Developed by
                                     <span style="font-weight: 600;">Information Technology</span> <br> </small>
-                                    <span style="font-size: 12px; color:#fff">Galaxy Bangaldesh</span>
+                                    <span style="font-size: 12px; color:#fff">Galaxy Bangladesh</span>
                             </div>
                         </div>
                     </div>

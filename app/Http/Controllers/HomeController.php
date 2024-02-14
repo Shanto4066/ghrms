@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\notification_mail;
 
 class HomeController extends Controller
 {
@@ -43,5 +45,10 @@ class HomeController extends Controller
 
         // dd($pieRes);
         return view('home.home',compact('topData','pieRes','pInfo'));
+    }
+    public function mails()
+    {
+        
+        return redirect()->back();
     }
 }
