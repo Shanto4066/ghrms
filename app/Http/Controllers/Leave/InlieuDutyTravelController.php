@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Leave;
 use App\Http\Controllers\Controller;
 use App\Models\emp\Emp;
 use App\Models\Leave\InlieuDutyTravel;
+use App\Models\Leave\InlieuDutyTravelLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -202,7 +203,17 @@ class InlieuDutyTravelController extends Controller
     {
         $data = InlieuDutyTravel::find($request->del_id);
         $data->status = 6;
-        $data->save();
+        $save = $data->save();
+
+        if ($save) {
+            $log = new InlieuDutyTravelLog;
+            $log->inlieu_id = $data->id;
+            $log->approver_id = Auth::user()->emp_id;
+            $log->status = 6;
+            $log->save();
+        }
+
+
         return response()->json(['messege' => 'Application cancel successfully.', 'types' => 's']);
     }
 }

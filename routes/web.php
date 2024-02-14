@@ -24,6 +24,8 @@ use App\Http\Controllers\Leave\LeaveEntitlementController;
 use App\Http\Controllers\Leave\LeavePolicyController;
 use App\Http\Controllers\Leave\LeavePeriodController;
 use App\Http\Controllers\Leave\LeaveTypeController;
+use App\Http\Controllers\Leave\DutyTravelController;
+use App\Http\Controllers\Leave\DutyTravelApprovalController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PIM\pimController;
 use App\Http\Controllers\Attendance\AttendanceController;
@@ -314,6 +316,19 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/get-in-lieu-leave-approval-data', [InlieuApprovalController::class, 'getInleiuLeaveApplData'])->name('inLeiuLeaveApproval.get-in-lieu-leave-approval-data');
     Route::post('/inleiu-approval-leave-store', [InlieuApprovalController::class, 'store'])->name('inLeiuLeaveApproval.store');
     Route::get('/get-data-inleiu-approval/{leave}/leave', [InlieuApprovalController::class, 'leaveApprovalByLeaveId'])->name('inLeiuLeaveApproval.leaveApprovalByLeaveId');
+
+    //dutyTravel
+    Route::get('/duty-travel-leave-index', [DutyTravelController::class, 'index'])->name('dutyTravel.index');
+    Route::post('/duty-travel-leave-store', [DutyTravelController::class, 'store'])->name('dutyTravel.store');
+    Route::get('/get-duty-travel-leave-application-data', [DutyTravelController::class, 'getDutyTravLeaveApplData'])->name('dutyTravel.get-duty-travel-leave-application-data');
+    Route::get('/destroy-duty-travel-leave', [DutyTravelController::class, 'destroy'])->name('dutyTravel.destroy-leave');
+    Route::get('/get-data-duty-travel-/{leave}/leave', [DutyTravelController::class, 'leaveApprovalByLeaveId'])->name('dutyTravel.leaveApprovalByLeaveId');
+
+    // duty travel approval
+    Route::get('/duty-travel-leave-approval-index', [DutyTravelApprovalController::class, 'index'])->name('dutyTravelApproval.index');
+    Route::get('/get-duty-travel-leave-approval-data', [DutyTravelApprovalController::class, 'getDutyTravelLeaveApprovalData'])->name('dutyTravelApproval.get-duty-travel-leave-approval-data');
+    Route::post('/duty-travel-leave-approval-store', [DutyTravelApprovalController::class, 'store'])->name('dutyTravelApproval.store');
+
 
     //Branch Management
     Route::get('/branch-list', [BranchController::class, 'index'])->name('branch.index');

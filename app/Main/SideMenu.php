@@ -286,7 +286,7 @@ class SideMenu
                     ],
                     'duty_tour_leave' => [
                         'icon' => 'airplay',
-                        'route_name' => 'otherLeave.index',
+                        'route_name' => 'dutyTravel.index',
                         'params' => [
                             'layout' => 'side-menu',
                         ],
@@ -316,6 +316,15 @@ class SideMenu
                             'layout' => 'side-menu',
                         ],
                         'title' => 'In Lieu Leave Approval',
+                    ],
+
+                    'duty_tour_leave_approval' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'dutyTravelApproval.index',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'Duty Travel Leave Approval',
                     ],
 
                 ],
