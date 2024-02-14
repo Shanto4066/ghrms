@@ -8,6 +8,25 @@
             width: 100% !important;
             padding: 0;
         }
+
+        .item {
+            margin-left: 27px;
+            padding-top: 27px;
+        }
+
+        .timeline-item {
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        @media only screen and (max-width: 600px) {
+            .card-element-item {
+                margin: 0px 79px auto;
+                float: none;
+            }
+        }
     </style>
 @endsection
 
@@ -164,10 +183,84 @@
     </form>
     <!-- END: New Order Modal hvr-grow-->
 
+    <div id="application_leave_log_modal" class="modal zoomer" data-bs-backdrop="static" data-keyboard="false"
+        tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <form id="myform2">
+                    <!-- BEGIN: Modal Header -->
+                    <div class="modal-header w3-indigo">
+                        <i data-feather="plus-square" class="w-5 h-5 me-2"></i>
+                        <h2 class="fw-medium fs-base me-auto">Response Log</h2>
+                    </div>
+                    <!-- END: Modal Header -->
+                    <!-- BEGIN: Modal Body -->
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-4" style="border-right: 1px solid #b4bef5;">
+
+                                                <div class="text-center mt-2">
+                                                    <b style="font-size: 15px;" class="full_name"></b> <br>
+
+                                                    <span class="emp_desig"></span> <br>
+                                                    <span class="emp_dept"></span> <br>
+
+                                                    <span class="recent-availd-vaccation">
+                                                        <i class="fa fa-lightbulb mt-10" style="color: red;"></i> In Lieu Date  <b><span class="last_leave_total_days"></span></b>
+                                                    </span>
+                                                    <br>
+                                                    <i class="fa fa-lightbulb mt-10" style="color: #07b658;"></i>
+
+                                                    <span class="new_application_leave_type"></span> Requested Day Off: <b><span
+                                                            class="leave_available_balance"></span>
+                                                    </b>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="col-md-8">
+                                                <div class="d-flex flex-column">
+                                                    <div class="timeline-item">
+                                                        In Lieu Leave <i
+                                                            class="fa fa-diamond"></i>
+                                                        1 Day
+                                                        <p>
+                                                            <span
+                                                                class="mb-1 py-1 px-2 rounded-pill fs-xs bg-info text-white cursor-pointer fw-medium">Applied</span>
+                                                            <br><span class=" new_appication_created_date"></span>
+                                                        </p>
+                                                    </div>
+
+                                                    <span id="timeline-item"></span>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END: Modal Body -->
+                    <div class="modal-footer text-end mt-10">
+
+                        <button type="button"  data-bs-dismiss="modal"
+                            class="btn-hover-sm color-11 hvr-grow me-5"><i data-feather="x" class="w-5 h-5"></i>
+                            Close </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
 
 
     <div class="box p-5">
-
         <table class="table table-hover table-striped" id="EntryTable" width="100%">
             <thead>
                 <tr class="intro-y-">
@@ -516,6 +609,11 @@
                             var address = "'" + row.leave_address + "'";
                             var remark = "'" + row.remarks + "'";
 
+                            var fullname = "'" + row.full_name + "'";
+                            var emp_desig = "'" + row.emp_desig + "'";
+                            var emp_dept = "'" + row.emp_dept + "'";
+                            var created_at = "'" + row.created_at + "'";
+
                             var html = '';
                             html += '<div class="row align-items-center">';
 
@@ -536,6 +634,12 @@
                                 html += '<i class="fa fa-times"></i> </button>';
 
                             }
+
+                            html +=
+                                '<button type="button" class="btn btn-sm btn-info w3-text-white hvr-grow m-1" style="width: 30px" onclick="application_leave_log_model(' +
+                                idd + ',' + fullname + ',' + emp_desig + ',' + emp_dept + ',' +
+                                leave_date + ',' + for_date + ',' + created_at + ');">';
+                            html += '<i class="fa fa-map"></i> </button>';
 
                             html += '</div>';
                             return html;
@@ -613,6 +717,82 @@
                     }
                 }
             });
+        }
+
+        $(function() {
+            $("#application_leave_log_modal").on("hidden.bs.modal", function(e) {
+                $("#timeline-item").html("");
+            });
+        });
+
+        function application_leave_log_model(idd, full_name, emp_desig, emp_dept, leave_date, for_date, created_at) {
+
+            $('#application_leave_log_modal').modal('show');
+
+            $(".full_name").html(full_name);
+            $(".emp_desig").html(emp_desig);
+            $(".emp_dept").html(emp_dept);
+            //done
+            $(".last_leave_total_days").html(for_date);
+            $(".leave_available_balance").html(leave_date);
+            $(".new_appication_created_date").html(created_at);
+
+            if (idd) {
+
+                var url = window.location.origin + `/get-data-inleiu-/${idd}/leave`;
+                $.getJSON(url, function(data) {
+                    data.forEach(element => {
+                        var elements = "";
+
+                        if (element.status == 1) {
+                            var elements =
+                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-theme-12 text-white cursor-pointer fw-medium'>";
+                            elements += "Applied";
+                        }
+                        if (element.status == 2) {
+                            var elements =
+                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs w3-purple text-white cursor-pointer fw-medium'>";
+                            elements += "Request For Revised";
+                        }
+                        if (element.status == 3) {
+                            var elements =
+                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-theme-12 text-white cursor-pointer fw-medium'>";
+                            elements += "Recommended";
+                        }
+                        if (element.status == 4) {
+                            var elements =
+                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium'>";
+                            elements += "Approved";
+                        }
+                        if (element.status == 5) {
+                            var elements =
+                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium'>";
+                            elements += "Rejected";
+                        }
+                        if (element.status == 6) {
+                            var elements =
+                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium'>";
+                            elements += "Cancel";
+                        }
+                        if (element.status == 7) {
+                            var elements =
+                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium'>";
+                            elements += "Acknowledged";
+                        }
+                        if (element.status == 8) {
+                            var elements =
+                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium'>";
+                            elements += "Revised";
+                        }
+                        elements += "</span>";
+                        var action_date = moment(element.created_at).format("DD-MMM-YYYY h:mm:ss")
+                        $('#timeline-item').append(`<div class="timeline-item">${elements}<h3 class="mt-1">By ${element.full_name}</h3>
+                <p class="mt-1">${action_date} </p> <p class="mt-1"><b>Note:</b> ${element.note}</p></div>`);
+                    });
+                });
+            }
+
+
         }
     </script>
 @endsection

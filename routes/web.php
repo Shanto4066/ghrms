@@ -304,12 +304,15 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/get-in-lieu-leave-application-data', [InlieuDutyTravelController::class, 'getInleiuLeaveApplData'])->name('otherleave.get-in-lieu-leave-application-data');
     Route::get('/destroy-in-lieu-leave', [InlieuDutyTravelController::class, 'destroy'])->name('other.destroy-leave');
     Route::post('/inleiu-leave-store', [InlieuDutyTravelController::class, 'store'])->name('otherLeave.store');
+    Route::get('/get-data-inleiu-/{leave}/leave', [InlieuDutyTravelController::class, 'leaveApprovalByLeaveId'])->name('otherLeave.leaveApprovalByLeaveId');
+
 
     // in lieu leave approval
 
     Route::get('/inleiu-leave-approval-index', [InlieuApprovalController::class, 'index'])->name('inLeiuLeaveApproval.index');
     Route::get('/get-in-lieu-leave-approval-data', [InlieuApprovalController::class, 'getInleiuLeaveApplData'])->name('inLeiuLeaveApproval.get-in-lieu-leave-approval-data');
     Route::post('/inleiu-approval-leave-store', [InlieuApprovalController::class, 'store'])->name('inLeiuLeaveApproval.store');
+    Route::get('/get-data-inleiu-approval/{leave}/leave', [InlieuApprovalController::class, 'leaveApprovalByLeaveId'])->name('inLeiuLeaveApproval.leaveApprovalByLeaveId');
 
     //Branch Management
     Route::get('/branch-list', [BranchController::class, 'index'])->name('branch.index');

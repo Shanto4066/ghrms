@@ -36,16 +36,16 @@ class InlieuApprovalController extends Controller
 
                 ->where('leave_inlieu.approver', $my_emp_id)
 
-                ->selectRaw('leave_inlieu.*,emps.full_name as full_name,emp_name(leave_inlieu.approver) as approver_name')
-                ->orderBy('id', 'desc')
+                ->selectRaw('leave_inlieu.approver,leave_inlieu.leave_date,leave_inlieu.for_date,leave_inlieu.reason,leave_inlieu.leave_address,leave_inlieu.remarks,leave_inlieu.status,leave_inlieu.created_at,emps.full_name as full_name,emp_name(leave_inlieu.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')
+                ->orderBy('leave_inlieu.id', 'desc')
                 ->get();
 
         } else {
 
             $data = DB::table('leave_inlieu')
                 ->join('emps', 'leave_inlieu.emp_mid', '=', 'emps.id')
-                ->selectRaw('leave_inlieu.*,emps.full_name as full_name,emp_name(leave_inlieu.approver) as approver_name')
-                ->orderBy('id', 'desc')
+                ->selectRaw('leave_inlieu.*,leave_inlieu.approver,leave_inlieu.leave_date,leave_inlieu.for_date,leave_inlieu.reason,leave_inlieu.leave_address,leave_inlieu.remarks,leave_inlieu.status,leave_inlieu.created_at,emps.full_name as full_name,emp_name(leave_inlieu.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')
+                ->orderBy('leave_inlieu.id', 'desc')
                 ->get();
 
         }
@@ -64,6 +64,17 @@ class InlieuApprovalController extends Controller
         })
             ->addIndexColumn()
             ->make(true);
+    }
+
+    public function leaveApprovalByLeaveId(InlieuDutyTravel $leave)
+    {
+
+        $leaveApproval = DB::table('leave_inlieu_logs')
+            ->where('leave_inlieu_logs.inlieu_id', $leave->id)
+            ->join('emps', 'leave_inlieu_logs.approver_id', '=', 'emps.id')
+            ->select('leave_inlieu_logs.*', 'emps.full_name as full_name')
+            ->get();
+        return $leaveApproval;
     }
 
     /**
