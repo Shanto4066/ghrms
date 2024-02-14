@@ -264,8 +264,8 @@
             <thead>
                 <tr class="intro-y-">
                     <th>SL#</th>
-                    <th>Requested Day Off</th>
-                    <th>Duty Travel of Date</th>
+                    <th>From</th>
+                    <th>To</th>
                     <th>Status</th>
                     <th>Approver</th>
                     <th>Actions</th>
