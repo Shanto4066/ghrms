@@ -116,7 +116,7 @@ class InlieuApprovalController extends Controller
                 $log->inlieu_id = $leave->id;
                 $log->approver_id = Auth::user()->emp_id;
                 $log->status = $request->status;
-                $log->note = $request->note;
+                $log->note = str_replace("'", " ", $request->note);
                 $log->save();
             }
             return response()->json(['messege' => 'Leave application updated successfully.', 'types' => 's']);

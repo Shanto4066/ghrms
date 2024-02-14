@@ -119,9 +119,9 @@ class InlieuDutyTravelController extends Controller
         if($request->leave_id >0){
             $leave =  InlieuDutyTravel::find($request->leave_id);
 
-            $leave->reason = $request->reason;
-            $leave->leave_address = $request->leave_address;
-            $leave->remarks = $request->remarks;
+            $leave->reason = str_replace("'", " ", $request->reason);
+            $leave->leave_address = str_replace("'", " ", $request->leave_address);
+            $leave->remarks = str_replace("'", " ",$request->remarks);
             $leave->days_count = 1;
 
             $leave->approver = $request->approver;
@@ -136,9 +136,12 @@ class InlieuDutyTravelController extends Controller
 
             $leave = new InlieuDutyTravel;
 
-            $leave->reason = $request->reason;
-            $leave->leave_address = $request->leave_address;
-            $leave->remarks = $request->remarks;
+            // $leave->reason = $request->reason;
+            // $leave->leave_address = $request->leave_address;
+            // $leave->remarks = $request->remarks;
+            $leave->reason = str_replace("'", " ", $request->reason);
+            $leave->leave_address = str_replace("'", " ", $request->leave_address);
+            $leave->remarks = str_replace("'", " ",$request->remarks);
             $leave->days_count = 1;
 
             $leave->approver = $request->approver;

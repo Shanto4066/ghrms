@@ -404,10 +404,16 @@ class LeaveController extends Controller
                 $intervals = strtotime($to_date) - strtotime($from_date);
                 $leave_type = $request->leave_type;
                 $backup_person = $request->backup_person;
-                $reason = $request->reason;
 
-                $leave_address = $request->leave_address;
-                $remarks = $request->remarks;
+                // $reason = $request->reason;
+                // $leave_address = $request->leave_address;
+                // $remarks = $request->remarks;
+                $reason = str_replace("'", " ", $request->reason);
+
+                $leave_address = str_replace("'", " ", $request->leave_address);
+                $remarks = str_replace("'", " ", $request->remarks);
+
+
                 $approver = $request->approver;
 
                 $leave = new Leave;
@@ -511,10 +517,15 @@ class LeaveController extends Controller
                 $intervals = strtotime($to_date) - strtotime($from_date);
                 $leave_type = $request->leave_type;
                 $backup_person = $request->backup_person;
-                $reason = $request->reason;
 
-                $leave_address = $request->leave_address;
-                $remarks = $request->remarks;
+
+                $reason = str_replace("'", " ", $request->reason);
+                $leave_address = str_replace("'", " ", $request->leave_address);
+                $remarks = str_replace("'", " ", $request->remarks);
+                // $reason = $request->reason;
+                // $leave_address = $request->leave_address;
+                // $remarks = $request->remarks;
+
                 $approver = $request->approver;
 
                 $leave = Leave::find($request->leave_id);
