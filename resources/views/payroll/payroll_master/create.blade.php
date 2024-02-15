@@ -178,7 +178,8 @@
                                                     </div>
                                                 </td>
                                                 <td class="m-0 p-1">
-                                                    <input type="checkbox" value="0" name="addmore[0][editable_item]"
+                                                    <input type="hidden" name="addmore[0][editable_item]" value="0" />
+                                                    <input type="checkbox" value="1" name="addmore[0][editable_item]"
                                                         id="editable_item">
                                                     <label for="">Editable or not</label>
 
@@ -353,7 +354,8 @@
                 '" id="grade_id' + i +
                 '" name="addmore[' + i +
                 '][grade_id]"> <option  value="">Choose...</option> <option value="all">All</option> @foreach ($grades as $grade) <option value="{{ $grade->id }}">{{ ucfirst($grade->name) }} </option> @endforeach </select>  </td> <td class="m-0 p-1"> <div class="form-label-group in-border mt-3"> <select class="custom-select w-100 form-control select2" id="applied_on' + i +
-                '" name="addmore[0][applied_on]"> <option selected value="">Choose...</option> @foreach  ($all_items as $item) <option  value="{{ $item->id }}"> {{ $item->item_name }}</option> @endforeach </select> </div></td> <td class="m-0 p-1"> <div class="form-label-group in-border mt-3"> <select class="custom-select w-100 form-control select2 " name="addmore[' +
+                '" name="addmore[' + i +
+                '][applied_on]"> <option selected value="">Choose...</option> @foreach  ($all_items as $item) <option  value="{{ $item->id }}"> {{ $item->item_name }}</option> @endforeach </select> </div></td> <td class="m-0 p-1"> <div class="form-label-group in-border mt-3"> <select class="custom-select w-100 form-control select2 " name="addmore[' +
                 i +
                 '][amount_type]" id="amount_type' +
                 i +
@@ -369,7 +371,9 @@
                 i +
                 '" name="addmore[' +
                 i +
-                '][flat]" placeholder=""> <label for="">Flat Amount</label> </div> </td> <td class="m-0 p-1"> <input type="checkbox" name="addmore[' +
+                '][flat]" placeholder=""> <label for="">Flat Amount</label> </div> </td> <td class="m-0 p-1"><input type="hidden" name="addmore[' +
+                i +
+                '][editable_item]" value="0" /> <input type="checkbox" name="addmore[' +
                 i +
                 '][editable_item]" id="editable_item' +
                 i +

@@ -397,8 +397,8 @@ class LeaveController extends Controller
 
             // } elseif ($type == 2) { // multiple date leave
 
-            //     $from_date = $request->from_date;
-            //     $to_date = $request->to_date;
+                $from_date = $request->from_date;
+                $to_date = $request->to_date;
 
 
 

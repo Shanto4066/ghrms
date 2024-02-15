@@ -37,9 +37,9 @@
                                         <select class="custom-select w-100 form-control select2 company_type"
                                             onchange="getCompany(this.value)" id="company_type" name="company_type">
                                             <option value="">Choose...</option>
-                                            <option {{ $id->company_type=='BU' ? 'selected' : '' }} value="BU">BU</option>
-                                            <option {{ $id->company_type=='SBU' ? 'selected' : '' }} value="SBU">SBU</option>
-                                            <option {{ $id->company_type=='BO' ? 'selected' : '' }} value="BO">BO</option>
+                                            <option value="BU" {{ $id->company_type =='BU' ? 'selected' : '' }}>BU</option>
+                                            <option value="SBU" {{ $id->company_type =='SBU' ? 'selected' : '' }}>SBU</option>
+                                            <option value="BO" {{ $id->company_type =='BO' ? 'selected' : '' }}>BO</option>
                                         </select>
                                         <label for="company_type">Company Type</label>
                                     </div>
@@ -82,8 +82,10 @@
                                                 <th>Payroll Type</th>
                                                 <th>Payroll Item</th>
                                                 <th>Grade</th>
+                                                <th>Applied On</th>
                                                 <th>Amount Type</th>
                                                 <th class="type_select">Percentage / Flat Amount</th>
+                                                <th class="type_select"> </th>
                                                 {{-- <th>Action</th> --}}
                                             </tr>
                                         </thead>
@@ -133,6 +135,21 @@
                                                 <td class="m-0 p-1">
 
                                                     <div class="form-label-group in-border mt-3">
+                                                        <select class="custom-select w-100 form-control select2"
+                                                            id="applied_on" name="addmore[0][applied_on]">
+                                                            <option selected value="">Choose...</option>
+                                                            @foreach ($all_items as $item)
+                                                                <option value="{{ $item->id }}">
+                                                                    {{ $item->item_name }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        {{-- <label for="payroll_item_id">Payroll Item</label> --}}
+                                                    </div>
+                                                </td>
+
+                                                <td class="m-0 p-1">
+
+                                                    <div class="form-label-group in-border mt-3">
                                                         <select class="custom-select w-100 form-control select2 "
                                                             id="amount_type" name="addmore[0][amount_type]">
 
@@ -148,15 +165,22 @@
                                                     <div class="form-label-group in-border mt-3">
                                                         <input type="text" class="form-control" id="percent"
                                                             name="addmore[0][percent]" placeholder="">
-                                                            <label for="">Percent Amount</label>
+                                                        <label for="">Percent Amount</label>
                                                     </div>
                                                 </td>
                                                 <td class="m-0 p-1 type_flat" style="display: none">
                                                     <div class="form-label-group in-border mt-3">
                                                         <input type="text" class="form-control" id="flat"
                                                             name="addmore[0][flat]" placeholder="">
-                                                            <label for="">Flat Amount</label>
+                                                        <label for="">Flat Amount</label>
                                                     </div>
+                                                </td>
+                                                <td class="m-0 p-1">
+                                                    <input type="hidden" name="addmore[0][editable_item]" value="0" />
+                                                    <input type="checkbox" value="1" name="addmore[0][editable_item]"
+                                                        id="editable_item">
+                                                    <label for="">Editable or not</label>
+
                                                 </td>
                                                 <td class="m-0 p-1">
 
@@ -327,7 +351,10 @@
                 i +
                 '" id="grade_id' + i +
                 '" name="addmore[' + i +
-                '][grade_id]"> <option  value="">Choose...</option> <option value="all">All</option> @foreach ($grades as $grade) <option value="{{ $grade->id }}">{{ ucfirst($grade->name) }} </option> @endforeach </select>  </td> <td class="m-0 p-1"> <div class="form-label-group in-border mt-3"> <select class="custom-select w-100 form-control select2 " name="addmore[' + i +
+                '][grade_id]"> <option  value="">Choose...</option> <option value="all">All</option> @foreach ($grades as $grade) <option value="{{ $grade->id }}">{{ ucfirst($grade->name) }} </option> @endforeach </select>  </td> <td class="m-0 p-1"> <div class="form-label-group in-border mt-3"> <select class="custom-select w-100 form-control select2" id="applied_on' + i +
+                '" name="addmore[' + i +
+                '][applied_on]"> <option selected value="">Choose...</option> @foreach  ($all_items as $item) <option  value="{{ $item->id }}"> {{ $item->item_name }}</option> @endforeach </select> </div></td> <td class="m-0 p-1"> <div class="form-label-group in-border mt-3"> <select class="custom-select w-100 form-control select2 " name="addmore[' +
+                i +
                 '][amount_type]" id="amount_type' +
                 i +
                 '" > <option value="Percentage">Percentage</option> <option value="Flat">Flat</option> </select> </div> </td> <td class="m-0 p-1 type_percent' +
@@ -342,10 +369,17 @@
                 i +
                 '" name="addmore[' +
                 i +
-                '][flat]" placeholder="">                                                            <label for="">Flat Amount</label> </div> </td> <td class="m-0 p-1"> <div class="row">  <div class="col-md-3"> <button class="btn btn-sm btn-outline-danger remove-tr"> <i class="fa fa-trash"></i> </button>  </div>  </div> </td> </tr>'
+                '][flat]" placeholder=""> <label for="">Flat Amount</label> </div> </td> <td class="m-0 p-1"><input type="hidden" name="addmore[' +
+                i +
+                '][editable_item]" value="0" /> <input type="checkbox" name="addmore[' +
+                i +
+                '][editable_item]" id="editable_item' +
+                i +
+                '"> <label for="">Editable or not</label> </td> <td class="m-0 p-1"> <div class="row">  <div class="col-md-3"> <button class="btn btn-sm btn-outline-danger remove-tr"> <i class="fa fa-trash"></i> </button>  </div>  </div> </td> </tr>'
             );
 
             $("#payrollType" + i).select2({});
+            $("#applied_on" + i).select2({});
             $("#payroll_item_ids" + i).select2({});
             $("#grade_id" + i).select2({});
             $("#amount_type" + i).select2({});
@@ -355,14 +389,14 @@
 
                 if (amount_type == 'Percentage') {
 
-                    $('.type_percent'+ i).css('display', '');
-                    $('.type_flat'+ i).css('display', 'none');
-                    $('.type_flat'+ i).val(0);;
+                    $('.type_percent' + i).css('display', '');
+                    $('.type_flat' + i).css('display', 'none');
+                    $('.type_flat' + i).val(0);;
 
                 } else if (amount_type == 'Flat') {
-                    $('.type_flat'+ i).css('display', '');
-                    $('.type_percent'+ i).css('display', 'none');
-                    $('.type_percent'+ i).val(0);
+                    $('.type_flat' + i).css('display', '');
+                    $('.type_percent' + i).css('display', 'none');
+                    $('.type_percent' + i).val(0);
 
                 }
             });

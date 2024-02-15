@@ -4353,6 +4353,7 @@
 
         function getCompany(flag, type) {
 
+
             if (type == 'Choose...') {
                 $("#company_id").empty();
                 var option = "<option value=''>Choose...</option>";
