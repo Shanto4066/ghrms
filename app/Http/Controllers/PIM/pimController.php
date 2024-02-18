@@ -663,7 +663,7 @@ class pimController extends Controller
         $emp_references = emp_reference::where('emp_mid', $request->emp)->get();
         $emp_contact = emp_contact::where('emp_mid', $request->emp)->first();
         $emp_health = emp_health::where('emp_mid', $request->emp)->first();
-
+        // dd($emp);
         return view('PIM.profile_view', compact('user_info', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health'));
     }
 
