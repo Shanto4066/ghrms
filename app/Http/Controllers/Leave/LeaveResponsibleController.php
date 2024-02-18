@@ -110,7 +110,7 @@ class LeaveResponsibleController extends Controller
 
         $leave_info = DB::table('leaves as l')
         ->join('v_emp_info as v', 'l.emp_mid', '=', 'v.id')
-        ->where('l.id', $leave->id)
+        ->where('l.id', $request->id)
         ->selectRaw('v.full_name ,v.emp_code,v.desig_name,v.depart_name,v.company,l.from_date ,l.to_date ,f_leavetype(l.leave_type_id) leave_type,l.days_count,l.leave_address,l.reason,date(l.created_at) created,emp_name(approver) approver_name,f_user_email(approver) mail_to')->first();
 
         try {
