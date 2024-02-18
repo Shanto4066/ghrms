@@ -11,7 +11,9 @@ use Illuminate\Support\Facades\DB;
 use App\Models\Leave\LeaveApproval;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
+use App\Mail\notification_mail;
 
 class LeaveResponsibleController extends Controller
 {
@@ -95,6 +97,7 @@ class LeaveResponsibleController extends Controller
         $leave->status = $request->status;
         $leave->is_backup_person_accepted = 'YES';
         $save = $leave->save();
+
         if ($save) {
             $leaveApprv = new LeaveApproval;
             $leaveApprv->leave_id = $leave->id;
@@ -104,7 +107,18 @@ class LeaveResponsibleController extends Controller
             $leaveApprv->created_by = request()->user()->id;
             $leaveApprv->save();
         }
-        return response()->json(['messege' => 'Acknowledged.', 'types' => 's']);
+
+        $leave_info = DB::table('leaves as l')
+        ->join('v_emp_info as v', 'l.emp_mid', '=', 'v.id')
+        ->where('l.id', $leave->id)
+        ->selectRaw('v.full_name ,v.emp_code,v.desig_name,v.depart_name,v.company,l.from_date ,l.to_date ,f_leavetype(l.leave_type_id) leave_type,l.days_count,l.leave_address,l.reason,date(l.created_at) created,emp_name(approver) approver_name,f_user_email(approver) mail_to')->first();
+
+        try {
+            Mail::to($leave_info->mail_to)->send(new notification_mail($leave_info->full_name,$leave_info->emp_code,$leave_info->from_date,$leave_info->to_date,$leave_info->leave_type,$leave_info->days_count,$leave_info->leave_address,$leave_info->reason,$leave_info->desig_name,$leave_info->depart_name,$leave_info->company,$leave_info->created,$leave_info->approver_name));
+        } catch (\Exception $e) {
+            return response()->json(['messege' => 'Acknowledged', 'types' => 's']);
+        }
+        return response()->json(['messege' => 'Acknowledged', 'types' => 's']);
 
     }
 
