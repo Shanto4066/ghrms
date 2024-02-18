@@ -13,16 +13,16 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('inlieu_duty_travel_logs', function (Blueprint $table) {
+        Schema::create('leave_inlieu_logs', function (Blueprint $table) {
             $table->bigIncrements('id')->unsigned();
-            $table->bigInteger('inlieu_duty_travel_id')->comment('inlieu_duty_travel')->unsigned();
+            $table->bigInteger('inlieu_id')->comment('leave_inlieu table id')->unsigned();
             $table->bigInteger('approver_id')->unsigned()->nullable();
             $table->integer('status')->comment('Applied,Recommended,Approved,Rejected,Cancel')->nullable();
             $table->longText('note')->nullable();
             $table->string('created_by');
             $table->string('updated_by')->nullable();
             $table->timestamps();
-            $table->foreign('inlieu_duty_travel_id')->references('id')->on('inlieu_duty_travel')->onDelete('cascade');
+            $table->foreign('inlieu_id')->references('id')->on('leave_inlieu')->onDelete('cascade');
         });
     }
 
@@ -33,6 +33,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('inlieu_duty_travel_logs');
+        Schema::dropIfExists('leave_inlieu_logs');
     }
 };

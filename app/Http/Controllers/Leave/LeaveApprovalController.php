@@ -149,7 +149,10 @@ class LeaveApprovalController extends Controller
             $leaveApprv->leave_id = $leave->id;
             $leaveApprv->approver_id = request()->user()->emp_id;
             $leaveApprv->status = $request->status;
-            $leaveApprv->note = $request->note;
+
+            $leaveApprv->note = str_replace("'", " ", $request->note);
+
+
             $leaveApprv->created_by = request()->user()->id;
             $leaveApprv->save();
         }

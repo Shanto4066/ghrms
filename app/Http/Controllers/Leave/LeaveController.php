@@ -397,19 +397,25 @@ class LeaveController extends Controller
 
             // } elseif ($type == 2) { // multiple date leave
 
-            //     $from_date = $request->from_date;
-            //     $to_date = $request->to_date;
+                $from_date = $request->from_date;
+                $to_date = $request->to_date;
 
 
 
-            //     $intervals = strtotime($to_date) - strtotime($from_date);
-            //     $leave_type = $request->leave_type;
-            //     $backup_person = $request->backup_person;
-            //     $reason = $request->reason;
+                $intervals = strtotime($to_date) - strtotime($from_date);
+                $leave_type = $request->leave_type;
+                $backup_person = $request->backup_person;
 
-            //     $leave_address = $request->leave_address;
-            //     $remarks = $request->remarks;
-            //     $approver = $request->approver;
+                // $reason = $request->reason;
+                // $leave_address = $request->leave_address;
+                // $remarks = $request->remarks;
+                $reason = str_replace("'", " ", $request->reason);
+
+                $leave_address = str_replace("'", " ", $request->leave_address);
+                $remarks = str_replace("'", " ", $request->remarks);
+
+
+                $approver = $request->approver;
 
             //     $leave = new Leave;
             //     $leave->emp_mid = Auth::user()->emp_id;
@@ -499,7 +505,7 @@ class LeaveController extends Controller
                 return response()->json(['messege' => 'Leave application submitted successfully.', 'types' => 's']);
             }
             return response()->json(['messege' => 'Leave application submitted successfully.', 'types' => 's']);
-            
+
         } elseif ($request->leave_id > 0) { // update
             $type = $request->type;
 
@@ -643,10 +649,15 @@ class LeaveController extends Controller
                 $intervals = strtotime($to_date) - strtotime($from_date);
                 $leave_type = $request->leave_type;
                 $backup_person = $request->backup_person;
-                $reason = $request->reason;
 
-                $leave_address = $request->leave_address;
-                $remarks = $request->remarks;
+
+                $reason = str_replace("'", " ", $request->reason);
+                $leave_address = str_replace("'", " ", $request->leave_address);
+                $remarks = str_replace("'", " ", $request->remarks);
+                // $reason = $request->reason;
+                // $leave_address = $request->leave_address;
+                // $remarks = $request->remarks;
+
                 $approver = $request->approver;
 
                 $leave = Leave::find($request->leave_id);
@@ -695,7 +706,7 @@ class LeaveController extends Controller
             }
             return response()->json(['messege' => 'Leave application updated successfully.', 'types' => 's']);
 
-            
+
         }
 
     }
