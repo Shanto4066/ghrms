@@ -61,12 +61,12 @@ class LeaveController extends Controller
             if (Auth::user()->role_id != 1) {
                 $me = Auth::user();
                 $my_emp_id = $me->emp_id;
-                $data = DB::table('leaves')
-                    ->join('emps', 'leaves.emp_mid', '=', 'emps.id')
-                    ->join('leave_types', 'leaves.leave_type_id', '=', 'leave_types.id')
+                $data = DB::table('leaves as l')
+                    ->join('emps', 'l.emp_mid', '=', 'emps.id')
+                    ->join('leave_types', 'l.leave_type_id', '=', 'leave_types.id')
                     ->where('emps.id', $my_emp_id)
-                    ->where('leaves.created_by', $me->id)
-                    ->selectRaw('leaves.*, emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_last_leave_name(leaves.emp_mid) as last_leave_name,emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance')
+                    ->where('l.created_by', $me->id)
+                    ->selectRaw("l.*, emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(l.approver) as approver_name,emp_last_leave_name(l.emp_mid) as last_leave_name,emp_last_leave_total_days(l.emp_mid) as last_leave_total_days,emp_last_leave_from_date(l.emp_mid) as last_leave_from_date,emp_last_leave_to_date(l.emp_mid) as last_leave_to_date,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_available_balance(l.emp_mid,l.leave_type_id) as leave_available_balance")
                     ->orderBy('id', 'desc')
                     ->get();
                     // ,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance
