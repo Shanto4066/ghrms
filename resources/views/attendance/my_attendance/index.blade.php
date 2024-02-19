@@ -83,10 +83,7 @@
             font-weight: 500;
             overflow: hidden;
         }
-        .form-control:focus {
-            border-color: #34328F;
-            box-shadow: 0 0 0 0rem rgba(40, 167, 69, 0.25);
-        }
+
 
     </style>
 @endsection
