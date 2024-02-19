@@ -247,7 +247,16 @@
                 <header class="resume-header pt-4 pt-md-0">
                     <div class="row">
                         <div class="col-block col-md-auto resume-picture-holder text-center text-md-start">
-                            <img class="picture" src="{{ asset('/public/' . $emp->image_path) }}" alt="">
+                            @if ($emp->image_path)
+                                <img class="picture" src="{{ asset('/public/' . $emp->image_path) }}" alt="">
+                            @else
+                                @if ($emp->gender == 'MALE')
+                                    <img class="picture" src="{{ asset('resources/images/appimages/man.png') }}" alt="male">
+                                @elseif ($emp->gender == 'FEMALE')
+                                <img class="picture" src="{{ asset('resources/images/appimages/female.svg') }}" alt="female">
+
+                                @endif
+                            @endif
                         </div><!--//col-->
                         <div class="col">
                             <div class="row p-4 justify-content-center justify-content-md-between">
