@@ -1260,7 +1260,7 @@
                             var days_count = "'" + row.days_count + "'";
                             var to_date = "'" + row.to_date + "'";
                             var quarter_declaration = "'" + row.quarter_declaration + "'";
-                            var reason = "'" + row.reason + "'";
+                            var reason = "'"+row.reason+"'";
                             var address = "'" + row.leave_address + "'";
                             var remark = "'" + row.remarks + "'";
                             var full_name = "'" + row.full_name + "'";

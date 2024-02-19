@@ -15,6 +15,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\notification_mail;
 
 class LeaveApprovalController extends Controller
 {
@@ -182,26 +184,6 @@ class LeaveApprovalController extends Controller
                 }
             } else {
 
-                // foreach ($daterange as $date) {
-
-
-                //     $timestamp1 = strtotime($date->format("Y-m-d"));
-
-                //     $att_logs = AttStatusLog::where('att_date', $date->format("Y-m-d"))->where('emp_mid', $leave->emp_mid)->get();
-
-
-                //     if ($att_logs) {
-                //         foreach ($att_logs as $att_log) {
-                //             if ($att_log->status == 'Absent') {
-
-                //                 $att_log->status = 'Leave';
-                //                 // $att_log->save();
-                //             }
-                //         }
-                //     }
-
-                // }
-
                 $att_logs = AttStatusLog::whereBetween('att_date', [$from_date,$to_date])->where('emp_mid', $leave->emp_mid)->get();
 
 
@@ -218,6 +200,16 @@ class LeaveApprovalController extends Controller
 
         }
 
+        $leave_info = DB::table('leaves as l')
+        ->join('v_emp_info as v', 'l.emp_mid', '=', 'v.id')
+        ->where('l.id', $request->id)
+        ->selectRaw('v.full_name ,v.emp_code,v.desig_name,v.depart_name,v.company,l.from_date ,l.to_date ,f_leavetype(l.leave_type_id) leave_type,l.days_count,l.leave_address,l.reason,date(l.created_at) created,emp_name(approver) approver_name,f_user_email(approver) mail_to')->first();
+
+        try {
+            Mail::to($leave_info->mail_to)->send(new notification_mail($leave_info->full_name,$leave_info->emp_code,$leave_info->from_date,$leave_info->to_date,$leave_info->leave_type,$leave_info->days_count,$leave_info->leave_address,$leave_info->reason,$leave_info->desig_name,$leave_info->depart_name,$leave_info->company,$leave_info->created,$leave_info->approver_name));
+        } catch (\Exception $e) {
+            return response()->json(['messege' => 'Successfully Saved.', 'types' => 's']);
+        }
         return response()->json(['messege' => 'Successfully Saved.', 'types' => 's']);
 
     }

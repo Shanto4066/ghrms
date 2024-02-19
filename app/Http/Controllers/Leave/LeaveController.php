@@ -61,12 +61,12 @@ class LeaveController extends Controller
             if (Auth::user()->role_id != 1) {
                 $me = Auth::user();
                 $my_emp_id = $me->emp_id;
-                $data = DB::table('leaves')
-                    ->join('emps', 'leaves.emp_mid', '=', 'emps.id')
-                    ->join('leave_types', 'leaves.leave_type_id', '=', 'leave_types.id')
+                $data = DB::table('leaves as l')
+                    ->join('emps', 'l.emp_mid', '=', 'emps.id')
+                    ->join('leave_types', 'l.leave_type_id', '=', 'leave_types.id')
                     ->where('emps.id', $my_emp_id)
-                    ->where('leaves.created_by', $me->id)
-                    ->selectRaw('leaves.*, emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_last_leave_name(leaves.emp_mid) as last_leave_name,emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance')
+                    ->where('l.created_by', $me->id)
+                    ->selectRaw("l.*, emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(l.approver) as approver_name,emp_last_leave_name(l.emp_mid) as last_leave_name,emp_last_leave_total_days(l.emp_mid) as last_leave_total_days,emp_last_leave_from_date(l.emp_mid) as last_leave_from_date,emp_last_leave_to_date(l.emp_mid) as last_leave_to_date,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_available_balance(l.emp_mid,l.leave_type_id) as leave_available_balance")
                     ->orderBy('id', 'desc')
                     ->get();
                     // ,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance
@@ -368,99 +368,23 @@ class LeaveController extends Controller
         if ($request->leave_id == 0) {
 
             $type = $request->type;
-            // if ($type == 1) { // single date leave
-            //     $from_date = $request->from_date;
-            //     $to_date = $request->from_date;
 
-            //     $leave_type = $request->leave_type;
-            //     $reason = $request->reason;
-            //     $backup_person = $request->backup_person;
+            $from_date = $request->from_date;
+            $to_date = $request->to_date;
 
-            //     $leave_address = $request->leave_address;
-            //     $remarks = $request->remarks;
-            //     $approver = $request->approver;
+            $intervals = strtotime($to_date) - strtotime($from_date);
+            $leave_type = $request->leave_type;
+            $backup_person = $request->backup_person;
 
-            //     $leave = new Leave;
-            //     $leave->emp_mid = Auth::user()->emp_id;
-            //     $leave->type = $type;
-            //     $leave->leave_type_id = $leave_type;
-            //     $leave->from_date = $from_date;
-            //     $leave->to_date = $to_date;
-            //     $leave->days_count = $request->total_number_of_days;
-            //     $leave->reason = $reason;
-            //     $leave->leave_address = $leave_address;
-            //     $leave->remarks = $remarks;
-            //     $leave->status = 1;
-            //     $leave->backup_person = $backup_person;
-            //     $leave->is_backup_person_accepted = 'No';
-            //     $leave->approver = $approver;
+            // $reason = $request->reason;
+            // $leave_address = $request->leave_address;
+            // $remarks = $request->remarks;
+            $reason = str_replace("'", " ", $request->reason);
 
-            // } elseif ($type == 2) { // multiple date leave
+            $leave_address = str_replace("'", " ", $request->leave_address);
+            $remarks = str_replace("'", " ", $request->remarks);
 
-                $from_date = $request->from_date;
-                $to_date = $request->to_date;
-
-
-
-                $intervals = strtotime($to_date) - strtotime($from_date);
-                $leave_type = $request->leave_type;
-                $backup_person = $request->backup_person;
-
-                // $reason = $request->reason;
-                // $leave_address = $request->leave_address;
-                // $remarks = $request->remarks;
-                $reason = str_replace("'", " ", $request->reason);
-
-                $leave_address = str_replace("'", " ", $request->leave_address);
-                $remarks = str_replace("'", " ", $request->remarks);
-
-
-                $approver = $request->approver;
-
-            //     $leave = new Leave;
-            //     $leave->emp_mid = Auth::user()->emp_id;
-            //     $leave->type = $type;
-            //     $leave->leave_type_id = $leave_type;
-            //     $leave->from_date = $from_date;
-            //     $leave->to_date = $to_date;
-            //     $leave->days_count = $request->total_number_of_days;
-            //     $leave->reason = $reason;
-            //     $leave->leave_address = $leave_address;
-            //     $leave->remarks = $remarks;
-            //     $leave->status = 1;
-            //     $leave->backup_person = $backup_person;
-            //     $leave->is_backup_person_accepted = 'No';
-            //     $leave->approver = $approver;
-
-            // } elseif ($type == 3) { // half day leave
-
-            //     $reason = $request->reason;
-            //     $leave_type = $request->leave_type;
-
-            //     $from_date = $request->from_date;
-            //     $to_date = $request->from_date;
-
-            //     $leave_address = $request->leave_address;
-            //     $remarks = $request->remarks;
-            //     $approver = $request->approver;
-
-            //     $leave = new Leave;
-            //     $leave->emp_mid = Auth::user()->emp_id;
-            //     $leave->type = $type;
-            //     $leave->leave_type_id = $leave_type;
-            //     $leave->from_date = $from_date;
-            //     $leave->to_date = $to_date;
-            //     $leave->days_count = $request->total_number_of_days;
-            //     $leave->reason = $reason;
-            //     $leave->leave_address = $leave_address;
-            //     $leave->remarks = $remarks;
-            //     $leave->status = 1;
-            //     $leave->quarter_declaration = $request->leave_hour;
-
-            //     $leave->is_backup_person_accepted = 'No';
-            //     $leave->approver = $approver;
-
-            // }
+            $approver = $request->approver;
 
             $from_date = $request->from_date;
             $to_date = $request->to_date;
@@ -497,7 +421,10 @@ class LeaveController extends Controller
             $leave_info = DB::table('leaves as l')
             ->join('v_emp_info as v', 'l.emp_mid', '=', 'v.id')
             ->where('l.id', $leave->id)
-            ->selectRaw('v.full_name ,v.emp_code,v.desig_name,v.depart_name,v.company,l.from_date ,l.to_date ,f_leavetype(l.leave_type_id) leave_type,l.days_count,l.leave_address,l.reason,date(l.created_at) created,emp_name(approver) approver_name,f_user_email(approver) mail_to')->first();
+            ->selectRaw('v.full_name ,v.emp_code,v.desig_name,v.depart_name,v.company,l.from_date ,l.to_date ,f_leavetype(l.leave_type_id) leave_type,
+            l.days_count,l.leave_address,l.reason,date(l.created_at) created,
+            if (l.leave_type_id=1,emp_name(backup_person),emp_name(approver)) approver_name,
+            if(l.leave_type_id=1,f_user_email(backup_person),f_user_email(approver)) mail_to')->first();
 
             try {
                 Mail::to($leave_info->mail_to)->send(new notification_mail($leave_info->full_name,$leave_info->emp_code,$leave_info->from_date,$leave_info->to_date,$leave_info->leave_type,$leave_info->days_count,$leave_info->leave_address,$leave_info->reason,$leave_info->desig_name,$leave_info->depart_name,$leave_info->company,$leave_info->created,$leave_info->approver_name));
@@ -509,195 +436,61 @@ class LeaveController extends Controller
         } elseif ($request->leave_id > 0) { // update
             $type = $request->type;
 
-            // if ($type == 1) { // single date leave
-            //     $from_date = $request->from_date;
-            //     $to_date = $request->from_date;
+            $from_date = $request->from_date;
+            $to_date = $request->to_date;
 
-            //     $leave_type = $request->leave_type;
-            //     $reason = $request->reason;
-            //     $backup_person = $request->backup_person;
-
-            //     $leave_address = $request->leave_address;
-            //     $remarks = $request->remarks;
-            //     $approver = $request->approver;
-
-            //     $leave = Leave::find($request->leave_id);
-            //     $leave->emp_mid = Auth::user()->emp_id;
-            //     $leave->type = $type;
-            //     $leave->leave_type_id = $leave_type;
-            //     $leave->from_date = $from_date;
-            //     $leave->to_date = $to_date;
-            //     $leave->days_count = 1;
-            //     $leave->reason = $reason;
-            //     $leave->leave_address = $leave_address;
-            //     $leave->remarks = $remarks;
-            //     // $leave->status = 1;
-            //     $leave->backup_person = $backup_person;
-            //     $leave->is_backup_person_accepted = 'No';
-            //     $leave->approver = $approver;
-
-            //     if ($leave->status == 2) {
-            //         $leave->status = 8;
-
-            //         $leaveApprv = new LeaveApproval;
-            //         $leaveApprv->leave_id = $leave->id;
-            //         $leaveApprv->approver_id = request()->user()->emp_id;
-            //         $leaveApprv->status = 8;
-            //         $leaveApprv->note = 'Application Revised';
-            //         $leaveApprv->created_by = request()->user()->id;
-            //         $leaveApprv->save();
-            //     }else{
-
-            //         $leave->status = 1;
-            //     }
-
-            // } elseif ($type == 2) { // multiple date leave
-            //     $from_date = $request->from_date;
-            //     $to_date = $request->to_date;
-
-            //     $intervals = strtotime($to_date) - strtotime($from_date);
-            //     $leave_type = $request->leave_type;
-            //     $backup_person = $request->backup_person;
-            //     $reason = $request->reason;
-
-            //     $leave_address = $request->leave_address;
-            //     $remarks = $request->remarks;
-            //     $approver = $request->approver;
-
-            //     $leave = Leave::find($request->leave_id);
-
-            //     $leave->emp_mid = Auth::user()->emp_id;
-            //     $leave->type = $type;
-            //     $leave->leave_type_id = $leave_type;
-            //     $leave->from_date = $from_date;
-            //     $leave->to_date = $to_date;
-            //     $leave->days_count = floor($intervals / (60 * 60 * 24)) + 1;
-            //     $leave->reason = $reason;
-            //     $leave->leave_address = $leave_address;
-            //     $leave->remarks = $remarks;
-            //     $leave->backup_person = $backup_person;
-            //     $leave->is_backup_person_accepted = 'No';
-            //     $leave->approver = $approver;
-            //     if ($leave->status == '2') {
-
-            //         $leave->status = 8;
-
-            //         $leaveApprv = new LeaveApproval;
-            //         $leaveApprv->leave_id = $leave->id;
-            //         $leaveApprv->approver_id = request()->user()->emp_id;
-            //         $leaveApprv->status = 8;
-            //         $leaveApprv->note = 'Application Revised';
-            //         $leaveApprv->created_by = request()->user()->id;
-            //         $leaveApprv->save();
-            //     }
-            //     else{
-
-            //         $leave->status = 1;
-            //     }
+            $intervals = strtotime($to_date) - strtotime($from_date);
+            $leave_type = $request->leave_type;
+            $backup_person = $request->backup_person;
 
 
-
-            // } elseif ($type == 3) { // half day leave
-            //     // dd($request->leave_hour);
-            //     $reason = $request->reason;
-            //     $leave_type = $request->leave_type;
-
-            //     $from_date = $request->from_date;
-            //     $to_date = $request->from_date;
-
-            //     $leave_address = $request->leave_address;
-            //     $remarks = $request->remarks;
-            //     $approver = $request->approver;
-
-            //     $leave = Leave::find($request->leave_id);
-            //     $leave->emp_mid = Auth::user()->emp_id;
-            //     $leave->type = $type;
-            //     $leave->leave_type_id = $leave_type;
-            //     $leave->from_date = $from_date;
-            //     $leave->to_date = $to_date;
-            //     $leave->days_count = 0.5;
-            //     $leave->reason = $reason;
-            //     $leave->leave_address = $leave_address;
-            //     $leave->remarks = $remarks;
-            //     $leave->quarter_declaration = $request->leave_hour;
-
-            //     $leave->is_backup_person_accepted = 'No';
-            //     $leave->approver = $approver;
-
-            //     if ($leave->status == 2) {
-            //         $leave->status = 8;
-
-            //         $leaveApprv = new LeaveApproval;
-            //         $leaveApprv->leave_id = $leave->id;
-            //         $leaveApprv->approver_id = request()->user()->emp_id;
-            //         $leaveApprv->status = 8;
-            //         $leaveApprv->note = 'Application Revised';
-            //         $leaveApprv->created_by = request()->user()->id;
-            //         $leaveApprv->save();
-            //     }
-            //     else{
-
-            //         $leave->status = 1;
-            //     }
+            $reason = str_replace("'", " ", $request->reason);
+            $leave_address = str_replace("'", " ", $request->leave_address);
+            $remarks = str_replace("'", " ", $request->remarks);
 
 
-            // }
+            $approver = $request->approver;
 
-                $from_date = $request->from_date;
-                $to_date = $request->to_date;
+            $leave = Leave::find($request->leave_id);
 
-                $intervals = strtotime($to_date) - strtotime($from_date);
-                $leave_type = $request->leave_type;
-                $backup_person = $request->backup_person;
+            $leave->emp_mid = Auth::user()->emp_id;
+            $leave->type = $type;
+            $leave->leave_type_id = $leave_type;
+            $leave->from_date = $from_date;
+            $leave->to_date = $to_date;
+            $leave->days_count = floor($intervals / (60 * 60 * 24)) + 1;
+            $leave->reason = $reason;
+            $leave->leave_address = $leave_address;
+            $leave->remarks = $remarks;
+            $leave->backup_person = $backup_person;
+            $leave->is_backup_person_accepted = 'No';
+            $leave->approver = $approver;
+            if ($leave->status == '2') {
 
+                $leave->status = 8;
 
-                $reason = str_replace("'", " ", $request->reason);
-                $leave_address = str_replace("'", " ", $request->leave_address);
-                $remarks = str_replace("'", " ", $request->remarks);
-                // $reason = $request->reason;
-                // $leave_address = $request->leave_address;
-                // $remarks = $request->remarks;
+                $leaveApprv = new LeaveApproval;
+                $leaveApprv->leave_id = $leave->id;
+                $leaveApprv->approver_id = request()->user()->emp_id;
+                $leaveApprv->status = 8;
+                $leaveApprv->note = 'Application Revised';
+                $leaveApprv->created_by = request()->user()->id;
+                $leaveApprv->save();
+            }
+            else{
 
-                $approver = $request->approver;
-
-                $leave = Leave::find($request->leave_id);
-
-                $leave->emp_mid = Auth::user()->emp_id;
-                $leave->type = $type;
-                $leave->leave_type_id = $leave_type;
-                $leave->from_date = $from_date;
-                $leave->to_date = $to_date;
-                $leave->days_count = floor($intervals / (60 * 60 * 24)) + 1;
-                $leave->reason = $reason;
-                $leave->leave_address = $leave_address;
-                $leave->remarks = $remarks;
-                $leave->backup_person = $backup_person;
-                $leave->is_backup_person_accepted = 'No';
-                $leave->approver = $approver;
-                if ($leave->status == '2') {
-
-                    $leave->status = 8;
-
-                    $leaveApprv = new LeaveApproval;
-                    $leaveApprv->leave_id = $leave->id;
-                    $leaveApprv->approver_id = request()->user()->emp_id;
-                    $leaveApprv->status = 8;
-                    $leaveApprv->note = 'Application Revised';
-                    $leaveApprv->created_by = request()->user()->id;
-                    $leaveApprv->save();
-                }
-                else{
-
-                    $leave->status = 1;
-                }
+                $leave->status = 1;
+            }
             $leave->updated_by = Auth::user()->id;
-
             $leave->save();
 
             $leave_info = DB::table('leaves as l')
             ->join('v_emp_info as v', 'l.emp_mid', '=', 'v.id')
             ->where('l.id', $leave->id)
-            ->selectRaw('v.full_name ,v.emp_code,v.desig_name,v.depart_name,v.company,l.from_date ,l.to_date ,f_leavetype(l.leave_type_id) leave_type,l.days_count,l.leave_address,l.reason,date(l.created_at) created,emp_name(approver) approver_name,f_user_email(approver) mail_to')->first();
+            ->selectRaw('v.full_name ,v.emp_code,v.desig_name,v.depart_name,v.company,l.from_date ,l.to_date ,f_leavetype(l.leave_type_id) leave_type,
+            l.days_count,l.leave_address,l.reason,date(l.created_at) created,
+            if (l.leave_type_id=1,emp_name(backup_person),emp_name(approver)) approver_name,
+            if(l.leave_type_id=1,f_user_email(backup_person),f_user_email(approver)) mail_to')->first();
 
             try {
                 Mail::to($leave_info->mail_to)->send(new notification_mail($leave_info->full_name,$leave_info->emp_code,$leave_info->from_date,$leave_info->to_date,$leave_info->leave_type,$leave_info->days_count,$leave_info->leave_address,$leave_info->reason,$leave_info->desig_name,$leave_info->depart_name,$leave_info->company,$leave_info->created,$leave_info->approver_name));
