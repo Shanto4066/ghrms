@@ -28,7 +28,10 @@
         }
 
         .resume-header .picture {
-            width: 220px;
+            /* width: 220px; */
+            width: 200px;
+            margin: 35px;
+            border: 5px solid #8b8383;
         }
 
         .resume-header .name {
@@ -493,7 +496,8 @@
                                                 <div class="row mt-2">
                                                     <div class="col-md-4 col-sm-4 col-lg-4">
                                                         <h4 class="resume-lang-name font-weight-bold">
-                                                            <span style="font-weight: 500;">Passport Expiry Date: {{ $emp->passport_expiry  ?? 'N/A' }}</span>
+                                                            <span style="font-weight: 500;">Passport Expiry Date:
+                                                                {{ $emp->passport_expiry ?? 'N/A' }}</span>
 
                                                         </h4>
                                                     </div>
@@ -503,14 +507,16 @@
                                                 <div class="row mt-2">
                                                     <div class="col-md-6 col-sm-6 col-lg-6">
                                                         <h4 class="resume-lang-name font-weight-bold">
-                                                            <span style="font-weight: 500;">Present Address: {{ $emp->present_address  ?? 'N/A' }}</span>
+                                                            <span style="font-weight: 500;">Present Address:
+                                                                {{ $emp->present_address ?? 'N/A' }}</span>
 
                                                         </h4>
                                                     </div>
 
                                                     <div class="col-md-6 col-sm-6 col-lg-6">
                                                         <h4 class="resume-lang-name font-weight-bold">
-                                                            <span style="font-weight: 500;">Permanent Address: {{ $emp->permanent_address  ?? 'N/A' }}</span>
+                                                            <span style="font-weight: 500;">Permanent Address:
+                                                                {{ $emp->permanent_address ?? 'N/A' }}</span>
 
                                                         </h4>
                                                     </div>
@@ -530,26 +536,26 @@
                                                         <h4 class="resume-lang-name font-weight-bold">
                                                             <span style="font-weight: 500;">Employee Type:
 
-                                                                @if ($emp->emp_type ==1)
-                                                                Probationary
+                                                                @if ($emp->emp_type == 1)
+                                                                    Probationary
                                                                 @elseif ($emp->emp_type == 2)
-                                                                Contractual
+                                                                    Contractual
                                                                 @elseif ($emp->emp_type == 3)
-                                                                Temporary
+                                                                    Temporary
                                                                 @elseif ($emp->emp_type == 4)
-                                                                Trainee
+                                                                    Trainee
                                                                 @elseif ($emp->emp_type == 5)
-                                                                Part-Time
+                                                                    Part-Time
                                                                 @elseif ($emp->emp_type == 6)
-                                                                Freelancer
+                                                                    Freelancer
                                                                 @elseif ($emp->emp_type == 7)
-                                                                Seasonal
+                                                                    Seasonal
                                                                 @elseif ($emp->emp_type == 8)
-                                                                Permanent
+                                                                    Permanent
                                                                 @elseif ($emp->emp_type == 9)
-                                                                Suspended
+                                                                    Suspended
                                                                 @elseif ($emp->emp_type == 10)
-                                                                Terminated
+                                                                    Terminated
                                                                 @endif
                                                             </span>
 
@@ -583,15 +589,15 @@
                                                     <div class="col-md-4 col-sm-4 col-lg-4">
                                                         <h4 class="resume-lang-name font-weight-bold">
                                                             <span style="font-weight: 500;">Confirmation Date:
-                                                                {{ date_format(new DateTime($emp->confirmation_date), 'd-M-Y')}}</span>
+                                                                {{ date_format(new DateTime($emp->confirmation_date), 'd-M-Y') }}</span>
 
                                                         </h4>
                                                     </div>
                                                     <div class="col-md-4 col-sm-4 col-lg-4">
                                                         <h4 class="resume-lang-name font-weight-bold">
                                                             <span style="font-weight: 500;">Gross Salary:
-                                                               <i class="fa fa-bangladeshi-taka-sign"></i>
-                                                                {{ $emp->gross_salary}}</span>
+                                                                <i class="fa fa-bangladeshi-taka-sign"></i>
+                                                                {{ $emp->gross_salary }}</span>
 
                                                         </h4>
                                                     </div>
@@ -602,7 +608,7 @@
                                                         <h4 class="resume-lang-name font-weight-bold">
                                                             <span style="font-weight: 500;">Line Manager:
 
-                                                                {{ $emp->lineManager->full_name ?? ''}}</span>
+                                                                {{ $emp->lineManager->full_name ?? '' }}</span>
 
                                                         </h4>
                                                     </div>
@@ -611,7 +617,7 @@
                                                         <h4 class="resume-lang-name font-weight-bold">
                                                             <span style="font-weight: 500;">HoBU:
 
-                                                                {{ $emp->hobuDetail->full_name ?? ''}}</span>
+                                                                {{ $emp->hobuDetail->full_name ?? '' }}</span>
 
                                                         </h4>
                                                     </div>
