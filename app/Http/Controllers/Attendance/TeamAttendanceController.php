@@ -154,7 +154,7 @@ class TeamAttendanceController extends Controller
 
             $data = DB::table('t_att_status_log as al')
                 ->join('v_emp_info as vei', 'vei.id', 'al.emp_mid')
-                ->selectRaw('al.id as idds,al.att_date,al.intime,outtime,working_hour,status,full_name,desig_name,depart_name')->whereBetween('al.att_date', [$from_date, $to_date])
+                ->selectRaw('al.id as idds,al.att_date,al.intime,outtime,working_hour,status,full_name,desig_name,depart_name,al.late_reason')->whereBetween('al.att_date', [$from_date, $to_date])
                 ->orderBy('att_date', 'desc');
                 if ($request->status) {
                     $data->where('al.status', $request->status)->get();
