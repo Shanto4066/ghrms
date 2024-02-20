@@ -3,7 +3,7 @@
 @section('subhead')
     <title>My Attendance</title>
     <style>
-        .green_badge{
+        .green_badge {
             background-color: #4caf4f55;
             color: #4CAF50;
             text-align: center;
@@ -13,7 +13,8 @@
             width: 80px;
             overflow: hidden;
         }
-        .red_badge{
+
+        .red_badge {
             background-color: #ff416d59;
             color: #FF416C;
             text-align: center;
@@ -23,7 +24,8 @@
             font-weight: 500;
             overflow: hidden;
         }
-        .purple_badge{
+
+        .purple_badge {
             background-color: #87358a60;
             color: #87358A;
             text-align: center;
@@ -33,7 +35,8 @@
             font-weight: 500;
             overflow: hidden;
         }
-        .pink_badge{
+
+        .pink_badge {
             background-color: #e454905d;
             color: #E45490;
             text-align: center;
@@ -43,7 +46,8 @@
             font-weight: 500;
             overflow: hidden;
         }
-        .blue_badge{
+
+        .blue_badge {
             background-color: #408eca61;
             color: #408FCA;
             text-align: center;
@@ -53,7 +57,8 @@
             font-weight: 800;
             overflow: hidden;
         }
-        .yell_badge{
+
+        .yell_badge {
             background-color: #ffe10079;
             color: #928106;
             text-align: center;
@@ -63,7 +68,8 @@
             font-weight: 500;
             overflow: hidden;
         }
-        .fe_badge{
+
+        .fe_badge {
             background-color: #26787163;
             color: #267871;
             text-align: center;
@@ -73,7 +79,8 @@
             font-weight: 500;
             overflow: hidden;
         }
-        .bb_badge{
+
+        .bb_badge {
             background-color: #00c8ff6a;
             color: #067d9e;
             text-align: center;
@@ -83,11 +90,11 @@
             font-weight: 500;
             overflow: hidden;
         }
+
         .form-control:focus {
             border-color: #34328F;
             box-shadow: 0 0 0 0rem rgba(40, 167, 69, 0.25);
         }
-
     </style>
 @endsection
 
@@ -99,123 +106,135 @@
 
     <div class="box p-5">
         <div class="card mb-2">
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-5">
-                        <div class="card">
-                            <div class="card-body" style="min-height: 200px;">
-                                <form id="attendance-search">
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <div class="form-label-group in-border mt-3">
-                                                <input form="attendance-search" value="" type="text"
-                                                    id="date_form1" class="form-control daterangea-picker-multi-date"
-                                                    placeholder="Date" name="date" autocomplete="off">
-                                                <label for="date">Date</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <div class="form-label-group in-border mt-3">
-                                                <select class="form-control select2 att_status" style="height: 36px;"
-                                                    id="status" name="status" form="attendance-search">
-                                                    <option value="">Choose...</option>
-                                                    <option value="Present">Present</option>
-                                                    <option value="Absent">Absent</option>
-                                                    <option value="Late">Late</option>
-                                                    <option value="Late Absent">Late Absent</option>
-                                                    <option value="Late Approved">Late Approved</option>
-                                                    <option value="Leave">Leave</option>
-                                                    <option value="Weekend">Weekend</option>
-                                                    <option value="Holiday">Holiday</option>
-                                                </select>
-                                                <label for="status">Status</label>
-                                            </div>
+            <div class="card-body m-1 p-0">
+
+                <div class="row m-1 p-0">
+                    <div class="col-md-4 m-0 p-0">
+                        <div class="card-body" style="min-height: 200px;">
+                            <form id="attendance-search">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-label-group in-border mt-3">
+                                            <input form="attendance-search" value="" type="text" id="date_form1"
+                                                class="form-control daterangea-picker-multi-date" placeholder="Date"
+                                                name="date" autocomplete="off">
+                                            <label for="date">Date</label>
                                         </div>
                                     </div>
-                                </form>
-                            </div>
+                                    <div class="col-md-12">
+                                        <div class="form-label-group in-border mt-3">
+                                            <select class="form-control select2 att_status" style="height: 36px;"
+                                                id="status" name="status" form="attendance-search">
+                                                <option value="">Choose...</option>
+                                                <option value="Present">Present</option>
+                                                <option value="Absent">Absent</option>
+                                                <option value="Late">Late</option>
+                                                <option value="Late Absent">Late Absent</option>
+                                                <option value="Late Approved">Late Approved</option>
+                                                <option value="Leave">Leave</option>
+                                                <option value="Weekend">Weekend</option>
+                                                <option value="Holiday">Holiday</option>
+                                            </select>
+                                            <label for="status">Status</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
                     </div>
 
-                    <div class="col-md-7">
+                    <div class="col-md-8 m-0 p-0">
                         <div class="card">
                             <span class="title-of-represent card-header text-center"> </span>
                             <div class="card-body">
 
-                                <div class="row">
+                                <div class="row justify-content-center align-items-center">
 
-                                        <div class="row m-1">
-
-                                            <div class="col-md-3 hvr-grow" id="pres">
-                                                <div class="counter green">
-                                                    <span class="total-present counter-value">0</span>
-                                                    <h3>Present</h3>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-3 hvr-grow" id="abse">
-                                                <div class="counter red">
-                                                    <span class="total-absent counter-value">0</span>
-                                                    <h3>Absent</h3>
-                                                </div>
-                                            </div>
-
-
-                                            <div class="col-md-3 hvr-grow" id="lates">
-                                                <div class="counter purple">
-                                                    <span class="total-late counter-value">0</span>
-                                                    <h3>Late</h3>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-3 hvr-grow" id="late_app">
-                                                <div class="counter pink">
-                                                    <span class="total-late-applied counter-value">0</span>
-                                                    <h3>Late Applied</h3>
-                                                </div>
-                                            </div>
-
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="totalctns">
+                                        <div class="counter others">
+                                            <span class="total-ctns counter-value">0</span>
+                                            <h3>Total</h3>
                                         </div>
+                                    </div>
 
-                                        <div class="row m-1">
-                                            <div class="col-md-3 hvr-grow">
-
-                                                <div class="counter blue" id="late_appr">
-                                                    <span class="total-late-approved counter-value">0</span>
-                                                    <h3>Late Approved</h3>
-                                                </div>
-
-                                            </div>
-
-
-                                            <div class="col-md-3 hvr-grow">
-
-                                                <div class="counter gray">
-                                                    <span class="total-late-reject counter-value">0</span>
-                                                    <h3>Late Rejected</h3>
-                                                </div>
-
-                                            </div>
-
-                                            <div class="col-md-3 hvr-grow" id="leav">
-
-                                                <div class="counter yellow">
-                                                    <span class="total-leave counter-value">0</span>
-                                                    <h3>Leave</h3>
-                                                </div>
-
-                                            </div>
-
-                                            <div class="col-md-3 hvr-grow" id="offdays">
-
-                                                <div class="counter ba">
-                                                    <span class="total-late-absent counter-value">0</span>
-                                                    <h3 >off Days</h3>
-                                                </div>
-
-                                            </div>
-
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="pres">
+                                        <div class="counter green">
+                                            <span class="total-present counter-value">0</span>
+                                            <h3>Present</h3>
                                         </div>
+                                    </div>
+
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="abse">
+                                        <div class="counter red">
+                                            <span class="total-absent counter-value">0</span>
+                                            <h3>Absent</h3>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="lates">
+                                        <div class="counter purple">
+                                            <span class="total-late counter-value">0</span>
+                                            <h3>Late</h3>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="late_app">
+                                        <div class="counter gray">
+                                            <span class="total-late-applied counter-value">0</span>
+                                            <h3>Late Applied</h3>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow">
+                                        <div class="counter blue" id="late_appr">
+                                            <span class="total-late-approved counter-value">0</span>
+                                            <h3>Late Approved</h3>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="LR">
+                                        <div class="counter pink">
+                                            <span class="total-late-reject counter-value">0</span>
+                                            <h3>Late Rejected</h3>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="leav">
+                                        <div class="counter yellow">
+                                            <span class="total-leave counter-value">0</span>
+                                            <h3>Leave</h3>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="in_lieu">
+                                        <div class="counter inl">
+                                            <span class="total-in-lieu counter-value">0</span>
+                                            <h3>In Lieu</h3>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="duty_travel">
+                                        <div class="counter dt">
+                                            <span class="total-dt counter-value">0</span>
+                                            <h3>Duty Travel</h3>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="tRoster">
+                                        <div class="counter rs">
+                                            <span class="total-rs counter-value">0</span>
+                                            <h3>Roster</h3>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="offdays">
+                                        <div class="counter ba">
+                                            <span class="total-late-absent counter-value">0</span>
+                                            <h3>off Days</h3>
+                                        </div>
+                                    </div>
 
                                 </div>
 
@@ -223,9 +242,11 @@
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
-        <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable" width="100%">
+        <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable"
+            width="100%">
             <thead>
                 <tr class="intro-y-">
                     <th>SL#</th>
@@ -678,7 +699,8 @@
                 <div class="modal-header w3-indigo">
                     <i data-feather="plus-square" class="w-5 h-5 me-2"></i>
                     <h2 class="fw-medium fs-base me-auto">Late Application Log</h2>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
                 </div>
                 <!-- END: Modal Header -->
                 <!-- BEGIN: Modal Body -->
@@ -775,7 +797,6 @@
             ed = moment().format("DD-MMM-YY");
             // $('#date_form1').val(sd + ' - ' + ed);
 
-
             attendance_flter(sd, ed, status);
         });
 
@@ -811,7 +832,6 @@
             }
         );
 
-
         $('.att_status').on('change', function(e) {
             status = $(this).val();
             var from_d = moment(sd).format('YYYY-MM-DD');
@@ -838,13 +858,15 @@
                 }],
                 lengthMenu: [10, 20, 30, 50, 100, 200, 500],
                 bDestroy: true,
-
                 initComplete: function(settings, json) {
                     // moment(testDate).format('MM/DD/YYYY');
 
-                    $('.title-of-represent').html('<b>Attendance from '+moment(from_date).format('DD-MMM-YYYY')+' To ' +moment(to_date).format('DD-MMM-YYYY')+'</b>');
+                    $('.title-of-represent').html('<b>Attendance from ' + moment(from_date).format(
+                        'DD-MMM-YYYY') + ' To ' + moment(to_date).format('DD-MMM-YYYY') + '</b>');
 
                     var table = $('#EntryTable').DataTable();
+
+                    var ttlrow = table.data().count();
 
                     var cPresent = table.rows(function(idx, data, node) {
                         return data.status == 'Present';
@@ -875,8 +897,21 @@
                     var cReject = table.rows(function(idx, data, node) {
                         return data.status == 'Reject';
                     }).count();
+
                     var cLeave = table.rows(function(idx, data, node) {
                         return data.status == 'Leave';
+                    }).count();
+
+                    var inliue = table.rows(function(idx, data, node) {
+                        return data.status == 'In Lieu';
+                    }).count();
+
+                    var dutytravel = table.rows(function(idx, data, node) {
+                        return data.status == 'Duty Travel';
+                    }).count();
+
+                    var rst = table.rows(function(idx, data, node) {
+                        return data.status == 'Roster';
                     }).count();
 
                     var total_offday = cweekend + cHoliday;
@@ -889,6 +924,10 @@
                     $('.total-late-absent').html(total_offday);
                     $('.total-late-reject').html(cReject);
                     $('.total-leave').html(cLeave);
+                    $('.total-in-lieu').html(inliue);
+                    $('.total-dt').html(dutytravel);
+                    $('.total-rs').html(rst);
+                    $('.total-ctns').html(ttlrow);
 
                     $('.counter-value').each(function() {
                         $(this).prop('Counter', 0).animate({
@@ -982,7 +1021,7 @@
                         }
                     },
                     {
-                        className:'text-center',
+                        className: 'text-center',
                         render: function(data, type, row) {
                             var status = row.status;
                             var html = '';
@@ -1081,7 +1120,7 @@
 
                                 html +=
                                     '<button data-toggle="tooltip" title="Late Apply" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="late_apply_modal(' +
-                                    idd + ',' + late_date + ',' + intimer +','+late_time_cal+ ');">';
+                                    idd + ',' + late_date + ',' + intimer + ',' + late_time_cal + ');">';
                                 html += '<i class="fa fa-list-check" ></i></button>';
                             }
                             // else if (row.status == 'Absent') {
@@ -1186,7 +1225,7 @@
 
 
         //late application
-        function late_apply_modal(id, late_date, in_time,late_time_cal) {
+        function late_apply_modal(id, late_date, in_time, late_time_cal) {
             $('#late_application_modal').modal('show');
             const date_time = moment(late_date).format("DD-MMM-YYYY");
             const late_day = moment(late_date).format("ddd");
@@ -1626,32 +1665,53 @@
         }
 
         $('#pres').on('click', function() {
-            aTable.columns(6).search('Present',  true, false).draw();
+            aTable.columns(6).search('Present', true, false).draw();
         });
 
         $('#abse').on('click', function() {
-            aTable.columns(6).search('Absent',  true, false).draw();
+            aTable.columns(6).search('Absent', true, false).draw();
         });
 
         $('#lates').on('click', function() {
-            var searchTerm = '^'+'Late';
-            aTable.columns(6).search(searchTerm,  true, false).draw();
+            var searchTerm = '^'+'Late'+' $';
+            aTable.columns(6).search(searchTerm, true, false).draw();
         });
 
         $('#late_app').on('click', function() {
-            aTable.columns(6).search('Late Applied',  true, false).draw();
+            aTable.columns(6).search('Late Applied', true, false).draw();
         });
 
         $('#late_appr').on('click', function() {
-            aTable.columns(6).search('Late Approved',  true, false).draw();
+            aTable.columns(6).search('Late Approved', true, false).draw();
+        });
+
+        $('#LR').on('click', function() {
+            aTable.columns(6).search('Reject', true, false).draw();
         });
 
         $('#leav').on('click', function() {
-            aTable.columns(6).search('Leave',  true, false).draw();
+            aTable.columns(6).search('Leave', true, false).draw();
+        });
+
+        $('#in_lieu').on('click', function() {
+            aTable.columns(6).search('In Lieu', true, false).draw();
+        });
+
+        $('#duty_travel').on('click', function() {
+            aTable.columns(6).search('Duty Travel', true, false).draw();
+        });
+
+        $('#tRoster').on('click', function() {
+            aTable.columns(6).search('Roster', true, false).draw();
+        });
+
+        $('#totalctns').on('click', function() {
+            aTable.search('');
+            aTable.columns().search('').draw();
         });
 
         $('#offdays').on('click', function() {
-            aTable.columns(6).search("Weekend|Holiday",  true, false).draw();
+            aTable.columns(6).search("Weekend|Holiday", true, false).draw();
         });
     </script>
 @endsection
