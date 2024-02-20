@@ -14,6 +14,7 @@ use App\Models\emp\emp_education;
 use App\Models\emp\emp_training;
 use App\Models\designations;
 use App\Models\departments;
+use App\Models\Branch\Branch;
 use App\Models\User;
 use App\Models\add_shifts\add_shifts;
 
@@ -92,5 +93,10 @@ class Emp extends Model
     public function edu_languages()
     {
         return $this->hasMany(emp_language::class,'emp_mid','id');
+    }
+
+    public function officeLocation()
+    {
+        return $this->belongsTo(Branch::class,'office_location','id');
     }
 }

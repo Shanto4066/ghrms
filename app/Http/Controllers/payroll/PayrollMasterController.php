@@ -32,7 +32,9 @@ class PayrollMasterController extends Controller
         $grades = EmpGrade::where('status', 1)->get();
         $all_items = PayrollItem::where('type', 1)->get();
 
-        return view('payroll.payroll_master.edit', compact('grades','id','all_items'));
+        $payroll_details = PayRollDetails::where('payroll_master_id',$id->id)->get();
+        // dd($payroll_details);
+        return view('payroll.payroll_master.edit', compact('grades','id','all_items','payroll_details'));
     }
 
     public function update(Request $request,Payroll_master $id)

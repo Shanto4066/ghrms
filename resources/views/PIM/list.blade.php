@@ -132,7 +132,6 @@
 @endsection
 @section('script')
     <script type="text/javascript">
-
         $('.select2').select2();
 
         var firstValue = $("#myform").serialize();
@@ -152,6 +151,7 @@
             responsive: true,
             ordering: false,
             destroy: true,
+
             pagingType: "full_numbers",
             language: {
                 search: '',
