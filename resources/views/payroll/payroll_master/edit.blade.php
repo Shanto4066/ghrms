@@ -364,6 +364,8 @@
             $("#company_id").select2({});
             $("#payroll_item_id").select2({});
             $("#grade_id").select2({});
+            $("#applied_on").select2({});
+            $("#amount_type").select2({});
 
         });
 

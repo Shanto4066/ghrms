@@ -42,9 +42,16 @@ class pimController extends Controller
 
         $user_info = User::where('emp_id', $request->emp)->first();
 
-        $payRoll = Payroll_master::where('company_type',$emp->company_type)->where('company_id',$emp->company_id)->first();
+        if($emp){
+            $payRoll = Payroll_master::where('company_type',$emp->company_type)->where('company_id',$emp->company_id)->first();
+            $counter = 1;
 
-        return view('PIM.index', compact('emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health','payRoll'));
+        }else{
+            $payRoll= [];
+            $counter = 0;
+        }
+
+        return view('PIM.index', compact('emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health','payRoll','counter'));
     }
 
     public function index()
