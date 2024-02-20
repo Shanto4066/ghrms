@@ -53,29 +53,12 @@ class TeamAttendanceController extends Controller
         $from_date = date_format(date_create($request->from_date), "Y-m-d");
         $to_date = date_format(date_create($request->to_date), "Y-m-d");
 
-        $isAdmin = Auth::user()->role_id;
-        if ($isAdmin == 1) {
-
-            $data = DB::table('v_team_att1')
-                ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
-                ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
-                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')->whereBetween('att_date', [$from_date, $to_date])->groupBy('full_name');
-            if ($request->employee_id) {
-                $data->where('emp_mid', $request->employee_id)->get();
-            }
-            if ($request->deprt_id) {
-                $data->where('emps.department_id', $request->deprt_id)->get();
-            }
-
-            return DataTables::of($data)->addIndexColumn()->make(true);
-        } else {
-            $me = Auth::user()->emp_id;
+        $me = Auth::user()->emp_id;
 
             $data1 = DB::table('v_team_att1')
                 ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
                 ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
-
-                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')->whereBetween('v_team_att1.att_date', [$from_date, $to_date])
+                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')->whereBetween('v_team_att1.att_date', [$from_date, $to_date])
                 ->groupBy('v_team_att1.full_name')
                 ->where('emps.line_manager', $me);
 
@@ -90,7 +73,7 @@ class TeamAttendanceController extends Controller
             $data = DB::table('v_team_att1')
                 ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
                 ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
-                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')
+                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')
                 ->whereBetween('att_date', [$from_date, $to_date])
                 ->groupBy('v_team_att1.full_name')
                 ->where('emps.hobu', $me)
@@ -103,11 +86,8 @@ class TeamAttendanceController extends Controller
                 $data->where('emps.department_id', $request->deprt_id)->get();
             }
 
-            return DataTables::of($data)
-                ->addIndexColumn()
-                ->make(true);
-        }
-
+            return DataTables::of($data)->addIndexColumn()->make(true);
+        
     }
 
     public function getTeamEmpAttendanceList(Request $request)
