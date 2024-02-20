@@ -727,12 +727,12 @@
                     },
                     {
                         render: function(data, type, row) {
-                            var idd = "'" + row.id + "'";
+                            var idd = "'" + row.idds + "'";
                             const late_date = "'" + row.att_date + "'";
                             const intimer = "'" + row.intime + "'";
                             const full_name = "'" + row.full_name + "'";
-                            const emp_desig = "'" + row.emp_desig + "'";
-                            const emp_dept = "'" + row.emp_dept + "'";
+                            const emp_desig = "'" + row.desig_name + "'";
+                            const emp_dept = "'" + row.depart_name + "'";
                             const late_reason = "'" + row.late_reason + "'";
                             var html = '';
                             html += '<div class="row align-items-center">';
@@ -760,6 +760,7 @@
         });
 
         function late_apply_log(id, full_name, emp_desig, emp_dept, late_reason, intimer) {
+        // alert(id);
             $('#late_apply_log_modal').modal('show');
             $('.full_name').html(full_name);
             $('.emp_desig').html(emp_desig);

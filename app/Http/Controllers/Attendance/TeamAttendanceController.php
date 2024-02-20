@@ -107,7 +107,7 @@ class TeamAttendanceController extends Controller
                 ->addIndexColumn()
                 ->make(true);
         }
-        
+
     }
 
     public function getTeamEmpAttendanceList(Request $request)
@@ -148,13 +148,13 @@ class TeamAttendanceController extends Controller
     public function getTeamEmpAttendanceListAjax(Request $request)
     {
         // dd($request->all());
-        
+
             $from_date = date_format(date_create($request->from_date), "Y-m-d");
             $to_date = date_format(date_create($request->to_date), "Y-m-d");
 
             $data = DB::table('t_att_status_log as al')
                 ->join('v_emp_info as vei', 'vei.id', 'al.emp_mid')
-                ->selectRaw('al.att_date,al.intime,outtime,working_hour,status,full_name,desig_name,depart_name')->whereBetween('al.att_date', [$from_date, $to_date])
+                ->selectRaw('al.id as idds,al.att_date,al.intime,outtime,working_hour,status,full_name,desig_name,depart_name')->whereBetween('al.att_date', [$from_date, $to_date])
                 ->orderBy('att_date', 'desc');
                 if ($request->status) {
                     $data->where('al.status', $request->status)->get();
@@ -162,10 +162,10 @@ class TeamAttendanceController extends Controller
                 if ($request->new_employee_id) {
                     $data->where('al.emp_mid', $request->new_employee_id)->get();
                 }
-            // dd(json_encode($data));
+
 
             return DataTables::of($data)->addIndexColumn()->make(true);
-        
+
     }
 
 }

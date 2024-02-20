@@ -8,7 +8,7 @@ use App\Models\Attendance\t_att_status_log as AttStatusLog;
 use App\Models\Attendance\late_approval_log as LateApprovalLog;
 class LateAttendanceApplicationController extends Controller
 {
-    
+
     public function store(Request $request)
     {
         // dd($request->attendance_id);
@@ -30,6 +30,7 @@ class LateAttendanceApplicationController extends Controller
 
     public function lateApplicationBylateId($late,Request $request)
     {
+
         $log = LateApprovalLog::where('att_log_mid',$late)
         ->join('users','late_approval_logs.created_by','=','users.id')
         ->selectRaw('late_approval_logs.*,users.name as full_name')
@@ -37,5 +38,5 @@ class LateAttendanceApplicationController extends Controller
         return $log;
     }
 
-    
+
 }
