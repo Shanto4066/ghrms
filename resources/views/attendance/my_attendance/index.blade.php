@@ -858,6 +858,10 @@
                 }],
                 lengthMenu: [10, 20, 30, 50, 100, 200, 500],
                 bDestroy: true,
+                language: {
+                    search: '',
+                    searchPlaceholder: "Search by anything"
+                },
                 initComplete: function(settings, json) {
                     // moment(testDate).format('MM/DD/YYYY');
 
