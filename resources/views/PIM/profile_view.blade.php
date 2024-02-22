@@ -418,7 +418,7 @@
                                             <div class="resume-degree font-weight-bold"><b>Emergency:</b>
                                             </div>
                                             <div class="resume-degree-org"> <i class="fa fa-mobile-alt"
-                                                    style="color: #4a4848"></i> {{ $emp_contact->emergency_mobile }}</div>
+                                                    style="color: #4a4848"></i> {{ $emp_contact->emergency_mobile ?? '' }}</div>
                                             <div class="resume-degree-org py-1"> <i class="fa fa-phone"
                                                     style="color: #4a4848"></i>
                                                 {{ $emp_contact->emergency_phone ?? 'N/A' }}</div>

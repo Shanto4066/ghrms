@@ -39,7 +39,58 @@ class PayrollMasterController extends Controller
 
     public function update(Request $request,Payroll_master $id)
     {
-        dd($request->all());
+
+        $validator = validator($request->all(),
+            ['company_type' => 'required'],
+            ['type' => 'required'],
+            ['company_id' => 'required'],
+            ['company_id' => 'required'],
+            ['effective_date' => 'required'],
+
+        );
+
+        $details = PayRollDetails::where('payroll_master_id',$id->id)->get();
+
+        if($details->count() > 0){
+            foreach ($details as $detl) {
+                $detl->delete();
+            }
+
+        }
+
+
+        $date=date_create($request->effective_date);
+        $effective_date = date_format($date,"Y-m-d");
+
+        $pm = $id;
+        $pm->company_type = $request->company_type;
+        $pm->company_id = $request->company_id;
+        $pm->effective_date = $effective_date;
+        $pm->status = 1;
+        $pm->save();
+
+
+        try {
+            foreach ($request->addmore as $key => $value) {
+                // dd($value);
+                $prd = new PayRollDetails;
+                $prd->type = $value['type'];
+                $prd->payroll_item_id = $value['payroll_item_id'];
+                $prd->grade_id = $value['grade_id'];
+                $prd->percent = $value['percent'];
+                $prd->flat = $value['flat'];
+                $prd->amount_type = $value['amount_type'];
+                $prd->applied_on = $value['applied_on'];
+                $prd->editable_item = $value['editable_item'] == 'on' ? '1' : 0;
+                $prd->payroll_master_id = $pm->id;
+                $prd->save();
+            }
+        } catch (\Exception $th) {
+            // return redirect()->back()->with('error', $th->getMessage());
+            return \Redirect::back()->withErrors(['msg' => 'The Error Message']);
+        }
+
+        return redirect('payroll-policy-list')->with('success','Update Successfully.');
     }
 
     public function getPayrollItemByPayrollType(Request $request)

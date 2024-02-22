@@ -38,6 +38,19 @@ function Country($value = '')
     return $optiontext;
 }
 
+function payroll_items($value = '',$type='')
+{
+
+    $datas = DB::table('payroll_items')->select('item_name', 'id')->where('type',$type)->get();
+    $optiontext = '';
+    foreach ($datas as $key => $val) {
+        $selected = ($value == $val->id) ? 'selected=selected' : '';
+        $optiontext .= '<option '.$selected.' value="'.$val->id.'"> '.$val->item_name.' </option>';
+    }
+
+    return $optiontext;
+}
+
 if (!function_exists('leave_status')) {
     function leave_status($value=null,$nameByID=0,$st=0,$en=100){
          $datas = [
