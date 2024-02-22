@@ -231,18 +231,95 @@
                 border-radius: 4px;
             }
         }
+
+        table tr {
+            white-space: nowrap;
+        }
+
+        @media print {
+            .noPrint {
+                display: none;
+            }
+
+            .col-sm-1,
+            .col-sm-2,
+            .col-sm-3,
+            .col-sm-4,
+            .col-sm-5,
+            .col-sm-6,
+            .col-sm-7,
+            .col-sm-8,
+            .col-sm-9,
+            .col-sm-10,
+            .col-sm-11,
+            .col-sm-12 {
+                float: left;
+            }
+
+            .col-sm-12 {
+                width: 100%;
+            }
+
+            .col-sm-11 {
+                width: 91.66666667%;
+            }
+
+            .col-sm-10 {
+                width: 83.33333333%;
+            }
+
+            .col-sm-9 {
+                width: 75%;
+            }
+
+            .col-sm-8 {
+                width: 66.66666667%;
+            }
+
+            .col-sm-7 {
+                width: 58.33333333%;
+            }
+
+            .col-sm-6 {
+                width: 50%;
+            }
+
+            .col-sm-5 {
+                width: 41.66666667%;
+            }
+
+            .col-sm-4 {
+                width: 33.33333333%;
+            }
+
+            .col-sm-3 {
+                width: 25%;
+            }
+
+            .col-sm-2 {
+                width: 16.66666667%;
+            }
+
+            .col-sm-1 {
+                width: 8.33333333%;
+            }
+        }
     </style>
 @endsection
 
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Employee Personal Details</h2>
+        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px; margin-bottom: 5px;">Employee Personal Details
 
+            <button type="button" class="btn btn-sm btn-outline-primary mt-2 noPrint" onclick="printDiv('printableArea')">
+                <i class="fa fa-print"></i> &nbsp; Print
+            </button>
+        </h2>
     </div>
 
     <div class="box p-5">
-        <article class="resume-wrapper text-center position-relative">
+        <article class="resume-wrapper text-center position-relative" id="printableArea">
             <div class="resume-wrapper-inner mx-auto text-start bg-white shadow-lg">
                 <header class="resume-header pt-4 pt-md-0">
                     <div class="row">
@@ -305,7 +382,7 @@
 
                     <div class="row">
 
-                        <div class="col-lg-3">
+                        <div class="col-lg-3 col-sm-3">
 
                             <section class="resume-section education-section mb-5">
                                 <h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Contact</h2>
@@ -314,23 +391,40 @@
                                         <li class="mb-2">
                                             <div class="resume-degree font-weight-bold"><b>Official:</b>
                                             </div>
-                                            <div class="resume-degree-org"> <i class="fa fa-mobile-alt" style="color: #4a4848"></i> {{ $emp_contact->office_mobile ?? 'N/A' }}</div>
-                                            <div class="resume-degree-org py-1"> <i class="fa fa-phone" style="color: #4a4848"></i> {{ $emp_contact->office_phone ?? 'N/A' }}</div>
-                                            <div class="resume-degree-org py-1"> <i class="fa fa-envelope" style="color: #4a4848"></i> {{ $emp_contact->office_email ?? 'N/A'}}</div>
+                                            <div class="resume-degree-org"> <i class="fa fa-mobile-alt"
+                                                    style="color: #4a4848"></i> {{ $emp_contact->office_mobile ?? 'N/A' }}
+                                            </div>
+                                            <div class="resume-degree-org py-1"> <i class="fa fa-phone"
+                                                    style="color: #4a4848"></i> {{ $emp_contact->office_phone ?? 'N/A' }}
+                                            </div>
+                                            <div class="resume-degree-org py-1"> <i class="fa fa-envelope"
+                                                    style="color: #4a4848"></i> {{ $emp_contact->office_email ?? 'N/A' }}
+                                            </div>
                                         </li>
                                         <li class="mb-2">
                                             <div class="resume-degree font-weight-bold"><b>Personal:</b>
                                             </div>
-                                            <div class="resume-degree-org"> <i class="fa fa-mobile-alt" style="color: #4a4848"></i> {{ $emp_contact->personal_mobile ?? 'N/A' }}</div>
-                                            <div class="resume-degree-org py-1"> <i class="fa fa-phone" style="color: #4a4848"></i> {{ $emp_contact->personal_phone ?? 'N/A' }}</div>
-                                            <div class="resume-degree-org py-1"> <i class="fa fa-envelope" style="color: #4a4848"></i> {{ $emp_contact->personal_email ?? 'N/A'}}</div>
+                                            <div class="resume-degree-org"> <i class="fa fa-mobile-alt"
+                                                    style="color: #4a4848"></i>
+                                                {{ $emp_contact->personal_mobile ?? 'N/A' }}</div>
+                                            <div class="resume-degree-org py-1"> <i class="fa fa-phone"
+                                                    style="color: #4a4848"></i> {{ $emp_contact->personal_phone ?? 'N/A' }}
+                                            </div>
+                                            <div class="resume-degree-org py-1"> <i class="fa fa-envelope"
+                                                    style="color: #4a4848"></i> {{ $emp_contact->personal_email ?? 'N/A' }}
+                                            </div>
                                         </li>
                                         <li class="mb-2">
                                             <div class="resume-degree font-weight-bold"><b>Emergency:</b>
                                             </div>
-                                            <div class="resume-degree-org"> <i class="fa fa-mobile-alt" style="color: #4a4848"></i> {{ $emp_contact->emergency_mobile }}</div>
-                                            <div class="resume-degree-org py-1"> <i class="fa fa-phone" style="color: #4a4848"></i> {{ $emp_contact->emergency_phone ?? 'N/A' }}</div>
-                                            <div class="resume-degree-org py-1"> <i class="fa fa-envelope" style="color: #4a4848"></i> {{ $emp_contact->emergency_email ?? 'N/A'}}</div>
+                                            <div class="resume-degree-org"> <i class="fa fa-mobile-alt"
+                                                    style="color: #4a4848"></i> {{ $emp_contact->emergency_mobile ?? '' }}</div>
+                                            <div class="resume-degree-org py-1"> <i class="fa fa-phone"
+                                                    style="color: #4a4848"></i>
+                                                {{ $emp_contact->emergency_phone ?? 'N/A' }}</div>
+                                            <div class="resume-degree-org py-1"> <i class="fa fa-envelope"
+                                                    style="color: #4a4848"></i>
+                                                {{ $emp_contact->emergency_email ?? 'N/A' }}</div>
                                         </li>
                                     </ul>
                                 </div>
@@ -352,7 +446,7 @@
                                     </ul>
                                 </div>
                             </section><!--//education-section-->
-                            <section class="resume-section reference-section mb-5">
+                            {{-- <section class="resume-section reference-section mb-5">
                                 <h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Trainings</h2>
                                 <div class="resume-section-content">
                                     <ul class="list-unstyled resume-awards-list">
@@ -374,7 +468,8 @@
                                         @endforeach
                                     </ul>
                                 </div>
-                            </section><!--//interests-section-->
+                            </section> --}}
+                            <!--//interests-section-->
                             <section class="resume-section language-section mb-5">
                                 <h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Language</h2>
                                 <div class="resume-section-content">
@@ -412,7 +507,7 @@
                             </section><!--//interests-section-->
 
                         </div>
-                        <div class="col-lg-9">
+                        <div class="col-lg-9 col-sm-9">
                             <section class="resume-section experience-section mb-5">
                                 <h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Details
                                 </h2>
@@ -677,58 +772,109 @@
                                         </fieldset>
                                     </form>
                                     @if ($emp_employments->count() > 0)
+                                        <form action="" id="form_contact" class="mt-2">
 
-                                    <form action="" id="form_contact" class="mt-2">
-
-                                        <fieldset class="field-set-office-contact">
-                                            <legend>Employement Information</legend>
-                                            <div class="container">
-                                                <div class="row">
-                                                    <div class="col-md-12">
-                                                        <table class="cell-border hover stripe table-sm table-responsive">
-                                                            <thead>
-                                                                <tr>
-
-                                                                    <th class="text-center">Employer Name</th>
-                                                                    <th class="text-center">Joined Date</th>
-                                                                    <th class="text-center">Left Date</th>
-
-                                                                    <th class="text-center">Designation</th>
-
-                                                                    <th class="text-center">Address</th>
-                                                                </tr>
-                                                            </thead>
-                                                            <tbody>
-                                                                @foreach ($emp_employments as $employment)
+                                            <fieldset class="field-set-office-contact">
+                                                <legend>Employement Information</legend>
+                                                <div class="container">
+                                                    <div class="row">
+                                                        <div class="col-md-12">
+                                                            <table
+                                                                class="cell-border hover stripe table-sm table-responsive">
+                                                                <thead>
                                                                     <tr>
 
-                                                                        <td class="text-center">
-                                                                            {{ ucfirst($employment->employer_name) }}
-                                                                        </td>
-                                                                        <td class="text-center">
-                                                                            {{ date_format(new DateTime($employment->join_date), 'd-M-Y') }}
-                                                                        </td>
-                                                                        <td class="text-center">
-                                                                            {{ date_format(new DateTime($employment->left_date), 'd-M-Y') }}
-                                                                        </td>
+                                                                        <th class="text-center">Employer Name</th>
+                                                                        <th class="text-center">Joined Date</th>
+                                                                        <th class="text-center">Left Date</th>
 
+                                                                        <th class="text-center">Designation</th>
 
-                                                                        <td class="text-center">
-                                                                            {{ ucfirst($employment->designation) }}
-                                                                        </td>
-
-                                                                        <td class="text-center">
-                                                                            {{ $employment->company_address }}</td>
-
+                                                                        {{-- <th class="text-center">Address</th> --}}
                                                                     </tr>
-                                                                @endforeach
-                                                            </tbody>
-                                                        </table>
+                                                                </thead>
+                                                                <tbody>
+                                                                    @foreach ($emp_employments as $employment)
+                                                                        <tr>
+
+                                                                            <td class="text-center">
+                                                                                {{ ucfirst($employment->employer_name) }}
+                                                                            </td>
+                                                                            <td class="text-center">
+                                                                                {{ date_format(new DateTime($employment->join_date), 'd-M-Y') }}
+                                                                            </td>
+                                                                            <td class="text-center">
+                                                                                {{ date_format(new DateTime($employment->left_date), 'd-M-Y') }}
+                                                                            </td>
+
+
+                                                                            <td class="text-center">
+                                                                                {{ ucfirst($employment->designation) }}
+                                                                            </td>
+
+                                                                            {{-- <td class="text-center">
+                                                                                {{ $employment->company_address }}</td> --}}
+
+                                                                        </tr>
+                                                                    @endforeach
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
-                                        </fieldset>
-                                    </form>
+                                            </fieldset>
+                                        </form>
+                                    @endif
+
+                                    @if ($emp_trainings->count() > 0)
+                                        <form action="" id="form_contact" class="mt-2">
+
+                                            <fieldset class="field-set-office-contact">
+                                                <legend>Training Information</legend>
+                                                <div class="container">
+                                                    <div class="row">
+                                                        <div class="col-md-12">
+                                                            <table
+                                                                class="cell-border hover stripe table-sm table-responsive">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th class="text-center">Training Name</th>
+                                                                        <th class="text-center">Start Date</th>
+                                                                        <th class="text-center">End Date</th>
+                                                                        <th class="text-center">Training Institute</th>
+                                                                        <th class="text-center">Location</th>
+                                                                        {{-- <th class="text-center">Effectiveness</th> --}}
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    @foreach ($emp_trainings as $emp_training)
+                                                                        <tr>
+                                                                            <td class="text-center">
+                                                                                {{ $emp_training->traning_name }}</td>
+                                                                            <td class="text-center">
+                                                                                {{ date_format(new DateTime($emp_training->start_date), 'd-M-Y') }}
+                                                                            </td>
+                                                                            <td class="text-center">
+                                                                                {{ date_format(new DateTime($emp_training->end_date), 'd-M-Y') }}
+                                                                            </td>
+                                                                            <td class="text-center">
+                                                                                {{ $emp_training->institute_name }}</td>
+
+                                                                            <td class="text-center">
+                                                                                {{ $emp_training->location }} </td>
+
+                                                                            {{-- <td class="text-center">
+                                                                                {{ $emp_training->effectiveness }} </td> --}}
+
+                                                                        </tr>
+                                                                    @endforeach
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+                                        </form>
                                     @endif
 
                                     <div class="resume-timeline position-relative">
@@ -910,4 +1056,16 @@
     </div>
 @endsection
 @section('script')
+    <script>
+        function printDiv(divName) {
+            var printContents = document.getElementById(divName).innerHTML;
+            var originalContents = document.body.innerHTML;
+
+            document.body.innerHTML = printContents;
+
+            window.print();
+
+            document.body.innerHTML = originalContents;
+        }
+    </script>
 @endsection

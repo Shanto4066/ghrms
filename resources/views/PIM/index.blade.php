@@ -1638,50 +1638,58 @@
                                 @isset($payRoll)
 
                                     <h3 class="w3-text-red">Salary</h3> <br>
-                                    @foreach ($payRoll->payrole_details as $item)
-                                        @if ($item->payroll_item->type == 1)
-                                            <table class="table table-hover">
-                                                <tbody>
-                                                    <td>{{ $item->payroll_item->item_name }}</td>
-                                                    <td>
+                                    @if($counter > 0)
+                                        @foreach ($payRoll->payrole_details as $item)
+                                            @if ($item->payroll_item->type == 1)
+                                                <table class="table table-hover">
+                                                    <tbody>
+                                                        <td>{{ $item->payroll_item->item_name }}</td>
+                                                        <td>
 
-                                                        <i class="fa-solid fa-bangladeshi-taka-sign"></i>  {{ $salary = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
-                                                    </td>
-                                                </tbody>
-                                            </table>
-                                        @endif
-                                    @endforeach
+                                                            <i class="fa-solid fa-bangladeshi-taka-sign"></i>  {{ $salary = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
+                                                        </td>
+                                                    </tbody>
+                                                </table>
+                                            @endif
+                                        @endforeach
+                                    @endif
                                     <br>
                                     <h3 class="w3-text-green">Deduction</h3> <br>
-                                    @foreach ($payRoll->payrole_details as $item)
-                                        @if ($item->payroll_item->type == 3)
-                                            <table class="table table-hover">
-                                                <tbody>
-                                                    <td>{{ $item->payroll_item->item_name }}</td>
-                                                    <td>
+                                    @if($counter > 0)
 
-                                                        <i class="fa-solid fa-bangladeshi-taka-sign"></i>  {{ $deduction = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
-                                                    </td>
-                                                </tbody>
-                                            </table>
-                                        @endif
-                                    @endforeach
+                                        @foreach ($payRoll->payrole_details as $item)
+                                            @if ($item->payroll_item->type == 3)
+                                                <table class="table table-hover">
+                                                    <tbody>
+                                                        <td>{{ $item->payroll_item->item_name }}</td>
+                                                        <td>
+
+                                                            <i class="fa-solid fa-bangladeshi-taka-sign"></i>  {{ $deduction = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
+                                                        </td>
+                                                    </tbody>
+                                                </table>
+                                            @endif
+                                        @endforeach
+                                    @endif
                                     <br>
 
                                     <h3 class="w3-text-blue">Allowance</h3>
-                                    @foreach ($payRoll->payrole_details as $item)
-                                        @if ($item->payroll_item->type == 2)
-                                            <table class="table table-hover">
-                                                <tbody>
-                                                    <td>{{ $item->payroll_item->item_name }}</td>
-                                                    <td>
+                                    @if($counter > 0)
+                                        @foreach ($payRoll->payrole_details as $item)
+                                            @if ($item->payroll_item->type == 2)
+                                                <table class="table table-hover">
+                                                    <tbody>
+                                                        <td>{{ $item->payroll_item->item_name }}</td>
+                                                        <td>
 
-                                                        <i class="fa-solid fa-bangladeshi-taka-sign"></i>  {{ $allowance = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
-                                                    </td>
-                                                </tbody>
-                                            </table>
-                                        @endif
-                                    @endforeach
+                                                            <i class="fa-solid fa-bangladeshi-taka-sign"></i>  {{ $allowance = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
+                                                        </td>
+                                                    </tbody>
+                                                </table>
+                                            @endif
+                                        @endforeach
+                                    @endif
+
                                 @else
                                 <p class="text-center w3-text-red">Payroll Policy Not Configured.</p>
                                 @endisset
