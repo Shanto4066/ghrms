@@ -846,7 +846,6 @@
         function attendance_flter(from_date, to_date, status) {
 
             //data table
-
             aTable = $('#EntryTable').DataTable({
                 processing: false,
                 serverSide: false,
@@ -892,7 +891,6 @@
                     var cLateApproved = table.rows(function(idx, data, node) {
                         return data.status == 'Late Approved';
                     }).count();
-
 
                     var cHoliday = table.rows(function(idx, data, node) {
                         return data.status == 'Holiday';

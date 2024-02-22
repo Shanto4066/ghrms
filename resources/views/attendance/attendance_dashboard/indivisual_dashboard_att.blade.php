@@ -74,80 +74,70 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8 mb-3">
-        <h2 class="fs-lg fw-medium me-auto">Attendance Details Of <span class="py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium">{{ $emp_name->full_name }}</span></h2>
+        <h2 class="fs-lg fw-medium me-auto">Attendance Details Of <span id="emptitle"
+                class="py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium">{{ $emp_name->full_name }}</span>
+        </h2>
     </div>
 
     <div class="box p-5">
         <div class="card mb-2">
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-5">
-                        <div class="card">
-                            <div class="card-body" style="min-height: 200px;">
-                                <form id="attendance-search">
-                                    <input type="hidden" name="emp_mid" id="emp_mid_val" value="{{ $emp_mid }}">
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <div class="form-label-group in-border mt-3">
-                                                <input form="attendance-search" value="" type="text"
-                                                    id="date_form1" class="form-control daterangea-picker-multi-date"
-                                                    placeholder="Date" name="date" autocomplete="off">
-                                                <label for="date">Date</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <div class="form-label-group in-border mt-3">
-                                                <select class="custom-select w-100 form-control select2 att_status"
-                                                    id="status" name="status" form="attendance-search">
-                                                    <option value="">Choose...</option>
-                                                    <option value="Present">Present</option>
-                                                    <option value="Absent">Absent</option>
-                                                    <option value="Late">Late</option>
-                                                    <option value="Late Absent">Late Absent</option>
-                                                    <option value="Late Approved">Late Approved</option>
-                                                    <option value="Leave">Leave</option>
-                                                    <option value="Weekend">Weekend</option>
-                                                    <option value="Holiday">Holiday</option>
-                                                </select>
-                                                <label for="status">Status</label>
-                                            </div>
-                                        </div>
+            <div class="card-body m-1 p-0">
+                <div class="row m-1 p-0">
 
-                                        <div class="col-md-12">
-                                            <div class="form-label-group in-border mt-3">
-                                                <select class="custom-select w-100 form-control select2 employee_list"
-                                                    id="new_employee_id" name="new_employee_id" form="attendance-search">
-                                                    <option value="">Choose...</option>
-                                                    @foreach ($empsws as $emp)
-                                                        <option value="{{ $emp->id }}"
-                                                            {{ $emp->id == $emp_mid ? 'selected' : '' }}>
-                                                            {{ Str::ucfirst($emp->full_name) }}</option>
-                                                    @endforeach
-                                                </select>
-                                                <label for="status">Employee</label>
-                                            </div>
+                    <div class="col-md-4 m-0 p-0">
+                        <div class="card-body" style="min-height: 200px;">
+                            <form id="attendance-search">
+                                <input type="hidden" name="emp_mid" id="emp_mid_val" value="{{ $emp_mid }}">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-label-group in-border mt-3">
+                                            <input form="attendance-search" value="" type="text" id="date_form1"
+                                                class="form-control daterangea-picker-multi-date" placeholder="Date"
+                                                name="date" autocomplete="off">
+                                            <label for="date">Date</label>
                                         </div>
-
                                     </div>
-                                </form>
-                            </div>
+
+                                    <div class="col-md-12">
+                                        <div class="form-label-group in-border mt-3">
+                                            <select class="custom-select w-100 form-control select2 employee_list"
+                                                id="new_employee_id" name="new_employee_id" form="attendance-search">
+                                                <option value="">Choose...</option>
+                                                @foreach ($empsws as $emp)
+                                                    <option value="{{ $emp->id }}"
+                                                        {{ $emp->id == $emp_mid ? 'selected' : '' }}>
+                                                        {{ Str::ucfirst($emp->full_name) }}</option>
+                                                @endforeach
+                                            </select>
+                                            <label for="status">Employee</label>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </form>
                         </div>
                     </div>
 
-                    <div class="col-md-7">
+                    <div class="col-md-8 m-0 p-0">
                         <div class="card">
                             <div class="card-body">
+                                <div class="row justify-content-center align-items-center">
 
-                                <div class="row m-1">
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="totalctns">
+                                        <div class="counter others">
+                                            <span class="total-ctns counter-value">0</span>
+                                            <h3>Total</h3>
+                                        </div>
+                                    </div>
 
-                                    <div class="col-md-3 hvr-grow" id="pres">
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="pres">
                                         <div class="counter green">
                                             <span class="total-present counter-value">0</span>
                                             <h3>Present</h3>
                                         </div>
                                     </div>
 
-                                    <div class="col-md-3 hvr-grow" id="abse">
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="abse">
                                         <div class="counter red">
                                             <span class="total-absent counter-value">0</span>
                                             <h3>Absent</h3>
@@ -155,65 +145,75 @@
                                     </div>
 
 
-                                    <div class="col-md-3 hvr-grow" id="lates">
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="lates">
                                         <div class="counter purple">
                                             <span class="total-late counter-value">0</span>
                                             <h3>Late</h3>
                                         </div>
                                     </div>
 
-                                    <div class="col-md-3 hvr-grow" id="late_app">
-                                        <div class="counter pink">
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="late_app">
+                                        <div class="counter gray">
                                             <span class="total-late-applied counter-value">0</span>
                                             <h3>Late Applied</h3>
                                         </div>
                                     </div>
 
-                                </div>
-
-
-                                <div class="row m-1">
-                                    <div class="col-md-3 hvr-grow">
-
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow">
                                         <div class="counter blue" id="late_appr">
                                             <span class="total-late-approved counter-value">0</span>
                                             <h3>Late Approved</h3>
                                         </div>
-
                                     </div>
 
 
-                                    <div class="col-md-3 hvr-grow">
-
-                                        <div class="counter gray">
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="LR">
+                                        <div class="counter pink">
                                             <span class="total-late-reject counter-value">0</span>
                                             <h3>Late Rejected</h3>
                                         </div>
-
                                     </div>
 
-                                    <div class="col-md-3 hvr-grow" id="leav">
-
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="leav">
                                         <div class="counter yellow">
                                             <span class="total-leave counter-value">0</span>
                                             <h3>Leave</h3>
                                         </div>
-
                                     </div>
 
-                                    <div class="col-md-3 hvr-grow" id="offdays">
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="in_lieu">
+                                        <div class="counter inl">
+                                            <span class="total-in-lieu counter-value">0</span>
+                                            <h3>In Lieu</h3>
+                                        </div>
+                                    </div>
 
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="duty_travel">
+                                        <div class="counter dt">
+                                            <span class="total-dt counter-value">0</span>
+                                            <h3>Duty Travel</h3>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="tRoster">
+                                        <div class="counter rs">
+                                            <span class="total-rs counter-value">0</span>
+                                            <h3>Roster</h3>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="offdays">
                                         <div class="counter ba">
                                             <span class="total-late-absent counter-value">0</span>
-                                            <h3 >off Days</h3>
+                                            <h3>off Days</h3>
                                         </div>
-
                                     </div>
 
                                 </div>
                             </div>
                         </div>
                     </div>
+
                 </div>
             </div>
         </div>
@@ -328,8 +328,8 @@
         var date1 = "<?php echo $from_date_controller; ?>";
         var date2 = "<?php echo $to_date_controller; ?>";
 
-        var d1=moment(date1).format('DD-MMM-YYYY');
-        var d2=moment(date2).format('DD-MMM-YYYY');
+        var d1 = moment(date1).format('DD-MMM-YYYY');
+        var d2 = moment(date2).format('DD-MMM-YYYY');
 
         var emps_id = $("#new_employee_id").val();
         var sd = d1;
@@ -354,15 +354,6 @@
         });
 
 
-        $('.daterangea-picker-multi-date').daterangepicker({
-
-            autoApply: true,
-            showDropdowns: true,
-            locale: {
-                "format": "DD-MMM-YYYY",
-            }
-        });
-
         $('#new_employee_id').on('change', function(e) {
             new_employee_id = $(this).val();
 
@@ -379,15 +370,46 @@
 
         });
 
-        $('.daterangea-picker-multi-date').on('apply.daterangepicker', function(ev, picker) {
-            const from_date = picker.startDate.format('YYYY-MM-DD');
+        // $('.daterangea-picker-multi-date').on('apply.daterangepicker', function(ev, picker) {
+        //     const from_date = picker.startDate.format('YYYY-MM-DD');
 
-            const to_date = picker.endDate.format('YYYY-MM-DD');
-            const status = $("#status").val();
-            sd = from_date;
-            ed = to_date;
-            attendance_flter(from_date, to_date, status,emps_id);
-        });
+        //     const to_date = picker.endDate.format('YYYY-MM-DD');
+        //     const status = $("#status").val();
+        //     sd = from_date;
+        //     ed = to_date;
+        //     attendance_flter(from_date, to_date, status, emps_id);
+        // });
+
+        $('#date_form1').daterangepicker({
+                autoApply: true,
+                showDropdowns: true,
+                startDate: moment().subtract(29, 'days').format("DD-MMM-YY"),
+                endDate: moment().format("DD-MMM-YY"),
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf(
+                        'month')]
+                },
+                locale: {
+                    "format": "DD-MMM-YYYY",
+                }
+            },
+            function(start, end, label) {
+
+                const from_date = start.format('YYYY-MM-DD');
+                const to_date = end.format('YYYY-MM-DD');
+                const status = $("#status").val();
+
+                sd = from_date;
+                ed = to_date;
+                attendance_flter(from_date, to_date, status, emps_id);
+
+            }
+        );
 
 
         $('.att_status').on('change', function(e) {
@@ -396,13 +418,13 @@
             var to_d = moment(ed).format('YYYY-MM-DD');
 
             // this function will call after get every value
-            attendance_flter(from_d, to_d, status,emps_id);
+            attendance_flter(from_d, to_d, status, emps_id);
 
         });
 
         //date range
 
-        function attendance_flter(from_date, to_date, status,emp_id) {
+        function attendance_flter(from_date, to_date, status, emp_id) {
             // var emp_id = $("#emp_mid_val").val();
 
             //data table
@@ -416,13 +438,92 @@
                 ordering: false,
                 // paging: false,
                 ajax: {
-                    url: "{{ route('team-Attendance.getTeamEmpAttendanceListAjax') }}",
+                    url: "{{ route('attendance.getTeamEmpAttendanceListAjax') }}",
                     data: {
                         from_date: from_date,
                         to_date: to_date,
                         status: status,
                         emp_id: emp_id,
                     }
+                },
+                initComplete: function(settings, json) {
+                    // moment(testDate).format('MM/DD/YYYY');
+
+                    var table = $('#EntryTable').DataTable();
+
+                    var ttlrow = table.data().count();
+
+                    var cPresent = table.rows(function(idx, data, node) {
+                        return data.status == 'Present';
+                    }).count();
+                    var cAbsent = table.rows(function(idx, data, node) {
+                        return data.status == 'Absent';
+                    }).count();
+
+                    var cLate = table.rows(function(idx, data, node) {
+                        return data.status == 'Late';
+                    }).count();
+
+                    var cweekend = table.rows(function(idx, data, node) {
+                        return data.status == 'Weekend';
+                    }).count();
+                    var cLateApplied = table.rows(function(idx, data, node) {
+                        return data.status == 'Late Applied';
+                    }).count();
+                    var cLateApproved = table.rows(function(idx, data, node) {
+                        return data.status == 'Late Approved';
+                    }).count();
+
+                    var cHoliday = table.rows(function(idx, data, node) {
+                        return data.status == 'Holiday';
+                    }).count();
+
+                    var cReject = table.rows(function(idx, data, node) {
+                        return data.status == 'Reject';
+                    }).count();
+
+                    var cLeave = table.rows(function(idx, data, node) {
+                        return data.status == 'Leave';
+                    }).count();
+
+                    var inliue = table.rows(function(idx, data, node) {
+                        return data.status == 'In Lieu';
+                    }).count();
+
+                    var dutytravel = table.rows(function(idx, data, node) {
+                        return data.status == 'Duty Travel';
+                    }).count();
+
+                    var rst = table.rows(function(idx, data, node) {
+                        return data.status == 'Roster';
+                    }).count();
+
+                    var total_offday = cweekend + cHoliday;
+
+                    $('.total-present').html(cPresent);
+                    $('.total-absent').html(cAbsent);
+                    $('.total-late').html(cLate);
+                    $('.total-late-applied').html(cLateApplied);
+                    $('.total-late-approved').html(cLateApproved);
+                    $('.total-late-absent').html(total_offday);
+                    $('.total-late-reject').html(cReject);
+                    $('.total-leave').html(cLeave);
+                    $('.total-in-lieu').html(inliue);
+                    $('.total-dt').html(dutytravel);
+                    $('.total-rs').html(rst);
+                    $('.total-ctns').html(ttlrow);
+
+                    $('.counter-value').each(function() {
+                        $(this).prop('Counter', 0).animate({
+                            Counter: $(this).text()
+                        }, {
+                            duration: 1000,
+                            easing: 'swing',
+                            step: function(now) {
+                                $(this).text(Math.ceil(now));
+                            }
+                        });
+                    });
                 },
                 columnDefs: [{
                     "defaultContent": "0",
@@ -744,8 +845,54 @@
             }
         });
 
+        $('#pres').on('click', function() {
+            aTable.columns(6).search('Present', true, false).draw();
+        });
 
+        $('#abse').on('click', function() {
+            aTable.columns(6).search('Absent', true, false).draw();
+        });
 
+        $('#lates').on('click', function() {
+            var searchTerm = '^' + 'Late' + ' $';
+            aTable.columns(6).search(searchTerm, true, false).draw();
+        });
 
+        $('#late_app').on('click', function() {
+            aTable.columns(6).search('Late Applied', true, false).draw();
+        });
+
+        $('#late_appr').on('click', function() {
+            aTable.columns(6).search('Late Approved', true, false).draw();
+        });
+
+        $('#LR').on('click', function() {
+            aTable.columns(6).search('Reject', true, false).draw();
+        });
+
+        $('#leav').on('click', function() {
+            aTable.columns(6).search('Leave', true, false).draw();
+        });
+
+        $('#in_lieu').on('click', function() {
+            aTable.columns(6).search('In Lieu', true, false).draw();
+        });
+
+        $('#duty_travel').on('click', function() {
+            aTable.columns(6).search('Duty Travel', true, false).draw();
+        });
+
+        $('#tRoster').on('click', function() {
+            aTable.columns(6).search('Roster', true, false).draw();
+        });
+
+        $('#totalctns').on('click', function() {
+            aTable.search('');
+            aTable.columns().search('').draw();
+        });
+
+        $('#offdays').on('click', function() {
+            aTable.columns(6).search("Weekend|Holiday", true, false).draw();
+        });
     </script>
 @endsection

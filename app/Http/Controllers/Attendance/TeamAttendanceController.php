@@ -114,7 +114,8 @@ class TeamAttendanceController extends Controller
 
         $emp_name = Emp::where('id', $request->emp_mid)->select('full_name')->first();
 
-        $attendanceLists = t_att_status_log::join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
+        // $attendanceLists = t_att_status_log::join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
+        $attendanceLists = DB::table('t_att_status_log')->join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
             ->where('t_att_status_log.emp_mid', $emp_mid)
             ->where('att_date', '<', now())
             ->whereBetween('att_date', [$from_date_controller, $to_date_controller])
