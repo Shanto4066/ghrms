@@ -852,9 +852,18 @@
                 pageLength: 30,
                 responsive: true,
                 columnDefs: [{
-                    "defaultContent": "-",
-                    "targets": "_all",
-                }],
+                        defaultContent: "0",
+                        targets: "_all",
+                    },
+                    {
+                        responsivePriority: 1,
+                        targets: 1
+                    },
+                    {
+                        responsivePriority: 2,
+                        targets: 6
+                    }
+                ],
                 lengthMenu: [10, 20, 30, 50, 100, 200, 500],
                 bDestroy: true,
                 language: {
@@ -1675,7 +1684,7 @@
         });
 
         $('#lates').on('click', function() {
-            var searchTerm = '^'+'Late'+' $';
+            var searchTerm = '^' + 'Late' + ' $';
             aTable.columns(6).search(searchTerm, true, false).draw();
         });
 

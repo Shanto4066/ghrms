@@ -3,70 +3,97 @@
 @section('subhead')
     <title>Attendance Details</title>
     <style>
-        .card-dashboard {
+        .green_badge {
+            background-color: #4caf4f55;
+            color: #4CAF50;
+            text-align: center;
+            border-radius: 4px;
             font-weight: 500;
-            font-size: 16px;
-            color: #ffffff;
-            text-transform: capitalize;
+            font-size: .8rem;
+            width: 80px;
+            overflow: hidden;
         }
 
-        .card-count {
-            font-weight: 700;
-            font-size: 30px;
+        .red_badge {
+            background-color: #ff416d59;
+            color: #FF416C;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .8rem;
+            width: 80px;
+            font-weight: 500;
+            overflow: hidden;
         }
 
-        .select2 {
-            width: 100% !important;
-            padding: 0;
+        .purple_badge {
+            background-color: #87358a60;
+            color: #87358A;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .8rem;
+            width: 80px;
+            font-weight: 500;
+            overflow: hidden;
         }
 
-        .knob1 {
-
-            padding: 0px !important;
-            appearance: none !important;
-            width: 44px !important;
-            height: 26px !important;
-            vertical-align: middle;
-            margin-top: -54px !important;
-            margin-left: 18px !important;
-            font: bold 16px Arial;
-            text-align: center !important;
-            color: #000 !important;
+        .pink_badge {
+            background-color: #e454905d;
+            color: #E45490;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .8rem;
+            width: 80px;
+            font-weight: 500;
+            overflow: hidden;
         }
 
-        .circle {
-            background: #228eedb8;
-            border-radius: 50%;
-            width: 100px;
-            height: 100px;
-            margin-left: 52px;
-            margin-top: 15px;
+        .blue_badge {
+            background-color: #408eca61;
+            color: #408FCA;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .7rem;
+            width: 80px;
+            font-weight: 800;
+            overflow: hidden;
         }
 
-        .item {
-            /* margin-left: 32px; */
-            padding-top: 30px;
+        .yell_badge {
+            background-color: #ffe10079;
+            color: #928106;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .8rem;
+            width: 80px;
+            font-weight: 500;
+            overflow: hidden;
         }
 
-        .timeline-item {
-            padding: 20px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            margin-bottom: 20px;
+        .fe_badge {
+            background-color: #26787163;
+            color: #267871;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .8rem;
+            width: 80px;
+            font-weight: 500;
+            overflow: hidden;
         }
 
-        table tr {
-            white-space: nowrap;
+        .bb_badge {
+            background-color: #00c8ff6a;
+            color: #067d9e;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .8rem;
+            width: 80px;
+            font-weight: 500;
+            overflow: hidden;
         }
 
-        @media only screen and (max-width: 600px) {
-            .circle {
-                background: #228eedb8;
-                border-radius: 50%;
-                width: 100px;
-                height: 100px;
-                margin: 0px 0 0 105px;
-            }
+        .form-control:focus {
+            border-color: #34328F;
+            box-shadow: 0 0 0 0rem rgba(40, 167, 69, 0.25);
         }
     </style>
 @endsection
@@ -334,10 +361,18 @@
         var emps_id = $("#new_employee_id").val();
         var sd = d1;
         var ed = d2;
+
+        var eName = '';
+        var e = document.getElementById("new_employee_id");
+        eName = e.options[e.selectedIndex].text;
+        console.log(eName);
+
+
         $(document).ready(function() {
             $('.select2').select2();
             $('#status').select2();
             $('#date_form1').val("");
+
             var status = '';
             // var emps_id = $("#new_employee_id").val();
             var mnt = moment().format('MMM');
@@ -363,22 +398,13 @@
             var e = document.getElementById("new_employee_id");
             var value = e.value;
             var text = e.options[e.selectedIndex].text;
+            eName=text;
 
             $('#emptitle').html(text);
             // this function will call after get every value
             attendance_flter(from_d, to_d, status, new_employee_id);
 
         });
-
-        // $('.daterangea-picker-multi-date').on('apply.daterangepicker', function(ev, picker) {
-        //     const from_date = picker.startDate.format('YYYY-MM-DD');
-
-        //     const to_date = picker.endDate.format('YYYY-MM-DD');
-        //     const status = $("#status").val();
-        //     sd = from_date;
-        //     ed = to_date;
-        //     attendance_flter(from_date, to_date, status, emps_id);
-        // });
 
         $('#date_form1').daterangepicker({
                 autoApply: true,
@@ -422,7 +448,6 @@
 
         });
 
-        //date range
 
         function attendance_flter(from_date, to_date, status, emp_id) {
             // var emp_id = $("#emp_mid_val").val();
@@ -436,6 +461,43 @@
                 lengthMenu: [10, 20, 30, 50, 100, 200, 500],
                 bDestroy: true,
                 ordering: false,
+                language: {
+                    search: '',
+                    searchPlaceholder: "Search by anything"
+                },
+                dom: "<'row'<'col-sm-4'l><'col-sm-4'B><'col-sm-4'f>>" +
+                    "<'row'<'col-sm-12'tr>>" +
+                    "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+                buttons: [{
+                        extend: 'print',
+                        text: '<i class="fa fa-print"></i> Print',
+                        title: eName+' Attendance Report',
+                        className: 'btn btn-warning btn-sm text-secondary',
+                        exportOptions: {
+                            columns: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+                            orientation: 'landscape'
+                        }
+                    },
+                    {
+                        extend: 'excelHtml5',
+                        className: 'btn btn-info btn-sm text-white',
+                        text: '<i class="fa fa-file-excel"></i> Excel',
+                        title: eName+' Attendance Report',
+                        messageTop: function() {
+                            var dts = $('#date_form1').val();
+                            var con = $('#pCompany').val();
+                            return dts;
+                        },
+                        exportOptions: {
+                            columns: [0, 1, 2, 3, 5, 6],
+                        },
+                        customize: function(xlsx) {
+                            var sheet = xlsx.xl.worksheets['sheet1.xml'];
+                            $('row[r=3] c', sheet).attr('s', '32');
+                            // $('c[r=A3] t', sheet).text('Custom text');
+                        },
+                    }
+                ],
                 // paging: false,
                 ajax: {
                     url: "{{ route('attendance.getTeamEmpAttendanceListAjax') }}",
@@ -526,9 +588,18 @@
                     });
                 },
                 columnDefs: [{
-                    "defaultContent": "0",
-                    "targets": "_all",
-                }],
+                        defaultContent: "0",
+                        targets: "_all",
+                    },
+                    {
+                        responsivePriority: 1,
+                        targets: 1
+                    },
+                    {
+                        responsivePriority: 2,
+                        targets: 6
+                    }
+                ],
                 columns: [{
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex'
@@ -588,80 +659,81 @@
                         }
                     },
                     {
+                        className: 'text-center',
                         render: function(data, type, row) {
                             var status = row.status;
                             var html = '';
                             if (status == 'Present') {
 
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-green text-white cursor-pointer fw-medium"> ';
+                                    '<span class="badge green_badge "> ';
                                 html += row.status;
                                 html += ' </span>';
                             } else if (status == 'Absent') {
 
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-red text-white cursor-pointer fw-medium"> ';
+                                    '<span class="badge red_badge"> ';
                                 html += row.status;
                                 html += ' </span>';
                             } else if (status == "Late") {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-orange text-white cursor-pointer fw-medium">';
+                                    '<span class="badge purple_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == "Late Absent") {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-yellow text-white cursor-pointer fw-medium">';
+                                    '<span class="badge red_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == "Late Applied") {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-gray text-white cursor-pointer fw-medium">';
+                                    '<span class="badge pink_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == "Late Approved") {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium">';
+                                    '<span class="badge blue_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == "Leave") {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-lime text-white cursor-pointer fw-medium">';
+                                    '<span class="badge yell_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == 'Weekend') {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-blue text-white cursor-pointer fw-medium">';
+                                    '<span class="badge fe_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == 'Holiday') {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-cyan text-white cursor-pointer fw-medium">';
+                                    '<span class="badge bb_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else if (status == 'Reject') {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs btn-danger text-white cursor-pointer fw-medium">';
+                                    '<span class="badge red_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
 
                             } else {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-indigo text-white cursor-pointer fw-medium">';
+                                    '<span class="badge red_badge">';
                                 html += row.status;
 
                                 html += ' </span>';
@@ -696,6 +768,15 @@
                 ]
             });
         }
+
+        function addExtraColumn(pdf) {
+            pdf.content[1].table.body.forEach(function(row, idx) {
+                let newCell = structuredClone(row[0]);
+                newCell.text = idx === 0 ? "New Heading" : "";
+                row.push(newCell);
+                console.log(row);
+            })
+        };
 
         // late application log
         $(function() {

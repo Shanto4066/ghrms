@@ -519,10 +519,6 @@
                     "targets": "_all",
                 }],
                 pageLength: 30,
-                columnDefs: [{
-                    "defaultContent": "-",
-                    "targets": "_all",
-                }],
                 lengthMenu: [10, 20, 30, 50, 100, 200, 500],
                 bDestroy: true,
                 language: {
