@@ -307,7 +307,7 @@
                 <mark class="rounded">During Implementation, Please reach out to IT or email to itdept@galaxybd.com for any assistance.<mark>
             </marquee>
             <!-- Codes by HTMLcodes.ws -->
-
+ 
             <div class="col-md-9">
             </div>
             <div class="col-md-3">
@@ -315,8 +315,8 @@
                         <div class="card-body p-1">
                             <div class="d-flex justify-content-between p-1">
                                 <div class="float-left">
-                                    <b>Hello, {{ $pInfo[0]->f_name }}..</b> <br>
-                                    <p>{{ $pInfo[0]->greetings }}</p>
+                                    <b>Hello, {{ $pInfo[0]->f_name ?? 'No Name' }}..</b> <br>
+                                    <p>{{ $pInfo[0]->greetings ?? ''}}</p>
                                 </div>
                                 <div class="float-right">
                                     <button type="button" class="btn btn-outline-secondary"><i
@@ -353,20 +353,20 @@
 
                             </div>
                             <div class="text-center mt-1">
-                                <b>{{ $pInfo[0]->f_name }}</b><br>
-                                <p>{{ $pInfo[0]->desig }}</p>
+                                <b>{{ $pInfo[0]->f_name ?? ''}}</b><br>
+                                <p>{{ $pInfo[0]->desig ?? '' }}</p>
                             </div>
                             <div class="row text-center mt-5 mb-2">
                                 <div class="col-md-4">
-                                    <b class="fw-bold">{{ $pInfo[0]->intime }}</b><br>
+                                    <b class="fw-bold">{{ $pInfo[0]->intime ?? ''}}</b><br>
                                     <p class="fw-normal green_badge">InTime</p>
                                 </div>
                                 <div class="col-md-4">
-                                    <b class="fw-bold">{{ $pInfo[0]->outtime }}</b><br>
+                                    <b class="fw-bold">{{ $pInfo[0]->outtime ?? '' }}</b><br>
                                     <p class="fw-normal red_badge">OutTime</p>
                                 </div>
                                 <div class="col-md-4">
-                                    <b class="fw-bold">{{ $pInfo[0]->working_hour }}h</b><br>
+                                    <b class="fw-bold">{{ $pInfo[0]->working_hour ?? '' }}h</b><br>
                                     <p class="fw-normal purple_badge">Working</p>
                                 </div>
                             </div>

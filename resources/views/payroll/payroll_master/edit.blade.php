@@ -12,6 +12,77 @@
         table tr {
             white-space: nowrap;
         }
+
+        /* Table Styles */
+        .border-3 {
+            border-width: 2px !important;
+        }
+
+        .table-wrapper {
+            border-radius: 7px;
+            box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .fl-table {
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: normal;
+            border: none;
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 100%;
+            white-space: nowrap;
+            background-color: white;
+        }
+
+        .fl-table td,
+        .fl-table th {
+            text-align: center;
+        }
+
+        .fl-table td {
+            font-size: 15px;
+            border: 1px solid #e6e6e6;
+        }
+
+        .fl-table th {
+            color: #ffffff;
+            background: #ad0505;
+        }
+
+        tr th:first-child {
+            border-radius: 7px 0px 0px 0px;
+        }
+
+        tr th:last-child {
+            border-radius: 0px 7px 0px 0px;
+        }
+
+        .databox {
+            display: block;
+            width: 100%;
+            margin-bottom: 3px;
+            padding: 5px;
+            border: 1px solid #d2d2d2;
+            font-size: 18px;
+        }
+
+        .databox .label {
+            padding: 0 10px 0 0;
+            margin: 0 10px 0 0;
+            border-right: 1px solid #d2d2d2;
+            font-weight: 600;
+        }
+
+        .databox .icn {
+            padding: 0;
+            margin: 0;
+        }
+
+        .databox .data {
+            font-weight: 500;
+            text-transform: capitalize;
+        }
     </style>
 @endsection
 
@@ -56,15 +127,14 @@
                                         <select class="custom-select w-100 form-control" id="company_id" name="company_id">
                                             <option selected value="">Choose...</option>
                                             @if ($id->company_type == 'SBU')
-                                            <option selected value="{{ $id->company_id }}">{{ $id->sbuCompany->sbu_name ?? '' }}</option>
-
-
+                                                <option selected value="{{ $id->company_id }}">
+                                                    {{ $id->sbuCompany->sbu_name ?? '' }}</option>
                                             @elseif ($id->company_type == 'BU')
-                                            <option selected value="{{ $id->company_id }}">{{ $id->buCompany->bu_name ?? '' }}</option>
-
+                                                <option selected value="{{ $id->company_id }}">
+                                                    {{ $id->buCompany->bu_name ?? '' }}</option>
                                             @elseif ($id->company_type == 'BO')
-                                            <option selected value="{{ $id->company_id }}">{{ $id->brandCompany->brand_name ?? '' }}</option>
-
+                                                <option selected value="{{ $id->company_id }}">
+                                                    {{ $id->brandCompany->brand_name ?? '' }}</option>
                                             @endif
                                         </select>
                                         <label for="company_id">Company Name</label>
@@ -91,8 +161,8 @@
                                         </button>
                                     </h3>
                                 </div>
-                                <div class="card-body">
-                                    <table class="table" id="dynamicTable">
+                                <div class="card-body m-0">
+                                    <table width="100%" id="dynamicTable">
                                         <thead>
                                             <tr>
                                                 <th>Payroll Type</th>
@@ -108,8 +178,8 @@
 
                                             @foreach ($payroll_details as $pd)
                                                 <tr>
-                                                    <td>
-                                                        <div class="form-label-group in-border mt-3">
+                                                    <td class="m-0 p-0">
+                                                        <div class="form-label-group in-border m-0 p-0">
                                                             <select
                                                                 class="custom-select w-100 form-control select2 payrollType"
                                                                 onchange="getPayrollItem()"
@@ -129,9 +199,9 @@
                                                         </div>
                                                     </td>
 
-                                                    <td class="m-0 p-1">
+                                                    <td class="m-0 p-0">
 
-                                                        <div class="form-label-group in-border mt-3">
+                                                        <div class="form-label-group in-border m-0 p-0">
                                                             <select class="custom-select w-100 form-control select2"
                                                                 id="payroll_item_id{{ $pd->id }}"
                                                                 name="addmore[{{ $pd->id }}][payroll_item_id]">
@@ -144,9 +214,9 @@
                                                         </div>
                                                     </td>
 
-                                                    <td class="m-0 p-1">
+                                                    <td class="m-0 p-0">
 
-                                                        <div class="form-label-group in-border mt-3">
+                                                        <div class="form-label-group in-border m-0 p-0">
                                                             <select class="custom-select w-100 form-control select2 "
                                                                 id="grade_id{{ $pd->id }}"
                                                                 name="addmore[{{ $pd->id }}][grade_id]">
@@ -165,9 +235,9 @@
                                                         </div>
                                                     </td>
 
-                                                    <td class="m-0 p-1">
+                                                    <td class="m-0 p-0">
 
-                                                        <div class="form-label-group in-border mt-3">
+                                                        <div class="form-label-group in-border m-0 p-0">
                                                             <select class="custom-select w-100 form-control select2"
                                                                 id="applied_on{{ $pd->id }}"
                                                                 name="addmore[{{ $pd->id }}][applied_on]">
@@ -183,9 +253,9 @@
                                                         </div>
                                                     </td>
 
-                                                    <td class="m-0 p-1">
+                                                    <td class="m-0 p-0">
 
-                                                        <div class="form-label-group in-border mt-3">
+                                                        <div class="form-label-group in-border m-0 p-0">
                                                             <select class="custom-select w-100 form-control select2 "
                                                                 id="amount_type{{ $pd->id }}"
                                                                 name="addmore[{{ $pd->id }}][amount_type]">
@@ -202,48 +272,48 @@
                                                     </td>
 
                                                     @if ($pd->amount_type == 'Percentage')
-                                                        <td class="m-0 p-1 type_percent">
-                                                            <div class="form-label-group in-border mt-3">
+                                                        <td class="m-0 p-0 type_percent">
+                                                            <div class="form-label-group in-border m-0 p-0">
                                                                 <input value="{{ $pd->percent }}" type="text"
-                                                                    class="form-control" id="percent{{ $pd->id }}"
+                                                                    class="form-control form-control-sm pt-1" id="percent{{ $pd->id }}"
                                                                     name="addmore[{{ $pd->id }}][percent]"
                                                                     placeholder="">
-                                                                <label for="">Percent Amount</label>
+                                                                {{-- <label for="">Percent Amount</label> --}}
                                                             </div>
                                                         </td>
 
-                                                        <td class="m-0 p-1 type_flat" style="display: none">
-                                                            <div class="form-label-group in-border mt-3">
-                                                                <input type="text" class="form-control"
+                                                        <td class="m-0 p-0 type_flat" style="display: none">
+                                                            <div class="form-label-group in-border m-0 p-0">
+                                                                <input type="text" class="form-control form-control-sm pt-1"
                                                                     id="flat{{ $pd->id }}"
                                                                     name="addmore[{{ $pd->id }}][flat]"
                                                                     placeholder="">
-                                                                <label for="">Flat Amount</label>
+                                                                {{-- <label for="">Flat Amount</label> --}}
                                                             </div>
                                                         </td>
                                                     @elseif($pd->amount_type == 'Flat')
-                                                        <td class="m-0 p-1 type_flat" style="display: none">
-                                                            <div class="form-label-group in-border mt-3">
+                                                        <td class="m-0 p-0 type_flat" style="display: none">
+                                                            <div class="form-label-group in-border m-0 p-0">
                                                                 <input value="{{ $pd->flat }}" type="text"
-                                                                    class="form-control" id="flat{{ $pd->id }}"
+                                                                    class="form-control form-control-sm pt-1" id="flat{{ $pd->id }}"
                                                                     name="addmore[{{ $pd->id }}][flat]"
                                                                     placeholder="">
-                                                                <label for="">Flat Amount</label>
+                                                                {{-- <label for="">Flat Amount</label> --}}
                                                             </div>
                                                         </td>
 
-                                                        <td class="m-0 p-1 type_percent">
-                                                            <div class="form-label-group in-border mt-3">
-                                                                <input type="text" class="form-control"
+                                                        <td class="m-0 p-0 type_percent">
+                                                            <div class="form-label-group in-border m-0 p-0">
+                                                                <input type="text" class="form-control form-control-sm pt-1"
                                                                     id="percent{{ $pd->id }}"
                                                                     name="addmore[{{ $pd->id }}][percent]"
                                                                     placeholder="">
-                                                                <label for="">Percent Amount</label>
+                                                                {{-- <label for="">Percent Amount</label> --}}
                                                             </div>
                                                         </td>
                                                     @endif
 
-                                                    <td class="m-0 p-1">
+                                                    <td class="m-0 p-0 text-center">
                                                         <input type="hidden"
                                                             name="addmore[{{ $pd->id }}][editable_item]"
                                                             value="0" />
@@ -253,7 +323,7 @@
                                                         <label for="">Editable or not</label>
 
                                                     </td>
-                                                    <td class="m-0 p-1">
+                                                    <td class="m-0 p-0">
                                                         <div class="row">
                                                             <div class="col-md-3"> <button
                                                                     class="btn btn-sm btn-outline-danger remove-tr"> <i
@@ -427,43 +497,43 @@
 
 
             $("#dynamicTable").append(
-                '<tr><td class="m-0 p-1"><div class="form-label-group in-border mt-3"><select class="custom-select w-100 form-control select2 payrollType' +
+                '<tr><td class="m-0 p-0"><div class="form-label-group in-border m-0 p-0"><select class="form-control form-control-sm payrollType' +
                 i + '" onchange="getPayrollItemNew(' + i + ')" id="payrollType' + i +
                 '" name="addmore[' + i +
-                '][type]"> <option value="">Choose...</option>  <option value="1">Salary</option> <option value="2">Allowance</option> <option value="3">Deduction</option> </select>  </div></td><td class="m-0 p-1"> <div class="form-label-group in-border mt-3"> <select class="custom-select w-100 form-control select2 payroll_item_ids' +
+                '][type]"> <option value="">Choose...</option>  <option value="1">Salary</option> <option value="2">Allowance</option> <option value="3">Deduction</option> </select>  </div></td><td class="m-0 p-0"> <div class="form-label-group in-border m-0 p-0"> <select class="form-control form-control-sm payroll_item_ids' +
                 i +
                 '" id="payroll_item_ids' + i +
                 '" name="addmore[' + i +
-                '][payroll_item_id]"><option  value="">Choose...</option>  </select>  </div> </td> <td class="m-0 p-1"> <div class="form-label-group in-border mt-3"> <select class="custom-select w-100 form-control select2 grade_id' +
+                '][payroll_item_id]"><option  value="">Choose...</option>  </select>  </div> </td> <td class="m-0 p-0"> <div class="form-label-group in-border m-0 p-0"> <select class="form-control form-control-sm grade_id' +
                 i +
                 '" id="grade_id' + i +
                 '" name="addmore[' + i +
-                '][grade_id]"> <option  value="">Choose...</option> <option value="all">All</option> @foreach ($grades as $grade) <option value="{{ $grade->id }}">{{ ucfirst($grade->name) }} </option> @endforeach </select>  </td> <td class="m-0 p-1"> <div class="form-label-group in-border mt-3"> <select class="custom-select w-100 form-control select2" id="applied_on' +
+                '][grade_id]"> <option  value="">Choose...</option> <option value="all">All</option> @foreach ($grades as $grade) <option value="{{ $grade->id }}">{{ ucfirst($grade->name) }} </option> @endforeach </select>  </td> <td class="m-0 p-0"> <div class="form-label-group in-border m-0 p-0"> <select class="form-control form-control-sm" id="applied_on' +
                 i +
                 '" name="addmore[' + i +
-                '][applied_on]"> <option selected value="">Choose...</option> @foreach ($all_items as $item) <option  value="{{ $item->id }}"> {{ $item->item_name }}</option> @endforeach </select> </div></td> <td class="m-0 p-1"> <div class="form-label-group in-border mt-3"> <select class="custom-select w-100 form-control select2 " name="addmore[' +
+                '][applied_on]"> <option selected value="">Choose...</option> @foreach ($all_items as $item) <option  value="{{ $item->id }}"> {{ $item->item_name }}</option> @endforeach </select> </div></td> <td class="m-0 p-0"> <div class="form-label-group in-border m-0 p-0"> <select class="form-control form-control-sm " name="addmore[' +
                 i +
                 '][amount_type]" id="amount_type' +
                 i +
-                '" > <option value="Percentage">Percentage</option> <option value="Flat">Flat</option> </select> </div> </td> <td class="m-0 p-1 type_percent' +
+                '" > <option value="Percentage">Percentage</option> <option value="Flat">Flat</option> </select> </div> </td> <td class="m-0 p-0 type_percent' +
                 i +
-                '"> <div class="form-label-group in-border mt-3"> <input type="text" class="form-control "  id="percent' +
-                i +
-                '" name="addmore[' +
-                i +
-                '][percent] " placeholder="">                                                            <label for="">Percent Amount</label>  </div> </td> <td style="display: none" class="m-0 p-1 type_flat' +
-                i +
-                '"> <div class="form-label-group in-border mt-3"> <input type="text" class="form-control "  id="flat' +
+                '"> <div class="form-label-group in-border m-0 p-0"> <input type="text" class="form-control form-control-sm"  id="percent' +
                 i +
                 '" name="addmore[' +
                 i +
-                '][flat]" placeholder=""> <label for="">Flat Amount</label> </div> </td> <td class="m-0 p-1"><input type="hidden" name="addmore[' +
+                '][percent] " placeholder=""> </div> </td> <td style="display: none" class="m-0 p-0 type_flat' +
+                i +
+                '"> <div class="form-label-group in-border m-0 p-0"> <input type="text" class="form-control form-control-sm"  id="flat' +
+                i +
+                '" name="addmore[' +
+                i +
+                '][flat]" placeholder="">  </div> </td> <td class="m-0 p-0 text-center"><input type="hidden" name="addmore[' +
                 i +
                 '][editable_item]" value="0" /> <input type="checkbox" name="addmore[' +
                 i +
                 '][editable_item]" id="editable_item' +
                 i +
-                '"> <label for="">Editable or not</label> </td> <td class="m-0 p-1"> <div class="row">  <div class="col-md-3"> <button class="btn btn-sm btn-outline-danger remove-tr"> <i class="fa fa-trash"></i> </button>  </div>  </div> </td> </tr>'
+                '"> <label for="">Editable or not</label> </td> <td class="m-0 p-0"> <div class="row">  <div class="col-md-3"> <button class="btn btn-sm btn-outline-danger remove-tr"> <i class="fa fa-trash"></i> </button>  </div>  </div> </td> </tr>'
             );
 
             $("#payrollType" + i).select2({});

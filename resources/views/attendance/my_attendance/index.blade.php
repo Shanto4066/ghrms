@@ -846,16 +846,24 @@
         function attendance_flter(from_date, to_date, status) {
 
             //data table
-
             aTable = $('#EntryTable').DataTable({
                 processing: false,
                 serverSide: false,
                 pageLength: 30,
                 responsive: true,
                 columnDefs: [{
-                    "defaultContent": "-",
-                    "targets": "_all",
-                }],
+                        defaultContent: "0",
+                        targets: "_all",
+                    },
+                    {
+                        responsivePriority: 1,
+                        targets: 1
+                    },
+                    {
+                        responsivePriority: 2,
+                        targets: 6
+                    }
+                ],
                 lengthMenu: [10, 20, 30, 50, 100, 200, 500],
                 bDestroy: true,
                 language: {
@@ -892,7 +900,6 @@
                     var cLateApproved = table.rows(function(idx, data, node) {
                         return data.status == 'Late Approved';
                     }).count();
-
 
                     var cHoliday = table.rows(function(idx, data, node) {
                         return data.status == 'Holiday';
@@ -1677,7 +1684,7 @@
         });
 
         $('#lates').on('click', function() {
-            var searchTerm = '^'+'Late'+' $';
+            var searchTerm = '^' + 'Late' + ' $';
             aTable.columns(6).search(searchTerm, true, false).draw();
         });
 
