@@ -49,64 +49,20 @@ class LateAttendanceApplicationApproveController extends Controller
 
     public function getLateApplicationList(Request $request)
     {
-        if ($request->ajax()) {
-            $date = \Carbon\Carbon::today()->subDays(30);
-            // dd($date);
-            $isAdmin = Auth::user()->role_id;
-            if ($isAdmin == 1) {
-                // dd($isAdmin);
 
-                $data = DB::table('t_att_status_log')
-                    ->join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
-                    ->join('add_shifts as ads', 'ads.id', '=', 'emps.shift_id')
+        $me = Auth::user()->emp_id;
+        $data = DB::table('t_att_status_log as l')
+            ->join('v_emp_info as e', 'l.emp_mid', '=', 'e.id')
+            ->join('add_shifts as s', 's.id', '=', 'e.shift_id')
+            ->where('e.lm_id', $me)
+            ->whereIn('l.status', ['Late Applied','Late Approved','Reject'])
+            ->selectRaw('l.id,e.full_name,e.desig_name emp_desig,e.depart_name emp_dept,l.att_date,intime ,outtime ,working_hour ,status,f_gracetime_cal(l.intime,s.in_Time) as late_time_cal,l.late_reason')->orderBy('att_date', 'desc');
 
-                    ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,f_gracetime_cal(t_att_status_log.intime,ads.in_Time) as late_time_cal')
-                    ->groupBy('att_date', 'emp_mid')
-                    ->where('att_date', '>=', $date)
-                    ->where('att_date', '<', now())
-                    ->where('t_att_status_log.status', 'Late Applied')
-                    ->orWhere('t_att_status_log.status', 'Reject')
-                    ->orWhere('t_att_status_log.status', 'Late Approved')
-                    ->where('t_att_status_log.approver_id', '<>', null)
-                    ->orderBy('att_date', 'desc');
-            } else {
-                $me = Auth::user()->emp_id;
-                $data = DB::table('t_att_status_log')
-                    ->join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
-                    ->join('add_shifts as ads', 'ads.id', '=', 'emps.shift_id')
-                    ->where('t_att_status_log.approver_id', $me)
-                    ->where('t_att_status_log.status', 'Late Applied')
-                    ->orWhere('t_att_status_log.status', 'Reject')
-                    ->orWhere('t_att_status_log.status', 'Late Approved')
-                // ->where('att_date','>=',$date)
-                // ->where('att_date','<',now())
-                // ->groupBy('att_date')
-                    ->where('t_att_status_log.late_reason', '<>', null)
-                    ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,f_gracetime_cal(t_att_status_log.intime,ads.in_Time) as late_time_cal')->orderBy('att_date', 'desc');
-            }
-
-            return DataTables::of($data)
-                ->addIndexColumn()
-                ->make(true);
-        }
+        return DataTables::of($data)->addIndexColumn()->make(true);
+        
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
+    
     public function store(Request $request)
     {
 

@@ -351,13 +351,26 @@
             serverSide: false,
             pageLength: 30,
             ordering: false,
+            language: {
+                search: '',
+                searchPlaceholder: "Search by anything"
+            },
             initComplete: function(settings, json) {
                 aTable.columns(7).search('Late Applied').draw();
             },
             columnDefs: [{
-                "defaultContent": "-",
-                "targets": "_all",
-            }],
+                    defaultContent: "0",
+                    targets: "_all",
+                },
+                {
+                    responsivePriority: 1,
+                    targets: 1
+                },
+                {
+                    responsivePriority: 2,
+                    targets: 7
+                }
+            ],
             ajax: "{{ route('attendance.get-late-application-list') }}",
             columns: [{
                     data: 'DT_RowIndex',
@@ -537,12 +550,14 @@
 
                             html +=
                                 '<button data-toggle="tooltip" title="Late Application Approve" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="late_apply_approval_modal(' +
-                                idd + ',' + late_date + ',' + intimer + ',' + late_reason +','+late_time_cal+ ');">';
+                                idd + ',' + late_date + ',' + intimer + ',' + late_reason + ',' +
+                                late_time_cal + ');">';
                             html += '<i class="fa fa-list-check" ></i></button>';
                         } else if (row.status == 'Reject') {
                             html +=
                                 '<button data-toggle="tooltip" title="Late Application Approve" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="late_apply_approval_modal(' +
-                                idd + ',' + late_date + ',' + intimer + ',' + late_reason +','+late_time_cal+ ');">';
+                                idd + ',' + late_date + ',' + intimer + ',' + late_reason + ',' +
+                                late_time_cal + ');">';
                             html += '<i class="fa fa-list-check" ></i></button>';
                             html +=
                                 '<button type="button" data-toggle="tooltip" title="Late Apply Log" class="btn btn-sm btn-info hvr-grow m-1" style="width: 30px" onclick="late_apply_log(' +
@@ -552,7 +567,8 @@
                         } else if (row.status == 'Late Approved') {
                             html +=
                                 '<button data-toggle="tooltip" title="Late Application Approve" type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="late_apply_approval_modal(' +
-                                idd + ',' + late_date + ',' + intimer + ',' + late_reason +','+late_time_cal+ ');">';
+                                idd + ',' + late_date + ',' + intimer + ',' + late_reason + ',' +
+                                late_time_cal + ');">';
                             html += '<i class="fa fa-list-check" ></i></button>';
                             html +=
                                 '<button type="button" data-toggle="tooltip" title="Late Apply Log" class="btn btn-sm btn-info hvr-grow m-1" style="width: 30px" onclick="late_apply_log(' +
@@ -611,7 +627,8 @@
             $('.emp_dept').html(emp_dept);
             $('.intime').html(intimer);
             $('.late_reason').html(late_reason);
-            var url = window.location.origin + `/get-data-from-late-attendance-log/${id}/late`;
+
+            var url = window.location.origin = route('list.lateApplicationBylateId', [id]);
 
             $.getJSON(url, function(data) {
 
@@ -679,7 +696,7 @@
 
         }
 
-        function late_apply_approval_modal(id, late_date, in_time, reason,late_time_cal) {
+        function late_apply_approval_modal(id, late_date, in_time, reason, late_time_cal) {
             $('#late_apply_approval_modal').modal('show');
             const date_time = moment(late_date).format("DD-MMM-YYYY");
             const late_day = moment(late_date).format("ddd");
