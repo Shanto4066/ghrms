@@ -611,7 +611,8 @@
             $('.emp_dept').html(emp_dept);
             $('.intime').html(intimer);
             $('.late_reason').html(late_reason);
-            var url = window.location.origin + `/get-data-from-late-attendance-log/${id}/late`;
+            
+            var url = window.location.origin = route('list.lateApplicationBylateId', [id]);
 
             $.getJSON(url, function(data) {
 
