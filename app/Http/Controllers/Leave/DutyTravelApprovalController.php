@@ -36,7 +36,7 @@ class DutyTravelApprovalController extends Controller
 
                 ->where('leave_duty_travel.approver', $my_emp_id)
 
-                ->selectRaw('leave_duty_travel.approver,leave_duty_travel.to_date,leave_duty_travel.from_date,leave_duty_travel.reason,leave_duty_travel.leave_address,leave_duty_travel.remarks,leave_duty_travel.status,leave_duty_travel.created_at,emps.full_name as full_name,emp_name(leave_duty_travel.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')
+                ->selectRaw('leave_duty_travel.id as ids,leave_duty_travel.approver,leave_duty_travel.to_date,leave_duty_travel.from_date,leave_duty_travel.reason,leave_duty_travel.leave_address,leave_duty_travel.remarks,leave_duty_travel.status,leave_duty_travel.created_at,emps.full_name as full_name,emp_name(leave_duty_travel.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')
                 ->orderBy('leave_duty_travel.id', 'desc')
                 ->get();
 
@@ -44,7 +44,7 @@ class DutyTravelApprovalController extends Controller
 
             $data = DB::table('leave_duty_travel')
                 ->join('emps', 'leave_duty_travel.emp_mid', '=', 'emps.id')
-                ->selectRaw('leave_duty_travel.*,leave_duty_travel.approver,leave_duty_travel.to_date,leave_duty_travel.from_date,leave_duty_travel.reason,leave_duty_travel.leave_address,leave_duty_travel.remarks,leave_duty_travel.status,leave_duty_travel.created_at,emps.full_name as full_name,emp_name(leave_duty_travel.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')
+                ->selectRaw('leave_duty_travel.id as ids,leave_duty_travel.*,leave_duty_travel.approver,leave_duty_travel.to_date,leave_duty_travel.from_date,leave_duty_travel.reason,leave_duty_travel.leave_address,leave_duty_travel.remarks,leave_duty_travel.status,leave_duty_travel.created_at,emps.full_name as full_name,emp_name(leave_duty_travel.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')
                 ->orderBy('leave_duty_travel.id', 'desc')
                 ->get();
 
@@ -91,7 +91,7 @@ class DutyTravelApprovalController extends Controller
         if ($validator->fails()) {
             return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
         }
-        dd($request->all());
+
         if ($request->leave_id > 0) {
             $leave = LeaveDutyTravel::find($request->leave_id);
 
