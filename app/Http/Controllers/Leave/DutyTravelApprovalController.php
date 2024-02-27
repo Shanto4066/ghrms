@@ -91,6 +91,7 @@ class DutyTravelApprovalController extends Controller
         if ($validator->fails()) {
             return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
         }
+        dd($request->all());
         if ($request->leave_id > 0) {
             $leave = LeaveDutyTravel::find($request->leave_id);
 
