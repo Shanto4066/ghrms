@@ -621,7 +621,7 @@
             // from_date
 
             $('#reason').val(reason);
-            $('#leave_id').val(idd);
+            $('.leave_id').val(idd);
             $('#leave_address').val(address);
 
             if (remark != 'null') {
