@@ -56,7 +56,7 @@ class LateAttendanceApplicationApproveController extends Controller
             ->join('add_shifts as s', 's.id', '=', 'e.shift_id')
             ->where('e.lm_id', $me)
             ->whereIn('l.status', ['Late Applied','Late Approved','Reject'])
-            ->selectRaw('e.full_name,e.desig_name emp_desig,e.depart_name emp_dept,l.att_date,intime ,outtime ,working_hour ,status,f_gracetime_cal(l.intime,s.in_Time) as late_time_cal')->orderBy('att_date', 'desc');
+            ->selectRaw('l.id,e.full_name,e.desig_name emp_desig,e.depart_name emp_dept,l.att_date,intime ,outtime ,working_hour ,status,f_gracetime_cal(l.intime,s.in_Time) as late_time_cal,l.late_reason')->orderBy('att_date', 'desc');
 
         return DataTables::of($data)->addIndexColumn()->make(true);
         
