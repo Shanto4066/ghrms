@@ -495,7 +495,7 @@
 
                     {
                         render: function(data, type, row) {
-                            var idd = "'" + row.id + "'";
+                            var idd = "'" + row.ids + "'";
                             var leave_date = "'" + row.leave_date + "'";
                             var for_date = "'" + row.for_date + "'";
                             var reason = "'" + row.reason + "'";

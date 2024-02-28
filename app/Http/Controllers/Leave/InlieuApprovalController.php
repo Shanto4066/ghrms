@@ -11,6 +11,11 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
 
+use App\Models\Attendance\t_att_status_log;
+use DateInterval;
+use DatePeriod;
+use DateTime;
+
 class InlieuApprovalController extends Controller
 {
     /**
@@ -36,7 +41,7 @@ class InlieuApprovalController extends Controller
 
                 ->where('leave_inlieu.approver', $my_emp_id)
 
-                ->selectRaw('leave_inlieu.approver,leave_inlieu.leave_date,leave_inlieu.for_date,leave_inlieu.reason,leave_inlieu.leave_address,leave_inlieu.remarks,leave_inlieu.status,leave_inlieu.created_at,emps.full_name as full_name,emp_name(leave_inlieu.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')
+                ->selectRaw('leave_inlieu.id as ids,leave_inlieu.approver,leave_inlieu.leave_date,leave_inlieu.for_date,leave_inlieu.reason,leave_inlieu.leave_address,leave_inlieu.remarks,leave_inlieu.status,leave_inlieu.created_at,emps.full_name as full_name,emp_name(leave_inlieu.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')
                 ->orderBy('leave_inlieu.id', 'desc')
                 ->get();
 
@@ -44,11 +49,12 @@ class InlieuApprovalController extends Controller
 
             $data = DB::table('leave_inlieu')
                 ->join('emps', 'leave_inlieu.emp_mid', '=', 'emps.id')
-                ->selectRaw('leave_inlieu.*,leave_inlieu.approver,leave_inlieu.leave_date,leave_inlieu.for_date,leave_inlieu.reason,leave_inlieu.leave_address,leave_inlieu.remarks,leave_inlieu.status,leave_inlieu.created_at,emps.full_name as full_name,emp_name(leave_inlieu.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')
+                ->selectRaw('leave_inlieu.id as ids,leave_inlieu.*,leave_inlieu.approver,leave_inlieu.leave_date,leave_inlieu.for_date,leave_inlieu.reason,leave_inlieu.leave_address,leave_inlieu.remarks,leave_inlieu.status,leave_inlieu.created_at,emps.full_name as full_name,emp_name(leave_inlieu.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')
                 ->orderBy('leave_inlieu.id', 'desc')
                 ->get();
 
         }
+
         return DataTables::of($data)->editColumn('for_date', function ($data) {
             $formatedDate = Carbon::createFromFormat('Y-m-d', $data->for_date)->format('d-M-Y');
 
@@ -95,6 +101,7 @@ class InlieuApprovalController extends Controller
      */
     public function store(Request $request)
     {
+
         $validator = validator($request->all(),
             ['status' => 'required'],
             ['note' => 'required'],
@@ -105,13 +112,46 @@ class InlieuApprovalController extends Controller
         if ($request->leave_id > 0) {
             $leave = InlieuDutyTravel::find($request->leave_id);
 
-
             $leave->status = $request->status;
 
             $save = $leave->save();
 
-            if($save)
-            {
+            if ($request->status == 4) {
+
+                $from_date = $leave->leave_date;
+                $to_date = $leave->leave_date;
+
+                $begin = new DateTime($from_date);
+                $end = new DateTime($to_date);
+
+                $interval = new DateInterval('P1D');
+                $daterange = new DatePeriod($begin, $interval, $end);
+
+                if ($from_date == $to_date) {
+
+                    $att_logs = t_att_status_log::where('att_date', $from_date)->where('emp_mid', $leave->emp_mid)->get();
+
+                    if ($att_logs) {
+                        foreach ($att_logs as $att_log) {
+                            $att_log->status = 'In Lieu';
+                            $att_log->save();
+                        }
+                    }
+                } else {
+
+                    $att_logs = t_att_status_log::whereBetween('att_date', [$from_date, $to_date])->where('emp_mid', $leave->emp_mid)->get();
+
+                    if ($att_logs) {
+                        foreach ($att_logs as $att_log) {
+                            $att_log->status = 'In Lieu';
+                            $att_log->save();
+                        }
+                    }
+                }
+
+            }
+
+            if ($save) {
                 $log = new InlieuDutyTravelLog;
                 $log->inlieu_id = $leave->id;
                 $log->approver_id = Auth::user()->emp_id;

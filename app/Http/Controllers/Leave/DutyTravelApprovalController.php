@@ -3,15 +3,17 @@
 namespace App\Http\Controllers\Leave;
 
 use App\Http\Controllers\Controller;
+use App\Models\Attendance\t_att_status_log;
+use App\Models\Leave\LeaveDutyTravel;
+use App\Models\Leave\LeaveDutyTravelLog;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
-use App\Models\emp\Emp;
-use Carbon\Carbon;
-use App\Models\Leave\LeaveDutyTravel;
-use App\Models\Leave\LeaveDutyTravelLog;
-
+use DateInterval;
+use DatePeriod;
+use DateTime;
 class DutyTravelApprovalController extends Controller
 {
     /**
@@ -95,13 +97,46 @@ class DutyTravelApprovalController extends Controller
         if ($request->leave_id > 0) {
             $leave = LeaveDutyTravel::find($request->leave_id);
 
-
             $leave->status = $request->status;
 
             $save = $leave->save();
 
-            if($save)
-            {
+            if ($request->status == 4) {
+
+                $from_date = $leave->from_date;
+                $to_date = $leave->to_date;
+
+                $begin = new DateTime($from_date);
+                $end = new DateTime($to_date);
+
+                $interval = new DateInterval('P1D');
+                $daterange = new DatePeriod($begin, $interval, $end);
+
+                if ($from_date == $to_date) {
+
+                    $att_logs = t_att_status_log::where('att_date', $from_date)->where('emp_mid', $leave->emp_mid)->get();
+
+                    if ($att_logs) {
+                        foreach ($att_logs as $att_log) {
+                            $att_log->status = 'Duty Travel';
+                            $att_log->save();
+                        }
+                    }
+                } else {
+
+                    $att_logs = t_att_status_log::whereBetween('att_date', [$from_date, $to_date])->where('emp_mid', $leave->emp_mid)->get();
+
+                    if ($att_logs) {
+                        foreach ($att_logs as $att_log) {
+                            $att_log->status = 'Duty Travel';
+                            $att_log->save();
+                        }
+                    }
+                }
+
+            }
+
+            if ($save) {
                 $log = new LeaveDutyTravelLog;
                 $log->duty_travel_id = $leave->id;
                 $log->approver_id = Auth::user()->emp_id;
@@ -109,52 +144,9 @@ class DutyTravelApprovalController extends Controller
                 $log->note = str_replace("'", " ", $request->note);
                 $log->save();
             }
+
             return response()->json(['messege' => 'Leave application updated successfully.', 'types' => 's']);
         }
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
-    }
 }
