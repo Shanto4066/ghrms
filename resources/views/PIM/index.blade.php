@@ -1636,9 +1636,8 @@
                         <div class="card">
                             <div class="card-body">
                                 @isset($payRoll)
-
                                     <h3 class="w3-text-red">Salary</h3> <br>
-                                    @if($counter > 0)
+                                    @if ($counter > 0)
                                         @foreach ($payRoll->payrole_details as $item)
                                             @if ($item->payroll_item->type == 1)
                                                 <table class="table table-hover">
@@ -1646,7 +1645,8 @@
                                                         <td>{{ $item->payroll_item->item_name }}</td>
                                                         <td>
 
-                                                            <i class="fa-solid fa-bangladeshi-taka-sign"></i>  {{ $salary = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
+                                                            <i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                                                            {{ $salary = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
                                                         </td>
                                                     </tbody>
                                                 </table>
@@ -1654,9 +1654,12 @@
                                         @endforeach
                                     @endif
                                     <br>
-                                    <h3 class="w3-text-green">Deduction</h3> <br>
-                                    @if($counter > 0)
+                                    <h3 class="w3-text-green">Deduction <button type="button" id="add_deduction"
+                                            class="btn btn-sm btn-outline-success">
 
+                                            <i class="fa fa-plus fa-1x"></i>
+                                        </button></h3> <br>
+                                    @if ($counter > 0)
                                         @foreach ($payRoll->payrole_details as $item)
                                             @if ($item->payroll_item->type == 3)
                                                 <table class="table table-hover">
@@ -1664,34 +1667,45 @@
                                                         <td>{{ $item->payroll_item->item_name }}</td>
                                                         <td>
 
-                                                            <i class="fa-solid fa-bangladeshi-taka-sign"></i>  {{ $deduction = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
+                                                            <i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                                                            {{ $deduction = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
                                                         </td>
                                                     </tbody>
                                                 </table>
                                             @endif
                                         @endforeach
+
+                                        <table class="table table-sm" id="dynamicTable">
+
+                                        </table>
                                     @endif
                                     <br>
 
-                                    <h3 class="w3-text-blue">Allowance</h3>
-                                    @if($counter > 0)
+                                    <h3 class="w3-text-blue">Allowance <button type="button" id="add_allowance"
+                                            class="btn btn-sm btn-outline-info">
+
+                                            <i class="fa fa-plus fa-1x"></i>
+                                        </button></h3>
+                                    @if ($counter > 0)
                                         @foreach ($payRoll->payrole_details as $item)
                                             @if ($item->payroll_item->type == 2)
                                                 <table class="table table-hover">
                                                     <tbody>
                                                         <td>{{ $item->payroll_item->item_name }}</td>
                                                         <td>
-
-                                                            <i class="fa-solid fa-bangladeshi-taka-sign"></i>  {{ $allowance = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
+                                                            <i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                                                            {{ $allowance = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
                                                         </td>
                                                     </tbody>
                                                 </table>
                                             @endif
                                         @endforeach
-                                    @endif
+                                        <table class="table table-sm" id="dynamicTable2">
 
+                                        </table>
+                                    @endif
                                 @else
-                                <p class="text-center w3-text-red">Payroll Policy Not Configured.</p>
+                                    <p class="text-center w3-text-red">Payroll Policy Not Configured.</p>
                                 @endisset
                             </div>
                         </div>
@@ -5066,5 +5080,53 @@
                 });
             }
         }
+
+
+        // deducation dynamic table
+
+        var i = 0;
+
+        $("#add_deduction").click(function() {
+
+            ++i;
+
+
+            $("#dynamicTable").append(
+                '<tr> <td class="m-0 p-1"> <div class="form-label-group in-border mt-3"> <select class="custom-select w-100 form-control form-control-sm select2 deduction_ad' +
+                i + '" id="deduction_ad' + i + '" name="addmore[' + i +
+                '][deduction_ad]"> <option  value="">Choose...</option> @foreach ($deductions_item as $itemdata) <option value="{{ $itemdata->id }}">{{ ucfirst($itemdata->item_name) }} </option> @endforeach </select>  </td> <td> <div class="form-label-group in-border"> <input form="form_service" type="text"  class="form-control form-control-sm pt-1" placeholder="" name="addmore[' +
+                i +
+                '][input]" id="payroll_item_value' + i +
+                '"  value="" autocomplete="off"> </div> </td> <td><button style="margin-left: -14px;" class="btn btn-sm btn-outline-danger remove-tr mb-4"> <i class="fa fa-trash"></i> </button></td> </tr>'
+                );
+            $("#deduction_ad" + i).select2({});
+        });
+
+
+        $("#add_allowance").click(function() {
+
+            ++i;
+
+
+            $("#dynamicTable2").append(
+                '<tr> <td class="m-0 p-1"> <div class="form-label-group in-border mt-3"> <select class="custom-select w-100 form-control form-control-sm select2 allowance_ad' +
+                i + '" id="allowance_ad' + i + '" name="addmore[' + i +
+                '][allowance_ad]"> <option  value="">Choose...</option> @foreach ($allowances_item as $itemdata) <option value="{{ $itemdata->id }}">{{ ucfirst($itemdata->item_name) }} </option> @endforeach </select>  </td> <td> <div class="form-label-group in-border"> <input form="form_service" type="text"  class="form-control form-control-sm pt-1" placeholder="" name="addmore[' +
+                i +
+                '][input]" id="payroll_item_value' + i +
+                '"  value="" autocomplete="off"> </div> </td> <td><button style="margin-left: -14px;" class="btn btn-sm btn-outline-danger remove-tr-allowance mb-4"> <i class="fa fa-trash"></i> </button></td> </tr>'
+                );
+            $("#allowance_ad" + i).select2({});
+        });
+
+        $('.select2').select2();
+
+
+        $(document).on('click', '.remove-tr', function() {
+            $(this).parents('tr').remove();
+        });
+        $(document).on('click', '.remove-tr-allowance', function() {
+            $(this).parents('tr').remove();
+        });
     </script>
 @endsection

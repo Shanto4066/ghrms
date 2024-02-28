@@ -17,6 +17,7 @@ use App\Models\emp\emp_reference;
 use App\Models\emp\emp_training;
 use App\Models\role\Role;
 use App\Models\payroll\Payroll_master;
+use App\Models\payroll\Payroll_item;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -46,12 +47,17 @@ class pimController extends Controller
             $payRoll = Payroll_master::where('company_type',$emp->company_type)->where('company_id',$emp->company_id)->first();
             $counter = 1;
 
+            $deductions_item = Payroll_item::where('type',3)->where('status',1)->get();
+            $allowances_item = Payroll_item::where('type',2)->where('status',1)->get();
+
         }else{
             $payRoll= [];
             $counter = 0;
+            $deductions_item = [];
+            $allowances_item = [];
         }
 
-        return view('PIM.index', compact('emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health','payRoll','counter'));
+        return view('PIM.index', compact('emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health','payRoll','counter','deductions_item','allowances_item'));
     }
 
     public function index()
