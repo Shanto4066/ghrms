@@ -185,9 +185,9 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="form-label-group in-border mt-3">
-                                            <input form="attendance-search" value="" type="text"
-                                                id="date_form1" class="form-control daterangea-picker-multi-date"
-                                                placeholder="Date" name="date" autocomplete="off">
+                                            <input form="attendance-search" value="" type="text" id="date_form1"
+                                                class="form-control daterangea-picker-multi-date" placeholder="Date"
+                                                name="date" autocomplete="off">
                                             <label for="date">Date</label>
                                         </div>
                                     </div>
@@ -627,10 +627,26 @@
                         }
                     },
                     {
-
                         render: function(data, type, row) {
 
-                            return moment(row.att_date).format("ddd");
+                            var dayName = moment(row.att_date).format("ddd");
+                            var rIntime = row.intime;
+                            var rStatus = row.status;
+
+                            if (rStatus=='Weekend' && rIntime!=null || rStatus=='Holiday' && rIntime!=null) {
+                                var html = '';
+                                html += '<div class="d-block">';
+                                html += '<div class="titles" >' + dayName +
+                                    ' <i class="fa-solid fa-crown" style="color:#0066ff"></i></div>';
+                                html += '</div>';
+                                return html;
+                            } else {
+                                var html = '';
+                                html += '<div class="d-block">';
+                                html += '<div class="titles" >' + dayName + '</div>';
+                                html += '</div>';
+                                return html;
+                            }
 
                         }
                     },
@@ -792,7 +808,7 @@
         });
 
         function late_apply_log(id, full_name, emp_desig, emp_dept, late_reason, intimer) {
-        // alert(id);
+            // alert(id);
             $('#late_apply_log_modal').modal('show');
             $('.full_name').html(full_name);
             $('.emp_desig').html(emp_desig);
@@ -862,7 +878,7 @@
         });
 
         $('#lates').on('click', function() {
-            var searchTerm = '^'+'Late'+' $';
+            var searchTerm = '^' + 'Late' + ' $';
             aTable.columns(6).search(searchTerm, true, false).draw();
         });
 

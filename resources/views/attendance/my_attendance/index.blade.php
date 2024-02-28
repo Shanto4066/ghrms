@@ -984,10 +984,26 @@
                         }
                     },
                     {
-
                         render: function(data, type, row) {
 
-                            return moment(row.att_date).format("ddd");
+                            var dayName = moment(row.att_date).format("ddd");
+                            var rIntime = row.intime;
+                            var rStatus = row.status;
+
+                            if (rStatus=='Weekend' && rIntime!=null || rStatus=='Holiday' && rIntime!=null) {
+                                var html = '';
+                                html += '<div class="d-block">';
+                                html += '<div class="titles" >' + dayName +
+                                    ' <i class="fa-solid fa-crown" style="color:#0066ff"></i></div>';
+                                html += '</div>';
+                                return html;
+                            } else {
+                                var html = '';
+                                html += '<div class="d-block">';
+                                html += '<div class="titles" >' + dayName + '</div>';
+                                html += '</div>';
+                                return html;
+                            }
 
                         }
                     },
@@ -1002,8 +1018,6 @@
                             } else {
                                 return "00:00";
                             }
-
-
 
                         }
                     },
