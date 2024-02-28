@@ -244,7 +244,7 @@
                 </div>
             </div>
         </div>
-        <table class="table table-hover table-striped" id="EntryTable" width="100%">
+        <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable" width="100%">
             <thead>
                 <tr class="intro-y-">
                     <th>SL#</th>
@@ -365,8 +365,6 @@
         var eName = '';
         var e = document.getElementById("new_employee_id");
         eName = e.options[e.selectedIndex].text;
-        console.log(eName);
-
 
         $(document).ready(function() {
             $('.select2').select2();
@@ -398,7 +396,7 @@
             var e = document.getElementById("new_employee_id");
             var value = e.value;
             var text = e.options[e.selectedIndex].text;
-            eName=text;
+            eName = text;
 
             $('#emptitle').html(text);
             // this function will call after get every value
@@ -471,7 +469,7 @@
                 buttons: [{
                         extend: 'print',
                         text: '<i class="fa fa-print"></i> Print',
-                        title: eName+' Attendance Report',
+                        title: eName + ' Attendance Report',
                         className: 'btn btn-warning btn-sm text-secondary',
                         exportOptions: {
                             columns: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
@@ -482,7 +480,7 @@
                         extend: 'excelHtml5',
                         className: 'btn btn-info btn-sm text-white',
                         text: '<i class="fa fa-file-excel"></i> Excel',
-                        title: eName+' Attendance Report',
+                        title: eName + ' Attendance Report',
                         messageTop: function() {
                             var dts = $('#date_form1').val();
                             var con = $('#pCompany').val();
@@ -612,10 +610,25 @@
                         }
                     },
                     {
-
                         render: function(data, type, row) {
 
-                            return moment(row.att_date).format("ddd");
+                            var dayName = moment(row.att_date).format("ddd");
+                            var rIntime = row.intime;
+                            var rStatus = row.status;
+
+                            if (rStatus=='Weekend' && rIntime!=null || rStatus=='Holiday' && rIntime!=null) {
+                                var html = '';
+                                html += '<div class="d-block">';
+                                html += '<div class="titles" >' + dayName + ' <i class="fa-solid fa-crown" style="color:#0066ff"></i></div>';
+                                html += '</div>';
+                                return html;
+                            } else {
+                                var html = '';
+                                html += '<div class="d-block">';
+                                html += '<div class="titles" >' + dayName + '</div>';
+                                html += '</div>';
+                                return html;
+                            }
 
                         }
                     },
