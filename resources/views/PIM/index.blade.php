@@ -1657,7 +1657,7 @@
                                     <h3 class="w3-text-green">Deduction <button type="button" id="add_deduction"
                                             class="btn btn-sm btn-outline-success">
 
-                                            <i class="fa fa-plus fa-1x"></i>
+                                            Add More +
                                         </button></h3> <br>
                                     @if ($counter > 0)
                                         @foreach ($payRoll->payrole_details as $item)
@@ -1682,10 +1682,7 @@
                                     <br>
 
                                     <h3 class="w3-text-blue">Allowance <button type="button" id="add_allowance"
-                                            class="btn btn-sm btn-outline-info">
-
-                                            <i class="fa fa-plus fa-1x"></i>
-                                        </button></h3>
+                                            class="btn btn-sm btn-outline-info">  Add More + </button></h3>
                                     @if ($counter > 0)
                                         @foreach ($payRoll->payrole_details as $item)
                                             @if ($item->payroll_item->type == 2)
