@@ -494,7 +494,8 @@
 
                     {
                         render: function(data, type, row) {
-                            var idd = "'" + row.id + "'";
+
+                            var idd = "'" + row.ids + "'";
                             var from_date = "'" + row.from_date + "'";
                             var to_date = "'" + row.to_date + "'";
                             var reason = "'" + row.reason + "'";
@@ -617,6 +618,7 @@
         }
 
         function edit(idd, from_date, to_date, reason, address, remark, approver) {
+
             $('#leave_application_modal').modal('show');
             // from_date
 

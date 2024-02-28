@@ -171,7 +171,7 @@
                                                     {{-- <button type="button" form="myform" name="single_day"
                                                         class="btn btn-outline-primary w-24 d-inline-block single-day btn-primary- text-white"
                                                         onclick="switch_to_primary(this)">Single Day</button> --}}
-                                                    <button type="button" form="myform"  name="multi_day"
+                                                    <button type="button" form="myform" name="multi_day"
                                                         class=" btn btn-outline-primary w-24 d-inline-block multi-day btn-primary text-white"
                                                         onclick="switch_to_dark(this)">Full Day</button>
                                                     {{-- <button type="button" form="myform" name="half_day"
@@ -184,13 +184,11 @@
 
                                             <div class="col-md-12 mb-3 ">
                                                 <div class="form-label-group in-border mt-3">
-                                                    <select class="custom-select w-100 form-control select2"
-                                                        id="leave_type" onchange="leaveType()" name="leave_type"
-                                                        form="myform">
+                                                    <select class="custom-select w-100 form-control select2" id="leave_type"
+                                                        onchange="leaveType()" name="leave_type" form="myform">
                                                         <option value="" selected>Choose...</option>
                                                         @foreach ($all_leave_types_name as $type)
-                                                            <option
-                                                                data-max-days="{{ @$type->leave_type->max_days_apply }}"
+                                                            <option data-max-days="{{ @$type->leave_type->max_days_apply }}"
                                                                 data-responsible-person="{{ @$type->leave_type->responsible_person }}"
                                                                 value="{{ @$type->leave_type->id }}">
                                                                 {{ @$type->leave_type->leave_name }}
@@ -238,7 +236,7 @@
 
 
                                             {{-- version 1 --}}
-                                            <div class="col-md-6 col-sm-6 col-lg-6 multi-date" >
+                                            <div class="col-md-6 col-sm-6 col-lg-6 multi-date">
                                                 <div class="form-group mt-2">
                                                     <div class="input-group form-label-group in-border">
                                                         <input type="text" form="myform" form="myform"
@@ -250,7 +248,7 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-6 col-sm-6 col-lg-6 multi-date" >
+                                            <div class="col-md-6 col-sm-6 col-lg-6 multi-date">
                                                 <div class="form-group mt-2">
                                                     <div class="input-group form-label-group in-border">
                                                         <input type="text" form="myform" form="myform"
@@ -408,28 +406,29 @@
 
     <div class="box p-5">
 
-        {{-- <div class="table-responsive"> --}}
-        <table class="table table-hover table-striped" id="EntryTable" width="100%">
-            <thead>
-                <tr class="intro-y-">
-                    <th>SL#</th>
-                    {{-- <th>Employee Name</th> --}}
-                    <th>Leave Type</th>
-                    <th>From</th>
-                    <th>To</th>
-                    {{-- <th>No. Of Days</th> --}}
-                    {{-- <th>Reason</th> --}}
-                    {{-- <th>Apply Date Time</th> --}}
-                    <th>Status</th>
-                    <th>Approver</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
+        <div class="table-responsive">
+            <table class="table table-hover table-striped border table-bordered table-hover" id="EntryTable"
+                width="100%">
+                <thead>
+                    <tr class="intro-y-">
+                        {{-- <th>SL#</th> --}}
+                        {{-- <th>Employee Name</th> --}}
+                        <th>Leave Type</th>
+                        <th>Dates</th>
+                        <th>LM/HoBu</th>
+                        {{-- <th>No. Of Days</th> --}}
+                        {{-- <th>Reason</th> --}}
+                        {{-- <th>Apply Date Time</th> --}}
+                        <th>Status</th>
+                        <th>Approver</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
 
-            </tbody>
-        </table>
-        {{-- </div> --}}
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <div id="application_leave_log_modal" class="modal zoomer" data-bs-backdrop="static" data-keyboard="false"
@@ -521,9 +520,6 @@
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <script>
-
-
-
         $('.from_date').daterangepicker({
             autoApply: true,
             singleDatePicker: true,
@@ -1095,24 +1091,24 @@
         $(document).ready(function() {
 
             aTable = $('#EntryTable').DataTable({
-                responsive: true,
+                // responsive: false,
+
                 processing: false,
                 serverSide: false,
-
+                ordering: false,
+                scrollX:true,
+                language: {
+                    search: '',
+                    searchPlaceholder: "Search by anything"
+                },
                 ajax: "{{ route('get-leave-application-data') }}",
                 columnDefs: [{
-                    "defaultContent": "-",
-                    "targets": "_all",
-                    // "orderable": false,
-                }],
-                columns: [{
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex'
-                    },
-                    // {
-                    //     data: 'full_name',
-                    //     name: 'full_name'
-                    // },
+                        "defaultContent": "-",
+                        "targets": "_all",
+                    }
+                ],
+                columns: [
+
 
                     {
                         data: 'leave_name',
@@ -1140,29 +1136,32 @@
 
                     },
                     {
-                        data: 'from_date',
-                        name: 'from_date',
+
+
+                        render: function(data, type, row) {
+
+                            var html = '';
+
+                            html += row.from_date;
+                            html += '<br>';
+                            html += row.to_date;
+                            return html;
+                        }
 
                     },
                     {
-                        data: 'to_date',
-                        name: 'to_date',
+                        render: function(data, type, row) {
+
+                            var html = '';
+
+                            html += 'LM: ' + row.lm;
+                            html += '<br>';
+                            html += 'HoBu: ' + row.hobu;
+                            return html;
+                        }
 
                     },
-                    // {
-                    //     data: 'days_count',
-                    //     name: 'days_count',
-                    // },
 
-                    // {
-                    //     data: 'reason',
-                    //     name: 'reason',
-                    // },
-                    // {
-                    //     render: function(data, type, row) {
-                    //         return moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
-                    //     }
-                    // },
                     {
                         data: 'status',
                         render: function(data, row) {
@@ -1260,7 +1259,7 @@
                             var days_count = "'" + row.days_count + "'";
                             var to_date = "'" + row.to_date + "'";
                             var quarter_declaration = "'" + row.quarter_declaration + "'";
-                            var reason = "'"+row.reason+"'";
+                            var reason = "'" + row.reason + "'";
                             var address = "'" + row.leave_address + "'";
                             var remark = "'" + row.remarks + "'";
                             var full_name = "'" + row.full_name + "'";

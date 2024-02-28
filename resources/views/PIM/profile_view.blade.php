@@ -839,8 +839,8 @@
                                                                 <thead>
                                                                     <tr>
                                                                         <th class="text-center">Training Name</th>
-                                                                        <th class="text-center">Start Date</th>
-                                                                        <th class="text-center">End Date</th>
+                                                                        {{-- <th class="text-center">Start Date</th>
+                                                                        <th class="text-center">End Date</th> --}}
                                                                         <th class="text-center">Training Institute</th>
                                                                         <th class="text-center">Location</th>
                                                                         {{-- <th class="text-center">Effectiveness</th> --}}
@@ -851,12 +851,12 @@
                                                                         <tr>
                                                                             <td class="text-center">
                                                                                 {{ $emp_training->traning_name }}</td>
-                                                                            <td class="text-center">
+                                                                            {{-- <td class="text-center">
                                                                                 {{ date_format(new DateTime($emp_training->start_date), 'd-M-Y') }}
                                                                             </td>
                                                                             <td class="text-center">
                                                                                 {{ date_format(new DateTime($emp_training->end_date), 'd-M-Y') }}
-                                                                            </td>
+                                                                            </td> --}}
                                                                             <td class="text-center">
                                                                                 {{ $emp_training->institute_name }}</td>
 
