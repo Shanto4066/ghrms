@@ -78,7 +78,7 @@
                                     </h3>
                                 </div>
                                 <div class="card-body">
-                                    <table class="table" id="dynamicTable">
+                                    <table width="100%" id="dynamicTable">
                                         <thead>
                                             <tr>
                                                 <th>Payroll Type</th>
@@ -93,100 +93,77 @@
                                         </thead>
                                         <tbody>
                                             <tr>
-                                                <td class="m-0 p-1">
-                                                    <div class="form-label-group in-border mt-3">
-                                                        <select class="custom-select w-100 form-control select2 payrollType"
-                                                            onchange="getPayrollItem()" id="payrollType"
-                                                            name="addmore[0][type]">
-                                                            <option value="">Choose...</option>
-                                                            <option value="1">Salary</option>
-                                                            <option value="2">Allowance</option>
-                                                            <option value="3">Deduction</option>
-                                                        </select>
-                                                        {{-- <label for="payrollType">Payroll Type</label> --}}
-                                                    </div>
+                                                <td>
+                                                    <select class="custom-select w-100 form-control select2 payrollType"
+                                                        onchange="getPayrollItem()" id="payrollType"
+                                                        name="addmore[0][type]">
+                                                        <option value="">Choose...</option>
+                                                        <option value="1">Salary</option>
+                                                        <option value="2">Allowance</option>
+                                                        <option value="3">Deduction</option>
+                                                    </select>
                                                 </td>
-                                                <td class="m-0 p-1">
-
-                                                    <div class="form-label-group in-border mt-3">
-                                                        <select class="custom-select w-100 form-control select2"
-                                                            id="payroll_item_id" name="addmore[0][payroll_item_id]">
-                                                            <option selected value="">Choose...</option>
-                                                        </select>
-                                                        {{-- <label for="payroll_item_id">Payroll Item</label> --}}
-                                                    </div>
+                                                <td>
+                                                    <select class="custom-select w-100 form-control select2"
+                                                        id="payroll_item_id" name="addmore[0][payroll_item_id]">
+                                                        <option selected value="">Choose...</option>
+                                                    </select>
                                                 </td>
 
-                                                <td class="m-0 p-1">
-
-                                                    <div class="form-label-group in-border mt-3">
-                                                        <select class="custom-select w-100 form-control select2 "
-                                                            id="grade_id" name="addmore[0][grade_id]">
-                                                            <option value="">Choose...</option>
-                                                            <option value="all">All</option>
-                                                            @foreach ($grades as $grade)
-                                                                <option value="{{ $grade->id }}">
-                                                                    {{ ucfirst($grade->name) }}
-                                                                </option>
-                                                            @endforeach
-                                                        </select>
-                                                        {{-- <label for="grade_id">Grade</label> --}}
-                                                    </div>
+                                                <td>
+                                                    <select class="custom-select w-100 form-control select2 " id="grade_id"
+                                                        name="addmore[0][grade_id]">
+                                                        <option value="">Choose...</option>
+                                                        <option value="all">All</option>
+                                                        @foreach ($grades as $grade)
+                                                            <option value="{{ $grade->id }}">
+                                                                {{ ucfirst($grade->name) }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
                                                 </td>
 
-                                                <td class="m-0 p-1">
-
-                                                    <div class="form-label-group in-border mt-3">
-                                                        <select class="custom-select w-100 form-control select2"
-                                                            id="applied_on" name="addmore[0][applied_on]">
-                                                            <option selected value="">Choose...</option>
-                                                            @foreach ($all_items as $item)
-                                                                <option value="{{ $item->id }}">
-                                                                    {{ $item->item_name }}</option>
-                                                            @endforeach
-                                                        </select>
-                                                        {{-- <label for="payroll_item_id">Payroll Item</label> --}}
-                                                    </div>
+                                                <td>
+                                                    <select class="custom-select w-100 form-control select2" id="applied_on"
+                                                        name="addmore[0][applied_on]">
+                                                        <option selected value="">Choose...</option>
+                                                        @foreach ($all_items as $item)
+                                                            <option value="{{ $item->id }}">
+                                                                {{ $item->item_name }}</option>
+                                                        @endforeach
+                                                    </select>
                                                 </td>
 
-                                                <td class="m-0 p-1">
+                                                <td>
+                                                    <select class="custom-select w-100 form-control select2 "
+                                                        id="amount_type" name="addmore[0][amount_type]">
 
-                                                    <div class="form-label-group in-border mt-3">
-                                                        <select class="custom-select w-100 form-control select2 "
-                                                            id="amount_type" name="addmore[0][amount_type]">
+                                                        <option value="Percentage">Percentage</option>
+                                                        <option value="Flat">Flat</option>
 
-                                                            <option value="Percentage">Percentage</option>
-                                                            <option value="Flat">Flat</option>
-
-                                                        </select>
-
-                                                    </div>
+                                                    </select>
                                                 </td>
 
-                                                <td class="m-0 p-1 type_percent">
-                                                    <div class="form-label-group in-border mt-3">
-                                                        <input type="text" class="form-control" id="percent"
-                                                            name="addmore[0][percent]" placeholder="">
-                                                        <label for="">Percent Amount</label>
-                                                    </div>
+                                                <td class="type_percent">
+                                                    <input type="text" class="form-control  form-control-sm" id="percent"
+                                                        name="addmore[0][percent]" placeholder="">
                                                 </td>
-                                                <td class="m-0 p-1 type_flat" style="display: none">
+                                                <td class="type_flat" style="display: none">
                                                     <div class="form-label-group in-border mt-3">
                                                         <input type="text" class="form-control" id="flat"
                                                             name="addmore[0][flat]" placeholder="">
                                                         <label for="">Flat Amount</label>
                                                     </div>
                                                 </td>
-                                                <td class="m-0 p-1">
+                                                <td class="text-center">
                                                     <input type="hidden" name="addmore[0][editable_item]" value="0" />
                                                     <input type="checkbox" value="1" name="addmore[0][editable_item]"
                                                         id="editable_item">
                                                     <label for="">Editable or not</label>
 
                                                 </td>
-                                                <td class="m-0 p-1">
-
-
+                                                <td>
+                                                     
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -342,42 +319,43 @@
 
 
             $("#dynamicTable").append(
-                '<tr><td class="m-0 p-1"><div class="form-label-group in-border mt-3"><select class="custom-select w-100 form-control select2 payrollType' +
+                '<tr><td><select class="custom-select w-100 form-control select2 payrollType' +
                 i + '" onchange="getPayrollItemNew(' + i + ')" id="payrollType' + i +
                 '" name="addmore[' + i +
-                '][type]"> <option value="">Choose...</option>  <option value="1">Salary</option> <option value="2">Allowance</option> <option value="3">Deduction</option> </select>  </div></td><td class="m-0 p-1"> <div class="form-label-group in-border mt-3"> <select class="custom-select w-100 form-control select2 payroll_item_ids' +
+                '][type]"> <option value="">Choose...</option>  <option value="1">Salary</option> <option value="2">Allowance</option> <option value="3">Deduction</option> </select>  </div></td><td> <select class="custom-select w-100 form-control select2 payroll_item_ids' +
                 i +
                 '" id="payroll_item_ids' + i +
                 '" name="addmore[' + i +
-                '][payroll_item_id]"><option  value="">Choose...</option>  </select>  </div> </td> <td class="m-0 p-1"> <div class="form-label-group in-border mt-3"> <select class="custom-select w-100 form-control select2 grade_id' +
+                '][payroll_item_id]"><option  value="">Choose...</option>  </select> </td> <td> <select class="custom-select w-100 form-control select2 grade_id' +
                 i +
                 '" id="grade_id' + i +
                 '" name="addmore[' + i +
-                '][grade_id]"> <option  value="">Choose...</option> <option value="all">All</option> @foreach ($grades as $grade) <option value="{{ $grade->id }}">{{ ucfirst($grade->name) }} </option> @endforeach </select>  </td> <td class="m-0 p-1"> <div class="form-label-group in-border mt-3"> <select class="custom-select w-100 form-control select2" id="applied_on' + i +
+                '][grade_id]"> <option  value="">Choose...</option> <option value="all">All</option> @foreach ($grades as $grade) <option value="{{ $grade->id }}">{{ ucfirst($grade->name) }} </option> @endforeach </select>  </td> <td> <select class="custom-select w-100 form-control select2" id="applied_on' +
+                i +
                 '" name="addmore[' + i +
-                '][applied_on]"> <option selected value="">Choose...</option> @foreach  ($all_items as $item) <option  value="{{ $item->id }}"> {{ $item->item_name }}</option> @endforeach </select> </div></td> <td class="m-0 p-1"> <div class="form-label-group in-border mt-3"> <select class="custom-select w-100 form-control select2 " name="addmore[' +
+                '][applied_on]"> <option selected value="">Choose...</option> @foreach ($all_items as $item) <option  value="{{ $item->id }}"> {{ $item->item_name }}</option> @endforeach </select> </td> <td> <select class="custom-select w-100 form-control select2 " name="addmore[' +
                 i +
                 '][amount_type]" id="amount_type' +
                 i +
-                '" > <option value="Percentage">Percentage</option> <option value="Flat">Flat</option> </select> </div> </td> <td class="m-0 p-1 type_percent' +
+                '" > <option value="Percentage">Percentage</option> <option value="Flat">Flat</option> </select> </td> <td class=" type_percent' +
                 i +
-                '"> <div class="form-label-group in-border mt-3"> <input type="text" class="form-control "  id="percent' +
-                i +
-                '" name="addmore[' +
-                i +
-                '][percent] " placeholder="">                                                            <label for="">Percent Amount</label>  </div> </td> <td style="display: none" class="m-0 p-1 type_flat' +
-                i +
-                '"> <div class="form-label-group in-border mt-3"> <input type="text" class="form-control "  id="flat' +
+                '"> <input type="text" class="form-control form-control-sm"  id="percent' +
                 i +
                 '" name="addmore[' +
                 i +
-                '][flat]" placeholder=""> <label for="">Flat Amount</label> </div> </td> <td class="m-0 p-1"><input type="hidden" name="addmore[' +
+                '][percent] " placeholder=""> </td> <td style="display: none" class=" type_flat' +
+                i +
+                '"> <input type="text" class="form-control"  id="flat' +
+                i +
+                '" name="addmore[' +
+                i +
+                '][flat]" placeholder=""> </td> <td class="text-center"><input type="hidden" name="addmore[' +
                 i +
                 '][editable_item]" value="0" /> <input type="checkbox" name="addmore[' +
                 i +
                 '][editable_item]" id="editable_item' +
                 i +
-                '"> <label for="">Editable or not</label> </td> <td class="m-0 p-1"> <div class="row">  <div class="col-md-3"> <button class="btn btn-sm btn-outline-danger remove-tr"> <i class="fa fa-trash"></i> </button>  </div>  </div> </td> </tr>'
+                '"> <label for="">Editable or not</label> </td> <td> <div class="row">  <div class="col-md-3"> <button class="btn btn-sm btn-outline-danger remove-tr"> <i class="fa fa-trash"></i> </button>  </div>  </div> </td> </tr>'
             );
 
             $("#payrollType" + i).select2({});
