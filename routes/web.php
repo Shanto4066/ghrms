@@ -143,6 +143,8 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/update-payroll-item-status', [PayrollItemController::class, 'updatePayrollStatus'])->name('update-payroll-item-status');
     Route::get('/destroy-payroll-item',[PayrollItemController::class,'destroy'])->name('destroy-payroll-item');
 
+    Route::get('/get-all-payroll-item-list-by-id-{id}', [PayrollItemController::class, 'getAllPayrollItemListById'])->name('payroll.get-all-payroll-item-list-by-id');
+
     //payroll-policy
     Route::get('/payroll-policy-list', [PayrollMasterController::class, 'index'])->name('payroll.payroll-policy');
     Route::get('/create-new-payroll-policy', [PayrollMasterController::class, 'create'])->name('payroll.createNewPayrollPolicy');

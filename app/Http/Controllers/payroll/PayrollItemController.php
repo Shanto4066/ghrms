@@ -33,6 +33,12 @@ class PayrollItemController extends Controller
         }
     }
 
+    public function getAllPayrollItemListById($id)
+    {
+        $datas = PayrollItem::where('type',$id)->get();
+        return $datas;
+    }
+
     public function store(Request $request)
     {
         $rowId = $request->id;

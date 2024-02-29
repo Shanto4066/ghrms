@@ -59,8 +59,8 @@
                             <div class="col-md-12 col-sm-12 col-lg-12">
                                 <div class="form-group mt-3">
                                     <div class="form-label-group in-border">
-                                        <select form="payroll_item_info" class="custom-select w-100 form-control select2"
-                                            id="type" name="type">
+                                        <select form="payroll_item_info" onchange="payroll_items_of($(this).val())"
+                                            class="custom-select w-100 form-control select2" id="type" name="type">
                                             <option value="">Choose...</option>
                                             <option value="1">Salary</option>
                                             <option value="2">Allowance</option>
@@ -92,6 +92,18 @@
                                 </div>
                             </div>
 
+                            <div class="col-md-12 col-sm-12 col-lg-12 show_all_datas" style="display: none;">
+                                <div class="form-group mt-3">
+                                    <div class="form-label-group in-border">
+                                        <select class="custom-select w-100 form-control select2" id="all_datas"
+                                            name="all_datas" multiple>
+
+                                        </select>
+                                        <label for="name">Items</label>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                         <input type="hidden" form="payroll_item_info" class="form-control flex-1 text-center"
                             name="id" id="id" placeholder="id" value="{{ old('id') }}">
@@ -99,12 +111,12 @@
                     <!-- END: Modal Body -->
                     <!-- BEGIN: Modal Footer -->
                     <div class="modal-footer text-end mt-10">
-                        <button type="button" data-bs-dismiss="modal"
-                            onclick="document.getElementById('payroll_item_info').reset();"
+                        <button type="button" data-bs-dismiss="modal" onclick="closeModal()"
                             class="btn-hover-sm color-11 hvr-grow me-5"><i data-feather="x" class="w-5 h-5"></i>
                             Cancel</button>
                         <button type="button" onclick="FromsCheck();" form="payroll_item_info"
-                            class="btn-hover-sm color-5 hvr-grow"><i data-feather="save" class="w-5 h-5"></i> Save</button>
+                            class="btn-hover-sm color-5 hvr-grow"><i data-feather="save" class="w-5 h-5"></i>
+                            Save</button>
                     </div>
                     <!-- END: Modal Footer -->
                 </div>
@@ -137,6 +149,9 @@
         $(document).ready(function() {
             $('.select2').select2();
             $("#type").select2({
+                dropdownParent: $("#payroll_item_modal")
+            });
+            $("#all_datas").select2({
                 dropdownParent: $("#payroll_item_modal")
             });
         });
@@ -433,6 +448,33 @@
                         });
                     }
                 }
+            });
+
+        }
+
+        function closeModal() {
+
+            $('#type option:first').prop('selected', true).trigger(
+                "change"); // reset dropdown value
+                $('.show_all_datas').css('display', 'none');
+
+            $('#all_datas option:first').prop('selected', true).trigger(
+                "change"); // reset dropdown value
+        }
+
+        function payroll_items_of(id) {
+            $('.show_all_datas').css('display', '');
+            var url = window.location.origin = route('payroll.get-all-payroll-item-list-by-id', [id]);
+            $.getJSON(url, function(data) {
+                $('option', '#all_datas').remove();
+                $('#all_datas').append('<option value="">Choose...</option>');
+                data.forEach(element => {
+                    $('<option/>', {
+                        'value': element.id,
+                        'text': element.item_name,
+                        'selected': 'selected',
+                    }).appendTo('#all_datas');
+                });
             });
 
         }
