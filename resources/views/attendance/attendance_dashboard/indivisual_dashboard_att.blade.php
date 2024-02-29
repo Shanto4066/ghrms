@@ -133,7 +133,15 @@
                                                 @foreach ($empsws as $emp)
                                                     <option value="{{ $emp->id }}"
                                                         {{ $emp->id == $emp_mid ? 'selected' : '' }}>
-                                                        {{ Str::ucfirst($emp->full_name) }}</option>
+                                                        {{ Str::ucfirst($emp->full_name) }} [{{ $emp->designation->desig_name ?? '' }},
+                                                        @if ($emp->company_type == 'SBU')
+                                                            {{ $emp->sbuCompany->sbu_name ?? '' }}
+                                                        @elseif ($emp->company_type == 'BU')
+                                                            {{ $emp->buCompany->bu_name ?? '' }}
+                                                        @elseif ($emp->company_type == 'BO')
+                                                            {{ $emp->brandCompany->brand_name ?? '' }}
+                                                        @endif
+                                                        ]</option>
                                                 @endforeach
                                             </select>
                                             <label for="status">Employee</label>
