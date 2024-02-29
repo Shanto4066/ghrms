@@ -298,15 +298,17 @@
                             <div class="float-end">
 
                                 @isset($emp)
-                                @if ($emp->gross_salary > 0)
-                                    &nbsp;
-                                    <i class="fa fa-check-circle" style="color:greenyellow;"></i>
-                                @endif
+                                @isset($payRoll)
+                                    @if ($emp->gross_salary > 0)
+                                        &nbsp;
+                                        <i class="fa fa-check-circle" style="color:greenyellow;"></i>
+                                    @endif
 
-                                @else
-                                    &nbsp;
+                                    @else
+                                        &nbsp;
 
                                     <i class="fa fa-check-circle" style="color:rgb(137, 143, 131);"></i>
+                                @endisset
                                 @endisset
                             </div>
                         </div>
