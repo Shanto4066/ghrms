@@ -1675,14 +1675,14 @@
                                             @endif
                                         @endforeach
 
-                                        <table class="table table-sm" id="dynamicTable">
+                                        <table width="100%" id="dynamicTable">
 
                                         </table>
                                     @endif
                                     <br>
 
                                     <h3 class="w3-text-blue">Allowance <button type="button" id="add_allowance"
-                                            class="btn btn-sm btn-outline-info">  Add More + </button></h3>
+                                            class="btn btn-sm btn-outline-info mb-2"> Add More + </button></h3>
                                     @if ($counter > 0)
                                         @foreach ($payRoll->payrole_details as $item)
                                             @if ($item->payroll_item->type == 2)
@@ -1697,7 +1697,7 @@
                                                 </table>
                                             @endif
                                         @endforeach
-                                        <table class="table table-sm" id="dynamicTable2">
+                                        <table width="100%" id="dynamicTable2">
 
                                         </table>
                                     @endif
@@ -5089,14 +5089,16 @@
 
 
             $("#dynamicTable").append(
-                '<tr class="m-0 p-1"> <td class="m-0 p-1"> <div class="form-label-group in-border m-0 p-0"> <select class="custom-select w-100 form-control form-control-sm select2 deduction_ad' +
+                '<tr> <td> <select class="form-select form-select-sm deduction_ad' +
                 i + '" id="deduction_ad' + i + '" name="addmore[' + i +
-                '][deduction_ad]"> <option  value="">Choose...</option> @foreach ($deductions_item as $itemdata) <option value="{{ $itemdata->id }}">{{ ucfirst($itemdata->item_name) }} </option> @endforeach </select>  </td> <td> <div class="form-label-group in-border"> <input form="form_service" type="text"  class="form-control form-control-sm pt-1" placeholder="" name="addmore[' +
+                '][deduction_ad]"> <option  value="">Choose...</option> @foreach ($deductions_item as $itemdata) <option value="{{ $itemdata->id }}">{{ ucfirst($itemdata->item_name) }} </option> @endforeach </select>  </td><td> <input form="form_service" type="text"  class="form-control" placeholder="" name="addmore[' +
                 i +
                 '][input]" id="payroll_item_value' + i +
-                '"  value="" autocomplete="off"> </div> </td> <td><button style="margin-left: -14px;" class="btn btn-sm btn-outline-danger remove-tr mb-4"> <i class="fa fa-trash"></i> </button></td> </tr>'
-                );
-            $("#deduction_ad" + i).select2();
+                '"  value="" autocomplete="off"> </td> <td><button class="btn btn-sm btn-outline-danger remove-tr"> <i class="fa fa-trash"></i> </button></td> </tr>'
+            );
+            $("#deduction_ad" + i).select2({
+                theme: "bootstrap"
+            });
         });
 
 
@@ -5106,14 +5108,16 @@
 
 
             $("#dynamicTable2").append(
-                '<tr> <td class="m-0 p-1"> <div class="form-label-group in-border mt-3"> <select class="custom-select w-100 form-control form-control-sm select2 allowance_ad' +
+                '<tr> <td> <select class="form-select form-select-sm allowance_ad' +
                 i + '" id="allowance_ad' + i + '" name="addmore[' + i +
-                '][allowance_ad]"> <option  value="">Choose...</option> @foreach ($allowances_item as $itemdata) <option value="{{ $itemdata->id }}">{{ ucfirst($itemdata->item_name) }} </option> @endforeach </select>  </td> <td> <div class="form-label-group in-border"> <input form="form_service" type="text"  class="form-control form-control-sm pt-1" placeholder="" name="addmore[' +
+                '][allowance_ad]"> <option  value="">Choose...</option> @foreach ($allowances_item as $itemdata) <option value="{{ $itemdata->id }}">{{ ucfirst($itemdata->item_name) }} </option> @endforeach </select>  </td> <td><input form="form_service" type="text"  class="form-control" placeholder="" name="addmore[' +
                 i +
                 '][input]" id="payroll_item_value' + i +
-                '"  value="" autocomplete="off"> </div> </td> <td><button style="margin-left: -14px;" class="btn btn-sm btn-outline-danger remove-tr-allowance mb-4"> <i class="fa fa-trash"></i> </button></td> </tr>'
-                );
-            $("#allowance_ad" + i).select2();
+                '"  value="" autocomplete="off"></td> <td><button class="btn btn-sm btn-outline-danger remove-tr-allowance"> <i class="fa fa-trash"></i> </button></td> </tr>'
+            );
+            $("#allowance_ad" + i).select2({
+                theme: "bootstrap"
+            });
         });
 
         $('.select2').select2();

@@ -13,79 +13,8 @@
             white-space: nowrap;
         }
 
-        /* Table Styles */
-        .border-3 {
-            border-width: 2px !important;
-        }
-
-        .table-wrapper {
-            border-radius: 7px;
-            box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
-        }
-
-        .fl-table {
-            border-radius: 7px;
-            font-size: 15px;
-            font-weight: normal;
-            border: none;
-            border-collapse: collapse;
-            width: 100%;
-            max-width: 100%;
-            white-space: nowrap;
-            background-color: white;
-        }
-
-        .fl-table td,
-        .fl-table th {
-            text-align: center;
-        }
-
-        .fl-table td {
-            font-size: 15px;
-            border: 1px solid #e6e6e6;
-        }
-
-        .fl-table th {
-            color: #ffffff;
-            background: #ad0505;
-        }
-
-        tr th:first-child {
-            border-radius: 7px 0px 0px 0px;
-        }
-
-        tr th:last-child {
-            border-radius: 0px 7px 0px 0px;
-        }
-
-        .databox {
-            display: block;
-            width: 100%;
-            margin-bottom: 3px;
-            padding: 5px;
-            border: 1px solid #d2d2d2;
-            font-size: 18px;
-        }
-
-        .databox .label {
-            padding: 0 10px 0 0;
-            margin: 0 10px 0 0;
-            border-right: 1px solid #d2d2d2;
-            font-weight: 600;
-        }
-
-        .databox .icn {
-            padding: 0;
-            margin: 0;
-        }
-
-        .databox .data {
-            font-weight: 500;
-            text-transform: capitalize;
-        }
     </style>
 @endsection
-
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
@@ -275,7 +204,8 @@
                                                         <td class="m-0 p-0 type_percent">
                                                             <div class="form-label-group in-border m-0 p-0">
                                                                 <input value="{{ $pd->percent }}" type="text"
-                                                                    class="form-control form-control-sm pt-1" id="percent{{ $pd->id }}"
+                                                                    class="form-control form-control-sm pt-1"
+                                                                    id="percent{{ $pd->id }}"
                                                                     name="addmore[{{ $pd->id }}][percent]"
                                                                     placeholder="">
                                                                 {{-- <label for="">Percent Amount</label> --}}
@@ -284,7 +214,8 @@
 
                                                         <td class="m-0 p-0 type_flat" style="display: none">
                                                             <div class="form-label-group in-border m-0 p-0">
-                                                                <input type="text" class="form-control form-control-sm pt-1"
+                                                                <input type="text"
+                                                                    class="form-control form-control-sm pt-1"
                                                                     id="flat{{ $pd->id }}"
                                                                     name="addmore[{{ $pd->id }}][flat]"
                                                                     placeholder="">
@@ -295,7 +226,8 @@
                                                         <td class="m-0 p-0 type_flat" style="display: none">
                                                             <div class="form-label-group in-border m-0 p-0">
                                                                 <input value="{{ $pd->flat }}" type="text"
-                                                                    class="form-control form-control-sm pt-1" id="flat{{ $pd->id }}"
+                                                                    class="form-control form-control-sm pt-1"
+                                                                    id="flat{{ $pd->id }}"
                                                                     name="addmore[{{ $pd->id }}][flat]"
                                                                     placeholder="">
                                                                 {{-- <label for="">Flat Amount</label> --}}
@@ -304,7 +236,8 @@
 
                                                         <td class="m-0 p-0 type_percent">
                                                             <div class="form-label-group in-border m-0 p-0">
-                                                                <input type="text" class="form-control form-control-sm pt-1"
+                                                                <input type="text"
+                                                                    class="form-control form-control-sm pt-1"
                                                                     id="percent{{ $pd->id }}"
                                                                     name="addmore[{{ $pd->id }}][percent]"
                                                                     placeholder="">

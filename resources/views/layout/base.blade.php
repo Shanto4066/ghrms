@@ -52,6 +52,7 @@
     <link rel="stylesheet" href="{{ asset('/resources/plugins/datatables-responsive/css/responsive.bootstrap4.min.css') }}" />
     <link rel="stylesheet" href="{{ asset('/resources/plugins/datatables-buttons/css/buttons.bootstrap4.min.css') }}" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.1/css/bootstrap4-toggle.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2-bootstrap-theme/0.1.0-beta.10/select2-bootstrap.min.css"  />
 
 
     {{-- On Screen Image Edit --}}
