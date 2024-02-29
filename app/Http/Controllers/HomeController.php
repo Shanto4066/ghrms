@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
+use App\Mail\notification_mail;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
-use App\Mail\notification_mail;
 
 class HomeController extends Controller
 {
@@ -44,11 +45,13 @@ class HomeController extends Controller
         // $pInfo=json_encode($personal_info);
 
         // dd($pieRes);
-        return view('home.home',compact('topData','pieRes','pInfo'));
+
+        $users=User::all();
+
+        return view('home.home',compact('topData','pieRes','pInfo','users'));
     }
     public function mails()
     {
-        
         return redirect()->back();
     }
 }

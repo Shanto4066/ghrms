@@ -373,6 +373,7 @@
                         </div>
                     </div>
             </div>
+
         </div>
     @endsection
 @endif
@@ -381,6 +382,8 @@
 
 @section('script')
     <script>
+        $('.select2').select2();
+
         let pieRes = @json($pieRes);
         var obj = jQuery.parseJSON(pieRes);
 
@@ -393,6 +396,7 @@
             }
 
         });
+
 
 
         $("#llogo").addClass("rotateIn");
