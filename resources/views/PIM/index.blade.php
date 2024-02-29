@@ -295,6 +295,22 @@
                                 <i class="w-6 h-6 me-2" data-feather="dollar-sign"></i> Salary
                             </div>
 
+                            <div class="float-end">
+
+                                @isset($emp)
+                                @isset($payRoll)
+                                    @if ($emp->gross_salary > 0)
+                                        &nbsp;
+                                        <i class="fa fa-check-circle" style="color:greenyellow;"></i>
+                                    @endif
+
+                                    @else
+                                        &nbsp;
+
+                                    <i class="fa fa-check-circle" style="color:rgb(137, 143, 131);"></i>
+                                @endisset
+                                @endisset
+                            </div>
                         </div>
                     </button>
                     <button class="nav-link align-items-center" id="Contacts" data-bs-toggle="pill"
