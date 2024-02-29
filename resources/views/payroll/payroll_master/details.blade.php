@@ -34,7 +34,7 @@
             <div class="col-lg-12">
                 <!--begin::Card-->
                 <div class="card" id="printableArea">
-                    <div class="card-header w3-gray">
+                    <div class="card-header" style="background: #34328f;">
 
                         <div class="col-lg-6 offset-lg-3 text-center">
                             <p class="font-weight-bold" style="font-size: 20px; color:#ffffff;">
