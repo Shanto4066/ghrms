@@ -65,4 +65,37 @@
 
         @yield('script')
     </body>
+    <script>
+        function sendNotification(from_user, to_user, message) {
+            $.ajax({
+                type: 'post',
+                headers: {
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                },
+                url: '{{ URL('create-notification') }}',
+                data: {
+                    '_token': "{{ csrf_token() }}",
+                    'id': to_user,
+                    'from_user': from_user,
+                    'message': message,
+                },
+                success: function(data) {
+                    console.log(data);
+                }
+            });
+        }
+
+        var source = new EventSource("{{ URL('/sse-updates') }}");
+
+        source.onmessage = function(event) {
+            let ac = JSON.parse(event.data);
+            $('.notificationCount').addClass('bg-danger')
+            $('.notificationCount').html(ac.cnt)
+            // $.notify(ac.message, 'success');
+
+            data.forEach(ac.senderInfo => {
+                $().appendTo('#all_datas');
+            });
+        }
+    </script>
 @endsection

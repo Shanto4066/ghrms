@@ -44,6 +44,7 @@ use App\Http\Controllers\Helpdesk\HelpController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
+use App\Http\Controllers\NotificationController;
 
 
 /*
@@ -90,6 +91,11 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/email', [HomeController::class, 'mails'])->name('email');
     Route::get('/lo', [AuthController::class, 'logout'])->name('lo');
+
+    //Notificatio
+    Route::post('create-notification', [NotificationController::class, 'create'])->name('create-notification');
+    Route::get('/sse-updates', [NotificationController::class, 'sendnotification'])->name('sse-updates');
+    // Route::get('/sse-updates', [SSEController::class, 'sendSSE'])->name('sse-updates');
 
     //Role
     Route::get('/roles', [RoleController::class, 'index'])->name('role');

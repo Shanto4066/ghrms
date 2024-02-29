@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 
@@ -36,6 +37,8 @@ class AppServiceProvider extends ServiceProvider
 
         view()->share('leave_types', DB::table('leave_types')->where('status', 1)->get());
         view()->share('office_locations', DB::table('branches')->where('status', 1)->get());
+        view()->share('office_locations', DB::table('branches')->where('status', 1)->get());
         view()->share('allShifts', DB::table('add_shifts')->get());
+        view()->share('notifications', DB::table('notifications')->where('is_read', 0));
     }
 }

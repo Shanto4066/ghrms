@@ -1306,7 +1306,7 @@
                         if (res.types == 'e') {
                             message(res.messege, '#FF0000', 'white', 'error', 'error');
                         } else {
-
+                            sendNotification({{ Auth::user()->emp_id }},$('#approver_id').val(),'New Late Application');
                             message(res.messege, '#29912b', 'white', 'error', 'Success');
                             $('#leave_type option:first').prop('selected', true).trigger(
                                 "change"); // reset dropdown value

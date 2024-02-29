@@ -15,16 +15,52 @@
         </div>
     </div>
 
+    <div class="intro-x dropdown me-sm-3">
+
+        <button type="button" data-bs-toggle="dropdown"
+            class="btn btn-outline-primary btn-circle cursor-pointer dark-bg-dark-2 position-relative dropdown-toggle">
+            <i class="fa-regular fa-bell" style="font-size: 18px;"></i>
+            @if ($notifications->where('to_user', Auth::user()->emp_id)->count() > 0)
+                <span
+                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger notificationCount">
+                    {{ $notifications->where('to_user', Auth::user()->emp_id)->count() }}
+                </span>
+            @else
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill notificationCount">
+                    
+            </span>    
+            @endif
+        </button>
+        <div class="notification-content pt-2 dropdown-menu">
+            <div class="notification-content__box dropdown-content">
+                <div class="notification-content__title dark-text-gray-300">Notifications</div>
+                {{-- @foreach (array_slice($fakers, 0, 5) as $key => $faker)
+                    <div class="cursor-pointer position-relative d-flex align-items-center {{ $key ? 'mt-5' : '' }}">
+                        <div class="ms-2 overflow-hidden">
+                            <div class="d-flex align-items-center">
+                                <a href="javascript:;"
+                                    class="fw-medium truncate me-5 dark-text-gray-300">{{ $faker['users'][0]['name'] }}</a>
+                                <div class="fs-xs text-gray-500 ms-auto text-nowrap">{{ $faker['times'][0] }}</div>
+                            </div>
+                            <div class="w-full truncate text-gray-600 mt-0.5">{{ $faker['news'][0]['short_content'] }}
+                            </div>
+                        </div>
+                    </div>
+                @endforeach --}}
+            </div>
+        </div>
+    </div>
+
     <div class="-intro-x" style="margin-right: 10px;">
-        <a href="{{ route('contactDirectory.index') }}"  title="Contact Directory"
-        class="btn btn-outline-info btn-circle m-1 cursor-pointer dark-bg-dark-2">
-            <i class="fa fa-address-book" style="font-size: 16px;" ></i>
+        <a href="{{ route('contactDirectory.index') }}" title="Contact Directory"
+            class="btn btn-outline-info btn-circle m-1 cursor-pointer dark-bg-dark-2">
+            <i class="fa fa-address-book" style="font-size: 16px;"></i>
         </a>
     </div>
     <div class="-intro-x" style="margin-right: 10px;">
-        <a href="{{ route('help.shows') }}"  title="Help "
-        class="btn btn-outline-danger btn-circle cursor-pointer dark-bg-dark-2">
-        <i class="fa-solid fa-circle-question"></i>
+        <a href="{{ route('help.shows') }}" title="Help "
+            class="btn btn-outline-danger btn-circle cursor-pointer dark-bg-dark-2">
+            <i class="fa-solid fa-circle-question"></i>
         </a>
     </div>
 
