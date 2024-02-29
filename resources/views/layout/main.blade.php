@@ -75,9 +75,9 @@
             $("#notification_details").html('');
             $.each(ac.senderInfo, function(key, value) {
                 if (value.is_read==0) {
-                    $("#notification_details").append('<div class="position-relative d-flex align-items-center mt-5 border rounded bg-light p-1"><div class="ms-2 overflow-hidden"><div class="d-flex align-items-center"><a href="javascript:;"class="fw-medium float-right truncate me-5 dark-text-gray-300">'+value.name+'</a><div class="fs-xs text-gray-500 ms-auto text-nowrap">'+value.time+'</div></div><div class="w-full truncate text-gray-600 mt-0.5">'+value.message+'</div></div></div>')
+                    $("#notification_details").append('<div class="position-relative d-flex align-items-center mt-5 border rounded bg-light p-1"><div class="ms-2 overflow-hidden"><div class="d-flex align-items-center"><a href="javascript:;"class="fw-medium float-right truncate me-5 dark-text-gray-300">'+value.message+'</a><div class="fs-xs text-gray-500 ms-auto text-nowrap">'+value.time+'</div></div><div class="w-full truncate text-gray-600 mt-0.5">'+value.name+'</div></div></div>')
                 } else {
-                    $("#notification_details").append('<div class="position-relative d-flex align-items-center mt-5 border rounded p-1"><div class="ms-2 overflow-hidden"><div class="d-flex align-items-center"><a href="javascript:;"class="fw-medium float-right truncate me-5 dark-text-gray-300">'+value.name+'</a><div class="fs-xs text-gray-500 ms-auto text-nowrap">'+value.time+'</div></div><div class="w-full truncate text-gray-600 mt-0.5">'+value.message+'</div></div></div>')
+                    $("#notification_details").append('<div class="position-relative d-flex align-items-center mt-5 border rounded p-1"><div class="ms-2 overflow-hidden"><div class="d-flex align-items-center"><a href="javascript:;"class="fw-medium float-right truncate me-5 dark-text-gray-300">'+value.message+'</a><div class="fs-xs text-gray-500 ms-auto text-nowrap">'+value.time+'</div></div><div class="w-full truncate text-gray-600 mt-0.5">'+value.name+'</div></div></div>')
                 }
                 
             });
