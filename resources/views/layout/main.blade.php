@@ -66,6 +66,7 @@
         @yield('script')
     </body>
     <script>
+        
         function sendNotification(from_user, to_user, message) {
             $.ajax({
                 type: 'post',
