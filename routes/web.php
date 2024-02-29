@@ -93,9 +93,9 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/lo', [AuthController::class, 'logout'])->name('lo');
 
     //Notificatio
-    Route::post('create-notification', [NotificationController::class, 'create'])->name('create-notification');
     Route::get('/sse-updates', [NotificationController::class, 'sendnotification'])->name('sse-updates');
-    // Route::get('/sse-updates', [SSEController::class, 'sendSSE'])->name('sse-updates');
+    Route::get('/readSingle/{id}', [NotificationController::class, 'readSingle'])->name('readSingle');
+    Route::get('/readall/{to_user}', [NotificationController::class, 'readall'])->name('readall');
 
     //Role
     Route::get('/roles', [RoleController::class, 'index'])->name('role');

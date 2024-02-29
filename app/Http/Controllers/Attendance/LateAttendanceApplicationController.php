@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers\Attendance;
 
-use App\Http\Controllers\Controller;
+use App\Models\notification;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Attendance\t_att_status_log as AttStatusLog;
 use App\Models\Attendance\late_approval_log as LateApprovalLog;
+
 class LateAttendanceApplicationController extends Controller
 {
 
@@ -23,6 +26,12 @@ class LateAttendanceApplicationController extends Controller
         $lateLog->approver_id = $request->approver_id;
         $lateLog->status = 'Late Applied';
         $lateLog->save();
+
+        $item = new notification();
+        $item->message = 'Late Approval Pending';
+        $item->to_user = $request->approver_id;
+        $item->from_user = Auth::user()->emp_id;
+        $item->save();
 
         return response()->json(['messege' => 'Late applied successfully.', 'types' => 's']);
 

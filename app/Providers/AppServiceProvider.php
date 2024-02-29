@@ -40,5 +40,9 @@ class AppServiceProvider extends ServiceProvider
         view()->share('office_locations', DB::table('branches')->where('status', 1)->get());
         view()->share('allShifts', DB::table('add_shifts')->get());
         view()->share('notifications', DB::table('notifications')->where('is_read', 0));
+        view()->share('notifications_details', DB::table('notifications as n')
+        ->join('users as u','u.emp_id','=','n.from_user')
+        ->selectRaw('n.id,u.name,n.message,date_format(n.created_at,"%h:%m %p") time,n.is_read')
+        ->orderByDesc('n.id'));
     }
 }

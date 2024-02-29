@@ -66,35 +66,21 @@
         @yield('script')
     </body>
     <script>
-        $(document).ready(function() {
-            
-            function sendNotification(from_user, to_user, message) {
-                $.ajax({
-                    type: 'post',
-                    headers: {
-                        'Authorization': 'Bearer ' + localStorage.getItem('token')
-                    },
-                    url: '{{ URL('create-notification') }}',
-                    data: {
-                        '_token': "{{ csrf_token() }}",
-                        'id': to_user,
-                        'from_user': from_user,
-                        'message': message,
-                    },
-                    success: function(data) {
-                        console.log(data);
-                    }
-                });
-            }
-        })
-
         var source = new EventSource("{{ URL('/sse-updates') }}");
 
         source.onmessage = function(event) {
             let ac = JSON.parse(event.data);
             $('.notificationCount').addClass('bg-danger')
             $('.notificationCount').html(ac.cnt)
-            // $.notify(ac.message, 'success');
+            $("#notification_details").html('');
+            $.each(ac.senderInfo, function(key, value) {
+                if (value.is_read==0) {
+                    $("#notification_details").append('<div class="position-relative d-flex align-items-center mt-5 border rounded bg-light p-1"><div class="ms-2 overflow-hidden"><div class="d-flex align-items-center"><a href="javascript:;"class="fw-medium float-right truncate me-5 dark-text-gray-300">'+value.name+'</a><div class="fs-xs text-gray-500 ms-auto text-nowrap">'+value.time+'</div></div><div class="w-full truncate text-gray-600 mt-0.5">'+value.message+'</div></div></div>')
+                } else {
+                    $("#notification_details").append('<div class="position-relative d-flex align-items-center mt-5 border rounded p-1"><div class="ms-2 overflow-hidden"><div class="d-flex align-items-center"><a href="javascript:;"class="fw-medium float-right truncate me-5 dark-text-gray-300">'+value.name+'</a><div class="fs-xs text-gray-500 ms-auto text-nowrap">'+value.time+'</div></div><div class="w-full truncate text-gray-600 mt-0.5">'+value.message+'</div></div></div>')
+                }
+                
+            });
 
         }
     </script>

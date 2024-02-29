@@ -9,21 +9,27 @@ use Illuminate\Support\Facades\Auth;
 
 class NotificationController extends Controller
 {
-    public function create(Request $request)
-    {
-        $item = new notification();
-        $item->message = $request->message;
-        $item->to_user = $request->id;
-        $item->from_user = $request->from_user;
-        $item->save();
 
-        return response()->json('Added Successfully');
+    public function readSingle($id)
+    {
+        $notifications =notification::find($id);
+        $notifications->is_read = 1;
+        $notifications->update();
+        return back();
+    }
+
+    public function readall($to_user)
+    {
+        DB::table('notifications')
+            ->where('to_user', $to_user)
+            ->update(['is_read' => 1]);
+        return back();
     }
 
     public function sendnotification()
     {
         if (Auth::check()) {
-            $notifications = DB::table('notifications')->where('to_user', Auth()->user()->emp_id)
+            $notifications =notification::where('to_user', Auth()->user()->emp_id)
                 ->where('is_send', 0)
                 ->first();
             $ctn = DB::table('notifications')->where('to_user', Auth()->user()->emp_id)
@@ -32,8 +38,8 @@ class NotificationController extends Controller
 
             $senderInfo = DB::table('notifications as n')->join('users as u','u.emp_id','=','n.from_user')
                 ->where('to_user', Auth()->user()->emp_id)
-                ->selectRaw('u.name,n.message')
-                ->where('is_read', 0)
+                ->selectRaw('u.name,n.message,date_format(n.created_at,"%h:%m %p") time,n.is_read')
+                ->orderByDesc('n.id')
                 ->get();
 
 
@@ -45,7 +51,7 @@ class NotificationController extends Controller
                 $eventData = [
                     'message' => $notifications->message,
                     'cnt' => $ctn,
-                    'senderInfo'=>$senderInfo
+                    'senderInfo' => $senderInfo,
                 ];
 
                 echo "data:" . json_encode($eventData) . "\n\n";
@@ -58,5 +64,7 @@ class NotificationController extends Controller
             ob_flush();
             flush();
         }
+
+
     }
 }

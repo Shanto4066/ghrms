@@ -26,27 +26,53 @@
                     {{ $notifications->where('to_user', Auth::user()->emp_id)->count() }}
                 </span>
             @else
-            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill notificationCount">
-                    
-            </span>    
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill notificationCount">
+
+                </span>
             @endif
         </button>
         <div class="notification-content pt-2 dropdown-menu">
             <div class="notification-content__box dropdown-content">
-                <div class="notification-content__title dark-text-gray-300">Notifications</div>
-                {{-- @foreach (array_slice($fakers, 0, 5) as $key => $faker)
-                    <div class="cursor-pointer position-relative d-flex align-items-center {{ $key ? 'mt-5' : '' }}">
-                        <div class="ms-2 overflow-hidden">
-                            <div class="d-flex align-items-center">
-                                <a href="javascript:;"
-                                    class="fw-medium truncate me-5 dark-text-gray-300">{{ $faker['users'][0]['name'] }}</a>
-                                <div class="fs-xs text-gray-500 ms-auto text-nowrap">{{ $faker['times'][0] }}</div>
-                            </div>
-                            <div class="w-full truncate text-gray-600 mt-0.5">{{ $faker['news'][0]['short_content'] }}
-                            </div>
+                <div class="row m-0 p-0">
+                    <div class="row justify-content-between">
+                        <div class="col-6 notification-content__title dark-text-gray-300">
+                            Notifications
+                        </div>
+                        <div class="col-6 float-right">
+                            <a href="{{ route('readall', Auth::user()->emp_id) }}" class="btn btn-primary btn-sm">Mark
+                                All as Read</a>
                         </div>
                     </div>
-                @endforeach --}}
+                </div>
+                <div id="notification_details">
+                    @foreach ($notifications_details->where('to_user', Auth::user()->emp_id)->get() as $noti)
+                        @if ($noti->is_read == 0)
+                            <div class="position-relative d-flex align-items-center mt-5 border rounded bg-light p-1">
+                                <div class="ms-2 overflow-hidden">
+                                    <div class="d-flex justify-content-between">
+                                        <a href="{{ route('readSingle', [$noti->id]) }}"
+                                            class="fw-bolder fs-1 truncate me-5 dark-text-gray-300">{{ $noti->message }}</a>
+                                        <div class="fs-xs text-gray-500 text-nowrap">{{ $noti->time }}</div>
+                                    </div>
+                                    <div class="w-full truncate text-gray-600 mt-0.5">Action By : {{ $noti->name }}
+                                    </div>
+                                </div>
+                            </div>
+                        @else
+                            <div class="position-relative d-flex align-items-center mt-5 border rounded p-1">
+                                <div class="ms-2 overflow-hidden">
+                                    <div class="d-flex align-items-center">
+                                        <a href="{{ route('readSingle', [$noti->id]) }}"
+                                            class="fw-bolder fs-1 truncate me-5 dark-text-gray-300">{{ $noti->message }}</a>
+                                        <div class="fs-xs text-gray-500 ms-auto text-nowrap">{{ $noti->time }}</div>
+                                    </div>
+                                    <div class="w-full truncate text-gray-600 mt-0.5">Action By : {{ $noti->name }}
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
             </div>
         </div>
     </div>
