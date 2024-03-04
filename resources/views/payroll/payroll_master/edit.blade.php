@@ -411,7 +411,7 @@
                     // $('.type_select').css('display', '');
                     $('.type_percent'+{{ $pd->id }}).css('display', '');
                     $('.type_flat'+{{ $pd->id }}).css('display', 'none');
-                    $('.type_flat'+{{ $pd->id }}).val(0);;
+                    $('.type_flat'+{{ $pd->id }}).val(0);
 
                 } else if (amount_type == 'Flat') {
                     // $('.type_select').css('display', '');
