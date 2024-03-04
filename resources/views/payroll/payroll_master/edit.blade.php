@@ -201,29 +201,29 @@
                                                     </td>
 
                                                     @if ($pd->amount_type == 'Percentage')
-                                                        <td class="m-0 p-0 type_percent">
+                                                        <td class="m-0 p-0 type_percent{{ $pd->id }}">
                                                             <div class="form-label-group in-border m-0 p-0">
                                                                 <input value="{{ $pd->percent }}" type="text"
                                                                     class="form-control form-control-sm pt-1"
                                                                     id="percent{{ $pd->id }}"
                                                                     name="addmore[{{ $pd->id }}][percent]"
                                                                     placeholder="">
-                                                                {{-- <label for="">Percent Amount</label> --}}
+
                                                             </div>
                                                         </td>
 
-                                                        <td class="m-0 p-0 type_flat" style="display: none">
+                                                        <td class="m-0 p-0 type_flat{{ $pd->id }}" style="display: none">
                                                             <div class="form-label-group in-border m-0 p-0">
                                                                 <input type="text"
                                                                     class="form-control form-control-sm pt-1"
                                                                     id="flat{{ $pd->id }}"
                                                                     name="addmore[{{ $pd->id }}][flat]"
                                                                     placeholder="">
-                                                                {{-- <label for="">Flat Amount</label> --}}
+
                                                             </div>
                                                         </td>
                                                     @elseif($pd->amount_type == 'Flat')
-                                                        <td class="m-0 p-0 type_flat" style="display: none">
+                                                        <td class="m-0 p-0 type_flat{{ $pd->id }}" >
                                                             <div class="form-label-group in-border m-0 p-0">
                                                                 <input value="{{ $pd->flat }}" type="text"
                                                                     class="form-control form-control-sm pt-1"
@@ -234,14 +234,14 @@
                                                             </div>
                                                         </td>
 
-                                                        <td class="m-0 p-0 type_percent">
+                                                        <td class="m-0 p-0 type_percent{{ $pd->id }}" style="display: none">
                                                             <div class="form-label-group in-border m-0 p-0">
                                                                 <input type="text"
                                                                     class="form-control form-control-sm pt-1"
                                                                     id="percent{{ $pd->id }}"
                                                                     name="addmore[{{ $pd->id }}][percent]"
                                                                     placeholder="">
-                                                                {{-- <label for="">Percent Amount</label> --}}
+
                                                             </div>
                                                         </td>
                                                     @endif
@@ -400,24 +400,30 @@
             });
         }
 
-        $('#amount_type').change(function() {
-            const amount_type = $('#amount_type').val();
+        @foreach ($payroll_details as $pd){
 
-            if (amount_type == 'Percentage') {
+            $('#amount_type'+{{ $pd->id }}).change(function() {
 
-                // $('.type_select').css('display', '');
-                $('.type_percent').css('display', '');
-                $('.type_flat').css('display', 'none');
-                $('.type_flat').val(0);;
+                const amount_type = $('#amount_type'+{{ $pd->id }}).val();
 
-            } else if (amount_type == 'Flat') {
-                // $('.type_select').css('display', '');
-                $('.type_flat').css('display', '');
-                $('.type_percent').css('display', 'none');
-                $('.type_percent').val(0);
+                if (amount_type == 'Percentage') {
 
-            }
-        });
+                    // $('.type_select').css('display', '');
+                    $('.type_percent'+{{ $pd->id }}).css('display', '');
+                    $('.type_flat'+{{ $pd->id }}).css('display', 'none');
+                    $('.type_flat'+{{ $pd->id }}).val(0);
+
+                } else if (amount_type == 'Flat') {
+                    // $('.type_select').css('display', '');
+                    $('.type_flat'+{{ $pd->id }}).css('display', '');
+                    $('.type_percent'+{{ $pd->id }}).css('display', 'none');
+                    $('.type_percent'+{{ $pd->id }}).val(0);
+
+                }
+            });
+        }
+        @endforeach
+
     </script>
 
 
@@ -476,13 +482,13 @@
             $("#amount_type" + i).select2({});
 
             $('#amount_type' + i).change(function() {
-                const amount_type = $('#amount_type' + i).val();
+                var amount_type = $('#amount_type' + i).val();
 
                 if (amount_type == 'Percentage') {
 
                     $('.type_percent' + i).css('display', '');
                     $('.type_flat' + i).css('display', 'none');
-                    $('.type_flat' + i).val(0);;
+                    $('.type_flat' + i).val(0);
 
                 } else if (amount_type == 'Flat') {
                     $('.type_flat' + i).css('display', '');

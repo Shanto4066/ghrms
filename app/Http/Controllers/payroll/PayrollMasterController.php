@@ -71,21 +71,28 @@ class PayrollMasterController extends Controller
 
 
         try {
+            // dd($request->addmore);
             foreach ($request->addmore as $key => $value) {
                 // dd($value);
                 $prd = new PayRollDetails;
                 $prd->type = $value['type'];
                 $prd->payroll_item_id = $value['payroll_item_id'];
                 $prd->grade_id = $value['grade_id'];
-                $prd->percent = $value['percent'];
-                $prd->flat = $value['flat'];
                 $prd->amount_type = $value['amount_type'];
+                if($value['amount_type'] == 'Flat'){
+                    $prd->flat = $value['flat'] ?? '';
+                }
+                else{
+                    $prd->percent = $value['percent'];
+                }
                 $prd->applied_on = $value['applied_on'];
                 $prd->editable_item = $value['editable_item'] == 'on' ? '1' : 0;
                 $prd->payroll_master_id = $pm->id;
                 $prd->save();
             }
+
         } catch (\Exception $th) {
+            // dd($th);
             // return redirect()->back()->with('error', $th->getMessage());
             return \Redirect::back()->withErrors(['msg' => 'The Error Message']);
         }
