@@ -94,7 +94,7 @@ Route::group(['middleware' => ['auth','web']], function () {
 
     //Notificatio
     Route::get('/sse-updates', [NotificationController::class, 'sendnotification'])->name('sse-updates');
-    Route::get('/readSingle/{id}', [NotificationController::class, 'readSingle'])->name('readSingle');
+    Route::get('/readSingle/{id}/{rt}', [NotificationController::class, 'readSingle'])->name('readSingle');
     Route::get('/readall/{to_user}', [NotificationController::class, 'readall'])->name('readall');
 
     //Role
@@ -185,7 +185,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/get-data-from-late-attendance-log/{late}/late', [LateAttendanceApplicationController::class, 'lateApplicationBylateId'])->name('list.lateApplicationBylateId');
 
     // late attendance application approve
-    Route::get('/all-late-application-list', [LateAttendanceApplicationApproveController::class, 'index'])->name('attendance.late-application-list');
+    Route::get('/all-late-application-list/{lateapplication_id?}', [LateAttendanceApplicationApproveController::class, 'index'])->name('attendance.late-application-list');
     Route::get('/get-late-application-list', [LateAttendanceApplicationApproveController::class, 'getLateApplicationList'])->name('attendance.get-late-application-list');
     Route::post('/store-late-attendance-approve', [LateAttendanceApplicationApproveController::class, 'store'])->name('store.lateAttendanceApprovedApplication');
 

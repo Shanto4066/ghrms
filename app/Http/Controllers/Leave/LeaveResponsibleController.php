@@ -10,6 +10,7 @@ use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\DB;
 use App\Models\Leave\LeaveApproval;
 use App\Http\Controllers\Controller;
+use App\Models\notification;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
@@ -107,6 +108,20 @@ class LeaveResponsibleController extends Controller
             $leaveApprv->created_by = request()->user()->id;
             $leaveApprv->save();
         }
+
+        $item = new notification();
+        $item->message = 'Responsible has accepted Leave';
+        $item->to_user = $leave->emp_mid;
+        $item->route_type = 'ResponsibleLeaveAccept';
+        $item->from_user = Auth::user()->emp_id;
+        $item->save();
+
+        $item = new notification();
+        $item->message = 'Leave Approval Pending';
+        $item->to_user = $leave->approver;
+        $item->route_type = 'LeaveApplied';
+        $item->from_user = $leave->emp_mid;
+        $item->save();
 
         $leave_info = DB::table('leaves as l')
         ->join('v_emp_info as v', 'l.emp_mid', '=', 'v.id')

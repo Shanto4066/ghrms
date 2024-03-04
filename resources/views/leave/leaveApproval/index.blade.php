@@ -678,20 +678,6 @@
                     name: 'to_date',
 
                 },
-                // {
-                //     data: 'days_count',
-                //     name: 'days_count',
-                // },
-
-                // {
-                //     data: 'reason',
-                //     name: 'reason',
-                // },
-                // {
-                //     render: function(data, type, row) {
-                //         return moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
-                //     }
-                // },
                 {
                     data: 'status',
                     render: function(data, row) {
@@ -896,8 +882,6 @@
             }
 
         });
-
-
 
         function application_details_model(idd, from_date, leave_type, days_count, to_date, quarter_declaration, reason,
             address, remark, full_name, emp_desig, emp_dept, eid, leave_name, application_date, img_link, gnd) {
