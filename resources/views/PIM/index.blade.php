@@ -1643,6 +1643,8 @@
 
                     </div>
                     @php
+                    $total_salary = 0;
+                    $total_deduction = 0;
                         $salary = 0;
                         $deduction = 0;
                         $allowance = 0;
@@ -1666,13 +1668,21 @@
                                                         </td>
                                                     </tbody>
                                                 </table>
+                                                @php
+                                                    $total_salary = $total_salary + $salary;
+                                                @endphp
                                             @endif
                                         @endforeach
+                                                <table class="table table-hover">
+                                                    <tbody>
+                                                        <td><b>Total</b></td>
+                                                        <td><i class="fa-solid fa-bangladeshi-taka-sign"></i> <b>{{ $total_salary }}</b></td>
+                                                    </tbody>
+                                                </table>
                                     @endif
                                     <br>
                                     <h3 class="w3-text-green">Deduction <button type="button" id="add_deduction"
                                             class="btn btn-sm btn-outline-success">
-
                                             Add More +
                                         </button></h3> <br>
                                     @if ($counter > 0)
@@ -1688,11 +1698,21 @@
                                                         </td>
                                                     </tbody>
                                                 </table>
+                                                @php
+                                                     $total_deduction = $total_deduction+$deduction
+                                                @endphp
                                             @endif
                                         @endforeach
 
                                         <table width="100%" id="dynamicTable">
 
+                                        </table>
+
+                                        <table class="table table-hover">
+                                            <tbody>
+                                                <td><b>Total</b></td>
+                                                <td><i class="fa-solid fa-bangladeshi-taka-sign"></i> <b>{{ $total_salary - $total_deduction }}</b></td>
+                                            </tbody>
                                         </table>
                                     @endif
                                     <br>
