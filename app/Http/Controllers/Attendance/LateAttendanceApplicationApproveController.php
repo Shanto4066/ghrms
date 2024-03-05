@@ -11,6 +11,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
+use App\Models\notification;
+
 
 class LateAttendanceApplicationApproveController extends Controller
 {
@@ -19,8 +21,14 @@ class LateAttendanceApplicationApproveController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
+
+        // if ($request->lateapplication_id) {
+        //     dd($request->lateapplication_id);
+        // } 
+        
+
         $me = Auth::user();
         $isAdmin = Auth::user()->role_id;
         if ($isAdmin == 1) { // admin part
@@ -78,6 +86,13 @@ class LateAttendanceApplicationApproveController extends Controller
         $lateLog->approver_note = $request->approval_note;
         $lateLog->status = $request->status;
         $lateLog->save();
+
+        $item = new notification();
+        $item->message = 'Late Approved';
+        $item->to_user = $AttStatusLog->emp_mid;
+        $item->route_type = 'LateApproved';
+        $item->from_user = Auth::user()->emp_id;
+        $item->save();
 
         return response()->json(['messege' => $request->status . ' successfully.', 'types' => 's']);
 

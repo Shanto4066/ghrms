@@ -2,21 +2,22 @@
 
 namespace App\Http\Controllers\Leave;
 
-use App\Http\Controllers\Controller;
-use App\Models\Attendance\t_att_status_log as AttStatusLog;
+use DateTime;
+use DatePeriod;
+use DateInterval;
+use Carbon\Carbon;
 use App\Models\emp\Emp;
 use App\Models\Leave\Leave;
-use App\Models\Leave\LeaveApproval;
-use Carbon\Carbon;
-use DateInterval;
-use DatePeriod;
-use DateTime;
+use App\Models\notification;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Yajra\DataTables\DataTables;
-use Illuminate\Support\Facades\Mail;
 use App\Mail\notification_mail;
+use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\DB;
+use App\Models\Leave\LeaveApproval;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use App\Models\Attendance\t_att_status_log as AttStatusLog;
 
 class LeaveApprovalController extends Controller
 {
@@ -145,6 +146,44 @@ class LeaveApprovalController extends Controller
         $leave->status = $request->status;
         $leave->approver = $request->approver ? $request->approver : $leave->approver;
         $save = $leave->save();
+
+        if ($request->status==2) {
+            $item = new notification();
+            $item->message = 'Leave Revised Request';
+            $item->to_user = $leave->emp_mid;
+            $item->route_type = 'LeaveAction';
+            $item->from_user = Auth::user()->emp_id;
+            $item->save();
+        } else if($request->status==3) {
+            $item = new notification();
+            $item->message = 'Leave Recommended';
+            $item->to_user = $leave->emp_mid;
+            $item->route_type = 'LeaveAction';
+            $item->from_user = Auth::user()->emp_id;
+            $item->save();
+        }else if($request->status==4) {
+            $item = new notification();
+            $item->message = 'Leave Approved';
+            $item->to_user = $leave->emp_mid;
+            $item->route_type = 'LeaveAction';
+            $item->from_user = Auth::user()->emp_id;
+            $item->save();
+        }else if($request->status==5) {
+            $item = new notification();
+            $item->message = 'Leave Rejected';
+            $item->to_user = $leave->emp_mid;
+            $item->route_type = 'LeaveAction';
+            $item->from_user = Auth::user()->emp_id;
+            $item->save();
+        }else {
+            $item = new notification();
+            $item->message = 'Leave Action';
+            $item->to_user = $leave->emp_mid;
+            $item->route_type = 'LeaveAction';
+            $item->from_user = Auth::user()->emp_id;
+            $item->save();
+        }
+        
 
         if ($save) {
             $leaveApprv = new LeaveApproval;

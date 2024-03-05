@@ -30,6 +30,7 @@ class LateAttendanceApplicationController extends Controller
         $item = new notification();
         $item->message = 'Late Approval Pending';
         $item->to_user = $request->approver_id;
+        $item->route_type = 'LateApplied';
         $item->from_user = Auth::user()->emp_id;
         $item->save();
 

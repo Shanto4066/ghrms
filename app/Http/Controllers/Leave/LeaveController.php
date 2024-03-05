@@ -20,6 +20,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use App\Models\LeaveEntitlement\LeaveEntitlement as LeaEnt;
 use App\Mail\notification_mail;
+use App\Models\notification;
+
 
 class LeaveController extends Controller
 {
@@ -418,6 +420,22 @@ class LeaveController extends Controller
             $leave->created_by = Auth::user()->id;
             $leave->save();
 
+            if ($leave_type==1) {
+                $item = new notification();
+                $item->message = 'Leave Responsible Request';
+                $item->to_user = $backup_person;
+                $item->route_type = 'LeaveAppliedr';
+                $item->from_user = Auth::user()->emp_id;
+                $item->save();
+            } else {
+                $item = new notification();
+                $item->message = 'Leave Approval Pending';
+                $item->to_user = $approver;
+                $item->route_type = 'LeaveApplied';
+                $item->from_user = Auth::user()->emp_id;
+                $item->save();
+            }
+            
             $leave_info = DB::table('leaves as l')
             ->join('v_emp_info as v', 'l.emp_mid', '=', 'v.id')
             ->where('l.id', $leave->id)

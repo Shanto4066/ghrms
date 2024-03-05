@@ -10,12 +10,32 @@ use Illuminate\Support\Facades\Auth;
 class NotificationController extends Controller
 {
 
-    public function readSingle($id)
+    public function readSingle($id,$rt)
     {
+        // dd($id);
         $notifications =notification::find($id);
         $notifications->is_read = 1;
         $notifications->update();
-        return back();
+        if ($rt=='LateApplied') {
+            return redirect()->route('attendance.late-application-list');
+        } else if($rt=='LateApproved') {
+            return redirect()->route('attendance.my-attendance');
+        } else if($rt=='LeaveAppliedr') {
+            return redirect()->route('leave_responsible');
+        }else if($rt=='LeaveApplied') {
+            return redirect()->route('leave_approval');
+        }
+        else if($rt=='ResponsibleLeaveAccept') {
+            return redirect()->route('leave_application');
+        }
+        else if($rt=='LeaveAction') {
+            return redirect()->route('leave_application');
+        }
+        else{
+            return back();
+        }
+        
+        
     }
 
     public function readall($to_user)
@@ -38,7 +58,7 @@ class NotificationController extends Controller
 
             $senderInfo = DB::table('notifications as n')->join('users as u','u.emp_id','=','n.from_user')
                 ->where('to_user', Auth()->user()->emp_id)
-                ->selectRaw('u.name,n.message,date_format(n.created_at,"%h:%m %p") time,n.is_read')
+                ->selectRaw('n.id,u.name,n.message,date_format(n.created_at,"%h:%i %p") time,n.is_read,route_type')
                 ->orderByDesc('n.id')
                 ->get();
 
