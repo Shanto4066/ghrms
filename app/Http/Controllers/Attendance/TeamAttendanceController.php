@@ -31,17 +31,18 @@ class TeamAttendanceController extends Controller
             $data1 = Emp::where('status', 'Active')->where('hobu', $hobu_id);
             $data2 = Emp::where('status', 'Active')->where('line_manager', $hobu_id)->union($data1);
             $empsws = $data2->get();
-
         }
-        $today_att_sum = DB::select('select  sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,
-        sum(Leaveses) leaves,sum(Weekend) "Weekend",sum(Holiday) "Holiday", sum(LR) "LR" from(
-        select full_name, sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",
-        sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR" from v_team_att1
-        where att_date=date(now()) and hobu =? group by full_name
+        $today_att_sum = DB::select('select sum(Present) Present,sum(absnt) absnt,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,sum(Leaveses) leaves,sum(Weekends) "Weekend",
+        sum(Holidays) "Holiday",sum(LRS) "LR",sum(In_Lieus) "In_Lieu",sum(Duty_Travels) "Duty_Travel",sum(Rosters) "Roster" from(
+        select full_name,sum(Present) Present,sum(Absent) absnt,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,sum(Leaves) Leaveses,sum(Weekend) "Weekends",
+        sum(Holiday) "Holidays",sum(Late_rejected) "LRS",sum(In_Lieu) "In_Lieus",sum(Duty_Travel) "Duty_Travels",sum(Roster) "Rosters" 
+        from v_team_att1 
+        where att_date =curdate() and hobu=? group by full_name
         union
-        select full_name, sum(Present) Present,sum(Absent) Absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",
-        sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR" from v_team_att1
-        where att_date=date(now()) and line_manager =? group by full_name)C ', [$hobu_id, $hobu_id]);
+        select full_name,sum(Present) Present,sum(Absent) absnt,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,sum(Leaves) Leaveses,sum(Weekend) "Weekends",
+        sum(Holiday) "Holidays",sum(Late_rejected) "LRS",sum(In_Lieu) "In_Lieus",sum(Duty_Travel) "Duty_Travels",sum(Roster) "Rosters" 
+        from v_team_att1 
+        where att_date =curdate() and line_manager=? group by full_name)s', [$hobu_id, $hobu_id]);
 
         return view('attendance.team_attendance.index', compact('empsws', 'today_att_sum'));
     }
@@ -54,11 +55,11 @@ class TeamAttendanceController extends Controller
         $to_date = date_format(date_create($request->to_date), "Y-m-d");
 
         $me = Auth::user()->emp_id;
-
+ 
             $data1 = DB::table('v_team_att1')
                 ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
                 ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
-                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')->whereBetween('v_team_att1.att_date', [$from_date, $to_date])
+                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",sum(In_Lieu) In_Lieu,sum(Roster) roster,sum(Duty_Travel) Duty_Travel,emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')->whereBetween('v_team_att1.att_date', [$from_date, $to_date])
                 ->groupBy('v_team_att1.full_name')
                 ->where('emps.line_manager', $me);
 
@@ -73,7 +74,7 @@ class TeamAttendanceController extends Controller
             $data = DB::table('v_team_att1')
                 ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
                 ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
-                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')
+                ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",sum(In_Lieu) In_Lieu,sum(Roster) roster,sum(Duty_Travel) Duty_Travel,emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')
                 ->whereBetween('att_date', [$from_date, $to_date])
                 ->groupBy('v_team_att1.full_name')
                 ->where('emps.hobu', $me)

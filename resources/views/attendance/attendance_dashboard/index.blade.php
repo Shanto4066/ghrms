@@ -3,78 +3,8 @@
 @section('subhead')
     <title>Attendance Dashboard</title>
     <style>
-        .card-dashboard {
-            font-weight: 500;
-            font-size: 16px;
-            color: #ffffff;
-            text-transform: capitalize;
-        }
-
-        .card-count {
-            font-weight: 700;
-            font-size: 30px;
-        }
-
-        .select2 {
-            width: 100% !important;
-            padding: 0;
-        }
-
-        .knob1 {
-
-            padding: 0px !important;
-            appearance: none !important;
-            width: 44px !important;
-            height: 26px !important;
-            vertical-align: middle;
-            margin-top: -54px !important;
-            margin-left: 18px !important;
-            font: bold 16px Arial;
-            text-align: center !important;
-            color: #000 !important;
-        }
-
-        .circle {
-            background: #228eedb8;
-            border-radius: 50%;
-            width: 100px;
-            height: 100px;
-            margin-left: 52px;
-            margin-top: 15px;
-        }
-
-        .item {
-            /* margin-left: 32px; */
-            padding-top: 30px;
-        }
-
-        .timeline-item {
-            padding: 20px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            margin-bottom: 20px;
-        }
-
         table tr {
             white-space: nowrap;
-        }
-
-        @media only screen and (max-width: 600px) {
-            .circle {
-                background: #228eedb8;
-                border-radius: 50%;
-                width: 100px;
-                height: 100px;
-                margin: 0px 0 0 105px;
-            }
-
-            .first {
-                order: 2;
-            }
-
-            .second {
-                order: 1;
-            }
         }
 
         .th90 {
@@ -96,6 +26,7 @@
             <div class="card-body m-1 p-0">
 
                 <div class="row m-1 p-0">
+
                     <div class="col-md-4 m-0 p-0">
                         <div class="card-body" style="min-height: 200px;">
                             <form id="attendance-search">
@@ -133,7 +64,7 @@
                                                         @elseif ($emp->company_type == 'BO')
                                                             {{ $emp->brandCompany->brand_name ?? '' }}
                                                         @endif
-                                                        ]
+                                                        ,{{ $emp->emp_code ?? '' }},{{ $emp->machine_id ?? '' }}]
                                                     </option>
                                                 @endforeach
                                             </select>
@@ -465,8 +396,8 @@
                     }
                 },
                 columnDefs: [{
-                    "defaultContent": "0",
-                    "targets": "_all",
+                    defaultContent: "0",
+                    targets: "_all",
                 }],
                 columns: [{
                         visible: false,
@@ -584,9 +515,7 @@
         });
 
         function Calldetails(emp_mid, from_date, to_date) {
-            // window.location.href = route('team-Attendance.getTeamEmpAttendanceList', [emp_mid, from_date, to_date]);
             window.location.href = route('attendance.getTeamEmpAttendanceList', [emp_mid, from_date, to_date]);
-            // window.location.href =route('desiglist');
         }
     </script>
 @endsection

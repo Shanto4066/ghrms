@@ -141,7 +141,7 @@
                                                         @elseif ($emp->company_type == 'BO')
                                                             {{ $emp->brandCompany->brand_name ?? '' }}
                                                         @endif
-                                                        ]</option>
+                                                        ,{{ $emp->emp_code ?? '' }},{{ $emp->machine_id ?? '' }}]</option>
                                                 @endforeach
                                             </select>
                                             <label for="status">Employee</label>
