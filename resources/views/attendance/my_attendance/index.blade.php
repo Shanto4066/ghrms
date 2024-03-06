@@ -842,7 +842,6 @@
         });
 
         //date range
-
         function attendance_flter(from_date, to_date, status) {
 
             //data table
@@ -851,6 +850,9 @@
                 serverSide: false,
                 pageLength: 30,
                 responsive: true,
+                dom: "<'row'<'col-sm-4'l><'col-sm-4'<'toolbar'>><'col-sm-4'f>>" +
+                    "<'row'<'col-sm-12'tr>>" +
+                    "<'row'<'col-sm-5'i><'col-sm-7'p>>",
                 columnDefs: [{
                         defaultContent: "0",
                         targets: "_all",
@@ -872,7 +874,8 @@
                 },
                 initComplete: function(settings, json) {
                     // moment(testDate).format('MM/DD/YYYY');
-
+                    $('div.toolbar').html('Some Actions Might Take 15 Minutes For Process..');
+                    $('div.toolbar').addClass('text-center text-capitalize fs-2 fw-bolder');
                     $('.title-of-represent').html('<b>Attendance from ' + moment(from_date).format(
                         'DD-MMM-YYYY') + ' To ' + moment(to_date).format('DD-MMM-YYYY') + '</b>');
 
@@ -990,7 +993,8 @@
                             var rIntime = row.intime;
                             var rStatus = row.status;
 
-                            if (rStatus=='Weekend' && rIntime!=null || rStatus=='Holiday' && rIntime!=null) {
+                            if (rStatus == 'Weekend' && rIntime != null || rStatus == 'Holiday' &&
+                                rIntime != null) {
                                 var html = '';
                                 html += '<div class="d-block">';
                                 html += '<div class="titles" >' + dayName +

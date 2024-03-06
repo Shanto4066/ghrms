@@ -83,15 +83,14 @@ class AttendanceDashboardController extends Controller
             ->join('v_emp_info as vi','lg.emp_mid','vi.id')
             ->selectRaw('lg.emp_mid,vi.full_name,vi.depart_name,vi.desig_name,att_date,intime,outtime,working_hour,status')
             ->where('lg.emp_mid', $request->emp_id)
+            ->orderByDesc('att_date')
             ->whereBetween('att_date', [$from_date, $to_date]);
             if ($request->emp_id) {
                 $data->where('lg.emp_mid', $request->emp_id);
             }
-            
-            
+                        
             return DataTables::of($data)->addIndexColumn() ->make(true);
 
-        
     }
 
 }
