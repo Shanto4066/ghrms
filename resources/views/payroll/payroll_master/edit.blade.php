@@ -252,7 +252,7 @@
                                                             value="0" />
                                                         <input type="checkbox"
                                                             {{ $pd->editable_item == 1 ? 'checked' : '' }} value="1"
-                                                            name="editable_item" id="editable_item{{ $pd->id }}">
+                                                            name="addmore[{{ $pd->id }}][editable_item]" id="editable_item{{ $pd->id }}">
                                                         <label for="">Editable or not</label>
 
                                                     </td>
@@ -468,7 +468,7 @@
                 i +
                 '][flat]" placeholder="">  </div> </td> <td class="m-0 p-0 text-center"><input type="hidden" name="addmore[' +
                 i +
-                '][editable_item]" value="0" /> <input type="checkbox" name="addmore[' +
+                '][editable_item]" value="0" /> <input type="checkbox" value="1" name="addmore[' +
                 i +
                 '][editable_item]" id="editable_item' +
                 i +

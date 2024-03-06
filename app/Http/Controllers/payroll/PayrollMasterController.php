@@ -39,7 +39,7 @@ class PayrollMasterController extends Controller
 
     public function update(Request $request,Payroll_master $id)
     {
-
+        // dd($request->addmore);
         $validator = validator($request->all(),
             ['company_type' => 'required'],
             ['type' => 'required'],
@@ -71,7 +71,7 @@ class PayrollMasterController extends Controller
 
 
         try {
-            // dd($request->addmore);
+
             foreach ($request->addmore as $key => $value) {
                 // dd($value);
                 $prd = new PayRollDetails;
@@ -86,7 +86,7 @@ class PayrollMasterController extends Controller
                     $prd->percent = $value['percent'];
                 }
                 $prd->applied_on = $value['applied_on'];
-                $prd->editable_item = $value['editable_item'] == 'on' ? '1' : 0;
+                $prd->editable_item = $value['editable_item'] == 1 ? '1' : 0;
                 $prd->payroll_master_id = $pm->id;
                 $prd->save();
             }
