@@ -20,7 +20,7 @@ class AttendanceDashboardController extends Controller
     public function index()
     {
         $empes = Emp::get();
- 
+
         $today_att_sum = DB::select('select sum(Present) Present,sum(Absent) absnt,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,sum(Leaves) leaves,sum(Weekend) "Weekend",
         sum(Holiday) "Holiday",sum(Late_rejected) "LR",sum(In_Lieu) "In_Lieu",sum(Duty_Travel) "Duty_Travel",sum(Roster) "Roster" from v_team_att1 where att_date =curdate()');
 
@@ -32,7 +32,7 @@ class AttendanceDashboardController extends Controller
 
             $from_date = date_format(date_create($request->from_date), "Y-m-d");
             $to_date = date_format(date_create($request->to_date), "Y-m-d");
- 
+
 
             $data = DB::table('v_team_att1 as vta')
                 ->join('v_emp_info as vei', 'vei.id', 'vta.emp_mid')
@@ -42,7 +42,7 @@ class AttendanceDashboardController extends Controller
             if ($request->employee_id) {
                 $data->where('vta.emp_mid', $request->employee_id)->get();
             }
-           
+
             if ($request->deprt_id) {
                 $data->where('vei.department_id', $request->deprt_id)->get();
             }
@@ -51,7 +51,7 @@ class AttendanceDashboardController extends Controller
                 ->addIndexColumn()
                 ->make(true);
 
-        
+
     }
 
     public function getTeamEmpAttendanceList(Request $request)
@@ -81,14 +81,14 @@ class AttendanceDashboardController extends Controller
 
             $data = DB::table('t_att_status_log as lg')
             ->join('v_emp_info as vi','lg.emp_mid','vi.id')
-            ->selectRaw('lg.emp_mid,vi.full_name,vi.depart_name,vi.desig_name,att_date,intime,outtime,working_hour,status')
+            ->selectRaw('lg.id as ids,lg.late_reason,lg.emp_mid,vi.full_name,vi.depart_name,vi.desig_name,att_date,intime,outtime,working_hour,status')
             ->where('lg.emp_mid', $request->emp_id)
             ->orderByDesc('att_date')
             ->whereBetween('att_date', [$from_date, $to_date]);
             if ($request->emp_id) {
                 $data->where('lg.emp_mid', $request->emp_id);
             }
-                        
+
             return DataTables::of($data)->addIndexColumn() ->make(true);
 
     }
