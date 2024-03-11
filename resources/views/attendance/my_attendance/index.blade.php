@@ -245,6 +245,8 @@
 
             </div>
         </div>
+        @isset($myLineManager)
+
         <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable"
             width="100%">
             <thead>
@@ -263,6 +265,7 @@
 
             </tbody>
         </table>
+        @endisset
     </div>
 
 
