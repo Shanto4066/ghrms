@@ -24,8 +24,14 @@ class AttendanceController extends Controller
         $empss = Emp::where('id', '<>', $me->emp_id)
             ->where('status', 'Active')->where('emp_type', '<>', '9')->where('emp_type', '<>', '10')->get();
         $myempData = Emp::where('id', $me->emp_id)->first();
-        $myLineManager = Emp::where('id', $myempData->line_manager)->get();
 
+        if($myempData){
+            $myLineManager = Emp::where('id', $myempData->line_manager)->get();
+
+        }else{
+            $myLineManager = [];
+
+        }
         return view('attendance.my_attendance.index', compact('all_leave_types_name', 'empss', 'myLineManager'));
     }
 

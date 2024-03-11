@@ -298,17 +298,16 @@
                             <div class="float-end">
 
                                 @isset($emp)
-                                @isset($payRoll)
-                                    @if ($emp->gross_salary > 0)
-                                        &nbsp;
-                                        <i class="fa fa-check-circle" style="color:greenyellow;"></i>
-                                    @endif
-
+                                    @isset($payRoll)
+                                        @if ($emp->gross_salary > 0)
+                                            &nbsp;
+                                            <i class="fa fa-check-circle" style="color:greenyellow;"></i>
+                                        @endif
                                     @else
                                         &nbsp;
 
-                                    <i class="fa fa-check-circle" style="color:rgb(137, 143, 131);"></i>
-                                @endisset
+                                        <i class="fa fa-check-circle" style="color:rgb(137, 143, 131);"></i>
+                                    @endisset
                                 @endisset
                             </div>
                         </div>
@@ -1643,8 +1642,8 @@
 
                     </div>
                     @php
-                    $total_salary = 0;
-                    $total_deduction = 0;
+                        $total_salary = 0;
+                        $total_deduction = 0;
                         $salary = 0;
                         $deduction = 0;
                         $allowance = 0;
@@ -1664,7 +1663,7 @@
                                                         <td>
 
                                                             <i class="fa-solid fa-bangladeshi-taka-sign"></i>
-                                                            {{ $salary = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
+                                                            {{ $salary = ($emp->gross_salary * $item->percent ?? $item->flat) / 100 }}
                                                         </td>
                                                     </tbody>
                                                 </table>
@@ -1673,14 +1672,16 @@
                                                 @endphp
                                             @endif
                                         @endforeach
-                                                <table class="table table-hover">
-                                                    <tbody>
-                                                        <td><b>Total</b></td>
-                                                        <td><i class="fa-solid fa-bangladeshi-taka-sign"></i> <b>{{ $total_salary }}</b></td>
-                                                    </tbody>
-                                                </table>
+                                        <table class="table table-hover">
+                                            <tbody>
+                                                <td><b>Total</b></td>
+                                                <td><i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                                                    <b>{{ $total_salary }}</b></td>
+                                            </tbody>
+                                        </table>
                                     @endif
                                     <br>
+
                                     <h3 class="w3-text-green">Deduction <button type="button" id="add_deduction"
                                             class="btn btn-sm btn-outline-success">
                                             Add More +
@@ -1692,14 +1693,31 @@
                                                     <tbody>
                                                         <td>{{ $item->payroll_item->item_name }}</td>
                                                         <td>
+                                                            @if ($item->editable_item != 1)
+                                                                <i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                                                                @if ($item->applied_on)
+                                                                    @php
+                                                                        $which_info = $item->payroll_item_rate($payRoll->id,$item->applied_on);
 
-                                                            <i class="fa-solid fa-bangladeshi-taka-sign"></i>
-                                                            {{ $deduction = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
+                                                                        $per_info = $item->payroll_item_rate($payRoll->id,$item->payroll_item_id);
+
+                                                                        $grss = ($emp->gross_salary * $which_info->percent) / 100;
+                                                                    @endphp
+                                                                    {{ $deduction =  ($grss * $per_info->percent) / 100 }}
+                                                                @else
+                                                                    {{ $deduction = ($emp->gross_salary * $item->percent ?? $item->flat) / 100 }}
+                                                                @endif
+                                                            @else
+                                                                <input type="text" class="form-control" id=""
+                                                                    name=""
+                                                                    value="{{ $item->percent ?? $item->flat }}">
+                                                            @endif
                                                         </td>
+
                                                     </tbody>
                                                 </table>
                                                 @php
-                                                     $total_deduction = $total_deduction+$deduction
+                                                    $total_deduction = $total_deduction + $deduction;
                                                 @endphp
                                             @endif
                                         @endforeach
@@ -1711,7 +1729,8 @@
                                         <table class="table table-hover">
                                             <tbody>
                                                 <td><b>Total</b></td>
-                                                <td><i class="fa-solid fa-bangladeshi-taka-sign"></i> <b>{{ $total_salary - $total_deduction }}</b></td>
+                                                <td><i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                                                    <b>{{ $total_deduction }}</b></td>
                                             </tbody>
                                         </table>
                                     @endif
@@ -1726,8 +1745,15 @@
                                                     <tbody>
                                                         <td>{{ $item->payroll_item->item_name }}</td>
                                                         <td>
-                                                            <i class="fa-solid fa-bangladeshi-taka-sign"></i>
-                                                            {{ $allowance = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
+                                                            @if ($item->editable_item != 1)
+                                                                <i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                                                                {{ $allowance = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
+                                                            @else
+                                                                <input type="text" class="form-control" id=""
+                                                                    name=""
+                                                                    value="{{ $item->percent ?? $item->flat }}">
+                                                            @endif
+
                                                         </td>
                                                     </tbody>
                                                 </table>
@@ -1804,7 +1830,8 @@
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="office_phone" class="form-control"
-                                                        form="form_contact" placeholder="Enter Phone" name="office_phone"
+                                                        form="form_contact" placeholder="Enter Phone"
+                                                        name="office_phone"
                                                         @isset($emp_contact)
                                                             value="{{ $emp_contact->office_phone }}"
                                                         @endisset
