@@ -32,11 +32,11 @@
                             <form id="attendance-search">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <div class="form-label-group in-border mt-3">
-                                            <input form="attendance-search" value="" type="text" id="date_form1"
-                                                class="form-control daterangea-picker-multi-date" placeholder="Date"
-                                                name="date" autocomplete="off">
-                                            <label for="date">Date</label>
+                                        <div class="masterdiv">
+                                            <i class="fa fa-calendar lefticon text-primary"></i>
+                                            <input class="input-field" name="date" form="attendance-search"
+                                                value="" type="text" id="date_form1">
+                                            <i class="fa fa-caret-down righticon"></i>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
@@ -268,7 +268,8 @@
                     'Today': [moment(), moment()],
                     'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
                     'Last 7 Days': [moment().subtract(6, 'days'), moment()],
-                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'Last 15 Days': [moment().subtract(15, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(30, 'days'), moment()],
                     'This Month': [moment().startOf('month'), moment().endOf('month')],
                     'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf(
                         'month')]
