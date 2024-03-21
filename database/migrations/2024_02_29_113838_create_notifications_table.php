@@ -15,8 +15,10 @@ return new class extends Migration
     {
         Schema::create('notifications', function (Blueprint $table) {
             $table->id();
+            $table->integer('from_user');
             $table->integer('to_user');
             $table->string('message');
+            $table->string('route_type');
             $table->boolean('is_send')->default(0);
             $table->boolean('is_read')->default(0);
             $table->timestamps();
