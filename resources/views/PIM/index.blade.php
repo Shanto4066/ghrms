@@ -1767,6 +1767,11 @@
                                     <p class="text-center w3-text-red">Payroll Policy Not Configured.</p>
                                 @endisset
                             </div>
+                            <div class="text-end mt-3">
+                                <button type="button" id=""
+                                    class="btn-hover-sm color-5 hvr-grow m-3"><i class="w-5 h-5"></i>
+                                    Save</button>
+                            </div>
                         </div>
                     </div>
 
