@@ -43,6 +43,7 @@ class pimController extends Controller
 
         $user_info = User::where('emp_id', $request->emp)->first();
 
+        // vertion 1.0
         if($emp){
             $payRoll = Payroll_master::where('company_type',$emp->company_type)->where('company_id',$emp->company_id)->first();
             $counter = 1;
@@ -56,6 +57,10 @@ class pimController extends Controller
             $deductions_item = [];
             $allowances_item = [];
         }
+
+        // version 2.0
+
+
 
         return view('PIM.index', compact('emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health','payRoll','counter','deductions_item','allowances_item'));
     }
@@ -309,6 +314,18 @@ class pimController extends Controller
 
         return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $rowId]);
     }
+
+    // public function salarystore(Request $request)
+    // {
+    //     $rowId = $request->input('id');
+
+    //     dd($request->all());
+    //     $emps = Emp::where(['id' => $rowId])->first();
+    //     $full_name = $emps->f_name;
+    //     $emp_mid = $emps->emp_code;
+    //     $gross_salary = $request->gross_salary;
+    //     $effective_from = $request->effective_from;
+    // }
 
     public function educationStore(Request $request)
     {

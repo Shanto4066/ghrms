@@ -246,6 +246,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/getEmps', [pimController::class, 'getData'])->name('pimgetEmps');
     Route::get('/updateUserStatus', [pimController::class, 'updateUserStatus'])->name('pimupdateUserStatus');
     Route::post('/pim-store', [pimController::class, 'store'])->name('pim-store');
+    Route::post('/pim-salary-store', [pimController::class, 'salarystore'])->name('pim-salary-store');
     Route::post('/pim-service-store', [pimController::class, 'serviceStore'])->name('pim-service-store');
     Route::post('/pim-education-store', [pimController::class, 'educationStore'])->name('pim-education-store');
     Route::post('/pim-training-store', [pimController::class, 'trainingStore'])->name('pim-training-store');
