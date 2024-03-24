@@ -1792,8 +1792,30 @@
                             </div>
                         </form> --}}
                         <div class="card">
+                            <div class="card-header">
+                                <div class="d-flex">
+                                    <button class="btn btn-sm btn-success">Add New</button>
+                                </div>
+                            </div>
                             <div class="card-body">
-
+                                <table class="table table-responsive border table-bordered table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Gross Salary</th>
+                                            <th>Entry Type</th>
+                                            <th>Effective From</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <td>
+                                            50000
+                                        </td>
+                                        <td>Initial</td>
+                                        <td>02-Jul-2023</td>
+                                        <td><button class="btn btn-sm btn-success">Details</button></td>
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
@@ -1858,8 +1880,7 @@
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="office_phone" class="form-control"
-                                                        form="form_contact" placeholder="Enter Phone"
-                                                        name="office_phone"
+                                                        form="form_contact" placeholder="Enter Phone" name="office_phone"
                                                         @isset($emp_contact)
                                                             value="{{ $emp_contact->office_phone }}"
                                                         @endisset
@@ -4692,6 +4713,7 @@
                 contactSave();
             }
         }
+
         function salaryFormCheck() {
 
             var btn = document.getElementById('salary_form');
@@ -4825,50 +4847,50 @@
 
         }
 
-        function salarySave(){
+        function salarySave() {
             var allInputs = $("#form_salary").serialize();
             // alert(allInputs);
             // if (salaryValue == allInputs) {
             //     message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
             // } else {
-                $.ajax({
-                    beforeSend: function() {
-                        $('#llogo').show();
-                    },
-                    error: function(res) {
-                        $('#llogo').hide();
-                        const ErrowArray = res.responseJSON['message'];
-                        const EE = res.responseJSON['exception'];
-                        const msgs = ErrowArray.split(':');
-                        if (EE == 'ErrorException') {
+            $.ajax({
+                beforeSend: function() {
+                    $('#llogo').show();
+                },
+                error: function(res) {
+                    $('#llogo').hide();
+                    const ErrowArray = res.responseJSON['message'];
+                    const EE = res.responseJSON['exception'];
+                    const msgs = ErrowArray.split(':');
+                    if (EE == 'ErrorException') {
 
-                            message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
-                        } else {
-                            message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
-                        }
-                    },
-                    complete: function() {
-                        $('#llogo').hide();
-                    },
-                    type: 'POST',
-                    url: "{{ route('pim-salary-store') }}",
-
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    data: allInputs,
-                    success: function(res) {
-                        if (res.types == 'e') {
-                            message(res.messege, '#FF0000', 'white', 'error', 'error');
-
-                        } else {
-
-                            window.location.href = "/pimindexNew/" + res.emp_table_id;
-
-                            message(res.messege, '#29912b', 'white', 'error', 'Success');
-                        }
+                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                    } else {
+                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
                     }
-                });
+                },
+                complete: function() {
+                    $('#llogo').hide();
+                },
+                type: 'POST',
+                url: "{{ route('pim-salary-store') }}",
+
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: allInputs,
+                success: function(res) {
+                    if (res.types == 'e') {
+                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+
+                    } else {
+
+                        window.location.href = "/pimindexNew/" + res.emp_table_id;
+
+                        message(res.messege, '#29912b', 'white', 'error', 'Success');
+                    }
+                }
+            });
             // }
         }
 
