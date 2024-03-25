@@ -1793,9 +1793,8 @@
                         </form> --}}
                         <div class="card">
                             <div class="card-header">
-                                <div class="d-flex">
-                                    <button class="btn btn-sm btn-success">Add New</button>
-                                </div>
+                                <a href="{{ route('pim-salary-create') }}" class="btn btn-sm btn-outline-info float-end">Add New</a>
+
                             </div>
                             <div class="card-body">
                                 <table class="table table-responsive border table-bordered table-striped table-hover">
@@ -1808,12 +1807,20 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <td>
-                                            50000
-                                        </td>
-                                        <td>Initial</td>
-                                        <td>02-Jul-2023</td>
-                                        <td><button class="btn btn-sm btn-success">Details</button></td>
+                                        @foreach ($salary_master as $sm)
+
+                                        <tr>
+
+                                            <td>
+                                                {{ $sm->gross_salary }}
+                                            </td>
+                                            <td>{{ $sm->entry_type }}</td>
+                                            <td>
+                                                {{ date_format(new DateTime($sm->effective_from), 'd-M-Y') }}
+                                                </td>
+                                            <td><a href="{{ route('pim-salary-break-down',$sm->id) }}" class="btn btn-sm btn-outline-success">Details</a></td>
+                                        </tr>
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>
