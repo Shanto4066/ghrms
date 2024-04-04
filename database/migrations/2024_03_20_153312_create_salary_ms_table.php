@@ -19,8 +19,8 @@ return new class extends Migration
             $table->string('full_name');
             $table->integer('gross_salary');
             $table->date('effective_from');
-            $table->string('entry_type');
-            $table->string('status')->default('1');
+            $table->string('entry_type');// initial, increment, special review,
+            $table->string('status')->default('1'); // active
             $table->string('created_by');
             $table->string('updated_by')->nullable();
             $table->timestamps();

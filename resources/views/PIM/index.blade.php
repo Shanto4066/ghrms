@@ -1650,127 +1650,179 @@
                     @endphp
                     {{-- Salary --}}
                     <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="Salary">
-                        <div class="card">
-                            <div class="card-body">
-                                @isset($payRoll)
-                                    <h3 class="w3-text-red">Salary</h3> <br>
-                                    @if ($counter > 0)
-                                        @foreach ($payRoll->payrole_details as $item)
-                                            @if ($item->payroll_item->type == 1)
-                                                <table class="table table-hover">
-                                                    <tbody>
-                                                        <td>{{ $item->payroll_item->item_name }}</td>
-                                                        <td>
 
-                                                            <i class="fa-solid fa-bangladeshi-taka-sign"></i>
-                                                            {{ $salary = ($emp->gross_salary * $item->percent ?? $item->flat) / 100 }}
-                                                        </td>
-                                                    </tbody>
-                                                </table>
-                                                @php
-                                                    $total_salary = $total_salary + $salary;
-                                                @endphp
-                                            @endif
-                                        @endforeach
-                                        <table class="table table-hover">
-                                            <tbody>
-                                                <td><b>Total</b></td>
-                                                <td><i class="fa-solid fa-bangladeshi-taka-sign"></i>
-                                                    <b>{{ $total_salary }}</b></td>
-                                            </tbody>
-                                        </table>
-                                    @endif
-                                    <br>
 
-                                    <h3 class="w3-text-green">Deduction <button type="button" id="add_deduction"
-                                            class="btn btn-sm btn-outline-success">
-                                            Add More +
-                                        </button></h3> <br>
-                                    @if ($counter > 0)
-                                        @foreach ($payRoll->payrole_details as $item)
-                                            @if ($item->payroll_item->type == 3)
-                                                <table class="table table-hover">
-                                                    <tbody>
-                                                        <td>{{ $item->payroll_item->item_name }}</td>
-                                                        <td>
-                                                            @if ($item->editable_item != 1)
-                                                                <i class="fa-solid fa-bangladeshi-taka-sign"></i>
-                                                                @if ($item->applied_on)
-                                                                    @php
-                                                                        $which_info = $item->payroll_item_rate($payRoll->id,$item->applied_on);
-
-                                                                        $per_info = $item->payroll_item_rate($payRoll->id,$item->payroll_item_id);
-
-                                                                        $grss = ($emp->gross_salary * $which_info->percent) / 100;
-                                                                    @endphp
-                                                                    {{ $deduction =  ($grss * $per_info->percent) / 100 }}
-                                                                @else
-                                                                    {{ $deduction = ($emp->gross_salary * $item->percent ?? $item->flat) / 100 }}
-                                                                @endif
-                                                            @else
-                                                                <input type="text" class="form-control" id=""
-                                                                    name=""
-                                                                    value="{{ $item->percent ?? $item->flat }}">
-                                                            @endif
-                                                        </td>
-
-                                                    </tbody>
-                                                </table>
-                                                @php
-                                                    $total_deduction = $total_deduction + $deduction;
-                                                @endphp
-                                            @endif
-                                        @endforeach
-
-                                        <table width="100%" id="dynamicTable">
-
-                                        </table>
-
-                                        <table class="table table-hover">
-                                            <tbody>
-                                                <td><b>Total</b></td>
-                                                <td><i class="fa-solid fa-bangladeshi-taka-sign"></i>
-                                                    <b>{{ $total_deduction }}</b></td>
-                                            </tbody>
-                                        </table>
-                                    @endif
-                                    <br>
-
-                                    <h3 class="w3-text-blue">Allowance <button type="button" id="add_allowance"
-                                            class="btn btn-sm btn-outline-info mb-2"> Add More + </button></h3>
-                                    @if ($counter > 0)
-                                        @foreach ($payRoll->payrole_details as $item)
-                                            @if ($item->payroll_item->type == 2)
-                                                <table class="table table-hover">
-                                                    <tbody>
-                                                        <td>{{ $item->payroll_item->item_name }}</td>
-                                                        <td>
-                                                            @if ($item->editable_item != 1)
-                                                                <i class="fa-solid fa-bangladeshi-taka-sign"></i>
-                                                                {{ $allowance = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
-                                                            @else
-                                                                <input type="text" class="form-control" id=""
-                                                                    name=""
-                                                                    value="{{ $item->percent ?? $item->flat }}">
-                                                            @endif
-
-                                                        </td>
-                                                    </tbody>
-                                                </table>
-                                            @endif
-                                        @endforeach
-                                        <table width="100%" id="dynamicTable2">
-
-                                        </table>
-                                    @endif
-                                @else
-                                    <p class="text-center w3-text-red">Payroll Policy Not Configured.</p>
-                                @endisset
+                        {{-- <form action="" id="form_salary">
+                            <div class="form-label-group in-border">
+                                <input form="form_salary"  type="text" id="effective_from"
+                                class="form-control" placeholder="Effective From"
+                                name="effective_from" autocomplete="off">
+                                <label for="effective_from">Effective From</label>
                             </div>
-                            <div class="text-end mt-3">
-                                <button type="button" id=""
-                                    class="btn-hover-sm color-5 hvr-grow m-3"><i class="w-5 h-5"></i>
-                                    Save</button>
+
+
+                            <input type="hidden" name="id" id="form_salary_id" form="form_salary" @isset($emp) value="{{ $emp->id }}"  @endisset>
+                            <div class="card">
+                                <div class="card-body">
+                                    @isset($payRoll)
+                                        <h3 class="w3-text-red">Salary</h3> <br>
+                                        @if ($counter > 0)
+                                            @foreach ($payRoll->payrole_details as $item)
+                                                @if ($item->payroll_item->type == 1)
+                                                    <table class="table table-hover">
+                                                        <tbody>
+                                                            <td>{{ $item->payroll_item->item_name }}</td>
+                                                            <td>
+
+                                                                <i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                                                                {{ $salary = ($emp->gross_salary * $item->percent ?? $item->flat) / 100 }}
+                                                            </td>
+                                                        </tbody>
+                                                    </table>
+                                                    @php
+                                                        $total_salary = $total_salary + $salary;
+                                                    @endphp
+                                                @endif
+                                            @endforeach
+                                            <table class="table table-hover">
+                                                <tbody>
+                                                    <td><b>Total</b></td>
+                                                    <td><i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                                                        <b>{{ $total_salary }}</b></td>
+                                                        <input type="hidden" name="gross_salary" id="gross_salary" form="form_salary" value="{{ $total_salary }}">
+                                                </tbody>
+                                            </table>
+                                        @endif
+                                        <br>
+
+                                        <h3 class="w3-text-green">Deduction <button type="button" id="add_deduction"
+                                                class="btn btn-sm btn-outline-success">
+                                                Add More +
+                                            </button></h3> <br>
+                                        @if ($counter > 0)
+                                            @foreach ($payRoll->payrole_details as $item)
+                                                @if ($item->payroll_item->type == 3)
+                                                    <table class="table table-hover">
+                                                        <tbody>
+                                                            <td>{{ $item->payroll_item->item_name }}</td>
+                                                            <td>
+                                                                @if ($item->editable_item != 1)
+                                                                    <i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                                                                    @if ($item->applied_on)
+                                                                        @php
+                                                                            $which_info = $item->payroll_item_rate($payRoll->id,$item->applied_on);
+
+                                                                            $per_info = $item->payroll_item_rate($payRoll->id,$item->payroll_item_id);
+
+                                                                            $grss = ($emp->gross_salary * $which_info->percent) / 100;
+                                                                        @endphp
+                                                                        {{ $deduction =  ($grss * $per_info->percent) / 100 }}
+                                                                    @else
+                                                                        {{ $deduction = ($emp->gross_salary * $item->percent ?? $item->flat) / 100 }}
+                                                                    @endif
+                                                                @else
+                                                                    <input type="text" class="form-control" id=""
+                                                                        name=""
+                                                                        value="{{ $item->percent ?? $item->flat }}">
+                                                                @endif
+                                                            </td>
+
+                                                        </tbody>
+                                                    </table>
+                                                    @php
+                                                        $total_deduction = $total_deduction + $deduction;
+                                                    @endphp
+                                                @endif
+                                            @endforeach
+
+                                            <table width="100%" id="dynamicTable">
+
+                                            </table>
+
+                                            <table class="table table-hover">
+                                                <tbody>
+                                                    <td><b>Total</b></td>
+                                                    <td><i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                                                        <b>{{ $total_deduction }}</b></td>
+                                                </tbody>
+                                            </table>
+                                        @endif
+                                        <br>
+
+                                        <h3 class="w3-text-blue">Allowance <button type="button" id="add_allowance"
+                                                class="btn btn-sm btn-outline-info mb-2"> Add More + </button></h3>
+                                        @if ($counter > 0)
+                                            @foreach ($payRoll->payrole_details as $item)
+                                                @if ($item->payroll_item->type == 2)
+                                                    <table class="table table-hover">
+                                                        <tbody>
+                                                            <td>{{ $item->payroll_item->item_name }}</td>
+                                                            <td>
+                                                                @if ($item->editable_item != 1)
+                                                                    <i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                                                                    {{ $allowance = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
+                                                                @else
+                                                                    <input type="text" class="form-control" id=""
+                                                                        name=""
+                                                                        value="{{ $item->percent ?? $item->flat }}">
+                                                                @endif
+
+                                                            </td>
+                                                        </tbody>
+                                                    </table>
+                                                @endif
+                                            @endforeach
+                                            <table width="100%" id="dynamicTable2">
+
+                                            </table>
+                                        @endif
+                                    @else
+                                        <p class="text-center w3-text-red">Payroll Policy Not Configured.</p>
+                                    @endisset
+                                </div>
+                                <div class="text-end mt-3">
+                                    @isset($payRoll)
+
+                                    <button type="button" onclick="salaryFormCheck()" id="salary_form"
+                                        class="btn-hover-sm color-5 hvr-grow m-3"><i class="w-5 h-5"></i>
+                                        Save</button>
+                                    @endisset
+
+                                </div>
+                            </div>
+                        </form> --}}
+                        <div class="card">
+                            <div class="card-header">
+                                <a href="{{ route('pim-salary-create') }}" class="btn btn-sm btn-outline-info float-end">Add New</a>
+
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-responsive border table-bordered table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Gross Salary</th>
+                                            <th>Entry Type</th>
+                                            <th>Effective From</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($salary_master as $sm)
+
+                                        <tr>
+
+                                            <td>
+                                                {{ $sm->gross_salary }}
+                                            </td>
+                                            <td>{{ $sm->entry_type }}</td>
+                                            <td>
+                                                {{ date_format(new DateTime($sm->effective_from), 'd-M-Y') }}
+                                                </td>
+                                            <td><a href="{{ route('pim-salary-break-down',$sm->id) }}" class="btn btn-sm btn-outline-success">Details</a></td>
+                                        </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
@@ -1835,8 +1887,7 @@
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="office_phone" class="form-control"
-                                                        form="form_contact" placeholder="Enter Phone"
-                                                        name="office_phone"
+                                                        form="form_contact" placeholder="Enter Phone" name="office_phone"
                                                         @isset($emp_contact)
                                                             value="{{ $emp_contact->office_phone }}"
                                                         @endisset
@@ -4190,6 +4241,16 @@
                 cancelLabel: 'Clear'
             },
         });
+        $('#effective_from').daterangepicker({
+            singleDatePicker: true,
+            autoApply: true,
+            showDropdowns: true,
+            autoUpdateInput: false,
+            locale: {
+                format: "DD-MMM-YYYY",
+                cancelLabel: 'Clear'
+            },
+        });
 
         $('#confirmation_date').daterangepicker({
             singleDatePicker: true,
@@ -4271,6 +4332,10 @@
             $(this).val(picker.startDate.format('DD-MMM-Y'));
         });
 
+        $('input[name="effective_from"]').on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD-MMM-Y'));
+        });
+
         var firstValue = $("#form_general").serialize();
         var serviceValue = $("#form_service").serialize();
         var eduValue = $("#form_education").serialize();
@@ -4278,7 +4343,8 @@
         var languageValue = $("#form_language").serialize();
         var employmentValue = $("#form_emploment").serialize();
         var referenceValue = $("#form_reference").serialize();
-        var contactValue = $("#form_contact").serialize();;
+        var contactValue = $("#form_contact").serialize();
+        var salaryValue = $("#form_salary").serialize();
         var healthValue = $("#form_health").serialize();
 
         $('button[data-bs-toggle="pill"]').on('shown.bs.tab', function(e) {
@@ -4655,6 +4721,17 @@
             }
         }
 
+        function salaryFormCheck() {
+
+            var btn = document.getElementById('salary_form');
+            const x = ['gross_salary'];
+
+            if (EmptyValueFocus(x)) {
+                // btn.disabled = true;
+                salarySave();
+            }
+        }
+
         function healthFormCheck() {
 
             var btn = document.getElementById('health_forms');
@@ -4775,6 +4852,53 @@
                 });
             }
 
+        }
+
+        function salarySave() {
+            var allInputs = $("#form_salary").serialize();
+            // alert(allInputs);
+            // if (salaryValue == allInputs) {
+            //     message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
+            // } else {
+            $.ajax({
+                beforeSend: function() {
+                    $('#llogo').show();
+                },
+                error: function(res) {
+                    $('#llogo').hide();
+                    const ErrowArray = res.responseJSON['message'];
+                    const EE = res.responseJSON['exception'];
+                    const msgs = ErrowArray.split(':');
+                    if (EE == 'ErrorException') {
+
+                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                    } else {
+                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                    }
+                },
+                complete: function() {
+                    $('#llogo').hide();
+                },
+                type: 'POST',
+                url: "{{ route('pim-salary-store') }}",
+
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: allInputs,
+                success: function(res) {
+                    if (res.types == 'e') {
+                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+
+                    } else {
+
+                        window.location.href = "/pimindexNew/" + res.emp_table_id;
+
+                        message(res.messege, '#29912b', 'white', 'error', 'Success');
+                    }
+                }
+            });
+            // }
         }
 
         function referenceSave() {

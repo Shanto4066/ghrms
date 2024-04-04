@@ -17,8 +17,8 @@ return new class extends Migration
             $table->increments('id')->unsigned();
             $table->integer('salary_mid')->unsigned();
             $table->integer('emp_mid');
-            $table->string('category');
-            $table->string('item');
+            $table->string('category'); //salary, deduction, allowance
+            $table->string('item'); // item of salary, deduction or allowance
             $table->date('effective_from');
             $table->string('status')->default('1');
             $table->decimal('amount', 10, 2);

@@ -19,6 +19,8 @@ use App\Models\role\Role;
 use App\Models\payroll\Payroll_master;
 use App\Models\payroll\Payroll_item;
 use App\Models\User;
+use App\Models\salary_m;
+use App\Models\salary_d;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -43,6 +45,7 @@ class pimController extends Controller
 
         $user_info = User::where('emp_id', $request->emp)->first();
 
+        // vertion 1.0
         if($emp){
             $payRoll = Payroll_master::where('company_type',$emp->company_type)->where('company_id',$emp->company_id)->first();
             $counter = 1;
@@ -57,7 +60,12 @@ class pimController extends Controller
             $allowances_item = [];
         }
 
-        return view('PIM.index', compact('emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health','payRoll','counter','deductions_item','allowances_item'));
+        // version 2.0
+        $salary_master = salary_m::where('emp_mid', $request->emp)->get();
+
+
+
+        return view('PIM.index', compact('salary_master','emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health','payRoll','counter','deductions_item','allowances_item'));
     }
 
     public function index()
@@ -309,6 +317,30 @@ class pimController extends Controller
 
         return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $rowId]);
     }
+
+    public function salaryCreate()
+    {
+        return view('PIM.salary.create');
+    }
+
+    public function salaryBreak(salary_m $master_data)
+    {
+
+        $salary_details = salary_d::where('salary_mid',$master_data->id)->where('emp_mid',$master_data->emp_mid)->get();
+        return view('PIM.salary.view',compact('salary_details'));
+    }
+
+    // public function salarystore(Request $request)
+    // {
+    //     $rowId = $request->input('id');
+
+    //     dd($request->all());
+    //     $emps = Emp::where(['id' => $rowId])->first();
+    //     $full_name = $emps->f_name;
+    //     $emp_mid = $emps->emp_code;
+    //     $gross_salary = $request->gross_salary;
+    //     $effective_from = $request->effective_from;
+    // }
 
     public function educationStore(Request $request)
     {
