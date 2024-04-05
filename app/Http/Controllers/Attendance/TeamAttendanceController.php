@@ -88,7 +88,7 @@ class TeamAttendanceController extends Controller
 
         $data = DB::table('v_team_att1 as att')
             ->join('v_emp_info as info', 'info.id', 'att.emp_mid')
-            ->join('emp_multiple_acls acl', 'info.id', 'acl.emp_mid')
+            ->join('emp_multiple_acls as acl', 'info.id', 'acl.emp_mid')
             ->selectRaw('att.full_name,att.emp_mid,sum(Present) Present,sum(Absent) absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved)
             "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",sum(In_Lieu) In_Lieu,sum(Roster) roster,
             sum(Duty_Travel) Duty_Travel,info.desig_name as emp_desg,info.company as emp_company_name')
