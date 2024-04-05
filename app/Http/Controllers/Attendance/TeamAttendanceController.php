@@ -93,7 +93,7 @@ class TeamAttendanceController extends Controller
             "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",sum(In_Lieu) In_Lieu,sum(Roster) roster,
             sum(Duty_Travel) Duty_Travel,info.desig_name as emp_desg,info.company as emp_company_name')
             ->whereBetween('att_date', [$from_date, $to_date])
-            ->groupBy('v_team_att1.full_name')
+            ->groupBy('att.full_name')
             ->where('acl.emp_ids', $me)
             ->union($data2);
         if ($request->employee_id) {
