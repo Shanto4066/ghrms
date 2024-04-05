@@ -324,13 +324,16 @@ class pimController extends Controller
 
         if ($acl1) {
             $acl1->delete();
-            foreach ($request->special_user as $key => $value) {
-                $acl=new emp_multiple_acl;
-                $acl->emp_mid=$rowId;
-                $acl->auth_type='Attend';
-                $acl->emp_ids=$value;
-                $acl->save();
+            if ($request->special_user) {
+                foreach ($request->special_user as $key => $value) {
+                    $acl=new emp_multiple_acl;
+                    $acl->emp_mid=$rowId;
+                    $acl->auth_type='Attend';
+                    $acl->emp_ids=$value;
+                    $acl->save();
+                }
             }
+
         } else {
 
             foreach ($request->special_user as $key => $value) {
