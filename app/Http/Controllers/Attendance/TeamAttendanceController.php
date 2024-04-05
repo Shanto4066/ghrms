@@ -95,7 +95,7 @@ class TeamAttendanceController extends Controller
             ->whereBetween('att_date', [$from_date, $to_date])
             ->groupBy('att.full_name')
             ->where('acl.emp_ids', $me)
-            ->where('acl.v', 'Attend')
+            ->where('acl.auth_type', 'Attend')
             ->union($data2);
         if ($request->employee_id) {
             $data->where('att.emp_mid', $request->employee_id);
