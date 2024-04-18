@@ -224,10 +224,14 @@ class LeaveEntitlementController extends Controller
                         if ($leave_type == "All") {
 
                             $lts = LeaveType::where('gender_specification', '<>', 'female')->get();
+                            // $elts = LeaveEntitlement::where('emp_mid', $employee_id)->where('from_date',$leave_period->from_date)
+                            // ->where('to_date',$leave_period->to_date)->pluck('leave_type_id');
+
 
                             foreach ($lts as $lt) {
 
                                 $check_type = explode(',', $lt->emp_type);
+
 
                                 if (!in_array($employeeHistory->emp_type, $check_type)) {
                                     $leaveEntitle = new LeaveEntitlement;
@@ -241,7 +245,8 @@ class LeaveEntitlementController extends Controller
 
                             }
                         } else {
-                            $lt = LeaveType::where('short_code', $leave_type)->where('gender_specification', '<>', 'female')->first();
+                            $lt = LeaveType::where('leave_name', $leave_type)->where('gender_specification', '<>', 'female')->first();
+
                             if ($lt == null) {
                                 return response()->json(['messege' => 'Somting Went To Wrong.', 'types' => 'e']);
                             } else {
