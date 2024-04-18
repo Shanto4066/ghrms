@@ -315,11 +315,12 @@
                         var macid = row.machine_id || 'Empty';
                         var marital_status = row.marital_status || 'Empty';
                         var blood = row.blood_group || 'Empty';
+                        var mid = row.id || 'Empty';
 
                         var html = '';
                         html += '<div class="d-block">';
                         html += '<div class="titles" >' + full_name + '</div>';
-                        html += '<div class="titles_blue">' + emp_code + ' | ' + macid + '</div>';
+                        html += '<div class="titles_blue">' + emp_code + ' | ' + macid  + ' | ' +mid+ '</div>';
                         html += '<div class="titles" >' + marital_status +
                             ' | <p class="badge bg-success text-white">' + blood + '</p></div>';
                         html += '</div>';

@@ -2,30 +2,31 @@
 
 namespace App\Http\Controllers\PIM;
 
-use App\Http\Controllers\Controller;
-use App\Models\company\company_brand_levels;
-use App\Models\company\company_bu_levels;
-use App\Models\company\company_sbu_levels;
-use App\Models\emp\Emp;
-use App\Models\emp\EmploymentType;
-use App\Models\emp\emp_contact;
-use App\Models\emp\emp_education;
-use App\Models\emp\emp_employment;
-use App\Models\emp\emp_health;
-use App\Models\emp\emp_language;
-use App\Models\emp\emp_reference;
-use App\Models\emp\emp_training;
-use App\Models\role\Role;
-use App\Models\payroll\Payroll_master;
-use App\Models\payroll\Payroll_item;
 use App\Models\User;
-use App\Models\salary_m;
+use App\Models\emp\Emp;
 use App\Models\salary_d;
+use App\Models\emp_multiple_acl;
+use App\Models\salary_m;
+use App\Models\role\Role;
 use Illuminate\Http\Request;
+use App\Models\emp\emp_health;
+use App\Models\emp\emp_contact;
+use App\Models\emp\emp_language;
+use App\Models\emp\emp_training;
+use Yajra\DataTables\DataTables;
+use App\Models\emp\emp_education;
+use App\Models\emp\emp_reference;
+use App\Models\emp\emp_employment;
+use App\Models\emp\EmploymentType;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use App\Models\payroll\Payroll_item;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
-use Yajra\DataTables\DataTables;
+use App\Models\payroll\Payroll_master;
+use App\Models\company\company_bu_levels;
+use App\Models\company\company_sbu_levels;
+use App\Models\company\company_brand_levels;
 
 class pimController extends Controller
 {
@@ -41,7 +42,11 @@ class pimController extends Controller
         $emp_references = emp_reference::where('emp_mid', $request->emp)->get();
         $emp_contact = emp_contact::where('emp_mid', $request->emp)->first();
         $emp_health = emp_health::where('emp_mid', $request->emp)->first();
+        $emp_service_multi = emp_multiple_acl::where('emp_mid', $request->emp)->get('emp_ids');
         $roles = Role::where('status', 1)->get();
+
+        // dd($emp );
+        // dd($emp_service_multi);
 
         $user_info = User::where('emp_id', $request->emp)->first();
 
@@ -65,7 +70,7 @@ class pimController extends Controller
 
 
 
-        return view('PIM.index', compact('salary_master','emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health','payRoll','counter','deductions_item','allowances_item'));
+        return view('PIM.index', compact('emp_service_multi','salary_master','emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health','payRoll','counter','deductions_item','allowances_item'));
     }
 
     public function index()
@@ -294,7 +299,7 @@ class pimController extends Controller
 
     public function serviceStore(Request $request)
     {
-        // dd($request->confirmation_date);
+        // dd($request->all());
         $new_date = date('Y-m-d', strtotime($request->joining_date . '+' . ($request->probation) . ' month'));
 
         $rowId = $request->id;
@@ -314,6 +319,32 @@ class pimController extends Controller
         $emps->hobu = $request->hobu;
         $emps->office_location = $request->office_location;
         $emps->save();
+
+        $acl1=emp_multiple_acl::where('emp_mid',$request->id);
+
+        if ($acl1) {
+            $acl1->delete();
+            if ($request->special_user) {
+                foreach ($request->special_user as $key => $value) {
+                    $acl=new emp_multiple_acl;
+                    $acl->emp_mid=$rowId;
+                    $acl->auth_type='Attend';
+                    $acl->emp_ids=$value;
+                    $acl->save();
+                }
+            }
+
+        } else {
+
+            foreach ($request->special_user as $key => $value) {
+                $acl=new emp_multiple_acl;
+                $acl->emp_mid=403;
+                $acl->auth_type='Attend';
+                $acl->emp_ids=$value;
+                $acl->save();
+            }
+        }
+
 
         return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $rowId]);
     }

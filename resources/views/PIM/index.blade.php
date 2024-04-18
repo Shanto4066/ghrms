@@ -1057,10 +1057,10 @@
                                             <div class="form-label-group in-border">
                                                 <textarea name="present_address" form="form_general" class="form-control" id="present_address" cols="3"
                                                     rows="2">
-@isset($emp)
+                    @isset($emp)
 {{ $emp->present_address }}
 @endisset
-</textarea>
+                    </textarea>
 
                                                 <label for="present_address">Present Address</label>
                                             </div>
@@ -1081,10 +1081,10 @@
                                             <div class="form-label-group in-border">
                                                 <textarea name="permanent_address" form="form_general" class="form-control" id="permanent_address" cols="3"
                                                     rows="2">
-@isset($emp)
+                                                    @isset($emp)
 {{ $emp->permanent_address }}
 @endisset
-</textarea>
+                                                    </textarea>
 
                                                 <label for="permanent_address">Permanent Addr.</label>
                                             </div>
@@ -1298,6 +1298,27 @@
                                                 @endforeach
                                             </select>
                                             <label for="office_location">Office Location </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="border-top border-theme-2 dark-border-dark-5 mt-2">
+                                        <p class="fw-bolder">Select special employee who can see this user attendance</p>
+                                        <div class="col-md-12 col-sm-12 col-lg-12">
+                                            <div class="form-label-group in-border mt-3">
+                                                <select form="form_service" class="form-control select2"
+                                                    id="special_user" name="special_user[]" multiple="multiple">
+                                                    <option value="">Choose...</option>
+                                                    @foreach ($emps as $empd)
+                                                        <option
+                                                        @foreach ($emp_service_multi as $item)
+                                                            {{ $item->emp_ids == $empd->id ? 'selected' : '' }}
+                                                        @endforeach
+
+                                                        value="{{ $empd->id }}">{{ $empd->full_name }} ({{ $empd->emp_code }})</option>
+                                                    @endforeach
+                                                </select>
+                                                <label for="office_location">Others Manager</label>
+                                            </div>
                                         </div>
                                     </div>
 
@@ -1793,7 +1814,8 @@
                         </form> --}}
                         <div class="card">
                             <div class="card-header">
-                                <a href="{{ route('pim-salary-create') }}" class="btn btn-sm btn-outline-info float-end">Add New</a>
+                                <a href="{{ route('pim-salary-create') }}"
+                                    class="btn btn-sm btn-outline-info float-end">Add New</a>
 
                             </div>
                             <div class="card-body">
@@ -1808,18 +1830,18 @@
                                     </thead>
                                     <tbody>
                                         @foreach ($salary_master as $sm)
+                                            <tr>
 
-                                        <tr>
-
-                                            <td>
-                                                {{ $sm->gross_salary }}
-                                            </td>
-                                            <td>{{ $sm->entry_type }}</td>
-                                            <td>
-                                                {{ date_format(new DateTime($sm->effective_from), 'd-M-Y') }}
+                                                <td>
+                                                    {{ $sm->gross_salary }}
                                                 </td>
-                                            <td><a href="{{ route('pim-salary-break-down',$sm->id) }}" class="btn btn-sm btn-outline-success">Details</a></td>
-                                        </tr>
+                                                <td>{{ $sm->entry_type }}</td>
+                                                <td>
+                                                    {{ date_format(new DateTime($sm->effective_from), 'd-M-Y') }}
+                                                </td>
+                                                <td><a href="{{ route('pim-salary-break-down', $sm->id) }}"
+                                                        class="btn btn-sm btn-outline-success">Details</a></td>
+                                            </tr>
                                         @endforeach
                                     </tbody>
                                 </table>
@@ -5206,7 +5228,8 @@
 
                         } else {
 
-                            window.location.href = "/pimindexNew/" + res.emp_table_id;
+                            window.location.href = route('pimindexNew', [res.emp_table_id]);
+
 
                             message(res.messege, '#29912b', 'white', 'error', 'Success');
                         }

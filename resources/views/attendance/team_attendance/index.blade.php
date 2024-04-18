@@ -34,7 +34,7 @@
                                             <i class="fa fa-calendar lefticon text-primary"></i>
                                             <input class="input-field" name="date" form="attendance-search" value="" type="text" id="date_form1">
                                             <i class="fa fa-caret-down righticon"></i>
-                                        </div>  
+                                        </div>
                                     </div>
 
                                     <div>
@@ -261,58 +261,6 @@
             }
         );
 
-        // function getCompany(type) {
-
-        //     if (type == 'Choose...') {
-        //         $("#company_ids").empty();
-        //         var option = "<option value=''>Choose...</option>";
-        //         $("#company_ids").append(option).trigger('change');
-        //     }
-
-        //     $.ajax({
-        //         beforeSend: function() {
-        //             $("#llogo").addClass("spinner");
-        //         },
-        //         error: function(res) {
-        //             $("#llogo").removeClass("spinner");
-
-        //             var errorMessage = res.status + ': ' + res.statusText
-        //             message(errorMessage, '#FF0000', 'white', 'error', 'Error');
-        //         },
-        //         complete: function() {
-        //             $("#llogo").removeClass("spinner");
-        //         },
-        //         type: 'GET',
-        //         url: "{{ route('pimgetCompany') }}", // Route
-        //         data: {
-        //             'pType': type
-        //         },
-        //         success: function(res) {
-
-        //             var len = 0;
-        //             if (res.data != null) {
-        //                 len = res.data.length;
-
-        //                 $("#company_ids").empty();
-        //             }
-
-        //             if (len > 0) {
-        //                 for (var i = 0; i < len; i++) {
-        //                     var id = res.data[i].id;
-        //                     var name = res.data[i].name;
-        //                     var cod = res.data[i].cod;
-
-        //                     var option = "<option value='" + id + "' data-value='" + cod + "'>" + name +
-        //                         " | " +
-        //                         cod.replace('-', '') + "</option>";
-
-        //                     $("#company_ids").append(option).trigger('change');
-        //                 }
-        //             }
-
-        //         }
-        //     });
-        // }
 
         $('.employee_list').on('change', function(e) {
             employee_id = $("#employee_id").val();

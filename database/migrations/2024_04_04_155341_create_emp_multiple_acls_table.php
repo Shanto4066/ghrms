@@ -13,15 +13,15 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('notifications', function (Blueprint $table) {
+        Schema::create('emp_multiple_acls', function (Blueprint $table) {
             $table->id();
-            $table->integer('from_user');
-            $table->integer('to_user');
-            $table->string('message');
-            $table->string('route_type');
-            $table->boolean('is_send')->default(0);
-            $table->boolean('is_read')->default(0);
+            $table->integer('emp_mid')->unsigned();
+            $table->string('auth_type')->nullable();
+            $table->string('emp_ids')->nullable();
+            $table->string('created_by');
+            $table->string('updated_by')->nullable();
             $table->timestamps();
+            $table->foreign('emp_mid')->references('id')->on('emps')->onDelete('cascade');
         });
     }
 
@@ -32,6 +32,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('notifications');
+        Schema::dropIfExists('emp_multiple_acls');
     }
 };
