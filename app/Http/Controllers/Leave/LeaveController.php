@@ -396,10 +396,10 @@ class LeaveController extends Controller
             $intervals = strtotime($to_date) - strtotime($from_date);
             $leave_type = $request->leave_type;
             $backup_person = $request->backup_person;
-            $reason = $request->reason;
+            $reason = $reason;
 
-            $leave_address = $request->leave_address;
-            $remarks = $request->remarks;
+            $leave_address = $leave_address;
+            $remarks = $remarks;
             $approver = $request->approver;
 
             $leave = new Leave;
@@ -435,7 +435,7 @@ class LeaveController extends Controller
                 $item->from_user = Auth::user()->emp_id;
                 $item->save();
             }
-            
+
             $leave_info = DB::table('leaves as l')
             ->join('v_emp_info as v', 'l.emp_mid', '=', 'v.id')
             ->where('l.id', $leave->id)
