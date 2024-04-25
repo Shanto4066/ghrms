@@ -96,7 +96,7 @@ class AssingPermissionController extends Controller
 
     }
 
-    
+
     public function update(Request $request, $id)
     {
         $validator = validator($request->all(),
@@ -129,7 +129,7 @@ class AssingPermissionController extends Controller
 
     }
 
-   
+
     public function destroy($id)
     {
         //
