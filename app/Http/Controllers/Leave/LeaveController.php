@@ -334,7 +334,6 @@ class LeaveController extends Controller
     public function store(Request $request)
     {
 
-
         $validator = validator($request->all(),
             ['approver' => 'required'],
             // ['from_date' => 'required'],
