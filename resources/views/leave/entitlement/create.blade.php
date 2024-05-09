@@ -203,7 +203,7 @@
                                                             id="emp_mid" required>
                                                             <option value="">Choose..</option>
                                                             @foreach ($employees as $emp)
-                                                                <option value="{{ $emp->id }}">{{ $emp->full_name }}
+                                                                <option value="{{ $emp->id }}">{{ $emp->full_name }} [{{ $emp->emp_code }}]
                                                                 </option>
                                                             @endforeach
                                                         </select>
