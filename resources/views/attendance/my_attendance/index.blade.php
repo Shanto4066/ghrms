@@ -96,14 +96,14 @@
             box-shadow: 0 0 0 0rem rgba(40, 167, 69, 0.25);
         }
 
-       
+
     </style>
 @endsection
 
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">My Attendance</h2>
+        <h2 class="fs-lg fw-medium me-auto">My Attendance-Test</h2>
     </div>
 
     <div class="box p-5">
@@ -804,7 +804,7 @@
             attendance_flter(sd, ed, status);
         });
 
-        
+
         $('#date_form1').daterangepicker({
 
                 autoApply: true,
