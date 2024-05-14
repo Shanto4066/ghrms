@@ -61,9 +61,8 @@
             href="https://cdnjs.cloudflare.com/ajax/libs/select2-bootstrap-theme/0.1.0-beta.10/select2-bootstrap.min.css" />
 
 
-        {{-- On Screen Image Edit --}}
         <link rel="stylesheet" href="{{ asset('/resources/css/croppie.css') }}">
-        <link rel="stylesheet" href="{{ asset('/resources/css/attance_counter.css') }}">
+        <link rel="stylesheet" href="{{ asset('/resources/css/att_counter.css') }}">
 
 
         <!-- END: CSS Assets-->

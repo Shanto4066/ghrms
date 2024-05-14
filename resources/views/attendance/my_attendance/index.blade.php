@@ -103,7 +103,7 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">My Attendance-Test</h2>
+        <h2 class="fs-lg fw-medium me-auto">My Attendance</h2>
     </div>
 
     <div class="box p-5">
