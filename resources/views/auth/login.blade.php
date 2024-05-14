@@ -348,7 +348,6 @@
                         message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
                         $("#llogo").removeClass("spinner");
                         $('#password').val('');
-
                     },
                     complete: function() {
                         $("#llogo").removeClass("spinner");

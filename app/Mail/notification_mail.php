@@ -48,7 +48,7 @@ class notification_mail extends Mailable
         );
     }
 
-    /**
+    /*
      * Get the attachments for the message.
      *
      * @return array
