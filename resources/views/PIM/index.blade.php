@@ -1673,7 +1673,7 @@
                     <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="Salary">
 
 
-                        {{-- <form action="" id="form_salary">
+                        <form action="" id="form_salary">
                             <div class="form-label-group in-border">
                                 <input form="form_salary"  type="text" id="effective_from"
                                 class="form-control" placeholder="Effective From"
@@ -1811,8 +1811,8 @@
 
                                 </div>
                             </div>
-                        </form> --}}
-                        <div class="card">
+                        </form>
+                        {{-- <div class="card">
                             <div class="card-header">
                                 <a href="{{ route('pim-salary-create') }}"
                                     class="btn btn-sm btn-outline-info float-end">Add New</a>
@@ -1846,7 +1846,7 @@
                                     </tbody>
                                 </table>
                             </div>
-                        </div>
+                        </div> --}}
                     </div>
 
                     {{-- contact --}}
