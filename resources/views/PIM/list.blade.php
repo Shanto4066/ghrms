@@ -217,7 +217,6 @@
                 },
                 type: 'GET',
                 url: "{{ route('pimgetEmps') }}"
-
             },
             columnDefs: [{
                     "defaultContent": "-",
