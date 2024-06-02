@@ -209,11 +209,15 @@
                 beforeSend: function() {
                     $('#llogo').addClass('spinner');
                 },
+                error: function() {
+                    $("#llogo").removeClass("spinner");
+                },
                 complete: function() {
                     $('#llogo').removeClass('spinner');
                 },
                 type: 'GET',
                 url: "{{ route('pimgetEmps') }}"
+
             },
             columnDefs: [{
                     "defaultContent": "-",
@@ -320,7 +324,8 @@
                         var html = '';
                         html += '<div class="d-block">';
                         html += '<div class="titles" >' + full_name + '</div>';
-                        html += '<div class="titles_blue">' + emp_code + ' | ' + macid  + ' | ' +mid+ '</div>';
+                        html += '<div class="titles_blue">' + emp_code + ' | ' + macid + ' | ' + mid +
+                            '</div>';
                         html += '<div class="titles" >' + marital_status +
                             ' | <p class="badge bg-success text-white">' + blood + '</p></div>';
                         html += '</div>';
