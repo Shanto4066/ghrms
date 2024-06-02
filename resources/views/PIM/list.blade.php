@@ -186,6 +186,7 @@
                     $("#pDesig").append(new Option(d.replace('&amp;', ''), d.replace('&amp;', '')));
                 });
                 api.column(4).data().unique().sort().each(function(d, j) {
+                    var d=d|'';
                     $("#pType").append(new Option(d.replace('&amp;', ''), d.replace('&amp;', '')));
                 });
                 // api.column(5).data().unique().sort().each(function(d, j) {
