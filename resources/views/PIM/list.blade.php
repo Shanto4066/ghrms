@@ -179,7 +179,22 @@
                 api.column(1).data().unique().sort().each(function(d, j) {
                     $("#pEmp").append(new Option(d, d));
                 });
-
+                api.column(2).data().unique().sort().each(function(d, j) {
+                    $("#pDept").append(new Option(d.replace('&amp;', ''), d.replace('&amp;', '')));
+                });
+                // api.column(3).data().unique().sort().each(function(d, j) {
+                //     $("#pDesig").append(new Option(d.replace('&amp;', ''), d.replace('&amp;', '')));
+                // });
+                // api.column(4).data().unique().sort().each(function(d, j) {
+                //     $("#pType").append(new Option(d.replace('&amp;', ''), d.replace('&amp;', '')));
+                // });
+                // api.column(5).data().unique().sort().each(function(d, j) {
+                //     if (d == 'Active') {
+                //         $("#pStatus").append('<option selected value="' + d + '">' + d + '</option>');
+                //     } else {
+                //         $("#pStatus").append('<option value="' + d + '">' + d + '</option>');
+                //     }
+                // });
 
                 //Show Totals
                 var info = aTable.page.info();
