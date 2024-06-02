@@ -186,8 +186,8 @@
                     $("#pDesig").append(new Option(d.replace('&amp;', ''), d.replace('&amp;', '')));
                 });
                 api.column(4).data().unique().sort().each(function(d, j) {
-                    var val=d|'';
-                    $("#pType").append(new Option(val.replace('&amp;', ''), val.replace('&amp;', '')));
+                    console.log(d);
+                    $("#pType").append(new Option(d.replace('&amp;', ''), d.replace('&amp;', '')));
                 });
                 // api.column(5).data().unique().sort().each(function(d, j) {
                 //     if (d == 'Active') {
