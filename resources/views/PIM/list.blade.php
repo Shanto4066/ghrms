@@ -185,9 +185,9 @@
                 api.column(3).data().unique().sort().each(function(d, j) {
                     $("#pDesig").append(new Option(d.replace('&amp;', ''), d.replace('&amp;', '')));
                 });
-                // api.column(4).data().unique().sort().each(function(d, j) {
-                //     $("#pType").append(new Option(d.replace('&amp;', ''), d.replace('&amp;', '')));
-                // });
+                api.column(4).data().unique().sort().each(function(d, j) {
+                    $("#pType").append(new Option(d.replace('&amp;', ''), d.replace('&amp;', '')));
+                });
                 // api.column(5).data().unique().sort().each(function(d, j) {
                 //     if (d == 'Active') {
                 //         $("#pStatus").append('<option selected value="' + d + '">' + d + '</option>');
