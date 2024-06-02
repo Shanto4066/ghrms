@@ -64,7 +64,6 @@
         <link rel="stylesheet" href="{{ asset('/resources/css/croppie.css') }}">
         <link rel="stylesheet" href="{{ asset('/resources/css/att_counter.css') }}">
 
-
         <!-- END: CSS Assets-->
         @yield('head')
 

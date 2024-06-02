@@ -299,7 +299,7 @@
                             var html = '';
                             html +=
                                 '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img data-action="zoom" class="rounded-circle" src="' + MAN + '">';
+                            html += '<img data-action="zoom" class="rounded-circle" src="' + man + '">';
                             return html;
                         }
 

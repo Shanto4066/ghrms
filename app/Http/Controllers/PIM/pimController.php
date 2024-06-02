@@ -361,18 +361,6 @@ class pimController extends Controller
         return view('PIM.salary.view',compact('salary_details'));
     }
 
-    // public function salarystore(Request $request)
-    // {
-    //     $rowId = $request->input('id');
-
-    //     dd($request->all());
-    //     $emps = Emp::where(['id' => $rowId])->first();
-    //     $full_name = $emps->f_name;
-    //     $emp_mid = $emps->emp_code;
-    //     $gross_salary = $request->gross_salary;
-    //     $effective_from = $request->effective_from;
-    // }
-
     public function educationStore(Request $request)
     {
         // dd($request->all());

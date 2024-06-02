@@ -163,4 +163,11 @@ class TeamAttendanceController extends Controller
 
         return DataTables::of($data)->addIndexColumn()->make(true);
     }
+
+    public function namewise_att_index()
+    {
+        return view('attendance.namewiseattend.namewiseatt_report');
+    }
+
+
 }

@@ -252,6 +252,14 @@ class SideMenu
                         ],
                         'title' => 'Team Attendance',
                     ],
+                    'Namewise_attendance_arr' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'namewise_attendance',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'Name wise Att',
+                    ],
                     'Late_Attendance' => [
                         'icon' => 'airplay',
                         'route_name' => 'attendance.late-application-list',
