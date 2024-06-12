@@ -361,18 +361,6 @@ class pimController extends Controller
         return view('PIM.salary.view',compact('salary_details'));
     }
 
-    // public function salarystore(Request $request)
-    // {
-    //     $rowId = $request->input('id');
-
-    //     dd($request->all());
-    //     $emps = Emp::where(['id' => $rowId])->first();
-    //     $full_name = $emps->f_name;
-    //     $emp_mid = $emps->emp_code;
-    //     $gross_salary = $request->gross_salary;
-    //     $effective_from = $request->effective_from;
-    // }
-
     public function educationStore(Request $request)
     {
         // dd($request->all());
@@ -698,7 +686,7 @@ class pimController extends Controller
         if ($request->ajax()) {
 
             $data = DB::table('v_emp_info')
-                ->selectRaw('id,machine_id,emp_code,full_name,desig_name,depart_name,company,image_path,gender,emp_type,emp_status as estatuski,blood_group,doj,job_age,office_mobile,office_email,personal_mobile,personal_email,office_extension,confirmation_date,marital_status')
+                ->selectRaw('id,machine_id,emp_code,full_name,ifnull(desig_name,"") desig_name,ifnull(depart_name,"") depart_name,ifnull(company,"") company,image_path,gender,ifnull(emp_type,"")emp_type,ifnull(emp_status,"") as estatuski,blood_group,doj,job_age,office_mobile,office_email,personal_mobile,personal_email,office_extension,confirmation_date,marital_status')
                 ->orderByDesc('id')
                 ->get();
 

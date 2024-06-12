@@ -209,6 +209,9 @@
                 beforeSend: function() {
                     $('#llogo').addClass('spinner');
                 },
+                error: function() {
+                    $("#llogo").removeClass("spinner");
+                },
                 complete: function() {
                     $('#llogo').removeClass('spinner');
                 },
@@ -299,7 +302,7 @@
                             var html = '';
                             html +=
                                 '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img data-action="zoom" class="rounded-circle" src="' + MAN + '">';
+                            html += '<img data-action="zoom" class="rounded-circle" src="' + man + '">';
                             return html;
                         }
 
@@ -320,7 +323,8 @@
                         var html = '';
                         html += '<div class="d-block">';
                         html += '<div class="titles" >' + full_name + '</div>';
-                        html += '<div class="titles_blue">' + emp_code + ' | ' + macid  + ' | ' +mid+ '</div>';
+                        html += '<div class="titles_blue">' + emp_code + ' | ' + macid + ' | ' + mid +
+                            '</div>';
                         html += '<div class="titles" >' + marital_status +
                             ' | <p class="badge bg-success text-white">' + blood + '</p></div>';
                         html += '</div>';
