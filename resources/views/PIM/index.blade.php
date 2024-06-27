@@ -8,6 +8,9 @@
 
     @push('css')
         <style>
+            .form-switch .form-check-input:before {
+                background: white;
+            }
             .select2 {
                 width: 100% !important;
                 padding: 0;
@@ -482,6 +485,21 @@
                 <div class="d-flex align-items-center p-5 border-bottom border-gray-200 dark-border-dark-5 rounded"
                     style="background: #34328f; color: white;">
                     <h2 id="TabFormTitle" class="fw-medium fs-base me-auto">General</h2>
+                    <div class="form-check form-switch w-full w-sm-auto ms-sm-auto mt-3 mt-sm-0 ps-0">
+                        <label class="form-check-label ms-0 ms-sm-2 w3-text-white" for="show-example-2">Employee Status</label>
+                        <input id="empl_status" @if ($emp->status=='Active')
+
+                        checked
+                        style="background:green;"
+                        @else
+                        style="background:red;border:aliceblue;"
+                        @endif  data-target="#input-sizing" class="show-code form-check-input me-0 ms-3" type="checkbox">
+
+                        <input type="hidden" name="emp_id_hidden" id="emp_id_hidden"
+                                        @isset($emp)
+                                    value="{{ $emp->id }}"
+                                    @endisset>
+                    </div>
                 </div>
                 <div class="tab-content p-5" id="v-pills-tabContent">
 
@@ -5343,6 +5361,102 @@
         });
         $(document).on('click', '.remove-tr-allowance', function() {
             $(this).parents('tr').remove();
+        });
+
+
+        $("#empl_status").change(function(){
+            var id= $("#emp_id_hidden").val();
+
+            if($(this).prop("checked") == true){
+                $(this).css('background','green');
+
+                $.ajax({
+                    beforeSend: function() {
+                        $('#llogo').show();
+                    },
+                    error: function(res) {
+                        $('#llogo').hide();
+                        const ErrowArray = res.responseJSON['message'];
+                        const EE = res.responseJSON['exception'];
+                        const msgs = ErrowArray.split(':');
+                        if (EE == 'ErrorException') {
+
+                            message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                        } else {
+                            message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                        }
+                    },
+                    complete: function() {
+                        $('#llogo').hide();
+                    },
+                    type: 'GET',
+                    url: "{{ route('pimupdateUserStatus') }}",
+                    // contentType: false,
+                    // processData: false,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                    },
+                    data:  {rowId: id,Status_value:'Active'},
+
+                    success: function(res) {
+                        if (res.types == 'e') {
+                            message(res.messege, '#FF0000', 'white', 'error', 'error');
+
+                        } else {
+
+                            // window.location.href = "/pimindexNew/" + res.emp_table_id;
+
+                            message(res.messege, '#29912b', 'white', 'error', res.mes);
+                        }
+                    }
+                });
+
+            }else{
+                $(this).css('background','red');
+                $(this).css('border','aliceblue');
+
+                $.ajax({
+                    beforeSend: function() {
+                        $('#llogo').show();
+                    },
+                    error: function(res) {
+                        $('#llogo').hide();
+                        const ErrowArray = res.responseJSON['message'];
+                        const EE = res.responseJSON['exception'];
+                        const msgs = ErrowArray.split(':');
+                        if (EE == 'ErrorException') {
+
+                            message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                        } else {
+                            message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                        }
+                    },
+                    complete: function() {
+                        $('#llogo').hide();
+                    },
+                    type: 'GET',
+                    url: "{{ route('pimupdateUserStatus') }}",
+                    // contentType: false,
+                    // processData: false,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                    },
+                    data:  {rowId: id,Status_value:'Inactive'},
+
+
+                    success: function(res) {
+                        if (res.types == 'e') {
+                            message(res.messege, '#FF0000', 'white', 'error', 'error');
+
+                        } else {
+
+                            // window.location.href = "/pimindexNew/" + res.emp_table_id;
+
+                            message(res.messege, '#29912b', 'white', 'error', res.mes);
+                        }
+                    }
+                });
+            }
         });
     </script>
 @endsection

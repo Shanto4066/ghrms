@@ -700,6 +700,7 @@ class pimController extends Controller
     public function updateUserStatus(Request $request)
     {
         $rowId = $request->input('rowId');
+
         $Status_value = $request->input('Status_value');
 
         Emp::find($rowId)->update(['status' => $Status_value]);
