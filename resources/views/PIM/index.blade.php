@@ -5372,10 +5372,11 @@
 
                 $.ajax({
                     beforeSend: function() {
-                        $('#llogo').show();
+
+                        $("#llogo").addClass("spinner");
                     },
                     error: function(res) {
-                        $('#llogo').hide();
+                        $("#llogo").removeClass("spinner");
                         const ErrowArray = res.responseJSON['message'];
                         const EE = res.responseJSON['exception'];
                         const msgs = ErrowArray.split(':');
@@ -5387,7 +5388,7 @@
                         }
                     },
                     complete: function() {
-                        $('#llogo').hide();
+                        $("#llogo").removeClass("spinner");
                     },
                     type: 'GET',
                     url: "{{ route('pimupdateUserStatus') }}",
@@ -5417,10 +5418,13 @@
 
                 $.ajax({
                     beforeSend: function() {
-                        $('#llogo').show();
+                        // $('#llogo').show();
+                        $("#llogo").addClass("spinner");
+
                     },
                     error: function(res) {
-                        $('#llogo').hide();
+                        $("#llogo").removeClass("spinner");
+
                         const ErrowArray = res.responseJSON['message'];
                         const EE = res.responseJSON['exception'];
                         const msgs = ErrowArray.split(':');
@@ -5432,7 +5436,8 @@
                         }
                     },
                     complete: function() {
-                        $('#llogo').hide();
+                        $("#llogo").removeClass("spinner");
+
                     },
                     type: 'GET',
                     url: "{{ route('pimupdateUserStatus') }}",
