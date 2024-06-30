@@ -487,13 +487,17 @@
                     <h2 id="TabFormTitle" class="fw-medium fs-base me-auto">General</h2>
                     <div class="form-check form-switch w-full w-sm-auto ms-sm-auto mt-3 mt-sm-0 ps-0">
                         <label class="form-check-label ms-0 ms-sm-2 w3-text-white" for="show-example-2">Employee Status</label>
-                        <input id="empl_status" @if ($emp->status=='Active')
+                        <input id="empl_status"
+                        @isset($emp)
+                        @if ($emp->status=='Active')
 
                         checked
                         style="background:green;"
                         @else
                         style="background:red;border:aliceblue;"
-                        @endif  data-target="#input-sizing" class="show-code form-check-input me-0 ms-3" type="checkbox">
+                        @endif
+                        @endisset
+                        data-target="#input-sizing" class="show-code form-check-input me-0 ms-3" type="checkbox">
 
                         <input type="hidden" name="emp_id_hidden" id="emp_id_hidden"
                                         @isset($emp)
