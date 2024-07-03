@@ -213,13 +213,13 @@
             <thead>
                 <tr class="intro-y-">
                     <th>SL#</th>
+                    <th>Name</th>
                     <th>Date</th>
                     <th>Day Name</th>
                     <th>In Time</th>
                     <th>Out Time</th>
                     <th>Working Hours</th>
                     <th>Status</th>
-                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -227,7 +227,6 @@
             </tbody>
         </table>
     </div>
-
 @endsection
 
 @section('script')
@@ -244,9 +243,9 @@
             sd = moment("{{ Request::route('from_date') }}").format('DD-MMM-YYYY');
             ed = moment("{{ Request::route('to_date') }}").format('DD-MMM-YYYY');
 
+            attendance_flter('2025-05-01', '2025-05-30', "", "");
 
         });
-
 
         $('#date_form1').daterangepicker({
                 startDate: moment("{{ Request::route('from_date') }}").format('DD-MMM-YYYY'),
@@ -279,8 +278,6 @@
             }
         );
 
-
-
         $('.att_status').on('change', function(e) {
             status = $(this).val();
             var from_d = moment(sd).format('YYYY-MM-DD');
@@ -309,8 +306,8 @@
 
         });
 
-        //date range
 
+        //date range
         function attendance_flter(from_date, to_date, status, new_employee_id) {
 
             //data table
@@ -329,17 +326,39 @@
                     search: '',
                     searchPlaceholder: "Search by anything"
                 },
-                initComplete: function(settings, json) {
-
-
-                    var table = $('#EntryTable').DataTable();
-
-
+                dom: "<'row'<'col-sm-4'l><'col-sm-4'B><'col-sm-4'f>>" +
+                    "<'row'<'col-sm-12'tr>>" +
+                    "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+                rowGroup: {
+                    dataSrc: 'full_name'
                 },
+                buttons: [{
+                        extend: 'print',
+                        text: '<i class="fa fa-print"></i> Print',
+                        title: 'Attendance Report',
+                        className: 'btn btn-warning btn-sm text-secondary',
+                        exportOptions: {
+                            columns: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+                            orientation: 'landscape'
+                        }
+                    },
+                    {
+                        extend: 'excelHtml5',
+                        className: 'btn btn-info btn-sm text-white',
+                        text: '<i class="fa fa-file-excel"></i> Excel',
+                        title: 'Attendance Report',
+                        messageTop: 'This is the top',
+                        exportOptions: {
+                            columns: [0, 1, 2, 3, 5, 6],
+                        },
+                        customize: function(xlsx, button, dt) {
+                        },
+                    }
+                ],
+                initComplete: function(settings, json) {},
                 ordering: false,
-                // paging: false,
                 ajax: {
-                    url: "{{ route('team-Attendance.getTeamEmpAttendanceListAjax') }}",
+                    url: "{{ route('namewise_att_data') }}",
                     data: {
                         from_date: from_date,
                         to_date: to_date,
@@ -352,10 +371,13 @@
                         name: 'DT_RowIndex'
                     },
                     {
+                        visible: false,
+                        data: 'full_name',
+                        name: 'full_name'
+                    },
+                    {
                         render: function(data, type, row) {
-
                             return moment(row.att_date).format("DD-MMM-YYYY");
-
                         }
                     },
                     {
@@ -384,7 +406,6 @@
                         }
                     },
                     {
-
                         render: function(data, type, row) {
 
                             var intime = row.intime;
@@ -394,9 +415,6 @@
                             } else {
                                 return "00:00";
                             }
-
-
-
                         }
                     },
                     {
@@ -409,7 +427,6 @@
                                 return "00:00";
                             }
                         }
-
                     },
                     {
                         render: function(data, type, row) {
@@ -506,34 +523,8 @@
                             return html
                         }
                     },
-                    {
-                        render: function(data, type, row) {
-                            var idd = "'" + row.idds + "'";
-                            const late_date = "'" + row.att_date + "'";
-                            const intimer = "'" + row.intime + "'";
-                            const full_name = "'" + row.full_name + "'";
-                            const emp_desig = "'" + row.desig_name + "'";
-                            const emp_dept = "'" + row.depart_name + "'";
-                            const late_reason = "'" + row.late_reason + "'";
-                            var html = '';
-                            html += '<div class="row align-items-center">';
-
-                            if ((row.status == 'Late Approved') || (row.status == 'Reject')) {
-                                html +=
-                                    '<button type="button" data-toggle="tooltip" title="Late Apply Log" class="btn btn-sm btn-info hvr-grow m-1" style="width: 30px" onclick="late_apply_log(' +
-                                    idd + ',' + full_name + ',' + emp_desig + ',' + emp_dept + ',' +
-                                    late_reason + ',' + intimer + ');">';
-                                html += '<i class="fa fa-map text-white"></i></button>';
-                            }
-                            html += '</div>';
-                            return html;
-                        }
-                    },
                 ]
             });
         }
-
-
-
     </script>
 @endsection

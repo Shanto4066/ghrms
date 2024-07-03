@@ -605,7 +605,7 @@
 
         setInterval(function() {
 
-            $('#EntryTable').DataTable().ajax.reload();
+            // $('#EntryTable').DataTable().ajax.reload();
 
         }, 10000);
 
