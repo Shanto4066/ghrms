@@ -311,6 +311,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/get-leave-approval-data', [LeaveApprovalController::class, 'getLeaveApprovalList'])->name('get-leave-approval-data');
     Route::get('/get-data-from-leave-approval/{leave}/leave', [LeaveApprovalController::class, 'leaveApprovalByLeaveId'])->name('get-data-from-leave-approval-by-leaveid');
     Route::post('/store-leaveapproval', [LeaveApprovalController::class, 'store'])->name('store.leavesApplicationApproval');
+    Route::post('/get-all-available-leave-balance', [LeaveApprovalController::class, 'getAvailableLeaveBalanceList'])->name('getAvailableLeaveBalanceList');
 
     // leave leave_responsible
     Route::get('/leave-responsible-list', [LeaveResponsibleController::class, 'index'])->name('leave_responsible');
