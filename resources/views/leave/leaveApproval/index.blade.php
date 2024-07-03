@@ -615,6 +615,8 @@
             processing: false,
             serverSide: false,
             order: false,
+            stateSave: true,
+
             ajax: "{{ route('get-leave-approval-data') }}",
             initComplete: function() {
                 // aTable.search('Applied').draw();
