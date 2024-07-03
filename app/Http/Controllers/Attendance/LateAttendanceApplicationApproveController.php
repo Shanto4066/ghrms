@@ -26,8 +26,8 @@ class LateAttendanceApplicationApproveController extends Controller
 
         // if ($request->lateapplication_id) {
         //     dd($request->lateapplication_id);
-        // } 
-        
+        // }
+
 
         $me = Auth::user();
         $isAdmin = Auth::user()->role_id;
@@ -67,15 +67,15 @@ class LateAttendanceApplicationApproveController extends Controller
             ->selectRaw('l.id,e.full_name,e.desig_name emp_desig,e.depart_name emp_dept,l.att_date,intime ,outtime ,working_hour ,status,f_gracetime_cal(l.intime,s.in_Time) as late_time_cal,l.late_reason')->orderBy('att_date', 'desc');
 
         return DataTables::of($data)->addIndexColumn()->make(true);
-        
+
     }
 
-    
+
     public function store(Request $request)
     {
 
         $AttStatusLog = AttStatusLog::find($request->attendance_id);
-        $AttStatusLog->approval_note = $request->approval_note;
+        $AttStatusLog->approval_note = str_replace("'", " ", $request->approval_note);
         $AttStatusLog->approver_id = $AttStatusLog->approver_id;
         $AttStatusLog->status = $request->status;
         $AttStatusLog->save();
@@ -83,7 +83,7 @@ class LateAttendanceApplicationApproveController extends Controller
         $lateLog = new LateApprovalLog;
         $lateLog->att_log_mid = $AttStatusLog->id;
         $lateLog->approver_id = $AttStatusLog->approver_id;
-        $lateLog->approver_note = $request->approval_note;
+        $lateLog->approver_note = str_replace("'", " ", $request->approval_note);
         $lateLog->status = $request->status;
         $lateLog->save();
 
@@ -98,5 +98,5 @@ class LateAttendanceApplicationApproveController extends Controller
 
     }
 
-    
+
 }
