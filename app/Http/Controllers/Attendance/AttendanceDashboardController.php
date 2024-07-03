@@ -65,8 +65,6 @@ class AttendanceDashboardController extends Controller
         $attendanceLists = DB::table('v_team_att1')->where('emp_mid', $emp_mid)->get();
         $empsws = Emp::get();
 
-
-
         return view('attendance.attendance_dashboard.indivisual_dashboard_att', compact('attendanceLists', 'emp_mid', 'emp_name', 'from_date_controller', 'to_date_controller', 'empsws'));
 
     }

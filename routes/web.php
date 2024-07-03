@@ -179,8 +179,9 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/team-employee-attendance-list/{emp_mid}/{from_date}/{to_date}', [TeamAttendanceController::class, 'getTeamEmpAttendanceList'])->name('team-Attendance.getTeamEmpAttendanceList');
     Route::get('/team-employee-attendance-list-ajax', [TeamAttendanceController::class, 'getTeamEmpAttendanceListAjax'])->name('team-Attendance.getTeamEmpAttendanceListAjax');
 
-    // team attendance
-    Route::get('/namewise-attendance', [TeamAttendanceController::class, 'namewise_att_index'])->name('namewise_attendance');
+    // namewise attendance
+    Route::get('/namewise_attendance', [TeamAttendanceController::class, 'namewise_att_index'])->name('namewise_attendance');
+    Route::get('/namewise_att_data', [TeamAttendanceController::class, 'namewise_att_data'])->name('namewise_att_data');
 
     //late attendance application
     Route::post('/late-attendance-application-store', [LateAttendanceApplicationController::class, 'store'])->name('store.lateAttendanceApplication');

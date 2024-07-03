@@ -169,5 +169,42 @@ class TeamAttendanceController extends Controller
         return view('attendance.namewiseattend.namewiseatt_report');
     }
 
+    public function namewise_att_data(Request $request)
+    {
+        // dd($request->all());
+        // $from_date = date_format(date_create($request->from_date), "Y-m-d");
+        // $to_date = date_format(date_create($request->to_date), "Y-m-d");
+
+        $from_date = '2024-05-01';
+        $to_date = '2024-05-05';
+
+        $me = Auth::user()->emp_id;
+
+        $lmData = DB::table('t_att_status_log as al')
+            ->join('v_emp_info as vei', 'vei.id', 'al.emp_mid')
+            ->selectRaw('al.att_date,al.intime,outtime,working_hour,status,full_name,desig_name,depart_name')
+            ->whereBetween('al.att_date', [$from_date, $to_date])
+            ->where('vei.lm_id', $me);
+        $HobuData = DB::table('t_att_status_log as al')
+            ->join('v_emp_info as vei', 'vei.id', 'al.emp_mid')
+            ->selectRaw('al.att_date,al.intime,outtime,working_hour,status,full_name,desig_name,depart_name')
+            ->whereBetween('al.att_date', [$from_date, $to_date])
+            ->where('vei.hobu_id', $me)
+            ->union($lmData);
+        $FinalData = DB::table('t_att_status_log as al')
+            ->join('v_emp_info as vei', 'vei.id', 'al.emp_mid')
+            ->join('emp_multiple_acls as ema', 'al.emp_mid', 'ema.emp_mid')
+            ->selectRaw('al.att_date,al.intime,outtime,working_hour,status,full_name,desig_name,depart_name')
+            ->whereBetween('al.att_date', [$from_date, $to_date])
+            ->where('ema.emp_ids', $me)
+            ->where('ema.auth_type', 'Attend')
+            ->union($HobuData)
+            ->orderBy('full_name')
+            ->get();
+
+            // dd($FinalData);
+
+        return DataTables::of($FinalData)->addIndexColumn()->make(true);
+    }
 
 }
