@@ -464,7 +464,7 @@
                 processing: false,
                 serverSide: false,
                 responsive: true,
-                pageLength: 30,
+                pageLength: 31,
                 lengthMenu: [10, 20, 30, 50, 100, 200, 500],
                 bDestroy: true,
                 ordering: false,
