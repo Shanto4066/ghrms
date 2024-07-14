@@ -264,7 +264,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/emp-profile-language-data-store', [pimController::class, 'languageStoreByUser'])->name('emp-profile-language-data-store');
     Route::post('/uploadUserImage', [pimController::class, 'uploadUserImage'])->name('uploadUserImage');
 
-    Route::get('/pim-salary-details/{master_data}', [pimController::class, 'salaryBreak'])->name('pim-salary-break-down');
+    Route::get('/pim-salary-details/{master_data}/{emp}', [pimController::class, 'salaryBreak'])->name('pim-salary-break-down');
     Route::get('/pim-salary-create', [pimController::class, 'salaryCreate'])->name('pim-salary-create');
 
     // weekend Management

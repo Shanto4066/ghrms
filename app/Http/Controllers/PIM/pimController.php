@@ -354,11 +354,33 @@ class pimController extends Controller
         return view('PIM.salary.create');
     }
 
-    public function salaryBreak(salary_m $master_data)
+    public function salaryBreak(salary_m $master_data,Request $request)
     {
 
         $salary_details = salary_d::where('salary_mid',$master_data->id)->where('emp_mid',$master_data->emp_mid)->get();
-        return view('PIM.salary.view',compact('salary_details'));
+
+        $emp = Emp::where('id', $request->emp)->first();
+
+        // vertion 1.0
+        if($emp){
+            $payRoll = Payroll_master::where('company_type',$emp->company_type)->where('company_id',$emp->company_id)->first();
+            $counter = 1;
+
+            $deductions_item = Payroll_item::where('type',3)->where('status',1)->get();
+            $allowances_item = Payroll_item::where('type',2)->where('status',1)->get();
+
+        }else{
+            $payRoll= [];
+            $counter = 0;
+            $deductions_item = [];
+            $allowances_item = [];
+        }
+
+        // version 2.0
+        $salary_master = salary_m::where('emp_mid', $request->emp)->get();
+
+        return view('PIM.salary.view',compact('emp','payRoll','counter','deductions_item','allowances_item','salary_details','master_data'));
+
     }
 
     public function educationStore(Request $request)
