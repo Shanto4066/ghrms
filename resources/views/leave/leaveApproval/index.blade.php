@@ -214,6 +214,18 @@
 
                                                     </span>
                                                 </div>
+                                                <table width="100%" class="table table-bordered " id="">
+                                                    {{-- <thead>
+                                                        <th class="text-center" width="20%">Leave</th>
+                                                        <th class="text-center" width="20%">Balance</th>
+
+                                                    </thead> --}}
+                                                    <thead>
+
+                                                        <tr class="leave_data_all"></tr>
+                                                    </thead>
+
+                                                </table>
                                             </div>
                                         </div>
                                     </div>
@@ -221,7 +233,7 @@
                             </div>
                             <div class="col-md-9">
                                 <div class="card">
-                                    <div class="card-body">
+                                    <div class="card-body" style="min-height: 483px;">
                                         <div class="row">
                                             <div class="col-md-6 col-sm-6 col-lg-6">
                                                 <div class="form-group mt-2">
@@ -295,7 +307,7 @@
                                             <div class="col-md-12">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <textarea class="form-control" id="remark" cols="3" readonly rows="2"></textarea>
+                                                        <textarea class="form-control" id="remark" cols="3" readonly rows="4"></textarea>
                                                         <label for="Remark">Remark</label>
 
                                                     </div>
@@ -303,7 +315,7 @@
                                             </div>
 
 
-                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                            <div class="col-md-6 col-sm-6 col-lg-6 mt-5">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
                                                         <select class="form-control select2" name="status"
@@ -318,7 +330,7 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-6">
+                                            <div class="col-md-6 mt-5">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
                                                         <textarea class="form-control " name="note" form="myform" id="note" cols="3" rows="1"></textarea>
@@ -355,8 +367,7 @@
                     <!-- BEGIN: Modal Footer -->
                     <div class="modal-footer text-end mt-10">
 
-                        <button type="button" data-bs-dismiss="modal"
-                        onclick="closeModal()"
+                        <button type="button" data-bs-dismiss="modal" onclick="closeModal()"
                             class="btn-hover-sm color-11 hvr-grow me-5"><i data-feather="x" class="w-5 h-5"></i>
                             Cancel</button>
 
@@ -440,8 +451,8 @@
                     <!-- END: Modal Body -->
                     <div class="modal-footer text-end mt-10">
 
-                        <button type="button"  data-bs-dismiss="modal"
-                            class="btn-hover-sm color-11 hvr-grow me-5"><i data-feather="x" class="w-5 h-5"></i>
+                        <button type="button" data-bs-dismiss="modal" class="btn-hover-sm color-11 hvr-grow me-5"><i
+                                data-feather="x" class="w-5 h-5"></i>
                             Close </button>
                     </div>
 
@@ -795,6 +806,8 @@
                         var app_created_at = "'" + row.created_at + "'";
                         var leave_available_balance = "'" + row.leave_available_balance + "'";
                         var gnd = "'" + row.gnd + "'";
+                        var employe_id = "'" + row.employe_id + "'";
+                        // alert(eid);
 
                         var html = '';
                         html += '<div class="row align-items-center">';
@@ -814,7 +827,8 @@
                                             ',' +
                                             full_name + ',' + emp_desig + ',' + emp_dept + ',' + eid + ',' +
                                             leave_name +
-                                            ',' + application_date + ',' + img_link + ');">';
+                                            ',' + application_date + ',' + img_link + ',' + gnd + ',' +
+                                            employe_id + ');">';
 
 
                                         html += '<i class="fa fa-list-check" ></i> </button>';
@@ -831,7 +845,8 @@
                                 ',' +
                                 full_name + ',' + emp_desig + ',' + emp_dept + ',' + eid + ',' +
                                 leave_name +
-                                ',' + application_date + ',' + img_link + ',' + gnd + ');">';
+                                ',' + application_date + ',' + img_link + ',' + gnd + ',' + employe_id +
+                                ');">';
 
 
                             html += '<i class="fa fa-list-check" ></i> </button>';
@@ -886,8 +901,48 @@
         });
 
         function application_details_model(idd, from_date, leave_type, days_count, to_date, quarter_declaration, reason,
-            address, remark, full_name, emp_desig, emp_dept, eid, leave_name, application_date, img_link, gnd) {
+            address, remark, full_name, emp_desig, emp_dept, eid, leave_name, application_date, img_link, gnd, employe_id) {
             $('#leave_application_modal').modal('show');
+
+            var formData = new FormData();
+
+            formData.append('id', employe_id);
+            $.ajax({
+                // beforeSend: function() {
+                //     $('#spin_plane').removeClass('d-none');
+                // },
+                // error: function(res) {
+                //     $('#spin_plane').addClass('d-none');
+                // },
+                // complete: function() {
+                //     $('#spin_plane').addClass('d-none');
+                // },
+                type: 'POST',
+
+                url: "{{ route('getAvailableLeaveBalanceList') }}", // Route
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                contentType: false,
+                processData: false,
+                data: formData,
+                success: function(res) {
+                    $('.leave_data_all').empty();
+                    var obj = jQuery.parseJSON(res);
+                    $.each(obj, function(key, value) {
+
+                        var balance = Math.round(value.balance).toLocaleString();
+                        if (key%2==0) {
+                            var cl = 'border-bottom';
+                        }else{
+                            var cl='border-bottom'
+                        }
+                        html = '<tr><td class="text-left ' + cl + '" width="20%"><b>' + value.leave_name + '</b></td> <td class="text-left ' + cl + '"  width="20%"> <b>' + balance + '</b> </td>  </tr>';
+
+                        $('.leave_data_all').append(html)
+                    });
+                }
+            });
 
             if ((days_count <= 9) && (days_count != 0.50)) {
                 $("#total-number-of-days").text('0' + days_count);

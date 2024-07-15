@@ -83,7 +83,7 @@ class LeaveApprovalController extends Controller
                     ->where('approver', $my_emp_id)
                     ->whereNull('leaves.backup_person')
                     ->whereIn('leaves.status', [1, 3, 4, 5, 6])
-                    ->selectRaw('leaves.*,emps.image_path as img_link,emps.gender as gnd,emps.emp_code as eid,emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_last_leave_name(leaves.emp_mid) as last_leave_name, emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,designations.desig_name as emp_designation,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance');
+                    ->selectRaw('leaves.*,emps.image_path as img_link,emps.gender as gnd,emps.emp_code as eid,emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_last_leave_name(leaves.emp_mid) as last_leave_name, emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,designations.desig_name as emp_designation,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance,leaves.emp_mid as employe_id');
 
                 $dfinal = $data = DB::table('leaves')
                     ->join('emps', 'leaves.emp_mid', '=', 'emps.id')
@@ -91,7 +91,7 @@ class LeaveApprovalController extends Controller
                     ->where('approver', $my_emp_id)
                     ->whereNotNull('leaves.backup_person')
                     ->whereIn('leaves.status', [7, 3, 4, 5, 6])
-                    ->selectRaw('leaves.*,emps.image_path as img_link,emps.gender as gnd,emps.emp_code as eid,emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_last_leave_name(leaves.emp_mid) as last_leave_name, emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,designations.desig_name as emp_designation,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance')->union($d);
+                    ->selectRaw('leaves.*,emps.image_path as img_link,emps.gender as gnd,emps.emp_code as eid,emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_last_leave_name(leaves.emp_mid) as last_leave_name, emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,designations.desig_name as emp_designation,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance,leaves.emp_mid as employe_id')->union($d);
 
                 $data = $dfinal->orderBy('id', 'desc')->get();
 
@@ -100,7 +100,7 @@ class LeaveApprovalController extends Controller
                 $data = DB::table('leaves')
                     ->join('emps', 'leaves.emp_mid', '=', 'emps.id')
                     ->join('leave_types', 'leaves.leave_type_id', '=', 'leave_types.id')->join('designations', 'emps.designation_id', '=', 'designations.id')
-                    ->selectRaw('leaves.*,emps.image_path as img_link,emps.gender as gnd,emps.emp_code as eid,emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_last_leave_name(leaves.emp_mid) as last_leave_name, emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,designations.desig_name as emp_designation,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance')
+                    ->selectRaw('leaves.*,emps.image_path as img_link,emps.gender as gnd,emps.emp_code as eid,emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_last_leave_name(leaves.emp_mid) as last_leave_name, emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,designations.desig_name as emp_designation,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance,leaves.emp_mid as employe_id')
                 // ,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance
                     ->orderBy('id', 'desc')
                     ->get();
@@ -183,7 +183,7 @@ class LeaveApprovalController extends Controller
             $item->from_user = Auth::user()->emp_id;
             $item->save();
         }
-        
+
 
         if ($save) {
             $leaveApprv = new LeaveApproval;
@@ -251,6 +251,15 @@ class LeaveApprovalController extends Controller
         }
         return response()->json(['messege' => 'Successfully Saved.', 'types' => 's']);
 
+    }
+
+    public function getAvailableLeaveBalanceList(Request $request)
+    {
+        // dd($request->id);
+        $data = DB::table('leave_balance')->selectRaw('leave_name,balance,used')
+            ->where('emp_id', $request->id)->orderBy('leave_name','asc');
+        $aData = json_encode($data->get());
+        return response($aData);
     }
 
 }

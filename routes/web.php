@@ -264,7 +264,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/emp-profile-language-data-store', [pimController::class, 'languageStoreByUser'])->name('emp-profile-language-data-store');
     Route::post('/uploadUserImage', [pimController::class, 'uploadUserImage'])->name('uploadUserImage');
 
-    Route::get('/pim-salary-details/{master_data}', [pimController::class, 'salaryBreak'])->name('pim-salary-break-down');
+    Route::get('/pim-salary-details/{master_data}/{emp}', [pimController::class, 'salaryBreak'])->name('pim-salary-break-down');
     Route::get('/pim-salary-create', [pimController::class, 'salaryCreate'])->name('pim-salary-create');
 
     // weekend Management
@@ -311,6 +311,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/get-leave-approval-data', [LeaveApprovalController::class, 'getLeaveApprovalList'])->name('get-leave-approval-data');
     Route::get('/get-data-from-leave-approval/{leave}/leave', [LeaveApprovalController::class, 'leaveApprovalByLeaveId'])->name('get-data-from-leave-approval-by-leaveid');
     Route::post('/store-leaveapproval', [LeaveApprovalController::class, 'store'])->name('store.leavesApplicationApproval');
+    Route::post('/get-all-available-leave-balance', [LeaveApprovalController::class, 'getAvailableLeaveBalanceList'])->name('getAvailableLeaveBalanceList');
 
     // leave leave_responsible
     Route::get('/leave-responsible-list', [LeaveResponsibleController::class, 'index'])->name('leave_responsible');
