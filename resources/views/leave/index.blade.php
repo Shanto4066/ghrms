@@ -263,9 +263,9 @@
                                             <div class="col-md-6 col-sm-6 col-lg-6">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <textarea type="text" form="myform" form="myform" class="form-control" name="reason" id="reason"
-                                                            placeholder="Reason" cols="1" rows="1"></textarea>
-                                                        <label for="reason">Reason</label>
+                                                        <textarea type="text" form="myform" form="myform" onpaste="message('Paste Not Allowed !', '#DC5F00', 'white', 'warning', 'Warning'); return false" onkeydown="checkLength(this)"
+                                                        oncontextmenu="return false;" class="form-control" name="reason" id="reason" placeholder="Reason" maxlength = "50"></textarea>
+                                                        <label for="reason">Short Reason</label>
                                                     </div>
 
                                                 </div>
@@ -1096,17 +1096,16 @@
                 processing: false,
                 serverSide: false,
                 ordering: false,
-                scrollX:true,
+                scrollX: true,
                 language: {
                     search: '',
                     searchPlaceholder: "Search by anything"
                 },
                 ajax: "{{ route('get-leave-application-data') }}",
                 columnDefs: [{
-                        "defaultContent": "-",
-                        "targets": "_all",
-                    }
-                ],
+                    "defaultContent": "-",
+                    "targets": "_all",
+                }],
                 columns: [
 
 
@@ -1136,8 +1135,6 @@
 
                     },
                     {
-
-
                         render: function(data, type, row) {
 
                             var html = '';
@@ -1602,5 +1599,25 @@
                 }
             });
         }
+
+        function checkLength(elem) {
+            if (elem.value.length == 50) {
+                message('Its short Note (Max Length 50)', '#DC5F00', 'white', 'warning', 'Stupid !!');
+            }
+        }
+
+        $('#reason').keypress(function(e) {
+            if (e.which == 13) {
+                message('Enter Not works Here !', '#DC5F00', 'white', 'warning', 'Warning');
+                return false;
+            } else if (e.which == 39) {
+                message('Single quote Not Allowed !', '#DC5F00', 'white', 'warning', 'Warning');
+                return false;
+            } else if (e.which == 34) {
+                message('Double quote Not Allowed !', '#DC5F00', 'white', 'warning', 'Warning');
+                return false;
+            }
+            return true;
+        });
     </script>
 @endsection
