@@ -3,10 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use App\Mail\notification_mail;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\DB;
+use App\Models\emp\Emp;
 
 class HomeController extends Controller
 {
@@ -31,24 +30,31 @@ class HomeController extends Controller
         (SELECT COUNT(id) Probationary from emps e WHERE e.emp_type =1) Probationary,
         (SELECT COUNT(id) Permanent from emps e WHERE e.emp_type =8) Permanent from dual');
 
-        $query_result=DB::select('select status,count(*) ctn FROM t_att_status_log tasl WHERE DATE(tasl.att_date)=DATE(NOW()) group by status');
-        $pieRes=json_encode($query_result);
+        $query_result = DB::select('select status,count(*) ctn FROM t_att_status_log tasl WHERE DATE(tasl.att_date)=DATE(NOW()) group by status');
+        $pieRes = json_encode($query_result);
 
-        $pInfo=DB::select('select e.f_name,image_path,emp_designation(e.designation_id) desig,
+        $pInfo = DB::select('select e.f_name,image_path,emp_designation(e.designation_id) desig,
         CASE
             WHEN time(now())>"04:59:00" and time(now())<"11:59:00" THEN "Good morning"
             WHEN time(now())>"12:00:00" and time(now())<"16:59:00" THEN "Good afternoon"
             ELSE "Good evening"
         end as greetings,time_format(intime,"%h:%i") intime,time_format(outtime,"%h:%i") outtime, if (time_format(intime,"%h:%i")=time_format(outtime,"%h:%i"),"00:00",time_format(working_hour,"%h:%i")) working_hour
         from emps e ,users u,t_att_status_log tasl
-        where e.id =u.emp_id and u.emp_id =tasl.emp_mid and tasl.att_date=curdate() and e.id =?',[$emp_mid]);
+        where e.id =u.emp_id and u.emp_id =tasl.emp_mid and tasl.att_date=curdate() and e.id =?', [$emp_mid]);
         // $pInfo=json_encode($personal_info);
 
         // dd($pieRes);
 
-        $users=User::all();
+        $users = User::all();
 
-        return view('home.home',compact('topData','pieRes','pInfo','users'));
+        $today = now();
+        $current_usr = Auth::user();
+        // dd($current_usr);
+        $birthday_notifi = Emp::whereMonth('dob', $today->month)
+            ->whereDay('dob', $today->day)->where('id',$current_usr->emp_id)
+            ->first();
+
+        return view('home.home', compact('topData', 'pieRes', 'pInfo', 'users','birthday_notifi'));
     }
     public function mails()
     {
