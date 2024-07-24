@@ -631,9 +631,10 @@
                                             <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <textarea type="text" form="my_late_form" class="form-control" name="reason" id="late_reason"
-                                                            placeholder="Reason" cols="1" rows="1"></textarea>
-                                                        <label for="reason">Reason For Late</label>
+                                                        <textarea type="text" form="my_late_form" onpaste="message('Paste Not Allowed !', '#DC5F00', 'white', 'warning', 'Warning'); return false" onkeydown="checkLength(this)"
+                                                        oncontextmenu="return false;" maxlength = "50" class="form-control" name="reason" id="late_reason"
+                                                            placeholder="Reason" ></textarea>
+                                                        <label for="reason">Short Late Reason</label>
                                                     </div>
 
                                                 </div>
@@ -1746,6 +1747,26 @@
 
         $('#offdays').on('click', function() {
             aTable.columns(6).search("Weekend|Holiday", true, false).draw();
+        });
+
+        function checkLength(elem) {
+            if (elem.value.length == 50) {
+                message('Its short Note (Max Length 50)', '#DC5F00', 'white', 'warning', 'Stupid !!');
+            }
+        }
+
+        $('#late_reason').keypress(function(e) {
+            if (e.which == 13) {
+                message('Enter Not works Here !', '#DC5F00', 'white', 'warning', 'Warning');
+                return false;
+            } else if (e.which == 39) {
+                message('Single quote Not Allowed !', '#DC5F00', 'white', 'warning', 'Warning');
+                return false;
+            } else if (e.which == 34) {
+                message('Double quote Not Allowed !', '#DC5F00', 'white', 'warning', 'Warning');
+                return false;
+            }
+            return true;
         });
     </script>
 @endsection
