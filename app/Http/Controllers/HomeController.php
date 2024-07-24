@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\emp\Emp;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use App\Models\emp\Emp;
 
 class HomeController extends Controller
 {
@@ -49,12 +49,12 @@ class HomeController extends Controller
 
         $today = now();
         $current_usr = Auth::user();
-        // dd($current_usr);
+
         $birthday_notifi = Emp::whereMonth('dob', $today->month)
-            ->whereDay('dob', $today->day)->where('id',$current_usr->emp_id)
+            ->whereDay('dob', $today->day)->where('id', $current_usr->emp_id)
             ->first();
 
-        return view('home.home', compact('topData', 'pieRes', 'pInfo', 'users','birthday_notifi'));
+        return view('home.home', compact('topData', 'pieRes', 'pInfo', 'users', 'birthday_notifi'));
     }
     public function mails()
     {
