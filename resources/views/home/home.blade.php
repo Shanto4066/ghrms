@@ -334,7 +334,7 @@
                         Happy Birthday</h2>
                     <h1
                         style="position: absolute;
-    margin-left: 462px;
+    margin-left: 420px;
     margin-top: 187px;
     font-size: 40px;
     text-align: center;">
