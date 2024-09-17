@@ -47,8 +47,12 @@ class HomeController extends Controller
 
         $users = User::all();
 
+
         $today = now();
         $current_usr = Auth::user();
+        $allBirthdays = Emp::whereMonth('dob', $today->month)
+        ->whereDay('dob', $today->day)
+        ->get();
 
         $birthday_notifi = Emp::whereMonth('dob', $today->month)
             ->whereDay('dob', $today->day)->where('id', $current_usr->emp_id)

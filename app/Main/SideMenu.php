@@ -276,6 +276,15 @@ class SideMenu
                 'title' => 'Leave',
                 'sub_menu' => [
 
+                    'all_leave_application_list' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'all_leave_application_list',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'All Leave List',
+                    ],
+
                     'leave_application' => [
                         'icon' => 'airplay',
                         'route_name' => 'leave_application',

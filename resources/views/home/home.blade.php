@@ -333,11 +333,7 @@
                     <h2 style="position: absolute;margin-left: 28rem;margin-top: 120px;font-size: 40px;text-align: center;">
                         Happy Birthday</h2>
                     <h1
-                        style="position: absolute;
-    margin-left: 420px;
-    margin-top: 187px;
-    font-size: 40px;
-    text-align: center;">
+                        style="position: absolute; margin-left: 420px; margin-top: 187px; font-size: 40px; text-align: center;">
                         {{ $pInfo[0]->f_name ?? 'No Name' }}</h1>
                     <canvas id="confetti"></canvas>
                 @endisset
