@@ -1103,7 +1103,7 @@
                     search: '',
                     searchPlaceholder: "Search by anything"
                 },
-                ajax: "{{ route('get-leave-application-data') }}",
+                ajax: "{{ route('get-all-leave-application-data') }}",
                 columnDefs: [{
                     "defaultContent": "-",
                     "targets": "_all",
@@ -1115,7 +1115,7 @@
 
                             html += row.full_name;
                             html += '<br>';
-                            html += row.emp_desig +' ['+ row.emp_codes+']';
+                            html += row.emp_desig + ' [' + row.emp_codes + ']';
                             html += '<br>';
                             html += row.emp_dept;
                             return html;
@@ -1290,6 +1290,7 @@
                             var responsible = "'" + row.backup_person + "'";
                             var html = '';
                             html += '<div class="row align-items-center">';
+                            // alert(eid);
                             if ((row.status == 1) || (row.status == 2)) {
                                 html +=
                                     '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
@@ -1311,7 +1312,7 @@
                                 last_leave_total_days +
                                 ',' + last_leave_from_date + ',' + last_leave_to_date + ',' +
                                 app_created_at +
-                                ',' + leave_available_balance +
+                                ',' + leave_type_id +
                                 ');">';
 
 
@@ -1469,7 +1470,7 @@
         function application_leave_log_model(idd, days_count, full_name, emp_desig, emp_dept, eid, leave_name,
             application_date,
             last_leave_name, last_leave_total_days, last_leave_from_date, last_leave_to_date, app_created_at,
-            leave_available_balance) {
+            leave_type_id) {
 
             $('#application_leave_log_modal').modal('show');
 
@@ -1482,7 +1483,19 @@
             $(".new_application_leave_type").html(leave_name);
             $(".new_appication_total_days").html(days_count);
             $(".new_appication_created_date").html(app_created_at);
-            $(".leave_available_balance").html(leave_available_balance);
+
+            // new data
+
+            var urls = window.location.origin + `/get-data-from-leave-leave_balance/${eid}/leave_type_id/${leave_type_id}`;
+
+            $.getJSON(urls, function(data) {
+                data.forEach(element => {
+                    $(".leave_available_balance").html(element.balance);
+                });
+
+            });
+
+
 
             if (last_leave_name == 'null') {
 
