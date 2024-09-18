@@ -1150,7 +1150,8 @@
                         render: function(data, type, row) {
 
                             var html = '';
-
+                            html += 'Applicant: ' + row.full_name;
+                            html += '<br>';
                             html += 'LM: ' + row.lm;
                             html += '<br>';
                             html += 'HoBu: ' + row.hobu;

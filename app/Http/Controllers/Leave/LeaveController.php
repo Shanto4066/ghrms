@@ -68,17 +68,17 @@ class LeaveController extends Controller
                     ->join('leave_types', 'l.leave_type_id', '=', 'leave_types.id')
                     ->where('emps.id', $my_emp_id)
                     ->where('l.created_by', $me->id)
-                    ->selectRaw("l.*, emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(l.approver) as approver_name,emp_last_leave_name(l.emp_mid) as last_leave_name,emp_last_leave_total_days(l.emp_mid) as last_leave_total_days,emp_last_leave_from_date(l.emp_mid) as last_leave_from_date,emp_last_leave_to_date(l.emp_mid) as last_leave_to_date,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_available_balance(l.emp_mid,l.leave_type_id) as leave_available_balance,emp_name(emps.line_manager) as lm,emp_name(emps.hobu) as hobu")
-                    ->orderBy('id', 'desc')
+                    ->selectRaw("l.status,l.days_count,l.created_at,l.to_date,l.from_date, emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(l.approver) as approver_name,emp_last_leave_name(l.emp_mid) as last_leave_name,emp_last_leave_total_days(l.emp_mid) as last_leave_total_days,emp_last_leave_from_date(l.emp_mid) as last_leave_from_date,emp_last_leave_to_date(l.emp_mid) as last_leave_to_date,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_name(emps.line_manager) as lm,emp_name(emps.hobu) as hobu")
+                    ->orderBy('l.id', 'desc')
                     ->get();
                     // ,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance
             } else {
 
-                $data = DB::table('leaves')
-                    ->join('emps', 'leaves.emp_mid', '=', 'emps.id')
-                    ->join('leave_types', 'leaves.leave_type_id', '=', 'leave_types.id')
-                    ->selectRaw('leaves.*, emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(leaves.approver) as approver_name,emp_last_leave_name(leaves.emp_mid) as last_leave_name,emp_last_leave_total_days(leaves.emp_mid) as last_leave_total_days,emp_last_leave_from_date(leaves.emp_mid) as last_leave_from_date,emp_last_leave_to_date(leaves.emp_mid) as last_leave_to_date,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance,emp_name(emps.line_manager) as lm,emp_name(emps.hobu) as hobu')
-                    ->orderBy('id', 'desc')
+                $data = DB::table('leaves as l')
+                    ->join('emps as e', 'l.emp_mid', '=', 'e.id')
+                    ->join('leave_types as lt', 'l.leave_type_id', '=', 'lt.id')
+                    ->selectRaw('l.status,l.days_count,l.created_at,l.to_date,l.from_date, e.full_name as full_name, lt.leave_name as leave_name, emp_name(l.approver) as approver_name,emp_last_leave_name(l.emp_mid) as last_leave_name,emp_last_leave_total_days(l.emp_mid) as last_leave_total_days,emp_last_leave_from_date(l.emp_mid) as last_leave_from_date,emp_last_leave_to_date(l.emp_mid) as last_leave_to_date,emp_designation(e.designation_id) as emp_desig,emp_depaerment(e.department_id) as emp_dept,emp_name(e.line_manager) as lm,emp_name(e.hobu) as hobu')
+                    ->orderBy('l.id', 'desc')
                     ->get();
                     // ,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance
             }

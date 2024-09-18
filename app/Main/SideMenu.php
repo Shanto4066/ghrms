@@ -371,6 +371,17 @@ class SideMenu
                 'title' => 'Reports',
             ],
 
+            'log_out' => [
+                'icon' => 'log-out',
+                'route_name' => 'logout1',
+                'params' => [
+                    'layout' => 'side-menu',
+                ],
+                'title' => 'Logout',
+            ],
+
+            //---------------- Theme Routes Starts----------------------------
+
             'inbox' => [
                 'icon' => 'inbox',
                 'route_name' => 'inbox',
@@ -938,14 +949,7 @@ class SideMenu
                 ],
             ],
 
-            'log_out' => [
-                'icon' => 'log-out',
-                'route_name' => 'logout1',
-                'params' => [
-                    'layout' => 'side-menu',
-                ],
-                'title' => 'Logout',
-            ],
+
         ];
     }
 }

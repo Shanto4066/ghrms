@@ -122,15 +122,13 @@
 
 </head>
 
-<body id="fairyDust"
-    style="background-image: linear-gradient(to right top, #051937, #004d7a, #008793, #00bf72, #a8eb12);">
+<body style="height: 100vh; background-image: linear-gradient(to right top, #051937, #004d7a, #008793, #00bf72, #a8eb12);">
 
-    {{-- <span  class="container m-0 p-0"></span> --}}
-    <div id="mainlayout" class="row m-0" style="height: 100vh;">
+    <div class="row m-0">
         <marquee behavior="" class="mt-3" direction="right" scrollamount="4" onmouseover="this.stop();" onmouseout="this.start();" style="font-size: 16px;">
             <mark class="rounded">During Implementation, Please reach out to IT for any assistance.<mark>
         </marquee>
-        <div class="col-lg-6 d-none d-lg-block p-1">
+        <div class="col-lg-6 d-none d-lg-block">
 
             <div class="w-100 h-100">
                 <div class="w-100 row align-items-right" style="height: 20%; margin-left: 5%;">
@@ -220,10 +218,6 @@
                     </div>
 
                 </div>
-                {{-- <div class="fixed-social-media overflow">
-                    <a href="{{ route('help.help-doctuments') }}"><img src="{{ asset('dist/images/appimages/help.png') }}" alt="help"></a>
-
-                </div> --}}
 
 
                 <div class="d-flex align-items-center justify-content-center">
@@ -307,14 +301,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.js"></script>
     <script src="{{ asset('resources/js/myfunctions.js') }}"></script>
-    <script src="{{ asset('resources/js/cur.js') }}"></script>
-    {{-- <script src="https://unpkg.com/cursor-effects@latest/dist/browser.js"></script> --}}
-
-    <script type="module">
-        fairyDustCursor({
-            element: document.querySelector("#fairyDust")
-        })
-    </script>
 
     <script>
         $('#password').keypress(function(e) {
@@ -358,6 +344,7 @@
                     data: allInputs,
 
                     success: function(res) {
+                        console.log(res);
                         window.location.href = route('home');
                     }
                 });
