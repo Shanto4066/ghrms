@@ -2,26 +2,25 @@
 
 namespace App\Http\Controllers\Leave;
 
-use DateTime;
-use DatePeriod;
-use DateInterval;
-use Carbon\Carbon;
-use App\Models\emp\Emp;
-use App\Models\Leave\Leave;
-use Illuminate\Http\Request;
-use App\Models\Leave\LeaveType;
-use App\Models\Weekend\Weekend;
-use Yajra\DataTables\DataTables;
-use App\Models\holidays\holidays;
-use Illuminate\Support\Facades\DB;
-use App\Models\Leave\LeaveApproval;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Mail;
-use App\Models\LeaveEntitlement\LeaveEntitlement as LeaEnt;
 use App\Mail\notification_mail;
+use App\Models\emp\Emp;
+use App\Models\holidays\holidays;
+use App\Models\LeaveEntitlement\LeaveEntitlement as LeaEnt;
+use App\Models\Leave\Leave;
+use App\Models\Leave\LeaveApproval;
+use App\Models\Leave\LeaveType;
 use App\Models\notification;
-
+use App\Models\Weekend\Weekend;
+use Carbon\Carbon;
+use DateInterval;
+use DatePeriod;
+use DateTime;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Yajra\DataTables\DataTables;
 
 class LeaveController extends Controller
 {
@@ -56,6 +55,20 @@ class LeaveController extends Controller
         return view('leave.index', compact('empss', 'all_leave_types', 'my_emp_id', 'all_leave_types_name'));
     }
 
+    public function allLeaveApplicationList()
+    {
+        $me = Auth::user();
+        $my_emp_id = $me->emp_id;
+
+        $all_leave_types_name = LeaEnt::groupBy('leave_type_id')->get();
+
+        $all_leave_types = DB::table('leave_balance')->groupBy('leave_name')->get();
+
+        $empss = Emp::where('status', 'Active')->where('emp_type', '<>', '9')->where('emp_type', '<>', '10')->get();
+
+        return view('leave.allLeaveindex', compact('empss', 'all_leave_types', 'my_emp_id', 'all_leave_types_name'));
+    }
+
     public function getLeaveApplication(Request $request)
     {
         if ($request->ajax()) {
@@ -71,7 +84,7 @@ class LeaveController extends Controller
                     ->selectRaw("l.status,l.days_count,l.created_at,l.to_date,l.from_date, emps.full_name as full_name, leave_types.leave_name as leave_name, emp_name(l.approver) as approver_name,emp_last_leave_name(l.emp_mid) as last_leave_name,emp_last_leave_total_days(l.emp_mid) as last_leave_total_days,emp_last_leave_from_date(l.emp_mid) as last_leave_from_date,emp_last_leave_to_date(l.emp_mid) as last_leave_to_date,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,emp_name(emps.line_manager) as lm,emp_name(emps.hobu) as hobu")
                     ->orderBy('l.id', 'desc')
                     ->get();
-                    // ,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance
+                // ,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance
             } else {
 
                 $data = DB::table('leaves as l')
@@ -80,7 +93,7 @@ class LeaveController extends Controller
                     ->selectRaw('l.status,l.days_count,l.created_at,l.to_date,l.from_date, e.full_name as full_name, lt.leave_name as leave_name, emp_name(l.approver) as approver_name,emp_last_leave_name(l.emp_mid) as last_leave_name,emp_last_leave_total_days(l.emp_mid) as last_leave_total_days,emp_last_leave_from_date(l.emp_mid) as last_leave_from_date,emp_last_leave_to_date(l.emp_mid) as last_leave_to_date,emp_designation(e.designation_id) as emp_desig,emp_depaerment(e.department_id) as emp_dept,emp_name(e.line_manager) as lm,emp_name(e.hobu) as hobu')
                     ->orderBy('l.id', 'desc')
                     ->get();
-                    // ,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance
+                // ,emp_available_balance(leaves.emp_mid,leaves.leave_type_id) as leave_available_balance
             }
 
             return DataTables::of($data)->editColumn('from_date', function ($data) {
@@ -330,7 +343,6 @@ class LeaveController extends Controller
         return $datas;
     }
 
-
     public function store(Request $request)
     {
 
@@ -341,25 +353,25 @@ class LeaveController extends Controller
             ['total_number_of_days' => 'required'],
         );
 
-        if($request->from_date== '0000-00-00'){
+        if ($request->from_date == '0000-00-00') {
             return response()->json(['messege' => 'From date not valid.', 'types' => 'e']);
         }
-        if($request->from_date_multi== 'Invalid date'){
+        if ($request->from_date_multi == 'Invalid date') {
             return response()->json(['messege' => 'From date not valid.', 'types' => 'e']);
         }
         // if($request->to_date== 'Invalid date'){
         //     return response()->json(['messege' => 'To date not valid.', 'types' => 'e']);
         // }
-        if($request->from_date_multi== '0000-00-00'){
+        if ($request->from_date_multi == '0000-00-00') {
             return response()->json(['messege' => 'From date not valid.', 'types' => 'e']);
         }
-        if($request->to_date== '0000-00-00'){
+        if ($request->to_date == '0000-00-00') {
             return response()->json(['messege' => 'To date not valid.', 'types' => 'e']);
         }
-        if($request->total_number_of_days <=0){
+        if ($request->total_number_of_days <= 0) {
             return response()->json(['messege' => 'Leave days can not be zero or minus value.', 'types' => 'e']);
         }
-        if($request->total_number_of_days == null){
+        if ($request->total_number_of_days == null) {
             return response()->json(['messege' => 'From date not valid.', 'types' => 'e']);
         }
         if ($validator->fails()) {
@@ -390,8 +402,6 @@ class LeaveController extends Controller
             $from_date = $request->from_date;
             $to_date = $request->to_date;
 
-
-
             $intervals = strtotime($to_date) - strtotime($from_date);
             $leave_type = $request->leave_type;
             $backup_person = $request->backup_person;
@@ -419,7 +429,7 @@ class LeaveController extends Controller
             $leave->created_by = Auth::user()->id;
             $leave->save();
 
-            if ($leave_type==1) {
+            if ($leave_type == 1) {
                 $item = new notification();
                 $item->message = 'Leave Responsible Request';
                 $item->to_user = $backup_person;
@@ -436,15 +446,15 @@ class LeaveController extends Controller
             }
 
             $leave_info = DB::table('leaves as l')
-            ->join('v_emp_info as v', 'l.emp_mid', '=', 'v.id')
-            ->where('l.id', $leave->id)
-            ->selectRaw('v.full_name ,v.emp_code,v.desig_name,v.depart_name,v.company,l.from_date ,l.to_date ,f_leavetype(l.leave_type_id) leave_type,
+                ->join('v_emp_info as v', 'l.emp_mid', '=', 'v.id')
+                ->where('l.id', $leave->id)
+                ->selectRaw('v.full_name ,v.emp_code,v.desig_name,v.depart_name,v.company,l.from_date ,l.to_date ,f_leavetype(l.leave_type_id) leave_type,
             l.days_count,l.leave_address,l.reason,date(l.created_at) created,
             if (l.leave_type_id=1,emp_name(backup_person),emp_name(approver)) approver_name,
             if(l.leave_type_id=1,f_user_email(backup_person),f_user_email(approver)) mail_to')->first();
 
             try {
-                Mail::to($leave_info->mail_to)->send(new notification_mail($leave_info->full_name,$leave_info->emp_code,$leave_info->from_date,$leave_info->to_date,$leave_info->leave_type,$leave_info->days_count,$leave_info->leave_address,$leave_info->reason,$leave_info->desig_name,$leave_info->depart_name,$leave_info->company,$leave_info->created,$leave_info->approver_name));
+                Mail::to($leave_info->mail_to)->send(new notification_mail($leave_info->full_name, $leave_info->emp_code, $leave_info->from_date, $leave_info->to_date, $leave_info->leave_type, $leave_info->days_count, $leave_info->leave_address, $leave_info->reason, $leave_info->desig_name, $leave_info->depart_name, $leave_info->company, $leave_info->created, $leave_info->approver_name));
             } catch (\Exception $e) {
                 return response()->json(['messege' => 'Leave application submitted successfully.', 'types' => 's']);
             }
@@ -460,11 +470,9 @@ class LeaveController extends Controller
             $leave_type = $request->leave_type;
             $backup_person = $request->backup_person;
 
-
             $reason = str_replace("'", " ", $request->reason);
             $leave_address = str_replace("'", " ", $request->leave_address);
             $remarks = str_replace("'", " ", $request->remarks);
-
 
             $approver = $request->approver;
 
@@ -493,8 +501,7 @@ class LeaveController extends Controller
                 $leaveApprv->note = 'Application Revised';
                 $leaveApprv->created_by = request()->user()->id;
                 $leaveApprv->save();
-            }
-            else{
+            } else {
 
                 $leave->status = 1;
             }
@@ -502,25 +509,23 @@ class LeaveController extends Controller
             $leave->save();
 
             $leave_info = DB::table('leaves as l')
-            ->join('v_emp_info as v', 'l.emp_mid', '=', 'v.id')
-            ->where('l.id', $leave->id)
-            ->selectRaw('v.full_name ,v.emp_code,v.desig_name,v.depart_name,v.company,l.from_date ,l.to_date ,f_leavetype(l.leave_type_id) leave_type,
+                ->join('v_emp_info as v', 'l.emp_mid', '=', 'v.id')
+                ->where('l.id', $leave->id)
+                ->selectRaw('v.full_name ,v.emp_code,v.desig_name,v.depart_name,v.company,l.from_date ,l.to_date ,f_leavetype(l.leave_type_id) leave_type,
             l.days_count,l.leave_address,l.reason,date(l.created_at) created,
             if (l.leave_type_id=1,emp_name(backup_person),emp_name(approver)) approver_name,
             if(l.leave_type_id=1,f_user_email(backup_person),f_user_email(approver)) mail_to')->first();
 
             try {
-                Mail::to($leave_info->mail_to)->send(new notification_mail($leave_info->full_name,$leave_info->emp_code,$leave_info->from_date,$leave_info->to_date,$leave_info->leave_type,$leave_info->days_count,$leave_info->leave_address,$leave_info->reason,$leave_info->desig_name,$leave_info->depart_name,$leave_info->company,$leave_info->created,$leave_info->approver_name));
+                Mail::to($leave_info->mail_to)->send(new notification_mail($leave_info->full_name, $leave_info->emp_code, $leave_info->from_date, $leave_info->to_date, $leave_info->leave_type, $leave_info->days_count, $leave_info->leave_address, $leave_info->reason, $leave_info->desig_name, $leave_info->depart_name, $leave_info->company, $leave_info->created, $leave_info->approver_name));
             } catch (\Exception $e) {
                 return response()->json(['messege' => 'Leave application updated successfully.', 'types' => 's']);
             }
             return response()->json(['messege' => 'Leave application updated successfully.', 'types' => 's']);
 
-
         }
 
     }
-
 
     public function destroy(Request $request)
     {

@@ -299,6 +299,7 @@ Route::group(['middleware' => ['auth','web']], function () {
 
     // Leave Management
     Route::get('/leave-application', [LeaveController::class, 'index'])->name('leave_application');
+    Route::get('/all-leave-list', [LeaveController::class, 'allLeaveApplicationList'])->name('all_leave_application_list');//HR Admin role
     Route::post('/store-leave-application', [LeaveController::class, 'store'])->name('store.leavesApplication');
     Route::get('/get-leave-application-data', [LeaveController::class, 'getLeaveApplication'])->name('get-leave-application-data');
     Route::get('/destroy-leave', [LeaveController::class, 'destroy'])->name('destroy-leave');
