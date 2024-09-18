@@ -263,8 +263,10 @@
                                             <div class="col-md-6 col-sm-6 col-lg-6">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <textarea type="text" form="myform" form="myform" onpaste="message('Paste Not Allowed !', '#DC5F00', 'white', 'warning', 'Warning'); return false" onkeydown="checkLength(this)"
-                                                        oncontextmenu="return false;" class="form-control" name="reason" id="reason" placeholder="Reason" maxlength = "50"></textarea>
+                                                        <textarea type="text" form="myform" form="myform"
+                                                            onpaste="message('Paste Not Allowed !', '#DC5F00', 'white', 'warning', 'Warning'); return false"
+                                                            onkeydown="checkLength(this)" oncontextmenu="return false;" class="form-control" name="reason" id="reason"
+                                                            placeholder="Reason" maxlength = "50"></textarea>
                                                         <label for="reason">Short Reason</label>
                                                     </div>
 
@@ -1106,10 +1108,18 @@
                     "defaultContent": "-",
                     "targets": "_all",
                 }],
-                columns: [
-                    {
-                        data:'full_name',
-                        // visible: false,
+                columns: [{
+                        render: function(data, type, row) {
+
+                            var html = '';
+
+                            html += row.full_name;
+                            html += '<br>';
+                            html += row.emp_desig +' ['+ row.emp_codes+']';
+                            html += '<br>';
+                            html += row.emp_dept;
+                            return html;
+                        }
 
                     },
 
