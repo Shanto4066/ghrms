@@ -125,7 +125,6 @@ class LeaveController extends Controller
                     ->selectRaw('l.status,l.days_count,l.created_at,l.to_date,l.from_date, e.full_name as full_name, lt.leave_name as leave_name, emp_name(l.approver) as approver_name,emp_last_leave_name(l.emp_mid) as last_leave_name,emp_last_leave_total_days(l.emp_mid) as last_leave_total_days,emp_last_leave_from_date(l.emp_mid) as last_leave_from_date,emp_last_leave_to_date(l.emp_mid) as last_leave_to_date,emp_designation(e.designation_id) as emp_desig,emp_depaerment(e.department_id) as emp_dept,emp_name(e.line_manager) as lm,emp_name(e.hobu) as hobu,e.emp_code as emp_codes,l.leave_type_id as leave_type_id,e.id as eid')
                     ->orderBy('l.id', 'desc')
                     ->get();
-            // dd($data);
             return DataTables::of($data)->editColumn('from_date', function ($data) {
                 $formatedDate = Carbon::createFromFormat('Y-m-d', $data->from_date)->format('d-M-Y');
 
