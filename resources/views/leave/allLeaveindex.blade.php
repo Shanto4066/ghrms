@@ -1488,7 +1488,7 @@
             $(".leave_available_balance").html(leave_type_id);
             var url = window.location.origin + `/get-data-from-leave-leave_balance/${eid}/leave_type_id/${leave_type_id}`;
 
-            alert(eid);
+            // alert(eid);
 
             if (last_leave_name == 'null') {
 
