@@ -1290,7 +1290,7 @@
                             var responsible = "'" + row.backup_person + "'";
                             var html = '';
                             html += '<div class="row align-items-center">';
-                                // alert(eid);
+                            // alert(eid);
                             if ((row.status == 1) || (row.status == 2)) {
                                 html +=
                                     '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
@@ -1485,10 +1485,17 @@
             $(".new_appication_created_date").html(app_created_at);
 
             // new data
-            $(".leave_available_balance").html(leave_type_id);
-            var url = window.location.origin + `/get-data-from-leave-leave_balance/${eid}/leave_type_id/${leave_type_id}`;
 
-            // alert(eid);
+            var urls = window.location.origin + `/get-data-from-leave-leave_balance/${eid}/leave_type_id/${leave_type_id}`;
+
+            $.getJSON(urls, function(data) {
+                data.forEach(element => {
+                    $(".leave_available_balance").html(element.balance);
+                });
+
+            });
+
+
 
             if (last_leave_name == 'null') {
 

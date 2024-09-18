@@ -141,13 +141,12 @@ class LeaveApprovalController extends Controller
 
     public function data_from_leave_balance(Request $request)
     {
-        dd($request->all());
-        $leaveApproval = DB::table('leave_balance')
+
+        $data = DB::table('leave_balance')
             ->where('emp_id', $request->eid)
             ->where('leave_type_id', $request->leave_type_id)
             ->select('balance')->get();
-            dd($leaveApproval);
-        return $leaveApproval;
+        return $data;
     }
 
     public function store(Request $request)
