@@ -1103,7 +1103,7 @@
                     search: '',
                     searchPlaceholder: "Search by anything"
                 },
-                ajax: "{{ route('get-leave-application-data2') }}",
+                ajax: "{{ route('get-all-leave-application-data') }}",
                 columnDefs: [{
                     "defaultContent": "-",
                     "targets": "_all",

@@ -115,7 +115,7 @@ class LeaveController extends Controller
         }
     }
 
-    public function getLeaveApplication2(Request $request)
+    public function getAllLeaveApplication(Request $request)
     {
         if ($request->ajax()) {
 
