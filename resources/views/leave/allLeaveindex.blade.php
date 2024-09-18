@@ -1154,7 +1154,6 @@
                         render: function(data, type, row) {
 
                             var html = '';
-
                             html += 'LM: ' + row.lm;
                             html += '<br>';
                             html += 'HoBu: ' + row.hobu;
