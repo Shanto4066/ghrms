@@ -408,7 +408,45 @@
 
     <div class="box p-5">
 
+
+
         <div class="table-responsive">
+            <div class="row pt-0 mt-1 mb-1">
+                <div class="col-md-4">
+                    <div class="form-label-group in-border mt-3">
+                        <select class="custom-select w-100 form-control select2 department_list" id="emps_name"
+                            name="emps_name" form="attendance-search">
+                            <option value="">All Employee</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-label-group in-border mt-3">
+                        <select class="custom-select w-100 form-control select2 department_list" id="comp_name"
+                            name="comp_name" form="attendance-search">
+                            <option value="">All Company</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-label-group in-border mt-3">
+                        <select class="custom-select w-100 form-control select2 department_list" id="app_status"
+                            name="app_status" form="attendance-search">
+                            <option value="" selected>All Status</option>
+                            <option value="1">Applied</option>
+                            <option value="2">Request For Revised</option>
+                            <option value="3">Recommended</option>
+                            <option value="4">Approved</option>
+                            <option value="5">Rejected</option>
+                            <option value="6">Cancel</option>
+                            <option value="7">Acknowledgment</option>
+                            <option value="8">Revised</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
             <table class="table table-hover table-striped border table-bordered table-hover" id="EntryTable"
                 width="100%">
                 <thead>
@@ -522,6 +560,19 @@
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <script>
+        $(document).ready(function() {
+            $('#emps_name').select2({
+                theme: "classic"
+            });
+            $('#comp_name').select2({
+                theme: "classic"
+            });
+            $('#app_status').select2({
+                theme: "classic"
+            });
+
+        });
+
         $('.from_date').daterangepicker({
             autoApply: true,
             singleDatePicker: true,
@@ -1104,6 +1155,20 @@
                     searchPlaceholder: "Search by anything"
                 },
                 ajax: "{{ route('get-all-leave-application-data') }}",
+                initComplete: function(row, data) {
+
+                    var api = this.api();
+
+                    // Generating select2 value and lavel from data
+
+                    api.column(7).data().unique().sort().each(function(d, j) {
+                        $("#emps_name").append(new Option(d, d));
+                    });
+                    api.column(8).data().unique().sort().each(function(d, j) {
+                        $("#comp_name").append(new Option(d, d));
+                    });
+
+                },
                 columnDefs: [{
                     "defaultContent": "-",
                     "targets": "_all",
@@ -1124,7 +1189,6 @@
                         }
 
                     },
-
                     {
                         data: 'leave_name',
 
@@ -1336,7 +1400,47 @@
 
                         }
                     },
+
+                    {
+                        visible: false,
+                        data: 'full_name'
+                    },
+                    {
+                        visible: false,
+                        data: 'emp_company_name'
+                    },
                 ],
+            });
+
+            $('#emps_name').on('change', function() {
+                if (this.value == '') {
+                    aTable.columns(7).search('', true, false, false).draw(false);
+                } else {
+                    regExSearch = '^' + this.value + '$';
+                    aTable.columns(7).search(regExSearch, true, false).draw();
+                }
+                aTable.state.clear();
+            });
+
+            $('#comp_name').on('change', function() {
+                if (this.value == '') {
+                    aTable.columns(8).search('', true, false, false).draw(false);
+                } else {
+                    regExSearch = '^' + this.value + '$';
+                    aTable.columns(8).search(regExSearch, true, false).draw();
+                }
+                aTable.state.clear();
+            });
+
+            $('#app_status').on('change', function() {
+
+                var text = this.options[this.selectedIndex].text;
+                if (text == 'All Status') {
+                    aTable.columns(4).search('').draw();
+                } else {
+                    aTable.columns(4).search(text).draw();
+                }
+
             });
         });
 
