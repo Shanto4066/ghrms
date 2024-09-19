@@ -1118,6 +1118,8 @@
                             html += row.emp_desig + ' [' + row.emp_codes + ']';
                             html += '<br>';
                             html += row.emp_dept;
+                            html += '<br>';
+                            html += row.emp_company_name;
                             return html;
                         }
 
