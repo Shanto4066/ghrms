@@ -414,18 +414,18 @@
             <div class="row pt-0 mt-1 mb-1">
                 <div class="col-md-4">
                     <div class="form-label-group in-border mt-3">
-                        <select class="custom-select w-100 form-control select2 department_list" id="emps_name"
-                            name="emps_name" form="attendance-search">
-                            <option value="">All Employee</option>
+                        <select class="custom-select w-100 form-control select2 department_list" id="comp_name"
+                            name="comp_name" form="attendance-search">
+                            <option value="">All Company</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="col-md-4">
                     <div class="form-label-group in-border mt-3">
-                        <select class="custom-select w-100 form-control select2 department_list" id="comp_name"
-                            name="comp_name" form="attendance-search">
-                            <option value="">All Company</option>
+                        <select class="custom-select w-100 form-control select2 department_list" id="emps_name"
+                            name="emps_name" form="attendance-search">
+                            <option value="">All Employee</option>
                         </select>
                     </div>
                 </div>
