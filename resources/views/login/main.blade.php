@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('head')
-    <title>Login - Rubick - Bootstrap HTML Admin Template</title>
+    <title>Login</title>
 @endsection
 
 @section('content')
