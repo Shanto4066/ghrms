@@ -80,7 +80,12 @@
                                     @endif
                                 @endif
                             @else
-                                <span class="text-danger">N/A</span>
+                                @if (strtoupper($emp->gender) == strtoupper($lt->gender_specification))
+                                {{ $lt->number_of_days }}
+                                @else
+
+                                <span class="text-danger"> N/A</span>
+                                @endif
                             @endif
                         </td>
                     @endforeach
