@@ -190,7 +190,7 @@ class LeaveEntitlementController extends Controller
 
     public function store(Request $request)
     {
-        // dd($request->all());
+
         if ($request->type == 'staff') {
 
             $validator = Validator::make($request->all(), [
@@ -220,6 +220,7 @@ class LeaveEntitlementController extends Controller
 
                 if ($prodata_type == "non_prorata") {
                     if (strtoupper($employeeHistory->gender) == 'MALE') {
+
 
                         if ($leave_type == "All") {
 
@@ -287,8 +288,9 @@ class LeaveEntitlementController extends Controller
 
                             }
                         } else {
+                            // dd($leave_type);
+                            $lt = LeaveType::where('leave_name', $leave_type)->where('gender_specification', '<>', 'male')->first();
 
-                            $lt = LeaveType::where('short_code', $leave_type)->where('gender_specification', '<>', 'male')->first();
                             if ($lt == null) {
                                 return response()->json(['messege' => 'Somting Went To Wrong.', 'types' => 'e']);
                             } else {
