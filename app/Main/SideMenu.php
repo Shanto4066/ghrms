@@ -224,7 +224,7 @@ class SideMenu
             ],
 
             'Domain' => [
-                'icon' => 'clock',
+                'icon' => 'server',
                 'title' => 'Domain',
                 'sub_menu' => [
 
