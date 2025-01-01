@@ -223,6 +223,38 @@ class SideMenu
                 'title' => 'PIM',
             ],
 
+            'Domain' => [
+                'icon' => 'clock',
+                'title' => 'Domain',
+                'sub_menu' => [
+
+                    'domain_create' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'domain.dashboard',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'Create Domain',
+                    ],
+                    'email_create' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'attendance.my-attendance',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'Create Email',
+                    ],
+                    'Assign_email' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'team-Attendance.my-team-attendance',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'Assign Email',
+                    ],
+                ],
+            ],
+
             'Attendance' => [
                 'icon' => 'clock',
                 'title' => 'Attendance',

@@ -26,6 +26,7 @@ use App\Http\Controllers\Leave\LeavePeriodController;
 use App\Http\Controllers\Leave\LeaveTypeController;
 use App\Http\Controllers\Leave\DutyTravelController;
 use App\Http\Controllers\Leave\DutyTravelApprovalController;
+use App\Http\Controllers\DomainController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PIM\pimController;
 use App\Http\Controllers\Attendance\AttendanceController;
@@ -373,6 +374,12 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/create-help-store', [HelpController::class, 'store'])->name('help.store');
     Route::get('/delete/{help}', [HelpController::class, 'delete'])->name('help.delete');
     Route::get('/help-me', [HelpController::class, 'shows'])->name('help.shows');
+
+    Route::get('/doamin-list', [DomainController::class, 'index'])->name('domain.dashboard');
+    Route::get('/get-domains', [DomainController::class, 'getDate'])->name('domain.get-domains');
+    Route::post('/doamin-post', [DomainController::class, 'store'])->name('domain.store');
+
+
 
 
 });
