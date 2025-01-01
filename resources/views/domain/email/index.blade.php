@@ -158,6 +158,7 @@
                     <th>SL#</th>
                     <th>Email</th>
                     <th>Domain Name</th>
+                    <th>createdBy</th>
                     <th>Status</th>
                     <th>Actions</th>
                 </tr>
@@ -351,6 +352,11 @@
                     {
                         data: 'domain_name',
                         name: 'domain_name',
+
+                    },
+                    {
+                        data: 'createdBy',
+                        name: 'createdBy',
 
                     },
 

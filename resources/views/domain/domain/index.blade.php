@@ -255,6 +255,7 @@
                     <th>Registration Date</th>
                     <th>Last Update Date</th>
                     <th>Expiry Date</th>
+                    <th>Creadted By</th>
                     <th>Status</th>
                     <th>Actions</th>
                 </tr>
@@ -473,6 +474,11 @@
                     {
                         data: 'exp_date',
                         name: 'exp_date',
+
+                    },
+                    {
+                        data: 'creadtedBy',
+                        name: 'creadtedBy',
 
                     },
 
