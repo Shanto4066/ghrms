@@ -238,7 +238,7 @@ class SideMenu
                     ],
                     'email_create' => [
                         'icon' => 'airplay',
-                        'route_name' => 'attendance.my-attendance',
+                        'route_name' => 'email.dashboard',
                         'params' => [
                             'layout' => 'side-menu',
                         ],

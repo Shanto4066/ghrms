@@ -27,6 +27,7 @@ use App\Http\Controllers\Leave\LeaveTypeController;
 use App\Http\Controllers\Leave\DutyTravelController;
 use App\Http\Controllers\Leave\DutyTravelApprovalController;
 use App\Http\Controllers\DomainController;
+use App\Http\Controllers\EmailController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PIM\pimController;
 use App\Http\Controllers\Attendance\AttendanceController;
@@ -375,10 +376,15 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/delete/{help}', [HelpController::class, 'delete'])->name('help.delete');
     Route::get('/help-me', [HelpController::class, 'shows'])->name('help.shows');
 
+    //domain part
     Route::get('/doamin-list', [DomainController::class, 'index'])->name('domain.dashboard');
     Route::get('/get-domains', [DomainController::class, 'getDate'])->name('domain.get-domains');
     Route::post('/doamin-post', [DomainController::class, 'store'])->name('domain.store');
 
+    // email part
+    Route::get('/email-list', [EmailController::class, 'index'])->name('email.dashboard');
+    Route::post('/d-email-store-post', [EmailController::class, 'store'])->name('d-email.store');
+    Route::get('/get-emails', [EmailController::class, 'getDate'])->name('email.get-emails');
 
 
 

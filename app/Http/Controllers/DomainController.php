@@ -28,7 +28,6 @@ class DomainController extends Controller
 
     public function store(Request $request)
     {
-        // dd($request->all());
 
         $validator = validator($request->all(),
             ['domain_name' => 'required'],
