@@ -113,7 +113,7 @@
                                             <div class="col-md-6 col-sm-6 col-lg-6">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <select class="form-control status select2" name="email_created_by"
+                                                        <select class="form-control email_created_by select2" name="email_created_by"
                                                             form="myform" id="email_created_by">
                                                             <option value="" selected>Select One</option>
                                                             @foreach ($emps as $emp)
@@ -347,7 +347,7 @@
                     },
                     {
                         data: 'email',
-                        render: function(data,type, row) {
+                        render: function(data,type,row) {
                             var html ='';
                             html += row.email;
                             html += '<br>';
@@ -357,9 +357,17 @@
                         }
 
                     },
+
                     {
-                        data: 'email_created_by',
-                        name: 'email_created_by',
+                        data: 'name_email_created_by',
+                        render: function(data,type, row) {
+                            var html ='';
+                            html += row.name_email_created_by;
+                            html += '<br>';
+                            html += '<span class="w3-text-blue">'+ moment(row.email_create_date).format("DD-MMM-YYYY")+'</span>';
+
+                            return html;
+                        }
 
                     },
 
@@ -400,6 +408,8 @@
                             var status = "'" + row.status + "'";
 
                             var created_at = "'" + row.created_at + "'";
+                            var email_create_date = "'" + row.email_create_date + "'";
+                            var email_created_by = "'" + row.email_created_by + "'";
 
                             var html = '';
                             html += '<div class="row align-items-center">';
@@ -408,7 +418,7 @@
                                 html +=
                                     '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
                                     idd + ',' + domain + ',' + email + ',' + status +
-                                    ',' + created_at +
+                                    ',' + created_at +','+email_create_date+','+email_created_by+
                                     ');">';
                                 html += '<i class="fa fa-edit"></i> </button>';
 
@@ -426,7 +436,8 @@
             });
         });
 
-        function edit(idd, domain, email, status, created_at) {
+        function edit(idd, domain, email, status, created_at,email_create_date,email_created_by) {
+
 
 
             $('#domain_modal').modal('show');
@@ -436,12 +447,11 @@
 
             $('#email').val(email);
             $('#email_id').val(idd);
+            $('#email_create_date').val(moment(email_create_date).format("DD-MMM-YYYY"));
 
             $('.status').val(status).change();
-            $('.domain').val(domain).change();
-            $('#reg_date').val(reg_date);
-            $('#exp_date').val(exp_date);
-            $('#last_updated').val(last_updated);
+            $('.email_created_by').val(email_created_by).change();
+
 
         }
 

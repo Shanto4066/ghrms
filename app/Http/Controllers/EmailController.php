@@ -44,7 +44,7 @@ class EmailController extends Controller
             ->select('emails.*', 'emails.id as idd', 'domains.domain_name as domain_name')->orderby('emails.id', 'desc');
 
         return DataTables::of($data)->addIndexColumn()
-        ->addColumn('email_created_by', function ($data) {
+        ->addColumn('name_email_created_by', function ($data) {
             return getUserName($data->email_created_by);
         })
         ->make(true);
