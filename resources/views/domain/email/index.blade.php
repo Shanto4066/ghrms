@@ -77,10 +77,11 @@
                                     <div class="card-body">
                                         <div class="row">
 
-                                            <div class="col-md-12 col-sm-12 col-lg-12">
+                                            <div class="col-md-6 col-sm-6 col-lg-6">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <input type="text" form="myform" form="myform" class="form-control" name="email" id="email"
+                                                        <input type="text" form="myform" form="myform"
+                                                            class="form-control" name="email" id="email"
                                                             placeholder="Email">
                                                         <label for="eamil">Email</label>
                                                     </div>
@@ -92,11 +93,12 @@
                                             <div class="col-md-6 col-sm-6 col-lg-6">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <select class="form-control domain select2" name="domain"
+                                                        <select class="form-control domain select2" name="doamin"
                                                             form="myform" id="domain">
                                                             <option value="" selected>Select One</option>
                                                             @foreach ($domains as $domain)
-                                                                <option value="{{ $domain->id }}">{{ $domain->domain_name }}</option>
+                                                                <option value="{{ $domain->id }}">
+                                                                    {{ $domain->domain_name }}</option>
                                                             @endforeach
                                                         </select>
                                                         <label for="domain">Domain</label>
@@ -107,13 +109,42 @@
                                                 id="type" value="1">
                                             <input type="hidden" class="email_id" form="myform" name="email_id"
                                                 id="email_id" value="0">
+
+                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                                <div class="form-group mt-2">
+                                                    <div class="form-label-group in-border">
+                                                        <select class="form-control status select2" name="email_created_by"
+                                                            form="myform" id="email_created_by">
+                                                            <option value="" selected>Select One</option>
+                                                            @foreach ($emps as $emp)
+                                                                <option value="{{ $emp->id }}">{{ $emp->full_name }}
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                        <label for="email_created_by">Created By</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                                <div class="form-group mt-2">
+                                                    <div class="input-group form-label-group in-border">
+                                                        <input type="text" form="myform" form="myform"
+                                                            class="form-control daterange email_create_date"
+                                                            name="email_create_date" id="email_create_date">
+                                                        <label for="email_create_date">Registration Date</label>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
                                             <div class="col-md-6 col-sm-6 col-lg-6">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
                                                         <select class="form-control status select2" name="status"
                                                             form="myform" id="status">
-                                                            <option value="" selected>Select One</option>
-                                                            <option value="Active">Active</option>
+                                                            <option value="">Select One</option>
+                                                            <option value="Active" selected>Active</option>
                                                             <option value="Deactive">Deactive</option>
                                                         </select>
                                                         <label for="Status">Status</label>
@@ -156,9 +187,8 @@
             <thead>
                 <tr class="intro-y-">
                     <th>SL#</th>
-                    <th>Email</th>
-                    <th>Domain Name</th>
-                    <th>createdBy</th>
+                    <th>Email & Domain Name</th>
+                    <th>Created By</th>
                     <th>Status</th>
                     <th>Actions</th>
                 </tr>
@@ -184,53 +214,27 @@
             $("#domain").select2({
                 dropdownParent: $("#domain_modal")
             });
+            $("#email_created_by").select2({
+                dropdownParent: $("#domain_modal")
+            });
         });
 
 
 
-        $('#reg_date').daterangepicker({
+        $('#email_create_date').daterangepicker({
             autoApply: true,
             singleDatePicker: true,
             // showDropdowns: true,
             autoUpdateInput: false,
-            locale: {
-                format: "DD-MMM-YYYY",
-            },
 
         });
 
-        $('#exp_date').daterangepicker({
-            autoApply: true,
-            singleDatePicker: true,
-            showDropdowns: true,
-            autoUpdateInput: false,
-            locale: {
-                format: "DD-MMM-YYYY",
-            },
 
-        });
-        $('#last_updated').daterangepicker({
-            autoApply: true,
-            singleDatePicker: true,
-            showDropdowns: true,
-            autoUpdateInput: false,
-            locale: {
-                format: "DD-MMM-YYYY",
-            },
-
-        });
-
-        $('input[name="reg_date"]').on('apply.daterangepicker', function(ev, picker) {
+        $('input[name="email_create_date"]').on('apply.daterangepicker', function(ev, picker) {
             $(this).val(picker.startDate.format('DD-MMM-Y'));
         });
 
-        $('input[name="exp_date"]').on('apply.daterangepicker', function(ev, picker) {
-            $(this).val(picker.startDate.format('DD-MMM-Y'));
-        });
 
-        $('input[name="last_updated"]').on('apply.daterangepicker', function(ev, picker) {
-            $(this).val(picker.startDate.format('DD-MMM-Y'));
-        });
 
         //Call New Form
         function new_button() {
@@ -278,6 +282,7 @@
             var allInputs = $("#myform").serialize();
             var formData = new FormData(myform);
 
+            formData.append('email_create_date', moment($('#email_create_date').val()).format("YYYY-MM-DD"));
 
 
             if (firstValue == allInputs) {
@@ -314,11 +319,9 @@
 
                             $('#domain_modal').modal('hide');
 
-                            document.getElementById('myform').reset();
-
-                            $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-                                $.switcher();
-                            });
+                            $('#myform').reset();
+                            $('.select2').val(null).trigger('change');
+                            $('#EntryTable').DataTable().ajax.reload();
                         }
                     }
                 });
@@ -342,21 +345,21 @@
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex'
                     },
-
-
                     {
                         data: 'email',
-                        name: 'email',
+                        render: function(data,type, row) {
+                            var html ='';
+                            html += row.email;
+                            html += '<br>';
+                            html += '<span class="w3-text-blue">'+ row.domain_name+'</span>';
+
+                            return html;
+                        }
 
                     },
                     {
-                        data: 'domain_name',
-                        name: 'domain_name',
-
-                    },
-                    {
-                        data: 'createdBy',
-                        name: 'createdBy',
+                        data: 'email_created_by',
+                        name: 'email_created_by',
 
                     },
 

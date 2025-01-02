@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('email');
             $table->string('doamin');
             $table->string('status')->default('active');
+            $table->date('email_create_date');
+            $table->integer('email_created_by');
             $table->string('created_by');
             $table->string('updated_by')->nullable();
             $table->timestamps();
