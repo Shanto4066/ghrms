@@ -39,7 +39,8 @@ class LeaveController extends Controller
             $empss = Emp::where('id', '<>', $me->emp_id)
                 ->where('status', 'Active')->where('emp_type', '<>', '9')->where('emp_type', '<>', '10')->get();
             // $all_leave_types_name = LeaEnt::where('emp_mid',$me->emp_id)->get();
-            $all_leave_types_name = LeaEnt::where('emp_mid', $me->emp_id)->get();
+            $current_year = date('Y');
+            $all_leave_types_name = LeaEnt::where('emp_mid', $me->emp_id)->where('from_date',$current_year.'-01-01')->get();
 
             $all_leave_types = DB::table('leave_balance')->where('emp_id', $me->emp_id)->get();
 
