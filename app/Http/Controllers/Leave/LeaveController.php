@@ -366,9 +366,11 @@ class LeaveController extends Controller
     {
         $me = Auth::user();
         $leave_type = LeaveType::find($request->leave_type);
+        $current_year = date('Y');
 
         $datas = DB::table('leave_types')->join('leave_balance', 'leave_balance.leave_type_id', '=', 'leave_types.id')
             ->where('emp_id', $me->emp_id)->where('leave_type_id', $leave_type->id)
+            ->where('year',$current_year)
             ->select('leave_types.leave_name as leave_name', 'leave_types.exclude_leave_days as exclude_leave_days', 'leave_types.deny_leave_in_betweens as deny_leave_in_betweens', 'leave_types.responsible_person as responsible_person', 'leave_types.max_days_apply as max_days_apply', 'leave_balance.balance as balance')->first();
 
         return $datas;
