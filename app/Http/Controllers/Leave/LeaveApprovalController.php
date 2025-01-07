@@ -266,8 +266,8 @@ class LeaveApprovalController extends Controller
     public function getAvailableLeaveBalanceList(Request $request)
     {
         // dd($request->id);
-        $data = DB::table('leave_balance')->selectRaw('leave_name,balance,used')
-            ->where('emp_id', $request->id)->orderBy('leave_name','asc');
+        $current_year = date('Y');
+        $data = DB::table('leave_balance')->where('year',$current_year)->selectRaw('leave_name,balance,used')->where('emp_id', $request->id)->orderBy('leave_name','asc');
         $aData = json_encode($data->get());
         return response($aData);
     }
