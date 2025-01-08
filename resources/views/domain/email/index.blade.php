@@ -36,7 +36,7 @@
         <h2 class="fs-lg fw-medium me-auto">Email</h2>
         <div class="w-sm-auto d-flex mb-3">
             <button href="javascript:;" onclick="new_button()" class="btn-hover-sm color-5 hvr-grow"><i data-feather="plus"
-                    class="w-6 h-6"></i> Apply</button>
+                    class="w-6 h-6"></i> Email</button>
         </div>
     </div>
 
@@ -83,7 +83,7 @@
                                                         <input type="text" form="myform" form="myform"
                                                             class="form-control" name="email" id="email"
                                                             placeholder="Email">
-                                                        <label for="eamil">Email</label>
+                                                        <label for="eamil">Username</label>
                                                     </div>
 
                                                 </div>
@@ -112,9 +112,21 @@
 
                                             <div class="col-md-6 col-sm-6 col-lg-6">
                                                 <div class="form-group mt-2">
+                                                    <div class="input-group form-label-group in-border">
+                                                        <input type="text" form="myform" form="myform"
+                                                            class="form-control daterange email_create_date"
+                                                            name="email_create_date" id="email_create_date">
+                                                        <label for="email_create_date">Creation Date</label>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                                <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <select class="form-control email_created_by select2" name="email_created_by"
-                                                            form="myform" id="email_created_by">
+                                                        <select class="form-control email_created_by select2"
+                                                            name="email_created_by" form="myform" id="email_created_by">
                                                             <option value="" selected>Select One</option>
                                                             @foreach ($emps as $emp)
                                                                 <option value="{{ $emp->id }}">{{ $emp->full_name }}
@@ -123,18 +135,6 @@
                                                         </select>
                                                         <label for="email_created_by">Created By</label>
                                                     </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-6 col-sm-6 col-lg-6">
-                                                <div class="form-group mt-2">
-                                                    <div class="input-group form-label-group in-border">
-                                                        <input type="text" form="myform" form="myform"
-                                                            class="form-control daterange email_create_date"
-                                                            name="email_create_date" id="email_create_date">
-                                                        <label for="email_create_date">Registration Date</label>
-                                                    </div>
-
                                                 </div>
                                             </div>
 
@@ -187,7 +187,8 @@
             <thead>
                 <tr class="intro-y-">
                     <th>SL#</th>
-                    <th>Email & Domain Name</th>
+                    <th>Email</th>
+                    <th>Creation Date</th>
                     <th>Created By</th>
                     <th>Status</th>
                     <th>Actions</th>
@@ -319,9 +320,11 @@
 
                             $('#domain_modal').modal('hide');
 
-                            $('#myform').reset();
+                            document.getElementById('myform').reset();
                             $('.select2').val(null).trigger('change');
-                            $('#EntryTable').DataTable().ajax.reload();
+                            $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
+                                $.switcher();
+                            });
                         }
                     }
                 });
@@ -347,11 +350,23 @@
                     },
                     {
                         data: 'email',
-                        render: function(data,type,row) {
-                            var html ='';
+                        render: function(data, type, row) {
+                            var html = '';
                             html += row.email;
-                            html += '<br>';
-                            html += '<span class="w3-text-blue">'+ row.domain_name+'</span>';
+                            // html += '<br>';
+                            // html += '<span class="w3-text-blue">' + row.domain_name + '</span>';
+
+                            return html;
+                        }
+
+                    },
+                    {
+                        data: 'email_create_date',
+                        render: function(data, type, row) {
+                            var html = '';
+
+                            html += '<span class="">' + moment(row.email_create_date)
+                                .format("DD-MMM-YYYY") + '</span>';
 
                             return html;
                         }
@@ -360,11 +375,9 @@
 
                     {
                         data: 'name_email_created_by',
-                        render: function(data,type, row) {
-                            var html ='';
+                        render: function(data, type, row) {
+                            var html = '';
                             html += row.name_email_created_by;
-                            html += '<br>';
-                            html += '<span class="w3-text-blue">'+ moment(row.email_create_date).format("DD-MMM-YYYY")+'</span>';
 
                             return html;
                         }
@@ -418,7 +431,8 @@
                                 html +=
                                     '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
                                     idd + ',' + domain + ',' + email + ',' + status +
-                                    ',' + created_at +','+email_create_date+','+email_created_by+
+                                    ',' + created_at + ',' + email_create_date + ',' +
+                                    email_created_by +
                                     ');">';
                                 html += '<i class="fa fa-edit"></i> </button>';
 
@@ -436,7 +450,7 @@
             });
         });
 
-        function edit(idd, domain, email, status, created_at,email_create_date,email_created_by) {
+        function edit(idd, domain, email, status, created_at, email_create_date, email_created_by) {
 
 
 

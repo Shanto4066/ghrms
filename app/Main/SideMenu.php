@@ -225,7 +225,7 @@ class SideMenu
 
             'Domain' => [
                 'icon' => 'server',
-                'title' => 'Domain',
+                'title' => 'Domain & Email',
                 'sub_menu' => [
 
                     'domain_create' => [
@@ -234,7 +234,7 @@ class SideMenu
                         'params' => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Create Domain',
+                        'title' => 'Domain inventory',
                     ],
                     'email_create' => [
                         'icon' => 'airplay',
@@ -242,11 +242,11 @@ class SideMenu
                         'params' => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Create Email',
+                        'title' => 'Email Inventory',
                     ],
                     'Assign_email' => [
                         'icon' => 'airplay',
-                        'route_name' => 'team-Attendance.my-team-attendance',
+                        'route_name' => 'emailAssign.dashboard',
                         'params' => [
                             'layout' => 'side-menu',
                         ],

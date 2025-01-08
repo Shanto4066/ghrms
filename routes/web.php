@@ -28,6 +28,7 @@ use App\Http\Controllers\Leave\DutyTravelController;
 use App\Http\Controllers\Leave\DutyTravelApprovalController;
 use App\Http\Controllers\DomainController;
 use App\Http\Controllers\EmailController;
+use App\Http\Controllers\EmailAssignController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PIM\pimController;
 use App\Http\Controllers\Attendance\AttendanceController;
@@ -386,6 +387,10 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/d-email-store-post', [EmailController::class, 'store'])->name('d-email.store');
     Route::get('/get-emails', [EmailController::class, 'getDate'])->name('email.get-emails');
 
+    //email assign part
+    Route::get('/email-assign-list', [EmailAssignController::class, 'index'])->name('emailAssign.dashboard');
+    Route::get('/get-email-assign', [EmailAssignController::class, 'getDate'])->name('emailAssign.get-email-assign');
+    Route::post('/email-assign-post', [EmailAssignController::class, 'store'])->name('emailAssign.store');
 
 
 });
