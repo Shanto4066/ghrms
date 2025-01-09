@@ -297,9 +297,12 @@
 
                             $('#email_assign_modal').modal('hide');
 
-                            $('#myform').reset();
+                            document.getElementById('myform').reset();
+
                             $('.select2').val(null).trigger('change');
-                            $('#EntryTable').DataTable().ajax.reload();
+                            $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
+                                $.switcher();
+                            });
                         }
                     }
                 });
