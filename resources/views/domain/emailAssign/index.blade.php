@@ -79,7 +79,7 @@
 
                                             {{-- ./ end version 1 --}}
 
-                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                            <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
                                                         <select class="form-control email select2" name="email"
@@ -99,7 +99,7 @@
                                             <input type="hidden" class="assign_id" form="myform" name="assign_id"
                                                 id="assign_id" value="0">
 
-                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                            <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
                                                         <select class="form-control employee_id select2" multiple="multiple" name="employee_id[]"
@@ -107,6 +107,7 @@
 
                                                             @foreach ($emps as $emp)
                                                                 <option value="{{ $emp->id }}">{{ $emp->full_name }}
+                                                                    [{{ $emp->emp_code }}]
                                                                 </option>
                                                             @endforeach
                                                         </select>
@@ -115,7 +116,7 @@
                                                 </div>
                                             </div>
                                             {{-- display_name --}}
-                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                            <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
                                                         <input type="text" form="myform" form="myform"
@@ -126,13 +127,13 @@
 
                                                 </div>
                                             </div>
-                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                            <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
                                                     <div class="input-group form-label-group in-border">
                                                         <input type="text" form="myform" form="myform"
                                                             class="form-control daterange assign_date"
                                                             name="assign_date" id="assign_date">
-                                                        <label for="assign_date">Registration Date</label>
+                                                        <label for="assign_date">Assign Date</label>
                                                     </div>
 
                                                 </div>
@@ -173,9 +174,9 @@
             <thead>
                 <tr class="intro-y-">
                     <th>SL#</th>
-                    <th>Email & Domain Name</th>
+                    <th>Email</th>
+                    <th>Assign Date</th>
                     <th>Created By</th>
-                    <th>Status</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -203,8 +204,6 @@
             });
         });
 
-
-
         $('#assign_date').daterangepicker({
             autoApply: true,
             singleDatePicker: true,
@@ -212,7 +211,6 @@
             autoUpdateInput: false,
 
         });
-
 
         $('input[name="assign_date"]').on('apply.daterangepicker', function(ev, picker) {
             $(this).val(picker.startDate.format('DD-MMM-Y'));
@@ -254,6 +252,7 @@
             return true;
 
         }
+
         var firstValue = $("#myform").serialize();
 
         function save() {
@@ -328,18 +327,27 @@
                         data: 'email',
                         render: function(data,type,row) {
                             var html ='';
-                            html += row.display_name;
+                            html += row.email_name;
                             html += '<br>';
-                            html += '<span class="w3-text-blue">'+ row.domain_name+'</span>';
+                            html += '<span class="w3-text-blue">'+ row.display_name+'</span>';
 
                             return html;
                         }
 
                     },
+                    {
+                        data: 'assign_date',
+                        render: function(data,type,row) {
+                            var html ='';
+                            html += moment(row.assign_date).format("DD-MMM-YYYY");
+                            return html;
+                        }
+                    },
 
                     {
                         data: 'createdBy',
-                        render: function(data,type, row) {
+                        render: function(data,type,row) {
+
                             var html ='';
                             html += row.createdBy;
                             html += '<br>';
@@ -349,33 +357,6 @@
                         }
 
                     },
-
-                    {
-                        data: 'status',
-                        render: function(data, row) {
-                            if (data == 'Deactive') {
-                                var html = '';
-                                html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-deep-orange text-white cursor-pointer fw-medium">';
-                                html += ' Deactive </span>';
-                                html += '<br> <br>';
-                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
-                                return html;
-
-                            } else if (data == 'Active') {
-                                var html = '';
-                                html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
-                                html += 'Active </span>';
-                                html += '<br> <br>';
-                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
-                                return html;
-                            }
-
-                            return data;
-                        }
-                    },
-
 
 
                     {
@@ -389,19 +370,16 @@
                             var created_at = "'" + row.created_at + "'";
                             var assign_date = "'" + row.assign_date + "'";
                             var email_created_by = "'" + row.email_created_by + "'";
-
+                            var employee_id = "'" + row.emp_mid + "'";
+                            var display_name = "'" + row.display_name + "'";
                             var html = '';
                             html += '<div class="row align-items-center">';
 
-                            if ((row.status == 'Active') || (row.status == 'Deactive')) {
                                 html +=
                                     '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
                                     idd + ',' + domain + ',' + email + ',' + status +
-                                    ',' + created_at +','+assign_date+','+email_created_by+
-                                    ');">';
+                                    ',' + created_at +','+assign_date+','+email_created_by+','+employee_id+','+display_name+');">';
                                 html += '<i class="fa fa-edit"></i> </button>';
-
-                            }
 
                             html += '</div>';
                             return html;
@@ -415,7 +393,7 @@
             });
         });
 
-        function edit(idd, domain, email, status, created_at,assign_date,email_created_by) {
+        function edit(idd, domain, email, status, created_at,assign_date,email_created_by,employee_id,display_name) {
 
 
 
@@ -425,134 +403,22 @@
 
 
             $('#email').val(email);
-            $('#email_id').val(idd);
+            $('#email').val(email).change();
+
+            $('#display_name').val(display_name);
+            $('#assign_id').val(idd);
             $('#assign_date').val(moment(assign_date).format("DD-MMM-YYYY"));
 
-            $('.status').val(status).change();
+            $('.employee_id').val(employee_id).change();
+
+
             $('.email_created_by').val(email_created_by).change();
 
 
         }
 
-        function cancel(del_id) {
-            var numItems = $('#email_assign_modal .ui-switcher').length;
-            if (numItems > 1) {
-                $('#email_assign_modal .ui-switcher').last().remove();
-            }
-
-            $.ajax({
-                beforeSend: function() {
-                    $("#llogo").addClass("spinner");
-                    $("#loading-overlay").show();
-                },
-                error: function(res) {
-                    $("#llogo").removeClass("spinner");
-                    $("#loading-overlay").hide();
-                    var errorMessage = res.status + ': ' + res.statusText
-                    message(errorMessage, '#FF0000', 'white', 'error', 'Error');
-                },
-                complete: function() {
-                    $("#llogo").removeClass("spinner");
-                    $("#loading-overlay").hide();
-                },
-                type: 'GET',
-                url: "{{ route('other.destroy-leave') }}", // Route
-                data: {
-                    'del_id': del_id
-                },
-                success: function(res) {
-                    $("#llogo").removeClass("spinner");
-                    $("#loading-overlay").hide();
-                    if (res.types == 'e') {
-                        message(res.messege, '#FF0000', 'white', 'error', 'error');
-                    } else {
-                        message(res.messege, '#29912b', 'white', 'error', 'Success');
-
-                        $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-                            $.switcher();
-                        });
-                    }
-                }
-            });
-        }
-
-        $(function() {
-            $("#application_leave_log_modal").on("hidden.bs.modal", function(e) {
-                $("#timeline-item").html("");
-            });
-        });
-
-        function application_leave_log_model(idd, full_name, emp_desig, emp_dept, leave_date, for_date, created_at) {
-
-            $('#application_leave_log_modal').modal('show');
-
-            $(".full_name").html(full_name);
-            $(".emp_desig").html(emp_desig);
-            $(".emp_dept").html(emp_dept);
-            //done
-            var day_name = moment(for_date).format('ddd');
-
-            $(".last_leave_total_days").html(for_date);
-            $(".dayname").html(day_name);
-            $(".leave_available_balance").html(leave_date);
-            $(".new_appication_created_date").html(created_at);
-
-            if (idd) {
-
-                var url = window.location.origin + `/get-data-inleiu-/${idd}/leave`;
-                $.getJSON(url, function(data) {
-                    data.forEach(element => {
-                        var elements = "";
-
-                        if (element.status == 1) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-theme-12 text-white cursor-pointer fw-medium'>";
-                            elements += "Applied";
-                        }
-                        if (element.status == 2) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs w3-purple text-white cursor-pointer fw-medium'>";
-                            elements += "Request For Revised";
-                        }
-                        if (element.status == 3) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-theme-12 text-white cursor-pointer fw-medium'>";
-                            elements += "Recommended";
-                        }
-                        if (element.status == 4) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium'>";
-                            elements += "Approved";
-                        }
-                        if (element.status == 5) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium'>";
-                            elements += "Rejected";
-                        }
-                        if (element.status == 6) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium'>";
-                            elements += "Cancel";
-                        }
-                        if (element.status == 7) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium'>";
-                            elements += "Acknowledged";
-                        }
-                        if (element.status == 8) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium'>";
-                            elements += "Revised";
-                        }
-                        elements += "</span>";
-                        var action_date = moment(element.created_at).format("DD-MMM-YYYY h:mm:ss")
-                        $('#timeline-item').append(`<div class="timeline-item">${elements}<h3 class="mt-1">By ${element.full_name}</h3>
-                <p class="mt-1">${action_date} </p> <p class="mt-1"><b>Note:</b> ${element.note}</p></div>`);
-                    });
-                });
-            }
 
 
-        }
+
     </script>
 @endsection

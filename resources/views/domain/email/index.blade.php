@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>Email</title>
+    <title>Email Inventory</title>
 
     <style>
         .select2 {
@@ -33,7 +33,7 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">Email</h2>
+        <h2 class="fs-lg fw-medium me-auto">Email Inventory</h2>
         <div class="w-sm-auto d-flex mb-3">
             <button href="javascript:;" onclick="new_button()" class="btn-hover-sm color-5 hvr-grow"><i data-feather="plus"
                     class="w-6 h-6"></i> Email</button>
@@ -244,6 +244,8 @@
 
         function modalClose() {
             $('#status option:first').prop('selected', true).trigger("change"); // reset dropdown value
+            $('#domain option:first').prop('selected', true).trigger("change"); // reset dropdown value
+            $('#email_created_by option:first').prop('selected', true).trigger("change"); // reset dropdown value
         }
 
         function FromsCheck() {
@@ -417,7 +419,7 @@
 
                             var idd = "'" + row.id + "'";
                             var domain = "'" + row.doamin + "'";
-                            var email = "'" + row.email + "'";
+                            var email = "'" + row.username + "'";
                             var status = "'" + row.status + "'";
 
                             var created_at = "'" + row.created_at + "'";
@@ -464,6 +466,7 @@
             $('#email_create_date').val(moment(email_create_date).format("DD-MMM-YYYY"));
 
             $('.status').val(status).change();
+            $('#domain').val(domain).change();
             $('.email_created_by').val(email_created_by).change();
 
 

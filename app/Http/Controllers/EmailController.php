@@ -22,6 +22,7 @@ class EmailController extends Controller
 
     public function store(Request $request)
     {
+
         $validator = validator($request->all(),
             ['email' => 'required'],
             ['domain' => 'required'],
@@ -30,11 +31,29 @@ class EmailController extends Controller
         if ($validator->fails()) {
             return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
         }
-        $email = Email::updateOrCreate(
-            ['id' => $request->email_id],
-            $request->all()
-        );
-        return response()->json(['messege' => 'Email created or updated successfully.', 'types' => 's']);
+        if ($request->email_id > 0) {
+
+            $d = Domain::where('id',$request->doamin)->first();
+            $email = Email::find($request->email_id);
+            $email->email = $request->email.'@'.$d->domain_name;
+            $email->doamin = $request->doamin;
+            $email->status = $request->status;
+            $email->email_create_date = $request->email_create_date;
+            $email->email_created_by = $request->email_created_by;
+            $email->save();
+            return response()->json(['messege' => 'Leave application updated successfully.', 'types' => 's']);
+        } else {
+            $d = Domain::where('id',$request->doamin)->first();
+            $email = new Email;
+            $email->username = $request->email;
+            $email->email = $request->email.'@'.$d->domain_name;
+            $email->doamin = $request->doamin;
+            $email->status = $request->status;
+            $email->email_create_date = $request->email_create_date;
+            $email->email_created_by = $request->email_created_by;
+            $email->save();
+            return response()->json(['messege' => 'Email created successfully.', 'types' => 's']);
+        }
     }
 
     public function getDate(Request $request)

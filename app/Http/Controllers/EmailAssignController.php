@@ -22,10 +22,10 @@ class EmailAssignController extends Controller
     public function getDate(Request $request)
     {
         $data = DB::table('email_assigns')
-        ->join('emails', 'email_assigns.email', '=', 'emails.id')
         ->join('users', 'email_assigns.created_by', '=', 'users.id')
-        ->select('email_assigns.*', 'users.name as createdBy,email_assigns.id as idd');
-        // dd($data);
+        ->join('emails', 'email_assigns.email', '=', 'emails.id')
+        ->select('email_assigns.*','emails.email as email_name', 'users.name as createdBy','email_assigns.id as idd');
+        // ->groupBy('email_assigns.email')
         return DataTables::of($data)
             ->addIndexColumn()
             ->make(true);
@@ -46,7 +46,7 @@ class EmailAssignController extends Controller
         }
 
         if ($request->assign_id > 0) {
-            $assEmail = EmailAssign::where('id',$request->assign_id)->get();
+            $assEmail = EmailAssign::where('id',$request->email)->get();
             foreach($assEmail as $assEm){
                 $assEm->delete();
             }
