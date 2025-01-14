@@ -446,6 +446,9 @@
                         $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
                             // $.switcher();
                         });
+
+
+
                     }
                 }
             });
@@ -502,6 +505,7 @@
                             $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
                                 $.switcher();
                             });
+                            window.location.href = "/email-assign-list/";
                         }
                     }
                 });
