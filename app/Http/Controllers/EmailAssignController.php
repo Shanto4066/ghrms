@@ -1,12 +1,10 @@
 <?php
-
 namespace App\Http\Controllers;
 
-use App\Models\Domain\EmailAssign;
 use App\Models\Domain\Email;
+use App\Models\Domain\EmailAssign;
 use App\Models\emp\Emp;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -14,17 +12,20 @@ class EmailAssignController extends Controller
 {
     public function index()
     {
-        $emails = Email::where('status', 'Active')->get();
-        $emps = Emp::where('status', 'Active')->get();
-        return view('domain.emailAssign.index', compact('emails', 'emps'));
+        $emails      = Email::where('status', 'Active')->get();
+        $emps        = Emp::where('status', 'Active')->get();
+        $assignedEmp = Emp::where('status', 'Active')->where('department_id', '11')->get();
+
+        return view('domain.emailAssign.index', compact('emails', 'emps', 'assignedEmp'));
     }
 
     public function getDate(Request $request)
     {
         $data = DB::table('email_assigns')
-        ->join('users', 'email_assigns.created_by', '=', 'users.id')
-        ->join('emails', 'email_assigns.email', '=', 'emails.id')
-        ->select('email_assigns.*','emails.email as email_name', 'users.name as createdBy','email_assigns.id as idd');
+            ->join('users', 'email_assigns.created_by', '=', 'users.id')
+            ->join('emails', 'email_assigns.email', '=', 'emails.id')
+            ->join('v_emp_info', 'email_assigns.emp_mid', '=', 'v_emp_info.id')
+            ->selectRaw('email_assigns.*,emails.email as email_name,users.name as createdBy,email_assigns.id as idd,v_emp_info.full_name as full_name,v_emp_info.desig_name as desig_name,v_emp_info.company as company_name,v_emp_info.depart_name as depart_name,emp_name(email_assigns.email_assigned_by) as assignedBy');
         // ->groupBy('email_assigns.email')
         return DataTables::of($data)
             ->addIndexColumn()
@@ -46,16 +47,17 @@ class EmailAssignController extends Controller
         }
 
         if ($request->assign_id > 0) {
-            $assEmail = EmailAssign::where('id',$request->email)->get();
-            foreach($assEmail as $assEm){
+            $assEmail = EmailAssign::where('id', $request->email)->get();
+            foreach ($assEmail as $assEm) {
                 $assEm->delete();
             }
             foreach ($request->employee_id as $eid) {
-                $assEmail = new EmailAssign;
-                $assEmail->emp_mid = $eid;
-                $assEmail->email = $request->email;
-                $assEmail->display_name = $request->display_name;
-                $assEmail->assign_date = $request->assign_date;
+                $assEmail                    = new EmailAssign;
+                $assEmail->emp_mid           = $eid;
+                $assEmail->email             = $request->email;
+                $assEmail->display_name      = $request->display_name;
+                $assEmail->assign_date       = $request->assign_date;
+                $assEmail->email_assigned_by = $request->email_assigned_by;
                 $assEmail->save();
             }
 
@@ -64,11 +66,13 @@ class EmailAssignController extends Controller
 
             foreach ($request->employee_id as $eid) {
 
-                $assEmail = new EmailAssign;
-                $assEmail->emp_mid = $eid;
-                $assEmail->email = $request->email;
-                $assEmail->display_name = $request->display_name;
-                $assEmail->assign_date = $request->assign_date;
+                $assEmail                    = new EmailAssign;
+                $assEmail->emp_mid           = $eid;
+                $assEmail->email             = $request->email;
+                $assEmail->display_name      = $request->display_name;
+                $assEmail->assign_date       = $request->assign_date;
+                $assEmail->email_assigned_by = $request->email_assigned_by;
+
                 $assEmail->save();
             }
 

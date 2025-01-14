@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('email');
             $table->string('display_name');
             $table->date('assign_date');
+            $table->date('email_assigned_by');
             $table->string('created_by');
             $table->string('updated_by')->nullable();
             $table->timestamps();

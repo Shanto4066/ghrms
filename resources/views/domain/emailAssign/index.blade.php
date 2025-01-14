@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>Email Assign</title>
+    <title>Employee Email</title>
 
     <style>
         .select2 {
@@ -33,10 +33,10 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">Email Assign</h2>
+        <h2 class="fs-lg fw-medium me-auto">Employee Email</h2>
         <div class="w-sm-auto d-flex mb-3">
             <button href="javascript:;" onclick="new_button()" class="btn-hover-sm color-5 hvr-grow"><i data-feather="plus"
-                    class="w-6 h-6"></i> Apply</button>
+                    class="w-6 h-6"></i> Assign</button>
         </div>
     </div>
 
@@ -78,6 +78,22 @@
                                         <div class="row">
 
                                             {{-- ./ end version 1 --}}
+                                            <div class="col-md-12 col-sm-12 col-lg-12">
+                                                <div class="form-group mt-2">
+                                                    <div class="form-label-group in-border">
+                                                        <select class="form-control employee_id select2" multiple="multiple" name="employee_id[]"
+                                                            form="myform" id="employee_id">
+
+                                                            @foreach ($emps as $emp)
+                                                                <option value="{{ $emp->id }}">{{ $emp->full_name }}
+                                                                    [{{ $emp->emp_code }}]
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                        <label for="employee_id">Employee</label>
+                                                    </div>
+                                                </div>
+                                            </div>
 
                                             <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
@@ -99,22 +115,7 @@
                                             <input type="hidden" class="assign_id" form="myform" name="assign_id"
                                                 id="assign_id" value="0">
 
-                                            <div class="col-md-12 col-sm-12 col-lg-12">
-                                                <div class="form-group mt-2">
-                                                    <div class="form-label-group in-border">
-                                                        <select class="form-control employee_id select2" multiple="multiple" name="employee_id[]"
-                                                            form="myform" id="employee_id">
 
-                                                            @foreach ($emps as $emp)
-                                                                <option value="{{ $emp->id }}">{{ $emp->full_name }}
-                                                                    [{{ $emp->emp_code }}]
-                                                                </option>
-                                                            @endforeach
-                                                        </select>
-                                                        <label for="employee_id">Employee</label>
-                                                    </div>
-                                                </div>
-                                            </div>
                                             {{-- display_name --}}
                                             <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
@@ -129,11 +130,26 @@
                                             </div>
                                             <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
+                                                    <div class="form-label-group in-border">
+                                                        <select class="form-control email_assigned_by select2"
+                                                            name="email_assigned_by" form="myform" id="email_assigned_by">
+                                                            <option value="" selected>Select One</option>
+                                                            @foreach ($assignedEmp as $emp)
+                                                                <option value="{{ $emp->id }}">{{ $emp->full_name }}
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                        <label for="email_assigned_by">Assigned By</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-lg-12">
+                                                <div class="form-group mt-2">
                                                     <div class="input-group form-label-group in-border">
                                                         <input type="text" form="myform" form="myform"
                                                             class="form-control daterange assign_date"
                                                             name="assign_date" id="assign_date">
-                                                        <label for="assign_date">Assign Date</label>
+                                                        <label for="assign_date">Assigned Date</label>
                                                     </div>
 
                                                 </div>
@@ -175,7 +191,9 @@
                 <tr class="intro-y-">
                     <th>SL#</th>
                     <th>Email</th>
-                    <th>Assign Date</th>
+                    <th>Display Name</th>
+                    <th>Employee Details</th>
+                    <th>Assigned By</th>
                     <th>Created By</th>
                     <th>Actions</th>
                 </tr>
@@ -202,6 +220,9 @@
             $("#employee_id").select2({
                 dropdownParent: $("#email_assign_modal")
             });
+            $("#email_assigned_by").select2({
+                dropdownParent: $("#email_assign_modal")
+            });
         });
 
         $('#assign_date').daterangepicker({
@@ -225,16 +246,23 @@
 
         function modalClose() {
             $('#employee_id option:first').prop('selected', true).trigger("change"); // reset dropdown value
+            $('#email_assigned_by option:first').prop('selected', true).trigger("change"); // reset dropdown value
         }
 
         function FromsCheck() {
 
 
             var email = $("#email").val();
+            var email_assigned_by = $("#email_assigned_by").val();
 
             var employee_id = $("#employee_id").val();
             if (email == '') {
                 message('Email Name Field is Empty!', '#FF0000', 'white', 'error', 'Error');
+                document.getElementById("email").focus();
+                return false;
+            }
+            if (email_assigned_by == '') {
+                message('Assined By Field is Empty!', '#FF0000', 'white', 'error', 'Error');
                 document.getElementById("email").focus();
                 return false;
             }
@@ -331,18 +359,36 @@
                         render: function(data,type,row) {
                             var html ='';
                             html += row.email_name;
-                            html += '<br>';
-                            html += '<span class="w3-text-blue">'+ row.display_name+'</span>';
-
                             return html;
                         }
 
                     },
                     {
+                        data:'display_name',
+                        name:'display_name',
+                    },
+                    {
+                        data:'full_name',
+                        render: function(data,type,row) {
+                            var html ='';
+                            html += row.full_name;
+                            html +='<br>';
+                            html += '<span class="w3-text-black">'+ row.desig_name+'</span>';
+                            html +=' | ';
+                            html += '<span class="w3-text-black">'+ row.depart_name+'</span>';
+                            html +='<br>';
+                            html += '<span class="w3-text-blue">'+ row.company_name+'</span>';
+                            return html;
+                        }
+                    },
+                    {
                         data: 'assign_date',
                         render: function(data,type,row) {
                             var html ='';
-                            html += moment(row.assign_date).format("DD-MMM-YYYY");
+                            html +=row.assignedBy;
+                            html +='<br>'
+                            html += '<span class="w3-text-blue">'+ moment(row.assign_date).format("DD-MMM-YYYY")+'</span>';
+
                             return html;
                         }
                     },
@@ -353,8 +399,8 @@
 
                             var html ='';
                             html += row.createdBy;
-                            html += '<br>';
-                            html += '<span class="w3-text-blue">'+ moment(row.assign_date).format("DD-MMM-YYYY")+'</span>';
+                            // html += '<br>';
+                            // html += '<span class="w3-text-blue">'+ moment(row.assign_date).format("DD-MMM-YYYY")+'</span>';
 
                             return html;
                         }

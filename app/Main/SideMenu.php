@@ -250,7 +250,7 @@ class SideMenu
                         'params' => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Assign Email',
+                        'title' => 'Employee Email',
                     ],
                 ],
             ],

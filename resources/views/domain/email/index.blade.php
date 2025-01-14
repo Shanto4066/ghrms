@@ -189,6 +189,7 @@
                     <th>SL#</th>
                     <th>Email</th>
                     <th>Creation Date</th>
+                    <th>Email Creator</th>
                     <th>Created By</th>
                     <th>Status</th>
                     <th>Actions</th>
@@ -385,6 +386,21 @@
                         }
 
                     },
+                    {
+                        data: 'createdBy',
+                        data: 'createdBy',
+                        render: function(data, type, row) {
+
+                            var html = '';
+                            html += row.createdBy;
+                            html += '<br> <br>';
+                            html += "<span class='w3-text-blue'>";
+                            html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+                            html += "</span>";
+                            return html;
+                        }
+
+                    },
 
                     {
                         data: 'status',
@@ -394,8 +410,7 @@
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill fs-xs w3-deep-orange text-white cursor-pointer fw-medium">';
                                 html += ' Deactive </span>';
-                                html += '<br> <br>';
-                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+
                                 return html;
 
                             } else if (data == 'Active') {
@@ -403,8 +418,7 @@
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
                                 html += 'Active </span>';
-                                html += '<br> <br>';
-                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+
                                 return html;
                             }
 

@@ -80,7 +80,8 @@
                                             <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <input type="text" form="myform" form="myform" class="form-control" name="domain_name" id="domain_name"
+                                                        <input type="text" form="myform" form="myform"
+                                                            class="form-control" name="domain_name" id="domain_name"
                                                             placeholder="Domain Name">
                                                         <label for="reason">Domain Name</label>
                                                     </div>
@@ -104,8 +105,7 @@
                                                 <div class="form-group mt-2">
                                                     <div class="input-group form-label-group in-border">
                                                         <input type="text" form="myform" form="myform"
-                                                            class="form-control daterange" name="exp_date"
-                                                            id="exp_date">
+                                                            class="form-control daterange" name="exp_date" id="exp_date">
                                                         <label for="exp_date">Expire Date</label>
                                                     </div>
                                                 </div>
@@ -132,8 +132,8 @@
                                                     <div class="form-label-group in-border">
                                                         <select class="form-control status select2" name="status"
                                                             form="myform" id="status">
-                                                            <option value="" selected>Select One</option>
-                                                            <option value="Active">Active</option>
+                                                            <option value="">Select One</option>
+                                                            <option value="Active" selected>Active</option>
                                                             <option value="Deactive">Deactive</option>
                                                         </select>
                                                         <label for="Status">Status</label>
@@ -196,13 +196,15 @@
                                                     <span class="emp_dept"></span> <br>
 
                                                     <span class="recent-availd-vaccation">
-                                                        <i class="fa fa-lightbulb mt-10" style="color: red;"></i> Working Day Was  <br><b><span class="last_leave_total_days"></span> (<span class="dayname"></span>)</b>
+                                                        <i class="fa fa-lightbulb mt-10" style="color: red;"></i> Working
+                                                        Day Was <br><b><span class="last_leave_total_days"></span> (<span
+                                                                class="dayname"></span>)</b>
                                                     </span>
                                                     <br>
                                                     <i class="fa fa-lightbulb mt-10" style="color: #07b658;"></i>
 
-                                                    <span class="new_application_leave_type"></span> Requested Leave For: <b><span
-                                                            class="leave_available_balance"></span>
+                                                    <span class="new_application_leave_type"></span> Requested Leave For:
+                                                    <b><span class="leave_available_balance"></span>
                                                     </b>
                                                 </div>
 
@@ -211,8 +213,7 @@
                                             <div class="col-md-8">
                                                 <div class="d-flex flex-column">
                                                     <div class="timeline-item">
-                                                        In Lieu Leave <i
-                                                            class="fa fa-diamond"></i>
+                                                        In Lieu Leave <i class="fa fa-diamond"></i>
                                                         1 Day
                                                         <p>
                                                             <span
@@ -234,8 +235,8 @@
                     <!-- END: Modal Body -->
                     <div class="modal-footer text-end mt-10">
 
-                        <button type="button"  data-bs-dismiss="modal"
-                            class="btn-hover-sm color-11 hvr-grow me-5"><i data-feather="x" class="w-5 h-5"></i>
+                        <button type="button" data-bs-dismiss="modal" class="btn-hover-sm color-11 hvr-grow me-5"><i
+                                data-feather="x" class="w-5 h-5"></i>
                             Close </button>
                     </div>
 
@@ -253,8 +254,8 @@
                     <th>SL#</th>
                     <th>Domain Name</th>
                     <th>Registration Date</th>
-                    <th>Last Update Date</th>
                     <th>Expiry Date</th>
+                    <th>Last Update Date</th>
                     <th>Creadted By</th>
                     <th>Status</th>
                     <th>Actions</th>
@@ -333,6 +334,8 @@
 
         function modalClose() {
             $('#status option:first').prop('selected', true).trigger("change"); // reset dropdown value
+            document.getElementById('myform').reset();
+
         }
 
         function FromsCheck() {
@@ -463,35 +466,52 @@
                     },
                     {
                         data: 'reg_date',
-                        name: 'reg_date',
+                        render: function(data,type, row) {
 
-                    },
-                    {
-                        data: 'last_updated',
-                        name: 'last_updated',
+                            return moment(row.reg_date).format("DD-MMM-YYYY");
+                        }
 
                     },
                     {
                         data: 'exp_date',
-                        name: 'exp_date',
+                        render: function(data,type, row) {
+
+                            return moment(row.exp_date).format("DD-MMM-YYYY");
+                        }
 
                     },
                     {
-                        data: 'creadtedBy',
-                        name: 'creadtedBy',
+                        data: 'last_updated',
+                        render: function(data,type, row) {
+
+                            return moment(row.last_updated).format("DD-MMM-YYYY");
+                        }
+
+                    },
+
+                    {
+                        data: 'createdBy',
+                        render: function(data,type, row) {
+
+                                var html = '';
+                                html += row.createdBy;
+                                html += '<br> <br>';
+                                html +="<span class='w3-text-blue'>";
+                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+                                html +="</span>";
+                                return html;
+                        }
 
                     },
 
                     {
                         data: 'status',
-                        render: function(data, row) {
+                        render: function(data,type, row) {
                             if (data == 'Deactive') {
                                 var html = '';
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill fs-xs w3-deep-orange text-white cursor-pointer fw-medium">';
                                 html += ' Deactive </span>';
-                                html += '<br> <br>';
-                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
                                 return html;
 
                             } else if (data == 'Active') {
@@ -499,8 +519,6 @@
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
                                 html += 'Active </span>';
-                                html += '<br> <br>';
-                                html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
                                 return html;
                             }
 
@@ -559,131 +577,18 @@
             $('#domain_id').val(idd);
 
             $('.status').val(status).change();
-            $('#reg_date').val(reg_date);
-            $('#exp_date').val(exp_date);
-            $('#last_updated').val(last_updated);
+            $('#reg_date').val(moment(reg_date).format("DD-MMM-YYYY"));
+            $('#exp_date').val(moment(exp_date).format("DD-MMM-YYYY"));
+            $('#last_updated').val(moment(last_updated).format("DD-MMM-YYYY"));
 
         }
 
-        function cancel(del_id) {
-            var numItems = $('#domain_modal .ui-switcher').length;
-            if (numItems > 1) {
-                $('#domain_modal .ui-switcher').last().remove();
-            }
 
-            $.ajax({
-                beforeSend: function() {
-                    $("#llogo").addClass("spinner");
-                    $("#loading-overlay").show();
-                },
-                error: function(res) {
-                    $("#llogo").removeClass("spinner");
-                    $("#loading-overlay").hide();
-                    var errorMessage = res.status + ': ' + res.statusText
-                    message(errorMessage, '#FF0000', 'white', 'error', 'Error');
-                },
-                complete: function() {
-                    $("#llogo").removeClass("spinner");
-                    $("#loading-overlay").hide();
-                },
-                type: 'GET',
-                url: "{{ route('other.destroy-leave') }}", // Route
-                data: {
-                    'del_id': del_id
-                },
-                success: function(res) {
-                    $("#llogo").removeClass("spinner");
-                    $("#loading-overlay").hide();
-                    if (res.types == 'e') {
-                        message(res.messege, '#FF0000', 'white', 'error', 'error');
-                    } else {
-                        message(res.messege, '#29912b', 'white', 'error', 'Success');
-
-                        $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-                            $.switcher();
-                        });
-                    }
-                }
-            });
-        }
 
         $(function() {
             $("#application_leave_log_modal").on("hidden.bs.modal", function(e) {
                 $("#timeline-item").html("");
             });
         });
-
-        function application_leave_log_model(idd, full_name, emp_desig, emp_dept, leave_date, for_date, created_at) {
-
-            $('#application_leave_log_modal').modal('show');
-
-            $(".full_name").html(full_name);
-            $(".emp_desig").html(emp_desig);
-            $(".emp_dept").html(emp_dept);
-            //done
-            var day_name = moment(for_date).format('ddd');
-
-            $(".last_leave_total_days").html(for_date);
-            $(".dayname").html(day_name);
-            $(".leave_available_balance").html(leave_date);
-            $(".new_appication_created_date").html(created_at);
-
-            if (idd) {
-
-                var url = window.location.origin + `/get-data-inleiu-/${idd}/leave`;
-                $.getJSON(url, function(data) {
-                    data.forEach(element => {
-                        var elements = "";
-
-                        if (element.status == 1) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-theme-12 text-white cursor-pointer fw-medium'>";
-                            elements += "Applied";
-                        }
-                        if (element.status == 2) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs w3-purple text-white cursor-pointer fw-medium'>";
-                            elements += "Request For Revised";
-                        }
-                        if (element.status == 3) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-theme-12 text-white cursor-pointer fw-medium'>";
-                            elements += "Recommended";
-                        }
-                        if (element.status == 4) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium'>";
-                            elements += "Approved";
-                        }
-                        if (element.status == 5) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium'>";
-                            elements += "Rejected";
-                        }
-                        if (element.status == 6) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium'>";
-                            elements += "Cancel";
-                        }
-                        if (element.status == 7) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium'>";
-                            elements += "Acknowledged";
-                        }
-                        if (element.status == 8) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium'>";
-                            elements += "Revised";
-                        }
-                        elements += "</span>";
-                        var action_date = moment(element.created_at).format("DD-MMM-YYYY h:mm:ss")
-                        $('#timeline-item').append(`<div class="timeline-item">${elements}<h3 class="mt-1">By ${element.full_name}</h3>
-                <p class="mt-1">${action_date} </p> <p class="mt-1"><b>Note:</b> ${element.note}</p></div>`);
-                    });
-                });
-            }
-
-
-        }
     </script>
 @endsection
