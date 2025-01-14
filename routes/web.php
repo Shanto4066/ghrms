@@ -391,6 +391,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/email-assign-list', [EmailAssignController::class, 'index'])->name('emailAssign.dashboard');
     Route::get('/get-email-assign', [EmailAssignController::class, 'getDate'])->name('emailAssign.get-email-assign');
     Route::post('/email-assign-post', [EmailAssignController::class, 'store'])->name('emailAssign.store');
+    Route::post('/email-assign-status-change', [EmailAssignController::class, 'statusChange'])->name('emailAssign.statusChange');
 
 
 });

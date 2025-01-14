@@ -81,8 +81,8 @@
                                             <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <select class="form-control employee_id select2" multiple="multiple" name="employee_id[]"
-                                                            form="myform" id="employee_id">
+                                                        <select class="form-control employee_id select2" multiple="multiple"
+                                                            name="employee_id[]" form="myform" id="employee_id">
 
                                                             @foreach ($emps as $emp)
                                                                 <option value="{{ $emp->id }}">{{ $emp->full_name }}
@@ -147,8 +147,8 @@
                                                 <div class="form-group mt-2">
                                                     <div class="input-group form-label-group in-border">
                                                         <input type="text" form="myform" form="myform"
-                                                            class="form-control daterange assign_date"
-                                                            name="assign_date" id="assign_date">
+                                                            class="form-control daterange assign_date" name="assign_date"
+                                                            id="assign_date">
                                                         <label for="assign_date">Assigned Date</label>
                                                     </div>
 
@@ -181,6 +181,87 @@
             </div>
         </div>
     </form>
+    <form id="myformChange">
+        <div id="email_assign_change_modal" class="modal zoomer" data-bs-backdrop="static" data-keyboard="false"
+            tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <!-- BEGIN: Modal Header -->
+                    <div class="modal-header">
+                        <i data-feather="plus-square" class="w-5 h-5 me-2"></i>
+                        <h2 class="fw-medium fs-base me-auto"><span class="l_type">Change Email Status</span></h2>
+                    </div>
+                    <!-- END: Modal Header -->
+                    <!-- BEGIN: Modal Body -->
+                    <div class="modal-body ">
+
+                        <div class="row mb-5" id="spinShowHide" style="display: none">
+                            <div class="container position-relative text-center">
+                                <div class="row hvr-icon-spin">
+                                    <div class="logo">
+                                        <img src="{{ URL::asset('/resources/images/appimages/l1.png') }}"
+                                            alt="profile Pic" height="35" width="35" id="nslogo"
+                                            class="hvr-icon spinner" />
+                                    </div>
+                                    <div class="position-absolute top-0 start-0"><img
+                                            src="{{ URL::asset('/resources/images/appimages/l2.png') }}" height="35"
+                                            width="35">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-8 offset-2">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+
+                                            {{-- ./ end version 1 --}}
+                                            <div class="col-md-12 col-sm-12 col-lg-12">
+                                                <div class="form-group mt-2">
+                                                    <div class="form-label-group in-border">
+                                                        <select class="form-control estatus select2" name="status"
+                                                            form="myformChange" id="estatus">
+                                                            <option value="">Select One</option>
+                                                            <option value="Active" selected>Active</option>
+                                                            <option value="Deactive">Deactive</option>
+                                                        </select>
+                                                        <label for="Status">Status</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <input type="hidden" class="assign_email_id" form="myformChange"
+                                                name="assign_email_id" id="assign_email_id" value="0">
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <!-- END: Modal Body -->
+                    <!-- BEGIN: Modal Footer -->
+                    <div class="modal-footer text-end mt-10">
+
+                        <button type="button" onclick="modalClose()" data-bs-dismiss="modal" onclick=""
+                            class="btn-hover-sm color-11 hvr-grow me-5"><i data-feather="x" class="w-5 h-5"></i>
+                            Cancel</button>
+
+
+                        <button type="button" onclick="FromsUpdateCheck();" form="myform"
+                            class="btn-hover-sm color-5 hvr-grow"><i data-feather="save" class="w-5 h-5"></i>
+                            Update</button>
+                    </div>
+                    <!-- END: Modal Footer -->
+                </div>
+            </div>
+        </div>
+    </form>
     <!-- END: New Order Modal hvr-grow-->
 
 
@@ -194,6 +275,7 @@
                     <th>Display Name</th>
                     <th>Employee Details</th>
                     <th>Assigned By</th>
+                    <th>Status</th>
                     <th>Created By</th>
                     <th>Actions</th>
                 </tr>
@@ -223,6 +305,10 @@
             $("#email_assigned_by").select2({
                 dropdownParent: $("#email_assign_modal")
             });
+
+            $(".estatus").select2({
+                dropdownParent: $("#email_assign_change_modal")
+            });
         });
 
         $('#assign_date').daterangepicker({
@@ -236,8 +322,6 @@
         $('input[name="assign_date"]').on('apply.daterangepicker', function(ev, picker) {
             $(this).val(picker.startDate.format('DD-MMM-Y'));
         });
-
-
 
         //Call New Form
         function new_button() {
@@ -278,6 +362,53 @@
 
             save();
             return true;
+
+        }
+
+        function FromsUpdateCheck() {
+            var allInputs = $("#myformChange").serialize();
+            var formData = new FormData(myformChange);
+
+            $.ajax({
+                beforeSend: function() {
+                    $('#spinShowHide').show();
+                },
+                error: function(res) {
+                    $('#spinShowHide').hide();
+                },
+                complete: function() {
+                    $('#spinShowHide').hide();
+                },
+                type: 'POST',
+                url: "{{ route('emailAssign.statusChange') }}", // Route
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                // data: formData,
+                cache: false,
+                contentType: false,
+                processData: false,
+                data: formData,
+                success: function(res) {
+                    if (res.types == 'e') {
+                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+                    } else {
+
+                        message(res.messege, '#29912b', 'white', 'error', 'Success');
+                        $('#estatus option:first').prop('selected', true).trigger(
+                            "change"); // reset dropdown value
+
+                        $('#email_assign_change_modal').modal('hide');
+
+                        document.getElementById('myformChange').reset();
+
+                        $('.select2').val(null).trigger('change');
+                        $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
+                            $.switcher();
+                        });
+                    }
+                }
+            });
 
         }
 
@@ -356,51 +487,73 @@
                     },
                     {
                         data: 'email',
-                        render: function(data,type,row) {
-                            var html ='';
+                        render: function(data, type, row) {
+                            var html = '';
                             html += row.email_name;
                             return html;
                         }
 
                     },
                     {
-                        data:'display_name',
-                        name:'display_name',
+                        data: 'display_name',
+                        name: 'display_name',
                     },
                     {
-                        data:'full_name',
-                        render: function(data,type,row) {
-                            var html ='';
+
+                        data: 'full_name',
+                        render: function(data, type, row) {
+                            var html = '';
                             html += row.full_name;
-                            html +='<br>';
-                            html += '<span class="w3-text-black">'+ row.desig_name+'</span>';
-                            html +=' | ';
-                            html += '<span class="w3-text-black">'+ row.depart_name+'</span>';
-                            html +='<br>';
-                            html += '<span class="w3-text-blue">'+ row.company_name+'</span>';
+                            html += '<br>';
+                            html += '<small class="w3-text-black">' + row.desig_name + '</small>';
+                            html += ' | ';
+                            html += '<small class="w3-text-black">' + row.depart_name + '</small>';
+                            html += '<br>';
+                            html += '<small class="w3-text-blue">' + row.company_name + '</small>';
                             return html;
                         }
                     },
                     {
                         data: 'assign_date',
-                        render: function(data,type,row) {
-                            var html ='';
-                            html +=row.assignedBy;
-                            html +='<br>'
-                            html += '<span class="w3-text-blue">'+ moment(row.assign_date).format("DD-MMM-YYYY")+'</span>';
+                        render: function(data, type, row) {
+                            var html = '';
+                            html += row.assignedBy;
+                            html += '<br>'
+                            html += '<small class="w3-text-blue">' + moment(row.assign_date).format(
+                                "DD-MMM-YYYY") + '</small>';
 
                             return html;
                         }
                     },
+                    {
+                        data: 'status',
+                        render: function(data, row) {
+                            if (data == 'Deactive') {
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-deep-orange text-white cursor-pointer fw-medium">';
+                                html += ' Deactive </span>';
 
+                                return html;
+
+                            } else if (data == 'Active') {
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
+                                html += 'Active </span>';
+
+                                return html;
+                            }
+
+                            return data;
+                        }
+                    },
                     {
                         data: 'createdBy',
-                        render: function(data,type,row) {
+                        render: function(data, type, row) {
 
-                            var html ='';
+                            var html = '';
                             html += row.createdBy;
-                            // html += '<br>';
-                            // html += '<span class="w3-text-blue">'+ moment(row.assign_date).format("DD-MMM-YYYY")+'</span>';
 
                             return html;
                         }
@@ -424,11 +577,24 @@
                             var html = '';
                             html += '<div class="row align-items-center">';
 
+                            html +=
+                                '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
+                                idd + ',' + domain + ',' + email + ',' + status +
+                                ',' + created_at + ',' + assign_date + ',' + email_created_by +
+                                ',' + employee_id + ',' + display_name + ');">';
+                            html += '<i class="fa fa-edit"></i> </button>';
+                            if (row.status == 'Active') {
+
                                 html +=
-                                    '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
-                                    idd + ',' + domain + ',' + email + ',' + status +
-                                    ',' + created_at +','+assign_date+','+email_created_by+','+employee_id+','+display_name+');">';
-                                html += '<i class="fa fa-edit"></i> </button>';
+                                    '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1 w3-text-white" style="width: 30px" onclick="statusChange(' +
+                                    idd + ',' + status + ');">';
+                                html += '<i class="fa fa-arrows-rotate"></i> </button>';
+                            } else {
+                                html +=
+                                    '<button type="button" class="btn btn-sm btn-success hvr-grow m-1 w3-text-white" style="width: 30px" onclick="statusChange(' +
+                                    idd + ',' + status + ');">';
+                                html += '<i class="fa fa-arrows-rotate"></i> </button>';
+                            }
 
                             html += '</div>';
                             return html;
@@ -442,9 +608,10 @@
             });
         });
 
-        function edit(idd, domain, email, status, created_at,assign_date,email_created_by,employee_id,display_name) {
+        function edit(idd, domain, email, status, created_at, assign_date, email_created_by, employee_id, display_name) {
 
 
+            // console.log(idd);
 
             $('#email_assign_modal').modal('show');
             // from_date
@@ -467,7 +634,10 @@
         }
 
 
-
-
+        function statusChange(idd, status) {
+            $('#email_assign_change_modal').modal('show');
+            $('#assign_email_id').val(idd);
+            $('#estatus').val(status).change();
+        }
     </script>
 @endsection
