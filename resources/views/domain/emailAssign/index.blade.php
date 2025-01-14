@@ -155,6 +155,46 @@
                                                 </div>
                                             </div>
 
+                                            <div class="col-md-12 p-2">
+                                                <p class="text-bold" style="padding-left: 8px;"><b>Access & Configure</b>
+                                                </p>
+                                                <div class="row" style="padding-left: 8px;">
+                                                    <div class="col-md-4 col-sm-4 col-lg-4">
+                                                        <input name="work_status" form="myform" id="work_status"
+                                                            class="form-check-input1" type="checkbox" value="1">
+                                                        <label class="form-check-label" for="work_status">Work
+                                                            Station</label>
+                                                    </div>
+
+                                                    <div class="col-md-4 col-sm-4 col-lg-4">
+                                                        <input name="mobile" form="myform" id="mobile" class="form-check-input1"
+                                                            type="checkbox" value="1">
+                                                        <label class="form-check-label" for="mobile">Mobile</label>
+
+
+                                                    </div>
+
+                                                    <div class="col-md-4 col-sm-4 col-lg-4">
+                                                        <input name="web" form="myform" id="web" class="form-check-input1"
+                                                            type="checkbox" value="1">
+                                                        <label class="form-check-label" for="web">Web</label>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-12 col-sm-12 col-lg-12 mt-2" style="padding-left: 8px;">
+                                                <p class="text-bold" style="padding-left: 8px;"><b>Subscription</b></p>
+                                                <div class="row" style="padding-left: 8px;">
+                                                    <div class="col-md-12">
+                                                        <input id="subscribe_all" form="myform" class="form-check-input1"
+                                                            type="checkbox" name="subscribe_all" value="1">
+                                                        <label class="form-check-label"
+                                                            for="subscribe_all">all@galaxybd.com</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
                                         </div>
                                     </div>
                                 </div>
@@ -404,7 +444,7 @@
 
                         $('.select2').val(null).trigger('change');
                         $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-                            $.switcher();
+                            // $.switcher();
                         });
                     }
                 }
@@ -571,17 +611,23 @@
 
                             var created_at = "'" + row.created_at + "'";
                             var assign_date = "'" + row.assign_date + "'";
-                            var email_created_by = "'" + row.email_created_by + "'";
+                            // var email_created_by = "'" + row.email_created_by + "'";
                             var employee_id = "'" + row.emp_mid + "'";
                             var display_name = "'" + row.display_name + "'";
+                            var email_assigned_by = "'" + row.email_assigned_by + "'";
+                            var work_status = "'" + row.work_status + "'";
+                            var web = "'" + row.web + "'";
+                            var mobile = "'" + row.mobile + "'";
+                            var subscribe_all = "'" + row.subscribe_all + "'";
+
                             var html = '';
                             html += '<div class="row align-items-center">';
 
                             html +=
                                 '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
                                 idd + ',' + domain + ',' + email + ',' + status +
-                                ',' + created_at + ',' + assign_date + ',' + email_created_by +
-                                ',' + employee_id + ',' + display_name + ');">';
+                                ',' + created_at + ',' + assign_date + ',' + email_assigned_by +
+                                ',' + employee_id + ',' + display_name +','+work_status+','+web+','+mobile+','+subscribe_all+ ');">';
                             html += '<i class="fa fa-edit"></i> </button>';
                             if (row.status == 'Active') {
 
@@ -608,27 +654,47 @@
             });
         });
 
-        function edit(idd, domain, email, status, created_at, assign_date, email_created_by, employee_id, display_name) {
-
-
-            // console.log(idd);
+        function edit(idd, domain, email, status, created_at, assign_date, email_assigned_by, employee_id, display_name,work_status,web,mobile,subscribe_all) {
+            console.log(subscribe_all);
 
             $('#email_assign_modal').modal('show');
-            // from_date
 
-
-
-            $('#email').val(email);
             $('#email').val(email).change();
 
             $('#display_name').val(display_name);
             $('#assign_id').val(idd);
             $('#assign_date').val(moment(assign_date).format("DD-MMM-YYYY"));
 
+            if(work_status == 1){
+                $('#work_status').prop('checked',true);
+            }else{
+                $('#work_status').prop('checked',false);
+            }
+
             $('.employee_id').val(employee_id).change();
 
+            $('.email_assigned_by').val(email_assigned_by).change();
 
-            $('.email_created_by').val(email_created_by).change();
+            // $('.email_created_by').val(email_created_by).change();
+
+
+            if(web == '1'){
+                $('#web').prop('checked',true);
+            }else{
+                $('#web').prop('checked',false);
+            }
+
+            if(mobile == 1){
+                $('#mobile').prop('checked',true);
+            }else{
+                $('#mobile').prop('checked',false);
+            }
+
+            if(subscribe_all == 1){
+                $('#subscribe_all').prop('checked',true);
+            }else{
+                $('#subscribe_all').prop('checked',false);
+            }
 
 
         }

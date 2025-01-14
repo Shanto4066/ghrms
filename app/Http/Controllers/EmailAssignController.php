@@ -34,7 +34,7 @@ class EmailAssignController extends Controller
 
     public function store(Request $request)
     {
-        // dd($request->all());
+
 
         $validator = validator($request->all(),
             ['email' => 'required'],
@@ -60,6 +60,12 @@ class EmailAssignController extends Controller
                 $assEmail->display_name      = $request->display_name;
                 $assEmail->assign_date       = $request->assign_date;
                 $assEmail->email_assigned_by = $request->email_assigned_by;
+
+                $assEmail->work_status = $request->work_status == 1 ? '1': '0';
+                $assEmail->mobile = $request->mobile == 1 ? '1': '0';
+                $assEmail->web = $request->web == 1 ? '1': '0';
+                $assEmail->subscribe_all = $request->subscribe_all == 1 ? '1': '0';
+
                 $assEmail->save();
             }
 
@@ -74,7 +80,10 @@ class EmailAssignController extends Controller
                 $assEmail->display_name      = $request->display_name;
                 $assEmail->assign_date       = $request->assign_date;
                 $assEmail->email_assigned_by = $request->email_assigned_by;
-
+                $assEmail->work_status = $request->work_status == 1 ? '1': '0';
+                $assEmail->mobile = $request->mobile == 1 ? '1': '0';
+                $assEmail->web = $request->web == 1 ? '1': '0';
+                $assEmail->subscribe_all = $request->subscribe_all == 1 ? '1': '0';
                 $assEmail->save();
             }
 

@@ -20,6 +20,13 @@ return new class extends Migration
             $table->string('display_name');
             $table->date('assign_date');
             $table->date('email_assigned_by');
+
+            $table->boolean('work_status');
+            $table->boolean('mobile');
+            $table->boolean('web');
+            $table->text('subscribe_all');
+
+            $table->string('status')->default('Active');
             $table->string('created_by');
             $table->string('updated_by')->nullable();
             $table->timestamps();
