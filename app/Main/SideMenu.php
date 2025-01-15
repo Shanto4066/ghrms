@@ -223,38 +223,6 @@ class SideMenu
                 'title' => 'PIM',
             ],
 
-            'Domain' => [
-                'icon' => 'server',
-                'title' => 'Domain & Email',
-                'sub_menu' => [
-
-                    'domain_create' => [
-                        'icon' => 'airplay',
-                        'route_name' => 'domain.dashboard',
-                        'params' => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title' => 'Domain inventory',
-                    ],
-                    'email_create' => [
-                        'icon' => 'airplay',
-                        'route_name' => 'email.dashboard',
-                        'params' => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title' => 'Email Inventory',
-                    ],
-                    'Assign_email' => [
-                        'icon' => 'airplay',
-                        'route_name' => 'emailAssign.dashboard',
-                        'params' => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title' => 'Employee Email',
-                    ],
-                ],
-            ],
-
             'Attendance' => [
                 'icon' => 'clock',
                 'title' => 'Attendance',
@@ -410,6 +378,38 @@ class SideMenu
                     'layout' => 'side-menu',
                 ],
                 'title' => 'Reports',
+            ],
+
+            'Domain' => [
+                'icon' => 'server',
+                'title' => 'Domain & Email',
+                'sub_menu' => [
+
+                    'domain_create' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'domain.dashboard',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'Domain inventory',
+                    ],
+                    'email_create' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'email.dashboard',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'Email Inventory',
+                    ],
+                    'Assign_email' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'emailAssign.dashboard',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'Employee Email',
+                    ],
+                ],
             ],
 
             'log_out' => [
