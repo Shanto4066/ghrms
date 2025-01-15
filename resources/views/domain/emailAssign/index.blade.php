@@ -354,7 +354,7 @@
         $('#assign_date').daterangepicker({
             autoApply: true,
             singleDatePicker: true,
-            // showDropdowns: true,
+            showDropdowns: true,
             autoUpdateInput: false,
 
         });
