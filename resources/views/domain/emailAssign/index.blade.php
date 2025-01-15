@@ -40,7 +40,7 @@
         </div>
     </div>
 
-    <!-- BEGIN: New Order Modal -->
+    <!-- BEGIN: Modal -->
     <form id="myform">
         <div id="email_assign_modal" class="modal zoomer" data-bs-backdrop="static" data-keyboard="false" tabindex="-1"
             aria-hidden="true">
@@ -221,6 +221,7 @@
             </div>
         </div>
     </form>
+
     <form id="myformChange">
         <div id="email_assign_change_modal" class="modal zoomer" data-bs-backdrop="static" data-keyboard="false"
             tabindex="-1" aria-hidden="true">
@@ -302,9 +303,7 @@
             </div>
         </div>
     </form>
-    <!-- END: New Order Modal hvr-grow-->
-
-
+    <!-- END: Modal hvr-grow-->
 
     <div class="box p-5">
         <table class="table table-hover table-striped" id="EntryTable" width="100%">
@@ -314,6 +313,7 @@
                     <th>Email</th>
                     <th>Display Name</th>
                     <th>Employee Details</th>
+                    <th>Access & Configure</th>
                     <th>Assigned By</th>
                     <th>Status</th>
                     <th>Created By</th>
@@ -554,6 +554,29 @@
                             html += '<small class="w3-text-black">' + row.depart_name + '</small>';
                             html += '<br>';
                             html += '<small class="w3-text-blue">' + row.company_name + '</small>';
+                            return html;
+                        }
+                    },
+                    {
+                        data:'web',
+                        render: function(data, type, row) {
+                            var html = '';
+                            if (row.work_status ==1) {
+                                html += '<small><i class="fa fa-circle-check w3-text-green"></i> Work Station</small>'
+                                html += '<br>';
+                            }
+                            if (row.web ==1) {
+                                html += '<small><i class="fa fa-globe w3-text-green"></i> Web</small>'
+                                html += '<br>';
+                            }
+                            if (row.mobile ==1) {
+                                html += '<small><i class="fa fa-mobile w3-text-green"></i> Mobile</small>'
+                                html += '<br>';
+                            }
+                            if (row.subscribe_all ==1) {
+                                html += '<small><i class="fa fa-envelope w3-text-green"></i> all@galaxybd.com</small>'
+                                html += '<br>';
+                            }
                             return html;
                         }
                     },
