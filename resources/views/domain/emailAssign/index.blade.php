@@ -83,7 +83,7 @@
                                                     <div class="form-label-group in-border">
                                                         <select class="form-control employee_id select2" multiple="multiple"
                                                             name="employee_id[]" form="myform" id="employee_id">
-                                                            <option value="">Select One</option>
+                                                            {{-- <option value="">Select One</option> --}}
                                                             @foreach ($emps as $emp)
                                                                 <option value="{{ $emp->id }}">{{ $emp->full_name }}
                                                                     [{{ $emp->emp_code }}]
@@ -167,16 +167,16 @@
                                                     </div>
 
                                                     <div class="col-md-4 col-sm-4 col-lg-4">
-                                                        <input name="mobile" form="myform" id="mobile" class="form-check-input1"
-                                                            type="checkbox" value="1">
+                                                        <input name="mobile" form="myform" id="mobile"
+                                                            class="form-check-input1" type="checkbox" value="1">
                                                         <label class="form-check-label" for="mobile">Mobile</label>
 
 
                                                     </div>
 
                                                     <div class="col-md-4 col-sm-4 col-lg-4">
-                                                        <input name="web" form="myform" id="web" class="form-check-input1"
-                                                            type="checkbox" value="1">
+                                                        <input name="web" form="myform" id="web"
+                                                            class="form-check-input1" type="checkbox" value="1">
                                                         <label class="form-check-label" for="web">Web</label>
 
                                                     </div>
@@ -187,8 +187,9 @@
                                                 <p class="text-bold" style="padding-left: 8px;"><b>Subscription</b></p>
                                                 <div class="row" style="padding-left: 8px;">
                                                     <div class="col-md-12">
-                                                        <input id="subscribe_all" form="myform" class="form-check-input1"
-                                                            type="checkbox" name="subscribe_all" value="1">
+                                                        <input id="subscribe_all" form="myform"
+                                                            class="form-check-input1" type="checkbox"
+                                                            name="subscribe_all" value="1">
                                                         <label class="form-check-label"
                                                             for="subscribe_all">all@galaxybd.com</label>
                                                     </div>
@@ -369,8 +370,9 @@
         }
 
         function modalClose() {
-            $('#employee_id option:first').prop('selected', true).trigger("change"); // reset dropdown value
+            // $('#employee_id option:first').prop('selected', true).trigger("change"); // reset dropdown value
             $('#email_assigned_by option:first').prop('selected', true).trigger("change"); // reset dropdown value
+            $('#employee_id').val(null).trigger('change');
 
         }
 
@@ -560,23 +562,27 @@
                         }
                     },
                     {
-                        data:'web',
+                        data: 'web',
                         render: function(data, type, row) {
                             var html = '';
-                            if (row.work_status ==1) {
-                                html += '<small><i class="fa fa-circle-check w3-text-green"></i> Work Station</small>'
+                            if (row.work_status == 1) {
+                                html +=
+                                    '<small><i class="fa fa-circle-check w3-text-green"></i> Work Station</small>'
                                 html += '<br>';
                             }
-                            if (row.web ==1) {
-                                html += '<small><i class="fa fa-globe w3-text-green"></i> Web</small>'
+                            if (row.web == 1) {
+                                html +=
+                                    '<small><i class="fa fa-globe w3-text-green"></i> Web</small>'
                                 html += '<br>';
                             }
-                            if (row.mobile ==1) {
-                                html += '<small><i class="fa fa-mobile w3-text-green"></i> Mobile</small>'
+                            if (row.mobile == 1) {
+                                html +=
+                                    '<small><i class="fa fa-mobile w3-text-green"></i> Mobile</small>'
                                 html += '<br>';
                             }
-                            if (row.subscribe_all ==1) {
-                                html += '<small><i class="fa fa-envelope w3-text-green"></i> all@galaxybd.com</small>'
+                            if (row.subscribe_all == 1) {
+                                html +=
+                                    '<small><i class="fa fa-envelope w3-text-green"></i> all@galaxybd.com</small>'
                                 html += '<br>';
                             }
                             return html;
@@ -656,7 +662,8 @@
                                 '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
                                 idd + ',' + domain + ',' + email + ',' + status +
                                 ',' + created_at + ',' + assign_date + ',' + email_assigned_by +
-                                ',' + employee_id + ',' + display_name +','+work_status+','+web+','+mobile+','+subscribe_all+ ');">';
+                                ',' + employee_id + ',' + display_name + ',' + work_status + ',' +
+                                web + ',' + mobile + ',' + subscribe_all + ');">';
                             html += '<i class="fa fa-edit"></i> </button>';
                             if (row.status == 'Active') {
 
@@ -683,7 +690,8 @@
             });
         });
 
-        function edit(idd, domain, email, status, created_at, assign_date, email_assigned_by, employee_id, display_name,work_status,web,mobile,subscribe_all) {
+        function edit(idd, domain, email, status, created_at, assign_date, email_assigned_by, employee_id, display_name,
+            work_status, web, mobile, subscribe_all) {
             console.log(subscribe_all);
 
             $('#email_assign_modal').modal('show');
@@ -694,10 +702,10 @@
             $('#assign_id').val(idd);
             $('#assign_date').val(moment(assign_date).format("DD-MMM-YYYY"));
 
-            if(work_status == 1){
-                $('#work_status').prop('checked',true);
-            }else{
-                $('#work_status').prop('checked',false);
+            if (work_status == 1) {
+                $('#work_status').prop('checked', true);
+            } else {
+                $('#work_status').prop('checked', false);
             }
 
             $('.employee_id').val(employee_id).change();
@@ -707,22 +715,22 @@
             // $('.email_created_by').val(email_created_by).change();
 
 
-            if(web == '1'){
-                $('#web').prop('checked',true);
-            }else{
-                $('#web').prop('checked',false);
+            if (web == '1') {
+                $('#web').prop('checked', true);
+            } else {
+                $('#web').prop('checked', false);
             }
 
-            if(mobile == 1){
-                $('#mobile').prop('checked',true);
-            }else{
-                $('#mobile').prop('checked',false);
+            if (mobile == 1) {
+                $('#mobile').prop('checked', true);
+            } else {
+                $('#mobile').prop('checked', false);
             }
 
-            if(subscribe_all == 1){
-                $('#subscribe_all').prop('checked',true);
-            }else{
-                $('#subscribe_all').prop('checked',false);
+            if (subscribe_all == 1) {
+                $('#subscribe_all').prop('checked', true);
+            } else {
+                $('#subscribe_all').prop('checked', false);
             }
 
 
