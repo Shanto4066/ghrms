@@ -143,7 +143,7 @@
                                                     <div class="form-label-group in-border">
                                                         <select class="form-control status select2" name="status"
                                                             form="myform" id="status">
-                                                            <option value="">Select One</option>
+                                                            {{-- <option value="">Select One</option> --}}
                                                             <option value="Active" selected>Active</option>
                                                             <option value="Deactive">Deactive</option>
                                                         </select>
@@ -318,13 +318,17 @@
                         } else {
 
                             message(res.messege, '#29912b', 'white', 'error', 'Success');
-                            $('#approver option:first').prop('selected', true).trigger(
+                            $('#status option:first').prop('selected', true).trigger(
                                 "change"); // reset dropdown value
 
                             $('#domain_modal').modal('hide');
 
                             document.getElementById('myform').reset();
-                            $('.select2').val(null).trigger('change');
+                            // $('.select2').val(null).trigger('change');
+                            $('#domain option:first').prop('selected', true).trigger(
+                                "change");
+                            $('#email_created_by option:first').prop('selected', true).trigger(
+                                "change");
                             $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
                                 $.switcher();
                             });

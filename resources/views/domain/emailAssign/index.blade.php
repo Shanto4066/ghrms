@@ -83,7 +83,7 @@
                                                     <div class="form-label-group in-border">
                                                         <select class="form-control employee_id select2" multiple="multiple"
                                                             name="employee_id[]" form="myform" id="employee_id">
-
+                                                            <option value="">Select One</option>
                                                             @foreach ($emps as $emp)
                                                                 <option value="{{ $emp->id }}">{{ $emp->full_name }}
                                                                     [{{ $emp->emp_code }}]
@@ -371,6 +371,7 @@
         function modalClose() {
             $('#employee_id option:first').prop('selected', true).trigger("change"); // reset dropdown value
             $('#email_assigned_by option:first').prop('selected', true).trigger("change"); // reset dropdown value
+
         }
 
         function FromsCheck() {
@@ -406,6 +407,7 @@
         }
 
         function FromsUpdateCheck() {
+
             var allInputs = $("#myformChange").serialize();
             var formData = new FormData(myformChange);
 
