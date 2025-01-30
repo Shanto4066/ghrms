@@ -1251,7 +1251,7 @@
 
                     {
                         render: function(data, type, row) {
-                            var idd = "'" + row.id + "'";
+                            var idd = "'" + row.idd + "'";
                             var from_date = "'" + row.from_date + "'";
                             var leave_type = "'" + row.type + "'";
                             var days_count = "'" + row.days_count + "'";
@@ -1328,6 +1328,7 @@
         function edit(idd, from_date, to_date, leave_type_id, reason, address, remark, approver, type, days_count,
             quarter_declaration, responsible) {
             $('#leave_application_modal').modal('show');
+
             // from_date
             $('#leave_type').val(leave_type_id).change();
             $('#reason').val(reason);

@@ -508,6 +508,7 @@
                             $('.select2').val(null).trigger('change');
                             $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
                                 $.switcher();
+
                             });
                             window.location.href = "/email-assign-list/";
                         }
