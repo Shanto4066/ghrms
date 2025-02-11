@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Leave;
 
 use App\Http\Controllers\Controller;
@@ -31,7 +30,7 @@ class LeaveController extends Controller
      */
     public function index()
     {
-        $me = Auth::user();
+        $me        = Auth::user();
         $my_emp_id = $me->emp_id;
 
         if ($my_emp_id) {
@@ -39,13 +38,13 @@ class LeaveController extends Controller
             $empss = Emp::where('id', '<>', $me->emp_id)
                 ->where('status', 'Active')->where('emp_type', '<>', '9')->where('emp_type', '<>', '10')->get();
             // $all_leave_types_name = LeaEnt::where('emp_mid',$me->emp_id)->get();
-            $current_year = date('Y');
-            $all_leave_types_name = LeaEnt::where('emp_mid', $me->emp_id)->where('from_date',$current_year.'-01-01')->get();
+            $current_year         = date('Y');
+            $all_leave_types_name = LeaEnt::where('emp_mid', $me->emp_id)->where('from_date', $current_year . '-01-01')->get();
 
-            $all_leave_types = DB::table('leave_balance')->where('emp_id', $me->emp_id)->where('year',$current_year)->get();
+            $all_leave_types = DB::table('leave_balance')->where('emp_id', $me->emp_id)->where('year', $current_year)->get();
 
         } else { // admin part
-            // $all_leave_types = LeaEnt::groupBy('leave_type_id')->get();
+                     // $all_leave_types = LeaEnt::groupBy('leave_type_id')->get();
             $all_leave_types_name = LeaEnt::groupBy('leave_type_id')->get();
 
             $all_leave_types = DB::table('leave_balance')->groupBy('leave_name')->get();
@@ -58,7 +57,7 @@ class LeaveController extends Controller
 
     public function allLeaveApplicationList()
     {
-        $me = Auth::user();
+        $me        = Auth::user();
         $my_emp_id = $me->emp_id;
 
         $all_leave_types_name = LeaEnt::groupBy('leave_type_id')->get();
@@ -76,7 +75,7 @@ class LeaveController extends Controller
 
             if ((Auth::user()->role_id != 1)) {
 
-                $me = Auth::user();
+                $me        = Auth::user();
                 $my_emp_id = $me->emp_id;
 
                 $data = DB::table('leaves as l')
@@ -154,7 +153,7 @@ class LeaveController extends Controller
         $leave_type = LeaveType::find($request->leave_type);
 
         $from_date = date("Y-m-d", strtotime($request->from_date));
-        $to_date = date("Y-m-d", strtotime($request->to_date));
+        $to_date   = date("Y-m-d", strtotime($request->to_date));
 
         $weekends = Weekend::where('status', 1)->where('company_type', Auth::user()->emp_detail->company_type)->where('company_id', Auth::user()->emp_detail->company_id)->pluck('weekend_name');
         $holidays = holidays::pluck('date');
@@ -165,21 +164,21 @@ class LeaveController extends Controller
             $next_date = date('Y-m-d', strtotime($to_date . ' +1 day'));
 
             $check_holiday = 0;
-            $find_date = [];
+            $find_date     = [];
             foreach ($holidays as $ff) {
                 if ($ff == $prev_date) {
                     $check_holiday = $check_holiday + 1;
 
-                    $timestamp2 = strtotime($ff);
+                    $timestamp2  = strtotime($ff);
                     $to_date_new = date('D', $timestamp2);
-                    $data = array_push($find_date, $to_date_new);
+                    $data        = array_push($find_date, $to_date_new);
                 }
                 if ($ff == $next_date) {
                     $check_holiday = $check_holiday + 1;
 
-                    $timestamp2 = strtotime($ff);
+                    $timestamp2  = strtotime($ff);
                     $to_date_new = date('D', $timestamp2);
-                    $data = array_push($find_date, $to_date_new);
+                    $data        = array_push($find_date, $to_date_new);
 
                 }
             }
@@ -196,7 +195,7 @@ class LeaveController extends Controller
             $check_weekend = 0;
             if ($check_holiday > 0) {
 
-                $timestamp1 = strtotime($prev_date);
+                $timestamp1    = strtotime($prev_date);
                 $from_date_new = date('D', $timestamp1);
 
                 foreach ($weekends as $key => $wk) {
@@ -207,7 +206,7 @@ class LeaveController extends Controller
                     }
                 }
 
-                $timestamp2 = strtotime($next_date);
+                $timestamp2  = strtotime($next_date);
                 $to_date_new = date('D', $timestamp2);
 
                 foreach ($weekends as $key => $wk) {
@@ -236,15 +235,15 @@ class LeaveController extends Controller
                 if ($l == 1) {
 
                     $begin = new DateTime($from_date);
-                    $end = new DateTime($to_date);
-                    $end = $end->modify('+1 day');
+                    $end   = new DateTime($to_date);
+                    $end   = $end->modify('+1 day');
 
-                    $interval = new DateInterval('P1D');
+                    $interval  = new DateInterval('P1D');
                     $daterange = new DatePeriod($begin, $interval, $end);
 
                     foreach ($daterange as $date) {
 
-                        $timestamp1 = strtotime($date->format("Y-m-d"));
+                        $timestamp1    = strtotime($date->format("Y-m-d"));
                         $from_date_new = date('D', $timestamp1);
                         foreach ($weekends as $key => $wk) {
                             $result = substr($wk, 0, 3);
@@ -257,13 +256,13 @@ class LeaveController extends Controller
                 }
 
                 if ($l == 2) { // holidays
-                    // $holidays = holidays::pluck('date');
+                                   // $holidays = holidays::pluck('date');
 
                     $begin = new DateTime($from_date);
-                    $end = new DateTime($to_date);
-                    $end = $end->modify('+1 day');
+                    $end   = new DateTime($to_date);
+                    $end   = $end->modify('+1 day');
 
-                    $interval = new DateInterval('P1D');
+                    $interval  = new DateInterval('P1D');
                     $daterange = new DatePeriod($begin, $interval, $end);
 
                     foreach ($daterange as $date) {
@@ -274,8 +273,8 @@ class LeaveController extends Controller
                                 $count = $count + 1;
                                 // double date check where it is holidays and weekend
                                 foreach ($weekends as $key => $wk) {
-                                    $result = substr($wk, 0, 3);
-                                    $timestamp1 = strtotime($hd);
+                                    $result        = substr($wk, 0, 3);
+                                    $timestamp1    = strtotime($hd);
                                     $from_date_new = date('D', $timestamp1);
 
                                     if ($result == $from_date_new) {
@@ -290,9 +289,9 @@ class LeaveController extends Controller
         }
 
         $diff_between_date = abs(strtotime($to_date) - strtotime($from_date));
-        $years = floor($diff_between_date / (365 * 60 * 60 * 24));
-        $months = floor(($diff_between_date - $years * 365 * 60 * 60 * 24) / (30 * 60 * 60 * 24));
-        $days = floor(($diff_between_date - $years * 365 * 60 * 60 * 24 - $months * 30 * 60 * 60 * 24) / (60 * 60 * 24)) + 1;
+        $years             = floor($diff_between_date / (365 * 60 * 60 * 24));
+        $months            = floor(($diff_between_date - $years * 365 * 60 * 60 * 24) / (30 * 60 * 60 * 24));
+        $days              = floor(($diff_between_date - $years * 365 * 60 * 60 * 24 - $months * 30 * 60 * 60 * 24) / (60 * 60 * 24)) + 1;
 
         $total_days = $days - $count;
 
@@ -318,8 +317,8 @@ class LeaveController extends Controller
 
             $weekends = Weekend::where('status', 1)->where('company_type', Auth::user()->emp_detail->company_type)->where('company_id', Auth::user()->emp_detail->company_id)->pluck('weekend_name');
             $holidays = holidays::pluck('date');
-            $c = 0;
-            $d = 0;
+            $c        = 0;
+            $d        = 0;
 
             foreach ($holidays as $hd) {
                 if ($hd == $prev_date) {
@@ -329,8 +328,8 @@ class LeaveController extends Controller
             if ($c == 1) {
 
                 foreach ($weekends as $wk) {
-                    $result = substr($wk, 0, 3);
-                    $timestamp1 = strtotime($next_date);
+                    $result        = substr($wk, 0, 3);
+                    $timestamp1    = strtotime($next_date);
                     $from_date_new = date('D', $timestamp1);
                     if ($from_date_new == $result) {
                         $c = $c + 1;
@@ -348,8 +347,8 @@ class LeaveController extends Controller
 
             if ($d == 1) {
                 foreach ($weekends as $wk) {
-                    $result = substr($wk, 0, 3);
-                    $timestamp1 = strtotime($prev_date);
+                    $result        = substr($wk, 0, 3);
+                    $timestamp1    = strtotime($prev_date);
                     $from_date_new = date('D', $timestamp1);
                     if ($from_date_new == $result) {
                         $d = $d + 1;
@@ -366,13 +365,13 @@ class LeaveController extends Controller
 
     public function checkLeaveTypeBalance(Request $request)
     {
-        $me = Auth::user();
-        $leave_type = LeaveType::find($request->leave_type);
+        $me           = Auth::user();
+        $leave_type   = LeaveType::find($request->leave_type);
         $current_year = date('Y');
 
         $datas = DB::table('leave_types')->join('leave_balance', 'leave_balance.leave_type_id', '=', 'leave_types.id')
             ->where('emp_id', $me->emp_id)->where('leave_type_id', $leave_type->id)
-            ->where('year',$current_year)
+            ->where('year', $current_year)
             ->select('leave_types.leave_name as leave_name', 'leave_types.exclude_leave_days as exclude_leave_days', 'leave_types.deny_leave_in_betweens as deny_leave_in_betweens', 'leave_types.responsible_person as responsible_person', 'leave_types.max_days_apply as max_days_apply', 'leave_balance.balance as balance')->first();
 
         return $datas;
@@ -418,10 +417,10 @@ class LeaveController extends Controller
             $type = $request->type;
 
             $from_date = $request->from_date;
-            $to_date = $request->to_date;
+            $to_date   = $request->to_date;
 
-            $intervals = strtotime($to_date) - strtotime($from_date);
-            $leave_type = $request->leave_type;
+            $intervals     = strtotime($to_date) - strtotime($from_date);
+            $leave_type    = $request->leave_type;
             $backup_person = $request->backup_person;
 
             // $reason = $request->reason;
@@ -430,53 +429,53 @@ class LeaveController extends Controller
             $reason = str_replace("'", " ", $request->reason);
 
             $leave_address = str_replace("'", " ", $request->leave_address);
-            $remarks = str_replace("'", " ", $request->remarks);
+            $remarks       = str_replace("'", " ", $request->remarks);
 
             $approver = $request->approver;
 
             $from_date = $request->from_date;
-            $to_date = $request->to_date;
+            $to_date   = $request->to_date;
 
-            $intervals = strtotime($to_date) - strtotime($from_date);
-            $leave_type = $request->leave_type;
+            $intervals     = strtotime($to_date) - strtotime($from_date);
+            $leave_type    = $request->leave_type;
             $backup_person = $request->backup_person;
-            $reason = $reason;
+            $reason        = $reason;
 
             $leave_address = $leave_address;
-            $remarks = $remarks;
-            $approver = $request->approver;
+            $remarks       = $remarks;
+            $approver      = $request->approver;
 
-            $leave = new Leave;
-            $leave->emp_mid = Auth::user()->emp_id;
-            $leave->type = $type;
-            $leave->leave_type_id = $leave_type;
-            $leave->from_date = $from_date;
-            $leave->to_date = $to_date;
-            $leave->days_count = $request->total_number_of_days;
-            $leave->reason = $reason;
-            $leave->leave_address = $leave_address;
-            $leave->remarks = $remarks;
-            $leave->status = 1;
-            $leave->backup_person = $backup_person;
+            $leave                            = new Leave;
+            $leave->emp_mid                   = Auth::user()->emp_id;
+            $leave->type                      = $type;
+            $leave->leave_type_id             = $leave_type;
+            $leave->from_date                 = $from_date;
+            $leave->to_date                   = $to_date;
+            $leave->days_count                = $request->total_number_of_days;
+            $leave->reason                    = $reason;
+            $leave->leave_address             = $leave_address;
+            $leave->remarks                   = $remarks;
+            $leave->status                    = 1;
+            $leave->backup_person             = $backup_person;
             $leave->is_backup_person_accepted = 'No';
-            $leave->approver = $approver;
+            $leave->approver                  = $approver;
 
             $leave->created_by = Auth::user()->id;
             $leave->save();
 
             if ($leave_type == 1) {
-                $item = new notification();
-                $item->message = 'Leave Responsible Request';
-                $item->to_user = $backup_person;
+                $item             = new notification();
+                $item->message    = 'Leave Responsible Request';
+                $item->to_user    = $backup_person;
                 $item->route_type = 'LeaveAppliedr';
-                $item->from_user = Auth::user()->emp_id;
+                $item->from_user  = Auth::user()->emp_id;
                 $item->save();
             } else {
-                $item = new notification();
-                $item->message = 'Leave Approval Pending';
-                $item->to_user = $approver;
+                $item             = new notification();
+                $item->message    = 'Leave Approval Pending';
+                $item->to_user    = $approver;
                 $item->route_type = 'LeaveApplied';
-                $item->from_user = Auth::user()->emp_id;
+                $item->from_user  = Auth::user()->emp_id;
                 $item->save();
             }
 
@@ -489,7 +488,12 @@ class LeaveController extends Controller
             if(l.leave_type_id=1,f_user_email(backup_person),f_user_email(approver)) mail_to')->first();
 
             try {
-                Mail::to($leave_info->mail_to)->send(new notification_mail($leave_info->full_name, $leave_info->emp_code, $leave_info->from_date, $leave_info->to_date, $leave_info->leave_type, $leave_info->days_count, $leave_info->leave_address, $leave_info->reason, $leave_info->desig_name, $leave_info->depart_name, $leave_info->company, $leave_info->created, $leave_info->approver_name));
+                if ($leave_info->mail_to) {
+
+                    Mail::to($leave_info->mail_to)->send(new notification_mail($leave_info->full_name, $leave_info->emp_code, $leave_info->from_date, $leave_info->to_date, $leave_info->leave_type, $leave_info->days_count, $leave_info->leave_address, $leave_info->reason, $leave_info->desig_name, $leave_info->depart_name, $leave_info->company, $leave_info->created, $leave_info->approver_name));
+                } else {
+                    return response()->json(['messege' => 'Leave application submitted successfully.', 'types' => 's']);
+                }
             } catch (\Exception $e) {
                 return response()->json(['messege' => 'Leave application submitted successfully.', 'types' => 's']);
             }
@@ -499,42 +503,42 @@ class LeaveController extends Controller
             $type = $request->type;
 
             $from_date = $request->from_date;
-            $to_date = $request->to_date;
+            $to_date   = $request->to_date;
 
-            $intervals = strtotime($to_date) - strtotime($from_date);
-            $leave_type = $request->leave_type;
+            $intervals     = strtotime($to_date) - strtotime($from_date);
+            $leave_type    = $request->leave_type;
             $backup_person = $request->backup_person;
 
-            $reason = str_replace("'", " ", $request->reason);
+            $reason        = str_replace("'", " ", $request->reason);
             $leave_address = str_replace("'", " ", $request->leave_address);
-            $remarks = str_replace("'", " ", $request->remarks);
+            $remarks       = str_replace("'", " ", $request->remarks);
 
             $approver = $request->approver;
 
             $leave = Leave::find($request->leave_id);
 
-            $leave->emp_mid = Auth::user()->emp_id;
-            $leave->type = $type;
-            $leave->leave_type_id = $leave_type;
-            $leave->from_date = $from_date;
-            $leave->to_date = $to_date;
-            $leave->days_count = floor($intervals / (60 * 60 * 24)) + 1;
-            $leave->reason = $reason;
-            $leave->leave_address = $leave_address;
-            $leave->remarks = $remarks;
-            $leave->backup_person = $backup_person;
+            $leave->emp_mid                   = Auth::user()->emp_id;
+            $leave->type                      = $type;
+            $leave->leave_type_id             = $leave_type;
+            $leave->from_date                 = $from_date;
+            $leave->to_date                   = $to_date;
+            $leave->days_count                = floor($intervals / (60 * 60 * 24)) + 1;
+            $leave->reason                    = $reason;
+            $leave->leave_address             = $leave_address;
+            $leave->remarks                   = $remarks;
+            $leave->backup_person             = $backup_person;
             $leave->is_backup_person_accepted = 'No';
-            $leave->approver = $approver;
+            $leave->approver                  = $approver;
             if ($leave->status == '2') {
 
                 $leave->status = 8;
 
-                $leaveApprv = new LeaveApproval;
-                $leaveApprv->leave_id = $leave->id;
+                $leaveApprv              = new LeaveApproval;
+                $leaveApprv->leave_id    = $leave->id;
                 $leaveApprv->approver_id = request()->user()->emp_id;
-                $leaveApprv->status = 8;
-                $leaveApprv->note = 'Application Revised';
-                $leaveApprv->created_by = request()->user()->id;
+                $leaveApprv->status      = 8;
+                $leaveApprv->note        = 'Application Revised';
+                $leaveApprv->created_by  = request()->user()->id;
                 $leaveApprv->save();
             } else {
 
@@ -566,16 +570,16 @@ class LeaveController extends Controller
     {
         $del_id = $request->del_id;
 
-        $leave = Leave::find($del_id);
+        $leave         = Leave::find($del_id);
         $leave->status = 6;
-        $done = $leave->save();
+        $done          = $leave->save();
         if ($done) {
-            $leaveApprv = new LeaveApproval;
-            $leaveApprv->leave_id = $leave->id;
+            $leaveApprv              = new LeaveApproval;
+            $leaveApprv->leave_id    = $leave->id;
             $leaveApprv->approver_id = request()->user()->emp_id;
-            $leaveApprv->status = 6;
-            $leaveApprv->note = "Application cancel.";
-            $leaveApprv->created_by = request()->user()->id;
+            $leaveApprv->status      = 6;
+            $leaveApprv->note        = "Application cancel.";
+            $leaveApprv->created_by  = request()->user()->id;
             $leaveApprv->save();
         }
         if ($done) {
