@@ -50,7 +50,7 @@ class LeaveEntitlementController extends Controller
     public function employeeDetails(Request $request)
     {
 
-        // dd($request->leave_type);
+        dd($request->leave_type);
         $leave_period = $lastLeavePeriodDate = $to_date_LeavePeriodDate = '';
         $leave_period = $request->leave_period;
 
