@@ -216,8 +216,8 @@ class LeaveEntitlementController extends Controller
 
             $employeeHistory = Emp::where('id', $employee_id)->first();
             $check_type = [];
-            dd($employeeHistory);
             if ($policy_type == 'non_policy_base') {
+                dd($employeeHistory);
 
                 if ($prodata_type == "non_prorata") {
                     if (strtoupper($employeeHistory->gender) == 'MALE') {
