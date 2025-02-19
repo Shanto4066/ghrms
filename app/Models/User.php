@@ -58,6 +58,7 @@ class User extends Authenticatable
             return url('media/user/'.$this->id.'/'.$this->foto);
         } else {
             return url('media-example/no-image.png');
+            
         }
     }
 
