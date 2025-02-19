@@ -190,7 +190,7 @@ class LeaveEntitlementController extends Controller
 
     public function store(Request $request)
     {
-        dd($request->all());
+        // dd($request->all());
 
         if ($request->type == 'staff') {
 
@@ -231,7 +231,7 @@ class LeaveEntitlementController extends Controller
 
 
                             foreach ($lts as $lt) {
-
+                                dd($lt);
                                 $check_type = explode(',', $lt->emp_type);
 
 
