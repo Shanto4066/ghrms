@@ -216,7 +216,7 @@ class LeaveEntitlementController extends Controller
 
             $employeeHistory = Emp::where('id', $employee_id)->first();
             $check_type = [];
-
+            dd($employeeHistory);
             if ($policy_type == 'non_policy_base') {
 
                 if ($prodata_type == "non_prorata") {
@@ -231,7 +231,7 @@ class LeaveEntitlementController extends Controller
 
 
                             foreach ($lts as $lt) {
-                                dd($lt);
+
                                 $check_type = explode(',', $lt->emp_type);
 
 
