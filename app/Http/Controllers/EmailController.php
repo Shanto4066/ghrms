@@ -60,7 +60,7 @@ class EmailController extends Controller
     {
         $data = DB::table('emails')
             ->join('domains', 'emails.doamin', '=', 'domains.id')
-            ->join('users', 'emails.doamin', '=', 'users.id')
+            ->join('users', 'emails.created_by', '=', 'users.id')
             ->select('emails.*', 'emails.id as idd', 'domains.domain_name as domain_name','users.name as createdBy')->orderby('emails.id', 'desc');
 
         return DataTables::of($data)->addIndexColumn()
