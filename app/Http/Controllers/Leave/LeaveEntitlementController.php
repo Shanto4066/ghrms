@@ -29,7 +29,7 @@ class LeaveEntitlementController extends Controller
                 ->join('emps', 'leave_entitlements.emp_mid', '=', 'emps.id')
                 ->join('leave_types', 'leave_entitlements.leave_type_id', '=', 'leave_types.id')
                 ->join('users', 'leave_entitlements.created_by', '=', 'users.id')
-                ->select('leave_entitlements.*', 'emps.full_name as full_name', 'leave_types.leave_name as leave_name', 'users.name as createdBy')
+                ->select('leave_entitlements.*', 'emps.full_name as full_name', 'leave_types.leave_name as leave_name', 'users.name as createdBy','emps.emp_code as emp_code')
                 ->get();
 
             return DataTables::of($data)

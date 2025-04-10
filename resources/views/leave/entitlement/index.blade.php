@@ -171,8 +171,18 @@
                     name: 'DT_RowIndex'
                 },
                 {
-                    data: 'full_name',
-                    name: 'full_name'
+                    // data: 'full_name',
+                    // name: 'full_name'
+                    render: function(data, type, row) {
+                        var idd = "'" + row.id + "'";
+
+                        var html = '';
+                        html += row.full_name;
+                        html += '<br>';
+                        html += '<span class="badge w3-blue">' + row.emp_code + '</span>';
+                        return html;
+                    }
+
                 },
                 {
                     data: 'leave_name',
