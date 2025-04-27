@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>Email Inventory</title>
+    <title>KRA</title>
 
     <style>
         .select2 {
@@ -33,10 +33,10 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">Email Inventory</h2>
+        <h2 class="fs-lg fw-medium me-auto">KRA</h2>
         <div class="w-sm-auto d-flex mb-3">
             <button href="javascript:;" onclick="new_button()" class="btn-hover-sm color-5 hvr-grow"><i data-feather="plus"
-                    class="w-6 h-6"></i> Email</button>
+                    class="w-6 h-6"></i> KRA</button>
         </div>
     </div>
 
@@ -49,7 +49,7 @@
                     <!-- BEGIN: Modal Header -->
                     <div class="modal-header">
                         <i data-feather="plus-square" class="w-5 h-5 me-2"></i>
-                        <h2 class="fw-medium fs-base me-auto"><span class="l_type">New Email</span></h2>
+                        <h2 class="fw-medium fs-base me-auto"><span class="l_type">New KRA</span></h2>
                     </div>
                     <!-- END: Modal Header -->
                     <!-- BEGIN: Modal Body -->
@@ -83,7 +83,7 @@
                                                         <input type="text" form="myform" form="myform"
                                                             class="form-control" name="email" id="email"
                                                             placeholder="Email">
-                                                        <label for="eamil">Username</label>
+                                                        <label for="eamil">KRA Name</label>
                                                     </div>
 
                                                 </div>
@@ -98,10 +98,10 @@
                                                             <option value="" selected>Select One</option>
                                                             @foreach ($domains as $domain)
                                                                 <option value="{{ $domain->id }}">
-                                                                    {{ $domain->domain_name }}</option>
+                                                                    {{ $domain->depart_name }}</option>
                                                             @endforeach
                                                         </select>
-                                                        <label for="domain">Domain</label>
+                                                        <label for="domain">KRA</label>
                                                     </div>
                                                 </div>
                                             </div>
@@ -110,42 +110,18 @@
                                             <input type="hidden" class="email_id" form="myform" name="email_id"
                                                 id="email_id" value="0">
 
-                                            <div class="col-md-6 col-sm-6 col-lg-6">
-                                                <div class="form-group mt-2">
-                                                    <div class="input-group form-label-group in-border">
-                                                        <input type="text" form="myform" form="myform"
-                                                            class="form-control daterange email_create_date"
-                                                            name="email_create_date" id="email_create_date">
-                                                        <label for="email_create_date">Creation Date</label>
-                                                    </div>
 
-                                                </div>
-                                            </div>
 
-                                            <div class="col-md-6 col-sm-6 col-lg-6">
-                                                <div class="form-group mt-2">
-                                                    <div class="form-label-group in-border">
-                                                        <select class="form-control email_created_by select2"
-                                                            name="email_created_by" form="myform" id="email_created_by">
-                                                            <option value="" selected>Select One</option>
-                                                            @foreach ($emps as $emp)
-                                                                <option value="{{ $emp->id }}">{{ $emp->full_name }}
-                                                                </option>
-                                                            @endforeach
-                                                        </select>
-                                                        <label for="email_created_by">Created By</label>
-                                                    </div>
-                                                </div>
-                                            </div>
+
 
                                             <div class="col-md-6 col-sm-6 col-lg-6">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
                                                         <select class="form-control status select2" name="status"
                                                             form="myform" id="status">
-                                                            {{-- <option value="">Select One</option> --}}
-                                                            <option value="Active" selected>Active</option>
-                                                            <option value="Deactive">Deactive</option>
+
+                                                            <option value="1" selected>Active</option>
+                                                            <option value="2">Deactive</option>
                                                         </select>
                                                         <label for="Status">Status</label>
                                                     </div>
@@ -187,9 +163,8 @@
             <thead>
                 <tr class="intro-y-">
                     <th>SL#</th>
-                    <th>Email</th>
-                    <th>Creation Date</th>
-                    <th>Email Creator</th>
+                    <th>KAR</th>
+                    <th>Department </th>
                     <th>Created By</th>
                     <th>Status</th>
                     <th>Actions</th>
@@ -374,17 +349,6 @@
 
                             html += '<span class="">' + moment(row.email_create_date)
                                 .format("DD-MMM-YYYY") + '</span>';
-
-                            return html;
-                        }
-
-                    },
-
-                    {
-                        data: 'name_email_created_by',
-                        render: function(data, type, row) {
-                            var html = '';
-                            html += row.name_email_created_by;
 
                             return html;
                         }

@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers\Kra;
 
-use App\Http\Controllers\Controller;
+use App\Models\departments;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
 class KraController extends Controller
 {
@@ -14,7 +15,8 @@ class KraController extends Controller
      */
     public function index()
     {
-        $domains = [];
+        $domains = departments::orderBy('id', 'DESC')->get();
+        ;
         $emps = [];
         // Fetch all KPIs from the database
         return view('kra.index', compact('domains', 'emps'));
