@@ -44,6 +44,8 @@ use App\Http\Controllers\role\AssingPermissionController;
 use App\Http\Controllers\Weekend\WeekendController;
 use App\Http\Controllers\Reports\ReportController;
 use App\Http\Controllers\Helpdesk\HelpController;
+use App\Http\Controllers\Kpi\KpiPeriodController;
+use App\Http\Controllers\Kra\KraController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
@@ -393,7 +395,14 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/email-assign-post', [EmailAssignController::class, 'store'])->name('emailAssign.store');
     Route::post('/email-assign-status-change', [EmailAssignController::class, 'statusChange'])->name('emailAssign.statusChange');
 
+    // kpi period part
+    Route::get('/kpi-period-list', [KpiPeriodController::class, 'index'])->name('kpi.index');
+    Route::get('/get-kpiPeriod-data', [KpiPeriodController::class, 'getDate'])->name('get-kpiPeriod-data');
+    Route::post('/store-kpi-period', [KpiPeriodController::class, 'store'])->name('store.kpiPeriod');
+    Route::post('/update-kpi-period-status', [KpiPeriodController::class, 'updateKPIPeriodStatus'])->name('kpi.update-kpi-period-status');
 
+    // kra part
+    Route::get('/kra-list', [KraController::class, 'index'])->name('kra.index');
 });
 Route::middleware('auth')->group(function () {
     Route::get('logout1', [AuthController::class, 'logout'])->name('logout1');
