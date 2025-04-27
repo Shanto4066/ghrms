@@ -218,7 +218,7 @@
                 return false;
             }
             if (dept_name == '') {
-                message('Domain Name Field is Empty!', '#FF0000', 'white', 'error', 'Error');
+                message('Department Name Field is Empty!', '#FF0000', 'white', 'error', 'Error');
                 document.getElementById("dept_name").focus();
                 return false;
             }
