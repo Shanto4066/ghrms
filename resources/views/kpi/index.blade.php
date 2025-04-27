@@ -226,63 +226,6 @@
             serverSide: false,
             initComplete: function(settings, json) {
                 $.switcher();
-
-                const element1 = document.querySelectorAll('#isactive');
-                if (element1.length !== 0) {
-                    for (var i = 0; i < element1.length; i++) {
-                        element1[i].addEventListener('change', function() {
-                            if ($(this).prop("checked") == true) {
-
-                                $.ajax({
-                                    beforeSend: function() {
-                                        $("#llogo").addClass("spinner");
-                                    },
-                                    error: function() {
-                                        $("#llogo").removeClass("spinner");
-                                    },
-                                    complete: function() {
-                                        $("#llogo").removeClass("spinner");
-                                    },
-                                    type: "GET",
-                                    url: "{{ route('kpi.update-kpi-period-status') }}", // Route
-                                    data: {
-                                        'rowId': ListRowID,
-                                        'Status_value': 1
-                                    },
-                                    success: function(res) {
-                                        message(res.mes, '#29912b', 'white', 'error',
-                                            'Success');
-                                    }
-                                })
-
-                            } else {
-
-                                $.ajax({
-                                    beforeSend: function() {
-                                        $("#llogo").addClass("spinner");
-                                    },
-                                    error: function() {
-                                        $("#llogo").removeClass("spinner");
-                                    },
-                                    complete: function() {
-                                        $("#llogo").removeClass("spinner");
-                                    },
-                                    type: "GET",
-                                    url: "{{ route('update-leave-period-status') }}", // Route
-                                    data: {
-                                        'rowId': ListRowID,
-                                        'Status_value': 0
-                                    },
-                                    success: function(res) {
-                                        message(res.mes, '#29912b', 'white', 'error',
-                                            'Success');
-                                    }
-                                })
-                            }
-                        });
-                    }
-                }
-
             },
             ajax: "{{ route('get-kpiPeriod-data') }}",
             columns: [{

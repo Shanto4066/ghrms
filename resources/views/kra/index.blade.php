@@ -42,7 +42,7 @@
 
     <!-- BEGIN: New Order Modal -->
     <form id="myform">
-        <div id="domain_modal" class="modal zoomer" data-bs-backdrop="static" data-keyboard="false" tabindex="-1"
+        <div id="kra_modal" class="modal zoomer" data-bs-backdrop="static" data-keyboard="false" tabindex="-1"
             aria-hidden="true">
             <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content">
@@ -81,7 +81,7 @@
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
                                                         <input type="text" form="myform" form="myform"
-                                                            class="form-control" name="email" id="email"
+                                                            class="form-control" name="kra_name" id="kra_name"
                                                             placeholder="Email">
                                                         <label for="eamil">KRA Name</label>
                                                     </div>
@@ -93,35 +93,31 @@
                                             <div class="col-md-6 col-sm-6 col-lg-6">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <select class="form-control domain select2" name="doamin"
-                                                            form="myform" id="domain">
+                                                        <select class="form-control domain select2" name="department_id"
+                                                            form="myform" id="dept_name">
                                                             <option value="" selected>Select One</option>
                                                             @foreach ($domains as $domain)
                                                                 <option value="{{ $domain->id }}">
                                                                     {{ $domain->depart_name }}</option>
                                                             @endforeach
                                                         </select>
-                                                        <label for="domain">KRA</label>
+                                                        <label for="department">Department</label>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <input type="hidden" class="type_value" form="myform" name="type"
-                                                id="type" value="1">
-                                            <input type="hidden" class="email_id" form="myform" name="email_id"
-                                                id="email_id" value="0">
+                                            {{-- <input type="hidden" class="type_value" form="myform" name="type"
+                                                id="type" value="1"> --}}
+                                            <input type="hidden" class="kra_id" form="myform" name="kra_id"
+                                                id="kra_id" value="0">
 
-
-
-
-
-                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                            <div class=" col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
                                                         <select class="form-control status select2" name="status"
                                                             form="myform" id="status">
 
                                                             <option value="1" selected>Active</option>
-                                                            <option value="2">Deactive</option>
+                                                            <option value="0">Deactive</option>
                                                         </select>
                                                         <label for="Status">Status</label>
                                                     </div>
@@ -161,14 +157,7 @@
     <div class="box p-5">
         <table class="table table-hover table-striped" id="EntryTable" width="100%">
             <thead>
-                <tr class="intro-y-">
-                    <th>SL#</th>
-                    <th>KAR</th>
-                    <th>Department </th>
-                    <th>Created By</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                </tr>
+
             </thead>
             <tbody>
 
@@ -186,60 +175,44 @@
         $(document).ready(function() {
             $('.select2').select2();
             $("#status").select2({
-                dropdownParent: $("#domain_modal")
+                dropdownParent: $("#kra_modal")
             });
-            $("#domain").select2({
-                dropdownParent: $("#domain_modal")
+            $("#dept_name").select2({
+                dropdownParent: $("#kra_modal")
             });
-            $("#email_created_by").select2({
-                dropdownParent: $("#domain_modal")
-            });
-        });
 
-
-
-        $('#email_create_date').daterangepicker({
-            autoApply: true,
-            singleDatePicker: true,
-            showDropdowns: true,
-            autoUpdateInput: false,
-
-        });
-
-
-        $('input[name="email_create_date"]').on('apply.daterangepicker', function(ev, picker) {
-            $(this).val(picker.startDate.format('DD-MMM-Y'));
         });
 
 
 
         //Call New Form
         function new_button() {
-            $('#domain_modal').modal('show');
+            $('#kra_modal').modal('show');
         }
 
         function modalClose() {
             $('#status option:first').prop('selected', true).trigger("change"); // reset dropdown value
-            $('#domain option:first').prop('selected', true).trigger("change"); // reset dropdown value
-            $('#email_created_by option:first').prop('selected', true).trigger("change"); // reset dropdown value
+            $('#dept_name option:first').prop('selected', true).trigger("change"); // reset dropdown value
+
         }
 
         function FromsCheck() {
 
 
-            var email = $("#email").val();
-            var domain = $("#domain").val();
+            var kra_name = $("#kra_name").val();
+            var dept_name = $("#dept_name").val();
 
             var status = $("#status").val();
-            if (email == '') {
-                message('Email Name Field is Empty!', '#FF0000', 'white', 'error', 'Error');
-                document.getElementById("email").focus();
+
+
+            if (kra_name == '') {
+                message('KRA Name Field is Empty!', '#FF0000', 'white', 'error', 'Error');
+                document.getElementById("dept_name").focus();
                 return false;
             }
-
-            if (domain == '') {
+            if (dept_name == '') {
                 message('Domain Name Field is Empty!', '#FF0000', 'white', 'error', 'Error');
-                document.getElementById("domain").focus();
+                document.getElementById("dept_name").focus();
                 return false;
             }
 
@@ -261,7 +234,7 @@
             var allInputs = $("#myform").serialize();
             var formData = new FormData(myform);
 
-            formData.append('email_create_date', moment($('#email_create_date').val()).format("YYYY-MM-DD"));
+            // formData.append('email_create_date', moment($('#email_create_date').val()).format("YYYY-MM-DD"));
 
 
             if (firstValue == allInputs) {
@@ -278,7 +251,7 @@
                         $('#spinShowHide').hide();
                     },
                     type: 'POST',
-                    url: "{{ route('d-email.store') }}", // Route
+                    url: "{{ route('kra.store') }}", // Route
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
@@ -296,7 +269,7 @@
                             $('#status option:first').prop('selected', true).trigger(
                                 "change"); // reset dropdown value
 
-                            $('#domain_modal').modal('hide');
+                            $('#kra_modal').modal('hide');
 
                             document.getElementById('myform').reset();
                             // $('.select2').val(null).trigger('change');
@@ -314,150 +287,110 @@
 
         }
 
-        $(document).ready(function() {
 
-            aTable = $('#EntryTable').DataTable({
-                responsive: true,
-                processing: false,
-                serverSide: false,
+        //DataTable
+        aTable = $('#EntryTable').DataTable({
+            processing: false,
+            serverSide: false,
+            initComplete: function(settings, json) {
+                $.switcher();
 
-                ajax: "{{ route('email.get-emails') }}",
-                columnDefs: [{
-                    "defaultContent": "-",
-                    "targets": "_all",
-                }],
-                columns: [{
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex'
-                    },
-                    {
-                        data: 'email',
-                        render: function(data, type, row) {
-                            var html = '';
-                            html += row.email;
-                            // html += '<br>';
-                            // html += '<span class="w3-text-blue">' + row.domain_name + '</span>';
+                const element1 = document.querySelectorAll('#isactive');
+                if (element1.length !== 0) {
+                    for (var i = 0; i < element1.length; i++) {
+                        element1[i].addEventListener('change', function() {
 
-                            return html;
-                        }
+                        });
+                    }
+                }
 
-                    },
-                    {
-                        data: 'email_create_date',
-                        render: function(data, type, row) {
-                            var html = '';
-
-                            html += '<span class="">' + moment(row.email_create_date)
-                                .format("DD-MMM-YYYY") + '</span>';
-
-                            return html;
-                        }
-
-                    },
-                    {
-                        data: 'createdBy',
-                        data: 'createdBy',
-                        render: function(data, type, row) {
-
-                            var html = '';
-                            html += row.createdBy;
-                            html += '<br> <br>';
-                            html += "<span class='w3-text-blue'>";
-                            html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
-                            html += "</span>";
-                            return html;
-                        }
-
-                    },
-
-                    {
-                        data: 'status',
-                        render: function(data, row) {
-                            if (data == 'Deactive') {
-                                var html = '';
-                                html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-deep-orange text-white cursor-pointer fw-medium">';
-                                html += ' Deactive </span>';
-
-                                return html;
-
-                            } else if (data == 'Active') {
-                                var html = '';
-                                html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
-                                html += 'Active </span>';
-
-                                return html;
-                            }
-
-                            return data;
-                        }
-                    },
-
-
-
-                    {
-                        render: function(data, type, row) {
-
+            },
+            ajax: "{{ route('kra.get-kra-data') }}",
+            columns: [{
+                    title: 'SL#',
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex'
+                },
+                {
+                    title: 'KRA Name',
+                    render: function(data, type, row) {
+                        return row.kra_name;
+                    }
+                },
+                {
+                    title: 'Department Name',
+                    render: function(data, type, row) {
+                        return row.depart_name;
+                    }
+                },
+                {
+                    title: "status",
+                    render: function(data, type, row) {
+                        if (row.status == 1) {
                             var idd = "'" + row.id + "'";
-                            var domain = "'" + row.doamin + "'";
-                            var email = "'" + row.username + "'";
-                            var status = "'" + row.status + "'";
-
-                            var created_at = "'" + row.created_at + "'";
-                            var email_create_date = "'" + row.email_create_date + "'";
-                            var email_created_by = "'" + row.email_created_by + "'";
-
-                            var html = '';
-                            html += '<div class="row align-items-center">';
-
-                            if ((row.status == 'Active') || (row.status == 'Deactive')) {
-                                html +=
-                                    '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
-                                    idd + ',' + domain + ',' + email + ',' + status +
-                                    ',' + created_at + ',' + email_create_date + ',' +
-                                    email_created_by +
-                                    ');">';
-                                html += '<i class="fa fa-edit"></i> </button>';
-
-                            }
-
-                            html += '</div>';
+                            var html = '<input type="checkbox" id="isactive"  onchange="aChange(' + idd +
+                                ',' + row.status + ')" checked/>';
                             return html;
-
-
-
+                        } else {
+                            var idd = "'" + row.id + "'";
+                            var html = '<input type="checkbox" id="isactive"  onchange="aChange(' + idd +
+                                ',' + row.status + ')"/>';
+                            return html;
                         }
-                    },
+                        return data;
+                    }
+                },
+                {
+                    title: 'Created By',
+                    render: function(data, type, row) {
+                        return row.createdBy;
+                    }
+                },
+                {
+                    title: 'Created At',
+                    render: function(data, type, row) {
+                        return moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+                    }
+                },
+                {
+                    title: 'Actions',
+                    render: function(data, type, row) {
+                        var idd = "'" + row.id + "'";
+                        var kra_name = "'" + row.kra_name + "'";
+                        var department_id = "'" + row.department_id + "'";
 
-                ],
-            });
+                        var html = '';
+                        html += '<div class="row justify-content-center align-items-center">';
+                        html +=
+                            '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit(' +
+                            idd + ',' + kra_name + ',' + department_id + ',' + row.status + ');">';
+                        html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
+                        html +=
+                            '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
+                            idd + ');">';
+                        html += '<i class="ri-arrow-up-line"></i> | DEL</button>';
+                        html += '</div>';
+                        return html;
+                    }
+                },
+            ]
         });
 
-        function edit(idd, domain, email, status, created_at, email_create_date, email_created_by) {
+        function edit(idd, kra_name, department_id, status) {
 
-
-
-            $('#domain_modal').modal('show');
-            // from_date
-
-
-
-            $('#email').val(email);
-            $('#email_id').val(idd);
-            $('#email_create_date').val(moment(email_create_date).format("DD-MMM-YYYY"));
-
+            $('#kra_name').val(kra_name);
+            $('#kra_id').val(idd);
             $('.status').val(status).change();
-            $('#domain').val(domain).change();
-            $('.email_created_by').val(email_created_by).change();
+            $('#dept_name').val(department_id).change();
+            $('#kra_modal').modal('show');
 
 
         }
 
         function cancel(del_id) {
-            var numItems = $('#domain_modal .ui-switcher').length;
+            var numItems = $('#kra_modal .ui-switcher').length;
             if (numItems > 1) {
-                $('#domain_modal .ui-switcher').last().remove();
+                $('#kra_modal .ui-switcher').last().remove();
             }
 
             $.ajax({
@@ -496,83 +429,48 @@
             });
         }
 
-        $(function() {
-            $("#application_leave_log_modal").on("hidden.bs.modal", function(e) {
-                $("#timeline-item").html("");
+        // Get Row ID for Edit
+        function aChange(rowID, status) {
+            ListRowID = rowID;
+            Status_value = status;
+            $.ajax({
+                beforeSend: function() {
+                    $("#llogo").addClass("spinner");
+                    $("#loading-overlay").show();
+                },
+                error: function(res) {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                    var errorMessage = res.status + ': ' + res.statusText
+                    message(errorMessage, '#FF0000', 'white', 'error', 'Error');
+                },
+                complete: function() {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                },
+                type: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: "{{ route('krastatusupdate') }}", // Route
+                data: {
+                    'rowId': ListRowID,
+                    'status': Status_value
+                },
+                success: function(res) {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                    if (res.types == 'e') {
+                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+                    } else {
+                        message(res.messege, '#29912b', 'white', 'error', 'Success');
+
+                        $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
+                            $.switcher();
+                        });
+                    }
+                }
             });
-        });
-
-        function application_leave_log_model(idd, full_name, emp_desig, emp_dept, leave_date, for_date, created_at) {
-
-            $('#application_leave_log_modal').modal('show');
-
-            $(".full_name").html(full_name);
-            $(".emp_desig").html(emp_desig);
-            $(".emp_dept").html(emp_dept);
-            //done
-            var day_name = moment(for_date).format('ddd');
-
-            $(".last_leave_total_days").html(for_date);
-            $(".dayname").html(day_name);
-            $(".leave_available_balance").html(leave_date);
-            $(".new_appication_created_date").html(created_at);
-
-            if (idd) {
-
-                var url = window.location.origin + `/get-data-inleiu-/${idd}/leave`;
-                $.getJSON(url, function(data) {
-                    data.forEach(element => {
-                        var elements = "";
-
-                        if (element.status == 1) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-theme-12 text-white cursor-pointer fw-medium'>";
-                            elements += "Applied";
-                        }
-                        if (element.status == 2) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs w3-purple text-white cursor-pointer fw-medium'>";
-                            elements += "Request For Revised";
-                        }
-                        if (element.status == 3) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-theme-12 text-white cursor-pointer fw-medium'>";
-                            elements += "Recommended";
-                        }
-                        if (element.status == 4) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium'>";
-                            elements += "Approved";
-                        }
-                        if (element.status == 5) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium'>";
-                            elements += "Rejected";
-                        }
-                        if (element.status == 6) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium'>";
-                            elements += "Cancel";
-                        }
-                        if (element.status == 7) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium'>";
-                            elements += "Acknowledged";
-                        }
-                        if (element.status == 8) {
-                            var elements =
-                                "<span class='mb-1 py-1 px-2 rounded-pill fs-xs w3-teal text-white cursor-pointer fw-medium'>";
-                            elements += "Revised";
-                        }
-                        elements += "</span>";
-                        var action_date = moment(element.created_at).format("DD-MMM-YYYY h:mm:ss")
-                        $('#timeline-item').append(`<div class="timeline-item">${elements}<h3 class="mt-1">By ${element.full_name}</h3>
-                <p class="mt-1">${action_date} </p> <p class="mt-1"><b>Note:</b> ${element.note}</p></div>`);
-                    });
-                });
-            }
-
-
         }
     </script>
 @endsection

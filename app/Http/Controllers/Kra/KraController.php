@@ -2,87 +2,92 @@
 
 namespace App\Http\Controllers\Kra;
 
+use Exception;
+use App\Models\Kpi\Kra;
 use App\Models\departments;
 use Illuminate\Http\Request;
+use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 
 class KraController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+
     public function index()
     {
         $domains = departments::orderBy('id', 'DESC')->get();
-        ;
-        $emps = [];
+
         // Fetch all KPIs from the database
-        return view('kra.index', compact('domains', 'emps'));
+        return view('kra.index', compact('domains'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    public function getDate(Request $request)
+    {
+        // dd($request->all());
+        $data = DB::table('kras as k')
+            ->join('departments as d', 'k.department_id', '=', 'd.id')
+            ->join('users as u', 'k.created_by', '=', 'u.id')
+            ->select('k.*', 'd.depart_name', 'u.name as createdBy')->orderby('k.id', 'desc');
+
+        return DataTables::of($data)->addIndexColumn()->make(true);
+    }
+
+
     public function create()
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
+
     public function store(Request $request)
     {
-        //
+        // dd($request->all());
+        try {
+            DB::beginTransaction();
+            if($request->kra_id == 0){
+                $kra = Kra::create($request->all());
+            }else{
+                $kra = Kra::find($request->kra_id);
+                $kra->update($request->all());
+            }
+            DB::commit();
+            return $request->kra_id == 0 ? response()->json(['messege' => 'KRA created successfully.', 'types' => 's']) : response()->json(['messege' => 'KRA updated successfully.', 'types' => 's']);
+        } catch (Exception $e) {
+            DB::rollback();
+            return response()->json(['messege' => $e->getMessage(), 'types' => 'e']);
+        }
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
+
+    public function krastatusupdate(Request $request)
     {
-        //
+        // dd($request->all());
+        try {
+            DB::beginTransaction();
+            $kra = Kra::find($request->rowId);
+            $kra->status = $request->status == 1 ? 0 : 1;
+            $kra->save();
+            DB::commit();
+            return response()->json(['messege' => 'KRA status updated successfully.', 'types' => 's']);
+        } catch (Exception $e) {
+            DB::rollback();
+            return response()->json(['messege' => $e->getMessage(), 'types' => 'e']);
+        }
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
     public function edit($id)
     {
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
     public function update(Request $request, $id)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
     public function destroy($id)
     {
         //
