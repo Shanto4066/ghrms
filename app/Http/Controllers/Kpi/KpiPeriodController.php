@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 
-class KpiController extends Controller
+class KpiPeriodController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -53,7 +53,7 @@ class KpiController extends Controller
     public function store(Request $request)
     {
         $rowId = $request->id;
-
+        dd('store test');
     }
 
     public function updateKPIPeriodStatus(Request $request)
