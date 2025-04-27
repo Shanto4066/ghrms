@@ -438,7 +438,7 @@ class SideMenu
 
                     'domain_create' => [
                         'icon' => 'airplay',
-                        'route_name' => 'domain.dashboard',
+                        'route_name' => 'kra.index',
                         'params' => [
                             'layout' => 'side-menu',
                         ],

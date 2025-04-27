@@ -45,6 +45,7 @@ use App\Http\Controllers\Weekend\WeekendController;
 use App\Http\Controllers\Reports\ReportController;
 use App\Http\Controllers\Helpdesk\HelpController;
 use App\Http\Controllers\Kpi\KpiPeriodController;
+use App\Http\Controllers\Kra\KraController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;

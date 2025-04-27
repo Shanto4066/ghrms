@@ -290,12 +290,16 @@
                     name: 'DT_RowIndex'
                 },
                 {
-                    data: 'from_date',
-                    name: 'from_date'
+                    // data: 'from_date',
+                    // name: 'from_date'
+                    render: function(data, type, row) {
+                        return moment(row.from_date).format("DD-MMM-YYYY");
+                    }
                 },
                 {
-                    data: 'to_date',
-                    name: 'to_date'
+                    render: function(data, type, row) {
+                        return moment(row.to_date).format("DD-MMM-YYYY");
+                    }
                 },
                 {
                     data: "status",
