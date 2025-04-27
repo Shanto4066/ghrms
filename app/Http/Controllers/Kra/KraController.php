@@ -16,10 +16,23 @@ class KraController extends Controller
     public function index()
     {
         $domains = departments::orderBy('id', 'DESC')->get();
-        ;
-        $emps = [];
+
         // Fetch all KPIs from the database
-        return view('kra.index', compact('domains', 'emps'));
+        return view('kra.index', compact('domains'));
+    }
+
+    public function getDate(Request $request)
+    {
+        $data = DB::table('emails')
+            ->join('domains', 'emails.doamin', '=', 'domains.id')
+            ->join('users', 'emails.created_by', '=', 'users.id')
+            ->select('emails.*', 'emails.id as idd', 'domains.domain_name as domain_name','users.name as createdBy')->orderby('emails.id', 'desc');
+
+        return DataTables::of($data)->addIndexColumn()
+        ->addColumn('name_email_created_by', function ($data) {
+            return getUserName($data->email_created_by);
+        })
+        ->make(true);
     }
 
     /**
@@ -40,7 +53,7 @@ class KraController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        dd($request->all());
     }
 
     /**

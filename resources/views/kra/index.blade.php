@@ -42,7 +42,7 @@
 
     <!-- BEGIN: New Order Modal -->
     <form id="myform">
-        <div id="domain_modal" class="modal zoomer" data-bs-backdrop="static" data-keyboard="false" tabindex="-1"
+        <div id="kra_modal" class="modal zoomer" data-bs-backdrop="static" data-keyboard="false" tabindex="-1"
             aria-hidden="true">
             <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content">
@@ -81,7 +81,7 @@
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
                                                         <input type="text" form="myform" form="myform"
-                                                            class="form-control" name="email" id="email"
+                                                            class="form-control" name="kra_name" id="kra_name"
                                                             placeholder="Email">
                                                         <label for="eamil">KRA Name</label>
                                                     </div>
@@ -93,28 +93,24 @@
                                             <div class="col-md-6 col-sm-6 col-lg-6">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <select class="form-control domain select2" name="doamin"
-                                                            form="myform" id="domain">
+                                                        <select class="form-control domain select2" name="dept_name"
+                                                            form="myform" id="dept_name">
                                                             <option value="" selected>Select One</option>
                                                             @foreach ($domains as $domain)
                                                                 <option value="{{ $domain->id }}">
                                                                     {{ $domain->depart_name }}</option>
                                                             @endforeach
                                                         </select>
-                                                        <label for="domain">KRA</label>
+                                                        <label for="department">Department</label>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <input type="hidden" class="type_value" form="myform" name="type"
-                                                id="type" value="1">
-                                            <input type="hidden" class="email_id" form="myform" name="email_id"
-                                                id="email_id" value="0">
+                                            {{-- <input type="hidden" class="type_value" form="myform" name="type"
+                                                id="type" value="1"> --}}
+                                            <input type="hidden" class="kra_id" form="myform" name="kra_id"
+                                                id="kra_id" value="0">
 
-
-
-
-
-                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                            <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
                                                         <select class="form-control status select2" name="status"
@@ -163,7 +159,7 @@
             <thead>
                 <tr class="intro-y-">
                     <th>SL#</th>
-                    <th>KAR</th>
+                    <th>KRA</th>
                     <th>Department </th>
                     <th>Created By</th>
                     <th>Status</th>
@@ -186,60 +182,44 @@
         $(document).ready(function() {
             $('.select2').select2();
             $("#status").select2({
-                dropdownParent: $("#domain_modal")
+                dropdownParent: $("#kra_modal")
             });
-            $("#domain").select2({
-                dropdownParent: $("#domain_modal")
+            $("#dept_name").select2({
+                dropdownParent: $("#kra_modal")
             });
-            $("#email_created_by").select2({
-                dropdownParent: $("#domain_modal")
-            });
-        });
 
-
-
-        $('#email_create_date').daterangepicker({
-            autoApply: true,
-            singleDatePicker: true,
-            showDropdowns: true,
-            autoUpdateInput: false,
-
-        });
-
-
-        $('input[name="email_create_date"]').on('apply.daterangepicker', function(ev, picker) {
-            $(this).val(picker.startDate.format('DD-MMM-Y'));
         });
 
 
 
         //Call New Form
         function new_button() {
-            $('#domain_modal').modal('show');
+            $('#kra_modal').modal('show');
         }
 
         function modalClose() {
             $('#status option:first').prop('selected', true).trigger("change"); // reset dropdown value
-            $('#domain option:first').prop('selected', true).trigger("change"); // reset dropdown value
-            $('#email_created_by option:first').prop('selected', true).trigger("change"); // reset dropdown value
+            $('#dept_name option:first').prop('selected', true).trigger("change"); // reset dropdown value
+
         }
 
         function FromsCheck() {
 
 
-            var email = $("#email").val();
-            var domain = $("#domain").val();
+            var kra_name = $("#kra_name").val();
+            var dept_name = $("#dept_name").val();
 
             var status = $("#status").val();
-            if (email == '') {
-                message('Email Name Field is Empty!', '#FF0000', 'white', 'error', 'Error');
-                document.getElementById("email").focus();
+
+
+            if (kra_name == '') {
+                message('KRA Name Field is Empty!', '#FF0000', 'white', 'error', 'Error');
+                document.getElementById("dept_name").focus();
                 return false;
             }
-
-            if (domain == '') {
+            if (dept_name == '') {
                 message('Domain Name Field is Empty!', '#FF0000', 'white', 'error', 'Error');
-                document.getElementById("domain").focus();
+                document.getElementById("dept_name").focus();
                 return false;
             }
 
@@ -261,7 +241,7 @@
             var allInputs = $("#myform").serialize();
             var formData = new FormData(myform);
 
-            formData.append('email_create_date', moment($('#email_create_date').val()).format("YYYY-MM-DD"));
+            // formData.append('email_create_date', moment($('#email_create_date').val()).format("YYYY-MM-DD"));
 
 
             if (firstValue == allInputs) {
@@ -278,7 +258,7 @@
                         $('#spinShowHide').hide();
                     },
                     type: 'POST',
-                    url: "{{ route('d-email.store') }}", // Route
+                    url: "{{ route('kra.store') }}", // Route
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
@@ -296,7 +276,7 @@
                             $('#status option:first').prop('selected', true).trigger(
                                 "change"); // reset dropdown value
 
-                            $('#domain_modal').modal('hide');
+                            $('#kra_modal').modal('hide');
 
                             document.getElementById('myform').reset();
                             // $('.select2').val(null).trigger('change');
@@ -321,7 +301,7 @@
                 processing: false,
                 serverSide: false,
 
-                ajax: "{{ route('email.get-emails') }}",
+                ajax: "{{ route('kra.get-kra-data') }}",
                 columnDefs: [{
                     "defaultContent": "-",
                     "targets": "_all",
@@ -438,26 +418,25 @@
 
 
 
-            $('#domain_modal').modal('show');
+            $('#kra_modal').modal('show');
             // from_date
 
 
 
-            $('#email').val(email);
-            $('#email_id').val(idd);
-            $('#email_create_date').val(moment(email_create_date).format("DD-MMM-YYYY"));
+            $('#kra_name').val(email);
+            $('#kra_id').val(idd);
+
 
             $('.status').val(status).change();
-            $('#domain').val(domain).change();
-            $('.email_created_by').val(email_created_by).change();
+            $('#dept_name').val(domain).change();
 
 
         }
 
         function cancel(del_id) {
-            var numItems = $('#domain_modal .ui-switcher').length;
+            var numItems = $('#kra_modal .ui-switcher').length;
             if (numItems > 1) {
-                $('#domain_modal .ui-switcher').last().remove();
+                $('#kra_modal .ui-switcher').last().remove();
             }
 
             $.ajax({

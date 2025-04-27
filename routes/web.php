@@ -403,6 +403,9 @@ Route::group(['middleware' => ['auth','web']], function () {
 
     // kra part
     Route::get('/kra-list', [KraController::class, 'index'])->name('kra.index');
+    Route::post('/kra-store-post', [KraController::class, 'store'])->name('kra.store');
+    Route::get('/get-kra-data', [EmailAssignController::class, 'getDate'])->name('kra.get-kra-data');
+
 });
 Route::middleware('auth')->group(function () {
     Route::get('logout1', [AuthController::class, 'logout'])->name('logout1');
