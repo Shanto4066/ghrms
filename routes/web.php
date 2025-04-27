@@ -44,6 +44,7 @@ use App\Http\Controllers\role\AssingPermissionController;
 use App\Http\Controllers\Weekend\WeekendController;
 use App\Http\Controllers\Reports\ReportController;
 use App\Http\Controllers\Helpdesk\HelpController;
+use App\Http\Controllers\Kpi\KpiController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
@@ -393,6 +394,9 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/email-assign-post', [EmailAssignController::class, 'store'])->name('emailAssign.store');
     Route::post('/email-assign-status-change', [EmailAssignController::class, 'statusChange'])->name('emailAssign.statusChange');
 
+    // kpi part
+    Route::get('/kpi-list', [KpiController::class, 'index'])->name('kpi.index');
+    Route::get('/get-kpiPeriod-data', [KpiController::class, 'getDate'])->name('get-kpiPeriod-data');
 
 });
 Route::middleware('auth')->group(function () {

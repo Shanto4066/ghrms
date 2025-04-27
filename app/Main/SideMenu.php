@@ -194,6 +194,25 @@ class SideMenu
                         ],
                     ],
 
+                    'KPI Period' => [
+                        'icon' => '',
+                        'title' => 'KPI Period',
+                        'sub_menu' => [
+                            'grade' => [
+                                'icon' => 'airplay',
+                                'route_name' => 'kpi.index',
+                                'params' => [
+                                    'layout' => 'side-menu',
+                                ],
+                                'title' => 'Period',
+                            ],
+
+
+
+
+                        ],
+                    ],
+
                     'Help-desk' => [
                         'icon' => 'ri-key-2-line',
                         'route_name' => 'help.index',
@@ -408,6 +427,38 @@ class SideMenu
                             'layout' => 'side-menu',
                         ],
                         'title' => 'Employee Email',
+                    ],
+                ],
+            ],
+
+            'KPI' => [
+                'icon' => 'server',
+                'title' => 'KPI',
+                'sub_menu' => [
+
+                    'domain_create' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'domain.dashboard',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'KRA',
+                    ],
+                    'email_create' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'email.dashboard',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'KPI',
+                    ],
+                    'Assign_email' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'emailAssign.dashboard',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'Assign KPI',
                     ],
                 ],
             ],
