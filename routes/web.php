@@ -397,6 +397,8 @@ Route::group(['middleware' => ['auth','web']], function () {
     // kpi part
     Route::get('/kpi-list', [KpiController::class, 'index'])->name('kpi.index');
     Route::get('/get-kpiPeriod-data', [KpiController::class, 'getDate'])->name('get-kpiPeriod-data');
+    Route::post('/store-kpi-period', [KpiController::class, 'store'])->name('store.kpiPeriod');
+    Route::get('/update-kpi-period-status', [KpiController::class, 'updateKPIPeriodStatus'])->name('kpi.update-kpi-period-status');
 
 });
 Route::middleware('auth')->group(function () {

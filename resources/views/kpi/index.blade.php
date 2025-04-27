@@ -194,7 +194,7 @@
                         $('#spinShowHide').hide();
                     },
                     type: 'POST',
-                    url: "{{ route('store.leavePeriod') }}", // Route
+                    url: "{{ route('store.kpiPeriod') }}", // Route
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
@@ -244,7 +244,7 @@
                                         $("#llogo").removeClass("spinner");
                                     },
                                     type: "GET",
-                                    url: "{{ route('update-leave-period-status') }}", // Route
+                                    url: "{{ route('kpi.update-kpi-period-status') }}", // Route
                                     data: {
                                         'rowId': ListRowID,
                                         'Status_value': 1

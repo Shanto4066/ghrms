@@ -52,7 +52,18 @@ class KpiController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $rowId = $request->id;
+
+    }
+
+    public function updateKPIPeriodStatus(Request $request)
+    {
+        $rowId = $request->input('rowId');
+        $Status_value = $request->input('Status_value');
+
+        dd($Status_value);
+
+        return response()->json(['mes' => 'Update Success.', 'types' => 's']);
     }
 
     /**
