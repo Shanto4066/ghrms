@@ -446,7 +446,7 @@ class SideMenu
                     ],
                     'email_create' => [
                         'icon' => 'airplay',
-                        'route_name' => 'email.dashboard',
+                        'route_name' => 'mkpi.index',
                         'params' => [
                             'layout' => 'side-menu',
                         ],

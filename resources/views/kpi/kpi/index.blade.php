@@ -1,0 +1,184 @@
+@extends('../layout/' . $layout)
+
+@section('subhead')
+    <title>KPI</title>
+@endsection
+
+
+@section('subcontent')
+    <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
+        <h2 class="fs-lg fw-medium me-auto">KPIs</h2>
+        <div class="w-sm-auto d-flex mb-3">
+            <button href="javascript:;" onclick="new_button()" class="btn-hover-sm color-5 hvr-grow"><i data-feather="plus"
+                    class="w-6 h-6"></i> New</button>
+        </div>
+    </div>
+
+    <div class="box p-5">
+
+        <table class="table table-hover table-striped" id="EntryTable" width="100%">
+            <thead>
+                <tr class="intro-y">
+                    <th>SL#</th>
+                    <th>KPI</th>
+                    <th>KRA & Period</th>
+                    <th>Employee</th>
+                    <th>Target & Frequency</th>
+                    <th>Line Manager</th>
+                    <th>Actions</th>
+                    {{-- <th>Status</th>
+                    <th>Actions</th> --}}
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
+    </div>
+@endsection
+
+@section('script')
+    <script type="text/javascript">
+        //Call New Form
+        function new_button() {
+            return window.location.href = "{{ route('mkpi.create') }}";
+        }
+
+        //DataTable
+        aTable = $('#EntryTable').DataTable({
+            processing: false,
+            serverSide: false,
+            ordering: false,
+            paging: true,
+            pageLength: 5,
+            lengthMenu: [
+                [5, 10, 50, 100, -1],
+                [5, 10, 50, 100, "All"]
+            ],
+            bDestroy: true,
+            language: {
+                search: '',
+                searchPlaceholder: "Search by anything",
+                zeroRecords: 'No records found',
+                emptyTable: 'No data available in table',
+            },
+            ajax: "{{ route('mkpi.get-kpi-data') }}",
+            columns: [{
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex'
+                },
+                {
+                    render: function(data, type, row) {
+                        var kpi = row.name;
+                        return kpi;
+                    }
+                },
+                {
+                    render: function(data, type, row) {
+
+                        var sd = moment(row.kpi_period.start_date).format('DD MMM YYYY');
+                        var ed = moment(row.kpi_period.end_date).format('DD MMM YYYY');
+
+                        var kra = '<div class="text-xs">' + row.kra.kra_name + '</div>';
+                        var period = '<div class="text-xs text-primary">' + sd + ' - ' + ed + '</div>';
+                        return kra + period;
+                    }
+                },
+                {
+                    render: function(data, type, row) {
+
+                        var fullname = row.emp.full_name;
+                        var department = row.emp.depart_name;
+
+                        var fullname = '<div class="text-xs">' + fullname + '</div>';
+                        var department = '<div class="text-xs text-primary">' + department + '</div>';
+                        return fullname + department;
+                    }
+                },
+                {
+                    render: function(data, type, row) {
+                        var target = row.target;
+                        var frequency = row.frequency;
+                        var weight = row.weight;
+                        var target =
+                            '<div class="text-xs"><i class="fa-brands fa-nfc-directional me-1"></i>' +
+                            target + '/' + weight + '</div>';
+                        var frequency = '<div class="text-xs text-primary">' + frequency + '</div>';
+                        return target + frequency;
+                    }
+                },
+                {
+                    render: function(data, type, row) {
+                        var lm_name = row.emp.lm_name;
+                        var lm_name = '<div class="text-xs"><i class="fa-solid fa-person-rifle me-1"></i>' +
+                            lm_name + '</div>';
+                        return lm_name;
+                    }
+                },
+                {
+                    render: function(data, type, row) {
+                        var idd = row.id;
+                        var html = '';
+                        html += '<div class="row align-items-center">';
+                        html +=
+                            '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' + idd + ');">';
+                        html += '<i class="fa fa-edit"></i> </button>';
+                        html +=
+                            '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 30px">';
+                        html += '<i class="fa fa-times"></i> </button>';
+                        html += '</div>';
+                        return html;
+                    }
+                }
+
+
+            ]
+        });
+
+        //Edit Model
+        function edit(idd) {
+            return window.location.href = "{{ route('mkpi.edit', ['id' => ':id']) }}".replace(':id', idd);
+        }
+
+
+
+        //Delete Row Data
+        function del(del_id) {
+
+            $.ajax({
+                beforeSend: function() {
+                    $("#llogo").addClass("spinner");
+                    $("#loading-overlay").show();
+                },
+                error: function(res) {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                    var errorMessage = res.status + ': ' + res.statusText
+                    message(errorMessage, '#FF0000', 'white', 'error', 'Error');
+                },
+                complete: function() {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                },
+                type: 'GET',
+                url: "{{ route('destroy-leave-period') }}", // Route
+                data: {
+                    'del_id': del_id
+                },
+                success: function(res) {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                    if (res.types == 'e') {
+                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+                    } else {
+                        message(res.messege, '#29912b', 'white', 'error', 'Success');
+
+                        $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
+                            $.switcher();
+                        });
+                    }
+                }
+            });
+        }
+    </script>
+@endsection
