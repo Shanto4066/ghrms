@@ -19,10 +19,14 @@ return new class extends Migration
             $table->unsignedBigInteger('kpi_period_id');
             $table->string('frequency');
             $table->string('frequency_value');
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
 
             $table->foreign('emp_id')->references('id')->on('emps');
             $table->foreign('kpi_period_id')->references('id')->on('kpi_periods');
+            $table->foreign('created_by')->references('id')->on('users');
+            $table->foreign('updated_by')->references('id')->on('users');
         });
     }
 

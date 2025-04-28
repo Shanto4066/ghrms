@@ -76,10 +76,10 @@
                 {
                     render: function(data, type, row) {
 
-                        var sd = moment(row.kpi_period.start_date).format('DD MMM YYYY');
-                        var ed = moment(row.kpi_period.end_date).format('DD MMM YYYY');
+                        var sd = moment(row.start_date).format('DD MMM YYYY');
+                        var ed = moment(row.end_date).format('DD MMM YYYY');
 
-                        var kra = '<div class="text-xs">' + row.kra.kra_name + '</div>';
+                        var kra = '<div class="text-xs">' + row.kra_name + '</div>';
                         var period = '<div class="text-xs text-primary">' + sd + ' - ' + ed + '</div>';
                         return kra + period;
                     }
@@ -87,8 +87,8 @@
                 {
                     render: function(data, type, row) {
 
-                        var fullname = row.emp.full_name;
-                        var department = row.emp.depart_name;
+                        var fullname = row.emp_name;
+                        var department = row.depart_name;
 
                         var fullname = '<div class="text-xs">' + fullname + '</div>';
                         var department = '<div class="text-xs text-primary">' + department + '</div>';
@@ -97,19 +97,38 @@
                 },
                 {
                     render: function(data, type, row) {
-                        var target = row.target;
+                        var target = Math.floor(row.target);
                         var frequency = row.frequency;
+                        var frequency_value = row.frequency_value;
                         var weight = row.weight;
                         var target =
                             '<div class="text-xs"><i class="fa-brands fa-nfc-directional me-1"></i>' +
                             target + '/' + weight + '</div>';
-                        var frequency = '<div class="text-xs text-primary">' + frequency + '</div>';
-                        return target + frequency;
+
+                        // Format frequency display based on frequency type
+                        var frequencyDisplay = frequency;
+                        if (frequency === 'Monthly' && frequency_value) {
+                            // Convert numeric month to month name
+                            var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                            var monthIndex = parseInt(frequency_value) - 1; // Convert to 0-based index
+                            if (monthIndex >= 0 && monthIndex < 12) {
+                                frequencyDisplay = frequency + ' (' + monthNames[monthIndex] + ')';
+                            }
+                        } else if (frequency === 'Weekly' && frequency_value) {
+                            frequencyDisplay = frequency + ' (Week-' + frequency_value + ')';
+                        } else if (frequency === 'Quarterly' && frequency_value) {
+                            frequencyDisplay = frequency + ' (Q' + frequency_value + ')';
+                        } else if (frequency === 'Yearly' && frequency_value) {
+                            frequencyDisplay = frequency + ' (' + frequency_value + ')';
+                        }
+
+                        var frequencyHtml = '<div class="text-xs text-primary">' + frequencyDisplay + '</div>';
+                        return target + frequencyHtml;
                     }
                 },
                 {
                     render: function(data, type, row) {
-                        var lm_name = row.emp.lm_name;
+                        var lm_name = row.lm_name;
                         var lm_name = '<div class="text-xs"><i class="fa-solid fa-person-rifle me-1"></i>' +
                             lm_name + '</div>';
                         return lm_name;
@@ -117,11 +136,12 @@
                 },
                 {
                     render: function(data, type, row) {
-                        var idd = row.id;
+                        var kpi_ds_id = row.kpi_ds_id;
+                        var kpi_ms_id = row.id;
                         var html = '';
                         html += '<div class="row align-items-center">';
                         html +=
-                            '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' + idd + ');">';
+                            '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' + kpi_ms_id + ',' + kpi_ds_id + ');">';
                         html += '<i class="fa fa-edit"></i> </button>';
                         html +=
                             '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 30px">';
@@ -136,8 +156,8 @@
         });
 
         //Edit Model
-        function edit(idd) {
-            return window.location.href = "{{ route('mkpi.edit', ['id' => ':id']) }}".replace(':id', idd);
+        function edit(kpi_ms_id, kpi_ds_id) {
+            return window.location.href = "{{ route('mkpi.edit', ['kpi_ms_id' => ':kpi_ms_id', 'kpi_ds_id' => ':kpi_ds_id']) }}".replace(':kpi_ms_id', kpi_ms_id).replace(':kpi_ds_id', kpi_ds_id);
         }
 
 

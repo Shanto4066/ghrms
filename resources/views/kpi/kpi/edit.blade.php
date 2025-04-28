@@ -23,63 +23,61 @@
                             <form id="myForm">
                                 @csrf
                                 <div class="row align-items-center">
-                                    <input type="hidden" id="rowId" name="rowId" value="{{ $kpi->id }}">
+                                    <input type="hidden" id="rowId" name="rowId" value="1">
+                                    <input type="hidden" id="rowId" name="kpi_ms_id" value="{{ $kpi_m->id }}">
+                                    <input type="hidden" id="rowId" name="kpi_ds_id" value="{{ $kpi_ds->id }}">
                                     <div class="col-md-12 mt-3 fw-medium">
                                         <label for="oEmail">KPI Name</label>
-                                        <input id="oEmail" name="name" type="text" value="{{ $kpi->name }}"
+                                        <input id="oEmail" readonly name="name" type="text" value="{{ $kpi_ds->name }}"
                                             onkeyup="this.value = initCap(this.value);" class="form-control"
                                             placeholder="Enter KPI Name">
                                     </div>
 
                                     <div class="col-md-6 mt-3 fw-medium">
                                         <label for="oEmail">KRA</label>
-                                        <select name="kra_id" id="kra_id" class="form-control select2">
-                                            <option value="">Select KRA</option>
-                                            @foreach ($kras as $kra)
-                                                <option value="{{ $kra->id }}" {{ $kpi->kra_id == $kra->id ? 'selected' : '' }}>{{ $kra->kra_name }}</option>
-                                            @endforeach
-                                        </select>
+                                        <input id="oEmail" readonly name="kra_name" type="text" value="{{ $kras->kra_name }}"
+                                             class="form-control">
                                     </div>
                                     <div class="col-md-6 mt-2 mt-3 fw-medium">
                                         <label for="oEmail">Employee</label>
-                                        <select name="emp_id" id="emp_id" class="form-control select2">
-                                            <option value="">=Select=</option>
-                                        </select>
+                                        <input id="oEmail" readonly name="emp_name" type="text" value="{{ $emps->full_name }} ({{ $emps->emp_code }})"
+                                            class="form-control">
                                     </div>
 
                                     <div class="col-md-3 mt-2 mt-3 fw-medium">
                                         <label for="oEmail">Period</label>
-                                        <select name="kpi_period_id" id="period_id" class="form-control select2">
-                                            <option value="">Select Period</option>
-                                            @foreach ($kpi_periods as $kpi_period)
-                                                <option value="{{ $kpi_period->id }}" {{ $kpi->kpi_period_id == $kpi_period->id ? 'selected' : '' }}>
-                                                    {{ \Carbon\Carbon::parse($kpi_period->start_date)->format('d-M-Y') }} ~
-                                                    {{ \Carbon\Carbon::parse($kpi_period->end_date)->format('d-M-Y') }}
-                                                </option>
-                                            @endforeach
-                                        </select>
+                                        <input id="oEmail" readonly name="period" type="text" value="{{ $kpi_periods->start_date }} ~ {{ $kpi_periods->end_date }}"
+                                            class="form-control">
                                     </div>
                                     <div class="col-md-3 mt-2 mt-3 fw-medium">
                                         <label for="oEmail">Frequency</label>
                                         <select name="frequency" id="frequency" class="form-control">
                                             <option value="">Select Employee</option>
-                                            <option value="Weekly" {{ $kpi->frequency == 'Weekly' ? 'selected' : '' }}>Weekly</option>
-                                            <option value="Monthly" {{ $kpi->frequency == 'Monthly' ? 'selected' : '' }}>Monthly</option>
-                                            <option value="Quarterly" {{ $kpi->frequency == 'Quarterly' ? 'selected' : '' }}>Quarterly</option>
-                                            <option value="Yearly" {{ $kpi->frequency == 'Yearly' ? 'selected' : '' }}>Yearly</option>
+                                            <option value="Weekly" {{ $kpi_m->frequency == 'Weekly' ? 'selected' : '' }}>Weekly</option>
+                                            <option value="Monthly" {{ $kpi_m->frequency == 'Monthly' ? 'selected' : '' }}>Monthly</option>
+                                            <option value="Quarterly" {{ $kpi_m->frequency == 'Quarterly' ? 'selected' : '' }}>Quarterly</option>
+                                            <option value="Yearly" {{ $kpi_m->frequency == 'Yearly' ? 'selected' : '' }}>Yearly</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6 mt-3 fw-medium">
+                                        <label for="oEmail">Frequency Value</label>
+                                        <select name="frequency_value" id="frequency_value"
+                                            class="form-control form-control-sm">
+                                            <option value="">=Frequency Value=</option>
                                         </select>
                                     </div>
 
                                     <div class="col-md-3 mt-3 fw-medium">
                                         <label for="weight">Weight</label>
-                                        <input id="weight" name="weight" type="number" value="{{ $kpi->weight }}"
+                                        <input id="weight" name="weight" type="number" value="{{ $kpi_ds->weight }}"
                                             onkeyup="validateWeight(this);" class="form-control" min="1"
                                             max="100" placeholder="1-100">
                                     </div>
 
                                     <div class="col-md-3 mt-3 fw-medium">
                                         <label for="target">Target</label>
-                                        <input id="target" name="target" type="text" value="{{ number_format($kpi->target, 0) }}"
+                                        <input id="target" name="target" type="text" value="{{ number_format($kpi_ds->target, 0) }}"
                                             onkeyup="validateWeight(this);" class="form-control" min="1"
                                             max="100" placeholder="1-100">
                                     </div>
@@ -108,89 +106,113 @@
         $('#period_id').select2();
         $('#frequency').select2();
 
-
-        const $emps = @json($emps);
-        // console.log($emps);
-
-        const $kpi = @json($kpi);
-        const $emp_id = $kpi.emp_id;
-
-
-
-        $('#emp_id').select2({
-            data: $emps,
-            templateResult: SearchState,
-            templateSelection: SelectState,
-            placeholder: '=Select=',
-            matcher: function(params, data) {
-                // If there are no search terms, return all of the data
-                if ($.trim(params.term) === '') {
-                    return data;
-                }
-
-                // Do not display the item if there is no 'id' property
-                if (typeof data.text === 'undefined') {
-                    return null;
-                }
-
-                // Search in multiple fields
-                var searchTerm = params.term.toLowerCase();
-                if (data.full_name && data.full_name.toLowerCase().indexOf(searchTerm) > -1) {
-                    return data;
-                }
-                if (data.emp_code && data.emp_code.toLowerCase().indexOf(searchTerm) > -1) {
-                    return data;
-                }
-                if (data.depart_name && data.depart_name.toLowerCase().indexOf(searchTerm) > -1) {
-                    return data;
-                }
-                if (data.desig_name && data.desig_name.toLowerCase().indexOf(searchTerm) > -1) {
-                    return data;
-                }
-
-                // Return `null` if the term should not be displayed
-                return null;
-            }
-        });
-
-        // Set the value for #emp_id select2 and trigger change event
         $(document).ready(function() {
-            if ($emp_id) {
-                $('#emp_id').val($emp_id).trigger('change');
-            }
+            $('#frequency').val('{{ $kpi_m->frequency }}').trigger('change');
+            $('#frequency_value').val('{{ $kpi_m->frequency_value }}').trigger('change');
         });
 
-        // Function to generate random color
-        function getRandomColor() {
-            var colors = ['primary', 'success', 'danger', 'warning', 'info', 'dark'];
-            return colors[Math.floor(Math.random() * colors.length)];
-        }
 
-        function SearchState(state) {
-            if (!state.id) {
-                return state.text || '=Select=';
+        $('#frequency').on('change', function() {
+            var frequency = $(this).val();
+            var $frequencyValue = $('#frequency_value');
+
+            if (frequency === 'Weekly') {
+                // Add Week-01 to Week-53
+                $frequencyValue.empty().append('<option value="">=Weekly Value=</option>');
+                for (var i = 1; i <= 53; i++) {
+                    var weekNum = i.toString().padStart(2, '0');
+                    $frequencyValue.append('<option value="' + weekNum + '">Week-' + weekNum + '</option>');
+                }
+            } else if (frequency === 'Monthly') {
+                // Add months
+                $frequencyValue.empty().append('<option value="">=Monthly Value=</option>');
+                var months = [{
+                        name: 'Jan',
+                        value: '1'
+                    },
+                    {
+                        name: 'Feb',
+                        value: '2'
+                    },
+                    {
+                        name: 'Mar',
+                        value: '3'
+                    },
+                    {
+                        name: 'Apr',
+                        value: '4'
+                    },
+                    {
+                        name: 'May',
+                        value: '5'
+                    },
+                    {
+                        name: 'Jun',
+                        value: '6'
+                    },
+                    {
+                        name: 'Jul',
+                        value: '7'
+                    },
+                    {
+                        name: 'Aug',
+                        value: '8'
+                    },
+                    {
+                        name: 'Sep',
+                        value: '9'
+                    },
+                    {
+                        name: 'Oct',
+                        value: '10'
+                    },
+                    {
+                        name: 'Nov',
+                        value: '11'
+                    },
+                    {
+                        name: 'Dec',
+                        value: '12'
+                    }
+                ];
+                months.forEach(function(month) {
+                    $frequencyValue.append('<option value="' + month.value + '">' + month.name +
+                        '</option>');
+                });
+            } else if (frequency === 'Quarterly') {
+                // Add quarters
+                $frequencyValue.empty().append('<option value="">=Quarterly Value=</option>');
+                for (var i = 1; i <= 4; i++) {
+                    $frequencyValue.append('<option value="Q' + i + '">Q' + i + '</option>');
+                }
+            } else if (frequency === 'Yearly') {
+                // Get years from period
+                $frequencyValue.empty().append('<option value="">=Yearly Value=</option>');
+                var selectedPeriod = $('#period_id option:selected').text();
+
+                // Clear existing options
+                $frequencyValue.empty();
+
+                if (selectedPeriod == "Select Period") {
+                    $frequencyValue.append('<option value="">Select Period First</option>');
+                    $('#period_id').select2('open');
+                } else {
+                    $frequencyValue.append('<option value="">=Frequency Value=</option>');
+                    var periodStartDate = selectedPeriod.split('~')[0].trim();
+                    var periodEndDate = selectedPeriod.split('~')[1].trim();
+                    var startYear = new Date(periodStartDate).getFullYear();
+                    var endYear = new Date(periodEndDate).getFullYear();
+
+                    for (var year = startYear; year <= endYear; year++) {
+                        $frequencyValue.append('<option value="' + year + '">' + year + '</option>');
+                    }
+                }
             }
 
-            var randomColor = getRandomColor();
-            var $state = $(
-                '<div class="d-flex" style="border-left: 3px solid var(--bs-' + randomColor +
-                ');"><div class="d-flex align-items-center"><div class="flex-grow-1 ms-2"><h5 class="my-0">' +
-                state.full_name + ' <span class="text-danger" style="font-size: 10px;">' + state.emp_code +
-                '</span></h5><h6 class="my-0 ">' + state.depart_name + ' | ' + state.desig_name +
-                '</h6></div></div></div>');
-            return $state;
-        };
+            // Trigger change event to update select2
+            $frequencyValue.trigger('change');
+        });
 
-        function SelectState(state) {
-            if (!state.id) {
-                return state.text || '=Select=';
-            }
-            var baseUrl = state.imagepath;
-
-            var $state = $('<span>' + state.full_name + ' <span class="text-muted" style="font-size: 10px;">' +
-                state.emp_code + '</span></span> ');
-            return $state;
-        };
 
         // Function to validate weight input (1-100)
         function validateWeight(input) {

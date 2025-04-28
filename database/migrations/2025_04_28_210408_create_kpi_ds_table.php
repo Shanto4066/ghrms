@@ -21,8 +21,8 @@ return new class extends Migration
             $table->unsignedTinyInteger('weight')->comment('Value between 1-100');
             $table->decimal('target', 10, 2);
             $table->decimal('achieved', 10, 2);
-            $table->string('status')->default(1)->comment('Submitted,Recommended,Apprised');
-            $table->unsignedInteger('action_emp_id');
+            $table->string('status')->default(1)->comment('New,Submitted,Recommended,Apprised');
+            $table->unsignedInteger('action_emp_id')->nullable();
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
