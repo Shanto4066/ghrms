@@ -515,8 +515,9 @@
             // aTable.state.save(true);
             if (ty == 1) {
                 window.location.href = route('kpiAssign.create', eid);
-            } else {
-                // window.location.href = route('pimProfileView', eid);
+            } else if (ty == 2){
+
+                window.location.href = route('kpiAssign.achived', eid);
             }
 
         }

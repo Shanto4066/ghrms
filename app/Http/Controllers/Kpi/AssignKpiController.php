@@ -35,6 +35,14 @@ class AssignKpiController extends Controller
 
     }
 
+    public function achived(Request $request)
+    {
+        $emp  = DB::table('v_emp_info')->where('id', $request->id)->get();
+        $data = Emp::find($request->id);
+        $img  = $data->image_path;
+        return view('kpi.assign.achived', compact('emp', 'img'));
+    }
+
     public function getDate(Request $request)
     {
         $lm_id = Auth::user()->emp_id;
