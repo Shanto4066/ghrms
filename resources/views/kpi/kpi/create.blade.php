@@ -7,13 +7,11 @@
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
         <h2 class="fs-lg fw-medium me-auto">KPI</h2>
-
     </div>
-    <div class="row mt-2">
+    <div class="row mt-2 justify-content-center">
 
-        <div class="col-md-9">
+        <div class="col-md-8">
             <div class="card">
-
                 <div class="card-header">
                     <b>Create New KPI</b>
                 </div>
@@ -61,7 +59,12 @@
                                     </div>
 
 
-                                    <hr style="border: 1px solid #000; width: 97%; margin-top: 20px;">
+
+                                    <div class="col-12 mt-5">
+                                        <hr class="mt-3 border-top border-dark">
+                                    </div>
+
+
                                     <div class="col-md-12 mt-3 fw-medium">
                                         <label for="oEmail">KPI Name</label>
                                         <input id="oEmail" name="name" type="text" value="{{ old('name') }}"
@@ -78,10 +81,6 @@
                                             @endforeach
                                         </select>
                                     </div>
-
-
-
-
 
                                     <div class="col-md-3 mt-3 fw-medium">
                                         <label for="weight">Weight</label>
