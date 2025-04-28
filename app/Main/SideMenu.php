@@ -454,7 +454,7 @@ class SideMenu
                     ],
                     'Assign_email' => [
                         'icon' => 'airplay',
-                        'route_name' => 'emailAssign.dashboard',
+                        'route_name' => 'kpiAssign.index',
                         'params' => [
                             'layout' => 'side-menu',
                         ],

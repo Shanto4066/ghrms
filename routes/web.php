@@ -22,6 +22,7 @@ use App\Http\Controllers\DesignationsController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Branch\BranchController;
 use App\Http\Controllers\Helpdesk\HelpController;
+use App\Http\Controllers\Kpi\AssignKpiController;
 use App\Http\Controllers\Kpi\KpiPeriodController;
 use App\Http\Controllers\grade\EmpGradeController;
 use App\Http\Controllers\Reports\ReportController;
@@ -412,6 +413,10 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/kpi-create', [KpiController::class, 'create'])->name('mkpi.create');
     Route::get('/get-kpi-data', [KpiController::class, 'getDate'])->name('mkpi.get-kpi-data');
     Route::post('/store-kpi', [KpiController::class, 'store'])->name('store.kpi');
+
+    // kpi assign part
+    Route::get('/kpi-assign-list', [AssignKpiController::class, 'index'])->name('kpiAssign.index');
+    Route::get('/assign-kpi-to-employee/{id}', [AssignKpiController::class, 'create'])->name('kpiAssign.create');
 
 });
 Route::middleware('auth')->group(function () {
