@@ -417,6 +417,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     // kpi assign part
     Route::get('/kpi-assign-list', [AssignKpiController::class, 'index'])->name('kpiAssign.index');
     Route::get('/assign-kpi-to-employee/{id}', [AssignKpiController::class, 'create'])->name('kpiAssign.create');
+    Route::get('/get-team-kpi-data', [AssignKpiController::class, 'getDate'])->name('kpiAssign.get-team-kpi-data');
 
 });
 Route::middleware('auth')->group(function () {

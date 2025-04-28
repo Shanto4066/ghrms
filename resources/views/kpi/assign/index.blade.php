@@ -110,7 +110,7 @@
                     $('#llogo').removeClass('spinner');
                 },
                 type: 'GET',
-                url: "{{ route('pimgetEmps') }}"
+                url: "{{ route('kpiAssign.get-team-kpi-data') }}"
             },
             columnDefs: [{
                 "defaultContent": "-",
@@ -153,44 +153,7 @@
                     data: 'DT_RowIndex',
                     title: 'SL'
                 },
-                // {
-                //     title: 'Image',
-                //     render: function(data, type, row) {
 
-                //         var man = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
-                //         var wman = "'" + "{{ asset('resources/images/appimages/female.svg') }}" + "'";
-                //         var image_path = '';
-                //         if (row.image_path != null) {
-
-                //             image_path = '{{ asset('') }}' + 'public/' + row.image_path;
-                //         }
-
-                //         if (row.gender == 'Male') {
-                //             var html = '';
-                //             html +=
-                //                 '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                //             html += '<img alt="userImage" class="rounded-circle" data-action="zoom" src="' +
-                //                 image_path + '" onerror="this.src=' +
-                //                 man + '" >';
-                //             return html;
-                //         } else if (row.gender == 'Female') {
-                //             var html = '';
-                //             html +=
-                //                 '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                //             html += '<img data-action="zoom" class="rounded-circle" src="' + image_path +
-                //                 '" onerror="this.src=' + wman + '" >';
-                //             return html;
-                //         } else {
-                //             var html = '';
-                //             html +=
-                //                 '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                //             html += '<img data-action="zoom" class="rounded-circle" src="' + man + '">';
-                //             return html;
-                //         }
-
-
-                //     }
-                // },
                 {
                     width: '100%',
                     title: 'Employee Details',
@@ -291,7 +254,7 @@
                     render: function(data, type, row) {
 
 
-                        var Line_manager = 'Mahabub Rahman';
+                        var Line_manager = row.lm_name || 'Empty';
 
                         var html = '';
                         html += '<div class="d-block">';
