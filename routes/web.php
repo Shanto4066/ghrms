@@ -22,6 +22,7 @@ use App\Http\Controllers\DesignationsController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Branch\BranchController;
 use App\Http\Controllers\Helpdesk\HelpController;
+use App\Http\Controllers\Kpi\AssignKpiController;
 use App\Http\Controllers\Kpi\KpiPeriodController;
 use App\Http\Controllers\grade\EmpGradeController;
 use App\Http\Controllers\Reports\ReportController;
@@ -414,6 +415,13 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/get-kpi-data', [KpiController::class, 'getList'])->name('mkpi.get-kpi-data');
     Route::post('/store-kpi', [KpiController::class, 'store'])->name('store.kpi');
     Route::get('/edit-kpi/{id}', [KpiController::class, 'edit'])->name('mkpi.edit');
+
+    // kpi assign part
+    Route::get('/kpi-assign-list', [AssignKpiController::class, 'index'])->name('kpiAssign.index');
+    Route::get('/assign-kpi-to-employee/{id}', [AssignKpiController::class, 'create'])->name('kpiAssign.create');
+    Route::get('/get-team-kpi-data', [AssignKpiController::class, 'getDate'])->name('kpiAssign.get-team-kpi-data');
+    Route::get('/achived-kpi-to-employee/{id}', [AssignKpiController::class, 'achived'])->name('kpiAssign.achived');
+
 });
 Route::middleware('auth')->group(function () {
     Route::get('logout1', [AuthController::class, 'logout'])->name('logout1');

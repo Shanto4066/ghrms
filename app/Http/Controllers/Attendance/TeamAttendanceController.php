@@ -19,7 +19,6 @@ class TeamAttendanceController extends Controller
      */
     public function index()
     {
-
         $isAdmin = Auth::user()->role_id;
         $hobu_id = Auth::user()->emp_id;
         if ($isAdmin == 1) {
