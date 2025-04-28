@@ -22,8 +22,46 @@
                         <div class="col-md-12">
                             <form id="myForm">
                                 @csrf
+
                                 <div class="row align-items-center">
                                     <input type="hidden" id="rowId" name="rowId" value="0">
+                                    <div class="col-md-12 fw-medium">
+                                        <label for="oEmail">Employee</label>
+                                        <select name="emp_id[]" id="emp_id" class="form-control select2" multiple>
+                                            <option value="">=Select=</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-4 mt-3 fw-medium">
+                                        <label for="oEmail">Frequency</label>
+                                        <select name="frequency" id="frequency" class="form-control">
+                                            <option value="">Select Employee</option>
+                                            <option value="Weekly">Weekly</option>
+                                            <option value="Monthly">Monthly</option>
+                                            <option value="Quarterly">Quarterly</option>
+                                            <option value="Yearly">Yearly</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-4 mt-3 fw-medium">
+                                        <label for="oEmail">Frequency Value</label>
+                                        <input type="text" class="form-control form-control-sm" name="frequency_value"
+                                            id="frequency_value" placeholder="Frequency Value">
+                                    </div>
+
+                                    <div class="col-md-4 mt-2 mt-3 fw-medium">
+                                        <label for="oEmail">Period</label>
+                                        <select name="kpi_period_id" id="period_id" class="form-control select2">
+                                            <option value="">Select Period</option>
+                                            @foreach ($kpi_periods as $kpi_period)
+                                                <option value="{{ $kpi_period->id }}">
+                                                    {{ \Carbon\Carbon::parse($kpi_period->start_date)->format('d-M-Y') }} ~
+                                                    {{ \Carbon\Carbon::parse($kpi_period->end_date)->format('d-M-Y') }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <hr style="border: 1px solid #000; width: 97%; margin-top: 20px;">
                                     <div class="col-md-12 mt-3 fw-medium">
                                         <label for="oEmail">KPI Name</label>
                                         <input id="oEmail" name="name" type="text" value="{{ old('name') }}"
@@ -40,35 +78,10 @@
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="col-md-6 mt-2 mt-3 fw-medium">
-                                        <label for="oEmail">Employee</label>
-                                        <select name="emp_id[]" id="emp_id" class="form-control select2" multiple>
-                                            <option value="">=Select=</option>
-                                        </select>
-                                    </div>
 
-                                    <div class="col-md-3 mt-2 mt-3 fw-medium">
-                                        <label for="oEmail">Period</label>
-                                        <select name="kpi_period_id" id="period_id" class="form-control select2">
-                                            <option value="">Select Period</option>
-                                            @foreach ($kpi_periods as $kpi_period)
-                                                <option value="{{ $kpi_period->id }}">
-                                                    {{ \Carbon\Carbon::parse($kpi_period->start_date)->format('d-M-Y') }} ~
-                                                    {{ \Carbon\Carbon::parse($kpi_period->end_date)->format('d-M-Y') }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                    <div class="col-md-3 mt-2 mt-3 fw-medium">
-                                        <label for="oEmail">Frequency</label>
-                                        <select name="frequency" id="frequency" class="form-control">
-                                            <option value="">Select Employee</option>
-                                            <option value="Weekly">Weekly</option>
-                                            <option value="Monthly">Monthly</option>
-                                            <option value="Quarterly">Quarterly</option>
-                                            <option value="Yearly">Yearly</option>
-                                        </select>
-                                    </div>
+
+
+
 
                                     <div class="col-md-3 mt-3 fw-medium">
                                         <label for="weight">Weight</label>
