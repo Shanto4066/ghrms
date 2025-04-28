@@ -31,7 +31,18 @@
                                             <option value="">=Select=</option>
                                         </select>
                                     </div>
-
+                                    <div class="col-md-4 mt-2 mt-3 fw-medium">
+                                        <label for="oEmail">Period</label>
+                                        <select name="kpi_period_id" id="period_id" class="form-control select2">
+                                            <option value="">Select Period</option>
+                                            @foreach ($kpi_periods as $kpi_period)
+                                                <option value="{{ $kpi_period->id }}">
+                                                    {{ \Carbon\Carbon::parse($kpi_period->start_date)->format('d-M-Y') }} ~
+                                                    {{ \Carbon\Carbon::parse($kpi_period->end_date)->format('d-M-Y') }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                     <div class="col-md-4 mt-3 fw-medium">
                                         <label for="oEmail">Frequency</label>
                                         <select name="frequency" id="frequency" class="form-control">
@@ -49,18 +60,7 @@
                                             id="frequency_value" placeholder="Frequency Value">
                                     </div>
 
-                                    <div class="col-md-4 mt-2 mt-3 fw-medium">
-                                        <label for="oEmail">Period</label>
-                                        <select name="kpi_period_id" id="period_id" class="form-control select2">
-                                            <option value="">Select Period</option>
-                                            @foreach ($kpi_periods as $kpi_period)
-                                                <option value="{{ $kpi_period->id }}">
-                                                    {{ \Carbon\Carbon::parse($kpi_period->start_date)->format('d-M-Y') }} ~
-                                                    {{ \Carbon\Carbon::parse($kpi_period->end_date)->format('d-M-Y') }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    </div>
+
                                     <hr style="border: 1px solid #000; width: 97%; margin-top: 20px;">
                                     <div class="col-md-12 mt-3 fw-medium">
                                         <label for="oEmail">KPI Name</label>
