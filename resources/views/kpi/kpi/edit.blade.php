@@ -28,16 +28,21 @@
                                     <input type="hidden" id="rowId" name="kpi_ds_id" value="{{ $kpi_ds->id }}">
                                     <div class="col-md-12 mt-3 fw-medium">
                                         <label for="oEmail">KPI Name</label>
-                                        <input id="oEmail" readonly name="name" type="text" value="{{ $kpi_ds->name }}"
+                                        <input id="oEmail" name="name" type="text" value="{{ $kpi_ds->name }}"
                                             onkeyup="this.value = initCap(this.value);" class="form-control"
                                             placeholder="Enter KPI Name">
                                     </div>
 
                                     <div class="col-md-6 mt-3 fw-medium">
                                         <label for="oEmail">KRA</label>
-                                        <input id="oEmail" readonly name="kra_name" type="text" value="{{ $kras->kra_name }}"
-                                             class="form-control">
+                                        <select name="kra_id" id="kra_id" class="form-control select2">
+                                            <option value="">Select KRA</option>
+                                            @foreach ($all_kras as $kra)
+                                                <option value="{{ $kra->id }}" {{ $kpi_ds->kra_id == $kra->id ? 'selected' : '' }}>{{ $kra->kra_name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
+
                                     <div class="col-md-6 mt-2 mt-3 fw-medium">
                                         <label for="oEmail">Employee</label>
                                         <input id="oEmail" readonly name="emp_name" type="text" value="{{ $emps->full_name }} ({{ $emps->emp_code }})"
@@ -46,7 +51,7 @@
 
                                     <div class="col-md-3 mt-2 mt-3 fw-medium">
                                         <label for="oEmail">Period</label>
-                                        <input id="oEmail" readonly name="period" type="text" value="{{ $kpi_periods->start_date }} ~ {{ $kpi_periods->end_date }}"
+                                        <input id="oEmail" readonly name="period" type="text" value="{{ \Carbon\Carbon::parse($kpi_periods->start_date)->format('d-M-Y') }} ~ {{ \Carbon\Carbon::parse($kpi_periods->end_date)->format('d-M-Y') }}"
                                             class="form-control">
                                     </div>
                                     <div class="col-md-3 mt-2 mt-3 fw-medium">
@@ -57,14 +62,6 @@
                                             <option value="Monthly" {{ $kpi_m->frequency == 'Monthly' ? 'selected' : '' }}>Monthly</option>
                                             <option value="Quarterly" {{ $kpi_m->frequency == 'Quarterly' ? 'selected' : '' }}>Quarterly</option>
                                             <option value="Yearly" {{ $kpi_m->frequency == 'Yearly' ? 'selected' : '' }}>Yearly</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="col-md-6 mt-3 fw-medium">
-                                        <label for="oEmail">Frequency Value</label>
-                                        <select name="frequency_value" id="frequency_value"
-                                            class="form-control form-control-sm">
-                                            <option value="">=Frequency Value=</option>
                                         </select>
                                     </div>
 
@@ -106,112 +103,112 @@
         $('#period_id').select2();
         $('#frequency').select2();
 
-        $(document).ready(function() {
-            $('#frequency').val('{{ $kpi_m->frequency }}').trigger('change');
-            $('#frequency_value').val('{{ $kpi_m->frequency_value }}').trigger('change');
-        });
+        // $(document).ready(function() {
+        //     $('#frequency').val('{{ $kpi_m->frequency }}').trigger('change');
+        //     $('#frequency_value').val('{{ $kpi_m->frequency_value }}').trigger('change');
+        // });
 
 
-        $('#frequency').on('change', function() {
-            var frequency = $(this).val();
-            var $frequencyValue = $('#frequency_value');
+        // $('#frequency').on('change', function() {
+        //     var frequency = $(this).val();
+        //     var $frequencyValue = $('#frequency_value');
 
-            if (frequency === 'Weekly') {
-                // Add Week-01 to Week-53
-                $frequencyValue.empty().append('<option value="">=Weekly Value=</option>');
-                for (var i = 1; i <= 53; i++) {
-                    var weekNum = i.toString().padStart(2, '0');
-                    $frequencyValue.append('<option value="' + weekNum + '">Week-' + weekNum + '</option>');
-                }
-            } else if (frequency === 'Monthly') {
-                // Add months
-                $frequencyValue.empty().append('<option value="">=Monthly Value=</option>');
-                var months = [{
-                        name: 'Jan',
-                        value: '1'
-                    },
-                    {
-                        name: 'Feb',
-                        value: '2'
-                    },
-                    {
-                        name: 'Mar',
-                        value: '3'
-                    },
-                    {
-                        name: 'Apr',
-                        value: '4'
-                    },
-                    {
-                        name: 'May',
-                        value: '5'
-                    },
-                    {
-                        name: 'Jun',
-                        value: '6'
-                    },
-                    {
-                        name: 'Jul',
-                        value: '7'
-                    },
-                    {
-                        name: 'Aug',
-                        value: '8'
-                    },
-                    {
-                        name: 'Sep',
-                        value: '9'
-                    },
-                    {
-                        name: 'Oct',
-                        value: '10'
-                    },
-                    {
-                        name: 'Nov',
-                        value: '11'
-                    },
-                    {
-                        name: 'Dec',
-                        value: '12'
-                    }
-                ];
-                months.forEach(function(month) {
-                    $frequencyValue.append('<option value="' + month.value + '">' + month.name +
-                        '</option>');
-                });
-            } else if (frequency === 'Quarterly') {
-                // Add quarters
-                $frequencyValue.empty().append('<option value="">=Quarterly Value=</option>');
-                for (var i = 1; i <= 4; i++) {
-                    $frequencyValue.append('<option value="Q' + i + '">Q' + i + '</option>');
-                }
-            } else if (frequency === 'Yearly') {
-                // Get years from period
-                $frequencyValue.empty().append('<option value="">=Yearly Value=</option>');
-                var selectedPeriod = $('#period_id option:selected').text();
+        //     if (frequency === 'Weekly') {
+        //         // Add Week-01 to Week-53
+        //         $frequencyValue.empty().append('<option value="">=Weekly Value=</option>');
+        //         for (var i = 1; i <= 53; i++) {
+        //             var weekNum = i.toString().padStart(2, '0');
+        //             $frequencyValue.append('<option value="' + weekNum + '">Week-' + weekNum + '</option>');
+        //         }
+        //     } else if (frequency === 'Monthly') {
+        //         // Add months
+        //         $frequencyValue.empty().append('<option value="">=Monthly Value=</option>');
+        //         var months = [{
+        //                 name: 'Jan',
+        //                 value: '1'
+        //             },
+        //             {
+        //                 name: 'Feb',
+        //                 value: '2'
+        //             },
+        //             {
+        //                 name: 'Mar',
+        //                 value: '3'
+        //             },
+        //             {
+        //                 name: 'Apr',
+        //                 value: '4'
+        //             },
+        //             {
+        //                 name: 'May',
+        //                 value: '5'
+        //             },
+        //             {
+        //                 name: 'Jun',
+        //                 value: '6'
+        //             },
+        //             {
+        //                 name: 'Jul',
+        //                 value: '7'
+        //             },
+        //             {
+        //                 name: 'Aug',
+        //                 value: '8'
+        //             },
+        //             {
+        //                 name: 'Sep',
+        //                 value: '9'
+        //             },
+        //             {
+        //                 name: 'Oct',
+        //                 value: '10'
+        //             },
+        //             {
+        //                 name: 'Nov',
+        //                 value: '11'
+        //             },
+        //             {
+        //                 name: 'Dec',
+        //                 value: '12'
+        //             }
+        //         ];
+        //         months.forEach(function(month) {
+        //             $frequencyValue.append('<option value="' + month.value + '">' + month.name +
+        //                 '</option>');
+        //         });
+        //     } else if (frequency === 'Quarterly') {
+        //         // Add quarters
+        //         $frequencyValue.empty().append('<option value="">=Quarterly Value=</option>');
+        //         for (var i = 1; i <= 4; i++) {
+        //             $frequencyValue.append('<option value="Q' + i + '">Q' + i + '</option>');
+        //         }
+        //     } else if (frequency === 'Yearly') {
+        //         // Get years from period
+        //         $frequencyValue.empty().append('<option value="">=Yearly Value=</option>');
+        //         var selectedPeriod = $('#period_id option:selected').text();
 
-                // Clear existing options
-                $frequencyValue.empty();
+        //         // Clear existing options
+        //         $frequencyValue.empty();
 
-                if (selectedPeriod == "Select Period") {
-                    $frequencyValue.append('<option value="">Select Period First</option>');
-                    $('#period_id').select2('open');
-                } else {
-                    $frequencyValue.append('<option value="">=Frequency Value=</option>');
-                    var periodStartDate = selectedPeriod.split('~')[0].trim();
-                    var periodEndDate = selectedPeriod.split('~')[1].trim();
-                    var startYear = new Date(periodStartDate).getFullYear();
-                    var endYear = new Date(periodEndDate).getFullYear();
+        //         if (selectedPeriod == "Select Period") {
+        //             $frequencyValue.append('<option value="">Select Period First</option>');
+        //             $('#period_id').select2('open');
+        //         } else {
+        //             $frequencyValue.append('<option value="">=Frequency Value=</option>');
+        //             var periodStartDate = selectedPeriod.split('~')[0].trim();
+        //             var periodEndDate = selectedPeriod.split('~')[1].trim();
+        //             var startYear = new Date(periodStartDate).getFullYear();
+        //             var endYear = new Date(periodEndDate).getFullYear();
 
-                    for (var year = startYear; year <= endYear; year++) {
-                        $frequencyValue.append('<option value="' + year + '">' + year + '</option>');
-                    }
-                }
-            }
+        //             for (var year = startYear; year <= endYear; year++) {
+        //                 $frequencyValue.append('<option value="' + year + '">' + year + '</option>');
+        //             }
+        //         }
+        //     }
 
-            // Trigger change event to update select2
-            $frequencyValue.trigger('change');
-        });
+        //     // Trigger change event to update select2
+        //     $frequencyValue.trigger('change');
+        // });
 
 
         // Function to validate weight input (1-100)

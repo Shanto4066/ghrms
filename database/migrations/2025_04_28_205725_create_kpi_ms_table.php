@@ -18,7 +18,7 @@ return new class extends Migration
             $table->unsignedInteger('emp_id');
             $table->unsignedBigInteger('kpi_period_id');
             $table->string('frequency');
-            $table->string('frequency_value');
+            $table->string('frequency_value')->nullable();
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();

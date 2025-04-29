@@ -134,12 +134,13 @@ class KpiController extends Controller
         $kpi_m = Kpi_m::find($kpi_ms_id);
         $kpi_ds = Kpi_d::where('kpi_ms_id', $kpi_ms_id)->where('id', $kpi_ds_id)->first();
         $kras = Kra::where('id', $kpi_ds->kra_id)->first();
+        $all_kras = Kra::where('status', 1)->get();
         $kpi_periods = Kpi_period::where('id', $kpi_m->kpi_period_id)->first();
         $emps = DB::table('v_emp_info')->where('id', $kpi_m->emp_id)->first();
 
 
 
-        return view('kpi.kpi.edit', compact('kpi_m', 'kpi_ds', 'kras', 'kpi_periods', 'emps'));
+        return view('kpi.kpi.edit', compact('kpi_m', 'kpi_ds', 'kras', 'kpi_periods', 'emps', 'all_kras'));
     }
 
 
