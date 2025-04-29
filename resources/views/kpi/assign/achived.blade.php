@@ -41,7 +41,7 @@
                     <form action="">
                         <div class="card-body">
                             <div class="row">
-                                <div class="col-md-4">
+                                <div class="col-md-6">
                                     <div class="form-label-group in-border mt-3">
                                         <select class="custom-select w-100 form-control select2 " id="period_id"
                                             name="period_id" form="leave-search">
@@ -54,7 +54,7 @@
                                         <label for="status">Period</label>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-6">
                                     <div class="form-label-group in-border mt-3">
                                         <select name="frequency" id="frequency" class="form-control">
                                             <option value="">=Frequency=</option>
@@ -66,25 +66,13 @@
                                         <label for="status">Frequency</label>
                                     </div>
                                 </div>
-
-                                <div class="col-md-4">
-                                    <div class="form-label-group in-border mt-3">
-                                        <select class="custom-select w-100 form-control select2 " id="frequency_value"
-                                            name="frequency_value" form="leave-search">
-                                            <option value="">ALL</option>
-
-                                        </select>
-                                        <label for="status">Frequency Value</label>
-                                    </div>
-                                </div>
                             </div>
                             <table class="table ">
                                 <thead>
                                     <tr>
-                                        <th class="">Period</th>
                                         <th class="">KRA</th>
                                         <th class="">KPI</th>
-                                        <th class="">Frequency</th>
+                                        <th class="">Frequency Value</th>
                                         <th class="">Weight</th>
                                         <th class="">Target</th>
                                         <th class="">Achived</th>
@@ -93,10 +81,7 @@
                                 </thead>
                                 <tbody>
                                     <tr class="kpi-row">
-                                        <td class="">
-                                            <input type="text" class="form-control form-control-sm" name="period"
-                                                placeholder="Period" value="01-01-2022 to 31-12-2023" readonly>
-                                        </td>
+
                                         <td class="">
                                             <input type="text" class="form-control form-control-sm" name="kra_name"
                                                 value="Bug Fixing" placeholder="KRA Name" readonly>
@@ -108,13 +93,10 @@
 
 
                                         <td class="">
-                                            <select name="frequency" readonly class="form-select form-select-sm">
-                                                <option value="">Select</option>
-                                                <option value="Weekly" selected>Weekly</option>
-                                                <option value="Monthly">Monthly</option>
-                                                <option value="Quarterly">Quarterly</option>
-                                                <option value="Half Yearly">Half Yearly</option>
-                                                <option value="Yearly">Yearly</option>
+                                            <select class="custom-select w-100 form-control select2 " id="frequency_value"
+                                                name="frequency_value" form="leave-search">
+                                                <option value="">ALL</option>
+
                                             </select>
                                         </td>
                                         <td>
