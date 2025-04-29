@@ -189,6 +189,7 @@
         function new_button() {
             document.getElementById('myform').reset();
             $('#dept_name').val(null).trigger('change');
+            $('#kra_id').val('');
             $('#kra_modal').modal('show');
         }
 
