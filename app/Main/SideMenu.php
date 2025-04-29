@@ -194,9 +194,9 @@ class SideMenu
                         ],
                     ],
 
-                    'KPI Period' => [
+                    'KPI' => [
                         'icon' => '',
-                        'title' => 'KPI Period',
+                        'title' => 'KPI',
                         'sub_menu' => [
                             'grade' => [
                                 'icon' => 'airplay',
@@ -458,7 +458,7 @@ class SideMenu
                         'params' => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Assign KPI',
+                        'title' => 'Employee KPI',
                     ],
                 ],
             ],

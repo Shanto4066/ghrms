@@ -16,7 +16,7 @@
 
     <!-- BEGIN: New Order Modal -->
     <form id="myform">
-        <div id="dept_modal" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div id="dept_modal" class="modal fade" data-bs-backdrop="static" data-keyboard="false" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <!-- BEGIN: Modal Header -->
@@ -295,8 +295,8 @@
 
         //Edit Model
         function edit_model(idd, start_date, end_date) {
-            document.getElementById("from_date").value = start_date;
-            document.getElementById("to_date").value = end_date;
+            document.getElementById("from_date").value = moment(start_date).format("DD-MMM-YYYY");
+            document.getElementById("to_date").value = moment(end_date).format("DD-MMM-YYYY");
             document.getElementById("id").value = idd;
             $('#dept_modal').modal('show');
             firstValue = $("#myform").serialize();

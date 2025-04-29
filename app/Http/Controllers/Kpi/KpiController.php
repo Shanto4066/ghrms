@@ -20,10 +20,10 @@ class KpiController extends Controller
     public function index()
     {
         // Fetch all KPIs from the database
-
+        $periods = Kpi_period::where('status', 1)->get();
 
         // Return the KPIs to the view
-        return view('kpi.kpi.index');
+        return view('kpi.kpi.index', compact('periods'));
     }
 
 
