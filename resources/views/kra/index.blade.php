@@ -187,10 +187,16 @@
 
         //Call New Form
         function new_button() {
+            document.getElementById('myform').reset();
+            $('#dept_name').val(null).trigger('change');
+            $('#kra_id').val('');
             $('#kra_modal').modal('show');
         }
 
         function modalClose() {
+            document.getElementById('myform').reset();
+
+
             $('#status option:first').prop('selected', true).trigger("change"); // reset dropdown value
             $('#dept_name option:first').prop('selected', true).trigger("change"); // reset dropdown value
 
@@ -262,6 +268,9 @@
                     data: formData,
                     success: function(res) {
                         if (res.types == 'e') {
+                            document.getElementById('myform').reset();
+                            $('#dept_name').val(null).trigger('change');
+
                             message(res.messege, '#FF0000', 'white', 'error', 'error');
                         } else {
 

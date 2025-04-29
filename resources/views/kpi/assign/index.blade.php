@@ -303,9 +303,9 @@
                         var idd = "'" + row.id + "'";
                         var html = '';
                         html += '<div class="d-flex justify-content-center align-items-center">';
-                        html +=
-                            '<div><button class="btn btn-sm btn-primary hvr-grow m-1" onclick="CallEdit(' +
-                            idd + ',1)" ><i class="fa fa-campground"></i></button></div>';
+                        // html +=
+                        //     '<div><button class="btn btn-sm btn-primary hvr-grow m-1" onclick="CallEdit(' +
+                        //     idd + ',1)" ><i class="fa fa-campground"></i></button></div>';
                         html +=
                             '<div><button class="btn btn-sm btn-warning hvr-grow m-1" onclick="CallEdit(' +
                             idd + ',2)" ><i class="fa fa-trophy text-white"></i></button></div>';
@@ -510,7 +510,7 @@
         }
 
         function CallEdit(eid, ty) {
-            console.log(eid);
+            // console.log(eid);
 
             // aTable.state.save(true);
             if (ty == 1) {

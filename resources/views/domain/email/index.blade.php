@@ -240,6 +240,7 @@
 
         //Call New Form
         function new_button() {
+            $("#email_id").val('');
             $('#domain_modal').modal('show');
         }
 

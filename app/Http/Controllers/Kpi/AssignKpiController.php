@@ -5,27 +5,20 @@ use App\Models\emp\Emp;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use App\Models\Kpi\Kpi_m;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\DataTables;
+use App\Models\Kpi\Kpi_period;
 
 class AssignKpiController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+
     public function index()
     {
 
         return view('kpi.assign.index');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create(Request $request)
     {
         $emp  = DB::table('v_emp_info')->where('id', $request->id)->get();
@@ -37,10 +30,20 @@ class AssignKpiController extends Controller
 
     public function achived(Request $request)
     {
+
+        //empId
+        $empId = $request->id;
+
+        //kpi_period_id
+        $kpi = Kpi_m::with('kpi_ds')->where('emp_id', $empId)->get();
+
+
+        $periods = Kpi_period::where('status', 1)->get();
+
         $emp  = DB::table('v_emp_info')->where('id', $request->id)->get();
         $data = Emp::find($request->id);
         $img  = $data->image_path;
-        return view('kpi.assign.achived', compact('emp', 'img'));
+        return view('kpi.assign.achived', compact('kpi','emp', 'img','periods'));
     }
 
     public function getDate(Request $request)
@@ -76,59 +79,33 @@ class AssignKpiController extends Controller
             ->make(true);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
+    public function GetFilterData(Request $request)
     {
-        //
+
+        // dd($request->all());
+
+        $empId = $request->emp_id;
+        $kpi = DB::table('kpi_ms as km')
+            ->leftJoin('kpi_ds as kd', 'km.id', '=', 'kd.kpi_ms_id')
+            ->leftJoin('kras as kmr', 'kd.kra_id', '=', 'kmr.id')
+            ->where('km.emp_id', $empId)
+            ->select('km.*', 'kd.*', 'kmr.*');
+
+        if($request->period_id){
+            $kpi->where('kpi_period_id', $request->period_id);
+        }
+        // dd($kpi);
+
+        if($request->frequency){
+            $kpi->where('frequency', $request->frequency);
+        }
+
+        $kpi = $kpi->get();
+
+        // dd($kpi);
+
+        return response()->json($kpi);
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
-    }
 }

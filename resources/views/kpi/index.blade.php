@@ -16,7 +16,7 @@
 
     <!-- BEGIN: New Order Modal -->
     <form id="myform">
-        <div id="dept_modal" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div id="dept_modal" class="modal fade" data-bs-backdrop="static" data-keyboard="false" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <!-- BEGIN: Modal Header -->
@@ -109,6 +109,7 @@
             autoApply: true,
             singleDatePicker: true,
             autoUpdateInput: false,
+            showDropdowns: true,
             locale: {
                 format: 'DD-MMM-Y',
                 cancelLabel: 'Clear'
@@ -117,12 +118,12 @@
 
         $('.to_date').daterangepicker({
             autoApply: true,
+            showDropdowns: true,
             singleDatePicker: true,
             autoUpdateInput: false,
             locale: {
                 format: 'DD-MMM-Y',
-                cancelLabel: 'Clear'
-
+                cancelLabel: 'Clear',
             }
         });
 
@@ -139,6 +140,7 @@
 
         //Call New Form
         function new_button() {
+            document.getElementById('myform').reset();
             $('#dept_modal').modal('show');
         }
 
@@ -204,6 +206,8 @@
                     processData: false,
                     success: function(res) {
                         if (res.types == 'e') {
+                            document.getElementById('myform').reset();
+
                             message(res.messege, '#FF0000', 'white', 'error', 'error');
                         } else {
                             message(res.messege, '#29912b', 'white', 'error', 'Success');
@@ -295,12 +299,14 @@
 
         //Edit Model
         function edit_model(idd, start_date, end_date) {
-            document.getElementById("from_date").value = start_date;
-            document.getElementById("to_date").value = end_date;
+            document.getElementById('myform').reset();
+
+            document.getElementById("from_date").value = moment(start_date).format("DD-MMM-YYYY");
+            document.getElementById("to_date").value = moment(end_date).format("DD-MMM-YYYY");
             document.getElementById("id").value = idd;
             $('#dept_modal').modal('show');
             firstValue = $("#myform").serialize();
-            console.log("Edit Click :" + firstValue);
+            // console.log("Edit Click :" + firstValue);
         }
 
         // Get Row ID for Edit

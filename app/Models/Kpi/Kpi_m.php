@@ -44,7 +44,7 @@ class Kpi_m extends Model
 
     public function kpi_ds()
     {
-        return $this->hasMany(Kpi_d::class);
+        return $this->hasMany(Kpi_d::class, 'kpi_ms_id', 'id');
     }
 
     public function kpi_ms()

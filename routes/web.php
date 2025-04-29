@@ -421,7 +421,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/assign-kpi-to-employee/{id}', [AssignKpiController::class, 'create'])->name('kpiAssign.create');
     Route::get('/get-team-kpi-data', [AssignKpiController::class, 'getDate'])->name('kpiAssign.get-team-kpi-data');
     Route::get('/achived-kpi-to-employee/{id}', [AssignKpiController::class, 'achived'])->name('kpiAssign.achived');
-
+    Route::get('/get-filter-data', [AssignKpiController::class, 'GetFilterData'])->name('kpiAssign.get-filter-data');
 });
 Route::middleware('auth')->group(function () {
     Route::get('logout1', [AuthController::class, 'logout'])->name('logout1');
