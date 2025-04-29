@@ -41,7 +41,7 @@
                     <form action="">
                         <div class="card-body">
                             <div class="row">
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-label-group in-border mt-3">
                                         <select class="custom-select w-100 form-control select2 " id="period_id"
                                             name="period_id" form="leave-search">
@@ -54,7 +54,7 @@
                                         <label for="status">Period</label>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-label-group in-border mt-3">
                                         <select name="frequency" id="frequency" class="form-control">
                                             <option value="">=Frequency=</option>
@@ -66,13 +66,22 @@
                                         <label for="status">Frequency</label>
                                     </div>
                                 </div>
+                                <div class="col-md-4">
+                                    <div class="form-label-group in-border mt-3">
+                                        <select class="custom-select w-100 form-control select2 " id="frequency_value"
+                                                name="frequency_value" form="leave-search">
+                                                <option value="">ALL</option>
+
+                                            </select>
+                                        <label for="status">Frequency Value</label>
+                                    </div>
+                                </div>
                             </div>
                             <table class="table ">
                                 <thead>
                                     <tr>
-                                        <th class="">KRA</th>
                                         <th class="">KPI</th>
-                                        <th class="">Frequency Value</th>
+                                        <th class="">KRA</th>
                                         <th class="">Weight</th>
                                         <th class="">Target</th>
                                         <th class="">Achived</th>
@@ -81,23 +90,13 @@
                                 </thead>
                                 <tbody>
                                     <tr class="kpi-row">
-
-                                        <td class="">
-                                            <input type="text" class="form-control form-control-sm" name="kra_name"
-                                                value="Bug Fixing" placeholder="KRA Name" readonly>
-                                        </td>
                                         <td class="">
                                             <input type="text" class="form-control form-control-sm" name="kpi_name"
                                                 value="1st softare update" placeholder="KPI Name" readonly>
                                         </td>
-
-
                                         <td class="">
-                                            <select class="custom-select w-100 form-control select2 " id="frequency_value"
-                                                name="frequency_value" form="leave-search">
-                                                <option value="">ALL</option>
-
-                                            </select>
+                                            <input type="text" class="form-control form-control-sm" name="kra_name"
+                                                value="Bug Fixing" placeholder="KRA Name" readonly>
                                         </td>
                                         <td>
                                             <input type="text" readonly class="form-control form-control-sm"
