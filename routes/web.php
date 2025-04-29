@@ -414,7 +414,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/kpi-create', [KpiController::class, 'create'])->name('mkpi.create');
     Route::get('/get-kpi-data', [KpiController::class, 'getList'])->name('mkpi.get-kpi-data');
     Route::post('/store-kpi', [KpiController::class, 'store'])->name('store.kpi');
-    Route::get('/edit-kpi/{id}', [KpiController::class, 'edit'])->name('mkpi.edit');
+    Route::get('/edit-kpi/{kpi_ms_id}/{kpi_ds_id}', [KpiController::class, 'edit'])->name('mkpi.edit');
 
     // kpi assign part
     Route::get('/kpi-assign-list', [AssignKpiController::class, 'index'])->name('kpiAssign.index');

@@ -7,22 +7,16 @@ use App\Models\emp\Emp;
 use App\Traits\CreatedUpdatedBy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Support\Facades\DB;
 
-class Kpi extends Model
+class Kpi_m extends Model
 {
     use HasFactory, CreatedUpdatedBy;
 
     protected $fillable = [
-        'name',
         'emp_id',
         'kpi_period_id',
-        'kra_id',
         'frequency',
-        'weight',
-        'target',
-        'achieved',
-        'status',
+        'frequency_value',
         'created_by',
         'updated_by',
     ];
@@ -38,18 +32,24 @@ class Kpi extends Model
         return $this->belongsTo(Kpi_period::class);
     }
 
-    public function kra()
-    {
-        return $this->belongsTo(Kra::class);
-    }
-
     public function createdBy()
     {
-        return $this->belongsTo(User::class, 'created_by');
+        return $this->belongsTo(User::class, 'created_by', 'id');
     }
 
     public function updatedBy()
     {
-        return $this->belongsTo(User::class, 'updated_by');
+        return $this->belongsTo(User::class, 'updated_by', 'id');
     }
+
+    public function kpi_ds()
+    {
+        return $this->hasMany(Kpi_d::class);
+    }
+
+    public function kpi_ms()
+    {
+        return $this->hasMany(Kpi_m::class);
+    }
+
 }
