@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\DataTables;
+use App\Models\Kpi\Kpi_period;
 
 class AssignKpiController extends Controller
 {
@@ -37,10 +38,12 @@ class AssignKpiController extends Controller
 
     public function achived(Request $request)
     {
+        $periods = Kpi_period::where('status', 1)->get();
+
         $emp  = DB::table('v_emp_info')->where('id', $request->id)->get();
         $data = Emp::find($request->id);
         $img  = $data->image_path;
-        return view('kpi.assign.achived', compact('emp', 'img'));
+        return view('kpi.assign.achived', compact('emp', 'img','periods'));
     }
 
     public function getDate(Request $request)
