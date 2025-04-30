@@ -95,7 +95,7 @@
                         <div class="card-footer">
                             <div class="d-flex justify-content-end">
                                 <a href="{{ url('kpi-assign-list') }}" class="btn btn-danger btn-sm me-2">Cancel</a>
-                                <button type="submit" class="btn btn-primary btn-sm ">Save</button>
+                                <button type="button" class="btn btn-primary btn-sm " onclick="save()">Save</button>
                             </div>
                         </div>
                     </form>
@@ -120,7 +120,7 @@
         var frequency = '';
         var frequencyValue = '';
         //get emp_id from $kpi
-        var empId = '{{ $kpi[0]->emp_id }}';
+        var empId = '{{ isset($kpi[0]) ? $kpi[0]->emp_id : '' }}';
 
 
 
@@ -263,6 +263,9 @@
                 },
                 success: function(response) {
 
+                    console.log(response);
+
+
                     // Clear existing table rows
                     $("#kpi-table tbody").empty();
 
@@ -281,12 +284,20 @@
                             (item.weight || '') + '" name="weight" placeholder="Weight">' +
                             '</td>' +
                             '<td class="m-0 p-0">' +
-                            '<input type="text" value="' + (item.target || '') +
+                            '<input type="text" value="' + (item.target ? Math.floor(item.target) :
+                                '') +
                             '" class="form-control form-control-sm" name="target" placeholder="Target" readonly>' +
                             '</td>' +
                             '<td class="m-0 p-0">' +
                             '<input type="text" class="form-control form-control-sm" name="achived" value="' +
-                            (item.achieved || '') + '" placeholder="achived">' +
+                            (item.achieved ? Math.floor(item.achieved) : '') +
+                            '" placeholder="achived" onchange="validateAchieved(this)">' +
+                            '</td>' +
+                            '<td class="m-0 p-0">' +
+                            '<input type="hidden" value="' + (item.kpim_id || '') +'" class="form-control form-control-sm" name="kpi_mid" readonly>' +
+                            '</td>' +
+                            '<td class="m-0 p-0">' +
+                            '<input type="hidden" value="' +(item.kpid_id || '') +'" class="form-control form-control-sm" name="kpi_ds_id" readonly>' +
                             '</td>' +
                             '</tr>';
 
@@ -294,6 +305,90 @@
                     });
                 }
             })
+        }
+
+        function validateAchieved(input) {
+            const targetValue = parseFloat(input.closest('tr').querySelector('input[name="target"]').value);
+            const achievedValue = parseFloat(input.value);
+
+            if (achievedValue > targetValue) {
+                message("Achieved value cannot be greater than target value", '#FF0000', 'white', 'error', 'error');
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        // Save data to database using ajax
+        function save() {
+
+            var frequency = $('#frequency').val();
+            var frequencyValue = $('#frequency_value').val();
+
+            if (!frequency) {
+                message('Please select frequency', '#FF0000', 'white', 'error', 'Error');
+                return false;
+            }
+
+            if (!frequencyValue) {
+                message('Please select frequency value', '#FF0000', 'white', 'error', 'Error');
+                return false;
+            }
+
+            //add #kpi-table table data to array
+            var kpiTableData = [];
+            $('#kpi-table tbody tr').each(function() {
+                const row = $(this);
+                kpiTableData.push({
+                    kpi_name: row.find('input[name="kpi_name"]').val(),
+                    kra_name: row.find('input[name="kra_name"]').val(),
+                    weight: row.find('input[name="weight"]').val(),
+                    target: row.find('input[name="target"]').val(),
+                    achived: row.find('input[name="achived"]').val(),
+                    kpi_mid: row.find('input[name="kpi_mid"]').val(),
+                    kpi_ds_id: row.find('input[name="kpi_ds_id"]').val()
+                });
+            });
+
+            console.log(kpiTableData);
+
+
+            $.ajax({
+                beforeSend: function() {
+                    $('#spinShowHide').show();
+                    $('#llogo').addClass('spinner');
+                },
+                error: function(res) {
+                    $('#spinShowHide').hide();
+                    $('#llogo').removeClass('spinner');
+                    const ErrowArray = res.responseJSON['message'];
+                    const EE = res.responseJSON['exception'];
+                    const msgs = ErrowArray.split(':');
+                    if (EE == 'ErrorException') {
+                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                    } else {
+                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                    }
+                },
+                complete: function() {
+                    $('#spinShowHide').hide();
+                    $('#llogo').removeClass('spinner');
+                },
+                type: 'POST',
+                url: "{{ route('kpiAssign.store') }}", // Route
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: {
+                    kpi_table_data: kpiTableData,
+                    frequency: frequency,
+                    frequency_value: frequencyValue
+                },
+                cache: false,
+                success: function(res) {
+                    message(res.messege, '#29912b', 'white', 'Success', 'Success');
+                }
+            });
+
         }
     </script>
 @endsection

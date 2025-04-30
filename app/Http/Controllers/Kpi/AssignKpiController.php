@@ -1,14 +1,16 @@
 <?php
 namespace App\Http\Controllers\Kpi;
 
+use Exception;
 use App\Models\emp\Emp;
+use App\Models\Kpi\Kpi_d;
+use App\Models\Kpi\Kpi_m;
 use Illuminate\Http\Request;
+use App\Models\Kpi\Kpi_period;
+use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
-use App\Models\Kpi\Kpi_m;
 use Illuminate\Support\Facades\Auth;
-use Yajra\DataTables\DataTables;
-use App\Models\Kpi\Kpi_period;
 
 class AssignKpiController extends Controller
 {
@@ -89,7 +91,7 @@ class AssignKpiController extends Controller
             ->leftJoin('kpi_ds as kd', 'km.id', '=', 'kd.kpi_ms_id')
             ->leftJoin('kras as kmr', 'kd.kra_id', '=', 'kmr.id')
             ->where('km.emp_id', $empId)
-            ->select('km.*', 'kd.*', 'kmr.*');
+            ->select('km.id as kpim_id','km.emp_id','km.kpi_period_id','km.frequency', 'kd.id as kpid_id','kd.kpi_ms_id','kd.name','kd.kra_id','kd.weight','kd.target','kd.achieved','kmr.*');
 
         if($request->period_id){
             $kpi->where('kpi_period_id', $request->period_id);
@@ -105,6 +107,34 @@ class AssignKpiController extends Controller
         // dd($kpi);
 
         return response()->json($kpi);
+    }
+
+    public function store(Request $request)
+    {
+        // dd($request->all());
+        try {
+            DB::beginTransaction();
+            // Create KPI detail records
+            foreach ($request->kpi_table_data as $kpiData) {
+
+
+                $kpiMs = Kpi_m::find($kpiData['kpi_mid']);
+                $kpiMs->frequency_value = $request->frequency_value;
+                $kpiMs->save();
+
+
+                $kpiDs = Kpi_d::where(['id' => $kpiData['kpi_ds_id'],'kpi_ms_id' => $kpiData['kpi_mid']])->first();
+                $kpiDs->achieved = $kpiData['achived'];
+                $kpiDs->save();
+            }
+
+            DB::commit();
+            return response()->json(['types' => 's', 'messege' => 'KPI data saved successfully.']);
+
+        } catch (Exception $e) {
+            DB::rollback();
+            return response()->json(['types' => 'e', 'messege' => $e->getMessage()]);
+        }
     }
 
 

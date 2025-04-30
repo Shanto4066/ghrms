@@ -336,6 +336,7 @@
             $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
             aTable.state.clear();
         });
+
         $('#pEmp').on('change', function() {
             if (this.value == '') {
                 aTable.columns(1).search('', true, false, false).draw(false);
