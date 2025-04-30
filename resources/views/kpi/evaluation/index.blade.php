@@ -110,7 +110,7 @@
                     $('#llogo').removeClass('spinner');
                 },
                 type: 'GET',
-                url: "{{ route('kpiAssign.get-team-kpi-data') }}"
+                url: "{{ route('kpiEvaluation.getDate') }}"
             },
             columnDefs: [{
                 "defaultContent": "-",
