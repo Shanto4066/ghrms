@@ -433,10 +433,10 @@ class SideMenu
 
             'KPI' => [
                 'icon' => 'server',
-                'title' => 'KPI',
+                'title' => 'KPI Management',
                 'sub_menu' => [
 
-                    'domain_create' => [
+                    'kra' => [
                         'icon' => 'airplay',
                         'route_name' => 'kra.index',
                         'params' => [
@@ -444,7 +444,7 @@ class SideMenu
                         ],
                         'title' => 'KRA',
                     ],
-                    'email_create' => [
+                    'kpilist' => [
                         'icon' => 'airplay',
                         'route_name' => 'mkpi.index',
                         'params' => [
@@ -452,13 +452,22 @@ class SideMenu
                         ],
                         'title' => 'KPI',
                     ],
-                    'Assign_email' => [
+                    'empKpi' => [
                         'icon' => 'airplay',
                         'route_name' => 'kpiAssign.index',
                         'params' => [
                             'layout' => 'side-menu',
                         ],
                         'title' => 'Employee KPI',
+                    ],
+
+                    'kpi_evaluation' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'kpiEvaluation.index',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'KPI Evaluation',
                     ],
                 ],
             ],

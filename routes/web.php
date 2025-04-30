@@ -33,6 +33,7 @@ use App\Http\Controllers\company\BuLevelsController;
 use App\Http\Controllers\Leave\DutyTravelController;
 use App\Http\Controllers\company\SbuLevelsController;
 use App\Http\Controllers\holidays\HolidaysController;
+use App\Http\Controllers\Kpi\KpiEvaluationController;
 use App\Http\Controllers\Leave\LeavePeriodController;
 use App\Http\Controllers\Leave\LeavePolicyController;
 use App\Http\Controllers\company\BrandLevelsController;
@@ -422,6 +423,10 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/get-team-kpi-data', [AssignKpiController::class, 'getDate'])->name('kpiAssign.get-team-kpi-data');
     Route::get('/achived-kpi-to-employee/{id}', [AssignKpiController::class, 'achived'])->name('kpiAssign.achived');
     Route::get('/get-filter-data', [AssignKpiController::class, 'GetFilterData'])->name('kpiAssign.get-filter-data');
+
+    // kpi evaluation part
+    Route::get('/kpi-evaluation-list', [KpiEvaluationController::class, 'index'])->name('kpiEvaluation.index');
+    Route::get('/kpi-evaluation-of-employee/{empid}', [KpiEvaluationController::class, 'evaluation'])->name('kpiEvaluation.evaluation');
 });
 Route::middleware('auth')->group(function () {
     Route::get('logout1', [AuthController::class, 'logout'])->name('logout1');

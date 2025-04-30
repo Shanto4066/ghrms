@@ -23,8 +23,8 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-label-group in-border mt-3">
-                                    <select class="custom-select w-100 form-control select2 " id="f_emp_id"
-                                        name="f_emp_id" form="leave-search">
+                                    <select class="custom-select w-100 form-control select2 " id="emps_name"
+                                        name="emps_name" form="leave-search">
                                         <option value="">ALL</option>
 
                                     </select>
@@ -33,8 +33,8 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-label-group in-border mt-3">
-                                    <select class="custom-select w-100 form-control select2 " id="f_kpi_id"
-                                        name="f_kpi_id" form="leave-search">
+                                    <select class="custom-select w-100 form-control select2 " id="f_kpi_id" name="f_kpi_id"
+                                        form="leave-search">
                                         <option value="">ALL</option>
 
                                     </select>
@@ -43,8 +43,8 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-label-group in-border mt-3">
-                                    <select class="custom-select w-100 form-control select2 " id="f_kra_id"
-                                        name="f_kra_id" form="leave-search">
+                                    <select class="custom-select w-100 form-control select2 " id="f_kra_id" name="f_kra_id"
+                                        form="leave-search">
                                         <option value="">ALL</option>
 
                                     </select>
@@ -52,7 +52,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-4">
+                            <div class="col-md-6">
                                 <div class="form-label-group in-border mt-3">
                                     <select class="custom-select w-100 form-control select2 " id="period_id"
                                         name="period_id" form="leave-search">
@@ -65,7 +65,7 @@
                                     <label for="status">Period</label>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-6">
                                 <div class="form-label-group in-border mt-3">
                                     <select name="frequency" id="frequency" class="form-control">
                                         <option value="">=Frequency=</option>
@@ -78,16 +78,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-4">
-                                <div class="form-label-group in-border mt-3">
-                                    <select class="custom-select w-100 form-control select2 " id="frequency_value"
-                                        name="frequency_value" form="leave-search">
-                                        <option value="">ALL</option>
 
-                                    </select>
-                                    <label for="status">Frequency Value</label>
-                                </div>
-                            </div>
 
                         </div>
                     </form>
@@ -142,6 +133,30 @@
                 emptyTable: 'No data available in table',
             },
             ajax: "{{ route('mkpi.get-kpi-data') }}",
+            initComplete: function(row, data) {
+
+                var api = this.api();
+
+                // Generating select2 value and lavel from data
+
+                api.column(7).data().unique().sort().each(function(d, j) {
+                    $("#emps_name").append(new Option(d, d));
+                });
+                api.column(8).data().unique().sort().each(function(d, j) {
+                    $("#f_kpi_id").append(new Option(d, d));
+                });
+                api.column(9).data().unique().sort().each(function(d, j) {
+                    $("#f_kra_id").append(new Option(d, d));
+                });
+                // api.column(11).data().unique().sort().each(function(d, j) {
+                //     $("#frequency").append(new Option(d, d));
+                // });
+
+            },
+            columnDefs: [{
+                "defaultContent": "-",
+                "targets": "_all",
+            }],
             columns: [{
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex'
@@ -180,6 +195,7 @@
                         var frequency = row.frequency;
                         var frequency_value = row.frequency_value;
                         var weight = row.weight;
+
                         var target =
                             '<div class="text-xs"><i class="fa-brands fa-nfc-directional me-1"></i>' +
                             target + '/' + weight + '</div>';
@@ -188,7 +204,9 @@
                         var frequencyDisplay = frequency;
                         if (frequency === 'Monthly' && frequency_value) {
                             // Convert numeric month to month name
-                            var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                            var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+                                'Oct', 'Nov', 'Dec'
+                            ];
                             var monthIndex = parseInt(frequency_value) - 1; // Convert to 0-based index
                             if (monthIndex >= 0 && monthIndex < 12) {
                                 frequencyDisplay = frequency + ' (' + monthNames[monthIndex] + ')';
@@ -201,7 +219,8 @@
                             frequencyDisplay = frequency + ' (' + frequency_value + ')';
                         }
 
-                        var frequencyHtml = '<div class="text-xs text-primary">' + frequencyDisplay + '</div>';
+                        var frequencyHtml = '<div class="text-xs text-primary">' + frequencyDisplay +
+                            '</div>';
                         return target + frequencyHtml;
                     }
                 },
@@ -220,7 +239,8 @@
                         var html = '';
                         html += '<div class="row align-items-center">';
                         html +=
-                            '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' + kpi_ms_id + ',' + kpi_ds_id + ');">';
+                            '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
+                            kpi_ms_id + ',' + kpi_ds_id + ');">';
                         html += '<i class="fa fa-edit"></i> </button>';
                         html +=
                             '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 30px">';
@@ -228,15 +248,87 @@
                         html += '</div>';
                         return html;
                     }
-                }
+                },
+                {
+                    visible: false,
+                    data: 'emp_name'
+                },
+                {
+                    visible: false,
+                    data: 'name'
+                },
+                {
+                    visible: false,
+                    data: 'kra_name'
+                },
+                {
+                    visible: false,
+                    data: 'kpi_period_id'
+                },
+                {
+                    visible: false,
+                    data: 'frequency'
+                },
 
 
             ]
         });
 
+        $('#emps_name').on('change', function() {
+            if (this.value == '') {
+                aTable.columns(7).search('', true, false, false).draw(false);
+            } else {
+                regExSearch = '^' + this.value + '$';
+                aTable.columns(7).search(regExSearch, true, false).draw();
+            }
+            aTable.state.clear();
+        });
+        $('#f_kpi_id').on('change', function() {
+            if (this.value == '') {
+                aTable.columns(8).search('', true, false, false).draw(false);
+            } else {
+                regExSearch = '^' + this.value + '$';
+                aTable.columns(8).search(regExSearch, true, false).draw();
+            }
+            aTable.state.clear();
+        });
+        $('#f_kra_id').on('change', function() {
+            if (this.value == '') {
+                aTable.columns(9).search('', true, false, false).draw(false);
+            } else {
+                regExSearch = '^' + this.value + '$';
+                aTable.columns(9).search(regExSearch, true, false).draw();
+            }
+            aTable.state.clear();
+        });
+        $('#period_id').on('change', function() {
+
+
+            if (this.value == '') {
+                aTable.columns(10).search('', true, false, false).draw(false);
+            } else {
+                regExSearch = '^' + this.value + '$';
+                aTable.columns(10).search(regExSearch, true, false).draw();
+            }
+            aTable.state.clear();
+        });
+        $('#frequency').on('change', function() {
+
+
+            if (this.value == '') {
+                aTable.columns(11).search('', true, false, false).draw(false);
+            } else {
+                regExSearch = '^' + this.value + '$';
+                aTable.columns(11).search(regExSearch, true, false).draw();
+            }
+            aTable.state.clear();
+        });
+
         //Edit Model
         function edit(kpi_ms_id, kpi_ds_id) {
-            return window.location.href = "{{ route('mkpi.edit', ['kpi_ms_id' => ':kpi_ms_id', 'kpi_ds_id' => ':kpi_ds_id']) }}".replace(':kpi_ms_id', kpi_ms_id).replace(':kpi_ds_id', kpi_ds_id);
+            return window.location.href =
+                "{{ route('mkpi.edit', ['kpi_ms_id' => ':kpi_ms_id', 'kpi_ds_id' => ':kpi_ds_id']) }}".replace(':kpi_ms_id',
+                    kpi_ms_id).replace(':kpi_ds_id', kpi_ds_id);
         }
 
 
@@ -287,106 +379,106 @@
         $('#frequency_value').select2();
 
         // Function to update frequency value options based on selected frequency
-        $('#frequency').on('change', function() {
-            var frequency = $(this).val();
-            var $frequencyValue = $('#frequency_value');
+        // $('#frequency').on('change', function() {
+        //     var frequency = $(this).val();
+        //     var $frequencyValue = $('#frequency_value');
 
-            if (frequency === 'Weekly') {
-                // Add Week-01 to Week-53
-                $frequencyValue.empty().append('<option value="">=Weekly Value=</option>');
-                for (var i = 1; i <= 53; i++) {
-                    var weekNum = i.toString().padStart(2, '0');
-                    $frequencyValue.append('<option value="' + weekNum + '">Week-' + weekNum + '</option>');
-                }
-            } else if (frequency === 'Monthly') {
-                // Add months
-                $frequencyValue.empty().append('<option value="">=Monthly Value=</option>');
-                var months = [{
-                        name: 'Jan',
-                        value: '1'
-                    },
-                    {
-                        name: 'Feb',
-                        value: '2'
-                    },
-                    {
-                        name: 'Mar',
-                        value: '3'
-                    },
-                    {
-                        name: 'Apr',
-                        value: '4'
-                    },
-                    {
-                        name: 'May',
-                        value: '5'
-                    },
-                    {
-                        name: 'Jun',
-                        value: '6'
-                    },
-                    {
-                        name: 'Jul',
-                        value: '7'
-                    },
-                    {
-                        name: 'Aug',
-                        value: '8'
-                    },
-                    {
-                        name: 'Sep',
-                        value: '9'
-                    },
-                    {
-                        name: 'Oct',
-                        value: '10'
-                    },
-                    {
-                        name: 'Nov',
-                        value: '11'
-                    },
-                    {
-                        name: 'Dec',
-                        value: '12'
-                    }
-                ];
-                months.forEach(function(month) {
-                    $frequencyValue.append('<option value="' + month.value + '">' + month.name +
-                        '</option>');
-                });
-            } else if (frequency === 'Quarterly') {
-                // Add quarters
-                $frequencyValue.empty().append('<option value="">=Quarterly Value=</option>');
-                for (var i = 1; i <= 4; i++) {
-                    $frequencyValue.append('<option value="Q' + i + '">Q' + i + '</option>');
-                }
-            } else if (frequency === 'Yearly') {
-                // Get years from period
-                $frequencyValue.empty().append('<option value="">=Yearly Value=</option>');
-                var selectedPeriod = $('#period_id option:selected').text();
+        //     if (frequency === 'Weekly') {
+        //         // Add Week-01 to Week-53
+        //         $frequencyValue.empty().append('<option value="">=Weekly Value=</option>');
+        //         for (var i = 1; i <= 53; i++) {
+        //             var weekNum = i.toString().padStart(2, '0');
+        //             $frequencyValue.append('<option value="' + weekNum + '">Week-' + weekNum + '</option>');
+        //         }
+        //     } else if (frequency === 'Monthly') {
+        //         // Add months
+        //         $frequencyValue.empty().append('<option value="">=Monthly Value=</option>');
+        //         var months = [{
+        //                 name: 'Jan',
+        //                 value: '1'
+        //             },
+        //             {
+        //                 name: 'Feb',
+        //                 value: '2'
+        //             },
+        //             {
+        //                 name: 'Mar',
+        //                 value: '3'
+        //             },
+        //             {
+        //                 name: 'Apr',
+        //                 value: '4'
+        //             },
+        //             {
+        //                 name: 'May',
+        //                 value: '5'
+        //             },
+        //             {
+        //                 name: 'Jun',
+        //                 value: '6'
+        //             },
+        //             {
+        //                 name: 'Jul',
+        //                 value: '7'
+        //             },
+        //             {
+        //                 name: 'Aug',
+        //                 value: '8'
+        //             },
+        //             {
+        //                 name: 'Sep',
+        //                 value: '9'
+        //             },
+        //             {
+        //                 name: 'Oct',
+        //                 value: '10'
+        //             },
+        //             {
+        //                 name: 'Nov',
+        //                 value: '11'
+        //             },
+        //             {
+        //                 name: 'Dec',
+        //                 value: '12'
+        //             }
+        //         ];
+        //         months.forEach(function(month) {
+        //             $frequencyValue.append('<option value="' + month.value + '">' + month.name +
+        //                 '</option>');
+        //         });
+        //     } else if (frequency === 'Quarterly') {
+        //         // Add quarters
+        //         $frequencyValue.empty().append('<option value="">=Quarterly Value=</option>');
+        //         for (var i = 1; i <= 4; i++) {
+        //             $frequencyValue.append('<option value="Q' + i + '">Q' + i + '</option>');
+        //         }
+        //     } else if (frequency === 'Yearly') {
+        //         // Get years from period
+        //         $frequencyValue.empty().append('<option value="">=Yearly Value=</option>');
+        //         var selectedPeriod = $('#period_id option:selected').text();
 
-                // Clear existing options
-                $frequencyValue.empty();
+        //         // Clear existing options
+        //         $frequencyValue.empty();
 
-                if (selectedPeriod == "ALL") {
-                    $frequencyValue.append('<option value="">Select Period First</option>');
-                    $('#period_id').select2('open');
-                } else {
-                    $frequencyValue.append('<option value="">=Frequency Value=</option>');
-                    var periodStartDate = selectedPeriod.split('~')[0].trim();
-                    var periodEndDate = selectedPeriod.split('~')[1].trim();
-                    var startYear = new Date(periodStartDate).getFullYear();
-                    var endYear = new Date(periodEndDate).getFullYear();
+        //         if (selectedPeriod == "ALL") {
+        //             $frequencyValue.append('<option value="">Select Period First</option>');
+        //             $('#period_id').select2('open');
+        //         } else {
+        //             $frequencyValue.append('<option value="">=Frequency Value=</option>');
+        //             var periodStartDate = selectedPeriod.split('~')[0].trim();
+        //             var periodEndDate = selectedPeriod.split('~')[1].trim();
+        //             var startYear = new Date(periodStartDate).getFullYear();
+        //             var endYear = new Date(periodEndDate).getFullYear();
 
-                    for (var year = startYear; year <= endYear; year++) {
-                        $frequencyValue.append('<option value="' + year + '">' + year + '</option>');
-                    }
-                }
-            }
+        //             for (var year = startYear; year <= endYear; year++) {
+        //                 $frequencyValue.append('<option value="' + year + '">' + year + '</option>');
+        //             }
+        //         }
+        //     }
 
-            // Trigger change event to update select2
-            $frequencyValue.trigger('change');
-        });
+        //     // Trigger change event to update select2
+        //     $frequencyValue.trigger('change');
+        // });
 
         // Also update frequency values when period changes (for yearly frequency)
         $('#period_id').on('change', function() {
@@ -394,7 +486,5 @@
                 $('#frequency').trigger('change');
             }
         });
-
-
     </script>
 @endsection
