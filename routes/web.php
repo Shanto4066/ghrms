@@ -433,6 +433,7 @@ Route::group(['middleware' => ['auth','web']], function () {
 
     // Appraisal part
     Route::get('/appraisal-list', [AppraisalController::class, 'index'])->name('appraisal.index');
+    Route::post('/store-evaluation', [KpiEvaluationController::class, 'store'])->name('kpiEvaluation.store');
 });
 Route::middleware('auth')->group(function () {
     Route::get('logout1', [AuthController::class, 'logout'])->name('logout1');

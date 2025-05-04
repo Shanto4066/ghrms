@@ -2,32 +2,26 @@
 
 namespace App\Http\Controllers\Kpi;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use App\Models\Kpi\Kpi_m;
-use Illuminate\Support\Facades\Auth;
-use Yajra\DataTables\DataTables;
-use App\Models\Kpi\Kpi_period;
+use Exception;
 use App\Models\emp\Emp;
+use App\Models\Kpi\Kpi_m;
+use App\Models\Kpi\Kpi_d;
+use Illuminate\Http\Request;
+use App\Models\Kpi\Kpi_period;
+use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class KpiEvaluationController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+
     public function index()
     {
         return view('kpi.evaluation.index');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+
     public function evaluation(Request $request)
     {
         //empId
@@ -79,59 +73,35 @@ class KpiEvaluationController extends Controller
             ->make(true);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
+
     public function store(Request $request)
     {
-        //
+        dd($request->all());
+        try {
+            DB::beginTransaction();
+            // Create KPI detail records
+            foreach ($request->kpi_table_data as $kpiData) {
+
+
+                $kpiMs = Kpi_m::find($kpiData['kpi_mid']);
+                $kpiMs->frequency_value = $request->frequency_value;
+                $kpiMs->save();
+
+
+                $kpiDs = Kpi_d::where(['id' => $kpiData['kpi_ds_id'],'kpi_ms_id' => $kpiData['kpi_mid']])->first();
+                $kpiDs->achieved = $kpiData['evaluation'];
+                $kpiDs->save();
+            }
+
+            DB::commit();
+            return response()->json(['types' => 's', 'messege' => 'KPI data saved successfully.']);
+
+        } catch (Exception $e) {
+            DB::rollback();
+            return response()->json(['types' => 'e', 'messege' => $e->getMessage()]);
+        }
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
-    }
 }
