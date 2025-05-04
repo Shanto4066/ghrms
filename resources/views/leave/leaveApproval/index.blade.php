@@ -842,21 +842,7 @@
                                 }
                             }
                         }
-                        html +=
-                                            '<button type="button" class=" btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="application_details_model(' +
-                                            idd + ',' + from_date + ',' + leave_type + ',' + days_count +
-                                            ',' +
-                                            to_date +
-                                            ',' + quarter_declaration + ',' + reason + ',' + address + ',' +
-                                            remark +
-                                            ',' +
-                                            full_name + ',' + emp_desig + ',' + emp_dept + ',' + eid + ',' +
-                                            leave_name +
-                                            ',' + application_date + ',' + img_link + ',' + gnd + ',' +
-                                            employe_id + ');">';
 
-
-                                        html += '<i class="fa fa-list-check" ></i> </button>';
                         if (row.role_id == 1) {
                             html +=
                                 '<button type="button" class=" btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="application_details_model(' +
