@@ -7,6 +7,34 @@
             color: cornflowerblue;
             font-size: 11px;
         }
+
+        .radio-icon {
+            position: relative;
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+        }
+
+        .radio-icon i {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12px;
+            color: #28a745;
+        }
+
+        .radio-icon.disagree i {
+            color: #dc3545;
+        }
+
+        input[type="radio"]:checked+.radio-icon i {
+            display: block;
+        }
+
+        input[type="radio"]:not(:checked)+.radio-icon i {
+            display: none;
+        }
     </style>
 @endsection
 
@@ -80,6 +108,14 @@
                             <table class="table table-bordered" id="kpi-table">
                                 <thead>
                                     <tr>
+                                        <th colspan="8">
+                                            <div class="d-flex justify-content-end">
+                                                <button type="button" class="btn btn-primary btn-sm" id="agreeAllBtn">Agree
+                                                    All</button>
+                                            </div>
+                                        </th>
+                                    </tr>
+                                    <tr>
                                         <th width="45%">KPI</th>
                                         <th width="25%">KRA</th>
                                         <th width="10%">Weight</th>
@@ -98,7 +134,7 @@
                         <div class="card-footer">
                             <div class="d-flex justify-content-end">
                                 <a href="{{ url('kpi-assign-list') }}" class="btn btn-danger btn-sm me-2">Cancel</a>
-                                <button type="submit" class="btn btn-primary btn-sm ">Save</button>
+                                <button type="button" onclick="save()" class="btn btn-primary btn-sm " id="saveBtn">Save</button>
                             </div>
                         </div>
                     </form>
@@ -284,26 +320,40 @@
                             (item.weight || '') + '" name="weight" placeholder="Weight">' +
                             '</td>' +
                             '<td class="m-0 p-0">' +
-                            '<input type="text" value="' + (item.target || '') +
+                            '<input type="text" value="' + (item.target ? Math.floor(item.target) :
+                            '') +
                             '" class="form-control form-control-sm" name="target" placeholder="Target" readonly>' +
                             '</td>' +
                             '<td class="m-0 p-0">' +
                             '<input type="text" class="form-control form-control-sm" name="achived" value="' +
-                            (item.achieved || '') + '" placeholder="achived" readonly>' +
+                            (item.achieved ? Math.floor(item.achieved) : '') +
+                            '" placeholder="achived" readonly>' +
                             '</td>' +
                             '<td class="m-0 p-0">' +
-                            '<input type="text" class="form-control form-control-sm" name="evaluation" value="' +
-                            (item.evaluation || '') + '" placeholder="evaluation">' +
+                            '<input type="text" disabled class="form-control form-control-sm" name="evaluation" value="' +
+                            (item.evaluation ? Math.floor(item.evaluation) : '') +
+                            '" placeholder="evaluation">' +
                             '</td>' +
 
                             '<td class="m-0 p-0 text-center">' +
-                            '<input type="checkbox" class="form-check-input ml-2 agreed-disagreed" name="agreed"  placeholder="evaluation">' +
+                            '<input type="radio" class="form-check-input ml-2 agreed-disagreed" name="agreed_disagreed_' +
+                            item.id + '" value="agreed" id="agreed_' + item.id + '">' +
+                            '<label class="radio-icon" for="agreed_' + item.id +
+                            '"><i class="fas fa-check-double"></i></label>' +
                             '</td>' +
 
                             '<td class="m-0 p-0 text-center">' +
-                            '<input type="checkbox" class="form-check-input ml-2 agreed-disagreed" name="disagreed"  placeholder="evaluation">' +
+                            '<input type="radio" class="form-check-input ml-2 agreed-disagreed" name="agreed_disagreed_' +
+                            item.id + '" value="disagreed" id="disagreed_' + item.id + '">' +
+                            '<label class="radio-icon disagree" for="disagreed_' + item.id +
+                            '"><i class="fas fa-times"></i></label>' +
                             '</td>' +
-
+                            '<td class="m-0 p-0">' +
+                            '<input type="hidden" value="' + (item.kpim_id || '') +'" class="form-control form-control-sm" name="kpi_mid" readonly>' +
+                            '</td>' +
+                            '<td class="m-0 p-0">' +
+                            '<input type="hidden" value="' +(item.kpid_id || '') +'" class="form-control form-control-sm" name="kpi_ds_id" readonly>' +
+                            '</td>' +
                             '</tr>';
 
                         $("#kpi-table tbody").append(row);
@@ -313,10 +363,148 @@
         }
 
         $(document).on('change', '.agreed-disagreed', function() {
+            var $radio = $(this);
+            var $row = $radio.closest('tr');
+            var $evaluationField = $row.find('input[name="evaluation"]');
+            var achievedValue = $row.find('input[name="achived"]').val();
+            var targetValue = $row.find('input[name="target"]').val();
 
-            var $checkbox = $(this);
-            var $row = $checkbox.closest('tr');
-            $row.find('.agreed-disagreed').not(this).prop('disabled', $checkbox.is(':checked'));
+            // Always copy achieved value to evaluation field
+            $evaluationField.val(achievedValue);
+
+            if ($radio.val() === 'agreed') {
+                // If agreed, disable evaluation
+                $evaluationField.prop('readonly', true);
+                $evaluationField.prop('disabled', true);
+            } else if ($radio.val() === 'disagreed') {
+                // If disagreed, enable evaluation for editing
+                $evaluationField.prop('readonly', false);
+                $evaluationField.prop('disabled', false);
+            }
         });
+
+        // Add validation for evaluation field
+        $(document).on('input', 'input[name="evaluation"]', function() {
+            var $evaluationField = $(this);
+            var $row = $evaluationField.closest('tr');
+            var targetValue = parseFloat($row.find('input[name="target"]').val()) || 0;
+            var currentValue = parseFloat($evaluationField.val()) || 0;
+
+            if (currentValue > targetValue) {
+                $evaluationField.val(targetValue);
+                message('Evaluation value cannot exceed target value of ' + targetValue, '#FF0000', 'white',
+                    'error', 'Error');
+            }
+        });
+
+        // Agree All functionality
+        $('#agreeAllBtn').on('click', function() {
+            var $button = $(this);
+            var isAgreeAll = $button.text() === 'Agree All';
+
+            var $rows = $('#kpi-table tbody tr');
+            $rows.each(function() {
+                var $row = $(this);
+                var $agreedRadio = $row.find('input[value="agreed"]');
+                var $disagreedRadio = $row.find('input[value="disagreed"]');
+                var $evaluationField = $row.find('input[name="evaluation"]');
+                var achievedValue = $row.find('input[name="achived"]').val();
+                var targetValue = $row.find('input[name="target"]').val();
+
+                // Always copy achieved value to evaluation field
+                $evaluationField.val(achievedValue);
+
+                if (isAgreeAll) {
+                    // Agree All
+                    $agreedRadio.prop('checked', true);
+                    $disagreedRadio.prop('checked', false);
+                    $evaluationField.prop('readonly', true);
+                    $evaluationField.prop('disabled', true);
+                } else {
+                    // Disagree All
+                    $agreedRadio.prop('checked', false);
+                    $disagreedRadio.prop('checked', true);
+                    $evaluationField.prop('readonly', false);
+                    $evaluationField.prop('disabled', false);
+                }
+            });
+
+            // Toggle button text
+            $button.text(isAgreeAll ? 'Disagree All' : 'Agree All');
+        });
+
+        // Save data to database using ajax
+        function save() {
+
+            var frequency = $('#frequency').val();
+            var frequencyValue = $('#frequency_value').val();
+
+            if (!frequency) {
+                message('Please select frequency', '#FF0000', 'white', 'error', 'Error');
+                return false;
+            }
+
+            if (!frequencyValue) {
+                message('Please select frequency value', '#FF0000', 'white', 'error', 'Error');
+                return false;
+            }
+
+            //add #kpi-table table data to array
+            var kpiTableData = [];
+            $('#kpi-table tbody tr').each(function() {
+                const row = $(this);
+                kpiTableData.push({
+                    kpi_name: row.find('input[name="kpi_name"]').val(),
+                    kra_name: row.find('input[name="kra_name"]').val(),
+                    weight: row.find('input[name="weight"]').val(),
+                    target: row.find('input[name="target"]').val(),
+                    achived: row.find('input[name="achived"]').val(),
+                    evaluation: row.find('input[name="evaluation"]').val(),
+                    kpi_mid: row.find('input[name="kpi_mid"]').val(),
+                    kpi_ds_id: row.find('input[name="kpi_ds_id"]').val()
+                });
+            });
+
+            console.log(kpiTableData);
+
+
+            $.ajax({
+                beforeSend: function() {
+                    $('#spinShowHide').show();
+                    $('#llogo').addClass('spinner');
+                },
+                error: function(res) {
+                    $('#spinShowHide').hide();
+                    $('#llogo').removeClass('spinner');
+                    const ErrowArray = res.responseJSON['message'];
+                    const EE = res.responseJSON['exception'];
+                    const msgs = ErrowArray.split(':');
+                    if (EE == 'ErrorException') {
+                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                    } else {
+                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                    }
+                },
+                complete: function() {
+                    $('#spinShowHide').hide();
+                    $('#llogo').removeClass('spinner');
+                },
+                type: 'POST',
+                url: "{{ route('kpiAssign.store') }}", // Route
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: {
+                    kpi_table_data: kpiTableData,
+                    frequency: frequency,
+                    frequency_value: frequencyValue
+                },
+                cache: false,
+                success: function(res) {
+                    message(res.messege, '#29912b', 'white', 'Success', 'Success');
+                }
+            });
+
+        }
     </script>
 @endsection

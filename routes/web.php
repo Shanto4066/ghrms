@@ -429,6 +429,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/kpi-evaluation-list', [KpiEvaluationController::class, 'index'])->name('kpiEvaluation.index');
     Route::get('/kpi-evaluation-of-employee/{empid}', [KpiEvaluationController::class, 'evaluation'])->name('kpiEvaluation.evaluation');
     Route::get('/kpi-evaluation-getDate', [KpiEvaluationController::class, 'getDate'])->name('kpiEvaluation.getDate');
+    Route::post('/store-evaluation', [KpiEvaluationController::class, 'store'])->name('kpiEvaluation.store');
 });
 Route::middleware('auth')->group(function () {
     Route::get('logout1', [AuthController::class, 'logout'])->name('logout1');

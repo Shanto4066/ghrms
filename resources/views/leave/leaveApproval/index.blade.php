@@ -538,6 +538,9 @@
             var allInputs = $("#myform").serialize();
             var formData = new FormData(myform);
 
+            var leave_id=$('#leave_id').val();
+            $('.cur-'+leave_id').val()
+
             if (firstValue == allInputs) {
                 message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
             } else {
@@ -693,11 +696,12 @@
                 },
                 {
                     data: 'status',
-                    render: function(data, row) {
+                    render: function(data, type,row) {
+                        var ids=row.id;
                         if (data == 1) {
                             var html = '';
                             html +=
-                                '<span class="py-1 px-2 rounded-pill fs-xs w3-deep-orange text-white cursor-pointer fw-medium">';
+                                '<span class="py-1 cur-'+ids+' px-2 rounded-pill fs-xs w3-deep-orange text-white cursor-pointer fw-medium">';
                             html += ' Applied </span>';
                             html += '<br> <br>';
                             html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
@@ -706,7 +710,7 @@
                         } else if (data == 2) {
                             var html = '';
                             html +=
-                                '<span class="py-1 px-2 rounded-pill fs-xs bg-theme-13 text-white cursor-pointer fw-medium">';
+                                '<span class="py-1 cur-'+ids+' px-2 rounded-pill fs-xs bg-theme-13 text-white cursor-pointer fw-medium">';
                             html += 'Request For Revised </span>';
                             html += '<br> <br>';
                             html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
@@ -715,7 +719,7 @@
 
                             var html = '';
                             html +=
-                                '<span class="py-1 px-2 rounded-pill fs-xs bg-info text-white cursor-pointer fw-medium">';
+                                '<span class="py-1 cur-'+ids+' px-2 rounded-pill fs-xs bg-info text-white cursor-pointer fw-medium">';
                             html += ' Recommended </span>';
                             html += '<br> <br>';
                             html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
@@ -724,7 +728,7 @@
 
                             var html = '';
                             html +=
-                                '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
+                                '<span class="py-1 cur-'+ids+' px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
                             html += ' Approved </span>';
                             html += '<br> <br>';
                             html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
@@ -733,7 +737,7 @@
 
                             var html = '';
                             html +=
-                                '<span class="py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium">';
+                                '<span class="py-1 cur-'+ids+' px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium">';
                             html += ' Rejected </span>';
                             html += '<br> <br>';
                             html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
@@ -744,7 +748,7 @@
 
                             var html = '';
                             html +=
-                                '<span class="py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium">';
+                                '<span class="py-1 cur-'+ids+' px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium">';
                             html += 'Cancel </span>';
                             html += '<br> <br>';
                             html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
@@ -754,7 +758,7 @@
 
                             var html = '';
                             html +=
-                                '<span class="py-1 px-2 rounded-pill fs-xs bg-info text-white cursor-pointer fw-medium">';
+                                '<span class="py-1 cur-'+ids+' px-2 rounded-pill fs-xs bg-info text-white cursor-pointer fw-medium">';
                             html += 'Acknowledgment </span>';
                             html += '<br> <br>';
                             html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
@@ -764,7 +768,7 @@
 
                             var html = '';
                             html +=
-                                '<span class="py-1 px-2 rounded-pill fs-xs w3-purple text-white cursor-pointer fw-medium">';
+                                '<span class="py-1 cur-'+ids+' px-2 rounded-pill fs-xs w3-purple text-white cursor-pointer fw-medium">';
                             html += 'Revised </span>';
                             html += '<br> <br>';
                             html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
@@ -897,6 +901,12 @@
             } else {
                 aTable.columns(6).search(text).draw();
             }
+
+        });
+        $('#status').on('change', function() {
+
+            var text = this.options[this.selectedIndex].text;
+            console.log(text);
 
         });
 
