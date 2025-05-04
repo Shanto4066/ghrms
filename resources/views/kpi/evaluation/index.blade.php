@@ -334,11 +334,7 @@
                         var html = '';
                         html += '<div class="d-block">';
                         html += '<div class="titles" >' + weight + '</div>';
-
-
-                        html +=
-                            '<div class="titles_blue" style="font-size:13px;"> <i class="fa-brands fa-nfc-directional me-1"></i>' +
-                            target + '</div>';
+                        html += '<div class="titles_blue" style="font-size:13px;"> <i class="fa-brands fa-nfc-directional me-1"></i>' +target + '</div>';
                         html += '<div class="titles_blue" style="font-size:13px;">' + frequency_value +
                             '</div>';
                         html += '</div>';
