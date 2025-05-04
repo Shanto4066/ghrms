@@ -46,24 +46,39 @@ class KpiEvaluationController extends Controller
         $role_id = Auth::user()->role_id;
 
         if ($role_id == 1) {
-            $data = DB::table('v_emp_info')
-            ->selectRaw('id,machine_id,emp_code,full_name,ifnull(desig_name,"") desig_name,ifnull(depart_name,"") depart_name,ifnull(company,"") company,image_path,gender,ifnull(emp_type,"")emp_type,ifnull(emp_status,"") as estatuski,blood_group,doj,job_age,office_mobile,office_email,personal_mobile,personal_email,office_extension,confirmation_date,marital_status,lm_name')
-            ->orderByDesc('id')
+            // $data = DB::table('v_emp_info')
+            // ->selectRaw('id,machine_id,emp_code,full_name,ifnull(desig_name,"") desig_name,ifnull(depart_name,"") depart_name,ifnull(company,"") company,image_path,gender,ifnull(emp_type,"")emp_type,ifnull(emp_status,"") as estatuski,blood_group,doj,job_age,office_mobile,office_email,personal_mobile,personal_email,office_extension,confirmation_date,marital_status,lm_name')
+            // ->orderByDesc('id')
+            // ->get();
+
+            //version 2.0
+            $data = DB::table('kpi_ds as kds')
+            ->where('achieved','<>','0.00')
+            ->join('kpi_ms as km', 'km.id', '=', 'kds.kpi_ms_id')
+            ->join('kras as k', 'k.id', '=', 'kds.kra_id')
+            ->join('v_emp_info as ve', 've.id', '=', 'km.emp_id')
+            ->selectRaw('kds.id, ve.emp_code, ve.full_name, ifnull(ve.desig_name,"") desig_name, ifnull(ve.depart_name,"") depart_name, ifnull(ve.company,"") company,ve.image_path as image_path,
+            kds.name as kpi_name, k.kra_name,
+            kds.achieved as achieved, kds.weight as weight, kds.target as target, km.frequency_value as frequency_value, km.frequency as frequency
+            ')->orderByDesc('ve.id')
             ->get();
+
+
+
         } else if ($role_id == 4) {
-            $data = DB::table('v_emp_info')
-            ->where('lm_id', $lm_id)
-            ->selectRaw('id,machine_id,emp_code,full_name,ifnull(desig_name,"") desig_name,ifnull(depart_name,"") depart_name,ifnull(company,"") company,image_path,gender,ifnull(emp_type,"")emp_type,ifnull(emp_status,"") as estatuski,blood_group,doj,job_age,office_mobile,office_email,personal_mobile,personal_email,office_extension,confirmation_date,marital_status,lm_name')
-            ->orderByDesc('id')
-            ->get();
+            // $data = DB::table('v_emp_info')
+            // ->where('lm_id', $lm_id)
+            // ->selectRaw('id,machine_id,emp_code,full_name,ifnull(desig_name,"") desig_name,ifnull(depart_name,"") depart_name,ifnull(company,"") company,image_path,gender,ifnull(emp_type,"")emp_type,ifnull(emp_status,"") as estatuski,blood_group,doj,job_age,office_mobile,office_email,personal_mobile,personal_email,office_extension,confirmation_date,marital_status,lm_name')
+            // ->orderByDesc('id')
+            // ->get();
         }else{
             $hobe = Auth::user()->role_id;
 
-            $data = DB::table('v_emp_info')
-            ->where('hobu_id', $hobe)
-            ->selectRaw('id,machine_id,emp_code,full_name,ifnull(desig_name,"") desig_name,ifnull(depart_name,"") depart_name,ifnull(company,"") company,image_path,gender,ifnull(emp_type,"")emp_type,ifnull(emp_status,"") as estatuski,blood_group,doj,job_age,office_mobile,office_email,personal_mobile,personal_email,office_extension,confirmation_date,marital_status,lm_name')
-            ->orderByDesc('id')
-            ->get();
+            // $data = DB::table('v_emp_info')
+            // ->where('hobu_id', $hobe)
+            // ->selectRaw('id,machine_id,emp_code,full_name,ifnull(desig_name,"") desig_name,ifnull(depart_name,"") depart_name,ifnull(company,"") company,image_path,gender,ifnull(emp_type,"")emp_type,ifnull(emp_status,"") as estatuski,blood_group,doj,job_age,office_mobile,office_email,personal_mobile,personal_email,office_extension,confirmation_date,marital_status,lm_name')
+            // ->orderByDesc('id')
+            // ->get();
         }
 
 

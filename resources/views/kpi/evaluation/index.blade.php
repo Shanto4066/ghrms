@@ -28,6 +28,7 @@
             background-color: #14ae5c;
             transition: width 0.6s ease;
         }
+
         .progress-bar-failure {
 
             display: flex;
@@ -66,6 +67,119 @@
 
                 </tbody>
             </table>
+        </div>
+    </div>
+    <div id="kpi_evaluation_details" class="modal zoomer" data-bs-backdrop="static" data-keyboard="false" tabindex="-1"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <form id="myform">
+                    <!-- BEGIN: Modal Header -->
+                    <div class="modal-header w3-indigo">
+                        <i data-feather="plus-square" class="w-5 h-5 me-2"></i>
+                        <h2 class="fw-medium fs-base me-auto">KPI Details</h2>
+                    </div>
+                    <!-- END: Modal Header -->
+                    <!-- BEGIN: Modal Body -->
+                    <div class="modal-body">
+                        <div class="row" id="spinShowHide" style="display: none">
+                            <div class="container position-relative text-center">
+                                <div class="row hvr-icon-spin">
+                                    <div class="logo">
+                                        <img src="{{ URL::asset('/resources/images/appimages/l1.png') }}" alt="profile Pic"
+                                            height="35" width="35" id="nslogo" class="hvr-icon spinner" />
+                                    </div>
+                                    <div class="position-absolute top-0 start-0"><img
+                                            src="{{ URL::asset('/resources/images/appimages/l2.png') }}" height="35"
+                                            width="35">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-3 mb-3">
+
+                            </div>
+                            <div class="col-md-9">
+
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END: Modal Body -->
+                    <!-- BEGIN: Modal Footer -->
+                    <div class="modal-footer text-end mt-10">
+
+                        <button type="button" data-bs-dismiss="modal" onclick="closeModal()"
+                            class="btn-hover-sm color-11 hvr-grow me-5"><i data-feather="x" class="w-5 h-5"></i>
+                            Cancel</button>
+
+
+                        <button type="button" onclick="FromsCheck();" form="myform"
+                            class="btn-hover-sm color-5 hvr-grow"><i data-feather="save" class="w-5 h-5"></i>
+                            Save</button>
+                    </div>
+                    <!-- END: Modal Footer -->
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="kpi_disAgree_details" class="modal zoomer" data-bs-backdrop="static" data-keyboard="false" tabindex="-1"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <form id="myform">
+                    <!-- BEGIN: Modal Header -->
+                    <div class="modal-header w3-indigo">
+                        <i data-feather="plus-square" class="w-5 h-5 me-2"></i>
+                        <h2 class="fw-medium fs-base me-auto">KPI Disagree</h2>
+                    </div>
+                    <!-- END: Modal Header -->
+                    <!-- BEGIN: Modal Body -->
+                    <div class="modal-body">
+                        <div class="row" id="spinShowHide" style="display: none">
+                            <div class="container position-relative text-center">
+                                <div class="row hvr-icon-spin">
+                                    <div class="logo">
+                                        <img src="{{ URL::asset('/resources/images/appimages/l1.png') }}" alt="profile Pic"
+                                            height="35" width="35" id="nslogo" class="hvr-icon spinner" />
+                                    </div>
+                                    <div class="position-absolute top-0 start-0"><img
+                                            src="{{ URL::asset('/resources/images/appimages/l2.png') }}" height="35"
+                                            width="35">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-3 mb-3">
+
+                            </div>
+                            <div class="col-md-9">
+
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END: Modal Body -->
+                    <!-- BEGIN: Modal Footer -->
+                    <div class="modal-footer text-end mt-10">
+
+                        <button type="button" data-bs-dismiss="modal" onclick="closeModal()"
+                            class="btn-hover-sm color-11 hvr-grow me-5"><i data-feather="x" class="w-5 h-5"></i>
+                            Cancel</button>
+
+
+                        <button type="button" onclick="FromsCheck();" form="myform"
+                            class="btn-hover-sm color-5 hvr-grow"><i data-feather="save" class="w-5 h-5"></i>
+                            Save</button>
+                    </div>
+                    <!-- END: Modal Footer -->
+                </form>
+            </div>
         </div>
     </div>
 @endsection
@@ -120,38 +234,26 @@
                 "targets": 0
             }, ],
             columns: [{
-                    className: 'never',
-                    visible: false,
-                    data: 'company',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'full_name',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'depart_name',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'desig_name',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'emp_type',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'estatuski',
-                }, {
-                    className: 'never',
-                    title: 'ID',
-                    width: '2%',
-                    data: 'id',
+                    data: 'DT_RowIndex',
+                    title: 'DT_RowIndex',
                 },
                 {
                     data: 'DT_RowIndex',
-                    title: 'SL'
+                    title: 'SL',
+                },
+                {
+
+                    title: 'KPI Name & KRA',
+                    render: function(data, type, row) {
+                        var kpi_name = row.kpi_name || 'Empty';
+                        var kra_name = row.kra_name || 'Empty';
+                        var html = '';
+                        html += '<div class="d-block">';
+                        html += '<div class="titles" >' + kpi_name + '</div>';
+                        html += '<div class="titles_blue" style="font-size:13px;">' + kra_name + '</div>';
+                        html += '</div>';
+                        return html;
+                    }
                 },
 
                 {
@@ -161,6 +263,10 @@
 
                         var full_name = row.full_name || 'Empty';
                         var emp_code = row.emp_code || 'Empty';
+                        var desig_name = row.desig_name || 'Empty';
+                        var depart_name = row.depart_name || 'Empty';
+                        var company = row.company || 'Empty';
+
                         var man = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
                         var wman = "'" + "{{ asset('resources/images/appimages/female.svg') }}" + "'";
                         var image_path = '';
@@ -169,7 +275,7 @@
                         }
 
                         var html = '';
-                        html+= '<div class="row"> <div class="col-2">';
+                        html += '<div class="row"> <div class="col-2">';
                         if (row.gender == 'Male') {
 
                             html +=
@@ -202,100 +308,63 @@
                         html += '<div class="d-block" style="padding-left: 10px;">';
                         html += '<div class="titles" >' + full_name + '</div>';
                         html += '<div class="titles_blue" style="font-size:13px;">' + emp_code + '</div>';
-
-                        html += '</div>';
-
-                        html += '</div>';
-
-
-
-                        return html;
-                    }
-                },
-                {
-                    width: '10',
-                    title: 'Designation & Department',
-                    render: function(data, type, row) {
-
-                        var desig_name = row.desig_name || 'Empty';
-                        var depart_name = row.depart_name || 'Empty';
-                        // var company = row.company || 'Empty';
-                        var doj = row.doj || 'Empty';
-                        var job_age = row.job_age || 'Empty';
-
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + desig_name + '</div>';
+                        html += '<div class="titles_blue" style="font-size:13px;">' + desig_name + '</div>';
                         html += '<div class="titles_blue" style="font-size:13px;">' + depart_name +
-                        '</div>';
-                        html += '<div class="titles" >' + doj + ' | ' + job_age + '</div>';
+                            '</div>';
+                        html += '<div class="titles_blue" style="font-size:13px;">' + company + '</div>';
+
+                        html += '</div>';
+
+                        html += '</div>';
+
+
+
+                        return html;
+                    }
+                },
+                {
+
+                    title: 'Weight, Frequency, Frequency Value & Target',
+                    render: function(data, type, row) {
+                        var weight = row.weight || 'Empty';
+                        var frequency = row.frequency || 'Empty';
+                        var frequency_value = row.frequency_value || 'Empty';
+                        var target = row.target || 'Empty';
+
+                        var html = '';
+                        html += '<div class="d-block">';
+                        html += '<div class="titles" >' + weight + '</div>';
+
+
+                        html +=
+                            '<div class="titles_blue" style="font-size:13px;"> <i class="fa-brands fa-nfc-directional me-1"></i>' +
+                            target + '</div>';
+                        html += '<div class="titles_blue" style="font-size:13px;">' + frequency_value +
+                            '</div>';
                         html += '</div>';
 
                         return html;
+
                     }
                 },
+
                 {
-                    title: 'Total KPI & Period',
+                    title: 'Achievement',
                     render: function(data, type, row) {
 
 
-                        var kpi_count = 20;
-                        var period = '01 Jan 2023 - 31 Dec 2023';
+                        var achived = row.achieved || 'Empty';
+                        // var period = '01 Jan 2023 - 31 Dec 2023';
                         var html = '';
                         html += '<div class="d-block">';
-                        html += '<div class="titles" >' + kpi_count + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + period + '</div>';
+                        html += '<div class="titles" >' + achived + '</div>';
+                        // html += '<div class="titles_blue" style="font-size:13px;">' + period + '</div>';
                         return html;
 
                     }
                 },
-                {
-                    title: 'Line Manager',
-                    render: function(data, type, row) {
 
 
-                        var Line_manager = row.lm_name || 'Empty';
-
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + Line_manager + '</div>';
-                        return html;
-
-                    }
-                },
-                {
-                    title: 'KPI Ratio',
-                    render: function(data, type, row) {
-
-
-                        var progress =
-                            '<div class="progress h-3"><div class="progress-bar-success w-2/3" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"> 70%</div> </div>';
-
-                        var failure =
-                            '<div class="progress h-3 mt-2"><div class="progress-bar-failure w-3/2" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"> 30%</div> </div>';
-                        var html = '';
-
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + progress + '</div>';
-                        html += '<div class="titles" >' + failure + '</div>';
-                        return html;
-
-                    }
-                },
-                {
-                    title: 'Status',
-                    render: function(data, type, row) {
-
-                        var status = 'On Track';
-
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles">' + status + '</div>';
-
-                        html += '</div>';
-                        return html;
-                    }
-                },
                 {
                     width: '20%',
                     title: 'Actions',
@@ -303,9 +372,13 @@
                         var idd = "'" + row.id + "'";
                         var html = '';
                         html += '<div class="d-flex justify-content-center align-items-center">';
-                        // html +=
-                        //     '<div><button class="btn btn-sm btn-primary hvr-grow m-1" onclick="CallEdit(' +
-                        //     idd + ',1)" ><i class="fa fa-campground"></i></button></div>';
+
+                        html +=
+                            '<button type="button" class=" btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="agree_details_modal(' +
+                            idd + ')" ><i class="fa fa-check text-white"></i></button>';
+                        html +=
+                            '<button type="button" class=" btn btn-sm btn-danger hvr-grow m-1" style="width: 30px" onclick="kpi_disAgree_modal(' +
+                            idd + ')" ><i class="fa fa-times text-white"></i></button>';
                         html +=
                             '<div><button class="btn btn-sm btn-warning hvr-grow m-1" onclick="CallEdit(' +
                             idd + ',2)" ><i class="fa fa-trophy text-white"></i></button></div>';
@@ -321,149 +394,9 @@
         });
 
         // all select2 value change trigger
-        $('#pCompany').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(0).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(0).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
-        $('#pEmp').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(1).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(1).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
-        $('#pDept').on('change', function() {
 
-            if (this.value == '') {
-                aTable.columns(2).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(2).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
-        $('#pDesig').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(3).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(3).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
-        $('#pType').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(4).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(4).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
-        $('#pStatus').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(5).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(5).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
 
-        $('#EntryTable').on('change', 'input.editor-active', function() {
 
-            if ($(this).prop("checked") == true) {
-
-                $.ajax({
-                    beforeSend: function() {
-                        $("#llogo").addClass("spinner");
-                    },
-                    error: function() {
-                        $("#llogo").removeClass("spinner");
-                    },
-                    complete: function() {
-                        $("#llogo").removeClass("spinner");
-                    },
-                    type: "GET",
-                    url: "{{ route('pimupdateUserStatus') }}", // Route
-                    data: {
-                        'rowId': ListRowID,
-                        'Status_value': 'Active'
-                    },
-                    success: function(res) {
-                        message(res.mes, '#29912b', 'white', 'error',
-                            'Success');
-                    }
-                })
-
-            } else {
-
-                $.ajax({
-                    beforeSend: function() {
-                        $("#llogo").addClass("spinner");
-                    },
-                    error: function() {
-                        $("#llogo").removeClass("spinner");
-                    },
-                    complete: function() {
-                        $("#llogo").removeClass("spinner");
-                    },
-                    type: "GET",
-                    url: "{{ route('pimupdateUserStatus') }}", // Route
-                    data: {
-                        'rowId': ListRowID,
-                        'Status_value': 'Inactive'
-                    },
-                    success: function(res) {
-                        message(res.mes, '#29912b', 'white', 'error',
-                            'Success');
-                    }
-                })
-            }
-        });
 
         // Get Row ID for Edit
         function aChange(rowID) {
@@ -515,10 +448,19 @@
             aTable.state.save(true);
             if (ty == 1) {
                 // window.location.href = route('kpiAssign.create', eid);
-            } else if (ty == 2){
+            } else if (ty == 2) {
 
                 window.location.href = route('kpiEvaluation.evaluation', eid);
             }
+
+        }
+
+        function agree_details_modal(idd) {
+            $('#kpi_evaluation_details').modal('show');
+
+        }
+        function kpi_disAgree_modal(idd) {
+            $('#kpi_disAgree_details').modal('show');
 
         }
     </script>
