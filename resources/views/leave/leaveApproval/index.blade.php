@@ -539,7 +539,9 @@
             var formData = new FormData(myform);
 
             var leave_id=$('#leave_id').val();
-            $('.cur-'+leave_id').val()
+           var state = $('#status').find(":selected").text();
+
+            $('.cur-'+leave_id).html(state);
 
             if (firstValue == allInputs) {
                 message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
@@ -581,9 +583,9 @@
 
                             document.getElementById('myform').reset();
 
-                            $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-                                // $.switcher();
-                            });
+                            // $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
+                            //     // $.switcher();
+                            // });
                         }
                     }
 
@@ -840,6 +842,7 @@
                                 }
                             }
                         }
+
                         if (row.role_id == 1) {
                             html +=
                                 '<button type="button" class=" btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="application_details_model(' +
@@ -903,12 +906,12 @@
             }
 
         });
-        $('#status').on('change', function() {
+        // $('#status').on('change', function() {
 
-            var text = this.options[this.selectedIndex].text;
-            console.log(text);
+        //     var text = this.options[this.selectedIndex].text;
+        //     console.log(text);
 
-        });
+        // });
 
         function application_details_model(idd, from_date, leave_type, days_count, to_date, quarter_declaration, reason,
             address, remark, full_name, emp_desig, emp_dept, eid, leave_name, application_date, img_link, gnd, employe_id) {

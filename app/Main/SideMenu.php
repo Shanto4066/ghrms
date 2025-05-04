@@ -472,6 +472,22 @@ class SideMenu
                 ],
             ],
 
+            'Appraisal' => [
+                'icon' => 'server',
+                'title' => 'Appraisal Management',
+                'sub_menu' => [
+
+                    'kra' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'kra.index',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'KRA',
+                    ]
+                ],
+            ],
+
             'log_out' => [
                 'icon' => 'log-out',
                 'route_name' => 'logout1',
