@@ -29,7 +29,6 @@
         }
 
         .knob1 {
-
             padding: 0px !important;
             appearance: none !important;
             width: 44px !important;

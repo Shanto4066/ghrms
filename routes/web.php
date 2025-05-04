@@ -434,6 +434,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     // Appraisal part
     Route::get('/appraisal-list', [AppraisalController::class, 'index'])->name('appraisal.index');
     Route::post('/store-evaluation', [KpiEvaluationController::class, 'store'])->name('kpiEvaluation.store');
+    Route::get('/get-kpi-details/{msId}/{dsId}', [KpiEvaluationController::class, 'getKpiDetails'])->name('kpiEvaluation.getKpiDetails');
 });
 Route::middleware('auth')->group(function () {
     Route::get('logout1', [AuthController::class, 'logout'])->name('logout1');

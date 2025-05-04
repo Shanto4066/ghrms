@@ -97,28 +97,135 @@
                             </div>
                         </div>
 
+                        {{-- details here --}}
                         <div class="row">
-
-                            <div class="col-md-3 mb-3">
-
+                            <!-- Employee Info Card -->
+                            <div class="col-md-4">
+                                <div class="card shadow-sm">
+                                    <div class="card-body text-center">
+                                        <div class="mb-3">
+                                            <img id="emp_image" src="" alt="Employee" class="rounded-circle" style="width: 100px; height: 100px; object-fit: cover;">
+                                        </div>
+                                        <h5 id="emp_name" class="mb-1"></h5>
+                                        <p id="emp_code" class="text-muted mb-1"><i class="fas fa-id-card me-2"></i></p>
+                                        <p id="emp_designation" class="text-muted mb-1"><i class="fas fa-user-tie me-2"></i></p>
+                                        <p id="emp_department" class="text-muted mb-1"><i class="fas fa-building me-2"></i></p>
+                                        <p id="emp_company" class="text-muted"><i class="fas fa-industry me-2"></i></p>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="col-md-9">
 
+                            <!-- KPI Details Card -->
+                            <div class="col-md-8">
+                                <div class="card shadow-sm">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-4"><i class="fas fa-chart-line me-2 text-primary"></i>KPI Details  <span class="mb-0 fw-bold" id="kpi_period"></span></h5>
+
+                                        <!-- KPI Metrics -->
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="border rounded p-3">
+                                                    <h6 class="text-muted mb-2"><i class="fas fa-bullseye me-2"></i>KPI Name</h6>
+                                                    <p id="kpi_name" class="mb-0 fw-bold"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <div class="border rounded p-3">
+                                                    <h6 class="text-muted mb-2"><i class="fas fa-tasks me-2"></i>KRA</h6>
+                                                    <p id="kra_name" class="mb-0 fw-bold"></p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Performance Metrics -->
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="border rounded p-3">
+                                                    <h6 class="text-muted mb-2"><i class="fas fa-balance-scale me-2"></i>Weight</h6>
+                                                    <p id="kpi_weight" class="mb-0 fw-bold"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <div class="border rounded p-3">
+                                                    <h6 class="text-muted mb-2"><i class="fas fa-clock me-2"></i>Frequency</h6>
+                                                    <p id="kpi_frequency" class="mb-0 fw-bold"></p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Target vs Achievement -->
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="border rounded p-3">
+                                                    <h6 class="text-muted mb-2"><i class="fas fa-bullseye me-2"></i>Target</h6>
+                                                    <p id="kpi_target" class="mb-0 fw-bold"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <div class="border rounded p-3">
+                                                    <h6 class="text-muted mb-2"><i class="fas fa-trophy me-2"></i>Achieved</h6>
+                                                    <p id="kpi_achieved" class="mb-0 fw-bold"></p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- User Input Section -->
+                                        <div class="row mt-4">
+                                            <div class="col-12">
+                                                <div class="border rounded p-3">
+                                                    <h6 class="text-muted mb-3"><i class="fas fa-edit me-2"></i>Evaluation Input</h6>
+                                                    <div class="row">
+                                                        <div class="col-md-6 mb-3">
+                                                            <label class="form-label">Line Manager's Evaluation</label>
+                                                            <div class="input-group">
+                                                                <input type="number" class="form-control" id="line_manager_evaluation" min="0" max="100" step="2" oninput="validateEvaluation(this)">
+                                                                <span class="input-group-text"><i class="fa-solid fa-handshake-angle"></i></span>
+                                                            </div>
+                                                            <small class="text-danger" id="evaluation_error" style="display: none;">Evaluation cannot exceed target value</small>
+                                                        </div>
+                                                        <div class="col-md-6 mb-3">
+                                                            <label class="form-label">Comments</label>
+                                                            <textarea class="form-control" id="evaluation_comments" rows="3" placeholder="Add your comments here..."></textarea>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Progress Bar -->
+                                        <div class="mt-4">
+                                            <h6 class="text-muted mb-2"><i class="fas fa-chart-bar me-2"></i>Performance Progress</h6>
+                                            <div class="progress" style="height: 10px;">
+                                                <div id="progress_bar" class="progress-bar" role="progressbar" style="width: 0%"></div>
+                                            </div>
+                                            <div class="d-flex justify-content-between mt-2">
+                                                <small class="text-muted"><i class="fas fa-bullseye me-1"></i>Target</small>
+                                                <small class="text-muted"><i class="fas fa-trophy me-1"></i>Achieved</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
+                        {{-- details end --}}
+
                     </div>
                     <!-- END: Modal Body -->
                     <!-- BEGIN: Modal Footer -->
                     <div class="modal-footer text-end mt-10">
-
                         <button type="button" data-bs-dismiss="modal" onclick="closeModal()"
-                            class="btn-hover-sm color-11 hvr-grow me-5"><i data-feather="x" class="w-5 h-5"></i>
+                            class="btn btn-sm btn-warning hvr-grow me-1"><i data-feather="x" class="w-4 h-4"></i>
                             Cancel</button>
 
+                        <button type="button" onclick="submitEvaluation('disagreed')"
+                            class="btn btn-sm btn-danger hvr-grow me-1">
+                            <i class="fas fa-times-circle me-1"></i>Disagreed
+                        </button>
 
-                        <button type="button" onclick="FromsCheck();" form="myform"
-                            class="btn-hover-sm color-5 hvr-grow"><i data-feather="save" class="w-5 h-5"></i>
-                            Save</button>
+                        <button type="button" onclick="submitEvaluation('agreed')"
+                            class="btn btn-sm btn-success hvr-grow">
+                            <i class="fas fa-check-circle me-1"></i>Agreed
+                        </button>
                     </div>
                     <!-- END: Modal Footer -->
                 </form>
@@ -369,19 +476,20 @@
                     width: '20%',
                     title: 'Actions',
                     render: function(data, type, row) {
-                        var idd = "'" + row.id + "'";
+                        var ms_id = "'" + row.ms_id + "'";
+                        var ds_id = "'" + row.id + "'";
                         var html = '';
                         html += '<div class="d-flex justify-content-center align-items-center">';
 
                         html +=
                             '<button type="button" class=" btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="agree_details_modal(' +
-                            idd + ')" ><i class="fa fa-check text-white"></i></button>';
+                            ms_id + ','+ds_id+')" ><i class="fa fa-check text-white"></i></button>';
                         html +=
                             '<button type="button" class=" btn btn-sm btn-danger hvr-grow m-1" style="width: 30px" onclick="kpi_disAgree_modal(' +
-                            idd + ')" ><i class="fa fa-times text-white"></i></button>';
+                            ms_id + ','+ds_id+')" ><i class="fa fa-times text-white"></i></button>';
                         html +=
                             '<div><button class="btn btn-sm btn-warning hvr-grow m-1" onclick="CallEdit(' +
-                            idd + ',2)" ><i class="fa fa-trophy text-white"></i></button></div>';
+                            ms_id + ','+ds_id+',2)" ><i class="fa fa-trophy text-white"></i></button></div>';
                         html +=
                             '<div><a href="#" class="btn btn-sm btn-info hvr-grow m-1" ><i class="fa fa-flag text-white"></i></a></div>';
                         html += '</div>';
@@ -455,13 +563,145 @@
 
         }
 
-        function agree_details_modal(idd) {
+        function agree_details_modal(ms_id,ds_id) {
             $('#kpi_evaluation_details').modal('show');
+            $.ajax({
+                url: "{{ route('kpiEvaluation.getKpiDetails', [':msId', ':dsId']) }}".replace(':msId', ms_id).replace(':dsId', ds_id),
+                type: 'GET',
+                data: {
+                    ms_id: ms_id,
+                    ds_id: ds_id
+                },
+                success: function(response) {
+                    console.log(response);
 
+                    const data = response[0];
+                    const kpiDetails = data.kpi_ds[0];
+                    const employee = data.emp;
+                    const kpiPeriod = data.kpi_period;
+
+                    // Set employee information
+                    $('#emp_image').attr('src', employee.image_path ? '{{ asset('') }}' + employee.image_path : '{{ asset('resources/images/appimages/man.png') }}');
+                    $('#emp_name').text(employee.full_name);
+                    $('#emp_code').text(employee.emp_code);
+                    $('#emp_designation').text(employee.desig_name);
+                    $('#emp_department').text(employee.depart_name);
+                    $('#emp_company').text(employee.company);
+
+                    // Format and set KPI period
+                    const formatDate = (dateString) => {
+                        const date = new Date(dateString);
+                        const day = date.getDate().toString().padStart(2, '0');
+                        const month = date.toLocaleString('default', { month: 'short' });
+                        const year = date.getFullYear();
+                        return `${day}-${month}-${year}`;
+                    };
+
+                    const startDate = formatDate(kpiPeriod.start_date);
+                    const endDate = formatDate(kpiPeriod.end_date);
+                    $('#kpi_period').html(`<span class="badge bg-primary ms-2 p-2"><i class="far fa-calendar-alt me-1"></i>${startDate} to ${endDate}</span>`);
+
+                    // Set KPI details
+                    $('#kpi_name').text(kpiDetails.name);
+                    $('#kra_name').text(kpiDetails.kra.kra_name);
+                    $('#kpi_weight').text(kpiDetails.weight);
+
+                    // Format frequency display
+                    let frequencyDisplay = data.frequency;
+                    if (data.frequency === 'Monthly') {
+                        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                        const monthIndex = parseInt(data.frequency_value) - 1;
+                        frequencyDisplay = `${data.frequency} (${months[monthIndex]})`;
+                    } else if (data.frequency === 'Weekly') {
+                        frequencyDisplay = `${data.frequency} (Week-${data.frequency_value.padStart(2, '0')})`;
+                    } else if (data.frequency === 'Quarterly') {
+                        const quarters = ['Q1', 'Q2', 'Q3', 'Q4'];
+                        const quarterIndex = parseInt(data.frequency_value) - 1;
+                        frequencyDisplay = `${data.frequency} (${quarters[quarterIndex]})`;
+                    } else if (data.frequency === 'Yearly') {
+                        const year = new Date(kpiPeriod.end_date).getFullYear();
+                        frequencyDisplay = `${data.frequency} (${year})`;
+                    } else {
+                        frequencyDisplay = `${data.frequency} (${data.frequency_value})`;
+                    }
+                    $('#kpi_frequency').text(frequencyDisplay);
+
+                    $('#kpi_target').text(kpiDetails.target);
+                    $('#kpi_achieved').text(kpiDetails.achieved);
+
+                    // Set initial achievement input value
+                    $('#line_manager_evaluation').val(kpiDetails.achieved);
+                    // Store target value as data attribute for validation
+                    $('#line_manager_evaluation').data('target', kpiDetails.target);
+
+                    // Calculate and set progress bar
+                    updateProgressBar(kpiDetails.target, kpiDetails.achieved);
+
+                    // Add event listener for achievement input
+                    $('#line_manager_evaluation').on('input', function() {
+                        const newValue = $(this).val();
+                        if (validateEvaluation(this)) {
+                            updateProgressBar(kpiDetails.target, newValue);
+                        }
+                    });
+                }
+            });
         }
-        function kpi_disAgree_modal(idd) {
+
+        function validateEvaluation(input) {
+            const value = parseFloat(input.value);
+            const target = parseFloat($(input).data('target'));
+            const errorElement = $('#evaluation_error');
+
+            if (value > target) {
+                errorElement.show();
+                input.value = target;
+                return false;
+            } else {
+                errorElement.hide();
+                return true;
+            }
+        }
+
+        function updateProgressBar(target, achieved) {
+            const progressPercentage = (achieved / target) * 100;
+            const progressBar = $('#progress_bar');
+
+            progressBar.css('width', progressPercentage + '%');
+
+            // Set progress bar color based on achievement
+            if (progressPercentage >= 100) {
+                progressBar.removeClass('bg-warning bg-danger').addClass('bg-success');
+            } else if (progressPercentage >= 80) {
+                progressBar.removeClass('bg-success bg-danger').addClass('bg-warning');
+            } else {
+                progressBar.removeClass('bg-success bg-warning').addClass('bg-danger');
+            }
+        }
+
+        function kpi_disAgree_modal(ms_id,ds_id) {
             $('#kpi_disAgree_details').modal('show');
 
+        }
+
+        function submitEvaluation(status) {
+            const evaluation = $('#line_manager_evaluation').val();
+            const comments = $('#evaluation_comments').val();
+
+            if (!evaluation) {
+                alert('Please enter evaluation value');
+                return;
+            }
+
+            // Here you can add your AJAX call to save the evaluation
+            console.log({
+                status: status,
+                evaluation: evaluation,
+                comments: comments
+            });
+
+            // Close the modal after submission
+            $('#kpi_evaluation_details').modal('hide');
         }
     </script>
 @endsection

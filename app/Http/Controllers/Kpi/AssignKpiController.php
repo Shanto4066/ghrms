@@ -117,11 +117,9 @@ class AssignKpiController extends Controller
             // Create KPI detail records
             foreach ($request->kpi_table_data as $kpiData) {
 
-
                 $kpiMs = Kpi_m::find($kpiData['kpi_mid']);
                 $kpiMs->frequency_value = $request->frequency_value;
                 $kpiMs->save();
-
 
                 $kpiDs = Kpi_d::where(['id' => $kpiData['kpi_ds_id'],'kpi_ms_id' => $kpiData['kpi_mid']])->first();
                 $kpiDs->achieved = $kpiData['achived'];

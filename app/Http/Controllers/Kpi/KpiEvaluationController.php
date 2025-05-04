@@ -57,7 +57,7 @@ class KpiEvaluationController extends Controller
             ->join('kpi_ms as km', 'km.id', '=', 'kds.kpi_ms_id')
             ->join('kras as k', 'k.id', '=', 'kds.kra_id')
             ->join('v_emp_info as ve', 've.id', '=', 'km.emp_id')
-            ->selectRaw('kds.id, ve.emp_code, ve.full_name, ifnull(ve.desig_name,"") desig_name, ifnull(ve.depart_name,"") depart_name, ifnull(ve.company,"") company,ve.image_path as image_path,
+            ->selectRaw('kds.id,km.id as ms_id, ve.emp_code, ve.full_name, ifnull(ve.desig_name,"") desig_name, ifnull(ve.depart_name,"") depart_name, ifnull(ve.company,"") company,ve.image_path as image_path,
             kds.name as kpi_name, k.kra_name,
             kds.achieved as achieved, kds.weight as weight, kds.target as target, km.frequency_value as frequency_value, km.frequency as frequency
             ')->orderByDesc('ve.id')
@@ -115,6 +115,26 @@ class KpiEvaluationController extends Controller
             DB::rollback();
             return response()->json(['types' => 'e', 'messege' => $e->getMessage()]);
         }
+    }
+
+    //get kpi details by msId and dsId
+    public function getKpiDetails($msId, $dsId)
+    {
+        // dd($msId, $dsId);
+        // $kpiDe = Kpi_d::where(['id' => $dsId, 'kpi_ms_id' => $msId])->first();
+
+        $kpiDetails = Kpi_m::with('kpi_ds','emp','kpi_period','kpi_ds.kra')
+        ->where('id', $msId)
+        ->whereHas('kpi_ds', function ($query) use ($dsId) {
+            $query->where('id', $dsId);
+        })
+        ->get();
+
+        // $jsn = json_encode($kpiDetails);
+
+        // dd($jsn);
+
+        return response()->json($kpiDetails);
     }
 
 
