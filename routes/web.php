@@ -36,6 +36,7 @@ use App\Http\Controllers\holidays\HolidaysController;
 use App\Http\Controllers\Kpi\KpiEvaluationController;
 use App\Http\Controllers\Leave\LeavePeriodController;
 use App\Http\Controllers\Leave\LeavePolicyController;
+use App\Http\Controllers\Appraisal\AppraisalController;
 use App\Http\Controllers\company\BrandLevelsController;
 use App\Http\Controllers\Leave\LeaveApprovalController;
 use App\Http\Controllers\payroll\PayrollItemController;
@@ -429,6 +430,9 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/kpi-evaluation-list', [KpiEvaluationController::class, 'index'])->name('kpiEvaluation.index');
     Route::get('/kpi-evaluation-of-employee/{empid}', [KpiEvaluationController::class, 'evaluation'])->name('kpiEvaluation.evaluation');
     Route::get('/kpi-evaluation-getDate', [KpiEvaluationController::class, 'getDate'])->name('kpiEvaluation.getDate');
+
+    // Appraisal part
+    Route::get('/appraisal-list', [AppraisalController::class, 'index'])->name('appraisal.index');
 });
 Route::middleware('auth')->group(function () {
     Route::get('logout1', [AuthController::class, 'logout'])->name('logout1');

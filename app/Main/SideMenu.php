@@ -474,16 +474,16 @@ class SideMenu
 
             'Appraisal' => [
                 'icon' => 'server',
-                'title' => 'Appraisal Management',
+                'title' => 'Appraisal Manage',
                 'sub_menu' => [
 
                     'kra' => [
                         'icon' => 'airplay',
-                        'route_name' => 'kra.index',
+                        'route_name' => 'appraisal.index',
                         'params' => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'KRA',
+                        'title' => 'Appraisal',
                     ]
                 ],
             ],
