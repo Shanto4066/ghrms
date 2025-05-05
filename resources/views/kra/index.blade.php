@@ -96,9 +96,9 @@
                                                         <select class="form-control domain select2" name="department_id"
                                                             form="myform" id="dept_name">
                                                             <option value="" selected>Select One</option>
-                                                            @foreach ($domains as $domain)
-                                                                <option value="{{ $domain->id }}">
-                                                                    {{ $domain->depart_name }}</option>
+                                                            @foreach ($depts as $dept)
+                                                                <option value="{{ $dept->id }}">
+                                                                    {{ $dept->depart_name }}</option>
                                                             @endforeach
                                                         </select>
                                                         <label for="department">Department</label>

@@ -9,16 +9,22 @@ use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class KraController extends Controller
 {
 
     public function index()
     {
-        $domains = departments::orderBy('id', 'DESC')->get();
+        if (Auth::user()->role_id == 1) {
+            # code...
+            $depts = departments::orderBy('id', 'DESC')->get();
+        }else{
+            $depts = departments::where('id', Auth::user()->emp_detail->department_id)->orderBy('id', 'DESC')->get();
+        }
 
         // Fetch all KPIs from the database
-        return view('kra.index', compact('domains'));
+        return view('kra.index', compact('depts'));
     }
 
     public function getDate(Request $request)

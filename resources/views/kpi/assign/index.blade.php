@@ -86,7 +86,7 @@
             processing: false,
             serverSide: false,
             autoWidth: false,
-            stateSave: true,
+            stateSave: false,
             responsive: true,
             ordering: false,
             destroy: true,
