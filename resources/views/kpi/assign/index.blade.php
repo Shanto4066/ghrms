@@ -301,14 +301,15 @@
                     title: 'Actions',
                     render: function(data, type, row) {
                         var idd = "'" + row.id + "'";
+
                         var html = '';
                         html += '<div class="d-flex justify-content-center align-items-center">';
-                        // html +=
-                        //     '<div><button class="btn btn-sm btn-primary hvr-grow m-1" onclick="CallEdit(' +
-                        //     idd + ',1)" ><i class="fa fa-campground"></i></button></div>';
-                        html +=
-                            '<div><button class="btn btn-sm btn-warning hvr-grow m-1" onclick="CallEdit(' +
-                            idd + ',2)" ><i class="fa fa-trophy text-white"></i></button></div>';
+                        if ({{ Auth::user()->emp_id }} == row.id) {
+
+                            html +=
+                                '<div><button class="btn btn-sm btn-warning hvr-grow m-1" onclick="CallEdit(' +
+                                idd + ',2)" ><i class="fa fa-trophy text-white"></i></button></div>';
+                        }
                         html +=
                             '<div><a href="#" class="btn btn-sm btn-info hvr-grow m-1" ><i class="fa fa-flag text-white"></i></a></div>';
                         html += '</div>';

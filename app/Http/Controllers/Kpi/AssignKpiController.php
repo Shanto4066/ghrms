@@ -89,7 +89,7 @@ class AssignKpiController extends Controller
         }
 
 
-
+        // dd($me);
         return DataTables::of($data)
             ->addIndexColumn()
             ->make(true);
@@ -98,14 +98,13 @@ class AssignKpiController extends Controller
     public function GetFilterData(Request $request)
     {
 
-        // dd($request->all());
 
         $empId = $request->emp_id;
         $kpi = DB::table('kpi_ms as km')
             ->leftJoin('kpi_ds as kd', 'km.id', '=', 'kd.kpi_ms_id')
             ->leftJoin('kras as kmr', 'kd.kra_id', '=', 'kmr.id')
             ->where('km.emp_id', $empId)
-            ->select('km.id as kpim_id','km.emp_id','km.kpi_period_id','km.frequency', 'kd.id as kpid_id','kd.kpi_ms_id','kd.name','kd.kra_id','kd.weight','kd.target','kd.achieved','kmr.*');
+            ->select('km.id as kpim_id','km.emp_id','km.kpi_period_id','km.frequency', 'kd.id as kpid_id','kd.lm_val','kd.kpi_ms_id','kd.name','kd.kra_id','kd.weight','kd.target','kd.achieved','kmr.*');
 
         if($request->period_id){
             $kpi->where('kpi_period_id', $request->period_id);

@@ -289,7 +289,7 @@
                             '" class="form-control form-control-sm" name="target" placeholder="Target" readonly>' +
                             '</td>' +
                             '<td class="m-0 p-0">' +
-                            '<input type="text" class="form-control form-control-sm" name="achived" value="' +
+                            '<input type="text" '+(item.lm_val ? 'readonly' : '')+' class="form-control form-control-sm" name="achived" value="' +
                             (item.achieved ? Math.floor(item.achieved) : '') +
                             '" placeholder="achived" onchange="validateAchieved(this)">' +
                             '</td>' +
