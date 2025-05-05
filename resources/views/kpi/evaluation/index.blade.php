@@ -104,12 +104,15 @@
                                 <div class="card shadow-sm">
                                     <div class="card-body text-center">
                                         <div class="mb-3">
-                                            <img id="emp_image" src="" alt="Employee" class="rounded-circle" style="width: 100px; height: 100px; object-fit: cover;">
+                                            <img id="emp_image" src="" alt="Employee" class="rounded-circle"
+                                                style="width: 100px; height: 100px; object-fit: cover;">
                                         </div>
                                         <h5 id="emp_name" class="mb-1"></h5>
                                         <p id="emp_code" class="text-muted mb-1"><i class="fas fa-id-card me-2"></i></p>
-                                        <p id="emp_designation" class="text-muted mb-1"><i class="fas fa-user-tie me-2"></i></p>
-                                        <p id="emp_department" class="text-muted mb-1"><i class="fas fa-building me-2"></i></p>
+                                        <p id="emp_designation" class="text-muted mb-1"><i class="fas fa-user-tie me-2"></i>
+                                        </p>
+                                        <p id="emp_department" class="text-muted mb-1"><i class="fas fa-building me-2"></i>
+                                        </p>
                                         <p id="emp_company" class="text-muted"><i class="fas fa-industry me-2"></i></p>
                                     </div>
                                 </div>
@@ -119,13 +122,15 @@
                             <div class="col-md-8">
                                 <div class="card shadow-sm">
                                     <div class="card-body">
-                                        <h5 class="card-title mb-4"><i class="fas fa-chart-line me-2 text-primary"></i>KPI Details  <span class="mb-0 fw-bold" id="kpi_period"></span></h5>
+                                        <h5 class="card-title mb-4"><i class="fas fa-chart-line me-2 text-primary"></i>KPI
+                                            Details <span class="mb-0 fw-bold" id="kpi_period"></span></h5>
 
                                         <!-- KPI Metrics -->
                                         <div class="row">
                                             <div class="col-md-6 mb-3">
                                                 <div class="border rounded p-3">
-                                                    <h6 class="text-muted mb-2"><i class="fas fa-bullseye me-2"></i>KPI Name</h6>
+                                                    <h6 class="text-muted mb-2"><i class="fas fa-bullseye me-2"></i>KPI Name
+                                                    </h6>
                                                     <p id="kpi_name" class="mb-0 fw-bold"></p>
                                                 </div>
                                             </div>
@@ -141,13 +146,15 @@
                                         <div class="row">
                                             <div class="col-md-6 mb-3">
                                                 <div class="border rounded p-3">
-                                                    <h6 class="text-muted mb-2"><i class="fas fa-balance-scale me-2"></i>Weight</h6>
+                                                    <h6 class="text-muted mb-2"><i
+                                                            class="fas fa-balance-scale me-2"></i>Weight</h6>
                                                     <p id="kpi_weight" class="mb-0 fw-bold"></p>
                                                 </div>
                                             </div>
                                             <div class="col-md-6 mb-3">
                                                 <div class="border rounded p-3">
-                                                    <h6 class="text-muted mb-2"><i class="fas fa-clock me-2"></i>Frequency</h6>
+                                                    <h6 class="text-muted mb-2"><i class="fas fa-clock me-2"></i>Frequency
+                                                    </h6>
                                                     <p id="kpi_frequency" class="mb-0 fw-bold"></p>
                                                 </div>
                                             </div>
@@ -157,13 +164,15 @@
                                         <div class="row">
                                             <div class="col-md-6 mb-3">
                                                 <div class="border rounded p-3">
-                                                    <h6 class="text-muted mb-2"><i class="fas fa-bullseye me-2"></i>Target</h6>
+                                                    <h6 class="text-muted mb-2"><i class="fas fa-bullseye me-2"></i>Target
+                                                    </h6>
                                                     <p id="kpi_target" class="mb-0 fw-bold"></p>
                                                 </div>
                                             </div>
                                             <div class="col-md-6 mb-3">
                                                 <div class="border rounded p-3">
-                                                    <h6 class="text-muted mb-2"><i class="fas fa-trophy me-2"></i>Achieved</h6>
+                                                    <h6 class="text-muted mb-2"><i class="fas fa-trophy me-2"></i>Achieved
+                                                    </h6>
                                                     <p id="kpi_achieved" class="mb-0 fw-bold"></p>
                                                 </div>
                                             </div>
@@ -173,15 +182,22 @@
                                         <div class="row mt-4">
                                             <div class="col-12">
                                                 <div class="border rounded p-3">
-                                                    <h6 class="text-muted mb-3"><i class="fas fa-edit me-2"></i>Evaluation Input</h6>
+                                                    <h6 class="text-muted mb-3"><i class="fas fa-edit me-2"></i>Evaluation
+                                                        Input</h6>
                                                     <div class="row">
                                                         <div class="col-md-6 mb-3">
                                                             <label class="form-label">Line Manager's Evaluation</label>
                                                             <div class="input-group">
-                                                                <input type="number" class="form-control" id="line_manager_evaluation" min="0" max="100" step="2" oninput="validateEvaluation(this)">
-                                                                <span class="input-group-text"><i class="fa-solid fa-handshake-angle"></i></span>
+                                                                <input type="number" class="form-control"
+                                                                    id="line_manager_evaluation" min="0"
+                                                                    max="100" step="2"
+                                                                    oninput="validateEvaluation(this)">
+                                                                <span class="input-group-text"><i
+                                                                        class="fa-solid fa-handshake-angle"></i></span>
                                                             </div>
-                                                            <small class="text-danger" id="evaluation_error" style="display: none;">Evaluation cannot exceed target value</small>
+                                                            <small class="text-danger" id="evaluation_error"
+                                                                style="display: none;">Evaluation cannot exceed target
+                                                                value</small>
                                                         </div>
                                                         <div class="col-md-6 mb-3">
                                                             <label class="form-label">Comments</label>
@@ -194,13 +210,17 @@
 
                                         <!-- Progress Bar -->
                                         <div class="mt-4">
-                                            <h6 class="text-muted mb-2"><i class="fas fa-chart-bar me-2"></i>Performance Progress</h6>
+                                            <h6 class="text-muted mb-2"><i class="fas fa-chart-bar me-2"></i>Performance
+                                                Progress</h6>
                                             <div class="progress" style="height: 10px;">
-                                                <div id="progress_bar" class="progress-bar" role="progressbar" style="width: 0%"></div>
+                                                <div id="progress_bar" class="progress-bar" role="progressbar"
+                                                    style="width: 0%"></div>
                                             </div>
                                             <div class="d-flex justify-content-between mt-2">
-                                                <small class="text-muted"><i class="fas fa-bullseye me-1"></i>Target</small>
-                                                <small class="text-muted"><i class="fas fa-trophy me-1"></i>Achieved</small>
+                                                <small class="text-muted"><i
+                                                        class="fas fa-bullseye me-1"></i>Target</small>
+                                                <small class="text-muted"><i
+                                                        class="fas fa-trophy me-1"></i>Achieved</small>
                                             </div>
                                         </div>
                                     </div>
@@ -250,8 +270,9 @@
                             <div class="container position-relative text-center">
                                 <div class="row hvr-icon-spin">
                                     <div class="logo">
-                                        <img src="{{ URL::asset('/resources/images/appimages/l1.png') }}" alt="profile Pic"
-                                            height="35" width="35" id="nslogo" class="hvr-icon spinner" />
+                                        <img src="{{ URL::asset('/resources/images/appimages/l1.png') }}"
+                                            alt="profile Pic" height="35" width="35" id="nslogo"
+                                            class="hvr-icon spinner" />
                                     </div>
                                     <div class="position-absolute top-0 start-0"><img
                                             src="{{ URL::asset('/resources/images/appimages/l2.png') }}" height="35"
@@ -349,7 +370,7 @@
                     title: 'SL',
                 },
                 {
-
+                    width: '30%',
                     title: 'KPI Name & KRA',
                     render: function(data, type, row) {
                         var kpi_name = row.kpi_name || 'Empty';
@@ -364,7 +385,7 @@
                 },
 
                 {
-                    width: '100%',
+                    width: '30%',
                     title: 'Employee Details',
                     render: function(data, type, row) {
 
@@ -374,39 +395,7 @@
                         var depart_name = row.depart_name || 'Empty';
                         var company = row.company || 'Empty';
 
-                        var man = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
-                        var wman = "'" + "{{ asset('resources/images/appimages/female.svg') }}" + "'";
-                        var image_path = '';
-                        if (row.image_path != null) {
-                            image_path = '{{ asset('') }}' + 'public/' + row.image_path;
-                        }
-
                         var html = '';
-                        html += '<div class="row"> <div class="col-2">';
-                        if (row.gender == 'Male') {
-
-                            html +=
-                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img alt="userImage" class="rounded-circle" data-action="zoom" src="' +
-                                image_path + '" onerror="this.src=' +
-                                man + '" >';
-
-                        } else if (row.gender == 'Female') {
-
-
-                            html +=
-                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img data-action="zoom" class="rounded-circle" src="' + image_path +
-                                '" onerror="this.src=' + wman + '" >';
-
-                        } else {
-
-
-                            html +=
-                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img data-action="zoom" class="rounded-circle" src="' + man + '">';
-
-                        }
 
                         html += '</div>';
                         html += '</div>';
@@ -414,35 +403,60 @@
 
                         html += '<div class="d-block" style="padding-left: 10px;">';
                         html += '<div class="titles" >' + full_name + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + emp_code + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + desig_name + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + depart_name +
+                        html += '<div class="titles_blue" style="font-size:13px;">' + emp_code +' | ' +desig_name+ '</div>';
+
+                        html += '<div class="titles_blue-" style="font-size:13px;">' + depart_name +
                             '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + company + '</div>';
+                        html += '<div class="titles_blue-" style="font-size:13px;">' + company + '</div>';
 
                         html += '</div>';
 
                         html += '</div>';
-
-
 
                         return html;
                     }
                 },
                 {
-
+                    width: '20%',
                     title: 'Weight, Frequency, Frequency Value & Target',
                     render: function(data, type, row) {
                         var weight = row.weight || 'Empty';
                         var frequency = row.frequency || 'Empty';
-                        var frequency_value = row.frequency_value || 'Empty';
+
+                        let frequencyDisplay = row.frequency_value || 'Empty';
+                        if (row.frequency === 'Monthly') {
+                            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+                                'Oct', 'Nov', 'Dec'
+                            ];
+                            const monthIndex = parseInt(row.frequency_value) - 1;
+                            frequencyDisplay = `${row.frequency} (${months[monthIndex]})`;
+                        } else if (row.frequency === 'Weekly') {
+                            frequencyDisplay =
+                                `${row.frequency} (Week-${row.frequency_value.padStart(2, '0')})`;
+                        } else if (row.frequency === 'Quarterly') {
+                            const quarters = ['Q1', 'Q2', 'Q3', 'Q4'];
+                            const quarterIndex = parseInt(row.frequency_value) - 1;
+                            frequencyDisplay = `${row.frequency} (${quarters[quarterIndex]})`;
+                        } else if (row.frequency === 'Yearly') {
+                            const year = new Date(kpiPeriod.end_date).getFullYear();
+                            frequencyDisplay = `${row.frequency} (${year})`;
+                        } else {
+                            frequencyDisplay = `${row.frequency} (${row.frequency_value})`;
+                        }
+
+
                         var target = row.target || 'Empty';
 
                         var html = '';
                         html += '<div class="d-block">';
-                        html += '<div class="titles" >' + weight + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;"> <i class="fa-brands fa-nfc-directional me-1"></i>' +target + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + frequency_value +
+                        html += '<div class="titles" > <i class="fas fa-trophy me-2"></i>' + weight +
+                            '</div>';
+                        html +=
+                            '<div class="titles_blue-" style="font-size:13px;"> <i class="fa-brands fa-nfc-directional me-1"></i>' +
+                            target + '</div>';
+                        html +=
+                            '<div class="titles_blue-" style="font-size:13px;"> <i class="fas fa-clock me-2"></i>' +
+                                frequencyDisplay +
                             '</div>';
                         html += '</div>';
 
@@ -452,6 +466,7 @@
                 },
 
                 {
+                    width: '10%',
                     title: 'Achievement',
                     render: function(data, type, row) {
 
@@ -460,7 +475,8 @@
                         // var period = '01 Jan 2023 - 31 Dec 2023';
                         var html = '';
                         html += '<div class="d-block">';
-                        html += '<div class="titles" >' + achived + '</div>';
+                        html += '<div class="titles"> <i class="fas fa-trophy me-2"></i>' + achived +
+                            '</div>';
                         // html += '<div class="titles_blue" style="font-size:13px;">' + period + '</div>';
                         return html;
 
@@ -469,7 +485,7 @@
 
 
                 {
-                    width: '20%',
+                    width: '10%',
                     title: 'Actions',
                     render: function(data, type, row) {
                         var ms_id = "'" + row.ms_id + "'";
@@ -479,13 +495,14 @@
 
                         html +=
                             '<button type="button" class=" btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="agree_details_modal(' +
-                            ms_id + ','+ds_id+')" ><i class="fa fa-check text-white"></i></button>';
+                            ms_id + ',' + ds_id + ')" ><i class="fa fa-check text-white"></i></button>';
                         html +=
                             '<button type="button" class=" btn btn-sm btn-danger hvr-grow m-1" style="width: 30px" onclick="kpi_disAgree_modal(' +
-                            ms_id + ','+ds_id+')" ><i class="fa fa-times text-white"></i></button>';
+                            ms_id + ',' + ds_id + ')" ><i class="fa fa-times text-white"></i></button>';
                         html +=
                             '<div><button class="btn btn-sm btn-warning hvr-grow m-1" onclick="CallEdit(' +
-                            ms_id + ','+ds_id+',2)" ><i class="fa fa-trophy text-white"></i></button></div>';
+                            ms_id + ',' + ds_id +
+                            ',2)" ><i class="fa fa-trophy text-white"></i></button></div>';
                         html +=
                             '<div><a href="#" class="btn btn-sm btn-info hvr-grow m-1" ><i class="fa fa-flag text-white"></i></a></div>';
                         html += '</div>';
@@ -559,10 +576,11 @@
 
         }
 
-        function agree_details_modal(ms_id,ds_id) {
+        function agree_details_modal(ms_id, ds_id) {
             $('#kpi_evaluation_details').modal('show');
             $.ajax({
-                url: "{{ route('kpiEvaluation.getKpiDetails', [':msId', ':dsId']) }}".replace(':msId', ms_id).replace(':dsId', ds_id),
+                url: "{{ route('kpiEvaluation.getKpiDetails', [':msId', ':dsId']) }}".replace(':msId', ms_id)
+                    .replace(':dsId', ds_id),
                 type: 'GET',
                 data: {
                     ms_id: ms_id,
@@ -577,7 +595,8 @@
                     const kpiPeriod = data.kpi_period;
 
                     // Set employee information
-                    $('#emp_image').attr('src', employee.image_path ? '{{ asset('') }}' + employee.image_path : '{{ asset('resources/images/appimages/man.png') }}');
+                    $('#emp_image').attr('src', employee.image_path ? '{{ asset('') }}' + employee
+                        .image_path : '{{ asset('resources/images/appimages/man.png') }}');
                     $('#emp_name').text(employee.full_name);
                     $('#emp_code').text(employee.emp_code);
                     $('#emp_designation').text(employee.desig_name);
@@ -588,14 +607,18 @@
                     const formatDate = (dateString) => {
                         const date = new Date(dateString);
                         const day = date.getDate().toString().padStart(2, '0');
-                        const month = date.toLocaleString('default', { month: 'short' });
+                        const month = date.toLocaleString('default', {
+                            month: 'short'
+                        });
                         const year = date.getFullYear();
                         return `${day}-${month}-${year}`;
                     };
 
                     const startDate = formatDate(kpiPeriod.start_date);
                     const endDate = formatDate(kpiPeriod.end_date);
-                    $('#kpi_period').html(`<span class="badge bg-primary ms-2 p-2"><i class="far fa-calendar-alt me-1"></i>${startDate} to ${endDate}</span>`);
+                    $('#kpi_period').html(
+                        `<span class="badge bg-primary ms-2 p-2"><i class="far fa-calendar-alt me-1"></i>${startDate} to ${endDate}</span>`
+                        );
 
                     // Set KPI details
                     $('#kpi_name').text(kpiDetails.name);
@@ -605,7 +628,9 @@
                     // Format frequency display
                     let frequencyDisplay = data.frequency;
                     if (data.frequency === 'Monthly') {
-                        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct',
+                            'Nov', 'Dec'
+                        ];
                         const monthIndex = parseInt(data.frequency_value) - 1;
                         frequencyDisplay = `${data.frequency} (${months[monthIndex]})`;
                     } else if (data.frequency === 'Weekly') {
@@ -675,7 +700,7 @@
             }
         }
 
-        function kpi_disAgree_modal(ms_id,ds_id) {
+        function kpi_disAgree_modal(ms_id, ds_id) {
             $('#kpi_disAgree_details').modal('show');
 
         }
