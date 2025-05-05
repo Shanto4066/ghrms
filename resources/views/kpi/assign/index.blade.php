@@ -165,7 +165,7 @@
                         var wman = "'" + "{{ asset('resources/images/appimages/female.svg') }}" + "'";
                         var image_path = '';
                         if (row.image_path != null) {
-                            image_path = '{{ asset('') }}' + 'public/' + row.image_path;
+                            image_path = '{{ asset('') }}'+ row.image_path;
                         }
 
                         var html = '';
