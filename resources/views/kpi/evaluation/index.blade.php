@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>Employee KPI</title>
+    <title>Employee KPI Evaluation</title>
     <style>
         .titles {
             font-weight: 500;
@@ -51,7 +51,7 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Employee KPI</h2>
+        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Employee KPI Evaluation</h2>
 
     </div>
 
@@ -185,12 +185,14 @@
                                                     <h6 class="text-muted mb-3"><i class="fas fa-edit me-2"></i>Evaluation
                                                         Input</h6>
                                                     <div class="row">
+                                                        <input type="hidden" id="ms_id" name="ms_id">
+                                                        <input type="hidden" id="ds_id" name="ds_id">
                                                         <div class="col-md-6 mb-3">
                                                             <label class="form-label">Line Manager's Evaluation</label>
                                                             <div class="input-group">
                                                                 <input type="number" class="form-control"
                                                                     id="line_manager_evaluation" min="0"
-                                                                    max="100" step="2"
+                                                                    form="myform" max="100" step="2"
                                                                     oninput="validateEvaluation(this)">
                                                                 <span class="input-group-text"><i
                                                                         class="fa-solid fa-handshake-angle"></i></span>
@@ -201,7 +203,8 @@
                                                         </div>
                                                         <div class="col-md-6 mb-3">
                                                             <label class="form-label">Comments</label>
-                                                            <textarea class="form-control" id="evaluation_comments" rows="3" placeholder="Add your comments here..."></textarea>
+                                                            <textarea class="form-control" form="myform" id="evaluation_comments" rows="3"
+                                                                placeholder="Add your comments here..."></textarea>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -392,22 +395,17 @@
                         var full_name = row.full_name || 'Empty';
                         var emp_code = row.emp_code || 'Empty';
                         var desig_name = row.desig_name || 'Empty';
-                        var depart_name = row.depart_name || 'Empty';
-                        var company = row.company || 'Empty';
+                        // html += '<div class="titles_blue" style="font-size:13px;">' + desig_name + '</div>';
 
                         var html = '';
 
-                        html += '</div>';
-                        html += '</div>';
+
                         html += '<div class="col-10">';
 
                         html += '<div class="d-block" style="padding-left: 10px;">';
                         html += '<div class="titles" >' + full_name + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + emp_code +' | ' +desig_name+ '</div>';
-
-                        html += '<div class="titles_blue-" style="font-size:13px;">' + depart_name +
-                            '</div>';
-                        html += '<div class="titles_blue-" style="font-size:13px;">' + company + '</div>';
+                        html += '<div class="titles_blue" style="font-size:13px;">' + emp_code + ' | ' +
+                            desig_name + '</div>';
 
                         html += '</div>';
 
@@ -417,10 +415,57 @@
                     }
                 },
                 {
+                    width: '10%',
+                    title: 'Deptartment & Comapany',
+                    render: function(data, type, row) {
+                        var depart_name = row.depart_name || 'Empty';
+                        var company = row.company || 'Empty';
+                        var html = '';
+                        html += '<div class="titles_blue-" style="font-size:13px;">' + depart_name +
+                            '</div>';
+                        html += '<div class="titles_blue" style="font-size:13px;">' + company + '</div>';
+                        return html;
+
+                    }
+                },
+                {
                     width: '20%',
-                    title: 'Weight, Frequency, Frequency Value & Target',
+                    title: 'Weight & Target',
                     render: function(data, type, row) {
                         var weight = row.weight || 'Empty';
+
+
+
+                        var target = row.target || 'Empty';
+
+                        var html = '';
+                        html += '<div class="d-block">';
+                        html += '<div class="titles" > <i class="fas fa-balance-scale me-2"></i>' + weight +
+                            '</div>';
+                        html +=
+                            '<div class="titles_blue" style="font-size:13px;"> <i class="fa-brands fa-nfc-directional me-2"></i>' +
+                            Math.floor(target) + '</div>';
+
+                        html += '</div>';
+
+                        return html;
+
+                    }
+                },
+
+                {
+                    width: '10%',
+                    title: 'Achievement & Frequency ',
+                    render: function(data, type, row) {
+
+
+                        var achived = row.achieved || 'Empty';
+                        // var period = '01 Jan 2023 - 31 Dec 2023';
+                        var html = '';
+                        html += '<div class="d-block">';
+                        html += '<div class="titles"> <i class="fas fa-trophy me-2"></i>' + achived +
+                            '</div>';
+
                         var frequency = row.frequency || 'Empty';
 
                         let frequencyDisplay = row.frequency_value || 'Empty';
@@ -444,40 +489,11 @@
                             frequencyDisplay = `${row.frequency} (${row.frequency_value})`;
                         }
 
-
-                        var target = row.target || 'Empty';
-
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" > <i class="fas fa-trophy me-2"></i>' + weight +
-                            '</div>';
                         html +=
-                            '<div class="titles_blue-" style="font-size:13px;"> <i class="fa-brands fa-nfc-directional me-1"></i>' +
-                            target + '</div>';
-                        html +=
-                            '<div class="titles_blue-" style="font-size:13px;"> <i class="fas fa-clock me-2"></i>' +
-                                frequencyDisplay +
+                            '<div class="titles_blue" style="font-size:13px;"> <i class="fas fa-clock me-2"></i>' +
+                            frequencyDisplay +
                             '</div>';
-                        html += '</div>';
 
-                        return html;
-
-                    }
-                },
-
-                {
-                    width: '10%',
-                    title: 'Achievement',
-                    render: function(data, type, row) {
-
-
-                        var achived = row.achieved || 'Empty';
-                        // var period = '01 Jan 2023 - 31 Dec 2023';
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles"> <i class="fas fa-trophy me-2"></i>' + achived +
-                            '</div>';
-                        // html += '<div class="titles_blue" style="font-size:13px;">' + period + '</div>';
                         return html;
 
                     }
@@ -578,6 +594,8 @@
 
         function agree_details_modal(ms_id, ds_id) {
             $('#kpi_evaluation_details').modal('show');
+            $('#ms_id').val(ms_id);
+            $('#ds_id').val(ds_id);
             $.ajax({
                 url: "{{ route('kpiEvaluation.getKpiDetails', [':msId', ':dsId']) }}".replace(':msId', ms_id)
                     .replace(':dsId', ds_id),
@@ -618,7 +636,7 @@
                     const endDate = formatDate(kpiPeriod.end_date);
                     $('#kpi_period').html(
                         `<span class="badge bg-primary ms-2 p-2"><i class="far fa-calendar-alt me-1"></i>${startDate} to ${endDate}</span>`
-                        );
+                    );
 
                     // Set KPI details
                     $('#kpi_name').text(kpiDetails.name);
@@ -651,7 +669,7 @@
                     $('#kpi_achieved').text(kpiDetails.achieved);
 
                     // Set initial achievement input value
-                    $('#line_manager_evaluation').val(kpiDetails.achieved);
+                    $('#line_manager_evaluation').val(Math.floor(kpiDetails.achieved));
                     // Store target value as data attribute for validation
                     $('#line_manager_evaluation').data('target', kpiDetails.target);
 
@@ -708,18 +726,60 @@
         function submitEvaluation(status) {
             const evaluation = $('#line_manager_evaluation').val();
             const comments = $('#evaluation_comments').val();
-
+            const ds_id = $('#ds_id').val();
+            const ms_id = $('#ms_id').val();
             if (!evaluation) {
                 alert('Please enter evaluation value');
                 return;
             }
 
             // Here you can add your AJAX call to save the evaluation
-            console.log({
-                status: status,
-                evaluation: evaluation,
-                comments: comments
+
+            $.ajax({
+                beforeSend: function() {
+                    $('#spinShowHide').show();
+                },
+                error: function(res) {
+                    $('#spinShowHide').hide();
+                },
+                complete: function() {
+                    $('#spinShowHide').hide();
+                },
+                type: 'POST',
+                url: "{{ route('kpiEvaluation.save-kpi-evaluation') }}", // Route
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+
+                data: ({
+                    status: status,
+                    evaluation: evaluation,
+                    comments: comments,
+                    ms_id: ms_id,
+                    ds_id: ds_id
+                }),
+
+                success: function(res) {
+                    if (res.types == 'e') {
+                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+                    } else {
+
+                        message(res.messege, '#29912b', 'white', 'error', 'Success');
+                        $('#approver option:first').prop('selected', true).trigger(
+                            "change"); // reset dropdown value
+
+                        $('#domain_modal').modal('hide');
+
+                        document.getElementById('myform').reset();
+
+                        $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
+                            $.switcher();
+                        });
+                    }
+                }
             });
+
+            // end ajax call
 
             // Close the modal after submission
             $('#kpi_evaluation_details').modal('hide');

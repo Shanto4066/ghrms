@@ -44,6 +44,7 @@ class LateAttendanceApplicationApproveController extends Controller
             $data1 = Emp::where('status', 'Active')->where('hobu', $hobu_id);
             $data2 = Emp::where('status', 'Active')->where('line_manager', $hobu_id)->union($data1);
             $my_empes = $data2->get();
+
         }
 
         $all_leave_types_name = LeaEnt::where('emp_mid', $me->emp_id)->get();

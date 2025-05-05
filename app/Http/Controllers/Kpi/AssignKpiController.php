@@ -50,25 +50,39 @@ class AssignKpiController extends Controller
 
     public function getDate(Request $request)
     {
+
         $lm_id = Auth::user()->emp_id;
         $role_id = Auth::user()->role_id;
 
         if ($role_id == 1) {
-            $data = DB::table('v_emp_info')
-            ->selectRaw('id,machine_id,emp_code,full_name,ifnull(desig_name,"") desig_name,ifnull(depart_name,"") depart_name,ifnull(company,"") company,image_path,gender,ifnull(emp_type,"")emp_type,ifnull(emp_status,"") as estatuski,blood_group,doj,job_age,office_mobile,office_email,personal_mobile,personal_email,office_extension,confirmation_date,marital_status,lm_name')
-            ->orderByDesc('id')
-            ->get();
-        } else if ($role_id == 4) {
-            $data = DB::table('v_emp_info')
-            ->where('lm_id', $lm_id)
-            ->selectRaw('id,machine_id,emp_code,full_name,ifnull(desig_name,"") desig_name,ifnull(depart_name,"") depart_name,ifnull(company,"") company,image_path,gender,ifnull(emp_type,"")emp_type,ifnull(emp_status,"") as estatuski,blood_group,doj,job_age,office_mobile,office_email,personal_mobile,personal_email,office_extension,confirmation_date,marital_status,lm_name')
-            ->orderByDesc('id')
-            ->get();
-        }else{
-            $hobe = Auth::user()->role_id;
 
             $data = DB::table('v_emp_info')
-            ->where('hobu_id', $hobe)
+            ->selectRaw('id,machine_id,emp_code,full_name,ifnull(desig_name,"") desig_name,ifnull(depart_name,"") depart_name,ifnull(company,"") company,image_path,gender,ifnull(emp_type,"")emp_type,ifnull(emp_status,"") as estatuski,blood_group,doj,job_age,office_mobile,office_email,personal_mobile,personal_email,office_extension,confirmation_date,marital_status,lm_name')
+            ->orderByDesc('id')
+            ->get();
+
+        } else if ($role_id == 4) {
+
+            $me = Auth::user()->emp_id;
+
+            $data1 = DB::table('v_emp_info')->where('lm_id', $lm_id)
+            ->selectRaw('id,machine_id,emp_code,full_name,ifnull(desig_name,"") desig_name,ifnull(depart_name,"") depart_name,ifnull(company,"") company,image_path,gender,ifnull(emp_type,"")emp_type,ifnull(emp_status,"") as estatuski,blood_group,doj,job_age,office_mobile,office_email,personal_mobile,personal_email,office_extension,confirmation_date,marital_status,lm_name')
+            ->orderBy('id','desc')
+            ->get();
+
+            $data2  = DB::table('v_emp_info')->where('id', $me)
+            ->selectRaw('id,machine_id,emp_code,full_name,ifnull(desig_name,"") desig_name,ifnull(depart_name,"") depart_name,ifnull(company,"") company,image_path,gender,ifnull(emp_type,"")emp_type,ifnull(emp_status,"") as estatuski,blood_group,doj,job_age,office_mobile,office_email,personal_mobile,personal_email,office_extension,confirmation_date,marital_status,lm_name')
+            ->orderBy('id','desc')
+            ->get();
+
+            $data   = array_merge($data1->toArray(), $data2->toArray());
+
+
+        }else{
+            $me = Auth::user()->emp_id;
+
+            $data = DB::table('v_emp_info')
+            ->where('id', $me)
             ->selectRaw('id,machine_id,emp_code,full_name,ifnull(desig_name,"") desig_name,ifnull(depart_name,"") depart_name,ifnull(company,"") company,image_path,gender,ifnull(emp_type,"")emp_type,ifnull(emp_status,"") as estatuski,blood_group,doj,job_age,office_mobile,office_email,personal_mobile,personal_email,office_extension,confirmation_date,marital_status,lm_name')
             ->orderByDesc('id')
             ->get();
