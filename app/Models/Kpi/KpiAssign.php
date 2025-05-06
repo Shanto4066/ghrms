@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Models\Kpi;
+
+use App\Models\emp\v_emp_info;
+use App\Traits\CreatedUpdatedBy;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+class KpiAssign extends Model
+{
+    use HasFactory, CreatedUpdatedBy;
+
+    protected $fillable = [
+        'kpi_id',
+        'emp_id',
+        'period_id',
+        'status',
+        'frequency',
+        'weight',
+        'measure_by',
+        'target',
+        'frequency_measurement',
+        'kpi_percent',
+        'achive_weight',
+        'created_by',
+        'updated_by',
+    ];
+
+    public function kpi()
+    {
+        return $this->belongsTo(Kpi::class);
+    }
+
+    public function kpi_period()
+    {
+        return $this->belongsTo(Kpi_period::class);
+    }
+
+    public function emp()
+    {
+        return $this->belongsTo(v_emp_info::class, 'emp_id', 'id');
+    }
+}

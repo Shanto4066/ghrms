@@ -13,20 +13,21 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('kpi_ms', function (Blueprint $table) {
+        Schema::create('kpi_performances', function (Blueprint $table) {
             $table->id();
-            $table->unsignedInteger('emp_id');
-            $table->unsignedBigInteger('kpi_period_id');
-            $table->string('frequency');
-            $table->string('frequency_value')->nullable();
+            $table->unsignedBigInteger('kpi_assign_id');
+            $table->string('frequency_value')->comment('Jan,Feb, or Q1,Q2,Q3 or 2025');
+            $table->decimal('own_assessment')->default(0);
+            $table->decimal('lm_assessment')->default(0);
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
 
-            $table->foreign('emp_id')->references('id')->on('emps');
-            $table->foreign('kpi_period_id')->references('id')->on('kpi_periods');
+            $table->foreign('kpi_assign_id')->references('id')->on('kpi_assigns');
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('updated_by')->references('id')->on('users');
+
+
         });
     }
 
@@ -37,6 +38,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('kpi_ms');
+        Schema::dropIfExists('kpi_performances');
     }
 };

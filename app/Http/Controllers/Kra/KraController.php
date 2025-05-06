@@ -9,16 +9,22 @@ use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class KraController extends Controller
 {
 
     public function index()
     {
-        $domains = departments::orderBy('id', 'DESC')->get();
+        if (Auth::user()->role_id == 1) {
+            # code...
+            $depts = departments::where('depart_status', 1)->orderBy('id', 'DESC')->get();
+        } else {
+            $depts = departments::where('id', Auth::user()->emp_detail->department_id)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
+        }
 
         // Fetch all KPIs from the database
-        return view('kra.index', compact('domains'));
+        return view('kra.index', compact('depts'));
     }
 
     public function getDate(Request $request)
@@ -44,14 +50,15 @@ class KraController extends Controller
         // dd($request->all());
         try {
             DB::beginTransaction();
-            if($request->kra_id == 0){
+            if ($request->kra_id == 0) {
                 $kra = Kra::create($request->all());
-            }else{
+            } else {
                 $kra = Kra::find($request->kra_id);
                 $kra->update($request->all());
             }
             DB::commit();
-            return $request->kra_id == 0 ? response()->json(['messege' => 'KRA created successfully.', 'types' => 's']) : response()->json(['messege' => 'KRA updated successfully.', 'types' => 's']);
+
+            return $request->kra_id == 0 ? response()->json(['messege' => 'KRA created successfully.', 'types' => 's', 'data' => $kra]) : response()->json(['messege' => 'KRA updated successfully.', 'types' => 's', 'data' => $kra]);
         } catch (Exception $e) {
             DB::rollback();
             return response()->json(['messege' => $e->getMessage(), 'types' => 'e']);
