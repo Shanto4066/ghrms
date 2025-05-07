@@ -16,7 +16,7 @@ class KpiPeriodController extends Controller
     {
         // Fetch all KPIs from the database
 
-        return view('kpi.index');
+        return view('kpi.period.index');
     }
 
     public function getDate(Request $request)

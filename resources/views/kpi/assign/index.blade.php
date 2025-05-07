@@ -1,527 +1,361 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>Employee KPI</title>
+    <title>KPI</title>
     <style>
-        .titles {
-            font-weight: 500;
+        .select2-container--default .select2-selection--single {
+            height: 38px !important;
+            border: 1px solid #ced4da;
+            border-radius: 0.25rem;
         }
 
-        .rSummery {
-            font-size: 1.2rem;
-            font-weight: 500;
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 38px !important;
+            padding-left: 12px;
         }
 
-        .titles_blue {
-            color: cornflowerblue;
-            font-size: 11px;
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 36px !important;
         }
 
-        .progress-bar-success {
+        .select2-container {
+            width: 100% !important;
+        }
+
+        .select2-container .select2-selection--single {
             display: flex;
-            flex-direction: column;
-            justify-content: center;
-            overflow: hidden;
-            color: #fff;
-            text-align: center;
-            white-space: nowrap;
-            background-color: #14ae5c;
-            transition: width 0.6s ease;
-        }
-        .progress-bar-failure {
-
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            overflow: hidden;
-            color: #fff;
-            text-align: center;
-            white-space: nowrap;
-            background-color: #ec221f;
-            transition: width 0.6s ease;
-        }
-
-        .table.dataTable td.fixed_width {
-            width: 10px;
+            align-items: center;
         }
     </style>
 @endsection
 
-
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Employee KPI</h2>
-
+        <h2 class="fs-lg fw-medium me-auto">Employee KPI Assign</h2>
+        <div class="w-sm-auto d-flex mb-3">
+            <button type="button" id="newKpiAssign" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kpiassign-modal">
+                <i class="fas fa-plus-circle me-2"></i>New KPI Assign
+            </button>
+        </div>
     </div>
 
     <div class="box p-5">
+        <table class="table table-hover table-striped" id="EntryTable" width="100%">
+            <thead>
+                <tr class="intro-y">
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
 
-        <div class="table-responsive">
+    <!-- KPI Modal -->
+    <div class="modal fade" id="kpiassign-modal" tabindex="-1" aria-labelledby="kpiassignModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="kpiassignModalLabel">
+                        <i class="fas fa-tasks me-2"></i>Assign KPI
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="kpiAssignForm" class="needs-validation" novalidate>
+                        @csrf
+                        <div class="row g-3">
+                            <!-- Employee Selection -->
+                            <div class="col-md-12">
+                                <label class="form-label">
+                                    <i class="fas fa-users me-1"></i>Select Employees
+                                </label>
+                                <select class="form-select select2-multiple" id="employees" name="employees[]" multiple >
+                                    @foreach($emps as $emp)
+                                        <option value="{{ $emp->id }}">{{ $emp->full_name }}</option>
+                                    @endforeach
+                                </select>
+                                <div class="invalid-feedback">Please select at least one employee.</div>
+                            </div>
 
-            <table id="EntryTable" width="100%"
-                class="table table-responsive border table-bordered table-striped table-hover">
-                <thead>
-                </thead>
-                <tbody>
+                            <!-- Period Selection -->
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    <i class="fas fa-calendar-alt me-1"></i>Period
+                                </label>
+                                <select class="form-select select2" id="period" name="period_id" required>
+                                    <option value="">Select Period</option>
+                                    @foreach($periods as $period)
+                                        <option value="{{ $period->id }}">{{ $period->period }}</option>
+                                    @endforeach
+                                </select>
+                                <div class="invalid-feedback">Please select a period.</div>
+                            </div>
 
-                </tbody>
-            </table>
+                            <!-- KPI Selection -->
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    <i class="fas fa-list-check me-1"></i>KPI
+                                </label>
+                                <select class="form-select select2" id="kpi" name="kpi_id" required>
+                                    <option value="">Select KPI</option>
+                                    @foreach($kpis as $kpi)
+                                        <option value="{{ $kpi->id }}"
+                                                data-kra="{{ $kpi->kra->kra_name }}"
+                                                data-department="{{ $kpi->kra->department->depart_name }}">
+                                            {{ $kpi->kra->kra_name }} - {{ $kpi->kra->department->depart_name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                <div class="invalid-feedback">Please select a KPI.</div>
+                            </div>
+
+                            <!-- Frequency Selection -->
+                            <div class="col-md-4">
+                                <label class="form-label">
+                                    <i class="fas fa-clock me-1"></i>Frequency
+                                </label>
+                                <select class="form-select" id="frequency" name="frequency" required>
+                                    <option value="">Select Frequency</option>
+                                    <option value="Yearly">Yearly</option>
+                                    <option value="Quarterly">Quarterly</option>
+                                    <option value="Monthly">Monthly</option>
+                                    <option value="Weekly">Weekly</option>
+                                </select>
+                                <div class="invalid-feedback">Please select frequency.</div>
+                            </div>
+
+                            <!-- Weight Input -->
+                            <div class="col-md-4">
+                                <label class="form-label">
+                                    <i class="fas fa-weight-hanging me-1"></i>Weight (%)
+                                </label>
+                                <input type="text" class="form-control" id="weight" name="weight" required
+                                       oninput="this.value = this.value.replace(/[^0-9.]/g, '')">
+                                <div class="invalid-feedback">Please enter a valid weight (0-100).</div>
+                            </div>
+
+                            <!-- Measure By Selection -->
+                            <div class="col-md-4">
+                                <label class="form-label">
+                                    <i class="fas fa-ruler me-1"></i>Measure By
+                                </label>
+                                <select class="form-select" id="measure_by" name="measure_by" required>
+                                    <option value="">Select Measure</option>
+                                    <option value="Percent">Percent</option>
+                                    <option value="Number">Number</option>
+                                    <option value="Time">Time</option>
+                                </select>
+                                <div class="invalid-feedback">Please select measure type.</div>
+                            </div>
+
+                            <!-- Target Input -->
+                            <div class="col-md-12">
+                                <label class="form-label">
+                                    <i class="fas fa-bullseye me-1"></i>Target
+                                </label>
+                                <input type="text" class="form-control" id="target" name="target" required
+                                       oninput="this.value = this.value.replace(/[^0-9.]/g, '')">
+                                <div class="invalid-feedback">Please enter a valid target number.</div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Close
+                    </button>
+                    <button type="button" class="btn btn-primary" id="saveKpiAssign" onclick="storeKpiAssign()">
+                        <i class="fas fa-save me-1"></i>Save Assignment
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
+
+
 @endsection
+
 @section('script')
     <script type="text/javascript">
-        $('.select2').select2();
+        $(document).ready(function() {
+            // Initialize Select2 for multiple select
+            $('#employees').select2({
+                dropdownParent: $('#kpiassign-modal'),
+                width: '100%',
+                placeholder: 'Select employees',
+            });
 
-        var firstValue = $("#myform").serialize();
-        var ListRowID = "";
-        //Call New Form
-        function new_button() {
-            let url = "{{ route('pimindexNew') }}";
-            document.location.href = url;
-        }
+            // Initialize Select2 for single select
+            $('#period').select2({
+                dropdownParent: $('#kpiassign-modal'),
+                width: '100%',
+                placeholder: 'Select period',
+            });
 
-        //DataTable
-        aTable = $('#EntryTable').DataTable({
-            processing: false,
-            serverSide: false,
-            autoWidth: false,
-            stateSave: false,
-            responsive: true,
-            ordering: false,
-            destroy: true,
+            $('#kpi').select2({
+                dropdownParent: $('#kpiassign-modal'),
+                width: '100%',
+                placeholder: 'Select KPI',
+            });
 
-            pagingType: "full_numbers",
-            language: {
-                search: '',
-                searchPlaceholder: "Anything..",
-                zeroRecords: 'No Employee found'
-            },
+            // Form validation
+            const form = document.getElementById('kpiAssignForm');
+            form.addEventListener('submit', function(event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            });
 
+            // Numeric input validation
+            const numericInputs = document.querySelectorAll('input[type="number"]');
+            numericInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    if (this.value < 0) this.value = 0;
+                    if (this.id === 'weight' && this.value > 100) this.value = 100;
+                });
+            });
 
-            ajax: {
-                beforeSend: function() {
-                    $('#llogo').addClass('spinner');
-                },
-                error: function() {
-                    $("#llogo").removeClass("spinner");
-                },
-                complete: function() {
-                    $('#llogo').removeClass('spinner');
-                },
-                type: 'GET',
-                url: "{{ route('kpiAssign.get-team-kpi-data') }}"
-            },
-            columnDefs: [{
-                "defaultContent": "-",
-                "targets": "_all",
-            }, {
-                "visible": false,
-                "targets": 0
-            }, ],
-            columns: [{
-                    className: 'never',
-                    visible: false,
-                    data: 'company',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'full_name',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'depart_name',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'desig_name',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'emp_type',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'estatuski',
-                }, {
-                    className: 'never',
-                    title: 'ID',
-                    width: '2%',
-                    data: 'id',
-                },
-                {
-                    data: 'DT_RowIndex',
-                    title: 'SL'
-                },
-
-                {
+            // Reinitialize Select2 when modal is shown
+            $('#kpiassign-modal').on('shown.bs.modal', function () {
+                $('#employees').select2({
+                    dropdownParent: $('#kpiassign-modal'),
                     width: '100%',
-                    title: 'Employee Details',
-                    render: function(data, type, row) {
+                    placeholder: 'Select employees',
+                });
 
-                        var full_name = row.full_name || 'Empty';
-                        var emp_code = row.emp_code || 'Empty';
-                        var man = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
-                        var wman = "'" + "{{ asset('resources/images/appimages/female.svg') }}" + "'";
-                        var image_path = '';
-                        if (row.image_path != null) {
-                            image_path = '{{ asset('') }}' + 'public/' + row.image_path;
-                        }
+                $('#period').select2({
+                    dropdownParent: $('#kpiassign-modal'),
+                    width: '100%',
+                    placeholder: 'Select period',
+                });
 
-                        var html = '';
-                        html+= '<div class="row"> <div class="col-2">';
-                        if (row.gender == 'Male') {
-
-                            html +=
-                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img alt="userImage" class="rounded-circle" data-action="zoom" src="' +
-                                image_path + '" onerror="this.src=' +
-                                man + '" >';
-
-                        } else if (row.gender == 'Female') {
-
-
-                            html +=
-                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img data-action="zoom" class="rounded-circle" src="' + image_path +
-                                '" onerror="this.src=' + wman + '" >';
-
-                        } else {
-
-
-                            html +=
-                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img data-action="zoom" class="rounded-circle" src="' + man + '">';
-
-                        }
-
-                        html += '</div>';
-                        html += '</div>';
-                        html += '<div class="col-10">';
-
-                        html += '<div class="d-block" style="padding-left: 10px;">';
-                        html += '<div class="titles" >' + full_name + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + emp_code + '</div>';
-
-                        html += '</div>';
-
-                        html += '</div>';
-
-
-
-                        return html;
-                    }
-                },
-                {
-                    width: '10',
-                    title: 'Designation & Department',
-                    render: function(data, type, row) {
-
-                        var desig_name = row.desig_name || 'Empty';
-                        var depart_name = row.depart_name || 'Empty';
-                        // var company = row.company || 'Empty';
-                        var doj = row.doj || 'Empty';
-                        var job_age = row.job_age || 'Empty';
-
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + desig_name + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + depart_name +
-                        '</div>';
-                        html += '<div class="titles" >' + doj + ' | ' + job_age + '</div>';
-                        html += '</div>';
-
-                        return html;
-                    }
-                },
-                {
-                    title: 'Total KPI & Period',
-                    render: function(data, type, row) {
-
-
-                        var kpi_count = 20;
-                        var period = '01 Jan 2023 - 31 Dec 2023';
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + kpi_count + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + period + '</div>';
-                        return html;
-
-                    }
-                },
-                {
-                    title: 'Line Manager',
-                    render: function(data, type, row) {
-
-
-                        var Line_manager = row.lm_name || 'Empty';
-
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + Line_manager + '</div>';
-                        return html;
-
-                    }
-                },
-                {
-                    title: 'KPI Ratio',
-                    render: function(data, type, row) {
-
-
-                        var progress =
-                            '<div class="progress h-3"><div class="progress-bar-success w-2/3" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"> 70%</div> </div>';
-
-                        var failure =
-                            '<div class="progress h-3 mt-2"><div class="progress-bar-failure w-3/2" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"> 30%</div> </div>';
-                        var html = '';
-
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + progress + '</div>';
-                        html += '<div class="titles" >' + failure + '</div>';
-                        return html;
-
-                    }
-                },
-                {
-                    title: 'Status',
-                    render: function(data, type, row) {
-
-                        var status = 'On Track';
-
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles">' + status + '</div>';
-
-                        html += '</div>';
-                        return html;
-                    }
-                },
-                {
-                    width: '20%',
-                    title: 'Actions',
-                    render: function(data, type, row) {
-                        var idd = "'" + row.id + "'";
-
-                        var html = '';
-                        html += '<div class="d-flex justify-content-center align-items-center">';
-                        // if ({{ Auth::user()->emp_id }} == row.id) {
-
-                            html +=
-                                '<div><button class="btn btn-sm btn-warning hvr-grow m-1" onclick="CallEdit(' +
-                                idd + ',2)" ><i class="fa fa-trophy text-white"></i></button></div>';
-                        // }
-                        html +=
-                            '<div><a href="#" class="btn btn-sm btn-info hvr-grow m-1" ><i class="fa fa-flag text-white"></i></a></div>';
-                        html += '</div>';
-
-                        return html;
-
-                    }
-                },
-            ]
+                $('#kpi').select2({
+                    dropdownParent: $('#kpiassign-modal'),
+                    width: '100%',
+                    placeholder: 'Select KPI',
+                });
+            });
         });
 
-        // all select2 value change trigger
-        $('#pCompany').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(0).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(0).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
-
-        $('#pEmp').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(1).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(1).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
-        $('#pDept').on('change', function() {
-
-            if (this.value == '') {
-                aTable.columns(2).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(2).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
-        $('#pDesig').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(3).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(3).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
-        $('#pType').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(4).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(4).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
-        $('#pStatus').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(5).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(5).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
-
-        $('#EntryTable').on('change', 'input.editor-active', function() {
-
-            if ($(this).prop("checked") == true) {
-
-                $.ajax({
-                    beforeSend: function() {
-                        $("#llogo").addClass("spinner");
-                    },
-                    error: function() {
-                        $("#llogo").removeClass("spinner");
-                    },
-                    complete: function() {
-                        $("#llogo").removeClass("spinner");
-                    },
-                    type: "GET",
-                    url: "{{ route('pimupdateUserStatus') }}", // Route
-                    data: {
-                        'rowId': ListRowID,
-                        'Status_value': 'Active'
-                    },
-                    success: function(res) {
-                        message(res.mes, '#29912b', 'white', 'error',
-                            'Success');
-                    }
-                })
-
-            } else {
-
-                $.ajax({
-                    beforeSend: function() {
-                        $("#llogo").addClass("spinner");
-                    },
-                    error: function() {
-                        $("#llogo").removeClass("spinner");
-                    },
-                    complete: function() {
-                        $("#llogo").removeClass("spinner");
-                    },
-                    type: "GET",
-                    url: "{{ route('pimupdateUserStatus') }}", // Route
-                    data: {
-                        'rowId': ListRowID,
-                        'Status_value': 'Inactive'
-                    },
-                    success: function(res) {
-                        message(res.mes, '#29912b', 'white', 'error',
-                            'Success');
-                    }
-                })
-            }
-        });
-
-        // Get Row ID for Edit
-        function aChange(rowID) {
-            ListRowID = rowID;
-        }
-
-        //Delete Row Data
-        function del(del_id) {
+        // KPI Form Submit
+        function storeKpiAssign() {
+            // Get the form data
+            var formData = $('#kpiAssignForm').serialize();
 
             $.ajax({
                 beforeSend: function() {
                     $("#llogo").addClass("spinner");
                     $("#loading-overlay").show();
                 },
-                error: function(res) {
+                error: function() {
                     $("#llogo").removeClass("spinner");
-                    $("#loading-overlay").hide();
-                    var errorMessage = res.status + ': ' + res.statusText
-                    message(errorMessage, '#FF0000', 'white', 'error', 'Error');
                 },
                 complete: function() {
                     $("#llogo").removeClass("spinner");
                     $("#loading-overlay").hide();
                 },
-                type: 'GET',
-                url: "{{ route('destroy-role') }}", // Route
-                data: {
-                    'del_id': del_id
-                },
+                type: "POST",
+                url: "{{ route('store.kpi.assign') }}", // Route
+                data: formData,
                 success: function(res) {
-                    $("#llogo").removeClass("spinner");
-                    $("#loading-overlay").hide();
-                    if (res.types == 'e') {
-                        message(res.messege, '#FF0000', 'white', 'error', 'error');
-                    } else {
-                        message(res.messege, '#29912b', 'white', 'error', 'Success');
-
-                        $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-                            $.switcher();
-                        });
-                    }
+                    $('#kpiassign-modal').modal('hide');
+                    aTable.ajax.reload();
+                    message(res.mes, '#29912b', 'white', 'error', 'Success');
                 }
             });
         }
 
-        function CallEdit(eid, ty) {
-            // console.log(eid);
 
-            // aTable.state.save(true);
-            if (ty == 1) {
-                window.location.href = route('kpiAssign.create', eid);
-            } else if (ty == 2){
 
-                window.location.href = route('kpiAssign.achived', eid);
-            }
+        //DataTable
+        aTable = $('#EntryTable').DataTable({
+            processing: false,
+            serverSide: false,
+            ordering: false,
+            paging: true,
+            pageLength: 5,
+            lengthMenu: [
+                [5, 10, 50, 100, -1],
+                [5, 10, 50, 100, "All"]
+            ],
+            bDestroy: true,
+            language: {
+                search: '',
+                searchPlaceholder: "Search by anything",
+                zeroRecords: 'No records found',
+                emptyTable: 'No data available in table',
+            },
+            ajax: "{{ route('kpi.get-kpi-data') }}",
+            columnDefs: [{
+                "defaultContent": "-",
+                "targets": "_all",
+            }],
+            columns: [{
+                    title: '<i class="fas fa-hashtag me-2"></i>SL#',
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex'
+                },
+                {
+                    title: '<i class="fas fa-chart-line me-2"></i>KPI & Kra',
+                    render: function(data, type, row) {
+                        var kpi = row.name || '';
+                        var kra = row.kra.kra_name || '';
+                        return '<i class="fas fa-check-circle text-success me-2"></i>' + kpi +
+                            '<br><small class="w3-text-blue"><i class="fas fa-list me-2"></i>' + kra +
+                            '</small>';
+                    }
+                },
+                {
+                    title: '<i class="fas fa-building me-2"></i>Department & Created By',
+                    render: function(data, type, row) {
+                        var dept = row.kra.department.depart_name || '';
+                        var created_by = row.created_by.full_name || '';
+                        return '<i class="fas fa-sitemap me-2"></i>' + dept +
+                            '<br><small class="w3-text-blue"><i class="fas fa-user me-2"></i>' +
+                            created_by + '</small>';
+                    }
+                },
+                {
+                    title: '<i class="fas fa-cogs me-2"></i>Actions',
+                    render: function(data, type, row) {
+                        var html = '';
+                        html += '<div class="row justify-content-center align-items-center">';
+                        html +=
+                            '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="editKpi(' +
+                            JSON.stringify(row).replace(/"/g, '&quot;') + ')">';
+                        html += '<i class="fas fa-edit"></i> | EDIT';
+                        html += '</button>';
+                        html +=
+                            '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="deleteKpi(' +
+                            row.id + ')">';
+                        html += '<i class="fas fa-trash"></i> | DEL';
+                        html += '</button>';
+                        html += '</div>';
+                        return html;
+                    }
+                }
+            ]
+        });
 
+        // Edit KPI Function
+        function editKpi(row) {
+            // Fill the form with the row data
+            $('#rowId').val(row.id);
+            $('#name').val(row.name);
+            $('#kra_id').val(row.kra_id).trigger('change');
+
+            // Show the modal
+            $('#kpi-modal').modal('show');
         }
+
+
+        // Clear form when modal is closed
+        $('#kpi-modal').on('hidden.bs.modal', function() {
+            $('#kpi-form')[0].reset();
+            $('#rowId').val('0');
+            $('#kra_id').val('').trigger('change');
+        });
     </script>
 @endsection

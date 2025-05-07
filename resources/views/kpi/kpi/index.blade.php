@@ -2,116 +2,237 @@
 
 @section('subhead')
     <title>KPI</title>
-@endsection
+    <style>
+        .select2-container--default .select2-selection--single {
+            height: 38px !important;
+            border: 1px solid #ced4da;
+            border-radius: 0.25rem;
+        }
 
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 38px !important;
+            padding-left: 12px;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 36px !important;
+        }
+
+        .select2-container {
+            width: 100% !important;
+        }
+
+        .select2-container .select2-selection--single {
+            display: flex;
+            align-items: center;
+        }
+    </style>
+@endsection
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
         <h2 class="fs-lg fw-medium me-auto">KPIs</h2>
         <div class="w-sm-auto d-flex mb-3">
-            <button href="javascript:;" onclick="new_button()" class="btn-hover-sm color-5 hvr-grow"><i data-feather="plus"
-                    class="w-6 h-6"></i> New</button>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kpi-modal">
+                <i class="fas fa-plus-circle me-2"></i>New KPI
+            </button>
         </div>
     </div>
 
     <div class="box p-5">
-
-        <div class="card mb-2">
-            <div class="card-body">
-                <div class="row">
-                    <form id="leave-search">
-                        <div class="row">
-                            <div class="col-md-4">
-                                <div class="form-label-group in-border mt-3">
-                                    <select class="custom-select w-100 form-control select2 " id="emps_name"
-                                        name="emps_name" form="leave-search">
-                                        <option value="">ALL</option>
-
-                                    </select>
-                                    <label for="status">Employee</label>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-label-group in-border mt-3">
-                                    <select class="custom-select w-100 form-control select2 " id="f_kpi_id" name="f_kpi_id"
-                                        form="leave-search">
-                                        <option value="">ALL</option>
-
-                                    </select>
-                                    <label for="status">KPI</label>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-label-group in-border mt-3">
-                                    <select class="custom-select w-100 form-control select2 " id="f_kra_id" name="f_kra_id"
-                                        form="leave-search">
-                                        <option value="">ALL</option>
-
-                                    </select>
-                                    <label for="status">KRA</label>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <div class="form-label-group in-border mt-3">
-                                    <select class="custom-select w-100 form-control select2 " id="period_id"
-                                        name="period_id" form="leave-search">
-                                        <option value="">ALL</option>
-                                        @foreach ($periods as $item)
-                                            <option value="{{ $item->id }}">{{ $item->start_date }} ~
-                                                {{ $item->end_date }}</option>
-                                        @endforeach
-                                    </select>
-                                    <label for="status">Period</label>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-label-group in-border mt-3">
-                                    <select name="frequency" id="frequency" class="form-control">
-                                        <option value="">=Frequency=</option>
-                                        <option value="Weekly">Weekly</option>
-                                        <option value="Monthly">Monthly</option>
-                                        <option value="Quarterly">Quarterly</option>
-                                        <option value="Yearly">Yearly</option>
-                                    </select>
-                                    <label for="status">Frequency</label>
-                                </div>
-                            </div>
-
-
-
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-
         <table class="table table-hover table-striped" id="EntryTable" width="100%">
             <thead>
                 <tr class="intro-y">
-                    <th>SL#</th>
-                    <th>KPI</th>
-                    <th>KRA & Period</th>
-                    <th>Employee</th>
-                    <th>Target & Frequency</th>
-                    <th>Line Manager</th>
-                    <th>Actions</th>
-                    {{-- <th>Status</th>
-                    <th>Actions</th> --}}
                 </tr>
             </thead>
             <tbody>
-
             </tbody>
         </table>
+    </div>
+
+    <!-- KPI Modal -->
+    <div class="modal fade" id="kpi-modal" tabindex="-1" aria-labelledby="kpiModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="kpiModalLabel">
+                        <i class="fas fa-chart-line me-2"></i>Add New KPI
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <form id="kpi-form">
+                    @csrf
+                    <div class="modal-body">
+                        <div class="mb-4 mt-5">
+                            <label for="name" class="form-label">
+                                <i class="fas fa-tag me-2"></i>KPI Name
+                            </label>
+                            <input type="text" class="form-control" id="name" name="name" required
+                                placeholder="Enter KPI name">
+                            <input type="hidden" class="form-control" value="0" id="rowId" name="rowId">
+                        </div>
+                        <div class="mb-4">
+                            <label for="kra_id" class="form-label">
+                                <i class="fas fa-list me-2"></i>KRA
+                            </label>
+                            <div class="row">
+                                <div class="col-md-10">
+                                    <div class="input-group">
+                                        <select class="form-select" id="kra_id" name="kra_id" required>
+                                            <option value="">=KRA=</option>
+                                            @foreach ($kras as $kra)
+                                                <option value="{{ $kra->id }}">{{ $kra->kra_name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                        data-bs-target="#kra-modal"><i class="fas fa-plus me-1"></i>Add KRA
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-2"></i>Close
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="storeKpi(this)">
+                            <i class="fas fa-save me-2"></i>Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- KRA Modal -->
+    <div class="modal fade" id="kra-modal" tabindex="-1" aria-labelledby="kraModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="kraModalLabel">
+                        <i class="fas fa-plus-circle me-2"></i>Add New KRA
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <form id="kra-form">
+                    @csrf
+                    <div class="modal-body">
+                        <div class="mb-4">
+                            <label for="kra_name" class="form-label">
+                                <i class="fas fa-tag me-2"></i>KRA Name
+                            </label>
+                            <input type="text" class="form-control" id="kra_name" name="kra_name" required
+                                placeholder="Enter KRA name">
+                        </div>
+                        <div class="mb-4">
+                            <label for="department_id" class="form-label">
+                                <i class="fas fa-building me-2"></i>Department
+                            </label>
+                            <select class="form-select" id="department_id" name="department_id" required>
+                                <option value="">=Department=</option>
+                                @foreach ($departments as $department)
+                                    <option value="{{ $department->id }}">{{ $department->depart_name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-2"></i>Close
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="storekra(this)">
+                            <i class="fas fa-save me-2"></i>Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
 @endsection
 
 @section('script')
     <script type="text/javascript">
-        //Call New Form
-        function new_button() {
-            return window.location.href = "{{ route('mkpi.create') }}";
+        // Initialize Select2
+        $(document).ready(function() {
+            // Initialize Select2 on the KRA dropdown
+            $('#kra_id').select2({
+                dropdownParent: $('#kpi-modal'),
+                width: '100%',
+                placeholder: '=KRA=',
+            });
+            $('#department_id').select2({
+                dropdownParent: $('#kra-modal'),
+                width: '100%',
+                placeholder: '=Department=',
+            });
+        });
+
+
+        // KPI Form Submit
+        function storeKpi(button) {
+            // Get the form data
+            var formData = $('#kpi-form').serialize();
+
+            $.ajax({
+                beforeSend: function() {
+                    $("#llogo").addClass("spinner");
+                    $("#loading-overlay").show();
+                },
+                error: function() {
+                    $("#llogo").removeClass("spinner");
+                },
+                complete: function() {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                },
+                type: "POST",
+                url: "{{ route('store.kpi') }}", // Route
+                data: formData,
+                success: function(res) {
+                    $('#kpi-modal').modal('hide');
+                    aTable.ajax.reload();
+                    message(res.mes, '#29912b', 'white', 'error', 'Success');
+                }
+            });
+        }
+
+        // KPI Form Submit
+        function storekra(button) {
+            // Get the form data
+            var formData = $('#kra-form').serialize();
+
+            $.ajax({
+                beforeSend: function() {
+                    $("#llogo").addClass("spinner");
+                    $("#loading-overlay").show();
+                },
+                error: function() {
+                    $("#llogo").removeClass("spinner");
+                },
+                complete: function() {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                },
+                type: "POST",
+                url: "{{ route('kra.store') }}", // Route
+                data: formData,
+                success: function(res) {
+                    //update Kra select2
+                    var newOption = new Option(res.data.kra_name, res.data.id, true, true);
+                    $('#kra_id').append(newOption).trigger('change');
+                    //clear form
+                    $('#kra-form')[0].reset();
+                    $('#department_id').val('').trigger('change');
+                    $('#kra-modal').modal('hide');
+
+                    message(res.mes, '#29912b', 'white', 'error', 'Success');
+                }
+            });
         }
 
         //DataTable
@@ -132,359 +253,75 @@
                 zeroRecords: 'No records found',
                 emptyTable: 'No data available in table',
             },
-            ajax: "{{ route('mkpi.get-kpi-data') }}",
-            initComplete: function(row, data) {
-
-                var api = this.api();
-
-                // Generating select2 value and lavel from data
-
-                api.column(7).data().unique().sort().each(function(d, j) {
-                    $("#emps_name").append(new Option(d, d));
-                });
-                api.column(8).data().unique().sort().each(function(d, j) {
-                    $("#f_kpi_id").append(new Option(d, d));
-                });
-                api.column(9).data().unique().sort().each(function(d, j) {
-                    $("#f_kra_id").append(new Option(d, d));
-                });
-                // api.column(11).data().unique().sort().each(function(d, j) {
-                //     $("#frequency").append(new Option(d, d));
-                // });
-
-            },
+            ajax: "{{ route('kpi.get-kpi-data') }}",
             columnDefs: [{
                 "defaultContent": "-",
                 "targets": "_all",
             }],
             columns: [{
+                    title: '<i class="fas fa-hashtag me-2"></i>SL#',
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex'
                 },
                 {
+                    title: '<i class="fas fa-chart-line me-2"></i>KPI & Kra',
                     render: function(data, type, row) {
-                        var kpi = row.name;
-                        return kpi;
+                        var kpi = row.name || '';
+                        var kra = row.kra.kra_name || '';
+                        return '<i class="fas fa-check-circle text-success me-2"></i>' + kpi +
+                            '<br><small class="w3-text-blue"><i class="fas fa-list me-2"></i>' + kra +
+                            '</small>';
                     }
                 },
                 {
+                    title: '<i class="fas fa-building me-2"></i>Department & Created By',
                     render: function(data, type, row) {
-
-                        var sd = moment(row.start_date).format('DD MMM YYYY');
-                        var ed = moment(row.end_date).format('DD MMM YYYY');
-
-                        var kra = '<div class="text-xs">' + row.kra_name + '</div>';
-                        var period = '<div class="text-xs text-primary">' + sd + ' - ' + ed + '</div>';
-                        return kra + period;
+                        var dept = row.kra.department.depart_name || '';
+                        var created_by = row.created_by.full_name || '';
+                        return '<i class="fas fa-sitemap me-2"></i>' + dept +
+                            '<br><small class="w3-text-blue"><i class="fas fa-user me-2"></i>' +
+                            created_by + '</small>';
                     }
                 },
                 {
+                    title: '<i class="fas fa-cogs me-2"></i>Actions',
                     render: function(data, type, row) {
-
-                        var fullname = row.emp_name;
-                        var department = row.depart_name;
-
-                        var fullname = '<div class="text-xs">' + fullname + '</div>';
-                        var department = '<div class="text-xs text-primary">' + department + '</div>';
-                        return fullname + department;
-                    }
-                },
-                {
-                    render: function(data, type, row) {
-                        var target = Math.floor(row.target);
-                        var frequency = row.frequency;
-                        var frequency_value = row.frequency_value;
-                        var weight = row.weight;
-
-                        var target =
-                            '<div class="text-xs"><i class="fa-brands fa-nfc-directional me-1"></i>' +
-                            target + '/' + weight + '</div>';
-
-                        // Format frequency display based on frequency type
-                        var frequencyDisplay = frequency;
-                        if (frequency === 'Monthly' && frequency_value) {
-                            // Convert numeric month to month name
-                            var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
-                                'Oct', 'Nov', 'Dec'
-                            ];
-                            var monthIndex = parseInt(frequency_value) - 1; // Convert to 0-based index
-                            if (monthIndex >= 0 && monthIndex < 12) {
-                                frequencyDisplay = frequency + ' (' + monthNames[monthIndex] + ')';
-                            }
-                        } else if (frequency === 'Weekly' && frequency_value) {
-                            frequencyDisplay = frequency + ' (Week-' + frequency_value + ')';
-                        } else if (frequency === 'Quarterly' && frequency_value) {
-                            frequencyDisplay = frequency + ' (Q' + frequency_value + ')';
-                        } else if (frequency === 'Yearly' && frequency_value) {
-                            frequencyDisplay = frequency + ' (' + frequency_value + ')';
-                        }
-
-                        var frequencyHtml = '<div class="text-xs text-primary">' + frequencyDisplay +
-                            '</div>';
-                        return target + frequencyHtml;
-                    }
-                },
-                {
-                    render: function(data, type, row) {
-                        var lm_name = row.lm_name;
-                        var lm_name = '<div class="text-xs"><i class="fa-solid fa-person-rifle me-1"></i>' +
-                            lm_name + '</div>';
-                        return lm_name;
-                    }
-                },
-                {
-                    render: function(data, type, row) {
-                        var kpi_ds_id = row.kpi_ds_id;
-                        var kpi_ms_id = row.id;
                         var html = '';
-                        html += '<div class="row align-items-center">';
+                        html += '<div class="row justify-content-center align-items-center">';
                         html +=
-                            '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
-                            kpi_ms_id + ',' + kpi_ds_id + ');">';
-                        html += '<i class="fa fa-edit"></i> </button>';
+                            '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="editKpi(' +
+                            JSON.stringify(row).replace(/"/g, '&quot;') + ')">';
+                        html += '<i class="fas fa-edit"></i> | EDIT';
+                        html += '</button>';
                         html +=
-                            '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 30px">';
-                        html += '<i class="fa fa-times"></i> </button>';
+                            '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="deleteKpi(' +
+                            row.id + ')">';
+                        html += '<i class="fas fa-trash"></i> | DEL';
+                        html += '</button>';
                         html += '</div>';
                         return html;
                     }
-                },
-                {
-                    visible: false,
-                    data: 'emp_name'
-                },
-                {
-                    visible: false,
-                    data: 'name'
-                },
-                {
-                    visible: false,
-                    data: 'kra_name'
-                },
-                {
-                    visible: false,
-                    data: 'kpi_period_id'
-                },
-                {
-                    visible: false,
-                    data: 'frequency'
-                },
-
-
+                }
             ]
         });
 
-        $('#emps_name').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(7).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(7).search(regExSearch, true, false).draw();
-            }
-            aTable.state.clear();
-        });
-        $('#f_kpi_id').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(8).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(8).search(regExSearch, true, false).draw();
-            }
-            aTable.state.clear();
-        });
-        $('#f_kra_id').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(9).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(9).search(regExSearch, true, false).draw();
-            }
-            aTable.state.clear();
-        });
-        $('#period_id').on('change', function() {
+        // Edit KPI Function
+        function editKpi(row) {
+            // Fill the form with the row data
+            $('#rowId').val(row.id);
+            $('#name').val(row.name);
+            $('#kra_id').val(row.kra_id).trigger('change');
 
-
-            if (this.value == '') {
-                aTable.columns(10).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(10).search(regExSearch, true, false).draw();
-            }
-            aTable.state.clear();
-        });
-        $('#frequency').on('change', function() {
-
-
-            if (this.value == '') {
-                aTable.columns(11).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(11).search(regExSearch, true, false).draw();
-            }
-            aTable.state.clear();
-        });
-
-        //Edit Model
-        function edit(kpi_ms_id, kpi_ds_id) {
-            return window.location.href =
-                "{{ route('mkpi.edit', ['kpi_ms_id' => ':kpi_ms_id', 'kpi_ds_id' => ':kpi_ds_id']) }}".replace(':kpi_ms_id',
-                    kpi_ms_id).replace(':kpi_ds_id', kpi_ds_id);
+            // Show the modal
+            $('#kpi-modal').modal('show');
         }
 
 
-
-        //Delete Row Data
-        function del(del_id) {
-
-            $.ajax({
-                beforeSend: function() {
-                    $("#llogo").addClass("spinner");
-                    $("#loading-overlay").show();
-                },
-                error: function(res) {
-                    $("#llogo").removeClass("spinner");
-                    $("#loading-overlay").hide();
-                    var errorMessage = res.status + ': ' + res.statusText
-                    message(errorMessage, '#FF0000', 'white', 'error', 'Error');
-                },
-                complete: function() {
-                    $("#llogo").removeClass("spinner");
-                    $("#loading-overlay").hide();
-                },
-                type: 'GET',
-                url: "{{ route('destroy-leave-period') }}", // Route
-                data: {
-                    'del_id': del_id
-                },
-                success: function(res) {
-                    $("#llogo").removeClass("spinner");
-                    $("#loading-overlay").hide();
-                    if (res.types == 'e') {
-                        message(res.messege, '#FF0000', 'white', 'error', 'error');
-                    } else {
-                        message(res.messege, '#29912b', 'white', 'error', 'Success');
-
-                        $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-                            $.switcher();
-                        });
-                    }
-                }
-            });
-        }
-
-        $('#kra_id').select2();
-        $('#emp_id').select2();
-        $('#period_id').select2();
-        $('#frequency').select2();
-        $('#frequency_value').select2();
-
-        // Function to update frequency value options based on selected frequency
-        // $('#frequency').on('change', function() {
-        //     var frequency = $(this).val();
-        //     var $frequencyValue = $('#frequency_value');
-
-        //     if (frequency === 'Weekly') {
-        //         // Add Week-01 to Week-53
-        //         $frequencyValue.empty().append('<option value="">=Weekly Value=</option>');
-        //         for (var i = 1; i <= 53; i++) {
-        //             var weekNum = i.toString().padStart(2, '0');
-        //             $frequencyValue.append('<option value="' + weekNum + '">Week-' + weekNum + '</option>');
-        //         }
-        //     } else if (frequency === 'Monthly') {
-        //         // Add months
-        //         $frequencyValue.empty().append('<option value="">=Monthly Value=</option>');
-        //         var months = [{
-        //                 name: 'Jan',
-        //                 value: '1'
-        //             },
-        //             {
-        //                 name: 'Feb',
-        //                 value: '2'
-        //             },
-        //             {
-        //                 name: 'Mar',
-        //                 value: '3'
-        //             },
-        //             {
-        //                 name: 'Apr',
-        //                 value: '4'
-        //             },
-        //             {
-        //                 name: 'May',
-        //                 value: '5'
-        //             },
-        //             {
-        //                 name: 'Jun',
-        //                 value: '6'
-        //             },
-        //             {
-        //                 name: 'Jul',
-        //                 value: '7'
-        //             },
-        //             {
-        //                 name: 'Aug',
-        //                 value: '8'
-        //             },
-        //             {
-        //                 name: 'Sep',
-        //                 value: '9'
-        //             },
-        //             {
-        //                 name: 'Oct',
-        //                 value: '10'
-        //             },
-        //             {
-        //                 name: 'Nov',
-        //                 value: '11'
-        //             },
-        //             {
-        //                 name: 'Dec',
-        //                 value: '12'
-        //             }
-        //         ];
-        //         months.forEach(function(month) {
-        //             $frequencyValue.append('<option value="' + month.value + '">' + month.name +
-        //                 '</option>');
-        //         });
-        //     } else if (frequency === 'Quarterly') {
-        //         // Add quarters
-        //         $frequencyValue.empty().append('<option value="">=Quarterly Value=</option>');
-        //         for (var i = 1; i <= 4; i++) {
-        //             $frequencyValue.append('<option value="Q' + i + '">Q' + i + '</option>');
-        //         }
-        //     } else if (frequency === 'Yearly') {
-        //         // Get years from period
-        //         $frequencyValue.empty().append('<option value="">=Yearly Value=</option>');
-        //         var selectedPeriod = $('#period_id option:selected').text();
-
-        //         // Clear existing options
-        //         $frequencyValue.empty();
-
-        //         if (selectedPeriod == "ALL") {
-        //             $frequencyValue.append('<option value="">Select Period First</option>');
-        //             $('#period_id').select2('open');
-        //         } else {
-        //             $frequencyValue.append('<option value="">=Frequency Value=</option>');
-        //             var periodStartDate = selectedPeriod.split('~')[0].trim();
-        //             var periodEndDate = selectedPeriod.split('~')[1].trim();
-        //             var startYear = new Date(periodStartDate).getFullYear();
-        //             var endYear = new Date(periodEndDate).getFullYear();
-
-        //             for (var year = startYear; year <= endYear; year++) {
-        //                 $frequencyValue.append('<option value="' + year + '">' + year + '</option>');
-        //             }
-        //         }
-        //     }
-
-        //     // Trigger change event to update select2
-        //     $frequencyValue.trigger('change');
-        // });
-
-        // Also update frequency values when period changes (for yearly frequency)
-        $('#period_id').on('change', function() {
-            if ($('#frequency').val() === 'Yearly') {
-                $('#frequency').trigger('change');
-            }
+        // Clear form when modal is closed
+        $('#kpi-modal').on('hidden.bs.modal', function() {
+            $('#kpi-form')[0].reset();
+            $('#rowId').val('0');
+            $('#kra_id').val('').trigger('change');
         });
     </script>
 @endsection

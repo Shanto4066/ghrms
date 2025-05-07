@@ -23,6 +23,7 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Branch\BranchController;
 use App\Http\Controllers\Helpdesk\HelpController;
 use App\Http\Controllers\Kpi\AssignKpiController;
+use App\Http\Controllers\Kpi\KpiAssignController;
 use App\Http\Controllers\Kpi\KpiPeriodController;
 use App\Http\Controllers\grade\EmpGradeController;
 use App\Http\Controllers\Reports\ReportController;
@@ -413,13 +414,13 @@ Route::group(['middleware' => ['auth','web']], function () {
 
     // kpi part
     Route::get('/kpi-list', [KpiController::class, 'index'])->name('mkpi.index');
-    Route::get('/kpi-create', [KpiController::class, 'create'])->name('mkpi.create');
-    Route::get('/get-kpi-data', [KpiController::class, 'getList'])->name('mkpi.get-kpi-data');
+    Route::get('/get-kpi-data', [KpiController::class, 'getList'])->name('kpi.get-kpi-data');
     Route::post('/store-kpi', [KpiController::class, 'store'])->name('store.kpi');
-    Route::get('/edit-kpi/{kpi_ms_id}/{kpi_ds_id}', [KpiController::class, 'edit'])->name('mkpi.edit');
 
     // kpi assign part
-    Route::get('/kpi-assign-list', [AssignKpiController::class, 'index'])->name('kpiAssign.index');
+    Route::get('/kpi-assign-list', [KpiAssignController::class, 'index'])->name('kpiAssign.index');
+    Route::post('/store.kpi.assign', [KpiAssignController::class, 'store'])->name('store.kpi.assign');
+    // Route::get('/kpi-assign-list', [AssignKpiController::class, 'index'])->name('kpiAssign.index');
     Route::get('/assign-kpi-to-employee/{id}', [AssignKpiController::class, 'create'])->name('kpiAssign.create');
     Route::get('/get-team-kpi-data', [AssignKpiController::class, 'getDate'])->name('kpiAssign.get-team-kpi-data');
     Route::get('/achived-kpi-to-employee/{id}', [AssignKpiController::class, 'achived'])->name('kpiAssign.achived');
