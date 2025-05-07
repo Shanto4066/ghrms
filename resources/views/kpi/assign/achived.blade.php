@@ -47,7 +47,7 @@
                                             name="period_id" form="leave-search">
                                             <option value="">ALL</option>
                                             @foreach ($periods as $item)
-                                                <option value="{{ $item->id }}">{{ $item->start_date }} ~
+                                                <option value="{{ $item->id }}" selected>{{ $item->start_date }} ~
                                                     {{ $item->end_date }}</option>
                                             @endforeach
                                         </select>

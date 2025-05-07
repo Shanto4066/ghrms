@@ -506,6 +506,8 @@
                     render: function(data, type, row) {
                         var ms_id = "'" + row.ms_id + "'";
                         var ds_id = "'" + row.id + "'";
+                        var emp_id = "'" + row.emp_id + "'";
+
                         var html = '';
                         html += '<div class="d-flex justify-content-center align-items-center">';
 
@@ -517,8 +519,7 @@
                             ms_id + ',' + ds_id + ')" ><i class="fa fa-times text-white"></i></button>';
                         html +=
                             '<div><button class="btn btn-sm btn-warning hvr-grow m-1" onclick="CallEdit(' +
-                            ms_id + ',' + ds_id +
-                            ',2)" ><i class="fa fa-trophy text-white"></i></button></div>';
+                                emp_id + ',2)" ><i class="fa fa-trophy text-white"></i></button></div>';
                         html +=
                             '<div><a href="#" class="btn btn-sm btn-info hvr-grow m-1" ><i class="fa fa-flag text-white"></i></a></div>';
                         html += '</div>';
@@ -586,7 +587,6 @@
             if (ty == 1) {
                 // window.location.href = route('kpiAssign.create', eid);
             } else if (ty == 2) {
-
                 window.location.href = route('kpiEvaluation.evaluation', eid);
             }
 

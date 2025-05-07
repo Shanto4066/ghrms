@@ -469,6 +469,15 @@ class SideMenu
                         ],
                         'title' => 'KPI Evaluation',
                     ],
+
+                    'all_kpi_evaluation' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'kpiEvaluation.AllEvaluation',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'All Evaluation',
+                    ],
                 ],
             ],
 

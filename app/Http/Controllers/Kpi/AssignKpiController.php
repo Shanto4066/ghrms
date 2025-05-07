@@ -17,6 +17,7 @@ class AssignKpiController extends Controller
 
     public function index()
     {
+
         return view('kpi.assign.index');
     }
 

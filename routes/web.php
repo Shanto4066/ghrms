@@ -431,6 +431,8 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/kpi-evaluation-of-employee/{empid}', [KpiEvaluationController::class, 'evaluation'])->name('kpiEvaluation.evaluation');
     Route::get('/kpi-evaluation-getDate', [KpiEvaluationController::class, 'getDate'])->name('kpiEvaluation.getDate');
     Route::post('/save-kpi-evaluation', [KpiEvaluationController::class, 'storeEvaluation'])->name('kpiEvaluation.save-kpi-evaluation');
+    Route::get('/get-all-kpi-evaluation-data', [KpiEvaluationController::class, 'AllEvaluation'])->name('kpiEvaluation.AllEvaluation');
+
     // Appraisal part
     Route::get('/appraisal-list', [AppraisalController::class, 'index'])->name('appraisal.index');
     Route::post('/store-evaluation', [KpiEvaluationController::class, 'store'])->name('kpiEvaluation.store');

@@ -20,6 +20,11 @@ class KpiEvaluationController extends Controller
         return view('kpi.evaluation.index');
     }
 
+    public function AllEvaluation()
+    {
+        return view('kpi.evaluation.AllEvaluation');
+    }
+
     public function evaluation(Request $request)
     {
         //empId
@@ -52,7 +57,7 @@ class KpiEvaluationController extends Controller
                 ->join('v_emp_info as ve', 've.id', '=', 'km.emp_id')
                 ->selectRaw('kds.id,km.id as ms_id, ve.emp_code, ve.full_name, ifnull(ve.desig_name,"") desig_name, ifnull(ve.depart_name,"") depart_name, ifnull(ve.company,"") company,ve.image_path as image_path,
             kds.name as kpi_name, k.kra_name,
-            kds.achieved as achieved, kds.weight as weight, kds.target as target, km.frequency_value as frequency_value, km.frequency as frequency
+            kds.achieved as achieved, kds.weight as weight, kds.target as target, km.frequency_value as frequency_value, km.frequency as frequency,km.emp_id as emp_id
             ')->orderByDesc('ve.id')
                 ->get();
 
@@ -67,7 +72,7 @@ class KpiEvaluationController extends Controller
                 ->where('ve.lm_id', $lm_id)
                 ->selectRaw('kds.id,km.id as ms_id, ve.emp_code, ve.full_name, ifnull(ve.desig_name,"") desig_name, ifnull(ve.depart_name,"") depart_name, ifnull(ve.company,"") company,ve.image_path as image_path,
             kds.name as kpi_name, k.kra_name,
-            kds.achieved as achieved, kds.weight as weight, kds.target as target, km.frequency_value as frequency_value, km.frequency as frequency
+            kds.achieved as achieved, kds.weight as weight, kds.target as target, km.frequency_value as frequency_value, km.frequency as frequency,km.emp_id as emp_id
             ')->orderByDesc('ve.id')
                 ->get();
 
@@ -84,7 +89,7 @@ class KpiEvaluationController extends Controller
                 ->where('ve.hobu_id', $hobe)
                 ->selectRaw('kds.id,km.id as ms_id, ve.emp_code, ve.full_name, ifnull(ve.desig_name,"") desig_name, ifnull(ve.depart_name,"") depart_name, ifnull(ve.company,"") company,ve.image_path as image_path,
             kds.name as kpi_name, k.kra_name,
-            kds.achieved as achieved, kds.weight as weight, kds.target as target, km.frequency_value as frequency_value, km.frequency as frequency
+            kds.achieved as achieved, kds.weight as weight, kds.target as target, km.frequency_value as frequency_value, km.frequency as frequency,km.emp_id as emp_id
             ')->orderByDesc('ve.id')
                 ->get();
 

@@ -23,8 +23,7 @@ class Kpi_m extends Model
 
     public function emp()
     {
-        return $this->belongsTo(Emp::class, 'emp_id', 'id')
-            ->join('v_emp_info', 'emps.id', '=', 'v_emp_info.id');
+        return $this->belongsTo(Emp::class, 'emp_id', 'id')->join('v_emp_info', 'emps.id', '=', 'v_emp_info.id');
     }
 
     public function kpi_period()

@@ -304,12 +304,12 @@
 
                         var html = '';
                         html += '<div class="d-flex justify-content-center align-items-center">';
-                        if ({{ Auth::user()->emp_id }} == row.id) {
+                        // if ({{ Auth::user()->emp_id }} == row.id) {
 
                             html +=
                                 '<div><button class="btn btn-sm btn-warning hvr-grow m-1" onclick="CallEdit(' +
                                 idd + ',2)" ><i class="fa fa-trophy text-white"></i></button></div>';
-                        }
+                        // }
                         html +=
                             '<div><a href="#" class="btn btn-sm btn-info hvr-grow m-1" ><i class="fa fa-flag text-white"></i></a></div>';
                         html += '</div>';
