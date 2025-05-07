@@ -34,11 +34,12 @@ class KpiAssign extends Model
 
     public function kpi_period()
     {
-        return $this->belongsTo(Kpi_period::class);
+        return $this->belongsTo(Kpi_period::class, 'period_id', 'id');
     }
 
     public function emp()
     {
         return $this->belongsTo(v_emp_info::class, 'emp_id', 'id');
     }
+
 }

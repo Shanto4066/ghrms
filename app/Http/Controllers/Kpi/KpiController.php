@@ -35,7 +35,14 @@ class KpiController extends Controller
 
     public function getList()
     {
-        $data = Kpi::with(['kra', 'kra.department', 'createdBy'])->get();
+        // $data = Kpi::with(['kra', 'kra.department', 'createdBy'])->get();
+
+        $data = Kpi::with(['kra', 'kra.department', 'assignments' => function($query) {
+            $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
+                  ->groupBy('kpi_id');
+        }])->get();
+
+        // return response()->json($data);
 
         // dd($data);
 

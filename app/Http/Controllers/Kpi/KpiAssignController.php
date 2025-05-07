@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use App\Models\Kpi\KpiAssign;
 use App\Models\emp\v_emp_info;
 use App\Models\Kpi\Kpi_period;
+use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
@@ -104,5 +105,28 @@ class KpiAssignController extends Controller
                 'mes' => 'Failed to assign KPI: ' . $e->getMessage()
             ], 500);
         }
+    }
+
+    public function getList()
+    {
+        $data = KpiAssign::with('emp', 'kpi_period', 'kpi','kpi.kra')->get();
+        // dd($data);
+        return DataTables::of($data)
+            ->addIndexColumn()
+            ->make(true);
+    }
+
+    public function getUserTarget(Request $request)
+    {
+        $userId = $request->user_id;
+        $periodId = $request->period_id;
+
+        $totalTarget = KpiAssign::where('emp_id', $userId)
+            ->where('period_id', $periodId)
+            ->sum('target');
+
+        return response()->json([
+            'total_target' => $totalTarget
+        ]);
     }
 }

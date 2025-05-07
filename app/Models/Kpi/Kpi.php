@@ -26,16 +26,21 @@ class Kpi extends Model
         return $this->belongsTo(Kra::class);
     }
 
+    public function assignments()
+    {
+        return $this->hasMany(KpiAssign::class);
+    }
+
     //Created by
     public function createdBy()
     {
-        return $this->belongsTo(v_emp_info::class, 'created_by');
+        return $this->belongsTo(User::class, 'created_by','id');
     }
 
     //Updated by
     public function updatedBy()
     {
-        return $this->belongsTo(User::class, 'updated_by');
+        return $this->belongsTo(User::class, 'updated_by','id');
     }
 
 

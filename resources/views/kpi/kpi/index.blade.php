@@ -277,10 +277,17 @@
                     title: '<i class="fas fa-building me-2"></i>Department & Created By',
                     render: function(data, type, row) {
                         var dept = row.kra.department.depart_name || '';
-                        var created_by = row.created_by.full_name || '';
+                        var created_by = row.created_by.name || '';
                         return '<i class="fas fa-sitemap me-2"></i>' + dept +
                             '<br><small class="w3-text-blue"><i class="fas fa-user me-2"></i>' +
                             created_by + '</small>';
+                    }
+                },
+                {
+                    title: '<i class="fas fa-users me-2"></i>Assignments',
+                    render: function(data, type, row) {
+                        var count = row.assignments && row.assignments[0] ? row.assignments[0].assignment_count : 0;
+                        return '<span class="badge bg-success p-2"><i class="fas fa-user-plus me-1"></i>' + count + '</span>';
                     }
                 },
                 {
