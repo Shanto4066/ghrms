@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use App\Models\Kpi\KpiAssign;
 use App\Models\emp\v_emp_info;
 use App\Models\Kpi\Kpi_period;
+use Yajra\DataTables\DataTables;
+use App\Models\Kpi\KpiPerformance;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
@@ -49,6 +51,13 @@ class KpiAssignController extends Controller
         // dd($emps);
 
         return view('kpi.assign.index', compact('kpis', 'periods', 'emps'));
+    }
+
+    public function achivement()
+    {
+        $periods = Kpi_period::where('status', 1)->get();
+
+        return view('kpi.mykpi.achivement',compact('periods'));
     }
 
     public function store(Request $request)
@@ -104,5 +113,112 @@ class KpiAssignController extends Controller
                 'mes' => 'Failed to assign KPI: ' . $e->getMessage()
             ], 500);
         }
+    }
+
+    public function ownKpi()
+    {
+        $userId = Auth::user()->emp_id;
+
+        return view('kpi.mykpi.index');
+    }
+
+    public function myKpiData(Request $request)
+    {
+        $userId = Auth::user()->emp_id;
+
+        $data = KpiAssign::with(['kpi','kpi.kra','kpi_period','emp','createdBy'])->get();
+
+        return DataTables::of($data)
+        ->addIndexColumn()
+        ->make(true);
+    }
+
+    public function myKpiPerformance($id)
+    {
+        $kp = KpiPerformance::where('kpi_assign_id', $id)->get();
+
+        return $kp;
+    }
+
+
+    public function submitAssessment(Request $request)
+    {
+
+        try {
+            DB::beginTransaction();
+
+            // Get all the data from request
+            $kpiAssignId = $request->kpi_assign_id;
+            $frequencyValue = $request->frequency_value;
+            $ownAssessment = $request->own_assessment;
+
+            $kpiAssign = KpiAssign::findOrFail($kpiAssignId);
+
+            $kp = new KpiPerformance;
+            $kp->kpi_assign_id = $kpiAssign->id;
+
+            if ($kpiAssign->frequency == 'Yearly') {
+                $kp->frequency_value = date('Y', strtotime($kpiAssign->kpi_period->end_date));
+                $kpiAssign->frequency_measurement = KpiPerformance::where('kpi_assign_id', $kpiAssign->id)->count() > 0 ? 1 : 0;
+            } else {
+                $kp->frequency_value = $frequencyValue;
+                $kpiAssign->frequency_measurement = KpiPerformance::where('kpi_assign_id', $kpiAssign->id)->count() + 1;
+            }
+            $kpiAssign->save();
+
+            $kp->own_assessment = $ownAssessment;
+            $kp->created_by = Auth::id();
+            $kp->save();
+
+
+            DB::commit();
+
+            return response()->json(['success' => true, 'message' => 'Achivemnet submitted successfully']);
+
+
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'status' => 'error',
+                'mes' => 'Failed to submit KPI assessment: ' . $e->getMessage()
+            ], 500);
+        }
+
+        // try {
+        //     DB::beginTransaction();
+
+        //     // Validate the request
+        //     $request->validate([
+        //         'kpi_id' => 'required|exists:kpi_assigns,id',
+        //         'achive_weight' => 'required|numeric|min:0|max:100',
+        //         'kpi_percent' => 'required|numeric|min:0|max:100'
+        //     ]);
+
+        //     // Get all the data from request
+        //     $kpiId = $request->kpi_id;
+        //     $achiveWeight = $request->achive_weight;
+        //     $kpiPercent = $request->kpi_percent;
+
+        //     // Update KPI assignment
+        //     KpiAssign::where('id', $kpiId)->update([
+        //         'achive_weight' => $achiveWeight,
+        //         'kpi_percent' => $kpiPercent,
+        //         'updated_by' => Auth::id()
+        //     ]);
+
+        //     DB::commit();
+
+        //     return response()->json([
+        //         'status' => 'success',
+        //         'mes' => 'KPI assessment submitted successfully'
+        //     ]);
+
+        // } catch (Exception $e) {
+        //     DB::rollBack();
+        //     return response()->json([
+        //         'status' => 'error',
+        //         'mes' => 'Failed to submit KPI assessment: ' . $e->getMessage()
+        //     ], 500);
+        // }
     }
 }

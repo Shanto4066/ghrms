@@ -454,6 +454,14 @@ class SideMenu
                     ],
                     'empKpi' => [
                         'icon' => 'airplay',
+                        'route_name' => 'ownKpi.index',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'My KPI',
+                    ],
+                    'myKpi' => [
+                        'icon' => 'airplay',
                         'route_name' => 'kpiAssign.index',
                         'params' => [
                             'layout' => 'side-menu',

@@ -417,6 +417,13 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/get-kpi-data', [KpiController::class, 'getList'])->name('kpi.get-kpi-data');
     Route::post('/store-kpi', [KpiController::class, 'store'])->name('store.kpi');
 
+    //own kpi
+    Route::get('/own-kpi-list', [KpiAssignController::class, 'ownKpi'])->name('ownKpi.index');
+    Route::get('/own-kpi-achivement', [KpiAssignController::class, 'achivement'])->name('ownKpi.achivement');
+    Route::get('/get-my-own-kpi', [KpiAssignController::class, 'myKpiData'])->name('ownKpi.myKpiData');
+    Route::get('/get-my-own-kpi-performance/{id}', [KpiAssignController::class, 'myKpiPerformance'])->name('ownKpi.myKpiPerformance');
+    Route::post('/submit-own-kpi', [KpiAssignController::class, 'submitAssessment'])->name('ownKpi.submitAssessment');
+
     // kpi assign part
     Route::get('/kpi-assign-list', [KpiAssignController::class, 'index'])->name('kpiAssign.index');
     Route::post('/store.kpi.assign', [KpiAssignController::class, 'store'])->name('store.kpi.assign');
