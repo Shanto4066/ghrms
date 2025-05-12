@@ -454,6 +454,14 @@ class SideMenu
                     ],
                     'empKpi' => [
                         'icon' => 'airplay',
+                        'route_name' => 'ownKpi.index',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'My KPI',
+                    ],
+                    'myKpi' => [
+                        'icon' => 'airplay',
                         'route_name' => 'kpiAssign.index',
                         'params' => [
                             'layout' => 'side-menu',
@@ -468,6 +476,15 @@ class SideMenu
                             'layout' => 'side-menu',
                         ],
                         'title' => 'KPI Evaluation',
+                    ],
+
+                    'all_kpi_evaluation' => [
+                        'icon' => 'airplay',
+                        'route_name' => 'kpiEvaluation.AllEvaluation',
+                        'params' => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title' => 'All Evaluation',
                     ],
                 ],
             ],

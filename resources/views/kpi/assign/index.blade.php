@@ -2,6 +2,7 @@
 
 @section('subhead')
     <title>KPI</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         .select2-container--default .select2-selection--single {
             height: 38px !important;
@@ -26,6 +27,125 @@
             display: flex;
             align-items: center;
         }
+        .chart-container {
+            position: relative;
+            height: 100px;
+            width: 100%;
+        }
+        .kpi-badge {
+            min-width: 48px;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.95em;
+            font-family: 'Roboto Mono', 'Consolas', monospace;
+            padding: 2px 0;
+            border-radius: 12px;
+        }
+        .kpi-progress {
+            position: relative;
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+        .kpi-progress-bar {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.4s;
+        }
+        .kpi-progress-label {
+            position: absolute;
+            right: 8px;
+            top: -18px;
+            font-size: 0.85em;
+            color: #333;
+            font-family: 'Roboto Mono', 'Consolas', monospace;
+        }
+        .badge.bg-success, .badge.bg-warning, .badge.bg-danger {
+            border-radius: 12px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+        .kpi-status-badge {
+            display: inline-flex;
+            align-items: center;
+            min-width: 90px;
+            padding: 4px 14px 4px 10px;
+            font-size: 1em;
+            font-weight: 500;
+            text-align: center;
+            border-radius: 8px;
+            opacity: 1;
+            background: #f4f6fa;
+            border: none;
+            box-shadow: none;
+        }
+        .kpi-status-ontrack {
+            color: #22b573;
+            background: #d4f5e9 !important;
+        }
+        .kpi-status-behind {
+            color: #e6a700;
+            background: #fff6d6 !important;
+        }
+        .kpi-status-risk {
+            color: #e74c3c;
+            background: #ffd6d6 !important;
+        }
+        .kpi-status-na {
+            color: #888;
+            background: #f4f6fa !important;
+        }
+        .kpi-status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .kpi-status-dot.ontrack { background: #22b573; }
+        .kpi-status-dot.behind { background: #e6a700; }
+        .kpi-status-dot.risk { background: #e74c3c; }
+        .kpi-status-dot.na { background: #bbb; }
+        .clickable-value {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+        }
+
+        .clickable-value:hover {
+            background: #e9ecef;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .value-badge {
+            font-weight: 600;
+            font-size: 1.1em;
+            color: #2c3e50;
+        }
+
+        .clickable-value i {
+            font-size: 0.8em;
+            opacity: 0.7;
+            transition: all 0.2s ease;
+        }
+
+        .clickable-value:hover i {
+            opacity: 1;
+            transform: translateX(2px);
+        }
+
+        .progress-bg-success { background-color: #d4f5e9 !important; }
+        .progress-bg-warning { background-color: #fff6d6 !important; }
+        .progress-bg-danger  { background-color: #ffd6d6 !important; }
     </style>
 @endsection
 
@@ -195,6 +315,48 @@
         </div>
     </div>
 
+    <!-- KPI List Modal -->
+    <div class="modal fade" id="kpiListModal" tabindex="-1" aria-labelledby="kpiListModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="kpiListModalLabel">
+                        <i class="fas fa-list-check me-2"></i>KPI Details
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="employee-info mb-4">
+                        <h6 class="mb-3"><i class="fas fa-user me-2"></i>Employee Information</h6>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="info-item">
+                                    <small class="text-muted">Name</small>
+                                    <p class="mb-0 fw-bold" id="empName"></p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="info-item">
+                                    <small class="text-muted">Designation</small>
+                                    <p class="mb-0 fw-bold" id="empDesignation"></p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="info-item">
+                                    <small class="text-muted">Department</small>
+                                    <p class="mb-0 fw-bold" id="empDepartment"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-list">
+                        <h6 class="mb-3"><i class="fas fa-tasks me-2"></i>KPI List</h6>
+                        <div id="kpiListContent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
 @endsection
 
@@ -206,9 +368,12 @@
         // Function to update user target list
         function updateUserTargetList() {
             const selectedUsers = $('#employees').val() || [];
-            const targetValue = parseFloat($('#target').val()) || 0;
+            const targetValue = parseFloat($('#weight').val()) || 0;
             let listHtml = '';
             let hasExceeded = false;
+
+            // Clear existing content first
+            $('#userTargetList').empty();
 
             selectedUsers.forEach(userId => {
                 const userName = $('#employees option[value="' + userId + '"]').text();
@@ -218,8 +383,10 @@
 
                 if (isExceeded) hasExceeded = true;
 
-                listHtml += `
-                    <div class="list-group-item ${isExceeded ? 'list-group-item-danger' : ''}">
+                const listItem = $('<div>')
+                    .addClass('list-group-item')
+                    .addClass(isExceeded ? 'list-group-item-danger' : '')
+                    .html(`
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
                                 <i class="fas fa-user me-2"></i>${userName}
@@ -230,21 +397,26 @@
                                 </span>
                             </div>
                         </div>
-                    </div>
-                `;
-            });
+                    `);
 
-            $('#userTargetList').html(listHtml);
+                $('#userTargetList').append(listItem);
+            });
 
             // Update warning message
             if (hasExceeded) {
-                $('#targetWarning').removeClass('d-none').html(`
-                    <i class="fas fa-exclamation-triangle me-2"></i>
-                    Warning: Total target exceeds 100.
-                `);
+                if ($('#targetWarning').length === 0) {
+                    const warning = $('<div>')
+                        .attr('id', 'targetWarning')
+                        .addClass('alert alert-warning mt-3')
+                        .html(`
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Warning: Total target exceeds 100.
+                        `);
+                    $('#userTargetList').after(warning);
+                }
                 $('#saveKpiAssign').prop('disabled', true);
             } else {
-                $('#targetWarning').addClass('d-none');
+                $('#targetWarning').remove();
                 $('#saveKpiAssign').prop('disabled', false);
             }
         }
@@ -261,7 +433,7 @@
             }
 
             // Update input value
-            $('#target').val(value);
+            // $('#target').val(value);
 
             // Update user target list
             updateUserTargetList();
@@ -292,6 +464,7 @@
             $('#employees').on('change', function() {
                 const selectedUsers = $(this).val();
                 const periodId = $('#period').val();
+                const kpiId = $('#kpi').val();
 
                 // Disable save button during AJAX calls
                 $('#saveKpiAssign').prop('disabled', true);
@@ -301,7 +474,6 @@
                     userTargets = {};
 
 
-
                     // Get target sum for each selected user
                     selectedUsers.forEach(userId => {
                         $.ajax({
@@ -309,16 +481,27 @@
                             type: "GET",
                             data: {
                                 user_id: userId,
-                                period_id: periodId
+                                period_id: periodId,
+                                kpi_id: kpiId
                             },
                             success: function(response) {
-                                userTargets[userId] = Math.round(response.total_target || 0);
-                                updateUserTargetList();
+                                console.log(response);
+
+                                if (response.has_kpi) {
+                                    // Remove only the current user from select2
+                                    const currentValues = $('#employees').val() || [];
+                                    const updatedValues = currentValues.filter(id => id !== userId);
+                                    $('#employees').val(updatedValues).trigger('change');
+                                    message('KPI already assigned to this employee', '#ff0000', 'white', 'info', 'Info');
+                                } else {
+                                    userTargets[userId] = Math.round(response.total_weight || 0);
+                                    updateUserTargetList();
+                                }
                             },
                             complete: function() {
                                 // Re-enable save button after all AJAX calls are complete
                                 if (Object.keys(userTargets).length === selectedUsers.length) {
-                                    const targetValue = parseFloat($('#target').val()) || 0;
+                                    const targetValue = parseFloat($('#weight').val()) || 0;
                                     const hasExceeded = Object.values(userTargets).some(currentTarget =>
                                         Math.round(currentTarget + targetValue) > 100
                                     );
@@ -333,7 +516,7 @@
             });
 
             // Handle target input
-            $('#target').on('input', function() {
+            $('#weight').on('input', function() {
                 validateTargetInput(this.value);
             });
 
@@ -422,14 +605,16 @@
             // Reset the form
             $('#kpiAssignForm')[0].reset();
 
-            // Reset Select2 fields
-            $('#employees').val(null).trigger('change');
-            $('#period').val(null).trigger('change');
-            $('#kpi').val(null).trigger('change');
+            // Manually clear Select2 values without triggering change events
+            $('#employees').val(null).select2('destroy');
+            $('#period').val(null).select2('destroy');
+            $('#kpi').val(null).select2('destroy');
 
             // Reset frequency and measure_by selects
             $('#frequency').val('');
             $('#measure_by').val('');
+            $('#weight').val('');
+            $('#target').val('');
 
             // Remove validation classes
             $('#kpiAssignForm').removeClass('was-validated');
@@ -445,6 +630,27 @@
 
             // Clear user targets
             userTargets = {};
+
+            // Reinitialize Select2 after a short delay
+            setTimeout(function() {
+                $('#employees').select2({
+                    dropdownParent: $('#kpiassign-modal'),
+                    width: '100%',
+                    placeholder: 'Select employees'
+                });
+
+                $('#period').select2({
+                    dropdownParent: $('#kpiassign-modal'),
+                    width: '100%',
+                    placeholder: 'Select period'
+                });
+
+                $('#kpi').select2({
+                    dropdownParent: $('#kpiassign-modal'),
+                    width: '100%',
+                    placeholder: 'Select KPI'
+                });
+            }, 100);
         }
 
         // KPI Form Submit
@@ -474,10 +680,57 @@
                 url: "{{ route('store.kpi.assign') }}", // Route
                 data: formData,
                 success: function(res) {
+                    // Close modal first
                     $('#kpiassign-modal').modal('hide');
-                    clearKpiAssignForm(); // Clear form after successful submission
+
+                    // Reset form without triggering events
+                    $('#kpiAssignForm')[0].reset();
+
+                    // Manually clear Select2 values without triggering change events
+                    $('#employees').val(null).select2('destroy');
+                    $('#period').val(null).select2('destroy');
+                    $('#kpi').val(null).select2('destroy');
+
+                    // Reset other form elements
+                    $('#frequency').val('');
+                    $('#measure_by').val('');
+                    $('#weight').val('');
+                    $('#target').val('');
+
+                    // Remove validation classes
+                    $('#kpiAssignForm').removeClass('was-validated');
+                    $('.invalid-feedback').hide();
+                    $('#targetWarning').remove();
+
+                    // Clear user targets
+                    userTargets = {};
+
+                    // Reload the table
                     aTable.ajax.reload();
+
+                    // Show success message
                     message(res.mes, '#29912b', 'white', 'error', 'Success');
+
+                    // Reinitialize Select2 after a short delay
+                    setTimeout(function() {
+                        $('#employees').select2({
+                            dropdownParent: $('#kpiassign-modal'),
+                            width: '100%',
+                            placeholder: 'Select employees'
+                        });
+
+                        $('#period').select2({
+                            dropdownParent: $('#kpiassign-modal'),
+                            width: '100%',
+                            placeholder: 'Select period'
+                        });
+
+                        $('#kpi').select2({
+                            dropdownParent: $('#kpiassign-modal'),
+                            width: '100%',
+                            placeholder: 'Select KPI'
+                        });
+                    }, 100);
                 }
             });
         }
@@ -516,66 +769,132 @@
                     title: '<i class="fas fa-users me-2 text-primary"></i>Employee',
                     render: function(data, type, row) {
                         return '<div class="d-flex flex-column">' +
-                            '<span class="fw-bold"><i class="fas fa-user me-2 text-primary"></i>' + (row.emp.full_name || '') + '</span>' +
-                            '<small class="text-muted"><i class="fas fa-id-badge me-2 text-info"></i>' + (row.emp.desig_name || '') + '</small>' +
-                            '<small class="text-muted"><i class="fas fa-sitemap me-2 text-success"></i>' + (row.emp.depart_name || '') + '</small>' +
+                            '<span class="fw-bold"><i class="fas fa-user me-2 text-primary"></i>' + (row.full_name || '') + '</span>' +
+                            '<small class="text-muted"><i class="fas fa-id-badge me-2 text-info"></i>' + (row.desig_name || '') + '</small>' +
+                            '<small class="text-muted"><i class="fas fa-sitemap me-2 text-success"></i>' + (row.depart_name || '') + '</small>' +
                             '</div>';
                     },
                     width: '20%'
                 },
                 {
-                    title: '<i class="fas fa-calendar-alt me-2 text-primary"></i>Period',
+                    title: '<i class="fas fa-weight-hanging me-2 text-primary"></i>Total Weight/Total KPI',
                     render: function(data, type, row) {
-                        const startDate = row.kpi_period.start_date ? moment(row.kpi_period.start_date).format('DD-MMM-YY') : '';
-                        const endDate = row.kpi_period.end_date ? moment(row.kpi_period.end_date).format('DD-MMM-YY') : '';
-                        return '<div class="d-flex flex-column">' +
-                            '<span><i class="fas fa-calendar me-2 text-primary"></i>' + (row.kpi_period.period || '') + '</span>' +
-                            '<small class="text-muted"><i class="fas fa-clock me-2 text-info"></i>' + startDate + ' to ' + endDate + '</small>' +
-                            '</div>';
+                        const weight = parseFloat(row.total_weight) || 0;
+                        const badgeColor = weight === 100 ? 'success' : 'warning';
+                        const totalKpi = row.total_kpi || 0;
+                        return `
+                            <div class="d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-center mb-1" style="min-width:120px;">
+                                    <span>
+                                        <i class="fas fa-weight-hanging text-${badgeColor}" style="font-size:1.2em;"></i>
+                                        <span class="ms-1" style="font-size:1.1em;">Total Weight</span>
+                                    </span>
+                                    <span class="clickable-value clickable-weight"
+                                          data-emp-id="${row.emp_id}"
+                                          data-type="weight">
+                                        <span class="value-badge">${weight}</span>
+                                        <i class="fas fa-external-link-alt ms-1 text-primary"></i>
+                                    </span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center" style="min-width:120px;">
+                                    <span>
+                                        <i class="fas fa-list-ol text-info" style="font-size:1.1em;"></i>
+                                        <span class="ms-1" style="font-size:1.05em;">Total KPI</span>
+                                    </span>
+                                    <span class="clickable-value clickable-kpi"
+                                          data-emp-id="${row.emp_id}"
+                                          data-type="kpi">
+                                        <span class="value-badge">${totalKpi}</span>
+                                        <i class="fas fa-external-link-alt ms-1 text-primary"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        `;
                     },
                     width: '15%'
                 },
                 {
-                    title: '<i class="fas fa-chart-line me-2 text-primary"></i>KPI Details',
+                    title: '<i class="fas fa-chart-line me-2 text-primary"></i>Progress',
                     render: function(data, type, row) {
-                        return '<div class="d-flex flex-column">' +
-                            '<span class="fw-bold"><i class="fas fa-list-check me-2 text-success"></i>' + (row.kpi.name || '') + '</span>' +
-                            '<small class="text-muted"><i class="fas fa-sitemap me-2 text-info"></i>' + (row.kpi.kra.kra_name || '') + '</small>' +
-                            '</div>';
+                        function progressBar(val, color, label) {
+                            val = parseInt(val);
+                            return `
+                                <div style="margin-bottom: 8px;">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <small class="text-muted">${label}</small>
+                                        <small class="text-muted">${val}%</small>
+                                    </div>
+                                    <div class="progress progress-bg-${color}" style="height: 12px;">
+                                        <div class="progress-bar bg-${color} progress-bar-striped progress-bar-animated"
+                                            role="progressbar"
+                                            style="width: 0%; transition: width 1.5s ease-in-out;"
+                                            data-width="${val > 100 ? 100 : val}"
+                                            aria-valuenow="${val}"
+                                            aria-valuemin="0"
+                                            aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            `;
+                        }
+
+                        return `
+                            ${progressBar(row.target_achive_percent,
+                                row.target_achive_percent >= 80 ? 'success' :
+                                (row.target_achive_percent >= 60 ? 'warning' : 'danger'),
+                                'Target Achievement')}
+                            ${progressBar(row.weight_achive_percent,
+                                row.weight_achive_percent >= 80 ? 'success' :
+                                (row.weight_achive_percent >= 60 ? 'warning' : 'danger'),
+                                'Weight Achievement')}
+                        `;
                     },
                     width: '20%'
                 },
                 {
-                    title: '<i class="fas fa-cogs me-2 text-primary"></i>Settings',
+                    title: '<i class="fas fa-traffic-light me-2 text-primary"></i>Status',
+                    className: 'text-center',
                     render: function(data, type, row) {
-                        return '<div class="d-flex flex-column">' +
-                            '<span><i class="fas fa-clock me-2 text-info"></i>Frequency: ' + (row.frequency || '') + '</span>' +
-                            '<span><i class="fas fa-weight-hanging me-2 text-warning"></i>Weight: ' + (row.weight || '') + '%</span>' +
-                            '<span><i class="fas fa-ruler me-2 text-success"></i>Measure: ' + (row.measure_by || '') + '</span>' +
-                            '</div>';
+                        const own = parseInt(row.own_assessment) || 0;
+                        const target = parseInt(row.total_target) || 0;
+                        let status = '';
+                        let badgeClass = '';
+                        let dotClass = '';
+                        if (target === 0) {
+                            status = 'N/A';
+                            badgeClass = 'kpi-status-badge kpi-status-na';
+                            dotClass = 'kpi-status-dot na';
+                        } else {
+                            const percent = row.target_achive_percent;
+                            if (percent >= 80) {
+                                status = 'On Track';
+                                badgeClass = 'kpi-status-badge kpi-status-ontrack';
+                                dotClass = 'kpi-status-dot ontrack';
+                            } else if (percent >= 60) {
+                                status = 'Behind';
+                                badgeClass = 'kpi-status-badge kpi-status-behind';
+                                dotClass = 'kpi-status-dot behind';
+                            } else {
+                                status = 'Risk';
+                                badgeClass = 'kpi-status-badge kpi-status-risk';
+                                dotClass = 'kpi-status-dot risk';
+                            }
+                        }
+                        return `<span class="${badgeClass} d-inline-flex align-items-center justify-content-center">
+                            <span class="${dotClass}" style="margin-right:8px;"></span>
+                            ${status}
+                        </span>`;
                     },
-                    width: '20%'
-                },
-                {
-                    title: '<i class="fas fa-bullseye me-2 text-primary"></i>Target',
-                    render: function(data, type, row) {
-                        return '<div class="d-flex align-items-center">' +
-                            '<i class="fas fa-bullseye me-2 text-danger"></i>' + (row.target || '') +
-                            '</div>';
-                    },
-                    width: '10%'
+                    width: '15%'
                 },
                 {
                     title: '<i class="fas fa-tools me-2 text-primary"></i>Actions',
                     render: function(data, type, row) {
                         return '<div class="d-flex gap-2">' +
-                            '<button type="button" class="btn btn-sm btn-primary" onclick="editKpiAssign(' + row.id + ')">' +
-                            '<i class="fas fa-edit me-1"></i>Edit</button>' +
-                            '<button type="button" class="btn btn-sm btn-danger" onclick="deleteKpiAssign(' + row.id + ')">' +
-                            '<i class="fas fa-trash me-1"></i>Delete</button>' +
+                            '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' + row.emp_id + ')">' +
+                            '<i class="fas fa-eye me-1"></i>View Details</button>' +
                             '</div>';
                     },
-                    width: '20%'
+                    width: '13%'
                 }
             ]
         });
@@ -597,6 +916,79 @@
             $('#kpi-form')[0].reset();
             $('#rowId').val('0');
             $('#kra_id').val('').trigger('change');
+        });
+
+        // Handle clicks on weight and KPI numbers
+        $(document).on('click', '.clickable-weight, .clickable-kpi', function() {
+            const empId = $(this).data('emp-id');
+            const type = $(this).data('type');
+            const row = aTable.row($(this).closest('tr')).data();
+
+            // Set employee info
+            $('#empName').text(row.full_name || '');
+            $('#empDesignation').text(row.desig_name || '');
+            $('#empDepartment').text(row.depart_name || '');
+
+            // Show loading state
+            $('#kpiListContent').html('<div class="text-center"><i class="fas fa-spinner fa-spin fa-2x"></i></div>');
+
+            // Show modal
+            $('#kpiListModal').modal('show');
+
+            // Fetch KPI details
+            $.ajax({
+                url: "{{ route('kpi.assign.getEmployeeKpis') }}",
+                type: "GET",
+                data: {
+                    emp_id: empId,
+                    type: type
+                },
+                success: function(response) {
+                    let html = '';
+                    if (response.kpis && response.kpis.length > 0) {
+                        html = '<div class="list-group">';
+                        response.kpis.forEach(kpi => {
+                            html += `
+                                <div class="list-group-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1 fw-bold">${kpi.kpi_name} <span class="text-muted" style="font-size: 10px;">| ${kpi.frequency}</span></h6>
+                                            <small class="text-muted">
+                                                <i class="fas fa-sitemap me-1"></i>${kpi.department}
+                                            </small>
+                                        </div>
+                                        <div class="text-end">
+                                            <span class="badge bg-primary">${kpi.weight}</span>
+                                            <div class="mt-1">
+                                                <small class="text-muted">
+                                                    <i class="fas fa-calendar me-1"></i>${kpi.period}
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        html += '</div>';
+                    } else {
+                        html = '<div class="alert alert-info">No KPIs found for this employee.</div>';
+                    }
+                    $('#kpiListContent').html(html);
+                },
+                error: function() {
+                    $('#kpiListContent').html('<div class="alert alert-danger">Error loading KPI details.</div>');
+                }
+            });
+        });
+
+        // Animate progress bars after table draw
+        aTable.on('draw.dt', function() {
+            setTimeout(function() {
+                $('.progress-bar').each(function() {
+                    const width = $(this).data('width');
+                    $(this).css('width', width + '%');
+                });
+            }, 100);
         });
     </script>
 @endsection

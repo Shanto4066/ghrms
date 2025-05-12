@@ -9,8 +9,8 @@ use App\Models\Kpi\KpiAssign;
 use App\Models\emp\v_emp_info;
 use App\Models\Kpi\Kpi_period;
 use Yajra\DataTables\DataTables;
+use App\Models\Kpi\KpiPerformance;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 
@@ -29,27 +29,33 @@ class KpiAssignController extends Controller
             $userId = Auth::user()->emp_id;
 
             // Get all employees based on user's position in hierarchy
-            $emps = v_emp_info::where(function($query) use ($userId) {
+            $emps = v_emp_info::where(function ($query) use ($userId) {
                 // Get all employees where user is their HOBU
                 $query->where('hobu_id', $userId)
                     // OR get all employees where user is their LM
                     ->orWhere('lm_id', $userId)
                     // OR get all employees whose LM reports to this user's HOBU
-                    ->orWhereIn('lm_id', function($subquery) use ($userId) {
+                    ->orWhereIn('lm_id', function ($subquery) use ($userId) {
                         $subquery->select('id')
-                                ->from('v_emp_info')
-                                ->where('hobu_id', $userId);
+                            ->from('v_emp_info')
+                            ->where('hobu_id', $userId);
                     })
                     // OR include the user themselves
                     ->orWhere('id', $userId);
             })
-            ->where('emp_status', 'Active')
-            ->get();
-
+                ->where('emp_status', 'Active')
+                ->get();
         }
         // dd($emps);
 
         return view('kpi.assign.index', compact('kpis', 'periods', 'emps'));
+    }
+
+    public function achivement()
+    {
+        $periods = Kpi_period::where('status', 1)->get();
+
+        return view('kpi.mykpi.achivement', compact('periods'));
     }
 
     public function store(Request $request)
@@ -97,7 +103,6 @@ class KpiAssignController extends Controller
                 'status' => 'success',
                 'mes' => 'KPI assigned successfully'
             ]);
-
         } catch (Exception $e) {
             DB::rollBack();
             return response()->json([
@@ -107,10 +112,150 @@ class KpiAssignController extends Controller
         }
     }
 
+    public function ownKpi()
+    {
+        $userId = Auth::user()->emp_id;
+
+        $data = KpiAssign::select(
+            'kpi_assigns.id',
+            'emp_id',
+            DB::raw('SUM(weight) as total_weight'),
+            DB::raw('SUM(target) as total_target'),
+            DB::raw('SUM(kpi_percent) as total_kpi_percent'),
+            DB::raw('SUM(achive_weight) as total_achive_weight'),
+            DB::raw('ROUND((SUM(kpi_percent)/SUM(target))*100, 0) as target_achive_percent'),
+            DB::raw('ROUND((SUM(achive_weight)/SUM(weight))*100, 0) as weight_achive_percent'),
+            DB::raw('count(kpi_assigns.id) as total_kpi'),
+            'v_emp_info.full_name',
+            'v_emp_info.desig_name',
+            'v_emp_info.depart_name'
+        )
+        ->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
+        ->where('emp_id', $userId)
+        ->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name')
+        ->get();
+
+        // dd($data);
+
+        return view('kpi.mykpi.index', compact('data'));
+    }
+
+    public function myKpiData(Request $request)
+    {
+        $userId = Auth::user()->emp_id;
+
+        $data = KpiAssign::with(['kpi', 'kpi.kra', 'kpi_period', 'emp', 'createdBy'])
+            ->where('emp_id', $userId)
+            ->get();
+
+        return DataTables::of($data)
+            ->addIndexColumn()
+            ->make(true);
+    }
+
+    public function myKpiPerformance($id)
+    {
+        $kp = KpiPerformance::where('kpi_assign_id', $id)->get();
+
+        return $kp;
+    }
+
+    public function submitAssessment(Request $request)
+    {
+        try {
+            DB::beginTransaction();
+
+            // Get all the data from request
+            $kpiAssignId = $request->kpi_assign_id;
+            $frequencyValue = $request->frequency_value;
+            $ownAssessment = $request->own_assessment;
+
+            $kpiAssign = KpiAssign::findOrFail($kpiAssignId);
+            $kpiPerformance = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->where('frequency_value', $frequencyValue)->first();
+
+            if ($kpiPerformance) {
+                //update
+                $kpiPerformance->own_assessment = $ownAssessment;
+                $kpiPerformance->updated_by = Auth::id();
+                $kpiPerformance->save();
+            } else {
+                //create
+                $kpiPerformance = new KpiPerformance;
+                $kpiPerformance->kpi_assign_id = $kpiAssignId;
+                $kpiPerformance->frequency_value = $frequencyValue;
+                $kpiPerformance->own_assessment = $ownAssessment;
+                $kpiPerformance->created_by = Auth::id();
+                $kpiPerformance->save();
+            }
+
+            // Update frequency_measurement based on frequency and existing performances
+            $performances = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->get();
+            $uniqueValues = $performances->pluck('frequency_value')->unique()->count();
+
+            // Set frequency_measurement based on frequency type
+            switch ($kpiAssign->frequency) {
+                case 'Yearly':
+                    $kpiAssign->frequency_measurement = 1;
+                    break;
+                case 'Quarterly':
+                    $kpiAssign->frequency_measurement = $uniqueValues;
+                    break;
+                case 'Monthly':
+                    $kpiAssign->frequency_measurement = $uniqueValues;
+                    break;
+                case 'Weekly':
+                    $kpiAssign->frequency_measurement = $uniqueValues;
+                    break;
+            }
+
+            // Calculate total assessment using lm_assessment if available, otherwise use own_assessment
+            $totalAssessment = $performances->sum(function($performance) {
+                return $performance->lm_assessment > 0 ? $performance->lm_assessment : $performance->own_assessment;
+            });
+
+            // Calculate kpi_percent using the formula: (sum of assessment) / (frequency_measurement * target)
+            if ($kpiAssign->frequency_measurement > 0 && $kpiAssign->target > 0) {
+                $kpiAssign->kpi_percent = round(($totalAssessment / ($kpiAssign->frequency_measurement * $kpiAssign->target)) * 100, 0);
+            } else {
+                $kpiAssign->kpi_percent = 0;
+            }
+
+            // Calculate achieve_weight using the formula: (kpi_percent/100) * weight
+            $kpiAssign->achive_weight = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
+
+            $kpiAssign->save();
+
+            DB::commit();
+
+            return response()->json(['success' => true, 'message' => 'Achivemnet submitted successfully']);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json(['success' => false,'message' => $e->getMessage() ]);
+        }
+    }
+
     public function getList()
     {
-        $data = KpiAssign::with('emp', 'kpi_period', 'kpi','kpi.kra')->get();
+        $data = KpiAssign::select(
+                'kpi_assigns.id',
+                'emp_id',
+                DB::raw('SUM(weight) as total_weight'),
+                DB::raw('SUM(target) as total_target'),
+                DB::raw('SUM(kpi_percent) as total_kpi_percent'),
+                DB::raw('SUM(achive_weight) as total_achive_weight'),
+                DB::raw('ROUND((SUM(kpi_percent)/SUM(target))*100, 0) as target_achive_percent'),
+                DB::raw('ROUND((SUM(achive_weight)/SUM(weight))*100, 0) as weight_achive_percent'),
+                DB::raw('count(kpi_assigns.id) as total_kpi'),
+                'v_emp_info.full_name',
+                'v_emp_info.desig_name',
+                'v_emp_info.depart_name'
+            )
+            ->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
+            ->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name')
+            ->get();
+
         // dd($data);
+
         return DataTables::of($data)
             ->addIndexColumn()
             ->make(true);
@@ -118,15 +263,59 @@ class KpiAssignController extends Controller
 
     public function getUserTarget(Request $request)
     {
+        // dd($request->all());
+
         $userId = $request->user_id;
         $periodId = $request->period_id;
+        $kpiId = $request->kpi_id;
 
-        $totalTarget = KpiAssign::where('emp_id', $userId)
+        $totalWeight = KpiAssign::where('emp_id', $userId)
             ->where('period_id', $periodId)
-            ->sum('target');
+            ->sum(DB::raw('CAST(weight AS DECIMAL(10,0))'));
+
+        $hasKpi = KpiAssign::where('emp_id', $userId)
+            ->where('period_id', $periodId)
+            ->where('kpi_id', $kpiId)
+            ->exists();
+        // dd($totalWeight);
 
         return response()->json([
-            'total_target' => $totalTarget
+            'total_weight' => $totalWeight,
+            'has_kpi' => $hasKpi
+        ]);
+    }
+
+    public function getEmployeeKpis(Request $request)
+    {
+        $empId = $request->emp_id;
+        $type = $request->type;
+
+        $kpis = KpiAssign::with(['kpi.kra.department', 'kpi_period'])
+            ->where('emp_id', $empId)
+            ->when($type === 'weight', function($query) {
+                return $query->orderBy('weight', 'desc');
+            })
+            ->when($type === 'kpi', function($query) {
+                return $query->orderBy('created_at', 'desc');
+            })
+            ->get()
+            ->map(function($assign) {
+                $startDate = $assign->kpi_period->start_date ? date('Y', strtotime($assign->kpi_period->start_date)) : '';
+                $endDate = $assign->kpi_period->end_date ? date('Y', strtotime($assign->kpi_period->end_date)) : '';
+
+                return [
+                    'kpi_name' => $assign->kpi->kra->kra_name,
+                    'department' => $assign->kpi->kra->department->depart_name,
+                    'weight' => (int)$assign->weight,
+                    'period' => $startDate && $endDate ? $startDate . ' - ' . $endDate : 'N/A',
+                    'frequency' => $assign->frequency,
+                    'target' => $assign->target,
+                    'measure_by' => $assign->measure_by
+                ];
+            });
+
+        return response()->json([
+            'kpis' => $kpis
         ]);
     }
 }

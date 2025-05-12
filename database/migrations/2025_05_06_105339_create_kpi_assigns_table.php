@@ -30,6 +30,9 @@ return new class extends Migration
             $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
 
+            //composite key
+            $table->unique(['kpi_id', 'emp_id', 'period_id']);
+
             $table->foreign('kpi_id')->references('id')->on('kpis');
             $table->foreign('emp_id')->references('id')->on('emps');
             $table->foreign('period_id')->references('id')->on('kpi_periods');

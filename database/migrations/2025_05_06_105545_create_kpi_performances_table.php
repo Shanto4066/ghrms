@@ -23,6 +23,9 @@ return new class extends Migration
             $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
 
+            //composite key
+            $table->unique(['kpi_assign_id', 'frequency_value']);
+
             $table->foreign('kpi_assign_id')->references('id')->on('kpi_assigns');
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('updated_by')->references('id')->on('users');

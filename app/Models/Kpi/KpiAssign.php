@@ -2,6 +2,7 @@
 
 namespace App\Models\Kpi;
 
+use App\Models\User;
 use App\Models\emp\v_emp_info;
 use App\Traits\CreatedUpdatedBy;
 use Illuminate\Database\Eloquent\Model;
@@ -32,9 +33,19 @@ class KpiAssign extends Model
         return $this->belongsTo(Kpi::class);
     }
 
+    public function kra()
+    {
+        return $this->belongsTo(Kpi::class, 'kpi_id', 'id');
+    }
+
     public function kpi_period()
     {
-        return $this->belongsTo(Kpi_period::class, 'period_id', 'id');
+        return $this->belongsTo(Kpi_period::class,'period_id','id');
+    }
+
+    public function createdBy()
+    {
+        return $this->belongsTo(User::class, 'created_by', 'id');
     }
 
     public function emp()

@@ -35,7 +35,6 @@ use App\Http\Controllers\company\SbuLevelsController;
 use App\Http\Controllers\holidays\HolidaysController;
 use App\Http\Controllers\Kpi\KpiEvaluationController;
 use App\Http\Controllers\Leave\LeavePeriodController;
-use App\Http\Controllers\Leave\LeavePolicyController;
 use App\Http\Controllers\Appraisal\AppraisalController;
 use App\Http\Controllers\company\BrandLevelsController;
 use App\Http\Controllers\Leave\LeaveApprovalController;
@@ -416,11 +415,19 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/get-kpi-data', [KpiController::class, 'getList'])->name('kpi.get-kpi-data');
     Route::post('/store-kpi', [KpiController::class, 'store'])->name('store.kpi');
 
+    //own kpi
+    Route::get('/own-kpi-list', [KpiAssignController::class, 'ownKpi'])->name('ownKpi.index');
+    Route::get('/own-kpi-achivement', [KpiAssignController::class, 'achivement'])->name('ownKpi.achivement');
+    Route::get('/get-my-own-kpi', [KpiAssignController::class, 'myKpiData'])->name('ownKpi.myKpiData');
+    Route::get('/get-my-own-kpi-performance/{id}', [KpiAssignController::class, 'myKpiPerformance'])->name('ownKpi.myKpiPerformance');
+    Route::post('/submit-own-kpi', [KpiAssignController::class, 'submitAssessment'])->name('ownKpi.submitAssessment');
+
     // kpi assign part
     Route::get('/kpi-assign-list', [KpiAssignController::class, 'index'])->name('kpiAssign.index');
     Route::post('/store.kpi.assign', [KpiAssignController::class, 'store'])->name('store.kpi.assign');
     Route::get('/kpi.assign.getList', [KpiAssignController::class, 'getList'])->name('kpi.assign.getList');
     Route::get('/kpi/assign/get-user-target', [KpiAssignController::class, 'getUserTarget'])->name('kpi.assign.getUserTarget');
+    Route::get('/kpi/assign/getEmployeeKpis', [KpiAssignController::class, 'getEmployeeKpis'])->name('kpi.assign.getEmployeeKpis');
 
     Route::get('/assign-kpi-to-employee/{id}', [AssignKpiController::class, 'create'])->name('kpiAssign.create');
     Route::get('/get-team-kpi-data', [AssignKpiController::class, 'getDate'])->name('kpiAssign.get-team-kpi-data');
@@ -433,6 +440,8 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/kpi-evaluation-of-employee/{empid}', [KpiEvaluationController::class, 'evaluation'])->name('kpiEvaluation.evaluation');
     Route::get('/kpi-evaluation-getDate', [KpiEvaluationController::class, 'getDate'])->name('kpiEvaluation.getDate');
     Route::post('/save-kpi-evaluation', [KpiEvaluationController::class, 'storeEvaluation'])->name('kpiEvaluation.save-kpi-evaluation');
+    Route::get('/get-all-kpi-evaluation-data', [KpiEvaluationController::class, 'AllEvaluation'])->name('kpiEvaluation.AllEvaluation');
+
     // Appraisal part
     Route::get('/appraisal-list', [AppraisalController::class, 'index'])->name('appraisal.index');
     Route::post('/store-evaluation', [KpiEvaluationController::class, 'store'])->name('kpiEvaluation.store');
