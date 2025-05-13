@@ -437,8 +437,10 @@ Route::group(['middleware' => ['auth','web']], function () {
 
     // kpi evaluation part
     Route::get('/kpi-evaluation-list', [KpiEvaluationController::class, 'index'])->name('kpiEvaluation.index');
+    Route::get('/kpi-evaluation-getList', [KpiEvaluationController::class, 'getList'])->name('kpiEvaluation.getList');
+    Route::get('/kpi-evaluation-lminput/{kpi_assign_id}', [KpiEvaluationController::class, 'lm_input_index'])->name('kpiEvaluation.lm_input_index');
+
     Route::get('/kpi-evaluation-of-employee/{empid}', [KpiEvaluationController::class, 'evaluation'])->name('kpiEvaluation.evaluation');
-    Route::get('/kpi-evaluation-getDate', [KpiEvaluationController::class, 'getDate'])->name('kpiEvaluation.getDate');
     Route::post('/save-kpi-evaluation', [KpiEvaluationController::class, 'storeEvaluation'])->name('kpiEvaluation.save-kpi-evaluation');
     Route::get('/get-all-kpi-evaluation-data', [KpiEvaluationController::class, 'AllEvaluation'])->name('kpiEvaluation.AllEvaluation');
 
@@ -447,6 +449,8 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/store-evaluation', [KpiEvaluationController::class, 'store'])->name('kpiEvaluation.store');
     Route::get('/get-kpi-details/{msId}/{dsId}', [KpiEvaluationController::class, 'getKpiDetails'])->name('kpiEvaluation.getKpiDetails');
 
+    // New route for bulk LM assessment saving
+    Route::post('/kpi/lm-assessment/bulk', [KpiEvaluationController::class, 'saveBulkLmAssessment'])->name('kpi.lmAssessment.bulk');
 
 });
 Route::middleware('auth')->group(function () {

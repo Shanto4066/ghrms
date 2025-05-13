@@ -1,525 +1,596 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>All Employee KPI Evaluation</title>
+    <title> My KPI</title>
     <style>
-        .titles {
-            font-weight: 500;
+        .select2-container--default .select2-selection--single {
+            height: 38px !important;
+            border: 1px solid #ced4da;
+            border-radius: 0.25rem;
         }
 
-        .rSummery {
-            font-size: 1.2rem;
-            font-weight: 500;
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 38px !important;
+            padding-left: 12px;
         }
 
-        .titles_blue {
-            color: cornflowerblue;
-            font-size: 11px;
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 36px !important;
         }
 
-        .progress-bar-success {
+        .select2-container {
+            width: 100% !important;
+        }
+
+        .select2-container .select2-selection--single {
             display: flex;
-            flex-direction: column;
-            justify-content: center;
-            overflow: hidden;
-            color: #fff;
-            text-align: center;
-            white-space: nowrap;
-            background-color: #14ae5c;
-            transition: width 0.6s ease;
+            align-items: center;
         }
 
-        .progress-bar-failure {
-
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            overflow: hidden;
-            color: #fff;
-            text-align: center;
-            white-space: nowrap;
-            background-color: #ec221f;
-            transition: width 0.6s ease;
-        }
-
-        .table.dataTable td.fixed_width {
-            width: 10px;
+        #targetPie {
+            max-width: 200px;
+            max-height: 200px;
+            width: 100% !important;
+            height: auto !important;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
         }
     </style>
 @endsection
 
-
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Employee KPI</h2>
+        <h2 class="fs-lg fw-medium me-auto">All Evaluation</h2>
 
     </div>
 
+
     <div class="box p-5">
+        <table class="table table-hover table-striped" id="EntryTable" width="100%">
+            <thead>
+                <tr class="intro-y">
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
 
-        <div class="table-responsive">
+    <!-- Modal -->
+    <div id="kpi_details" class="modal zoomer" data-bs-backdrop="static" data-keyboard="false" tabindex="-1"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <form id="kpi-details-form">
+                    <!-- BEGIN: Modal Header -->
+                    <div class="modal-header w3-indigo">
+                        <i data-feather="plus-square" class="w-5 h-5 me-2"></i>
+                        <h2 class="fw-medium fs-base me-auto">KPI Details</h2>
+                    </div>
+                    <!-- END: Modal Header -->
+                    <!-- BEGIN: Modal Body -->
+                    <div class="modal-body">
+                        <div class="row" id="spinShowHide" style="display: none">
+                            <div class="container position-relative text-center">
+                                <div class="row hvr-icon-spin">
+                                    <div class="logo">
+                                        <img src="{{ URL::asset('/resources/images/appimages/l1.png') }}" alt="profile Pic"
+                                            height="35" width="35" id="nslogo" class="hvr-icon spinner" />
+                                    </div>
+                                    <div class="position-absolute top-0 start-0"><img
+                                            src="{{ URL::asset('/resources/images/appimages/l2.png') }}" height="35"
+                                            width="35">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-            <table id="EntryTable" width="100%"
-                class="table table-responsive border table-bordered table-striped table-hover">
-                <thead>
-                </thead>
-                <tbody>
+                        {{-- details here --}}
+                        <div class="row">
+                            <!-- Employee Info Card -->
+                            <div class="col-md-4">
 
-                </tbody>
-            </table>
+                                <div class="card shadow-sm">
+                                    <div class="card-body text-center">
+                                        <div class="mb-3">
+                                            <img id="emp_image" src="" alt="Employee" class="rounded-circle"
+                                                style="width: 100px; height: 100px; object-fit: cover;">
+                                        </div>
+                                        <h5 id="emp_name" class="mb-1"></h5>
+                                        <p id="emp_code" class="text-muted mb-1"><i class="fas fa-id-card me-2"></i></p>
+                                        <p id="emp_designation" class="text-muted mb-1"><i class="fas fa-user-tie me-2"></i>
+                                        </p>
+                                        <p id="emp_department" class="text-muted mb-1"><i class="fas fa-building me-2"></i>
+                                        </p>
+                                        <p id="emp_company" class="text-muted"><i class="fas fa-industry me-2"></i></p>
+                                    </div>
+                                </div>
+
+                                <div class="card shadow-sm mt-2 full_evaluation_data">
+                                    <table class="table table-sm w-100 table-responsive small">
+                                        <thead>
+                                            <tr>
+                                                <th>Frequency Value</th>
+                                                <th>Achieved</th>
+                                                <th>LM </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="kpi_table_body">
+                                            <!-- KPI data will be populated here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- KPI Details Card -->
+                            <div class="col-md-8">
+                                <div class="card shadow-sm">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-4"><i class="fas fa-chart-line me-2 text-primary"></i>KPI
+                                            Details <span class="mb-0 fw-bold" id="kpi_period"></span></h5>
+
+                                        <!-- KPI Metrics -->
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="border rounded p-3">
+                                                    <h6 class="text-muted mb-2"><i class="fas fa-bullseye me-2"></i>KPI Name
+                                                    </h6>
+                                                    <p id="kpi_name" class="mb-0 fw-bold"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <div class="border rounded p-3">
+                                                    <h6 class="text-muted mb-2"><i class="fas fa-tasks me-2"></i>KRA</h6>
+                                                    <p id="kra_name" class="mb-0 fw-bold"></p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Performance Metrics -->
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="border rounded p-3">
+                                                    <h6 class="text-muted mb-2"><i
+                                                            class="fas fa-balance-scale me-2"></i>Weight</h6>
+                                                    <p id="kpi_weight" class="mb-0 fw-bold"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <div class="border rounded p-3">
+                                                    <h6 class="text-muted mb-2"><i class="fas fa-clock me-2"></i>Frequency
+                                                    </h6>
+                                                    <p class="kpi_frequency" class="mb-0 fw-bold"></p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Target vs Achievement -->
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="border rounded p-3">
+                                                    <h6 class="text-muted mb-2"><i class="fas fa-bullseye me-2"></i>Target
+                                                    </h6>
+                                                    <p id="kpi_target" class="mb-0 fw-bold"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <div class="border rounded p-3">
+                                                    <h6 class="text-muted mb-2"><i
+                                                            class="fas fa-percentage me-2"></i>Measure By
+                                                    </h6>
+                                                    <p id="kpi_measere_by" class="mb-0 fw-bold"></p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Progress -->
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="border rounded p-3">
+                                                    <h6 class="text-muted mb-2"><i class="fas fa-chart-bar me-2"></i>Progress</h6>
+                                                    <div class="progress" style="height: 8px;">
+                                                        <div id="progress_bar" class="progress-bar bg-success" style="width: 0%;"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <div class="border rounded p-3">
+                                                    <h6 class="text-muted mb-2"><i class="fas fa-chart-bar me-2"></i>Weight Progress</h6>
+                                                    <div class="progress" style="height: 8px;">
+                                                        <div id="weight_progress_bar" class="progress-bar bg-info" style="width: 0%;"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- User Input Section -->
+                                        <div class="row mt-4">
+                                            <div class="col-12">
+                                                <div class="border rounded p-3">
+                                                    <h6 class="text-muted mb-3"><i class="fas fa-edit me-2"></i>Achivemnet
+                                                        Input</h6>
+                                                    <div class="row">
+                                                        <input type="hidden" id="kpi_assign_id" name="kpi_assign_id">
+                                                        <div class="col-md-6 mb-3">
+                                                            <label class="form-label">Frequency Value</label>
+
+                                                            <select name="frequency_value" class="form-select"
+                                                                id="frequency_value">
+
+                                                            </select>
+
+                                                        </div>
+                                                        <div class="col-md-6 mb-3">
+                                                            <label class="form-label">Own Achivemnet</label>
+                                                            <div class="input-group">
+                                                                <input type="number" class="form-control"
+                                                                    id="own_assessment" name="own_assessment"
+                                                                    min="0" max="100" step="2"
+                                                                    oninput="validateEvaluation(this)">
+                                                                <span class="input-group-text"><i
+                                                                        class="fa-solid fa-handshake-angle"></i></span>
+                                                            </div>
+                                                        </div>
+                                                        <small class="text-danger" id="evaluation_error"
+                                                            style="display: none;">Evaluation cannot exceed target
+                                                            value</small>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Progress Bar -->
+                                        <div class="mt-4">
+                                            <h6 class="text-muted mb-2"><i class="fas fa-chart-bar me-2"></i>Performance
+                                                Progress</h6>
+                                            <div class="progress" style="height: 10px;">
+                                                <div id="progress_bar" class="progress-bar" role="progressbar"
+                                                    style="width: 0%"></div>
+                                            </div>
+                                            <div class="d-flex justify-content-between mt-2">
+                                                <small class="text-muted"><i
+                                                        class="fas fa-bullseye me-1"></i>Target</small>
+                                                <small class="text-muted"><i
+                                                        class="fas fa-trophy me-1"></i>Achieved</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {{-- details end --}}
+
+                    </div>
+                    <!-- END: Modal Body -->
+                    <!-- BEGIN: Modal Footer -->
+                    <div class="modal-footer text-end mt-10">
+                        <button type="button" data-bs-dismiss="modal" onclick="closeModal()"
+                            class="btn btn-sm btn-warning hvr-grow me-1"><i data-feather="x" class="w-4 h-4"></i>
+                            Cancel</button>
+
+
+                        <button type="button" onclick="submitAssessment()" class="btn btn-sm btn-success hvr-grow">
+                            <i class="fas fa-check-circle me-1"></i>Submit
+                        </button>
+                    </div>
+                    <!-- END: Modal Footer -->
+                </form>
+            </div>
         </div>
     </div>
 @endsection
+
 @section('script')
     <script type="text/javascript">
-        $('.select2').select2();
+        var YearlyValue = '';
 
-        var firstValue = $("#myform").serialize();
-        var ListRowID = "";
-        //Call New Form
-        function new_button() {
-            let url = "{{ route('pimindexNew') }}";
-            document.location.href = url;
-        }
+
+        $('#frequency_value').select2({
+            dropdownParent: $('#kpi_details'),
+            width: '100%',
+            placeholder: '=Frequency Value=',
+        });
 
         //DataTable
         aTable = $('#EntryTable').DataTable({
             processing: false,
             serverSide: false,
-            autoWidth: false,
-            stateSave: false,
-            responsive: true,
             ordering: false,
-            destroy: true,
-
-            pagingType: "full_numbers",
+            paging: true,
+            pageLength: 5,
+            lengthMenu: [
+                [5, 10, 50, 100, -1],
+                [5, 10, 50, 100, "All"]
+            ],
+            bDestroy: true,
             language: {
                 search: '',
-                searchPlaceholder: "Anything..",
-                zeroRecords: 'No Employee found'
+                searchPlaceholder: "Search by anything",
+                zeroRecords: 'No records found',
+                emptyTable: 'No data available in table',
             },
-
-
-            ajax: {
-                beforeSend: function() {
-                    $('#llogo').addClass('spinner');
-                },
-                error: function() {
-                    $("#llogo").removeClass("spinner");
-                },
-                complete: function() {
-                    $('#llogo').removeClass('spinner');
-                },
-                type: 'GET',
-                url: "{{ route('kpiAssign.get-team-kpi-data') }}"
-            },
+            ajax: "{{ route('kpiEvaluation.getList') }}",
             columnDefs: [{
                 "defaultContent": "-",
                 "targets": "_all",
-            }, {
-                "visible": false,
-                "targets": 0
-            }, ],
-            columns: [{
-                    className: 'never',
-                    visible: false,
-                    data: 'company',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'full_name',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'depart_name',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'desig_name',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'emp_type',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'estatuski',
-                }, {
-                    className: 'never',
-                    title: 'ID',
-                    width: '2%',
-                    data: 'id',
-                },
+            }],
+            columns: [
                 {
-                    data: 'DT_RowIndex',
-                    title: 'SL'
-                },
-
-                {
-                    width: '100%',
-                    title: 'Employee Details',
+                    title: '<i class="fas fa-users me-2 text-primary"></i>Employee',
                     render: function(data, type, row) {
-
-                        var full_name = row.full_name || 'Empty';
-                        var emp_code = row.emp_code || 'Empty';
-                        var man = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
-                        var wman = "'" + "{{ asset('resources/images/appimages/female.svg') }}" + "'";
-                        var image_path = '';
-                        if (row.image_path != null) {
-                            image_path = '{{ asset('') }}' + 'public/' + row.image_path;
-                        }
-
-                        var html = '';
-                        html += '<div class="row"> <div class="col-2">';
-                        if (row.gender == 'Male') {
-
-                            html +=
-                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img alt="userImage" class="rounded-circle" data-action="zoom" src="' +
-                                image_path + '" onerror="this.src=' +
-                                man + '" >';
-
-                        } else if (row.gender == 'Female') {
-
-
-                            html +=
-                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img data-action="zoom" class="rounded-circle" src="' + image_path +
-                                '" onerror="this.src=' + wman + '" >';
-
-                        } else {
-
-
-                            html +=
-                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img data-action="zoom" class="rounded-circle" src="' + man + '">';
-
-                        }
-
-                        html += '</div>';
-                        html += '</div>';
-                        html += '<div class="col-10">';
-
-                        html += '<div class="d-block" style="padding-left: 10px;">';
-                        html += '<div class="titles" >' + full_name + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + emp_code + '</div>';
-
-                        html += '</div>';
-
-                        html += '</div>';
-
-
-
-                        return html;
-                    }
-                },
-                {
-                    width: '10',
-                    title: 'Designation & Department',
-                    render: function(data, type, row) {
-
-                        var desig_name = row.desig_name || 'Empty';
-                        var depart_name = row.depart_name || 'Empty';
-                        // var company = row.company || 'Empty';
-                        var doj = row.doj || 'Empty';
-                        var job_age = row.job_age || 'Empty';
-
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + desig_name + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + depart_name +
+                        return '<div class="d-flex flex-column">' +
+                            '<span class="fw-bold"><i class="fas fa-user me-2 text-primary"></i>' + (row.emp.full_name || '') + '</span>' +
+                            '<small class="text-muted"><i class="fas fa-id-badge me-2 text-info"></i>' + (row.emp.desig_name || '') + '</small>' +
+                            '<small class="text-muted"><i class="fas fa-sitemap me-2 text-success"></i>' + (row.emp.depart_name || '') + '</small>' +
                             '</div>';
-                        html += '<div class="titles" >' + doj + ' | ' + job_age + '</div>';
-                        html += '</div>';
-
-                        return html;
+                    },
+                    width: '20%'
+                },
+                {
+                    title: 'KPI & Kra',
+                    render: function(data, type, row) {
+                        var kpi = row.kpi.name || '';
+                        var kra = row.kpi.kra.kra_name || '';
+                        return '<i class="fas fa-check-circle text-success me-2"></i>' + kpi +
+                            '<br><small class="text-primary"><i class="fas fa-list me-2"></i>' + kra +
+                            '</small>';
                     }
                 },
                 {
-                    title: 'Total KPI & Period',
+                    title: 'Period & Frequency',
                     render: function(data, type, row) {
-
-
-                        var kpi_count = 20;
-                        var period = '01 Jan 2023 - 31 Dec 2023';
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + kpi_count + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + period + '</div>';
-                        return html;
-
+                        var frequency = row.frequency || '';
+                        var period = moment(row.kpi_period.start_date).format('DD-MMM-YYYY') + ' to ' +
+                            moment(row.kpi_period.end_date).format('DD-MMM-YYYY') || '';
+                        return '<i class="fas fa-calendar text-info me-2"></i>' + period +
+                            '<br><small class="text-primary"><i class="fas fa-sitemap me-2"></i>' +
+                            frequency + '</small>';
                     }
                 },
                 {
-                    title: 'Line Manager',
+                    title: 'Target & Weight',
                     render: function(data, type, row) {
-
-
-                        var Line_manager = row.lm_name || 'Empty';
-
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + Line_manager + '</div>';
-                        return html;
-
+                        var target = row.target || '';
+                        var measure_by = row.measure_by || '';
+                        var weight = row.weight || '';
+                        return '<i class="fa-solid fa-bullseye text-primary me-2"></i>' + target +
+                            '<br><small class="text-success">' + measure_by + '</small>' +
+                            '<br><i class="fas fa-balance-scale text-danger me-2"></i>' + weight;
                     }
                 },
                 {
-                    title: 'KPI Ratio',
+                    title: 'Progress',
                     render: function(data, type, row) {
+                        var kpitarget = Math.round(row.target) || 0;
+                        var kpiPercent = Math.round(row.kpi_percent) || 0;
+                        var weight = Math.round(row.weight) || 1;
+                        var achiveWeight = Math.round(row.achive_weight) || 0;
 
+                        var kpiBarWidth = kpitarget > 0 ? (kpiPercent / kpitarget) * 100 : 0;
+                        var weightBarWidth = weight > 0 ? (achiveWeight / weight) * 100 : 0;
 
-                        var progress =
-                            '<div class="progress h-3"><div class="progress-bar-success w-2/3" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"> 70%</div> </div>';
-
-                        var failure =
-                            '<div class="progress h-3 mt-2"><div class="progress-bar-failure w-3/2" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"> 30%</div> </div>';
-                        var html = '';
-
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + progress + '</div>';
-                        html += '<div class="titles" >' + failure + '</div>';
-                        return html;
-
+                        return `
+                            <div>
+                                <div class="mb-1">
+                                    <div class="d-flex justify-content-between">
+                                        <small class="text-muted">${kpitarget}</small>
+                                        <small class="text-muted">${kpiPercent}</small>
+                                    </div>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar bg-success" style="width: ${kpiBarWidth}%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="d-flex justify-content-between">
+                                        <small class="text-muted">${weight}</small>
+                                        <small class="text-muted">${achiveWeight}</small>
+                                    </div>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar bg-info" style="width: ${weightBarWidth}%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
                     }
                 },
                 {
-                    title: 'Status',
+                    title: '<i class="fas fa-cogs text-secondary me-2"></i>Actions',
                     render: function(data, type, row) {
-
-                        var status = 'On Track';
-
                         var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles">' + status + '</div>';
-
-                        html += '</div>';
-                        return html;
-                    }
-                },
-                {
-                    width: '20%',
-                    title: 'Actions',
-                    render: function(data, type, row) {
-                        var idd = "'" + row.id + "'";
-
-                        var html = '';
-                        html += '<div class="d-flex justify-content-center align-items-center">';
-
-                        html +='<div><button class="btn btn-sm btn-warning hvr-grow m-1" onclick="CallEdit(' +
-                                idd + ',2)" ><i class="fa fa-trophy text-white"></i></button></div>';
-
+                        html += '<div class="row justify-content-center align-items-center">';
                         html +=
-                            '<div><a href="#" class="btn btn-sm btn-info hvr-grow m-1" ><i class="fa fa-flag text-white"></i></a></div>';
+                            '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="lm_input_index(' +
+                            JSON.stringify(row).replace(/"/g, '&quot;') + ')">';
+                        html += '<i class="fas fa-trophy text-warning"></i>';
+                        html += '</button>';
+
                         html += '</div>';
-
                         return html;
-
                     }
-                },
+                }
             ]
         });
 
-        // all select2 value change trigger
-        $('#pCompany').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(0).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(0).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
-
-        $('#pEmp').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(1).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(1).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
-        $('#pDept').on('change', function() {
-
-            if (this.value == '') {
-                aTable.columns(2).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(2).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
-        $('#pDesig').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(3).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(3).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
-        $('#pType').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(4).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(4).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
-        $('#pStatus').on('change', function() {
-            if (this.value == '') {
-                aTable.columns(5).search('', true, false, false).draw(false);
-            } else {
-                regExSearch = '^' + this.value + '$';
-                aTable.columns(5).search(regExSearch, true, false).draw();
-            }
-            var info = aTable.page.info();
-            var tRecord = info.recordsTotal;
-            var fRecord = aTable.rows({
-                search: 'applied'
-            }).count();
-            $('#vCtn').html('Found ' + fRecord + ' in ' + tRecord);
-            aTable.state.clear();
-        });
-
-        $('#EntryTable').on('change', 'input.editor-active', function() {
-
-            if ($(this).prop("checked") == true) {
-
-                $.ajax({
-                    beforeSend: function() {
-                        $("#llogo").addClass("spinner");
-                    },
-                    error: function() {
-                        $("#llogo").removeClass("spinner");
-                    },
-                    complete: function() {
-                        $("#llogo").removeClass("spinner");
-                    },
-                    type: "GET",
-                    url: "{{ route('pimupdateUserStatus') }}", // Route
-                    data: {
-                        'rowId': ListRowID,
-                        'Status_value': 'Active'
-                    },
-                    success: function(res) {
-                        message(res.mes, '#29912b', 'white', 'error',
-                            'Success');
-                    }
-                })
-
-            } else {
-
-                $.ajax({
-                    beforeSend: function() {
-                        $("#llogo").addClass("spinner");
-                    },
-                    error: function() {
-                        $("#llogo").removeClass("spinner");
-                    },
-                    complete: function() {
-                        $("#llogo").removeClass("spinner");
-                    },
-                    type: "GET",
-                    url: "{{ route('pimupdateUserStatus') }}", // Route
-                    data: {
-                        'rowId': ListRowID,
-                        'Status_value': 'Inactive'
-                    },
-                    success: function(res) {
-                        message(res.mes, '#29912b', 'white', 'error',
-                            'Success');
-                    }
-                })
-            }
-        });
-
-        // Get Row ID for Edit
-        function aChange(rowID) {
-            ListRowID = rowID;
+        // Edit KPI Function
+        function lm_input_index(row) {
+            // Fill the form with the row data
+            console.log(row);
+            //call route kpiEvaluation.lm_input_index
+            window.location.href = "{{ route('kpiEvaluation.lm_input_index', ['kpi_assign_id' => ':kpi_assign_id']) }}".replace(':kpi_assign_id', row.id);
         }
 
-        //Delete Row Data
-        function del(del_id) {
+        // Clear form when modal is closed
+        $('#kpi_details').on('hidden.bs.modal', function() {
+            $('#kpi-details-form')[0].reset();
+            $('#kpi_assign_id').val('0');
+        });
+
+        function validateEvaluation(input) {
+            const value = parseFloat(input.value);
+            const target = parseFloat($('#kpi_target').text());
+
+            const errorElement = $('#evaluation_error');
+
+            if (value > target) {
+                errorElement.css('display', 'block');
+                input.value = target;
+                return false;
+            } else {
+                errorElement.css('display', 'none');
+                return true;
+            }
+        }
+
+        function updateProgressBar(target, achieved) {
+            const progressPercentage = (achieved / target) * 100;
+            const progressBar = $('#progress_bar');
+
+            progressBar.css('width', progressPercentage + '%');
+
+            // Set progress bar color based on achievement
+            if (progressPercentage >= 100) {
+                progressBar.removeClass('bg-warning bg-danger').addClass('bg-success');
+            } else if (progressPercentage >= 80) {
+                progressBar.removeClass('bg-success bg-danger').addClass('bg-warning');
+            } else {
+                progressBar.removeClass('bg-success bg-warning').addClass('bg-danger');
+            }
+        }
+
+
+        function selectDropdownOptions(frequency, row) {
+            var $frequencyValue = $('#frequency_value');
+
+
+            if (frequency === 'Weekly') {
+
+                // Add Week-01 to Week-53
+                $frequencyValue.empty().append('<option value="">=Weekly Value=</option>');
+                for (var i = 1; i <= 52; i++) {
+                    var weekNum = i.toString().padStart(2, '0');
+                    $frequencyValue.append('<option value="' + weekNum + '">Week-' + weekNum + '</option>');
+                }
+            } else if (frequency === 'Monthly') {
+
+                // Add months
+                $frequencyValue.empty().append('<option value="">=Monthly Value=</option>');
+                var months = [{
+                        name: 'Jan',
+                        value: 'Jan'
+                    },
+                    {
+                        name: 'Feb',
+                        value: 'Feb'
+                    },
+                    {
+                        name: 'Mar',
+                        value: 'Mar'
+                    },
+                    {
+                        name: 'Apr',
+                        value: 'Apr'
+                    },
+                    {
+                        name: 'May',
+                        value: 'May'
+                    },
+                    {
+                        name: 'Jun',
+                        value: 'Jun'
+                    },
+                    {
+                        name: 'Jul',
+                        value: 'Jul'
+                    },
+                    {
+                        name: 'Aug',
+                        value: 'Aug'
+                    },
+                    {
+                        name: 'Sep',
+                        value: 'Sep'
+                    },
+                    {
+                        name: 'Oct',
+                        value: 'Oct'
+                    },
+                    {
+                        name: 'Nov',
+                        value: 'Nov'
+                    },
+                    {
+                        name: 'Dec',
+                        value: 'Dec'
+                    }
+                ];
+                months.forEach(function(month) {
+                    $frequencyValue.append('<option value="' + month.value + '">' + month.name +
+                        '</option>');
+                });
+            } else if (frequency === 'Quarterly') {
+
+                // Add quarters
+                $frequencyValue.empty().append('<option value="">=Quarterly Value=</option>');
+                for (var i = 1; i <= 4; i++) {
+                    $frequencyValue.append('<option value="Q' + i + '">Q' + i + '</option>');
+                }
+            } else if (frequency === 'Yearly') {
+
+                // Get years from period
+                $frequencyValue.empty().append('<option value="">=Yearly Value=</option>');
+
+                YearlyValue = moment(row.kpi_period.end_date).format('YYYY');
+                // Clear existing options
+                $frequencyValue.empty();
+
+                // Append default option
+                var year = moment(row.kpi_period.start_date).format('DD-MMM-YYYY') + ' to ' + moment(row.kpi_period
+                    .end_date).format('DD-MMM-YYYY') || '';
+                $frequencyValue.append('<option value="' + YearlyValue + '">' + year + '</option>');
+
+
+            }
+        }
+
+        function submitAssessment() {
+            var formData = $('#kpi-details-form').serialize();
 
             $.ajax({
-                beforeSend: function() {
-                    $("#llogo").addClass("spinner");
-                    $("#loading-overlay").show();
+                type: 'POST',
+                url: "{{ route('ownKpi.submitAssessment') }}",
+                data: formData,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                error: function(res) {
-                    $("#llogo").removeClass("spinner");
-                    $("#loading-overlay").hide();
-                    var errorMessage = res.status + ': ' + res.statusText
-                    message(errorMessage, '#FF0000', 'white', 'error', 'Error');
-                },
-                complete: function() {
-                    $("#llogo").removeClass("spinner");
-                    $("#loading-overlay").hide();
-                },
-                type: 'GET',
-                url: "{{ route('destroy-role') }}", // Route
-                data: {
-                    'del_id': del_id
-                },
-                success: function(res) {
-                    $("#llogo").removeClass("spinner");
-                    $("#loading-overlay").hide();
-                    if (res.types == 'e') {
-                        message(res.messege, '#FF0000', 'white', 'error', 'error');
-                    } else {
-                        message(res.messege, '#29912b', 'white', 'error', 'Success');
+                success: function(response) {
 
-                        $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-                            $.switcher();
-                        });
+                    console.log(response);
+
+
+                    if (response.success) {
+                        message(response.message, '#29912b', 'white', 'Success', 'Success');
+                        //reset progress_bar
+                        $('#progress_bar').css('width', '0%');
+                        aTable.ajax.reload();
+                        $('#kpi_details').modal('hide');
                     }
+                },
+                error: function(xhr, status, error) {
+                    let msg = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message :
+                        'An error occurred.';
+
+                    // Check for duplicate entry error
+                    if (msg.includes('Duplicate entry') && msg.includes('kpi_performances_unique')) {
+                        msg =
+                            'You have already submitted an assessment for this KPI and period. Duplicate entries are not allowed.';
+                    }
+
+                    message(msg, '#FF0000', 'white', 'error', 'Error');
                 }
             });
         }
-
-        function CallEdit(eid, ty) {
-
-
-            aTable.state.save(true);
-            if (ty == 1) {
-                // window.location.href = route('kpiAssign.create', eid);
-            } else if (ty == 2) {
-                window.location.href = route('kpiEvaluation.evaluation', eid);
-            }
-
-        }
     </script>
+
 @endsection
