@@ -92,7 +92,7 @@
     </style>
 @endpush
 @section('subhead')
-    <title>Homes</title>
+    <title>Home</title>
 @endsection
 
 @if (Auth::user()->role_id == 1)
