@@ -24,6 +24,8 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
+        // Run birthday wishes check daily at 06:30 PM
+        $schedule->command('birthday:wishes')->dailyAt('19:10');
     }
 
     /**

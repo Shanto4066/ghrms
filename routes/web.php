@@ -519,3 +519,34 @@ Route::middleware('auth')->group(function () {
     Route::get('slider-page', [PageController::class, 'slider'])->name('slider');
     Route::get('image-zoom-page', [PageController::class, 'imageZoom'])->name('image-zoom');
 });
+
+Route::get('/test-birthday', function () {
+    Artisan::call('birthday:wishes');
+    return view('emails.index'); // or any blade view
+});
+
+// Test route for previewing birthday wish email
+Route::get('/preview-birthday-wish', function () {
+    $employee = (object)[
+        'full_name' => 'John Doe'
+    ];
+    return view('emails.birthday-wish', compact('employee'));
+});
+
+// Test route for previewing birthday notification
+Route::get('/preview-birthday-notification', function () {
+    $recipient = (object)[
+        'full_name' => 'John Doe',
+        'designation' => 'Software Engineer',
+        'department' => 'IT Department'
+    ];
+    $birthday_person = (object)[
+        'full_name' => 'John Doe',
+        'desig_name' => 'Software Engineer',
+        'depart_name' => 'IT Department',
+        'company' => 'Galaxy Group',
+        'office_mobile' => '01717171717',
+        'office_email' => 'john.doe@galaxybd.com'
+    ];
+    return view('emails.birthday-notification', compact('recipient', 'birthday_person'));
+});

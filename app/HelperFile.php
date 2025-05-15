@@ -3,9 +3,11 @@
 use App\Models\notification;
 use Illuminate\Support\Facades\DB;
 
-function getUserName($id){
-    $user = DB::table('users')->where('emp_id', $id)->first();
-    return $user->name;
+if (!function_exists('getUserName')) {
+    function getUserName($id){
+        $user = DB::table('users')->where('emp_id', $id)->first();
+        return $user->name;
+    }
 }
 
 function Country($value = '')
