@@ -60,31 +60,6 @@
                 </div>
 
                 <div class="w-20 h-20 w-sm-24 h-sm-24 flex-none w-lg-32 h-lg-32 image-fit position-relative">
-                    {{-- version 1.0 --}}
-                    {{-- <img alt="Rubick" class="rounded-circle"
-                        @isset($emp)
-
-                            @if ($emp->image_path)
-
-                                src="{{ asset('/public/' . $emp->image_path) }}"
-                                @else
-                                @if ($emp->gender == 'MALE')
-
-                                src='{{ asset('resources/images/appimages/man.png') }}'
-                            @elseif($emp->gender == 'FEMALE')
-                                src='{{ asset('resources/images/appimages/female.svg') }}'
-                            @endif
-
-                            @endif
-                        @else
-                            @if ($emp->gender == 'MALE')
-
-                                src='{{ asset('resources/images/appimages/man.png') }}'
-                            @elseif($emp->gender == 'FEMALE')
-                                src='{{ asset('resources/images/appimages/female.svg') }}'
-                            @endif
-
-                        @endisset> --}}
 
 
                     <input type="file" id="upload" accept=".png,.jpg,.jpeg,.gif,.tif" class="form-control"
@@ -664,6 +639,7 @@
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f; width:100%;">
                     <div class="card-body">
+                        <button class="btn btn-primary" onclick="openAllContactModal();">Edit Contact</button>
                         <div class="row mt-2">
 
                             <div class="col-md-12 mt-2">
@@ -752,14 +728,7 @@
                                                 </h4>
 
                                             </div>
-                                            <div class="col-md-1">
-                                                <button onclick="personal_contact_edit();"
-                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
-                                                    style="margin-top:25px;">
-                                                    <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </button>
 
-                                            </div>
                                             @include('profile.modal.personalContactModal')
 
                                         </div>
@@ -805,14 +774,6 @@
                                                 </h4>
                                             </div>
 
-                                            <div class="col-md-1">
-                                                <button onclick="social_media_edit();"
-                                                    class="mt-3 edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
-                                                    <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </button>
-                                                @include('profile.modal.socialMediaModal')
-
-                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -863,13 +824,6 @@
                                                             class="emergency_email">{{ $emp->contact_info->emergency_email ?? 'N/A' }}</span>
                                                     </span>
                                                 </h4>
-                                            </div>
-                                            <div class="col-md-1">
-                                                <button onclick="emergency_contact_edit();" style="margin-top: 50px;"
-                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
-                                                    <i class="fa fa-pencil" class="card-body-text"></i>
-                                                </button>
-
                                             </div>
 
                                             @include('profile.modal.emergencyContactModal')
@@ -1057,21 +1011,7 @@
         var lan_id = '';
 
         $(document).ready(function() {
-            // $('#editForm').submit(function(e) {
-            //     // e.preventDefault();
-            //     var input = document.getElementById('upload');
-            //     var file = input.files;
-            //     var fileSize = Math.round((file[0].size / 1024));
 
-            //     if (fileSize < 2048) {
-            //         return true;
-            //     } else {
-            //         message('Image Size must be within 1MB', '#FF0000', 'white', 'error', 'Error');
-            //         return false;
-            //     }
-            //     return true;
-
-            // });
 
             $("#religion").select2({
                 dropdownParent: $("#religion_modal")
@@ -1119,36 +1059,6 @@
                 $('#proSubmit').prop('disabled', true);
             }
         }
-
-
-        // function iSize() {
-        //     var input = document.getElementById('upload');
-        //     var file = input.files;
-        //     var fileSize = Math.round((file[0].size / 1024));
-        //     if (fileSize < 2048) {
-        //         $("#imageSize").html('Size : ' + fileSize + ' KB' + '( Approved Size)');
-        //         $("#imageSize").css("color", "green");
-        //         $('#proSubmit').prop('disabled', false);
-        //     } else {
-        //         $("#imageSize").html('Size : ' + fileSize + ' KB' + ' (Image Image Size must be within 2048 KB)');
-        //         $("#imageSize").css("color", "red");
-        //     }
-
-        // }
-
-        // function readURL(input) {
-
-        //     if (input.files && input.files[0]) {
-        //         var reader = new FileReader();
-
-        //         reader.onload = function(e) {
-        //             $('#blah').attr('src', e.target.result);
-        //         };
-        //         reader.readAsDataURL(input.files[0]);
-        //     }
-        // }
-
-
 
         // top tab on off
         function showdivedit() {
@@ -1238,6 +1148,13 @@
 
         function present_address_edit() {
             $("#present_address_modal").modal('show');
+        }
+        function openAllContactModal() {
+            $('#allContactModal').modal({
+                backdrop: 'static',
+                keyboard: false
+            });
+            $('#allContactModal').modal('show');
         }
 
         function personal_contact_edit() {
@@ -1614,5 +1531,49 @@
                 }
             });
         }
+
+        //language save
+        function allContactSave() {
+            var formData = new FormData(allContactForm);
+
+            $.ajax({
+                beforeSend: function() {
+                    $('#llogo').show();
+                },
+                error: function(res) {
+                    $('#llogo').hide();
+                    const ErrowArray = res.responseJSON['message'];
+                    const EE = res.responseJSON['exception'];
+                    const msgs = ErrowArray.split(':');
+                    if (EE == 'ErrorException') {
+
+                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                    } else {
+                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                    }
+                },
+                complete: function() {
+                    $('#llogo').hide();
+                },
+                type: 'POST',
+                url: "{{ route('allContactStore') }}",
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(res) {
+                    if (res.types == 'e') {
+                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+                    } else {
+                        $('#allContactModal').modal('hide');
+                        message(res.messege, '#29912b', 'white', 'error', 'Success');
+                    }
+                }
+            });
+        }
+
     </script>
+    @include('profile.modal.allContactModal')
 @endsection

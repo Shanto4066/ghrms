@@ -5,7 +5,6 @@ namespace App\Http\Controllers\PIM;
 use App\Models\User;
 use App\Models\emp\Emp;
 use App\Models\salary_d;
-use App\Models\emp_multiple_acl;
 use App\Models\salary_m;
 use App\Models\role\Role;
 use Illuminate\Http\Request;
@@ -13,6 +12,7 @@ use App\Models\emp\emp_health;
 use App\Models\emp\emp_contact;
 use App\Models\emp\emp_language;
 use App\Models\emp\emp_training;
+use App\Models\emp_multiple_acl;
 use Yajra\DataTables\DataTables;
 use App\Models\emp\emp_education;
 use App\Models\emp\emp_reference;
@@ -21,6 +21,7 @@ use App\Models\emp\EmploymentType;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use App\Models\payroll\Payroll_item;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 use App\Models\payroll\Payroll_master;
@@ -814,6 +815,7 @@ class pimController extends Controller
     public function emp_profile_data_store(Request $request)
     {
 
+        // dd($request->all());
         $emp = Emp::where('id', $request->this_emp_id)->first();
 
         //date of birth save;
@@ -911,5 +913,20 @@ class pimController extends Controller
             'language_proficiency' => $lang->proficiency ?? '',
         ]);
 
+    }
+
+    public function allContactStore(Request $request)
+    {
+        $emp_id = Auth::user()->emp_id;
+
+        $contactSave = emp_contact::where('emp_mid', $emp_id)->first();
+
+        if ($contactSave) {
+            $contactSave->update($request->all());
+        } else {
+            emp_contact::create($request->all());
+        }
+
+        return response()->json(['messege' => 'Successfully Saved.', 'types' => 's']);
     }
 }

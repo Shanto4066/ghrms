@@ -42,7 +42,7 @@
 
                     </div>
                     <div class="g-col-12 mt-10">
-                        <label for="home_phone">Phone</label>
+                        <label for="home_phone">Emergency Contact</label>
                         <input type="text" form="myform"
                             class="form-control flex-1 text-center mt-1"
                             name="home_phone" id="home_phone"

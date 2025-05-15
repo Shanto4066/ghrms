@@ -20,6 +20,7 @@ class ProfileController extends Controller
 
     public function store(Request $request)
     {
+        // dd($request->all());
         // ini_set('memory_limit', '1024M');
         if ($request->hasFile('proimage')) {
             $request_image = $request->file('proimage');

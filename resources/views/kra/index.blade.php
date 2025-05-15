@@ -300,7 +300,12 @@
         //DataTable
         aTable = $('#EntryTable').DataTable({
             processing: false,
-            serverSide: false,
+                serverSide: false,
+                ordering: false,
+                responsive: true,
+                paging: true,
+                bDestroy: true,
+                pageLength: 10,
             initComplete: function(settings, json) {
                 $.switcher();
 
