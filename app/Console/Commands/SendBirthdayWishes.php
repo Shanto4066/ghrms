@@ -27,7 +27,6 @@ class SendBirthdayWishes extends Command
             ->where('emp_status', 'Active')
             ->where('office_email', '!=', null)
             ->where('office_email', '!=', '')
-            ->where('department_id', '=', 11)
             ->get();
 
         Debugbar::info('Birthday employees found:', $birthday_employees->toArray());
@@ -57,10 +56,11 @@ class SendBirthdayWishes extends Command
             }
 
             // Get colleagues from the same company
-            $colleagues = v_emp_info::where('department_id', 11)
+            $colleagues = v_emp_info::where('company', $employee->company)
                 ->where('id', '!=', $employee->id)
                 ->where('emp_status', 'Active')
                 ->whereNotNull('office_email')
+                ->where('office_email', '!=', '')
                 ->get();
 
             Debugbar::info('Colleagues found:', $colleagues->toArray());

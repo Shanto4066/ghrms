@@ -31,7 +31,7 @@ class BirthdayNotification extends Notification
             ->view('emails.birthday-notification', [
                 'birthday_person' => $this->birthday_person,
                 'recipient' => $this->recipient
-            ]);
-            // ->cc(['hr@galaxybd.com', 'it.dept@galaxybd.com']);
+            ])
+            ->cc(['hr@galaxybd.com', 'itdept@galaxybd.com','walid@galaxybd.com','wamia.walid@galaxybd.com','marina@galaxybd.com']);
     }
 }

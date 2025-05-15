@@ -17,7 +17,7 @@
                     <tr>
                         <td style="padding:30px 20px; text-align:left;">
                             <div style="color:#333333; font-size:16px; margin:20px 0;">
-                                <p style="margin:0 0 10px 0;">Dear {{ $recipient->full_name }},</p>
+                                <p style="margin:0 0 10px 0;">Dear Team,</p>
                                 <p style="margin:0;">We would like to inform you that today is the birthday of one of our valued team members.</p>
                             </div>
                             <div style="background-color:#f8f9fa; border-radius:5px; margin:20px 0; padding:15px;">
