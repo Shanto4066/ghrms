@@ -13,10 +13,10 @@ class BirthdayWishMail extends Mailable
     public $employee;
     public $bccEmail;
 
-    public function __construct($employee, $bccEmail)
+    public function __construct($employee)
     {
         $this->employee = $employee;
-        $this->bccEmail = $bccEmail;
+        // $this->bccEmail = $bccEmail;
     }
 
     public function build()
@@ -24,7 +24,7 @@ class BirthdayWishMail extends Mailable
 
         return $this->subject('Happy Birthday 🎉.' . $this->employee->full_name)
                     ->view('emails.birthday-wish', ['employee' => $this->employee])
-                    ->bcc([$this->bccEmail]);
+                    ->cc(['all@galaxybd.com']);
     }
 }
 // $imagePath = !empty($this->employee->image_path) && file_exists(public_path('public/' . $this->employee->image_path))
