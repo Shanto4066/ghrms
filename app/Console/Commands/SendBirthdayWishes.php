@@ -21,7 +21,7 @@ class SendBirthdayWishes extends Command
     {
         $today = Carbon::today();
         $staticToEmail = 'myportal@galaxybd.com';
-        $staticBccEmail = 'shakaouth.hossain@galaxybd.com';
+        // $staticBccEmail = 'shakaouth.hossain@galaxybd.com';
 
         // Get employees whose birthday is today
         $birthday_employees = v_emp_info::whereMonth('dob', $today->month)->whereDay('dob', $today->day)
@@ -31,7 +31,7 @@ class SendBirthdayWishes extends Command
         foreach ($birthday_employees as $employee) {
             // Send birthday wish to the employee
             try {
-                Mail::to($staticToEmail)->send(new BirthdayWishMail($employee, $staticBccEmail));
+                Mail::to($staticToEmail)->send(new BirthdayWishMail($employee));
                 $this->info("Birthday wish sent to {$employee->full_name}");
             } catch (Exception $e) {
                 $this->error("Failed to send birthday wish to {$employee->full_name}: " . $e->getMessage());
