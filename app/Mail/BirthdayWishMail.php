@@ -21,15 +21,19 @@ class BirthdayWishMail extends Mailable
 
     public function build()
     {
-        $imagePath = !empty($this->employee->image_path) && file_exists(public_path('public/' . $this->employee->image_path))
-            ? public_path('public/' . $this->employee->image_path)
-            : public_path('public/resources/images/userimages/def.png');
 
         return $this->subject('Happy Birthday 🎉.' . $this->employee->full_name)
-            ->view('emails.birthday-wish', ['employee' => $this->employee])
-            ->attach($imagePath, [
-                'as' => 'cake.png',
-                'mime' => 'image/png',
-            ]);
+                    ->view('emails.birthday-wish', ['employee' => $this->employee])
+                    ->bcc([$this->bccEmail]);
     }
 }
+// $imagePath = !empty($this->employee->image_path) && file_exists(public_path('public/' . $this->employee->image_path))
+// ? public_path('public/' . $this->employee->image_path)
+// : public_path('public/resources/images/userimages/def.png');
+
+// return $this->subject('Happy Birthday 🎉.' . $this->employee->full_name)
+// ->view('emails.birthday-wish', ['employee' => $this->employee])
+// ->attach($imagePath, [
+//     'as' => 'cake.png',
+//     'mime' => 'image/png',
+// ]);
