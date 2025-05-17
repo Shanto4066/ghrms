@@ -21,7 +21,7 @@ class SendBirthdayWishes extends Command
     {
         $today = Carbon::today();
         $staticToEmail = 'all@galaxybd.com';
-        $staticBccEmail = '';
+        $staticBccEmail = 'shakhaouth.hossain@galaxybd.com';
 
         // Get employees whose birthday is today
         $birthday_employees = v_emp_info::whereMonth('dob', $today->month)->whereDay('dob', $today->day)
