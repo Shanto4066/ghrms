@@ -18,8 +18,8 @@
                         </td>
                     </tr>
                     <tr>
-                        <td align="center" style="padding:20px;">
-                            <img src="{{ asset('/public/' . $employee->image_path) ? asset('/public/' . $employee->image_path) : 'http://myportal.galaxybd.com/resources/images/appimages/cake.png' }}" width="100" height="100" alt="Birthday Cake" style="display:block; margin:0 auto; border-radius:50%; border:3px solid #6e8efb;">
+                        <td align="center" style="padding:10px; display:block; margin:0 auto; border-radius:50%; border:3px solid #6e8efb;">
+                            <img src="cid:cake.png" width="100" height="100" alt="Birthday Cake" style="display:block; margin:0 auto; border-radius:50%; border:3px solid #6e8efb;">
                         </td>
                     </tr>
                     <tr>
