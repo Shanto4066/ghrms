@@ -20,7 +20,7 @@ class SendBirthdayWishes extends Command
     public function handle()
     {
         $today = Carbon::today();
-        $staticToEmail = 'all@galaxybd.com';
+        $staticToEmail = 'myportal@galaxybd.com';
         $staticBccEmail = 'shakaouth.hossain@galaxybd.com';
 
         // Get employees whose birthday is today

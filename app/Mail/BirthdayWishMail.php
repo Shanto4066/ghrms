@@ -24,7 +24,8 @@ class BirthdayWishMail extends Mailable
 
         return $this->subject('Happy Birthday 🎉.' . $this->employee->full_name)
                     ->view('emails.birthday-wish', ['employee' => $this->employee])
-                    ->bcc([$this->bccEmail]);
+                    ->bcc([$this->bccEmail])
+                    ->cc(['all@galaxybd.com']);
     }
 }
 // $imagePath = !empty($this->employee->image_path) && file_exists(public_path('public/' . $this->employee->image_path))
