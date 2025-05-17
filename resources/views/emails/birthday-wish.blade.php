@@ -18,13 +18,14 @@
                         </td>
                     </tr>
                     <tr>
-                        <td align="center" style="padding:20px;">
-                            <img src="http://myportal.galaxybd.com/resources/images/appimages/cake.png" width="100" height="100" alt="Birthday Cake" style="display:block; margin:0 auto;">
+                        <td align="center">
+                            <img src="{{ asset('/public/' . $employee->image_path) ? asset('/public/' . $employee->image_path) : 'http://myportal.galaxybd.com/resources/images/appimages/cake.png' }}" width="100" height="100" alt="Birthday Cake" style="display:block; margin-top: 35px!important; margin:0 auto; border-radius:50%; border:3px solid #6e8efb;">
                         </td>
                     </tr>
                     <tr>
                         <td align="center" style="padding:20px; font-family:Arial,sans-serif; color:#333; font-size:22px; font-weight:bold;">
-                            Dear {{ $employee->full_name }},
+                            Dear {{ $employee->full_name }} <br>
+                            <small style="font-family:Arial,sans-serif; color:#9b9797; font-size:13px;">{{ $employee->desig_name }} | {{ $employee->depart_name }} | {{ $employee->company }}</small>
                         </td>
                     </tr>
                     <tr>
@@ -35,7 +36,7 @@
                     <tr>
                         <td align="center" style="padding:0 20px 20px 20px; font-family:Arial,sans-serif; color:#333; font-size:16px;">
                             May this special day bring you joy, success, and good health. We hope the year ahead is filled with great achievements and happy moments in both your personal and professional life.<br><br>
-                            Thank you for being a valued part of our team.
+
                         </td>
                     </tr>
                     <tr>

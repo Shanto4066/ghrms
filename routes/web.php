@@ -521,18 +521,22 @@ Route::middleware('auth')->group(function () {
     Route::get('image-zoom-page', [PageController::class, 'imageZoom'])->name('image-zoom');
 });
 
-// Route::get('/test-birthday', function () {
-//     Artisan::call('birthday:wishes');
-//     return view('emails.index'); // or any blade view
-// });
+Route::get('/test-birthday', function () {
+    Artisan::call('birthday:wishes');
+    return view('emails.index'); // or any blade view
+});
 
-// // Test route for previewing birthday wish email
-// Route::get('/preview-birthday-wish', function () {
-//     $employee = (object)[
-//         'full_name' => 'John Doe'
-//     ];
-//     return view('emails.birthday-wish', compact('employee'));
-// });
+// Test route for previewing birthday wish email
+Route::get('/preview-birthday-wish', function () {
+    $employee = (object)[
+        'full_name' => 'John Doe',
+        'image_path' => 'public/resources/images/appimages/def.png',
+        'desig_name' => 'eSoftware Engineer',
+        'depart_name' => 'eIT Department',
+        'company' => 'eGalaxy Group'
+    ];
+    return view('emails.birthday-wish', compact('employee'));
+});
 
 // Test route for previewing birthday notification
 // Route::get('/preview-birthday-notification', function () {

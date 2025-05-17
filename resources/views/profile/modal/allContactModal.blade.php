@@ -173,7 +173,6 @@ function validateAllContactFields() {
     if (!isValidEmail(personalEmail)) allValid = false;
     if (!isValidEmail(emergencyEmail)) allValid = false;
 
-    $('#allContactSaveBtn').prop('disabled', !allValid);
 }
 
 $(document).ready(function() {
