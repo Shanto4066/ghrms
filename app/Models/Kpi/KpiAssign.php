@@ -53,4 +53,9 @@ class KpiAssign extends Model
         return $this->belongsTo(v_emp_info::class, 'emp_id', 'id');
     }
 
+    public function performance()
+    {
+        return $this->belongsTo(KpiPerformance::class, 'id', 'kpi_assign_id');
+    }
+
 }

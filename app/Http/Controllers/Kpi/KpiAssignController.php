@@ -144,7 +144,7 @@ class KpiAssignController extends Controller
     {
         $userId = Auth::user()->emp_id;
 
-        $data = KpiAssign::with(['kpi', 'kpi.kra', 'kpi_period', 'emp', 'createdBy'])
+        $data = KpiAssign::with(['kpi', 'kpi.kra', 'kpi_period', 'emp','performance', 'createdBy'])
             ->where('emp_id', $userId)
             ->get();
 

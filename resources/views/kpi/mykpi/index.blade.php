@@ -392,6 +392,29 @@
                     }
                 },
                 {
+                    title: 'Own Achievement',
+                    render: function(data, type, row) {
+                        console.log(row);
+
+                        var own_assessment = row.performance.own_assessment || '';
+
+
+                        return '<i class="fa-solid fa-trophy text-primary me-2"></i>' + own_assessment +
+                            '';
+                    }
+                },
+                // {
+                //     title: 'LM Evaluation',
+                //     render: function(data, type, row) {
+                //         console.log(row);
+
+                //         var lm_assessment = row.performance.lm_assessment || '';
+
+                //         return '<i class="fa-solid fa-bullseye text-primary me-2"></i>' + lm_assessment +
+                //             '';
+                //     }
+                // },
+                {
                     title: '<i class="fas fa-cogs text-secondary me-2"></i>Actions',
                     render: function(data, type, row) {
                         var html = '';
