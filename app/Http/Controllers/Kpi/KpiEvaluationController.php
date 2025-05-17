@@ -63,7 +63,8 @@ class KpiEvaluationController extends Controller
     public function getList()
     {
         // dd(Auth::user()->role_id);
-        $query = KpiAssign::with(['kpi', 'kpi.kra', 'kpi_period', 'emp', 'createdBy']);
+        $query = KpiAssign::with(['kpi', 'kpi.kra', 'kpi_period', 'emp', 'createdBy'])
+        ->join('kpi_performances', 'kpi_assigns.id', '=', 'kpi_performances.kpi_assign_id');
 
         if (Auth::user()->role_id == 1) {
             // Admin can see all KPI evaluations
@@ -76,6 +77,9 @@ class KpiEvaluationController extends Controller
                 $query->where(function ($query) use ($userId) {
                     $query->where('hobu_id', $userId)
                           ->orWhere('lm_id', $userId)
+                          ->where('kpi_assigns.frequency_measurement', '>', 0)
+                          ->where('kpi_performances.own_assessment', '>', 0)
+                          ->where('kpi_performances.lm_assessment', '=', 0)
                           ->orWhereIn('lm_id', function ($subquery) use ($userId) {
                               $subquery->select('id')
                                       ->from('v_emp_info')
@@ -95,6 +99,7 @@ class KpiEvaluationController extends Controller
 
     public function lm_input_index($kpi_assign_id)
     {
+
         // Eager load kpiAssign and its relationships
         $KpiPerformances = KpiPerformance::with([
             'kpiAssign',
@@ -159,6 +164,29 @@ class KpiEvaluationController extends Controller
             return response()->json(['success' => true, 'message' => 'All assessments saved successfully']);
         } else {
             return response()->json(['success' => false, 'message' => 'Some assessments failed', 'errors' => $errors], 500);
+        }
+    }
+
+    public function store(Request $request){
+        // dd($request->all());
+
+        // find the kpi performance by id
+        $kpiPerformance = KpiPerformance::where('kpi_assign_id',$request->kpi_assign_id)->first();
+
+        if ($kpiPerformance) {
+            if($request->lm_assessment == null){
+                $kpiPerformance->lm_assessment = $kpiPerformance->own_assessment;
+                $kpiPerformance->save();
+
+            }
+            else{
+                $kpiPerformance->lm_assessment = $request->lm_assessment;
+                $kpiPerformance->save();
+            }
+
+            return response()->json(['success' => true, 'message' => 'KPI Performance updated successfully']);
+        } else {
+            return response()->json(['success' => false, 'message' => 'KPI Performance not found'], 404);
         }
     }
 }

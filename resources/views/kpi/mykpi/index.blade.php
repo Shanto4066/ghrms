@@ -144,7 +144,7 @@
 
                                 <div class="card shadow-sm">
                                     <div class="card-body text-center">
-                                        <div class="mb-3">
+                                        <div class="d-flex aligh-center justify-content-center mb-3">
                                             <img id="emp_image" src="" alt="Employee" class="rounded-circle"
                                                 style="width: 100px; height: 100px; object-fit: cover;">
                                         </div>
@@ -422,7 +422,7 @@
             $('#kpi_target').html(row.target);
             $('#kpi_measere_by').html(row.measure_by);
 
-            $('emp_image').attr('src', row.emp.image_path);
+            $('#emp_image').attr('src', row.emp.image_path);
             $('#emp_name').html(row.emp.full_name);
             $('#emp_code').html(row.emp.emp_code);
             $('#emp_designation').html(row.emp.desig_name);

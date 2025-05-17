@@ -440,6 +440,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/kpi-evaluation-list', [KpiEvaluationController::class, 'index'])->name('kpiEvaluation.index');
     Route::get('/kpi-evaluation-getList', [KpiEvaluationController::class, 'getList'])->name('kpiEvaluation.getList');
     Route::get('/kpi-evaluation-lminput/{kpi_assign_id}', [KpiEvaluationController::class, 'lm_input_index'])->name('kpiEvaluation.lm_input_index');
+    Route::post('/store-kpi-evaluation', [KpiEvaluationController::class, 'store'])->name('kpiEvaluation.store');
 
     Route::get('/kpi-evaluation-of-employee/{empid}', [KpiEvaluationController::class, 'evaluation'])->name('kpiEvaluation.evaluation');
     Route::post('/save-kpi-evaluation', [KpiEvaluationController::class, 'storeEvaluation'])->name('kpiEvaluation.save-kpi-evaluation');

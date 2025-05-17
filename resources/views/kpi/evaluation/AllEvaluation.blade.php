@@ -57,6 +57,7 @@
         </table>
     </div>
 
+
     <!-- Modal -->
     <div id="kpi_details" class="modal zoomer" data-bs-backdrop="static" data-keyboard="false" tabindex="-1"
         aria-hidden="true">
@@ -66,7 +67,7 @@
                     <!-- BEGIN: Modal Header -->
                     <div class="modal-header w3-indigo">
                         <i data-feather="plus-square" class="w-5 h-5 me-2"></i>
-                        <h2 class="fw-medium fs-base me-auto">KPI Details</h2>
+                        <h2 class="fw-medium fs-base me-auto">Employee KPI Details</h2>
                     </div>
                     <!-- END: Modal Header -->
                     <!-- BEGIN: Modal Body -->
@@ -93,7 +94,7 @@
 
                                 <div class="card shadow-sm">
                                     <div class="card-body text-center">
-                                        <div class="mb-3">
+                                        <div class="d-flex aligh-center justify-content-center  mb-3">
                                             <img id="emp_image" src="" alt="Employee" class="rounded-circle"
                                                 style="width: 100px; height: 100px; object-fit: cover;">
                                         </div>
@@ -107,20 +108,7 @@
                                     </div>
                                 </div>
 
-                                <div class="card shadow-sm mt-2 full_evaluation_data">
-                                    <table class="table table-sm w-100 table-responsive small">
-                                        <thead>
-                                            <tr>
-                                                <th>Frequency Value</th>
-                                                <th>Achieved</th>
-                                                <th>LM </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="kpi_table_body">
-                                            <!-- KPI data will be populated here -->
-                                        </tbody>
-                                    </table>
-                                </div>
+
                             </div>
 
                             <!-- KPI Details Card -->
@@ -184,22 +172,22 @@
                                             </div>
                                         </div>
 
-                                        <!-- Progress -->
                                         <div class="row">
                                             <div class="col-md-6 mb-3">
                                                 <div class="border rounded p-3">
-                                                    <h6 class="text-muted mb-2"><i class="fas fa-chart-bar me-2"></i>Progress</h6>
-                                                    <div class="progress" style="height: 8px;">
-                                                        <div id="progress_bar" class="progress-bar bg-success" style="width: 0%;"></div>
-                                                    </div>
+                                                    <h6 class="text-muted mb-2"><i
+                                                            class="fas fa-bullseye me-2"></i>Employe Achieved
+                                                    </h6>
+                                                    <p id="own_assessment" class="mb-0 fw-bold"></p>
                                                 </div>
+
                                             </div>
                                             <div class="col-md-6 mb-3">
                                                 <div class="border rounded p-3">
-                                                    <h6 class="text-muted mb-2"><i class="fas fa-chart-bar me-2"></i>Weight Progress</h6>
-                                                    <div class="progress" style="height: 8px;">
-                                                        <div id="weight_progress_bar" class="progress-bar bg-info" style="width: 0%;"></div>
-                                                    </div>
+                                                    <h6 class="text-muted mb-2"><i
+                                                            class="fas fa-bullseye me-2"></i>Frequency value
+                                                    </h6>
+                                                    <p id="frequency_value" class="mb-0 fw-bold"></p>
                                                 </div>
                                             </div>
                                         </div>
@@ -208,24 +196,16 @@
                                         <div class="row mt-4">
                                             <div class="col-12">
                                                 <div class="border rounded p-3">
-                                                    <h6 class="text-muted mb-3"><i class="fas fa-edit me-2"></i>Achivemnet
-                                                        Input</h6>
+                                                    <h6 class="text-muted mb-3"><i class="fas fa-edit me-2"></i>LM
+                                                        Evaluation</h6>
                                                     <div class="row">
                                                         <input type="hidden" id="kpi_assign_id" name="kpi_assign_id">
-                                                        <div class="col-md-6 mb-3">
-                                                            <label class="form-label">Frequency Value</label>
 
-                                                            <select name="frequency_value" class="form-select"
-                                                                id="frequency_value">
-
-                                                            </select>
-
-                                                        </div>
-                                                        <div class="col-md-6 mb-3">
-                                                            <label class="form-label">Own Achivemnet</label>
+                                                        <div class="col-md-12 mb-3">
+                                                            <label class="form-label">Evaluation</label>
                                                             <div class="input-group">
                                                                 <input type="number" class="form-control"
-                                                                    id="own_assessment" name="own_assessment"
+                                                                    id="lm_assessment" name="lm_assessment"
                                                                     min="0" max="100" step="2"
                                                                     oninput="validateEvaluation(this)">
                                                                 <span class="input-group-text"><i
@@ -242,7 +222,7 @@
                                         </div>
 
                                         <!-- Progress Bar -->
-                                        <div class="mt-4">
+                                        {{-- <div class="mt-4">
                                             <h6 class="text-muted mb-2"><i class="fas fa-chart-bar me-2"></i>Performance
                                                 Progress</h6>
                                             <div class="progress" style="height: 10px;">
@@ -255,7 +235,7 @@
                                                 <small class="text-muted"><i
                                                         class="fas fa-trophy me-1"></i>Achieved</small>
                                             </div>
-                                        </div>
+                                        </div> --}}
                                     </div>
                                 </div>
                             </div>
@@ -271,8 +251,14 @@
                             Cancel</button>
 
 
-                        <button type="button" onclick="submitAssessment()" class="btn btn-sm btn-success hvr-grow">
-                            <i class="fas fa-check-circle me-1"></i>Submit
+                        <button type="button" id="disagree" onclick="submitAssessment('disagree')"
+                            class="btn btn-sm btn-danger hvr-grow">
+                            <i class="fas fa-check-circle me-1"></i>Disagree
+                        </button>
+
+                        <button type="button" id="agree" onclick="submitAssessment('agree')"
+                            class="btn btn-sm btn-success hvr-grow">
+                            <i class="fas fa-check-circle me-1"></i>Agree
                         </button>
                     </div>
                     <!-- END: Modal Footer -->
@@ -285,13 +271,6 @@
 @section('script')
     <script type="text/javascript">
         var YearlyValue = '';
-
-
-        $('#frequency_value').select2({
-            dropdownParent: $('#kpi_details'),
-            width: '100%',
-            placeholder: '=Frequency Value=',
-        });
 
         //DataTable
         aTable = $('#EntryTable').DataTable({
@@ -316,14 +295,16 @@
                 "defaultContent": "-",
                 "targets": "_all",
             }],
-            columns: [
-                {
+            columns: [{
                     title: '<i class="fas fa-users me-2 text-primary"></i>Employee',
                     render: function(data, type, row) {
                         return '<div class="d-flex flex-column">' +
-                            '<span class="fw-bold"><i class="fas fa-user me-2 text-primary"></i>' + (row.emp.full_name || '') + '</span>' +
-                            '<small class="text-muted"><i class="fas fa-id-badge me-2 text-info"></i>' + (row.emp.desig_name || '') + '</small>' +
-                            '<small class="text-muted"><i class="fas fa-sitemap me-2 text-success"></i>' + (row.emp.depart_name || '') + '</small>' +
+                            '<span class="fw-bold"><i class="fas fa-user me-2 text-primary"></i>' + (row.emp
+                                .full_name || '') + '</span>' +
+                            '<small class="text-muted"><i class="fas fa-id-badge me-2 text-info"></i>' + (
+                                row.emp.desig_name || '') + '</small>' +
+                            '<small class="text-muted"><i class="fas fa-sitemap me-2 text-success"></i>' + (
+                                row.emp.depart_name || '') + '</small>' +
                             '</div>';
                     },
                     width: '20%'
@@ -361,38 +342,13 @@
                     }
                 },
                 {
-                    title: 'Progress',
+                    title: 'Own Achive & Frequency Value',
                     render: function(data, type, row) {
-                        var kpitarget = Math.round(row.target) || 0;
-                        var kpiPercent = Math.round(row.kpi_percent) || 0;
-                        var weight = Math.round(row.weight) || 1;
-                        var achiveWeight = Math.round(row.achive_weight) || 0;
-
-                        var kpiBarWidth = kpitarget > 0 ? (kpiPercent / kpitarget) * 100 : 0;
-                        var weightBarWidth = weight > 0 ? (achiveWeight / weight) * 100 : 0;
-
-                        return `
-                            <div>
-                                <div class="mb-1">
-                                    <div class="d-flex justify-content-between">
-                                        <small class="text-muted">${kpitarget}</small>
-                                        <small class="text-muted">${kpiPercent}</small>
-                                    </div>
-                                    <div class="progress" style="height: 8px;">
-                                        <div class="progress-bar bg-success" style="width: ${kpiBarWidth}%;"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="d-flex justify-content-between">
-                                        <small class="text-muted">${weight}</small>
-                                        <small class="text-muted">${achiveWeight}</small>
-                                    </div>
-                                    <div class="progress" style="height: 8px;">
-                                        <div class="progress-bar bg-info" style="width: ${weightBarWidth}%;"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
+                        var own_assessment = row.own_assessment || '';
+                        var frequency_value = row.frequency_value || '';
+                        // var weight = row.weight || '';
+                        return '<i class="fa-solid fa-trophy text-primary me-2"></i>' + own_assessment +
+                            '<br><span class="text-info">' + frequency_value + '</span>' + '';
                     }
                 },
                 {
@@ -415,10 +371,37 @@
 
         // Edit KPI Function
         function lm_input_index(row) {
-            // Fill the form with the row data
-            console.log(row);
-            //call route kpiEvaluation.lm_input_index
-            window.location.href = "{{ route('kpiEvaluation.lm_input_index', ['kpi_assign_id' => ':kpi_assign_id']) }}".replace(':kpi_assign_id', row.id);
+            // console.log(row);
+            $('#kpi_assign_id').val(row.kpi_assign_id);
+            $('#kpi_name').html(row.kpi.name);
+            $('#kra_name').html(row.kpi.kra.kra_name);
+            $('#kpi_weight').html(row.weight);
+            $('.kpi_frequency').html(row.frequency);
+            $('#kpi_target').html(row.target);
+            $('#kpi_measere_by').html(row.measure_by);
+            console.log(row.emp.image_path);
+
+            $('#emp_image').attr('src', row.emp.image_path);
+            $('#emp_name').html(row.emp.full_name);
+            $('#emp_code').html(row.emp.emp_code);
+            $('#emp_designation').html(row.emp.desig_name);
+            $('#emp_department').html(row.emp.depart_name);
+            $('#emp_company').html(row.emp.company);
+            // set frequency_value
+            $('#frequency_value').html(row.frequency_value);
+            $('#own_assessment').html(row.own_assessment);
+
+
+            // Add event listener for achievement input
+            $('#lm_assessment').on('input', function() {
+                const newValue = $(this).val();
+                if (validateEvaluation(this)) {
+                    // updateProgressBar(row.target, newValue);
+                }
+            });
+
+            // Show the modal
+            $('#kpi_details').modal('show');
         }
 
         // Clear form when modal is closed
@@ -443,154 +426,59 @@
             }
         }
 
-        function updateProgressBar(target, achieved) {
-            const progressPercentage = (achieved / target) * 100;
-            const progressBar = $('#progress_bar');
-
-            progressBar.css('width', progressPercentage + '%');
-
-            // Set progress bar color based on achievement
-            if (progressPercentage >= 100) {
-                progressBar.removeClass('bg-warning bg-danger').addClass('bg-success');
-            } else if (progressPercentage >= 80) {
-                progressBar.removeClass('bg-success bg-danger').addClass('bg-warning');
-            } else {
-                progressBar.removeClass('bg-success bg-warning').addClass('bg-danger');
-            }
-        }
 
 
-        function selectDropdownOptions(frequency, row) {
-            var $frequencyValue = $('#frequency_value');
+        function submitAssessment(type) {
+            console.log(type);
+            // if type is agree then agree button disabled
+            if (type == 'agree') {
+                var formData = $('#kpi-details-form').serialize();
 
+                $.ajax({
+                    type: 'POST',
+                    url: "{{ route('kpiEvaluation.store') }}",
+                    data: formData,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
 
-            if (frequency === 'Weekly') {
+                        if (response.success) {
+                            message(response.message, '#29912b', 'white', 'Success', 'Success');
 
-                // Add Week-01 to Week-53
-                $frequencyValue.empty().append('<option value="">=Weekly Value=</option>');
-                for (var i = 1; i <= 52; i++) {
-                    var weekNum = i.toString().padStart(2, '0');
-                    $frequencyValue.append('<option value="' + weekNum + '">Week-' + weekNum + '</option>');
-                }
-            } else if (frequency === 'Monthly') {
+                            aTable.ajax.reload();
+                            $('#kpi_details').modal('hide');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        let msg = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message :
+                            'An error occurred.';
 
-                // Add months
-                $frequencyValue.empty().append('<option value="">=Monthly Value=</option>');
-                var months = [{
-                        name: 'Jan',
-                        value: 'Jan'
-                    },
-                    {
-                        name: 'Feb',
-                        value: 'Feb'
-                    },
-                    {
-                        name: 'Mar',
-                        value: 'Mar'
-                    },
-                    {
-                        name: 'Apr',
-                        value: 'Apr'
-                    },
-                    {
-                        name: 'May',
-                        value: 'May'
-                    },
-                    {
-                        name: 'Jun',
-                        value: 'Jun'
-                    },
-                    {
-                        name: 'Jul',
-                        value: 'Jul'
-                    },
-                    {
-                        name: 'Aug',
-                        value: 'Aug'
-                    },
-                    {
-                        name: 'Sep',
-                        value: 'Sep'
-                    },
-                    {
-                        name: 'Oct',
-                        value: 'Oct'
-                    },
-                    {
-                        name: 'Nov',
-                        value: 'Nov'
-                    },
-                    {
-                        name: 'Dec',
-                        value: 'Dec'
+                        // Check for duplicate entry error
+                        if (msg.includes('Duplicate entry') && msg.includes('kpi_performances_unique')) {
+                            msg =
+                                'You have already submitted an assessment for this KPI and period. Duplicate entries are not allowed.';
+                        }
+
+                        message(msg, '#FF0000', 'white', 'error', 'Error');
                     }
-                ];
-                months.forEach(function(month) {
-                    $frequencyValue.append('<option value="' + month.value + '">' + month.name +
-                        '</option>');
                 });
-            } else if (frequency === 'Quarterly') {
 
-                // Add quarters
-                $frequencyValue.empty().append('<option value="">=Quarterly Value=</option>');
-                for (var i = 1; i <= 4; i++) {
-                    $frequencyValue.append('<option value="Q' + i + '">Q' + i + '</option>');
-                }
-            } else if (frequency === 'Yearly') {
 
-                // Get years from period
-                $frequencyValue.empty().append('<option value="">=Yearly Value=</option>');
+                // if type is disagree then disagree button disabled
+            } else if (type == 'disagree') {
+                $('#agree').remove();
+                $('#disagree').prop('disabled', false);
 
-                YearlyValue = moment(row.kpi_period.end_date).format('YYYY');
-                // Clear existing options
-                $frequencyValue.empty();
+                // focus lm_assessment input
+                $('#lm_assessment').focus();
 
-                // Append default option
-                var year = moment(row.kpi_period.start_date).format('DD-MMM-YYYY') + ' to ' + moment(row.kpi_period
-                    .end_date).format('DD-MMM-YYYY') || '';
-                $frequencyValue.append('<option value="' + YearlyValue + '">' + year + '</option>');
-
+                // change button function parameter to agree
+                $('#disagree').attr('onclick', 'submitAssessment("agree")');
 
             }
-        }
-
-        function submitAssessment() {
-            var formData = $('#kpi-details-form').serialize();
-
-            $.ajax({
-                type: 'POST',
-                url: "{{ route('ownKpi.submitAssessment') }}",
-                data: formData,
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                success: function(response) {
-
-                    console.log(response);
 
 
-                    if (response.success) {
-                        message(response.message, '#29912b', 'white', 'Success', 'Success');
-                        //reset progress_bar
-                        $('#progress_bar').css('width', '0%');
-                        aTable.ajax.reload();
-                        $('#kpi_details').modal('hide');
-                    }
-                },
-                error: function(xhr, status, error) {
-                    let msg = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message :
-                        'An error occurred.';
-
-                    // Check for duplicate entry error
-                    if (msg.includes('Duplicate entry') && msg.includes('kpi_performances_unique')) {
-                        msg =
-                            'You have already submitted an assessment for this KPI and period. Duplicate entries are not allowed.';
-                    }
-
-                    message(msg, '#FF0000', 'white', 'error', 'Error');
-                }
-            });
         }
     </script>
-
 @endsection

@@ -212,7 +212,7 @@
                                                 <option value="{{ $kpi->id }}"
                                                         data-kra="{{ $kpi->kra->kra_name }}"
                                                         data-department="{{ $kpi->kra->department->depart_name }}">
-                                                    {{ $kpi->kra->kra_name }} - {{ $kpi->kra->department->depart_name }}
+                                                    {{ $kpi->name }} - {{ $kpi->kra->kra_name }} -{{ $kpi->kra->department->depart_name }}
                                                 </option>
                                             @endforeach
                                         </select>
