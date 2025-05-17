@@ -528,7 +528,11 @@ Route::get('/test-birthday', function () {
 // Test route for previewing birthday wish email
 Route::get('/preview-birthday-wish', function () {
     $employee = (object)[
-        'full_name' => 'John Doe'
+        'full_name' => 'John Doe',
+        'image_path' => 'public/resources/images/appimages/def.png',
+        'desig_name' => 'eSoftware Engineer',
+        'depart_name' => 'eIT Department',
+        'company' => 'eGalaxy Group'
     ];
     return view('emails.birthday-wish', compact('employee'));
 });

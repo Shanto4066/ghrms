@@ -7,7 +7,7 @@
     <title>Happy Birthday!</title>
 </head>
 
-<body style="margin:0; padding:0; background-color:#f4f4f4;">
+<body style="margin:10px; padding:0; background-color:#f4f4f4;">
     <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f4f4f4">
         <tr>
             <td align="center">
@@ -18,8 +18,8 @@
                         </td>
                     </tr>
                     <tr>
-                        <td align="center" style="padding:10px; display:block; margin:0 auto; border-radius:50%; border:3px solid #6e8efb;">
-                            <img src="cid:cake.png" width="100" height="100" alt="Birthday Cake" style="display:block; margin:0 auto; border-radius:50%; border:3px solid #6e8efb;">
+                        <td align="center">
+                            <img src="cid:cake.png" width="100" height="100" alt="Birthday Cake" style="display:block; margin-top: 30px!important; margin:0 auto; border-radius:50%; border:3px solid #6e8efb;">
                         </td>
                     </tr>
                     <tr>
@@ -36,7 +36,6 @@
                     <tr>
                         <td align="center" style="padding:0 20px 20px 20px; font-family:Arial,sans-serif; color:#333; font-size:16px;">
                             May this special day bring you joy, success, and good health. We hope the year ahead is filled with great achievements and happy moments in both your personal and professional life.<br><br>
-
                         </td>
                     </tr>
                     <tr>
