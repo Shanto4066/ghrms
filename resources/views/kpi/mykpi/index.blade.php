@@ -489,7 +489,7 @@
                                 lm_assessment = '-';
                             }
                             $('#kpi_table_body').append(
-                                `<tr>  <td style="font-size:10px;">${value.frequency_value}</td> <td style="font-size:10px;">${value.own_assessment}</td> <td style="font-size:10px;">${lm_assessment}</td> </tr>`
+                                `<tr><td style="font-size:10px;">${value.frequency_value}</td> <td style="font-size:10px;">${value.own_assessment}</td> <td style="font-size:10px;">${lm_assessment}</td> </tr>`
                             );
                         });
                     } else {
