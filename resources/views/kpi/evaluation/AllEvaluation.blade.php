@@ -278,10 +278,10 @@
             serverSide: false,
             ordering: false,
             paging: true,
-            pageLength: 5,
+            pageLength: 25,
             lengthMenu: [
-                [5, 10, 50, 100, -1],
-                [5, 10, 50, 100, "All"]
+                [5, 10, 25, 50, 100, -1],
+                [5, 10, 25, 50, 100, "All"]
             ],
             bDestroy: true,
             language: {
