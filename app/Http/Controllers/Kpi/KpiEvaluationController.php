@@ -1,15 +1,14 @@
 <?php
-
 namespace App\Http\Controllers\Kpi;
 
+use App\Http\Controllers\Controller;
+use App\Models\Kpi\KpiAssign;
+use App\Models\Kpi\KpiPerformance;
 use Exception;
 use Illuminate\Http\Request;
-use App\Models\Kpi\KpiAssign;
-use Yajra\DataTables\DataTables;
-use App\Models\Kpi\KpiPerformance;
-use Illuminate\Support\Facades\DB;
-use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Yajra\DataTables\DataTables;
 
 class KpiEvaluationController extends Controller
 {
@@ -64,7 +63,7 @@ class KpiEvaluationController extends Controller
     {
         // dd(Auth::user()->role_id);
         $query = KpiAssign::with(['kpi', 'kpi.kra', 'kpi_period', 'emp', 'createdBy'])
-        ->join('kpi_performances', 'kpi_assigns.id', '=', 'kpi_performances.kpi_assign_id');
+            ->join('kpi_performances', 'kpi_assigns.id', '=', 'kpi_performances.kpi_assign_id');
 
         if (Auth::user()->role_id == 1) {
             // Admin can see all KPI evaluations
@@ -73,19 +72,19 @@ class KpiEvaluationController extends Controller
             $userId = Auth::user()->emp_id;
 
             // Apply the same hierarchical access logic
-            $data = $query->whereHas('emp', function($query) use ($userId) {
+            $data = $query->whereHas('emp', function ($query) use ($userId) {
                 $query->where(function ($query) use ($userId) {
                     $query->where('hobu_id', $userId)
-                          ->orWhere('lm_id', $userId)
-                          ->where('kpi_assigns.frequency_measurement', '>', 0)
-                          ->where('kpi_performances.own_assessment', '>', 0)
-                          ->where('kpi_performances.lm_assessment', '=', 0)
-                          ->orWhereIn('lm_id', function ($subquery) use ($userId) {
-                              $subquery->select('id')
-                                      ->from('v_emp_info')
-                                      ->where('hobu_id', $userId);
-                          })
-                          ->orWhere('id', $userId);
+                        ->orWhere('lm_id', $userId)
+                        ->where('kpi_assigns.frequency_measurement', '>', 0)
+                        ->where('kpi_performances.own_assessment', '>', 0)
+                        ->where('kpi_performances.lm_assessment', '=', 0)
+                        ->orWhereIn('lm_id', function ($subquery) use ($userId) {
+                            $subquery->select('id')
+                                ->from('v_emp_info')
+                                ->where('hobu_id', $userId);
+                        })
+                        ->orWhere('id', $userId);
                 });
             })->get();
         }
@@ -107,7 +106,7 @@ class KpiEvaluationController extends Controller
             'kpiAssign.kra',
             'kpiAssign.kpi.kra.department',
             'kpiAssign.kpi_period',
-            'kpiAssign.emp'
+            'kpiAssign.emp',
         ])->where('kpi_assign_id', $kpi_assign_id)->get();
         // dd($KpiPerformances);
 
@@ -116,11 +115,10 @@ class KpiEvaluationController extends Controller
 
     public function saveBulkLmAssessment(Request $request)
     {
-        $updates = $request->input('updates', []);
-        $success = true;
-        $errors = [];
+        $updates     = $request->input('updates', []);
+        $success     = true;
+        $errors      = [];
         $kpiAssignId = $request->kpi_assign_id;
-
 
         // dd($request->kpi_assign_id);
         // dd($request->all());
@@ -133,7 +131,7 @@ class KpiEvaluationController extends Controller
                     $performance->save();
                 }
             } catch (Exception $e) {
-                $success = false;
+                $success  = false;
                 $errors[] = $e->getMessage();
             }
         }
@@ -142,9 +140,8 @@ class KpiEvaluationController extends Controller
         // Update frequency_measurement based on frequency and existing performances
         $performances = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->get();
 
-
         // Calculate total assessment using lm_assessment if available, otherwise use own_assessment
-        $totalAssessment = $performances->sum(function($performance) {
+        $totalAssessment = $performances->sum(function ($performance) {
             return $performance->lm_assessment > 0 ? $performance->lm_assessment : $performance->own_assessment;
         });
 
@@ -167,22 +164,34 @@ class KpiEvaluationController extends Controller
         }
     }
 
-    public function store(Request $request){
+    public function store(Request $request)
+    {
         // dd($request->all());
 
         // find the kpi performance by id
-        $kpiPerformance = KpiPerformance::where('kpi_assign_id',$request->kpi_assign_id)->first();
+        $kpiPerformance = KpiPerformance::where('id', $request->kpi_assign_id)->first();
 
         if ($kpiPerformance) {
-            if($request->lm_assessment == null){
-                $kpiPerformance->lm_assessment = $kpiPerformance->own_assessment;
-                $kpiPerformance->save();
+            $kpiPerformance->lm_assessment = $request->lm_assessment ?? $kpiPerformance->own_assessment;
+            $kpiPerformance->save();
 
+            $kpiAssignId = $kpiPerformance->kpi_assign_id;
+            $kpiAssign = KpiAssign::findOrFail($kpiAssignId);
+
+            $performances = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->get();
+
+            $totalAssessment = $performances->sum(function ($performance) {
+                return $performance->lm_assessment > 0 ? $performance->lm_assessment : $performance->own_assessment;
+            });
+
+            if ($kpiAssign->frequency_measurement > 0 && $kpiAssign->target > 0) {
+                $kpiAssign->kpi_percent = round(($totalAssessment / ($kpiAssign->frequency_measurement * $kpiAssign->target)) * 100, 0);
+            } else {
+                $kpiAssign->kpi_percent = 0;
             }
-            else{
-                $kpiPerformance->lm_assessment = $request->lm_assessment;
-                $kpiPerformance->save();
-            }
+
+            $kpiAssign->achive_weight = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
+            $kpiAssign->save();
 
             return response()->json(['success' => true, 'message' => 'KPI Performance updated successfully']);
         } else {

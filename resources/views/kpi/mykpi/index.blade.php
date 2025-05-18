@@ -58,16 +58,19 @@
                     <canvas id="targetPie" width="80" height="80"></canvas>
                     <div class="d-flex justify-content-center gap-4 my-2" id="custom-legend">
                         <div class="d-flex align-items-center">
-                            <span style="display:inline-block;width:24px;height:12px;background:#22b573;border-radius:2px;margin-right:8px;"></span>
+                            <span
+                                style="display:inline-block;width:24px;height:12px;background:#22b573;border-radius:2px;margin-right:8px;"></span>
                             <span>Achieved</span>
                         </div>
                         <div class="d-flex align-items-center">
-                            <span style="display:inline-block;width:24px;height:12px;background:#f7b731;border-radius:2px;margin-right:8px;"></span>
+                            <span
+                                style="display:inline-block;width:24px;height:12px;background:#f7b731;border-radius:2px;margin-right:8px;"></span>
                             <span>Remaining</span>
                         </div>
                     </div>
                 </div>
-                <div class="mb-2 fw-bold">Target Achievement: <span class="text-success">{{ $data[0]->target_achive_percent ?? 0 }}%</span></div>
+                <div class="mb-2 fw-bold">Target Achievement: <span
+                        class="text-success">{{ $data[0]->target_achive_percent ?? 0 }}%</span></div>
                 <div class="row mt-4">
                     <div class="col-6">
                         <div class="fw-bold">{{ $data[0]->total_kpi ?? 0 }}</div>
@@ -87,7 +90,8 @@
                     <div class="progress progress-bg-success" style="height: 28px;">
                         <div class="progress-bar bg-success" role="progressbar"
                             style="width: {{ $data[0]->weight_achive_percent ?? 0 }}%; font-weight:600; font-size:1.2em;"
-                            aria-valuenow="{{ $data[0]->weight_achive_percent ?? 0 }}" aria-valuemin="0" aria-valuemax="100">
+                            aria-valuenow="{{ $data[0]->weight_achive_percent ?? 0 }}" aria-valuemin="0"
+                            aria-valuemax="100">
                             {{ $data[0]->weight_achive_percent ?? 0 }}%
                         </div>
                     </div>
@@ -159,16 +163,16 @@
                                 </div>
 
                                 <div class="card shadow-sm mt-2 full_evaluation_data">
-                                    <table class="table table-sm w-100 table-responsive small">
+                                    <table class="table table-sm  table-responsive small">
                                         <thead>
                                             <tr>
-                                                <th>Frequency Value</th>
-                                                <th>Achieved</th>
-                                                <th>LM </th>
+                                                <th style="font-size: 10px;">Frequency Value</th>
+                                                <th style="font-size: 10px;">Achieve</th>
+                                                <th style="font-size: 10px;">LM </th>
                                             </tr>
                                         </thead>
                                         <tbody id="kpi_table_body">
-                                            <!-- KPI data will be populated here -->
+
                                         </tbody>
                                     </table>
                                 </div>
@@ -185,7 +189,8 @@
                                         <div class="row">
                                             <div class="col-md-6 mb-3">
                                                 <div class="border rounded p-3">
-                                                    <h6 class="text-muted mb-2"><i class="fas fa-bullseye me-2"></i>KPI Name
+                                                    <h6 class="text-muted mb-2"><i class="fas fa-bullseye me-2"></i>KPI
+                                                        Name
                                                     </h6>
                                                     <p id="kpi_name" class="mb-0 fw-bold"></p>
                                                 </div>
@@ -394,9 +399,9 @@
                 {
                     title: 'Own Achievement',
                     render: function(data, type, row) {
-                        console.log(row);
+                        // console.log(row);
 
-                        var own_assessment = row.performance.own_assessment || '';
+                        var own_assessment = row.own_assessment || '-';
 
 
                         return '<i class="fa-solid fa-trophy text-primary me-2"></i>' + own_assessment +
@@ -417,6 +422,7 @@
                 {
                     title: '<i class="fas fa-cogs text-secondary me-2"></i>Actions',
                     render: function(data, type, row) {
+
                         var html = '';
                         html += '<div class="row justify-content-center align-items-center">';
                         html +=
@@ -473,7 +479,8 @@
                 type: 'GET',
 
                 success: function(response) {
-                    // console.log(response);
+                    $('.full_evaluation_data').css('display', '');
+
                     $('#kpi_table_body').empty();
                     if (response.length > 0) {
                         $.each(response, function(index, value) {
@@ -482,7 +489,7 @@
                                 lm_assessment = '-';
                             }
                             $('#kpi_table_body').append(
-                                `<tr>  <td>${value.frequency_value}</td> <td>${value.own_assessment}</td> <td>${lm_assessment}</td> </tr>`
+                                `<tr>  <td style="font-size:10px;">${value.frequency_value}</td> <td style="font-size:10px;">${value.own_assessment}</td> <td style="font-size:10px;">${lm_assessment}</td> </tr>`
                             );
                         });
                     } else {
@@ -629,6 +636,7 @@
 
         function submitAssessment() {
             var formData = $('#kpi-details-form').serialize();
+            console.log(formData);
 
             $.ajax({
                 type: 'POST',
@@ -667,25 +675,31 @@
     </script>
 
     <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var ctx = document.getElementById('targetPie').getContext('2d');
-        new Chart(ctx, {
-            type: 'pie',
-            data: {
-                labels: ['Achieved', 'Remaining'],
-                datasets: [{
-                    data: [{{ $data[0]->target_achive_percent ?? 0 }}, {{ 100 - ($data[0]->target_achive_percent ?? 0) }}],
-                    backgroundColor: ['#22b573', '#f7b731'],
-                    borderWidth: 0
-                }]
-            },
-            options: {
-                plugins: {
-                    legend: { display: false },
-                    tooltip: { enabled: true },
+        document.addEventListener('DOMContentLoaded', function() {
+            var ctx = document.getElementById('targetPie').getContext('2d');
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Achieved', 'Remaining'],
+                    datasets: [{
+                        data: [{{ $data[0]->target_achive_percent ?? 0 }},
+                            {{ 100 - ($data[0]->target_achive_percent ?? 0) }}
+                        ],
+                        backgroundColor: ['#22b573', '#f7b731'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: true
+                        },
+                    }
                 }
-            }
+            });
         });
-    });
     </script>
 @endsection

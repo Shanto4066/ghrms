@@ -371,15 +371,14 @@
 
         // Edit KPI Function
         function lm_input_index(row) {
-            // console.log(row);
-            $('#kpi_assign_id').val(row.kpi_assign_id);
+
+            $('#kpi_assign_id').val(row.id);
             $('#kpi_name').html(row.kpi.name);
             $('#kra_name').html(row.kpi.kra.kra_name);
             $('#kpi_weight').html(row.weight);
             $('.kpi_frequency').html(row.frequency);
             $('#kpi_target').html(row.target);
             $('#kpi_measere_by').html(row.measure_by);
-            console.log(row.emp.image_path);
 
             $('#emp_image').attr('src', row.emp.image_path);
             $('#emp_name').html(row.emp.full_name);
@@ -429,7 +428,7 @@
 
 
         function submitAssessment(type) {
-            console.log(type);
+
             // if type is agree then agree button disabled
             if (type == 'agree') {
                 var formData = $('#kpi-details-form').serialize();
@@ -445,6 +444,9 @@
 
                         if (response.success) {
                             message(response.message, '#29912b', 'white', 'Success', 'Success');
+                            // reset form
+                            $('#kpi-details-form')[0].reset();
+                            $('#kpi_assign_id').val('0');
 
                             aTable.ajax.reload();
                             $('#kpi_details').modal('hide');
