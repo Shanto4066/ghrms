@@ -143,12 +143,12 @@ class KpiAssignController extends Controller
     public function myKpiData(Request $request)
     {
         $userId = Auth::user()->emp_id;
-        // dd($userId);
         $data = KpiAssign::with(['kpi', 'kpi.kra', 'kpi_period', 'emp', 'createdBy'])
-            ->leftJoin('kpi_performances', 'kpi_assigns.id', '=', 'kpi_performances.kpi_assign_id')
-            ->select('kpi_assigns.*', 'kpi_performances.own_assessment', 'kpi_performances.lm_assessment')
-            ->where('emp_id', $userId)
-            ->get();
+        ->leftJoin('kpi_performances', 'kpi_assigns.id', '=', 'kpi_performances.kpi_assign_id')
+        ->select('kpi_assigns.*', 'kpi_performances.own_assessment', 'kpi_performances.lm_assessment','kpi_performances.frequency_value', 'kpi_performances.id as performance_id')
+        ->where('emp_id', $userId)
+        ->get();
+        // dd($data);
 
         return DataTables::of($data)
             ->addIndexColumn()

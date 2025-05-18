@@ -448,7 +448,7 @@ Route::group(['middleware' => ['auth','web']], function () {
 
     // Appraisal part
     Route::get('/appraisal-list', [AppraisalController::class, 'index'])->name('appraisal.index');
-    Route::post('/store-evaluation', [KpiEvaluationController::class, 'store'])->name('kpiEvaluation.store');
+    Route::get('/get-apprisal-data', [AppraisalController::class, 'get_apprisal_data'])->name('appraisal.get-apprisal-data');
 
 
     // New route for bulk LM assessment saving

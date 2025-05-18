@@ -399,13 +399,13 @@
                 {
                     title: 'Own Achievement',
                     render: function(data, type, row) {
-                        // console.log(row);
+                        console.log(row);
 
                         var own_assessment = row.own_assessment || '-';
-
+                        var fre_val = row.frequency_value || '-';
 
                         return '<i class="fa-solid fa-trophy text-primary me-2"></i>' + own_assessment +
-                            '';
+                            '<br> <small class="text-success">' + fre_val + '</small>';
                     }
                 },
                 // {

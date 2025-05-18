@@ -491,7 +491,7 @@ class SideMenu
 
             'Appraisal' => [
                 'icon' => 'server',
-                'title' => 'Appraisal Manage',
+                'title' => 'Appraisal',
                 'sub_menu' => [
 
                     'kra' => [

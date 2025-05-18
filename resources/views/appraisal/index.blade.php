@@ -85,238 +85,96 @@
         aTable = $('#EntryTable').DataTable({
             processing: false,
             serverSide: false,
-            autoWidth: false,
-            stateSave: true,
-            responsive: true,
             ordering: false,
-            destroy: true,
-
-            pagingType: "full_numbers",
+            paging: true,
+            pageLength: 25,
+            lengthMenu: [
+                [5, 10, 25, 50, 100, -1],
+                [5, 10, 25, 50, 100, "All"]
+            ],
+            bDestroy: true,
             language: {
                 search: '',
-                searchPlaceholder: "Anything..",
-                zeroRecords: 'No Employee found'
+                searchPlaceholder: "Search by anything",
+                zeroRecords: 'No records found',
+                emptyTable: 'No data available in table',
             },
-
-
-            ajax: {
-                beforeSend: function() {
-                    $('#llogo').addClass('spinner');
-                },
-                error: function() {
-                    $("#llogo").removeClass("spinner");
-                },
-                complete: function() {
-                    $('#llogo').removeClass('spinner');
-                },
-                type: 'GET',
-                url: "{{ route('kpiAssign.get-team-kpi-data') }}"
-            },
+            ajax: "{{ route('appraisal.get-apprisal-data') }}",
             columnDefs: [{
                 "defaultContent": "-",
                 "targets": "_all",
-            }, {
-                "visible": false,
-                "targets": 0
-            }, ],
+            }],
             columns: [{
-                    className: 'never',
-                    visible: false,
-                    data: 'company',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'full_name',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'depart_name',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'desig_name',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'emp_type',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'estatuski',
-                }, {
-                    className: 'never',
-                    title: 'ID',
-                    width: '2%',
-                    data: 'id',
-                },
-                {
-                    data: 'DT_RowIndex',
-                    title: 'SL'
-                },
-
-                {
-                    width: '100%',
-                    title: 'Employee Details',
+                    title: '<i class="fas fa-users me-2 text-primary"></i>Employee',
                     render: function(data, type, row) {
-
-                        var full_name = row.full_name || 'Empty';
-                        var emp_code = row.emp_code || 'Empty';
-                        var man = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
-                        var wman = "'" + "{{ asset('resources/images/appimages/female.svg') }}" + "'";
-                        var image_path = '';
-                        if (row.image_path != null) {
-                            image_path = '{{ asset('') }}' + 'public/' + row.image_path;
-                        }
-
-                        var html = '';
-                        html+= '<div class="row"> <div class="col-2">';
-                        if (row.gender == 'Male') {
-
-                            html +=
-                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img alt="userImage" class="rounded-circle" data-action="zoom" src="' +
-                                image_path + '" onerror="this.src=' +
-                                man + '" >';
-
-                        } else if (row.gender == 'Female') {
-
-
-                            html +=
-                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img data-action="zoom" class="rounded-circle" src="' + image_path +
-                                '" onerror="this.src=' + wman + '" >';
-
-                        } else {
-
-
-                            html +=
-                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img data-action="zoom" class="rounded-circle" src="' + man + '">';
-
-                        }
-
-                        html += '</div>';
-                        html += '</div>';
-                        html += '<div class="col-10">';
-
-                        html += '<div class="d-block" style="padding-left: 10px;">';
-                        html += '<div class="titles" >' + full_name + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + emp_code + '</div>';
-
-                        html += '</div>';
-
-                        html += '</div>';
-
-
-
-                        return html;
+                        return '<div class="d-flex flex-column">' +
+                            '<span class="fw-bold"><i class="fas fa-user me-2 text-primary"></i>' + (row.emp
+                                .full_name || '') + '</span>' +
+                            '<small class="text-muted"><i class="fas fa-id-badge me-2 text-info"></i>' + (
+                                row.emp.desig_name || '') + '</small>' +
+                            '<small class="text-muted"><i class="fas fa-sitemap me-2 text-success"></i>' + (
+                                row.emp.depart_name || '') + '</small>' +
+                            '</div>';
+                    },
+                    width: '20%'
+                },
+                {
+                    title: 'KPI & Kra',
+                    render: function(data, type, row) {
+                        var kpi = row.kpi.name || '';
+                        var kra = row.kpi.kra.kra_name || '';
+                        return '<i class="fas fa-check-circle text-success me-2"></i>' + kpi +
+                            '<br><small class="text-primary"><i class="fas fa-list me-2"></i>' + kra +
+                            '</small>';
                     }
                 },
                 {
-                    width: '10',
-                    title: 'Designation & Department',
+                    title: 'Period & Frequency',
                     render: function(data, type, row) {
-
-                        var desig_name = row.desig_name || 'Empty';
-                        var depart_name = row.depart_name || 'Empty';
-                        // var company = row.company || 'Empty';
-                        var doj = row.doj || 'Empty';
-                        var job_age = row.job_age || 'Empty';
-
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + desig_name + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + depart_name +
-                        '</div>';
-                        html += '<div class="titles" >' + doj + ' | ' + job_age + '</div>';
-                        html += '</div>';
-
-                        return html;
+                        var frequency = row.frequency || '';
+                        var period = moment(row.kpi_period.start_date).format('DD-MMM-YYYY') + ' to ' +
+                            moment(row.kpi_period.end_date).format('DD-MMM-YYYY') || '';
+                        return '<i class="fas fa-calendar text-info me-2"></i>' + period +
+                            '<br><small class="text-primary"><i class="fas fa-sitemap me-2"></i>' +
+                            frequency + '</small>';
                     }
                 },
                 {
-                    title: 'Total KPI & Period',
+                    title: 'Target & Weight',
                     render: function(data, type, row) {
-
-
-                        var kpi_count = 20;
-                        var period = '01 Jan 2023 - 31 Dec 2023';
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + kpi_count + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + period + '</div>';
-                        return html;
-
+                        var target = row.target || '';
+                        var measure_by = row.measure_by || '';
+                        var weight = row.weight || '';
+                        return '<i class="fa-solid fa-bullseye text-primary me-2"></i>' + target +
+                            '<br><small class="text-success">' + measure_by + '</small>' +
+                            '<br><i class="fas fa-balance-scale text-danger me-2"></i>' + weight;
                     }
                 },
                 {
-                    title: 'Line Manager',
+                    title: 'Own Achive & Frequency Value',
                     render: function(data, type, row) {
-
-
-                        var Line_manager = row.lm_name || 'Empty';
-
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + Line_manager + '</div>';
-                        return html;
-
+                        var own_assessment = row.own_assessment || '';
+                        var frequency_value = row.frequency_value || '';
+                        // var weight = row.weight || '';
+                        return '<i class="fa-solid fa-trophy text-primary me-2"></i>' + own_assessment +
+                            '<br><span class="text-info">' + frequency_value + '</span>' + '';
                     }
                 },
                 {
-                    title: 'KPI Ratio',
+                    title: '<i class="fas fa-cogs text-secondary me-2"></i>Actions',
                     render: function(data, type, row) {
-
-
-                        var progress =
-                            '<div class="progress h-3"><div class="progress-bar-success w-2/3" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"> 70%</div> </div>';
-
-                        var failure =
-                            '<div class="progress h-3 mt-2"><div class="progress-bar-failure w-3/2" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"> 30%</div> </div>';
                         var html = '';
-
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + progress + '</div>';
-                        html += '<div class="titles" >' + failure + '</div>';
-                        return html;
-
-                    }
-                },
-                {
-                    title: 'Status',
-                    render: function(data, type, row) {
-
-                        var status = 'On Track';
-
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles">' + status + '</div>';
-
-                        html += '</div>';
-                        return html;
-                    }
-                },
-                {
-                    width: '20%',
-                    title: 'Actions',
-                    render: function(data, type, row) {
-                        var idd = "'" + row.id + "'";
-                        var html = '';
-                        html += '<div class="d-flex justify-content-center align-items-center">';
+                        html += '<div class="row justify-content-center align-items-center">';
                         // html +=
-                        //     '<div><button class="btn btn-sm btn-primary hvr-grow m-1" onclick="CallEdit(' +
-                        //     idd + ',1)" ><i class="fa fa-campground"></i></button></div>';
-                        html +=
-                            '<div><button class="btn btn-sm btn-warning hvr-grow m-1" onclick="CallEdit(' +
-                            idd + ',2)" ><i class="fa fa-trophy text-white"></i></button></div>';
-                        html +=
-                            '<div><a href="#" class="btn btn-sm btn-info hvr-grow m-1" ><i class="fa fa-flag text-white"></i></a></div>';
+                        //     '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="lm_input_index(' +
+                        //     JSON.stringify(row).replace(/"/g, '&quot;') + ')">';
+                        // html += '<i class="fas fa-trophy text-warning"></i>';
+                        // html += '</button>';
+
                         html += '</div>';
-
                         return html;
-
                     }
-                },
+                }
             ]
         });
 
