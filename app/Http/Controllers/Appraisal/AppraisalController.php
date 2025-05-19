@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Appraisal;
 
 use Illuminate\Http\Request;
 use App\Models\Kpi\KpiAssign;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
@@ -22,28 +23,40 @@ class AppraisalController extends Controller
     }
     public function get_apprisal_data(Request $request)
     {
-        $query = KpiAssign::with(['kpi', 'kpi.kra', 'kpi_period', 'emp', 'createdBy'])
-            ->join('kpi_performances', 'kpi_assigns.id', '=', 'kpi_performances.kpi_assign_id');
+        $query = KpiAssign::select(
+                'kpi_assigns.id',
+                'emp_id',
+                DB::raw('SUM(weight) as total_weight'),
+                DB::raw('SUM(target) as total_target'),
+                DB::raw('SUM(kpi_percent) as total_kpi_percent'),
+                DB::raw('SUM(achive_weight) as total_achive_weight'),
+                DB::raw('ROUND((SUM(kpi_percent)/SUM(target))*100, 0) as target_achive_percent'),
+                DB::raw('ROUND((SUM(achive_weight)/SUM(weight))*100, 0) as weight_achive_percent'),
+                DB::raw('count(kpi_assigns.id) as total_kpi'),
+                'v_emp_info.full_name',
+                'v_emp_info.desig_name',
+                'v_emp_info.depart_name'
+            )->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id');
 
         if (Auth::user()->role_id == 1) {
-            // Admin can see all KPI evaluations
-            $data = $query->get();
+            // Admin can see all KPI assignments
+            $data = $query->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name')->get();
         } else {
             $userId = Auth::user()->emp_id;
 
             // Apply the same hierarchical access logic
-            $data = $query->whereHas('emp', function ($query) use ($userId) {
-                $query->where(function ($query) use ($userId) {
-                    $query->where('hobu_id', $userId)
-                        ->orWhere('lm_id', $userId)
-                        ->orWhereIn('lm_id', function ($subquery) use ($userId) {
-                            $subquery->select('id')
-                                ->from('v_emp_info')
-                                ->where('hobu_id', $userId);
-                        })
-                        ->orWhere('id', $userId);
-                });
-            })->get();
+            $data = $query->where(function ($query) use ($userId) {
+                $query->where('v_emp_info.hobu_id', $userId)
+                      ->orWhere('v_emp_info.lm_id', $userId)
+                      ->orWhereIn('v_emp_info.lm_id', function ($subquery) use ($userId) {
+                          $subquery->select('id')
+                                  ->from('v_emp_info')
+                                  ->where('hobu_id', $userId);
+                      })
+                      ->orWhere('v_emp_info.id', $userId);
+            })
+            ->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name')
+            ->get();
         }
 
         // dd($data);
@@ -79,9 +92,14 @@ class AppraisalController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function get_apprisal_data_by_empid($id)
     {
-        //
+        $kpi_assign = KpiAssign::where('emp_id', $id)
+            ->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
+            ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
+            ->first();
+
+        return view('appraisal.appraisalMarking', compact('kpi_assign'));
     }
 
     /**

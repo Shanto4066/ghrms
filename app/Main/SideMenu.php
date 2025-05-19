@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Main;
 
 class SideMenu
@@ -15,1074 +14,1070 @@ class SideMenu
 
         return [
 
-            'Home' => [
-                'icon' => 'home',
+            'Home'          => [
+                'icon'       => 'home',
                 'route_name' => 'home',
-                'params' => [
+                'params'     => [
                     'layout' => 'side-menu',
                 ],
-                'title' => 'Home',
+                'title'      => 'Home',
             ],
 
-            'Settings' => [
-                'icon' => 'settings',
-                'title' => 'Settings',
+            'Settings'      => [
+                'icon'     => 'settings',
+                'title'    => 'Settings',
                 'sub_menu' => [
                     'Role-Permission' => [
-                        'icon' => '',
-                        'title' => 'Role-Permission',
+                        'icon'     => '',
+                        'title'    => 'Role-Permission',
                         'sub_menu' => [
-                            'role' => [
-                                'icon' => '',
+                            'role'         => [
+                                'icon'       => '',
                                 'route_name' => 'role',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Roles',
+                                'title'      => 'Roles',
                             ],
 
                             'assign-perms' => [
-                                'icon' => 'airplay',
+                                'icon'       => 'airplay',
                                 'route_name' => 'assign-perm',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Assign Permission',
+                                'title'      => 'Assign Permission',
                             ],
                         ],
                     ],
-                    'Company' => [
-                        'icon' => '',
-                        'title' => 'Company',
+                    'Company'         => [
+                        'icon'     => '',
+                        'title'    => 'Company',
                         'sub_menu' => [
 
                             'BU Level' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'go_bulevel',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'BU Level',
+                                'title'      => 'BU Level',
                             ],
-                            'Branch' => [
-                                'icon' => '',
+                            'Branch'   => [
+                                'icon'       => '',
                                 'route_name' => 'branch.index',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Branch',
+                                'title'      => 'Branch',
                             ],
 
                         ],
                     ],
-                    'dept' => [
-                        'icon' => 'airplay',
+                    'dept'            => [
+                        'icon'       => 'airplay',
                         'route_name' => 'dept',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Departments',
+                        'title'      => 'Departments',
                     ],
-                    'desig' => [
-                        'icon' => 'airplay',
+                    'desig'           => [
+                        'icon'       => 'airplay',
                         'route_name' => 'desiglist',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Designation',
+                        'title'      => 'Designation',
                     ],
 
-                    'AttenDance' => [
-                        'icon' => '',
-                        'title' => 'Attendance Settings',
+                    'AttenDance'      => [
+                        'icon'     => '',
+                        'title'    => 'Attendance Settings',
                         'sub_menu' => [
 
-                            'Weekend' => [
-                                'icon' => '',
+                            'Weekend'  => [
+                                'icon'       => '',
                                 'route_name' => 'weekend.index',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Weekend',
+                                'title'      => 'Weekend',
                             ],
                             'holidays' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'go_holidays',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Holidays',
+                                'title'      => 'Holidays',
                             ],
 
-                            'Shifts' => [
-                                'icon' => '',
+                            'Shifts'   => [
+                                'icon'       => '',
                                 'route_name' => 'addshifts',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Shifts',
+                                'title'      => 'Shifts',
                             ],
-
 
                         ],
                     ],
-                    'S.Leaves' => [
-                        'icon' => '',
-                        'title' => 'Leave Settings',
+                    'S.Leaves'        => [
+                        'icon'     => '',
+                        'title'    => 'Leave Settings',
                         'sub_menu' => [
 
-                            'Leave Type' => [
-                                'icon' => 'airplay',
+                            'Leave Type'        => [
+                                'icon'       => 'airplay',
                                 'route_name' => 'leaveType.index',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Leave Type',
+                                'title'      => 'Leave Type',
                             ],
-                            'Leave Period' => [
-                                'icon' => 'airplay',
+                            'Leave Period'      => [
+                                'icon'       => 'airplay',
                                 'route_name' => 'leavePeriod.index',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Leave Period',
+                                'title'      => 'Leave Period',
                             ],
 
                             'leave_entitlement' => [
-                                'icon' => 'airplay',
+                                'icon'       => 'airplay',
                                 'route_name' => 'leave_entitlement',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Entitlements',
+                                'title'      => 'Entitlements',
                             ],
-
 
                         ],
                     ],
 
-                    'Payroll' => [
-                        'icon' => '',
-                        'title' => 'Payroll',
+                    'Payroll'         => [
+                        'icon'     => '',
+                        'title'    => 'Payroll',
                         'sub_menu' => [
-                            'grade' => [
-                                'icon' => 'airplay',
+                            'grade'          => [
+                                'icon'       => 'airplay',
                                 'route_name' => 'employee-grade-list',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Payroll Grade',
+                                'title'      => 'Payroll Grade',
                             ],
 
-                            'payroll_items' => [
-                                'icon' => 'airplay',
+                            'payroll_items'  => [
+                                'icon'       => 'airplay',
                                 'route_name' => 'payroll.payroll-items',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Payroll Item',
+                                'title'      => 'Payroll Item',
                             ],
 
                             'payroll_policy' => [
-                                'icon' => 'airplay',
+                                'icon'       => 'airplay',
                                 'route_name' => 'payroll.payroll-policy',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Payroll Policy',
+                                'title'      => 'Payroll Policy',
                             ],
                         ],
                     ],
 
-                    'KPI' => [
-                        'icon' => '',
-                        'title' => 'KPI',
+                    'KPI'             => [
+                        'icon'     => '',
+                        'title'    => 'KPI',
                         'sub_menu' => [
                             'grade' => [
-                                'icon' => 'airplay',
+                                'icon'       => 'airplay',
                                 'route_name' => 'kpi.index',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Period',
+                                'title'      => 'Period',
                             ],
 
-
-
-
                         ],
                     ],
 
-                    'Help-desk' => [
-                        'icon' => 'ri-key-2-line',
+                    'Help-desk'       => [
+                        'icon'       => 'ri-key-2-line',
                         'route_name' => 'help.index',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Help Setting',
+                        'title'      => 'Help Setting',
                     ],
 
-                    'ChangePass' => [
-                        'icon' => 'ri-key-2-line',
+                    'ChangePass'      => [
+                        'icon'       => 'ri-key-2-line',
                         'route_name' => 'pim_cp_index',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Change Staff Password',
+                        'title'      => 'Change Staff Password',
                     ],
                 ],
             ],
 
-            'PIM' => [
-                'icon' => 'users',
+            'PIM'           => [
+                'icon'       => 'users',
                 'route_name' => 'pimIndex',
-                'params' => [
+                'params'     => [
                     'layout' => 'side-menu',
                 ],
-                'title' => 'PIM',
+                'title'      => 'PIM',
             ],
 
-            'Attendance' => [
-                'icon' => 'clock',
-                'title' => 'Attendance',
+            'Attendance'    => [
+                'icon'     => 'clock',
+                'title'    => 'Attendance',
                 'sub_menu' => [
 
-                    'Attendance_dashboard' => [
-                        'icon' => 'airplay',
+                    'Attendance_dashboard'    => [
+                        'icon'       => 'airplay',
                         'route_name' => 'attendance.dashboard',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Attendance Dashboard',
+                        'title'      => 'Attendance Dashboard',
                     ],
-                    'my_attendance' => [
-                        'icon' => 'airplay',
+                    'my_attendance'           => [
+                        'icon'       => 'airplay',
                         'route_name' => 'attendance.my-attendance',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'My Attendance',
+                        'title'      => 'My Attendance',
                     ],
-                    'Team_attendance' => [
-                        'icon' => 'airplay',
+                    'Team_attendance'         => [
+                        'icon'       => 'airplay',
                         'route_name' => 'team-Attendance.my-team-attendance',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Team Attendance',
+                        'title'      => 'Team Attendance',
                     ],
                     'Namewise_attendance_arr' => [
-                        'icon' => 'airplay',
+                        'icon'       => 'airplay',
                         'route_name' => 'namewise_attendance',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Name wise Att',
+                        'title'      => 'Name wise Att',
                     ],
-                    'Late_Attendance' => [
-                        'icon' => 'airplay',
+                    'Late_Attendance'         => [
+                        'icon'       => 'airplay',
                         'route_name' => 'attendance.late-application-list',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Late Approval',
+                        'title'      => 'Late Approval',
                     ],
                 ],
             ],
 
-            'Leave' => [
-                'icon' => 'calendar',
-                'title' => 'Leave',
+            'Leave'         => [
+                'icon'     => 'calendar',
+                'title'    => 'Leave',
                 'sub_menu' => [
 
                     'all_leave_application_list' => [
-                        'icon' => 'airplay',
+                        'icon'       => 'airplay',
                         'route_name' => 'all_leave_application_list',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'All Leave List',
+                        'title'      => 'All Leave List',
                     ],
 
-                    'leave_application' => [
-                        'icon' => 'airplay',
+                    'leave_application'          => [
+                        'icon'       => 'airplay',
                         'route_name' => 'leave_application',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Leave Application',
+                        'title'      => 'Leave Application',
                     ],
 
-
-                    'leave_responsible' => [
-                        'icon' => 'airplay',
+                    'leave_responsible'          => [
+                        'icon'       => 'airplay',
                         'route_name' => 'leave_responsible',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Leave Responsibility',
+                        'title'      => 'Leave Responsibility',
                     ],
-                    'leave_approval' => [
-                        'icon' => 'airplay',
+                    'leave_approval'             => [
+                        'icon'       => 'airplay',
                         'route_name' => 'leave_approval',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Leave Approval',
+                        'title'      => 'Leave Approval',
                     ],
-
-
 
                 ],
             ],
 
-            'In Lieu' => [
-                'icon' => 'clipboard',
-                'title' => 'In Lieu',
+            'In Lieu'       => [
+                'icon'     => 'clipboard',
+                'title'    => 'In Lieu',
                 'sub_menu' => [
 
-
-                    'inlieu_duty' => [
-                        'icon' => 'airplay',
+                    'inlieu_duty'          => [
+                        'icon'       => 'airplay',
                         'route_name' => 'otherLeave.index',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'In Lieu',
+                        'title'      => 'In Lieu',
                     ],
 
                     'inlieu_duty_approval' => [
-                        'icon' => 'airplay',
+                        'icon'       => 'airplay',
                         'route_name' => 'inLeiuLeaveApproval.index',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'In Lieu Approval',
+                        'title'      => 'In Lieu Approval',
                     ],
 
                 ],
             ],
 
-            'Duty Travel' => [
-                'icon' => 'flag',
-                'title' => 'Duty Travel',
+            'Duty Travel'   => [
+                'icon'     => 'flag',
+                'title'    => 'Duty Travel',
                 'sub_menu' => [
 
-
-                    'duty_tour_leave' => [
-                        'icon' => 'airplay',
+                    'duty_tour_leave'          => [
+                        'icon'       => 'airplay',
                         'route_name' => 'dutyTravel.index',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Duty Travel',
+                        'title'      => 'Duty Travel',
                     ],
 
                     'duty_tour_leave_approval' => [
-                        'icon' => 'airplay',
+                        'icon'       => 'airplay',
                         'route_name' => 'dutyTravelApproval.index',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Duty Travel Approval',
+                        'title'      => 'Duty Travel Approval',
                     ],
 
                 ],
             ],
 
-            'Reports' => [
-                'icon' => 'file-text',
+            'Reports'       => [
+                'icon'       => 'file-text',
                 'route_name' => 'system.reports.index',
-                'params' => [
+                'params'     => [
                     'layout' => 'side-menu',
                 ],
-                'title' => 'Reports',
+                'title'      => 'Reports',
             ],
 
-            'Domain' => [
-                'icon' => 'server',
-                'title' => 'Domain & Email',
+            'Domain'        => [
+                'icon'     => 'server',
+                'title'    => 'Domain & Email',
                 'sub_menu' => [
 
                     'domain_create' => [
-                        'icon' => 'airplay',
+                        'icon'       => 'airplay',
                         'route_name' => 'domain.dashboard',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Domain inventory',
+                        'title'      => 'Domain inventory',
                     ],
-                    'email_create' => [
-                        'icon' => 'airplay',
+                    'email_create'  => [
+                        'icon'       => 'airplay',
                         'route_name' => 'email.dashboard',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Email Inventory',
+                        'title'      => 'Email Inventory',
                     ],
-                    'Assign_email' => [
-                        'icon' => 'airplay',
+                    'Assign_email'  => [
+                        'icon'       => 'airplay',
                         'route_name' => 'emailAssign.dashboard',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Employee Email',
+                        'title'      => 'Employee Email',
                     ],
                 ],
             ],
 
-            'KPI' => [
-                'icon' => 'server',
-                'title' => 'KPI Management',
+            'KPI'           => [
+                'icon'     => 'server',
+                'title'    => 'KPI Management',
                 'sub_menu' => [
 
-                    'kra' => [
-                        'icon' => 'airplay',
+                    'kra'                => [
+                        'icon'       => 'airplay',
                         'route_name' => 'kra.index',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'KRA',
+                        'title'      => 'KRA',
                     ],
-                    'kpilist' => [
-                        'icon' => 'airplay',
+                    'kpilist'            => [
+                        'icon'       => 'airplay',
                         'route_name' => 'mkpi.index',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'KPI',
+                        'title'      => 'KPI',
                     ],
-                    'empKpi' => [
-                        'icon' => 'airplay',
+                    'empKpi'             => [
+                        'icon'       => 'airplay',
                         'route_name' => 'ownKpi.index',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'My KPI',
+                        'title'      => 'My KPI',
                     ],
-                    'myKpi' => [
-                        'icon' => 'airplay',
+                    'myKpi'              => [
+                        'icon'       => 'airplay',
                         'route_name' => 'kpiAssign.index',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Employee KPI',
+                        'title'      => 'Employee KPI',
                     ],
 
-                    'kpi_evaluation' => [
-                        'icon' => 'airplay',
+                    'kpi_evaluation'     => [
+                        'icon'       => 'airplay',
                         'route_name' => 'kpiEvaluation.index',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'KPI Evaluation',
+                        'title'      => 'KPI Evaluation',
                     ],
 
                     'all_kpi_evaluation' => [
-                        'icon' => 'airplay',
+                        'icon'       => 'airplay',
                         'route_name' => 'kpiEvaluation.AllEvaluation',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'All Evaluation',
+                        'title'      => 'All Evaluation',
                     ],
                 ],
             ],
 
-            'Appraisal' => [
-                'icon' => 'server',
-                'title' => 'Appraisal',
+            'Appraisal'     => [
+                'icon'     => 'server',
+                'title'    => 'Appraisal',
                 'sub_menu' => [
-
-                    'kra' => [
-                        'icon' => 'airplay',
+                    'my_appraisal' => [
+                        'icon'       => 'airplay',
                         'route_name' => 'appraisal.index',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Appraisal',
+                        'title'      => 'My Appraisal',
+                    ],
+                    'emp_appraisal' => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'appraisal.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Employee Appraisal',
                     ]
                 ],
             ],
 
-            'log_out' => [
-                'icon' => 'log-out',
+            'log_out'       => [
+                'icon'       => 'log-out',
                 'route_name' => 'logout1',
-                'params' => [
+                'params'     => [
                     'layout' => 'side-menu',
                 ],
-                'title' => 'Logout',
+                'title'      => 'Logout',
             ],
 
             //---------------- Theme Routes Starts----------------------------
 
-            'inbox' => [
-                'icon' => 'inbox',
+            'inbox'         => [
+                'icon'       => 'inbox',
                 'route_name' => 'inbox',
-                'params' => [
+                'params'     => [
                     'layout' => 'side-menu',
                 ],
-                'title' => 'Inbox',
+                'title'      => 'Inbox',
             ],
-            'file-manager' => [
-                'icon' => 'hard-drive',
+            'file-manager'  => [
+                'icon'       => 'hard-drive',
                 'route_name' => 'file-manager',
-                'params' => [
+                'params'     => [
                     'layout' => 'side-menu',
                 ],
-                'title' => 'File Manager',
+                'title'      => 'File Manager',
             ],
             'point-of-sale' => [
-                'icon' => 'credit-card',
+                'icon'       => 'credit-card',
                 'route_name' => 'point-of-sale',
-                'params' => [
+                'params'     => [
                     'layout' => 'side-menu',
                 ],
-                'title' => 'Point of Sale',
+                'title'      => 'Point of Sale',
             ],
-            'chat' => [
-                'icon' => 'message-square',
+            'chat'          => [
+                'icon'       => 'message-square',
                 'route_name' => 'chat',
-                'params' => [
+                'params'     => [
                     'layout' => 'side-menu',
                 ],
-                'title' => 'Chat',
+                'title'      => 'Chat',
             ],
-            'post' => [
-                'icon' => 'file-text',
+            'post'          => [
+                'icon'       => 'file-text',
                 'route_name' => 'post',
-                'params' => [
+                'params'     => [
                     'layout' => 'side-menu',
                 ],
-                'title' => 'Post',
+                'title'      => 'Post',
             ],
-            'calendar' => [
-                'icon' => 'calendar',
+            'calendar'      => [
+                'icon'       => 'calendar',
                 'route_name' => 'calendar',
-                'params' => [
+                'params'     => [
                     'layout' => 'side-menu',
                 ],
-                'title' => 'Calendar',
+                'title'      => 'Calendar',
             ],
 
-            'crud' => [
-                'icon' => 'edit',
-                'title' => 'Crud',
+            'crud'          => [
+                'icon'     => 'edit',
+                'title'    => 'Crud',
                 'sub_menu' => [
                     'crud-data-list' => [
-                        'icon' => '',
+                        'icon'       => '',
                         'route_name' => 'crud-data-list',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Data List',
+                        'title'      => 'Data List',
                     ],
-                    'crud-form' => [
-                        'icon' => '',
+                    'crud-form'      => [
+                        'icon'       => '',
                         'route_name' => 'crud-form',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Form',
+                        'title'      => 'Form',
                     ],
                 ],
             ],
-            'users' => [
-                'icon' => 'users',
-                'title' => 'Users',
+            'users'         => [
+                'icon'     => 'users',
+                'title'    => 'Users',
                 'sub_menu' => [
                     'users-layout-1' => [
-                        'icon' => '',
+                        'icon'       => '',
                         'route_name' => 'users-layout-1',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Layout 1',
+                        'title'      => 'Layout 1',
                     ],
                     'users-layout-2' => [
-                        'icon' => '',
+                        'icon'       => '',
                         'route_name' => 'users-layout-2',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Layout 2',
+                        'title'      => 'Layout 2',
                     ],
                     'users-layout-3' => [
-                        'icon' => '',
+                        'icon'       => '',
                         'route_name' => 'users-layout-3',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Layout 3',
+                        'title'      => 'Layout 3',
                     ],
                 ],
             ],
-            'profile' => [
-                'icon' => 'trello',
-                'title' => 'Profile',
+            'profile'       => [
+                'icon'     => 'trello',
+                'title'    => 'Profile',
                 'sub_menu' => [
                     'profile-overview-1' => [
-                        'icon' => '',
+                        'icon'       => '',
                         'route_name' => 'profile-overview-1',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Overview 1',
+                        'title'      => 'Overview 1',
                     ],
                     'profile-overview-2' => [
-                        'icon' => '',
+                        'icon'       => '',
                         'route_name' => 'profile-overview-2',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Overview 2',
+                        'title'      => 'Overview 2',
                     ],
                     'profile-overview-3' => [
-                        'icon' => '',
+                        'icon'       => '',
                         'route_name' => 'profile-overview-3',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Overview 3',
+                        'title'      => 'Overview 3',
                     ],
                 ],
             ],
-            'pages' => [
-                'icon' => 'layout',
-                'title' => 'Pages',
+            'pages'         => [
+                'icon'     => 'layout',
+                'title'    => 'Pages',
                 'sub_menu' => [
-                    'wizards' => [
-                        'icon' => '',
-                        'title' => 'Wizards',
+                    'wizards'         => [
+                        'icon'     => '',
+                        'title'    => 'Wizards',
                         'sub_menu' => [
                             'wizard-layout-1' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'wizard-layout-1',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Layout 1',
+                                'title'      => 'Layout 1',
                             ],
                             'wizard-layout-2' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'wizard-layout-2',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Layout 2',
+                                'title'      => 'Layout 2',
                             ],
                             'wizard-layout-3' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'wizard-layout-3',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Layout 3',
+                                'title'      => 'Layout 3',
                             ],
                         ],
                     ],
-                    'blog' => [
-                        'icon' => '',
-                        'title' => 'Blog',
+                    'blog'            => [
+                        'icon'     => '',
+                        'title'    => 'Blog',
                         'sub_menu' => [
                             'blog-layout-1' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'blog-layout-1',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Layout 1',
+                                'title'      => 'Layout 1',
                             ],
                             'blog-layout-2' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'blog-layout-2',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Layout 2',
+                                'title'      => 'Layout 2',
                             ],
                             'blog-layout-3' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'blog-layout-3',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Layout 3',
+                                'title'      => 'Layout 3',
                             ],
                         ],
                     ],
-                    'pricing' => [
-                        'icon' => '',
-                        'title' => 'Pricing',
+                    'pricing'         => [
+                        'icon'     => '',
+                        'title'    => 'Pricing',
                         'sub_menu' => [
                             'pricing-layout-1' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'pricing-layout-1',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Layout 1',
+                                'title'      => 'Layout 1',
                             ],
                             'pricing-layout-2' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'pricing-layout-2',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Layout 2',
+                                'title'      => 'Layout 2',
                             ],
                         ],
                     ],
-                    'invoice' => [
-                        'icon' => '',
-                        'title' => 'Invoice',
+                    'invoice'         => [
+                        'icon'     => '',
+                        'title'    => 'Invoice',
                         'sub_menu' => [
                             'invoice-layout-1' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'invoice-layout-1',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Layout 1',
+                                'title'      => 'Layout 1',
                             ],
                             'invoice-layout-2' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'invoice-layout-2',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Layout 2',
+                                'title'      => 'Layout 2',
                             ],
                         ],
                     ],
-                    'faq' => [
-                        'icon' => '',
-                        'title' => 'FAQ',
+                    'faq'             => [
+                        'icon'     => '',
+                        'title'    => 'FAQ',
                         'sub_menu' => [
                             'faq-layout-1' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'faq-layout-1',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Layout 1',
+                                'title'      => 'Layout 1',
                             ],
                             'faq-layout-2' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'faq-layout-2',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Layout 2',
+                                'title'      => 'Layout 2',
                             ],
                             'faq-layout-3' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'faq-layout-3',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Layout 3',
+                                'title'      => 'Layout 3',
                             ],
                         ],
                     ],
-                    'login' => [
-                        'icon' => '',
+                    'login'           => [
+                        'icon'       => '',
                         'route_name' => 'login',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'login',
                         ],
-                        'title' => 'Login',
+                        'title'      => 'Login',
                     ],
-                    'register' => [
-                        'icon' => '',
+                    'register'        => [
+                        'icon'       => '',
                         'route_name' => 'register',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'login',
                         ],
-                        'title' => 'Register',
+                        'title'      => 'Register',
                     ],
-                    'error-page' => [
-                        'icon' => '',
+                    'error-page'      => [
+                        'icon'       => '',
                         'route_name' => 'error-page',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Error Page',
+                        'title'      => 'Error Page',
                     ],
-                    'update-profile' => [
-                        'icon' => '',
+                    'update-profile'  => [
+                        'icon'       => '',
                         'route_name' => 'update-profile',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Update profile',
+                        'title'      => 'Update profile',
                     ],
                     'change-password' => [
-                        'icon' => '',
+                        'icon'       => '',
                         'route_name' => 'change-password',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Change Password',
+                        'title'      => 'Change Password',
                     ],
                 ],
             ],
 
-            'components' => [
-                'icon' => 'inbox',
-                'title' => 'Components',
+            'components'    => [
+                'icon'     => 'inbox',
+                'title'    => 'Components',
                 'sub_menu' => [
-                    'grid' => [
-                        'icon' => '',
-                        'title' => 'Grid',
+                    'grid'         => [
+                        'icon'     => '',
+                        'title'    => 'Grid',
                         'sub_menu' => [
                             'regular-table' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'regular-table',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Regular Table',
+                                'title'      => 'Regular Table',
                             ],
-                            'tabulator' => [
-                                'icon' => '',
+                            'tabulator'     => [
+                                'icon'       => '',
                                 'route_name' => 'tabulator',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Tabulator',
+                                'title'      => 'Tabulator',
                             ],
                         ],
                     ],
-                    'overlay' => [
-                        'icon' => '',
-                        'title' => 'Overlay',
+                    'overlay'      => [
+                        'icon'     => '',
+                        'title'    => 'Overlay',
                         'sub_menu' => [
-                            'modal' => [
-                                'icon' => '',
+                            'modal'        => [
+                                'icon'       => '',
                                 'route_name' => 'modal',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Modal',
+                                'title'      => 'Modal',
                             ],
-                            'slide-over' => [
-                                'icon' => '',
+                            'slide-over'   => [
+                                'icon'       => '',
                                 'route_name' => 'slide-over',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Slide Over',
+                                'title'      => 'Slide Over',
                             ],
                             'notification' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'notification',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Notification',
+                                'title'      => 'Notification',
                             ],
                         ],
                     ],
-                    'accordion' => [
-                        'icon' => '',
+                    'accordion'    => [
+                        'icon'       => '',
                         'route_name' => 'accordion',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Accordion',
+                        'title'      => 'Accordion',
                     ],
-                    'button' => [
-                        'icon' => '',
+                    'button'       => [
+                        'icon'       => '',
                         'route_name' => 'button',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Button',
+                        'title'      => 'Button',
                     ],
-                    'alert' => [
-                        'icon' => '',
+                    'alert'        => [
+                        'icon'       => '',
                         'route_name' => 'alert',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Alert',
+                        'title'      => 'Alert',
                     ],
                     'progress-bar' => [
-                        'icon' => '',
+                        'icon'       => '',
                         'route_name' => 'progress-bar',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Progress Bar',
+                        'title'      => 'Progress Bar',
                     ],
-                    'tooltip' => [
-                        'icon' => '',
+                    'tooltip'      => [
+                        'icon'       => '',
                         'route_name' => 'tooltip',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Tooltip',
+                        'title'      => 'Tooltip',
                     ],
-                    'dropdown' => [
-                        'icon' => '',
+                    'dropdown'     => [
+                        'icon'       => '',
                         'route_name' => 'dropdown',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Dropdown',
+                        'title'      => 'Dropdown',
                     ],
-                    'typography' => [
-                        'icon' => '',
+                    'typography'   => [
+                        'icon'       => '',
                         'route_name' => 'typography',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Typography',
+                        'title'      => 'Typography',
                     ],
-                    'icon' => [
-                        'icon' => '',
+                    'icon'         => [
+                        'icon'       => '',
                         'route_name' => 'icon',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Icon',
+                        'title'      => 'Icon',
                     ],
                     'loading-icon' => [
-                        'icon' => '',
+                        'icon'       => '',
                         'route_name' => 'loading-icon',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Loading Icon',
+                        'title'      => 'Loading Icon',
                     ],
                 ],
             ],
 
-            'forms' => [
-                'icon' => 'sidebar',
-                'title' => 'Forms',
+            'forms'         => [
+                'icon'     => 'sidebar',
+                'title'    => 'Forms',
                 'sub_menu' => [
-                    'regular-form' => [
-                        'icon' => '',
+                    'regular-form'   => [
+                        'icon'       => '',
                         'route_name' => 'regular-form',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Regular Form',
+                        'title'      => 'Regular Form',
                     ],
-                    'datepicker' => [
-                        'icon' => '',
+                    'datepicker'     => [
+                        'icon'       => '',
                         'route_name' => 'datepicker',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Datepicker',
+                        'title'      => 'Datepicker',
                     ],
-                    'tom-select' => [
-                        'icon' => '',
+                    'tom-select'     => [
+                        'icon'       => '',
                         'route_name' => 'tom-select',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Tom Select',
+                        'title'      => 'Tom Select',
                     ],
-                    'file-upload' => [
-                        'icon' => '',
+                    'file-upload'    => [
+                        'icon'       => '',
                         'route_name' => 'file-upload',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'File Upload',
+                        'title'      => 'File Upload',
                     ],
                     'wysiwyg-editor' => [
-                        'icon' => '',
-                        'title' => 'Wysiwyg Editor',
+                        'icon'     => '',
+                        'title'    => 'Wysiwyg Editor',
                         'sub_menu' => [
-                            'wysiwyg-editor-classic' => [
-                                'icon' => '',
+                            'wysiwyg-editor-classic'       => [
+                                'icon'       => '',
                                 'route_name' => 'wysiwyg-editor-classic',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Classic',
+                                'title'      => 'Classic',
                             ],
-                            'wysiwyg-editor-inline' => [
-                                'icon' => '',
+                            'wysiwyg-editor-inline'        => [
+                                'icon'       => '',
                                 'route_name' => 'wysiwyg-editor-inline',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Inline',
+                                'title'      => 'Inline',
                             ],
-                            'wysiwyg-editor-balloon' => [
-                                'icon' => '',
+                            'wysiwyg-editor-balloon'       => [
+                                'icon'       => '',
                                 'route_name' => 'wysiwyg-editor-balloon',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Balloon',
+                                'title'      => 'Balloon',
                             ],
                             'wysiwyg-editor-balloon-block' => [
-                                'icon' => '',
+                                'icon'       => '',
                                 'route_name' => 'wysiwyg-editor-balloon-block',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Balloon Block',
+                                'title'      => 'Balloon Block',
                             ],
-                            'wysiwyg-editor-document' => [
-                                'icon' => '',
+                            'wysiwyg-editor-document'      => [
+                                'icon'       => '',
                                 'route_name' => 'wysiwyg-editor-document',
-                                'params' => [
+                                'params'     => [
                                     'layout' => 'side-menu',
                                 ],
-                                'title' => 'Document',
+                                'title'      => 'Document',
                             ],
                         ],
                     ],
-                    'validation' => [
-                        'icon' => '',
+                    'validation'     => [
+                        'icon'       => '',
                         'route_name' => 'validation',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Validation',
+                        'title'      => 'Validation',
                     ],
                 ],
             ],
 
-            'widgets' => [
-                'icon' => 'hard-drive',
-                'title' => 'Widgets',
+            'widgets'       => [
+                'icon'     => 'hard-drive',
+                'title'    => 'Widgets',
                 'sub_menu' => [
-                    'chart' => [
-                        'icon' => '',
+                    'chart'      => [
+                        'icon'       => '',
                         'route_name' => 'chart',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Chart',
+                        'title'      => 'Chart',
                     ],
-                    'slider' => [
-                        'icon' => '',
+                    'slider'     => [
+                        'icon'       => '',
                         'route_name' => 'slider',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Slider',
+                        'title'      => 'Slider',
                     ],
                     'image-zoom' => [
-                        'icon' => '',
+                        'icon'       => '',
                         'route_name' => 'image-zoom',
-                        'params' => [
+                        'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title' => 'Image Zoom',
+                        'title'      => 'Image Zoom',
                     ],
                 ],
             ],
-
 
         ];
     }
