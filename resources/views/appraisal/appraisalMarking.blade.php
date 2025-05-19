@@ -8,7 +8,7 @@
     </div>
     <div class="box p-5">
         <div class="row">
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <div class="card shadow-sm">
                     <div class="card-body text-center">
                         <div class="d-flex aligh-center justify-content-center  mb-3">
@@ -25,22 +25,8 @@
                 </div>
             </div>
 
-            <div class="col-md-8">
-                <div class="card shadow-sm">
-                    <div class="card-header">
-                        <span class="style22">** Core Competencces-40% and Target Set-60% </span>
-                        <br>
-                        <b>Part-1: Full Marks-100 [40%].</b>
-                        <span class="style19"> In This Section Appraiser will Click on Number Block to Set Specific Score
-                            for Appraisee. <br>
-                            <strong>Legend</strong>: Here <strong>0</strong> is Default Mark, Starting point<strong>
-                                1</strong> is Poor and Mid Point score is Good &amp; Top Point is Excellent. </span>
-                    </div>
+            <div class="col-md-9">
 
-                    <div class="card-body">
-
-                    </div>
-                </div>
             </div>
         </div>
     </div>
