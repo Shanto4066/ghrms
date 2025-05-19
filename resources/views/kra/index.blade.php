@@ -320,6 +320,10 @@
 
             },
             ajax: "{{ route('kra.get-kra-data') }}",
+            columnDefs: [{
+                "defaultContent": "-",
+                "targets": "_all",
+            }],
             columns: [{
                     title: 'SL#',
                     data: 'DT_RowIndex',

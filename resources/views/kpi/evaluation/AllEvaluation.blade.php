@@ -91,7 +91,6 @@
                         <div class="row">
                             <!-- Employee Info Card -->
                             <div class="col-md-4">
-
                                 <div class="card shadow-sm">
                                     <div class="card-body text-center">
                                         <div class="d-flex aligh-center justify-content-center  mb-3">
@@ -108,7 +107,20 @@
                                     </div>
                                 </div>
 
+                                <div class="card shadow-sm mt-2 full_evaluation_data">
+                                    <table class="table table-sm  table-responsive small">
+                                        <thead>
+                                            <tr>
+                                                <th style="font-size: 10px;">Frequency Value</th>
+                                                <th style="font-size: 10px;">Achieve</th>
+                                                <th style="font-size: 10px;">LM </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="kpi_table_body">
 
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
 
                             <!-- KPI Details Card -->
@@ -278,10 +290,10 @@
             serverSide: false,
             ordering: false,
             paging: true,
-            pageLength: 5,
+            pageLength: 25,
             lengthMenu: [
-                [5, 10, 50, 100, -1],
-                [5, 10, 50, 100, "All"]
+                [5, 10, 25, 50, 100, -1],
+                [5, 10, 25, 50, 100, "All"]
             ],
             bDestroy: true,
             language: {
@@ -371,15 +383,14 @@
 
         // Edit KPI Function
         function lm_input_index(row) {
-            // console.log(row);
-            $('#kpi_assign_id').val(row.kpi_assign_id);
+
+            $('#kpi_assign_id').val(row.id);
             $('#kpi_name').html(row.kpi.name);
             $('#kra_name').html(row.kpi.kra.kra_name);
             $('#kpi_weight').html(row.weight);
             $('.kpi_frequency').html(row.frequency);
             $('#kpi_target').html(row.target);
             $('#kpi_measere_by').html(row.measure_by);
-            console.log(row.emp.image_path);
 
             $('#emp_image').attr('src', row.emp.image_path);
             $('#emp_name').html(row.emp.full_name);
@@ -402,6 +413,32 @@
 
             // Show the modal
             $('#kpi_details').modal('show');
+            // console.log(row);
+
+            $.ajax({
+
+                url: "{{ route('ownKpi.myKpiPerformance', [':id']) }}".replace(':id', row.kpi_assign_id),
+                type: 'GET',
+
+                success: function(response) {
+                    $('.full_evaluation_data').css('display', '');
+
+                    $('#kpi_table_body').empty();
+                    if (response.length > 0) {
+                        $.each(response, function(index, value) {
+                            var lm_assessment = value.lm_assessment;
+                            if (lm_assessment == 0.00) {
+                                lm_assessment = '-';
+                            }
+                            $('#kpi_table_body').append(
+                                `<tr><td style="font-size:10px;">${value.frequency_value}</td> <td style="font-size:10px;">${value.own_assessment}</td> <td style="font-size:10px;">${lm_assessment}</td> </tr>`
+                            );
+                        });
+                    } else {
+                        $('.full_evaluation_data').css('display', 'none');
+                    }
+                }
+            });
         }
 
         // Clear form when modal is closed
@@ -429,7 +466,7 @@
 
 
         function submitAssessment(type) {
-            console.log(type);
+
             // if type is agree then agree button disabled
             if (type == 'agree') {
                 var formData = $('#kpi-details-form').serialize();
@@ -445,6 +482,9 @@
 
                         if (response.success) {
                             message(response.message, '#29912b', 'white', 'Success', 'Success');
+                            // reset form
+                            $('#kpi-details-form')[0].reset();
+                            $('#kpi_assign_id').val('0');
 
                             aTable.ajax.reload();
                             $('#kpi_details').modal('hide');

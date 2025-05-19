@@ -85,238 +85,163 @@
         aTable = $('#EntryTable').DataTable({
             processing: false,
             serverSide: false,
-            autoWidth: false,
-            stateSave: true,
-            responsive: true,
             ordering: false,
-            destroy: true,
-
-            pagingType: "full_numbers",
+            paging: true,
+            pageLength: 5,
+            lengthMenu: [
+                [5, 10, 50, 100, -1],
+                [5, 10, 50, 100, "All"]
+            ],
+            bDestroy: true,
             language: {
                 search: '',
-                searchPlaceholder: "Anything..",
-                zeroRecords: 'No Employee found'
+                searchPlaceholder: "Search by anything",
+                zeroRecords: 'No records found',
+                emptyTable: 'No data available in table',
             },
-
-
-            ajax: {
-                beforeSend: function() {
-                    $('#llogo').addClass('spinner');
-                },
-                error: function() {
-                    $("#llogo").removeClass("spinner");
-                },
-                complete: function() {
-                    $('#llogo').removeClass('spinner');
-                },
-                type: 'GET',
-                url: "{{ route('kpiAssign.get-team-kpi-data') }}"
-            },
+            ajax: "{{ route('appraisal.get-apprisal-data') }}",
             columnDefs: [{
                 "defaultContent": "-",
                 "targets": "_all",
-            }, {
-                "visible": false,
-                "targets": 0
-            }, ],
-            columns: [{
-                    className: 'never',
-                    visible: false,
-                    data: 'company',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'full_name',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'depart_name',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'desig_name',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'emp_type',
-                }, {
-                    className: 'never',
-                    visible: false,
-                    data: 'estatuski',
-                }, {
-                    className: 'never',
-                    title: 'ID',
-                    width: '2%',
-                    data: 'id',
-                },
+            }],
+            columns: [
                 {
+                    title: '<i class="fas fa-hashtag me-2"></i>SL#',
                     data: 'DT_RowIndex',
-                    title: 'SL'
+                    name: 'DT_RowIndex',
+                    width: '5%'
                 },
-
                 {
-                    width: '100%',
-                    title: 'Employee Details',
+                    title: '<i class="fas fa-users me-2 text-primary"></i>Employee',
                     render: function(data, type, row) {
-
-                        var full_name = row.full_name || 'Empty';
-                        var emp_code = row.emp_code || 'Empty';
-                        var man = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
-                        var wman = "'" + "{{ asset('resources/images/appimages/female.svg') }}" + "'";
-                        var image_path = '';
-                        if (row.image_path != null) {
-                            image_path = '{{ asset('') }}' + 'public/' + row.image_path;
+                        return '<div class="d-flex flex-column">' +
+                            '<span class="fw-bold"><i class="fas fa-user me-2 text-primary"></i>' + (row.full_name || '') + '</span>' +
+                            '<small class="text-muted"><i class="fas fa-id-badge me-2 text-info"></i>' + (row.desig_name || '') + '</small>' +
+                            '<small class="text-muted"><i class="fas fa-sitemap me-2 text-success"></i>' + (row.depart_name || '') + '</small>' +
+                            '</div>';
+                    },
+                    width: '20%'
+                },
+                {
+                    title: '<i class="fas fa-weight-hanging me-2 text-primary"></i>Total Weight/Total KPI',
+                    render: function(data, type, row) {
+                        const weight = parseFloat(row.total_weight) || 0;
+                        const badgeColor = weight === 100 ? 'success' : 'warning';
+                        const totalKpi = row.total_kpi || 0;
+                        return `
+                            <div class="d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-center mb-1" style="min-width:120px;">
+                                    <span>
+                                        <i class="fas fa-weight-hanging text-${badgeColor}" style="font-size:1.2em;"></i>
+                                        <span class="ms-1" style="font-size:1.1em;">Total Weight</span>
+                                    </span>
+                                    <span class="clickable-value clickable-weight"
+                                          data-emp-id="${row.emp_id}"
+                                          data-type="weight">
+                                        <span class="value-badge">${weight}</span>
+                                        <i class="fas fa-external-link-alt ms-1 text-primary"></i>
+                                    </span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center" style="min-width:120px;">
+                                    <span>
+                                        <i class="fas fa-list-ol text-info" style="font-size:1.1em;"></i>
+                                        <span class="ms-1" style="font-size:1.05em;">Total KPI</span>
+                                    </span>
+                                    <span class="clickable-value clickable-kpi"
+                                          data-emp-id="${row.emp_id}"
+                                          data-type="kpi">
+                                        <span class="value-badge">${totalKpi}</span>
+                                        <i class="fas fa-external-link-alt ms-1 text-primary"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        `;
+                    },
+                    width: '15%'
+                },
+                {
+                    title: '<i class="fas fa-chart-line me-2 text-primary"></i>Progress',
+                    render: function(data, type, row) {
+                        function progressBar(val, color, label) {
+                            val = parseInt(val);
+                            return `
+                                <div style="margin-bottom: 8px;">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <small class="text-muted">${label}</small>
+                                        <small class="text-muted">${val}%</small>
+                                    </div>
+                                    <div class="progress progress-bg-${color}" style="height: 12px;">
+                                        <div class="progress-bar bg-${color} progress-bar-striped progress-bar-animated"
+                                            role="progressbar"
+                                            style="width: 0%; transition: width 1.5s ease-in-out;"
+                                            data-width="${val > 100 ? 100 : val}"
+                                            aria-valuenow="${val}"
+                                            aria-valuemin="0"
+                                            aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            `;
                         }
 
-                        var html = '';
-                        html+= '<div class="row"> <div class="col-2">';
-                        if (row.gender == 'Male') {
-
-                            html +=
-                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img alt="userImage" class="rounded-circle" data-action="zoom" src="' +
-                                image_path + '" onerror="this.src=' +
-                                man + '" >';
-
-                        } else if (row.gender == 'Female') {
-
-
-                            html +=
-                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img data-action="zoom" class="rounded-circle" src="' + image_path +
-                                '" onerror="this.src=' + wman + '" >';
-
+                        return `
+                            ${progressBar(row.target_achive_percent,
+                                row.target_achive_percent >= 80 ? 'success' :
+                                (row.target_achive_percent >= 60 ? 'warning' : 'danger'),
+                                'Target Achievement')}
+                            ${progressBar(row.weight_achive_percent,
+                                row.weight_achive_percent >= 80 ? 'success' :
+                                (row.weight_achive_percent >= 60 ? 'warning' : 'danger'),
+                                'Weight Achievement')}
+                        `;
+                    },
+                    width: '20%'
+                },
+                {
+                    title: '<i class="fas fa-traffic-light me-2 text-primary"></i>Status',
+                    className: 'text-center',
+                    render: function(data, type, row) {
+                        const own = parseInt(row.own_assessment) || 0;
+                        const target = parseInt(row.total_target) || 0;
+                        let status = '';
+                        let badgeClass = '';
+                        let dotClass = '';
+                        if (target === 0) {
+                            status = 'N/A';
+                            badgeClass = 'kpi-status-badge kpi-status-na';
+                            dotClass = 'kpi-status-dot na';
                         } else {
-
-
-                            html +=
-                                '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img data-action="zoom" class="rounded-circle" src="' + man + '">';
-
+                            const percent = row.target_achive_percent;
+                            if (percent >= 80) {
+                                status = 'On Track';
+                                badgeClass = 'kpi-status-badge kpi-status-ontrack';
+                                dotClass = 'kpi-status-dot ontrack';
+                            } else if (percent >= 60) {
+                                status = 'Behind';
+                                badgeClass = 'kpi-status-badge kpi-status-behind';
+                                dotClass = 'kpi-status-dot behind';
+                            } else {
+                                status = 'Risk';
+                                badgeClass = 'kpi-status-badge kpi-status-risk';
+                                dotClass = 'kpi-status-dot risk';
+                            }
                         }
-
-                        html += '</div>';
-                        html += '</div>';
-                        html += '<div class="col-10">';
-
-                        html += '<div class="d-block" style="padding-left: 10px;">';
-                        html += '<div class="titles" >' + full_name + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + emp_code + '</div>';
-
-                        html += '</div>';
-
-                        html += '</div>';
-
-
-
-                        return html;
-                    }
+                        return `<span class="${badgeClass} d-inline-flex align-items-center justify-content-center">
+                            <span class="${dotClass}" style="margin-right:8px;"></span>
+                            ${status}
+                        </span>`;
+                    },
+                    width: '15%'
                 },
                 {
-                    width: '10',
-                    title: 'Designation & Department',
+                    title: '<i class="fas fa-tools me-2 text-primary"></i>Actions',
                     render: function(data, type, row) {
-
-                        var desig_name = row.desig_name || 'Empty';
-                        var depart_name = row.depart_name || 'Empty';
-                        // var company = row.company || 'Empty';
-                        var doj = row.doj || 'Empty';
-                        var job_age = row.job_age || 'Empty';
-
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + desig_name + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + depart_name +
-                        '</div>';
-                        html += '<div class="titles" >' + doj + ' | ' + job_age + '</div>';
-                        html += '</div>';
-
-                        return html;
-                    }
-                },
-                {
-                    title: 'Total KPI & Period',
-                    render: function(data, type, row) {
-
-
-                        var kpi_count = 20;
-                        var period = '01 Jan 2023 - 31 Dec 2023';
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + kpi_count + '</div>';
-                        html += '<div class="titles_blue" style="font-size:13px;">' + period + '</div>';
-                        return html;
-
-                    }
-                },
-                {
-                    title: 'Line Manager',
-                    render: function(data, type, row) {
-
-
-                        var Line_manager = row.lm_name || 'Empty';
-
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + Line_manager + '</div>';
-                        return html;
-
-                    }
-                },
-                {
-                    title: 'KPI Ratio',
-                    render: function(data, type, row) {
-
-
-                        var progress =
-                            '<div class="progress h-3"><div class="progress-bar-success w-2/3" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"> 70%</div> </div>';
-
-                        var failure =
-                            '<div class="progress h-3 mt-2"><div class="progress-bar-failure w-3/2" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"> 30%</div> </div>';
-                        var html = '';
-
-                        html += '<div class="d-block">';
-                        html += '<div class="titles" >' + progress + '</div>';
-                        html += '<div class="titles" >' + failure + '</div>';
-                        return html;
-
-                    }
-                },
-                {
-                    title: 'Status',
-                    render: function(data, type, row) {
-
-                        var status = 'On Track';
-
-                        var html = '';
-                        html += '<div class="d-block">';
-                        html += '<div class="titles">' + status + '</div>';
-
-                        html += '</div>';
-                        return html;
-                    }
-                },
-                {
-                    width: '20%',
-                    title: 'Actions',
-                    render: function(data, type, row) {
-                        var idd = "'" + row.id + "'";
-                        var html = '';
-                        html += '<div class="d-flex justify-content-center align-items-center">';
-                        // html +=
-                        //     '<div><button class="btn btn-sm btn-primary hvr-grow m-1" onclick="CallEdit(' +
-                        //     idd + ',1)" ><i class="fa fa-campground"></i></button></div>';
-                        html +=
-                            '<div><button class="btn btn-sm btn-warning hvr-grow m-1" onclick="CallEdit(' +
-                            idd + ',2)" ><i class="fa fa-trophy text-white"></i></button></div>';
-                        html +=
-                            '<div><a href="#" class="btn btn-sm btn-info hvr-grow m-1" ><i class="fa fa-flag text-white"></i></a></div>';
-                        html += '</div>';
-
-                        return html;
-
-                    }
-                },
+                        return '<div class="d-flex gap-2">' +
+                            '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' + row.emp_id + ')">' +
+                            '<i class="fas fa-eye me-1"></i>View Details</button>' +
+                            '</div>';
+                    },
+                    width: '13%'
+                }
             ]
         });
 
@@ -469,6 +394,14 @@
         // Get Row ID for Edit
         function aChange(rowID) {
             ListRowID = rowID;
+        }
+
+        function viewDetails(emp_id) {
+            console.log(emp_id);
+
+            let url = "{{ route('appraisal.get-apprisal-data-by-empid', ':emp_id') }}";
+            url = url.replace(':emp_id', emp_id);
+            document.location.href = url;
         }
 
         //Delete Row Data
