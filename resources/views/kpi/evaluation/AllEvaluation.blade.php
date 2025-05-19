@@ -91,7 +91,6 @@
                         <div class="row">
                             <!-- Employee Info Card -->
                             <div class="col-md-4">
-
                                 <div class="card shadow-sm">
                                     <div class="card-body text-center">
                                         <div class="d-flex aligh-center justify-content-center  mb-3">
@@ -108,7 +107,20 @@
                                     </div>
                                 </div>
 
+                                <div class="card shadow-sm mt-2 full_evaluation_data">
+                                    <table class="table table-sm  table-responsive small">
+                                        <thead>
+                                            <tr>
+                                                <th style="font-size: 10px;">Frequency Value</th>
+                                                <th style="font-size: 10px;">Achieve</th>
+                                                <th style="font-size: 10px;">LM </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="kpi_table_body">
 
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
 
                             <!-- KPI Details Card -->
@@ -401,6 +413,32 @@
 
             // Show the modal
             $('#kpi_details').modal('show');
+            // console.log(row);
+
+            $.ajax({
+
+                url: "{{ route('ownKpi.myKpiPerformance', [':id']) }}".replace(':id', row.kpi_assign_id),
+                type: 'GET',
+
+                success: function(response) {
+                    $('.full_evaluation_data').css('display', '');
+
+                    $('#kpi_table_body').empty();
+                    if (response.length > 0) {
+                        $.each(response, function(index, value) {
+                            var lm_assessment = value.lm_assessment;
+                            if (lm_assessment == 0.00) {
+                                lm_assessment = '-';
+                            }
+                            $('#kpi_table_body').append(
+                                `<tr><td style="font-size:10px;">${value.frequency_value}</td> <td style="font-size:10px;">${value.own_assessment}</td> <td style="font-size:10px;">${lm_assessment}</td> </tr>`
+                            );
+                        });
+                    } else {
+                        $('.full_evaluation_data').css('display', 'none');
+                    }
+                }
+            });
         }
 
         // Clear form when modal is closed
