@@ -486,23 +486,27 @@
                                 <table class="table table-bordered table-sm mt-2">
                                     <thead>
                                         <tr>
-                                            <th class="text-center">#</th>
-                                            <th class="text-center">Key Result Areas [KRA]</th>
-                                            <th class="text-center">Weight</th>
-                                            <th class="text-center">Measurement</th>
+                                            <th class="text-center">Total Achived Weight</th>
+                                            <th class="text-center">60% of Achived Weight</th>
+                                            <th class="text-center">40% of Core Competencies</th>
+                                            <td>Total</td>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {{-- @foreach ($kpi_assign as $key => $kpi) --}}
-                                            <tr>
-                                                <td class="p-0 text-center">{{ $key + 1 }}</td>
-                                                <td class="p-0">{{ $kpi->kpi_name }}</td>
-                                                <td class="p-0 text-center">{{ $kpi->weight }}</td>
-                                                <td class="p-0">
-                                                    {{ $kpi->measurement }}
-                                                </td>
-                                            </tr>
-                                        {{-- @endforeach --}}
+                                        <tr>
+                                            <td class="text-center">
+                                                <b>{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</b>
+                                            </td>
+                                            <td class="text-center fw">
+                                                <span class="fourty_percent_of_achived_weight">{{ (array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) * 60) / 100 }}</span>
+                                            </td>
+                                            <td class="text-center fw-bold">
+                                                <span class="core_score_of_core_competencies"></span>
+                                            </td>
+                                            <td>
+                                                <b><span class="total_perforance"></span> </b>
+                                            </td>
+                                        </tr>
                                     </tbody>
 
                                 </table>
@@ -615,7 +619,13 @@
 
             // Calculate core score (40% of total)
             const coreScore = ((sectionAScore + sectionBScore + sectionCScore + sectionDScore) / 100) * 40;
-            $('.total_score_of_core_competencies').text(totalScores);
+            $('.total_score_of_core_competencies').text(totalScores.toFixed(2));
+            $('.core_score_of_core_competencies').text(coreScore.toFixed(2));
+            var fourty_percent_of_achived_weight = $('.fourty_percent_of_achived_weight').html();
+            var total_perforance = parseFloat(fourty_percent_of_achived_weight) + parseFloat(coreScore);
+
+            $('.total_perforance').text(total_perforance.toFixed(2));
+
             return {
                 coreScore: coreScore.toFixed(2),
                 sectionAScore,
