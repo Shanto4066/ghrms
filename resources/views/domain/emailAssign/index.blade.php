@@ -381,6 +381,7 @@
 
             var email = $("#email").val();
             var email_assigned_by = $("#email_assigned_by").val();
+            var display_name = $("#display_name").val();
 
             var employee_id = $("#employee_id").val();
             if (email == '') {
@@ -391,6 +392,11 @@
             if (email_assigned_by == '') {
                 message('Assined By Field is Empty!', '#FF0000', 'white', 'error', 'Error');
                 document.getElementById("email").focus();
+                return false;
+            }
+            if (display_name == '') {
+                message('Display Name Field is Empty!', '#FF0000', 'white', 'error', 'Error');
+                document.getElementById("display_name").focus();
                 return false;
             }
 
