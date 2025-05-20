@@ -65,7 +65,9 @@
                                 <tr>
                                     <td colspan="2">Total</td>
                                     <td><b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b></td>
-                                    <td><b><span class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b></td>
+                                    <td><b><span
+                                                class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
+                                    </td>
                                     <td>{{ array_sum(array_column($kpi_assign->toArray(), 'target')) }}</td>
                                     <td>{{ array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) }}</td>
                                 </tr>
@@ -498,7 +500,8 @@
                                                 <b>{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</b>
                                             </td>
                                             <td class="text-center fw">
-                                                <span class="fourty_percent_of_achived_weight">{{ (array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) * 60) / 100 }}</span>
+                                                <span
+                                                    class="fourty_percent_of_achived_weight">{{ (array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) * 60) / 100 }}</span>
                                             </td>
                                             <td class="text-center fw-bold">
                                                 <span class="core_score_of_core_competencies"></span>
@@ -511,7 +514,39 @@
 
                                 </table>
                             </div>
+                            <div class="mb-2 mt-3">
+                                <div class="row mt-2">
+
+                                    <div class="col-md-4 form-check d-flex align-items-center justify-content-center">
+                                        <input class="form-check-input" type="checkbox" id="incrementCheckbox"
+                                            name="increment" value="1">
+                                        <label class="form-check-label" for="incrementCheckbox">
+                                            Increment
+                                        </label>
+                                    </div>
+
+                                    <div class="col-md-4 " id="present_salary_div">
+                                        <label class="form-check-label" for="incrementCheckbox">
+                                            Present Salary
+                                        </label>
+
+                                        <input class="form-control " type="text" id="present_salary" name=""
+                                            value="{{ $kpi_assign[0]->gross_salary }}" disabled>
+                                    </div>
+
+                                    <div class="col-md-4 d-none" id="recommended_amount_div">
+                                        <label class="form-check-label" for="incrementCheckbox">
+                                            Recommended Increse Amount
+                                        </label>
+
+                                        <input class="form-control " type="text" id="recommended_amount"
+                                            name="lm_salary_increment" value="">
+                                    </div>
+                                </div>
+
+                            </div>
                             <div class="mb-3 mt-4">
+
                                 <label class="form-label">Remarks</label>
                                 <textarea class="form-control" name="remarks" rows="3" placeholder="Enter your remarks here..."></textarea>
                             </div>
@@ -560,6 +595,16 @@
 @endsection
 @section('script')
     <script>
+
+        $('#incrementCheckbox').change(function() {
+            if ($(this).is(':checked')) {
+                // $('#present_salary_div').removeClass('d-none');
+                $('#recommended_amount_div').removeClass('d-none');
+            } else {
+                // $('#present_salary_div').addClass('d-none');
+                $('#recommended_amount_div').addClass('d-none');
+            }
+        });
         // Handle paste
         $('.score-input').on('paste', function(e) {
             e.preventDefault();
@@ -697,8 +742,11 @@
                 score_d5: $('input[name="score_d5"]').val(),
                 remarks: $('textarea[name="remarks"]').val(),
                 core_score: scores.coreScore,
-                kpi_score: 0, // This should be populated from KPI evaluation
-                total_score: scores.coreScore // Initially same as core score, will be updated with KPI
+                lm_salary_increment:$('#recommended_amount').val(),
+                kpi_score: $('.fourty_percent_of_achived_weight')
+                    .text(), // This should be populated from KPI evaluation
+                total_score: $('.total_perforance')
+                    .text(), // Initially same as core score, will be updated with KPI
             };
 
             // Show loading state

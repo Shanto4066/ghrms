@@ -38,11 +38,13 @@ return new class extends Migration
             $table->text('remarks')->nullable();
             $table->text('lm_recommendation')->nullable();
             $table->text('hobu_recommendation')->nullable();
-            $table->decimal('lm_salary_increment', 5, 2)->nullable();
-            $table->decimal('hobu_salary_increment', 5, 2)->nullable();
+            $table->decimal('lm_salary_increment', 9, 2)->nullable();
+            $table->decimal('hobu_salary_increment', 9, 2)->nullable();
             $table->decimal('core_score', 5, 2)->default(0);
             $table->decimal('kpi_score', 5, 2)->default(0);
             $table->decimal('total_score', 5, 2)->default(0);
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
         });
     }
 

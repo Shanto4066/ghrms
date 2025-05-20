@@ -19,6 +19,8 @@ class EmpAppraisalScore extends Model
         'score_d1', 'score_d2', 'score_d3', 'score_d4', 'score_d5',
         'remarks', 'lm_recommendation', 'hobu_recommendation',
         'lm_salary_increment', 'hobu_salary_increment',
-        'core_score', 'kpi_score', 'total_score'
+        'core_score', 'kpi_score', 'total_score',
+        'created_by', 'updated_by'
+
     ];
 }

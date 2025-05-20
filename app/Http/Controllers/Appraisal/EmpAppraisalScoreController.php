@@ -10,7 +10,7 @@ class EmpAppraisalScoreController extends Controller
 {
     public function save(Request $request)
     {
-        dd($request->all());
+        // dd($request->all());
         $validated = $request->validate([
             'emp_mid' => 'required|integer',
             'year' => 'required|string|max:10',
@@ -34,11 +34,11 @@ class EmpAppraisalScoreController extends Controller
             'remarks' => 'nullable|string',
             'lm_recommendation' => 'nullable|string',
             'hobu_recommendation' => 'nullable|string',
-            'lm_salary_increment' => 'nullable|numeric|min:0|max:100',
-            'hobu_salary_increment' => 'nullable|numeric|min:0|max:100',
-            'core_score' => 'nullable|numeric|min:0|max:100',
-            'kpi_score' => 'nullable|numeric|min:0|max:100',
-            'total_score' => 'nullable|numeric|min:0|max:100',
+            'lm_salary_increment' => 'nullable|integer',
+            'hobu_salary_increment' => 'nullable',
+            'core_score' => 'nullable',
+            'kpi_score' => 'nullable',
+            'total_score' => 'nullable',
         ]);
 
         $score = EmpAppraisalScore::updateOrCreate(
