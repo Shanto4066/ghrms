@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models\appraisal;
+
+use App\Traits\CreatedUpdatedBy;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+class EmpAppraisalScore extends Model
+{
+    use HasFactory;
+    use CreatedUpdatedBy;
+
+    protected $fillable = [
+        'emp_mid', 'year',
+        'score_a1', 'score_a2', 'score_a3', 'score_a4', 'score_a5',
+        'score_b1', 'score_b2', 'score_b3',
+        'score_c1', 'score_c2', 'score_c3', 'score_c4',
+        'score_d1', 'score_d2', 'score_d3', 'score_d4', 'score_d5',
+        'remarks', 'lm_recommendation', 'hobu_recommendation',
+        'lm_salary_increment', 'hobu_salary_increment',
+        'core_score', 'kpi_score', 'total_score'
+    ];
+}

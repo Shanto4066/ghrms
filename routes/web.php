@@ -53,6 +53,7 @@ use App\Http\Controllers\Attendance\TeamAttendanceController;
 use App\Http\Controllers\Attendance\AttendanceDashboardController;
 use App\Http\Controllers\Attendance\LateAttendanceApplicationController;
 use App\Http\Controllers\Attendance\LateAttendanceApplicationApproveController;
+use App\Http\Controllers\Appraisal\EmpAppraisalScoreController;
 
 
 /*
@@ -453,6 +454,10 @@ Route::group(['middleware' => ['auth','web']], function () {
 
     // New route for bulk LM assessment saving
     Route::post('/kpi/lm-assessment/bulk', [KpiEvaluationController::class, 'saveBulkLmAssessment'])->name('kpi.lmAssessment.bulk');
+
+    // Appraisal Score
+    Route::post('/appraisal-score/save', [EmpAppraisalScoreController::class, 'save'])->name('appraisal.score.save');
+    Route::get('/appraisal-score/get', [EmpAppraisalScoreController::class, 'get'])->name('appraisal.score.get');
 
 });
 Route::middleware('auth')->group(function () {
