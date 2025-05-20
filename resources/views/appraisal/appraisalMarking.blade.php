@@ -12,6 +12,7 @@
                 <div class="card shadow-sm">
                     <div class="card-body text-center">
                         <div class="d-flex aligh-center justify-content-center  mb-3">
+
                             <img id="emp_image" src="{{ asset($kpi_assign->image_path ?? 'default-avatar.png') }}"
                                 alt="Employee" class="rounded-circle"
                                 style="width: 100px; height: 100px; object-fit: cover;">
@@ -30,8 +31,11 @@
                     <div class="card-body">
                         <h4 class="card-title mb-4">Core Competency Appraisal</h4>
                         <div class="alert alert-secondary mb-4">
-                            <strong>Appraiser will invite Appraisee to Read and Provide Comments on the End of Year Appraisal Performance on Core Competencies (40%) and Target Set (60%).</strong><br>
-                            <span class="fw-bold">Legend:</span> Use the +, - buttons or dropdown to select the score for each competency. Maximum score is shown for each item.
+
+                            <strong>Appraiser will invite Appraisee to Read and Provide Comments on the End of Year
+                                Appraisal Performance on Core Competencies (40%) and Target Set (60%).</strong><br>
+                            <span class="fw-bold">Legend:</span> Use the +, - buttons or dropdown to select the score for
+                            each competency. Maximum score is shown for each item.
                         </div>
                         <form>
                             <table class="table table-bordered align-middle">
@@ -45,281 +49,383 @@
                                 </thead>
                                 <tbody>
                                     <!-- Section A -->
-                                    <tr class="table-secondary"><td colspan="4"><strong>A - JOB KNOWLEDGE [30]</strong></td></tr>
+                                    <tr class="table-secondary">
+                                        <td colspan="4"><strong>A - JOB KNOWLEDGE [30]</strong></td>
+                                    </tr>
                                     <tr>
-                                        <td>1</td>
-                                        <td>Job Knowledge</td>
-                                        <td>5</td>
-                                        <td>
-                                            <div class="input-group input-group-sm custom-spin-group" style="max-width:220px;">
+                                        <td class="p-0 text-center">1</td>
+                                        <td class="p-0"><span style="margin-left: 1rem; display: inline-block;">Job
+                                                Knowledge</span></td>
+                                        <td class="p-0 text-center">5</td>
+                                        <td class="p-0">
+                                            <div class="input-group input-group-sm custom-spin-group"
+                                                style="max-width:220px;">
                                                 <div class="input-group-prepend">
-                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button">-</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button"
+                                                        onclick="handleMinusClick(this)">-</button>
                                                 </div>
-                                                <input type="text" class="form-control score-input" value="0" data-min="0" data-max="5" name="score_a1" readonly>
+                                                <input type="text" oninput="testValidation(this)"
+                                                    class="form-control score-input" value="0" name="score_a1">
                                                 <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button">+</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button"
+                                                        onclick="handlePlusClick(this)">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td>2</td>
-                                        <td>Analysis of Problem & Suggestions for work improvement</td>
-                                        <td>10</td>
-                                        <td>
-                                            <div class="input-group input-group-sm custom-spin-group" style="max-width:220px;">
+                                        <td class="p-0  text-center">2</td>
+                                        <td class="p-0"><span style="margin-left: 1rem; display: inline-block;">Analysis
+                                                of Problem & Suggestions for work improvement</span></td>
+                                        <td class="p-0  text-center">10</td>
+                                        <td class="p-0 ">
+                                            <div class="input-group input-group-sm custom-spin-group"
+                                                style="max-width:220px;">
                                                 <div class="input-group-prepend">
-                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button">-</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button"
+                                                        onclick="handleMinusClick(this)">-</button>
                                                 </div>
-                                                <input type="text" class="form-control score-input" value="0" data-min="0" data-max="10" name="score_a2" readonly>
+                                                <input type="text" oninput="testValidation(this)"
+                                                    class="form-control score-input" value="0" name="score_a2">
                                                 <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button">+</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button"
+                                                        onclick="handlePlusClick(this)">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td>3</td>
-                                        <td>Follow up of proper Procedure</td>
-                                        <td>5</td>
-                                        <td>
-                                            <div class="input-group input-group-sm custom-spin-group" style="max-width:220px;">
+                                        <td class="p-0  text-center">3</td>
+                                        <td class="p-0"><span style="margin-left: 1rem; display: inline-block;">Follow up
+                                                of proper Procedure</span></td>
+                                        <td class="p-0  text-center">5</td>
+                                        <td class="p-0 ">
+                                            <div class="input-group input-group-sm custom-spin-group"
+                                                style="max-width:220px;">
                                                 <div class="input-group-prepend">
-                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button">-</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button"
+                                                        onclick="handleMinusClick(this)">-</button>
                                                 </div>
-                                                <input type="text" class="form-control score-input" value="0" data-min="0" data-max="5" name="score_a3" readonly>
+                                                <input type="text" oninput="testValidation(this)"
+                                                    class="form-control score-input" value="0" name="score_a3">
                                                 <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button">+</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button"
+                                                        onclick="handlePlusClick(this)">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td>4</td>
-                                        <td>Accuracy, Precision, Thoroughness & Neatness</td>
-                                        <td>5</td>
-                                        <td>
-                                            <div class="input-group input-group-sm custom-spin-group" style="max-width:220px;">
+                                        <td class="p-0  text-center">4</td>
+                                        <td class="p-0"><span style="margin-left: 1rem; display: inline-block;">Accuracy,
+                                                Precision, Thoroughness & Neatness</span></td>
+                                        <td class="p-0  text-center">5</td>
+                                        <td class="p-0 ">
+                                            <div class="input-group input-group-sm custom-spin-group"
+                                                style="max-width:220px;">
                                                 <div class="input-group-prepend">
-                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button">-</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-minus"
+                                                        type="button" onclick="handleMinusClick(this)">-</button>
                                                 </div>
-                                                <input type="text" class="form-control score-input" value="0" data-min="0" data-max="5" name="score_a4" readonly>
+                                                <input type="text" oninput="testValidation(this)"
+                                                    class="form-control score-input" value="0" name="score_a4">
                                                 <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button">+</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button"
+                                                        onclick="handlePlusClick(this)">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                     </tr>
-                                    <tr>
-                                        <td>5</td>
-                                        <td>Reliability & Decision Making</td>
-                                        <td>5</td>
-                                        <td>
-                                            <div class="input-group input-group-sm custom-spin-group" style="max-width:220px;">
+                                    <tr class="border-none">
+                                        <td class="p-0  text-center">5</td>
+                                        <td class="p-0"><span
+                                                style="margin-left: 1rem; display: inline-block;">Reliability & Decision
+                                                Making</span></td>
+                                        <td class="p-0  text-center">5</td>
+                                        <td class="p-0 ">
+                                            <div class="input-group input-group-sm custom-spin-group"
+                                                style="max-width:220px;">
                                                 <div class="input-group-prepend">
-                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button">-</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-minus"
+                                                        type="button" onclick="handleMinusClick(this)">-</button>
                                                 </div>
-                                                <input type="text" class="form-control score-input" value="0" data-min="0" data-max="5" name="score_a5" readonly>
+                                                <input type="text" oninput="testValidation(this)"
+                                                    class="form-control score-input" value="0" name="score_a5">
                                                 <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button">+</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button"
+                                                        onclick="handlePlusClick(this)">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                     </tr>
                                     <!-- Section B -->
-                                    <tr class="table-secondary"><td colspan="4"><strong>B - QUALITY OF WORK [20]</strong></td></tr>
+                                    <tr class="table-secondary">
+                                        <td colspan="4"><strong>B - QUALITY OF WORK [20]</strong></td>
+                                    </tr>
                                     <tr>
-                                        <td>1</td>
-                                        <td>Priority Setting</td>
-                                        <td>5</td>
-                                        <td>
-                                            <div class="input-group input-group-sm custom-spin-group" style="max-width:220px;">
+                                        <td class="p-0  text-center">1</td>
+                                        <td class="p-0"><span
+                                                style="margin-left: 1rem; display: inline-block;">Priority Setting</span>
+                                        </td>
+                                        <td class="p-0  text-center">5</td>
+                                        <td class="p-0 ">
+                                            <div class="input-group input-group-sm custom-spin-group"
+                                                style="max-width:220px;">
                                                 <div class="input-group-prepend">
-                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button">-</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-minus"
+                                                        type="button" onclick="handleMinusClick(this)">-</button>
                                                 </div>
-                                                <input type="text" class="form-control score-input" value="0" data-min="0" data-max="5" name="score_b1" readonly>
+                                                <input type="text" oninput="testValidation(this)"
+                                                    class="form-control score-input" value="0" name="score_b1">
                                                 <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button">+</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button"
+                                                        onclick="handlePlusClick(this)">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td>2</td>
-                                        <td>Amount of work Completed</td>
-                                        <td>10</td>
-                                        <td>
-                                            <div class="input-group input-group-sm custom-spin-group" style="max-width:220px;">
+                                        <td class="p-0  text-center">2</td>
+                                        <td class="p-0"><span style="margin-left: 1rem; display: inline-block;">Amount
+                                                of work Completed</span></td>
+                                        <td class="p-0  text-center">10</td>
+                                        <td class="p-0 ">
+                                            <div class="input-group input-group-sm custom-spin-group"
+                                                style="max-width:220px;">
                                                 <div class="input-group-prepend">
-                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button">-</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-minus"
+                                                        type="button" onclick="handleMinusClick(this)">-</button>
                                                 </div>
-                                                <input type="text" class="form-control score-input" value="0" data-min="0" data-max="10" name="score_b2" readonly>
+                                                <input type="text" oninput="testValidation(this)"
+                                                    class="form-control score-input" value="0" name="score_b2">
                                                 <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button">+</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button"
+                                                        onclick="handlePlusClick(this)">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td>3</td>
-                                        <td>Adherence to Work Schedule</td>
-                                        <td>5</td>
-                                        <td>
-                                            <div class="input-group input-group-sm custom-spin-group" style="max-width:220px;">
+                                        <td class="p-0  text-center">3</td>
+                                        <td class="p-0"><span
+                                                style="margin-left: 1rem; display: inline-block;">Adherence to Work
+                                                Schedule</span></td>
+                                        <td class="p-0  text-center">5</td>
+                                        <td class="p-0 ">
+                                            <div class="input-group input-group-sm custom-spin-group"
+                                                style="max-width:220px;">
                                                 <div class="input-group-prepend">
-                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button">-</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-minus"
+                                                        type="button" onclick="handleMinusClick(this)">-</button>
                                                 </div>
-                                                <input type="text" class="form-control score-input" value="0" data-min="0" data-max="5" name="score_b3" readonly>
+                                                <input type="text" oninput="testValidation(this)"
+                                                    class="form-control score-input" value="0" name="score_b3">
                                                 <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button">+</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button"
+                                                        onclick="handlePlusClick(this)">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                     </tr>
                                     <!-- Section C -->
-                                    <tr class="table-secondary"><td colspan="4"><strong>C - APPROACH TO WORK [20]</strong></td></tr>
+                                    <tr class="table-secondary">
+                                        <td colspan="4"><strong>C - APPROACH TO WORK [20]</strong></td>
+                                    </tr>
                                     <tr>
-                                        <td>1</td>
-                                        <td>Initiative & Innovativeness</td>
-                                        <td>5</td>
-                                        <td>
-                                            <div class="input-group input-group-sm custom-spin-group" style="max-width:220px;">
+                                        <td class="p-0  text-center">1</td>
+                                        <td class="p-0"><span
+                                                style="margin-left: 1rem; display: inline-block;">Initiative &
+                                                Innovativeness</span></td>
+                                        <td class="p-0  text-center">5</td>
+                                        <td class="p-0 ">
+                                            <div class="input-group input-group-sm custom-spin-group"
+                                                style="max-width:220px;">
                                                 <div class="input-group-prepend">
-                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button">-</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-minus"
+                                                        type="button" onclick="handleMinusClick(this)">-</button>
                                                 </div>
-                                                <input type="text" class="form-control score-input" value="0" data-min="0" data-max="5" name="score_c1" readonly>
+                                                <input type="text" oninput="testValidation(this)"
+                                                    class="form-control score-input" value="0" name="score_c1">
                                                 <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button">+</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button"
+                                                        onclick="handlePlusClick(this)">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td>2</td>
-                                        <td>Planning</td>
-                                        <td>5</td>
-                                        <td>
-                                            <div class="input-group input-group-sm custom-spin-group" style="max-width:220px;">
+                                        <td class="p-0  text-center">2</td>
+                                        <td class="p-0"><span
+                                                style="margin-left: 1rem; display: inline-block;">Planning</span></td>
+                                        <td class="p-0  text-center">5</td>
+                                        <td class="p-0 ">
+                                            <div class="input-group input-group-sm custom-spin-group"
+                                                style="max-width:220px;">
                                                 <div class="input-group-prepend">
-                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button">-</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-minus"
+                                                        type="button" onclick="handleMinusClick(this)">-</button>
                                                 </div>
-                                                <input type="text" class="form-control score-input" value="0" data-min="0" data-max="5" name="score_c2" readonly>
+                                                <input type="text" oninput="testValidation(this)"
+                                                    class="form-control score-input" value="0" name="score_c2">
                                                 <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button">+</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button"
+                                                        onclick="handlePlusClick(this)">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td>3</td>
-                                        <td>Following Instructions</td>
-                                        <td>5</td>
-                                        <td>
-                                            <div class="input-group input-group-sm custom-spin-group" style="max-width:220px;">
+                                        <td class="p-0  text-center">3</td>
+                                        <td class="p-0"><span
+                                                style="margin-left: 1rem; display: inline-block;">Following
+                                                Instructions</span></td>
+                                        <td class="p-0  text-center">5</td>
+                                        <td class="p-0 ">
+                                            <div class="input-group input-group-sm custom-spin-group"
+                                                style="max-width:220px;">
                                                 <div class="input-group-prepend">
-                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button">-</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-minus"
+                                                        type="button" onclick="handleMinusClick(this)">-</button>
                                                 </div>
-                                                <input type="text" class="form-control score-input" value="0" data-min="0" data-max="5" name="score_c3" readonly>
+                                                <input type="text" oninput="testValidation(this)"
+                                                    class="form-control score-input" value="0" name="score_c3">
                                                 <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button">+</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button"
+                                                        onclick="handlePlusClick(this)">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td>4</td>
-                                        <td>Regular Attendance & Discipline</td>
-                                        <td>5</td>
-                                        <td>
-                                            <div class="input-group input-group-sm custom-spin-group" style="max-width:220px;">
+                                        <td class="p-0  text-center">4</td>
+                                        <td class="p-0"><span style="margin-left: 1rem; display: inline-block;">Regular
+                                                Attendance & Discipline</span></td>
+                                        <td class="p-0  text-center">5</td>
+                                        <td class="p-0 ">
+                                            <div class="input-group input-group-sm custom-spin-group"
+                                                style="max-width:220px;">
                                                 <div class="input-group-prepend">
-                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button">-</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-minus"
+                                                        type="button" onclick="handleMinusClick(this)">-</button>
                                                 </div>
-                                                <input type="text" class="form-control score-input" value="0" data-min="0" data-max="5" name="score_c4" readonly>
+                                                <input type="text" oninput="testValidation(this)"
+                                                    class="form-control score-input" value="0" name="score_c4">
                                                 <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button">+</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button"
+                                                        onclick="handlePlusClick(this)">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                     </tr>
                                     <!-- Section D -->
-                                    <tr class="table-secondary"><td colspan="4"><strong>D - INTERPERSONAL SKILLS AND ORGANISATION CULTURE [30]</strong></td></tr>
+                                    <tr class="table-secondary">
+                                        <td colspan="4"><strong>D - INTERPERSONAL SKILLS AND ORGANISATION CULTURE
+                                                [30]</strong></td>
+                                    </tr>
                                     <tr>
-                                        <td>1</td>
-                                        <td>Interaction with others (superiors, co-workers & other staffs)</td>
-                                        <td>5</td>
-                                        <td>
-                                            <div class="input-group input-group-sm custom-spin-group" style="max-width:220px;">
+                                        <td class="p-0  text-center">1</td>
+                                        <td class="p-0"><span
+                                                style="margin-left: 1rem; display: inline-block;">Interaction with others
+                                                (superiors, co-workers & other staffs)</span></td>
+                                        <td class="p-0  text-center">5</td>
+                                        <td class="p-0 ">
+                                            <div class="input-group input-group-sm custom-spin-group"
+                                                style="max-width:220px;">
                                                 <div class="input-group-prepend">
-                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button">-</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-minus"
+                                                        type="button" onclick="handleMinusClick(this)">-</button>
                                                 </div>
-                                                <input type="text" class="form-control score-input" value="0" data-min="0" data-max="5" name="score_d1" readonly>
+                                                <input type="text" oninput="testValidation(this)"
+                                                    class="form-control score-input" value="0" name="score_d1">
                                                 <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button">+</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button"
+                                                        onclick="handlePlusClick(this)">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td>2</td>
-                                        <td>Team Work (Team participant, contribution and commitment to team success)</td>
-                                        <td>10</td>
-                                        <td>
-                                            <div class="input-group input-group-sm custom-spin-group" style="max-width:220px;">
+                                        <td class="p-0  text-center">2</td>
+                                        <td class="p-0"><span style="margin-left: 1rem; display: inline-block;">Team
+                                                Work (Team participant, contribution and commitment to team success)</span>
+                                        </td>
+                                        <td class="p-0  text-center">10</td>
+                                        <td class="p-0 ">
+                                            <div class="input-group input-group-sm custom-spin-group"
+                                                style="max-width:220px;">
                                                 <div class="input-group-prepend">
-                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button">-</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-minus"
+                                                        type="button" onclick="handleMinusClick(this)">-</button>
                                                 </div>
-                                                <input type="text" class="form-control score-input" value="0" data-min="0" data-max="10" name="score_d2" readonly>
+                                                <input type="text" oninput="testValidation(this)"
+                                                    class="form-control score-input" value="0" name="score_d2">
                                                 <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button">+</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button"
+                                                        onclick="handlePlusClick(this)">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td>3</td>
-                                        <td>Ability to convey thoughts & feelings with clarity</td>
-                                        <td>5</td>
-                                        <td>
-                                            <div class="input-group input-group-sm custom-spin-group" style="max-width:220px;">
+                                        <td class="p-0  text-center">3</td>
+                                        <td class="p-0"><span style="margin-left: 1rem; display: inline-block;">Ability
+                                                to convey thoughts & feelings with clarity</span></td>
+                                        <td class="p-0  text-center">5</td>
+                                        <td class="p-0 ">
+                                            <div class="input-group input-group-sm custom-spin-group"
+                                                style="max-width:220px;">
                                                 <div class="input-group-prepend">
-                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button">-</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-minus"
+                                                        type="button" onclick="handleMinusClick(this)">-</button>
                                                 </div>
-                                                <input type="text" class="form-control score-input" value="0" data-min="0" data-max="5" name="score_d3" readonly>
+                                                <input type="text" oninput="testValidation(this)"
+                                                    class="form-control score-input" value="0" name="score_d3">
                                                 <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button">+</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button"
+                                                        onclick="handlePlusClick(this)">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td>4</td>
-                                        <td>Integrity, Loyalty & Organizational Ethics</td>
-                                        <td>5</td>
-                                        <td>
-                                            <div class="input-group input-group-sm custom-spin-group" style="max-width:220px;">
+                                        <td class="p-0  text-center">4</td>
+                                        <td class="p-0"><span
+                                                style="margin-left: 1rem; display: inline-block;">Integrity, Loyalty &
+                                                Organizational Ethics</span></td>
+                                        <td class="p-0  text-center">5</td>
+                                        <td class="p-0 ">
+                                            <div class="input-group input-group-sm custom-spin-group"
+                                                style="max-width:220px;">
                                                 <div class="input-group-prepend">
-                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button">-</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-minus"
+                                                        type="button" onclick="handleMinusClick(this)">-</button>
                                                 </div>
-                                                <input type="text" class="form-control score-input" value="0" data-min="0" data-max="5" name="score_d4" readonly>
+                                                <input type="text" oninput="testValidation(this)"
+                                                    class="form-control score-input" value="0" name="score_d4">
                                                 <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button">+</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button"
+                                                        onclick="handlePlusClick(this)">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td>5</td>
-                                        <td>Follows Organizational Policies and Procedures</td>
-                                        <td>5</td>
-                                        <td>
-                                            <div class="input-group input-group-sm custom-spin-group" style="max-width:220px;">
+                                        <td class="p-0  text-center">5</td>
+                                        <td class="p-0"><span style="margin-left: 1rem; display: inline-block;">Follows
+                                                Organizational Policies and Procedures</span></td>
+                                        <td class="p-0  text-center">5</td>
+                                        <td class="p-0 ">
+                                            <div class="input-group input-group-sm custom-spin-group"
+                                                style="max-width:220px;">
                                                 <div class="input-group-prepend">
-                                                    <button class="btn btn-outline-secondary btn-spin-minus" type="button">-</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-minus"
+                                                        type="button" onclick="handleMinusClick(this)">-</button>
                                                 </div>
-                                                <input type="text" class="form-control score-input" value="0" data-min="0" data-max="5" name="score_d5" readonly>
+                                                <input type="text" oninput="testValidation(this)"
+                                                    class="form-control score-input" value="0" name="score_d5">
                                                 <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button">+</button>
+                                                    <button class="btn btn-outline-secondary btn-spin-plus" type="button"
+                                                        onclick="handlePlusClick(this)">+</button>
                                                 </div>
                                             </div>
                                         </td>
@@ -331,7 +437,8 @@
                                 <textarea class="form-control" name="remarks" rows="3" placeholder="Enter your remarks here..."></textarea>
                             </div>
                             <div class="text-end">
-                                <button type="submit" class="btn btn-primary">Submit Appraisal</button>
+                                <button type="button" class="btn btn-primary" onclick="submitAppraisal()">Submit
+                                    Appraisal</button>
                             </div>
                         </form>
                     </div>
@@ -341,32 +448,202 @@
     </div>
 
     @push('styles')
-    <style>
-        .custom-spin-group .score-input {
-            text-align: center;
-            min-width: 50px;
-        }
-        .custom-spin-group .btn-spin-minus, .custom-spin-group .btn-spin-plus {
-            width: 36px;
-        }
-        .custom-spin-group .dropdown-toggle { min-width: 110px; }
-    </style>
+        <style>
+            .custom-spin-group .score-input {
+                text-align: center;
+                min-width: 50px;
+                height: 28px;
+                padding: 0.15rem;
+            }
+
+            .custom-spin-group .btn-spin-minus,
+            .custom-spin-group .btn-spin-plus {
+                width: 36px;
+                height: 28px;
+                padding: 0.15rem;
+            }
+
+            .table td {
+                padding: 0.25rem 0.5rem;
+                line-height: 1.2;
+            }
+
+            .table th {
+                padding: 0.25rem 0.5rem;
+                line-height: 1.2;
+            }
+
+            .table-secondary td {
+                padding: 0.15rem 0.5rem;
+            }
+        </style>
     @endpush
-    @push('scripts')
+@endsection
+@section('script')
     <script>
-        // Increment/Decrement logic
-        $(document).on('click', '.btn-spin-minus', function() {
-            var $input = $(this).closest('.custom-spin-group').find('.score-input');
-            var min = parseInt($input.data('min'), 10) || 0;
-            var val = parseInt($input.val(), 10) || 0;
-            if (val > min) $input.val(val - 1).trigger('change');
-        });
-        $(document).on('click', '.btn-spin-plus', function() {
-            var $input = $(this).closest('.custom-spin-group').find('.score-input');
-            var max = parseInt($input.data('max'), 10) || 5;
-            var val = parseInt($input.val(), 10) || 0;
-            if (val < max) $input.val(val + 1).trigger('change');
-        });
+            // Handle paste
+            $('.score-input').on('paste', function(e) {
+                e.preventDefault();
+                var pasted = (e.originalEvent || e).clipboardData.getData('text');
+                var val = pasted.replace(/[^0-9]/g, '');
+                if (val === '') val = '0';
+                $(this).val(val);
+                testValidation(this);
+            });
+
+            // Handle blur
+            $('.score-input').on('blur', function() {
+                var val = $(this).val();
+                if (val === '' || isNaN(val)) {
+                    $(this).val('0');
+                    testValidation(this);
+                }
+            });
+
+            // Initialize all inputs
+            $('.score-input').each(function() {
+                testValidation(this);
+            });
+
+            // Calculate total scores
+            function calculateScores() {
+                let totalScore = 0;
+                let sectionAScore = 0;
+                let sectionBScore = 0;
+                let sectionCScore = 0;
+                let sectionDScore = 0;
+
+                // Calculate Section A scores (Job Knowledge)
+                for (let i = 1; i <= 5; i++) {
+                    sectionAScore += parseInt($(`input[name="score_a${i}"]`).val()) || 0;
+                }
+
+                // Calculate Section B scores (Quality of Work)
+                for (let i = 1; i <= 3; i++) {
+                    sectionBScore += parseInt($(`input[name="score_b${i}"]`).val()) || 0;
+                }
+
+                // Calculate Section C scores (Approach to Work)
+                for (let i = 1; i <= 4; i++) {
+                    sectionCScore += parseInt($(`input[name="score_c${i}"]`).val()) || 0;
+                }
+
+                // Calculate Section D scores (Interpersonal Skills)
+                for (let i = 1; i <= 5; i++) {
+                    sectionDScore += parseInt($(`input[name="score_d${i}"]`).val()) || 0;
+                }
+
+                // Calculate core score (40% of total)
+                const coreScore = ((sectionAScore + sectionBScore + sectionCScore + sectionDScore) / 100) * 40;
+
+                return {
+                    coreScore: coreScore.toFixed(2),
+                    sectionAScore,
+                    sectionBScore,
+                    sectionCScore,
+                    sectionDScore
+                };
+            }
+
+            // Global function for input validation
+            function testValidation(input) {
+                var val = input.value.replace(/[^0-9]/g, '');
+                if (val === '') val = '0';
+                var max = parseInt(input.closest('tr').querySelector('td:nth-child(3)').textContent.trim(), 10) ||
+                5;
+                val = parseInt(val, 10);
+                if (val < 0) val = 0;
+                if (val > max) val = max;
+                input.value = val;
+            }
+
+            // Global function for button clicks
+            function handleMinusClick(button) {
+                var input = button.closest('.custom-spin-group').querySelector('.score-input');
+                var currentVal = parseInt(input.value, 10) || 0;
+                if (currentVal > 0) {
+                    input.value = currentVal - 1;
+                    testValidation(input);
+                }
+            }
+
+            function handlePlusClick(button) {
+                var input = button.closest('.custom-spin-group').querySelector('.score-input');
+                var currentVal = parseInt(input.value, 10) || 0;
+                var max = parseInt(input.closest('tr').querySelector('td:nth-child(3)').textContent.trim(), 10) ||
+                5;
+                if (currentVal < max) {
+                    input.value = currentVal + 1;
+                    testValidation(input);
+                }
+            }
+            // Submit Appraisal Function
+            function submitAppraisal() {
+                const scores = calculateScores();
+                const formData = {
+                    emp_mid: '{{ $kpi_assign->emp_id }}',
+                    year: '{{ date('Y') }}',
+                    score_a1: $('input[name="score_a1"]').val(),
+                    score_a2: $('input[name="score_a2"]').val(),
+                    score_a3: $('input[name="score_a3"]').val(),
+                    score_a4: $('input[name="score_a4"]').val(),
+                    score_a5: $('input[name="score_a5"]').val(),
+                    score_b1: $('input[name="score_b1"]').val(),
+                    score_b2: $('input[name="score_b2"]').val(),
+                    score_b3: $('input[name="score_b3"]').val(),
+                    score_c1: $('input[name="score_c1"]').val(),
+                    score_c2: $('input[name="score_c2"]').val(),
+                    score_c3: $('input[name="score_c3"]').val(),
+                    score_c4: $('input[name="score_c4"]').val(),
+                    score_d1: $('input[name="score_d1"]').val(),
+                    score_d2: $('input[name="score_d2"]').val(),
+                    score_d3: $('input[name="score_d3"]').val(),
+                    score_d4: $('input[name="score_d4"]').val(),
+                    score_d5: $('input[name="score_d5"]').val(),
+                    remarks: $('textarea[name="remarks"]').val(),
+                    core_score: scores.coreScore,
+                    kpi_score: 0, // This should be populated from KPI evaluation
+                    total_score: scores.coreScore // Initially same as core score, will be updated with KPI
+                };
+
+                // Show loading state
+                const submitBtn = $('button[onclick="submitAppraisal()"]');
+                const originalText = submitBtn.text();
+                submitBtn.prop('disabled', true).text('Submitting...');
+
+                // Send AJAX request
+                $.ajax({
+                    url: '{{ route('appraisal.score.save') }}',
+                    method: 'POST',
+                    data: formData,
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            message('Appraisal submitted successfully', '#29912b', 'white', 'error',
+                                'Success');
+                            window.location.reload();
+                        } else {
+                            message(response.message || 'Failed to submit appraisal', '#FF0000',
+                                'white', 'error',
+                                'Error');
+                        }
+                    },
+                    error: function(xhr) {
+                        let errorMessage = 'Failed to submit appraisal';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        }
+                        message(errorMessage, '#FF0000', 'white', 'error', 'Error');
+                    },
+                    complete: function() {
+                        // Reset button state
+                        submitBtn.prop('disabled', false).text(originalText);
+                    }
+                });
+            };
+
+
     </script>
-    @endpush
 @endsection

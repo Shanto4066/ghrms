@@ -1,0 +1,58 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('emp_appraisal_scores', function (Blueprint $table) {
+            $table->id();
+            $table->timestamps();
+            $table->unsignedBigInteger('emp_mid');
+            $table->string('year', 10);
+            $table->integer('score_a1')->default(0);
+            $table->integer('score_a2')->default(0);
+            $table->integer('score_a3')->default(0);
+            $table->integer('score_a4')->default(0);
+            $table->integer('score_a5')->default(0);
+            $table->integer('score_b1')->default(0);
+            $table->integer('score_b2')->default(0);
+            $table->integer('score_b3')->default(0);
+            $table->integer('score_c1')->default(0);
+            $table->integer('score_c2')->default(0);
+            $table->integer('score_c3')->default(0);
+            $table->integer('score_c4')->default(0);
+            $table->integer('score_d1')->default(0);
+            $table->integer('score_d2')->default(0);
+            $table->integer('score_d3')->default(0);
+            $table->integer('score_d4')->default(0);
+            $table->integer('score_d5')->default(0);
+            $table->text('remarks')->nullable();
+            $table->text('lm_recommendation')->nullable();
+            $table->text('hobu_recommendation')->nullable();
+            $table->decimal('lm_salary_increment', 5, 2)->nullable();
+            $table->decimal('hobu_salary_increment', 5, 2)->nullable();
+            $table->decimal('core_score', 5, 2)->default(0);
+            $table->decimal('kpi_score', 5, 2)->default(0);
+            $table->decimal('total_score', 5, 2)->default(0);
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('emp_appraisal_scores');
+    }
+};
