@@ -488,7 +488,7 @@
                                 <table class="table table-bordered table-sm mt-2">
                                     <thead>
                                         <tr>
-                                            <th class="text-center">Total Achived Weight</th>
+                                            <th class="text-center">Weight Achived (KPIs)</th>
                                             <th class="text-center">60% of Achived Weight</th>
                                             <th class="text-center">40% of Core Competencies</th>
                                             <td>Total</td>
@@ -497,7 +497,7 @@
                                     <tbody>
                                         <tr>
                                             <td class="text-center">
-                                                <b>{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</b>
+                                                <b>{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}%</b>
                                             </td>
                                             <td class="text-center fw">
                                                 <span
@@ -507,7 +507,7 @@
                                                 <span class="core_score_of_core_competencies"></span>
                                             </td>
                                             <td>
-                                                <b><span class="total_perforance"></span> </b>
+                                                <b><span class="total_perforance"></span>%</b>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -517,7 +517,7 @@
                             <div class="mb-2 mt-3">
                                 <div class="row mt-2">
 
-                                    <div class="col-md-4 form-check d-flex align-items-center justify-content-center">
+                                    <div class="col-md-2 form-check d-flex align-items-center justify-content-center">
                                         <input class="form-check-input" type="checkbox" id="incrementCheckbox"
                                             name="increment" value="1">
                                         <label class="form-check-label" for="incrementCheckbox">
@@ -526,6 +526,7 @@
                                     </div>
 
                                     <div class="col-md-4 " id="present_salary_div">
+
                                         <label class="form-check-label" for="incrementCheckbox">
                                             Present Salary
                                         </label>

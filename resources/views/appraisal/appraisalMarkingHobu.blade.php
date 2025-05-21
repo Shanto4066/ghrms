@@ -265,7 +265,7 @@
                                 <table class="table table-bordered table-sm mt-2">
                                     <thead>
                                         <tr>
-                                            <th class="text-center">Total Achived Weight</th>
+                                            <th class="text-center">Weight Achived (KPIs)</th>
                                             <th class="text-center">60% of Achived Weight</th>
                                             <th class="text-center">40% of Core Competencies</th>
                                             <td>Total</td>
@@ -274,7 +274,7 @@
                                     <tbody>
                                         <tr>
                                             <td class="text-center">
-                                                <b>{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</b>
+                                                <b>{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}%</b>
                                             </td>
                                             <td class="text-center fw">
                                                 <span
@@ -287,7 +287,7 @@
                                             </td>
                                             <td>
                                                 <b><span class="total_perforance">
-                                                    {{ $kpi_assign[0]->total_score  }}
+                                                    {{ $kpi_assign[0]->total_score  }}%
                                                     </span> </b>
                                             </td>
                                         </tr>
