@@ -55,7 +55,9 @@
                                         <td>{{ $kpi_a->kpi->kra->kra_name ?? '' }}</td>
                                         <td>{{ $kpi_a->weight }}</td>
                                         <td>{{ $kpi_a->achive_weight }}</td>
-                                        <td>{{ $kpi_a->target }}</td>
+                                        <td>{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
+                                                {{ $kpi_a->measure_by }}) </small></td>
+
                                         <td>{{ $kpi_a->kpi_percent }}</td>
                                     </tr>
                                 @endforeach
@@ -70,7 +72,7 @@
                                     </td>
                                     <td>{{ array_sum(array_column($kpi_assign->toArray(), 'target')) }}</td>
                                     <td>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'target')) : 0, 2) }}%
-                                        </td>
+                                    </td>
 
                                 </tr>
                             </tfoot>
@@ -83,7 +85,7 @@
                                         <th style="width: 40px;">Sl#</th>
                                         <th>Core Competency</th>
                                         <th style="width: 80px;">Score</th>
-                                        <th  class="text-center" style="width: 260px;">LM Score</th>
+                                        <th class="text-center" style="width: 260px;">LM Score</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -253,7 +255,7 @@
                                         <td colspan="2" class="text-end fw-bold">Grand Total</td>
                                         <td class="text-center">100</td>
                                         <td class="text-center">
-                                            {{ $kpi_assign[0]->core_score * 100/40 }}</td>
+                                            {{ ($kpi_assign[0]->core_score * 100) / 40 }}</td>
                                         </td>
                                     </tr>
                                 </tfoot>
@@ -283,12 +285,12 @@
                                             </td>
                                             <td class="text-center fw-bold">
                                                 <span class="core_score_of_core_competencies">
-                                                    {{ $kpi_assign[0]->core_score  }}</span>
+                                                    {{ $kpi_assign[0]->core_score }}</span>
                                                 </span>
                                             </td>
                                             <td>
                                                 <b><span class="total_perforance">
-                                                    {{ $kpi_assign[0]->total_score  }}%
+                                                        {{ $kpi_assign[0]->total_score }}%
                                                     </span> </b>
                                             </td>
                                         </tr>
@@ -322,7 +324,8 @@
                                         </label>
 
                                         <input class="form-control " type="text" id="recommended_amount"
-                                            name="lm_salary_increment" value="{{ $kpi_assign[0]->lm_salary_increment }}" disabled>
+                                            name="lm_salary_increment" value="{{ $kpi_assign[0]->lm_salary_increment }}"
+                                            disabled>
                                     </div>
 
                                     <div class="col-md-3 d-none" id="recommended_amount_hobu_div">
@@ -331,7 +334,7 @@
                                         </label>
 
                                         <input class="form-control " type="text" id="hobu_salary_increment"
-                                            name="hobu_salary_increment" value="" >
+                                            name="hobu_salary_increment" value="">
                                     </div>
                                 </div>
 
