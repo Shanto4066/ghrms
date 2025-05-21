@@ -244,7 +244,7 @@
                         var html = '';
 
                         html += '<div class="d-flex gap-2">';
-                        if (auth == 1) {
+                        if ((auth == 1) || (auth == 2) ) {
                             html +=
                                 '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' +
                                 row.emp_id + ')">' +
