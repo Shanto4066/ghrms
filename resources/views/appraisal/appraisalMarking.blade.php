@@ -531,9 +531,9 @@
                                     </table>
                                 </div>
                                 <div class="mb-2 mt-3">
-                                    <div class="row border mt-2">
+                                    <div class="row mt-2">
 
-                                        <div class="col-md-4 border form-check d-flex align-items-center justify-content-center">
+                                        <div class="col-md-4 form-check d-flex align-items-center justify-content-center">
                                             <input class="form-check-input" type="checkbox" id="incrementCheckbox"
                                                 name="increment" value="1">
                                             <label class="form-check-label" for="incrementCheckbox">
