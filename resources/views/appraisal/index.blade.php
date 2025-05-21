@@ -28,6 +28,7 @@
             background-color: #14ae5c;
             transition: width 0.6s ease;
         }
+
         .progress-bar-failure {
 
             display: flex;
@@ -104,8 +105,7 @@
                 "defaultContent": "-",
                 "targets": "_all",
             }],
-            columns: [
-                {
+            columns: [{
                     title: '<i class="fas fa-hashtag me-2"></i>SL#',
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex',
@@ -115,9 +115,12 @@
                     title: '<i class="fas fa-users me-2 text-primary"></i>Employee',
                     render: function(data, type, row) {
                         return '<div class="d-flex flex-column">' +
-                            '<span class="fw-bold"><i class="fas fa-user me-2 text-primary"></i>' + (row.full_name || '') + '</span>' +
-                            '<small class="text-muted"><i class="fas fa-id-badge me-2 text-info"></i>' + (row.desig_name || '') + '</small>' +
-                            '<small class="text-muted"><i class="fas fa-sitemap me-2 text-success"></i>' + (row.depart_name || '') + '</small>' +
+                            '<span class="fw-bold"><i class="fas fa-user me-2 text-primary"></i>' + (row
+                                .full_name || '') + '</span>' +
+                            '<small class="text-muted"><i class="fas fa-id-badge me-2 text-info"></i>' + (
+                                row.desig_name || '') + '</small>' +
+                            '<small class="text-muted"><i class="fas fa-sitemap me-2 text-success"></i>' + (
+                                row.depart_name || '') + '</small>' +
                             '</div>';
                     },
                     width: '20%'
@@ -235,12 +238,44 @@
                 {
                     title: '<i class="fas fa-tools me-2 text-primary"></i>Actions',
                     render: function(data, type, row) {
-                        return '<div class="d-flex gap-2">' +
-                            '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' + row.emp_id + ')">' +
-                            '<i class="fas fa-eye me-1"></i>Details (LM)</button>' +
-                            '<button type="button" class="btn btn-sm btn-warning" onclick="viewDetailsHobu(' + row.emp_id + ')">' +
-                            '<i class="fas fa-eye me-1"></i>Details (HoBu)</button>' +
-                            '</div>';
+                        var auth = '{{ Auth::user()->role_id }}';
+                        console.log(auth);
+
+                        var html = '';
+
+                        html += '<div class="d-flex gap-2">';
+                        if (auth == 1) {
+                            html +=
+                                '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' +
+                                row.emp_id + ')">' +
+                                '<i class="fas fa-eye me-1"></i>Details (LM)</button>';
+                            html +=
+                                '<button type="button" class="btn btn-sm btn-warning" onclick="viewDetailsHobu(' +
+                                row.emp_id + ')">' +
+                                '<i class="fas fa-eye me-1"></i>Details (HoBu)</button>';
+                        } else if (auth == 4) {
+
+                            html +=
+                                '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' +
+                                row.emp_id + ')">' +
+                                '<i class="fas fa-eye me-1"></i>Details (LM)</button>';
+                        } else if (auth == 4) {
+
+                            html +=
+                                '<button type="button" class="btn btn-sm btn-warning" onclick="viewDetailsHobu(' +
+                                row.emp_id + ')">' +
+                                '<i class="fas fa-eye me-1"></i>Details (HoBu)</button>';
+                        }
+
+                        html += '</div>';
+
+                        return html;
+                        // return '<div class="d-flex gap-2">' +
+                        //     '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' + row.emp_id + ')">' +
+                        //     '<i class="fas fa-eye me-1"></i>Details (LM)</button>' +
+                        //     '<button type="button" class="btn btn-sm btn-warning" onclick="viewDetailsHobu(' + row.emp_id + ')">' +
+                        //     '<i class="fas fa-eye me-1"></i>Details (HoBu)</button>' +
+                        //     '</div>';
                     },
                     width: '13%'
                 }
@@ -459,7 +494,7 @@
             // aTable.state.save(true);
             if (ty == 1) {
                 window.location.href = route('kpiAssign.create', eid);
-            } else if (ty == 2){
+            } else if (ty == 2) {
 
                 window.location.href = route('kpiAssign.achived', eid);
             }
