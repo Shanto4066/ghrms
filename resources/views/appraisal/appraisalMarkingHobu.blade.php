@@ -68,8 +68,8 @@
                                     <td><b><span
                                                 class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
                                     </td>
-                                    <td>{{ array_sum(array_column($kpi_assign->toArray(), 'target')) }}</td>
-                                                                        <td>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'target')) *100/ array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')), 2) }}%</td>
+                                    <td>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'target')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) : 0, 2) }}%
+                                        </td>
 
                                 </tr>
                             </tfoot>
