@@ -58,7 +58,7 @@
                                             <td>{{ $kpi_a->kpi->kra->kra_name ?? '' }}</td>
                                             <td>{{ $kpi_a->weight }}</td>
                                             <td>{{ $kpi_a->achive_weight }} </td>
-                                            <td>{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }})</small></td>
+                                            <td>{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} - {{ $kpi_a->measure_by }}) </small></td>
                                             <td>{{ $kpi_a->kpi_percent }}</td>
                                         </tr>
                                     @endforeach
@@ -72,7 +72,7 @@
                                                     class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
                                         </td>
                                         <td>{{ array_sum(array_column($kpi_assign->toArray(), 'target')) }}</td>
-                                        <td>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'target')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) : 0, 2) }}%
+                                        <td>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'target')) : 0, 2) }}%
                                         </td>
                                     </tr>
                                 </tfoot>
