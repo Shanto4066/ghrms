@@ -15,7 +15,6 @@ return new class extends Migration
     {
         Schema::create('emp_appraisal_scores', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
             $table->unsignedBigInteger('emp_mid');
             $table->string('year', 10);
             $table->integer('score_a1')->default(0);
@@ -45,6 +44,8 @@ return new class extends Migration
             $table->decimal('total_score', 5, 2)->default(0);
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by')->nullable();
+            $table->timestamps();
+
         });
     }
 

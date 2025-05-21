@@ -102,6 +102,17 @@ class AppraisalController extends Controller
         return view('appraisal.appraisalMarking', compact('kpi_assign'));
     }
 
+    public function get_apprisal_data_by_empid_hobu($id)
+    {
+        $kpi_assign = KpiAssign::where('emp_id', $id)
+        ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
+        ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
+        ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
+        ->get();
+
+        return view('appraisal.appraisalMarkingHobu', compact('kpi_assign'));
+    }
+
     /**
      * Show the form for editing the specified resource.
      *

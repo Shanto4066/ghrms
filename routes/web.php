@@ -451,6 +451,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/appraisal-list', [AppraisalController::class, 'index'])->name('appraisal.index');
     Route::get('/get-apprisal-data', [AppraisalController::class, 'get_apprisal_data'])->name('appraisal.get-apprisal-data');
     Route::get('/get-apprisal-data-by-empid/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid'])->name('appraisal.get-apprisal-data-by-empid');
+    Route::get('/get-apprisal-data-by-empid/hobu/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid_hobu'])->name('appraisal.get-apprisal-data-by-empid-hobu');
 
     // New route for bulk LM assessment saving
     Route::post('/kpi/lm-assessment/bulk', [KpiEvaluationController::class, 'saveBulkLmAssessment'])->name('kpi.lmAssessment.bulk');

@@ -237,7 +237,9 @@
                     render: function(data, type, row) {
                         return '<div class="d-flex gap-2">' +
                             '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' + row.emp_id + ')">' +
-                            '<i class="fas fa-eye me-1"></i>View Details</button>' +
+                            '<i class="fas fa-eye me-1"></i>Details (LM)</button>' +
+                            '<button type="button" class="btn btn-sm btn-warning" onclick="viewDetailsHobu(' + row.emp_id + ')">' +
+                            '<i class="fas fa-eye me-1"></i>Details (HoBu)</button>' +
                             '</div>';
                     },
                     width: '13%'
@@ -400,6 +402,14 @@
             console.log(emp_id);
 
             let url = "{{ route('appraisal.get-apprisal-data-by-empid', ':emp_id') }}";
+            url = url.replace(':emp_id', emp_id);
+            document.location.href = url;
+        }
+
+        function viewDetailsHobu(emp_id) {
+
+
+            let url = "{{ route('appraisal.get-apprisal-data-by-empid-hobu', ':emp_id') }}";
             url = url.replace(':emp_id', emp_id);
             document.location.href = url;
         }
