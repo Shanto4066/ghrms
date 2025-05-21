@@ -45,7 +45,7 @@
                                     <th>Weight</th>
                                     <th>Achived Weight</th>
                                     <th>Target</th>
-                                    <th>Achivement</th>
+                                    <th>Achivement (%)</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -54,8 +54,8 @@
                                         <td>{{ $kpi_a->kpi->name ?? '' }}</td>
                                         <td>{{ $kpi_a->kpi->kra->kra_name ?? '' }}</td>
                                         <td>{{ $kpi_a->weight }}</td>
-                                        <td>{{ $kpi_a->achive_weight }}</td>
-                                        <td>{{ $kpi_a->target }}</td>
+                                        <td>{{ $kpi_a->achive_weight }} </td>
+                                        <td>{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }})</small></td>
                                         <td>{{ $kpi_a->kpi_percent }}</td>
                                     </tr>
                                 @endforeach
@@ -69,7 +69,7 @@
                                                 class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
                                     </td>
                                     <td>{{ array_sum(array_column($kpi_assign->toArray(), 'target')) }}</td>
-                                    <td>{{ array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) }}</td>
+                                    <td>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'target')) *100/ array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')), 2) }}%</td>
                                 </tr>
                             </tfoot>
                         </table>
@@ -81,7 +81,7 @@
                                         <th style="width: 40px;">Sl#</th>
                                         <th>Core Competency</th>
                                         <th style="width: 80px;">Score</th>
-                                        <th style="width: 260px;">Obtained Score</th>
+                                        <th class="text-center" style="width: 260px;">Obtained Score</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -480,11 +480,11 @@
                             </table>
 
                             <div class=" mt-2">
-                                <span class="fw-bold">Part-2 Job Specific KPI-100 [60%]</span>
-                                <br>
-                                {{-- <span>
-                                    In this section# Appraiser and Appraisee Will -- 1. Identify Key Result Areas [KRA], Weight [Total *Weight should be 100] & Measurement. 2.Agree on Key Performance Indicators [KPI].
-                                </span> --}}
+                                <div class="d-flex  justify-content-between">
+                                    <span class="fw-bold">Part-2 Job Specific KPI-100 [60%]</span>
+                                    <b>Auto Increment Value BDT<span class="clearfix float-end new_salary px-4"></span></b>
+                                </div>
+
                                 <table class="table table-bordered table-sm mt-2">
                                     <thead>
                                         <tr>
@@ -595,7 +595,6 @@
 @endsection
 @section('script')
     <script>
-
         $('#incrementCheckbox').change(function() {
             if ($(this).is(':checked')) {
                 // $('#present_salary_div').removeClass('d-none');
@@ -671,6 +670,33 @@
 
             $('.total_perforance').text(total_perforance.toFixed(2));
 
+            var gross_salary = '{{ $kpi_assign[0]->gross_salary }}';
+            if (total_perforance >= 90) {
+                var percent_val = 25;
+
+                var new_salary = ((gross_salary * percent_val) / 100);
+
+            } else if (total_perforance >= 85 && total_perforance < 90) {
+                var percent_val = 20;
+
+                var new_salary = ((gross_salary * percent_val) / 100);
+            } else if (total_perforance >= 80 && total_perforance < 85) {
+                var percent_val = 15;
+
+                var new_salary = ((gross_salary * percent_val) / 100);
+            } else if (total_perforance >= 75 && total_perforance < 80) {
+                var percent_val = 10;
+
+                var new_salary = ((gross_salary * percent_val) / 100);
+            } else if (total_perforance >= 50 && total_perforance < 75) {
+                var percent_val = 5;
+
+                var new_salary = ((gross_salary * percent_val) / 100);
+            } else {
+                var new_salary = 0;
+
+            }
+            $('.new_salary').html(new Intl.NumberFormat().format(new_salary.toFixed(0)));
             return {
                 coreScore: coreScore.toFixed(2),
                 sectionAScore,
@@ -742,7 +768,7 @@
                 score_d5: $('input[name="score_d5"]').val(),
                 remarks: $('textarea[name="remarks"]').val(),
                 core_score: scores.coreScore,
-                lm_salary_increment:$('#recommended_amount').val(),
+                lm_salary_increment: $('#recommended_amount').val(),
                 kpi_score: $('.fourty_percent_of_achived_weight')
                     .text(), // This should be populated from KPI evaluation
                 total_score: $('.total_perforance')

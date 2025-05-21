@@ -69,7 +69,8 @@
                                                 class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
                                     </td>
                                     <td>{{ array_sum(array_column($kpi_assign->toArray(), 'target')) }}</td>
-                                    <td>{{ array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) }}</td>
+                                                                        <td>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'target')) *100/ array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')), 2) }}%</td>
+
                                 </tr>
                             </tfoot>
                         </table>
@@ -81,7 +82,7 @@
                                         <th style="width: 40px;">Sl#</th>
                                         <th>Core Competency</th>
                                         <th style="width: 80px;">Score</th>
-                                        <th style="width: 260px;">LM Score</th>
+                                        <th  class="text-center" style="width: 260px;">LM Score</th>
                                     </tr>
                                 </thead>
                                 <tbody>
