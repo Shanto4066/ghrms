@@ -1613,7 +1613,7 @@
 
         function checkLength(elem) {
             if (elem.value.length == 50) {
-                message('Its short Note (Max Length 50)', '#DC5F00', 'white', 'warning', 'Stupid !!');
+                message('Its short Note (Max Length 50)', '#DC5F00', 'white', 'warning', 'Warning !!');
             }
         }
 
