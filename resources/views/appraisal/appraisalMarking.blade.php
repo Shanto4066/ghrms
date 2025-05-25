@@ -52,18 +52,18 @@
                                     </tr>
                                 </thead>
                                 <tbody>
+
                                     @foreach ($kpi_assign as $kpi_a)
                                         <tr>
-                                            <td>{{ $kpi_a->name  }}</td>
-                                            <td>{{ $kpi_a->kra_name  }}</td>
+                                            <td>{{ $kpi_a->name }}</td>
+                                            <td>{{ $kpi_a->kra_name }}</td>
                                             <td>{{ $kpi_a->weight }}</td>
                                             <td>{{ $kpi_a->achive_weight }} </td>
-                                            <td>{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} - {{ $kpi_a->measure_by }}) </small>
+                                            <td>{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
+                                                    {{ $kpi_a->measure_by }}) </small>
                                                 <br>
-                                                {{ $kpi_a->pid }}
-                                                out of
                                                 @php
-                                                    if($kpi_a->frequency == 'Monthly') {
+                                                    if ($kpi_a->frequency == 'Monthly') {
                                                         $total = 12;
                                                     } elseif ($kpi_a->frequency == 'Quarterly') {
                                                         $total = 4;
@@ -72,8 +72,23 @@
                                                     } else {
                                                         $total = 52;
                                                     }
+
+                                                    $count = 0;
+                                                    if ($kpi_a->pid != $total) {
+                                                        $count++;
+                                                    } else {
+                                                    }
                                                 @endphp
-                                                {{ $total }}
+                                                @if ($kpi_a->pid != $total)
+                                                    <span class="text-danger">{{ $kpi_a->pid }} out of
+                                                        {{ $total }}</span>
+                                                @else
+                                                    <span class="text-success">{{ $kpi_a->pid }} out of
+                                                        {{ $total }}</span>
+                                                @endif
+
+                                                <br>
+
                                             </td>
                                             <td>{{ $kpi_a->kpi_percent }}</td>
                                         </tr>
@@ -93,6 +108,15 @@
                                     </tr>
                                 </tfoot>
                             </table>
+                            @if ($count > 0)
+                                <div class="my-5 float-end">
+                                    <input type="checkbox" id="agreed" name="agreed" value=""
+                                        class="form-check-input me-2">
+                                    <label for="agreeCheckbox" class="form-check-label">
+                                        <b>Incomplete KPI, please check if you agree.</b>
+                                    </label>
+                                </div>
+                            @endif
 
                             <form>
                                 <table class="table table-bordered align-middle">
@@ -783,10 +807,20 @@
 
         // Submit Appraisal Function
         function submitAppraisal() {
+            const count = '{{ $count }}';
+            if (count > 0) {
+                if ($("#agreed").prop('checked') != true) {
+                    message('Incomplete KPI, please check if you agree', '#FF0000', 'white', 'error', 'Error');
+                    $('#agreed').focus();
+                    return false;
+                }
+
+            }
+
             const scores = calculateScores();
             const formData = {
                 emp_mid: '{{ $kpi_assign[0]->emp_id }}',
-                year: '{{ date('Y') }}',
+                year: '{{ date('Y', strtotime($kpi_assign[0]->end_date)) }}',
                 score_a1: $('input[name="score_a1"]').val(),
                 score_a2: $('input[name="score_a2"]').val(),
                 score_a3: $('input[name="score_a3"]').val(),
@@ -830,7 +864,7 @@
                     if (response.success) {
                         message('Appraisal submitted successfully', '#29912b', 'white', 'error',
                             'Success');
-                        window.location.reload();
+                        // window.location.reload();
                     } else {
                         message(response.message || 'Failed to submit appraisal', '#FF0000',
                             'white', 'error',
