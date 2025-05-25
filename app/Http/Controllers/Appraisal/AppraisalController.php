@@ -72,7 +72,7 @@ class AppraisalController extends Controller
             ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
             ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
             ->get();
-        // dd($kpi_assign);
+
         return view('appraisal.appraisalMarking', compact('kpi_assign'));
     }
 

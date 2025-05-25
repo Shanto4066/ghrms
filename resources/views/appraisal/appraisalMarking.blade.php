@@ -58,7 +58,9 @@
                                             <td>{{ $kpi_a->kpi->kra->kra_name ?? '' }}</td>
                                             <td>{{ $kpi_a->weight }}</td>
                                             <td>{{ $kpi_a->achive_weight }} </td>
-                                            <td>{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} - {{ $kpi_a->measure_by }}) </small></td>
+                                            <td>{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} - {{ $kpi_a->measure_by }}) </small>
+                                            {{ $kpi_a->performances->count()   }}
+                                            </td>
                                             <td>{{ $kpi_a->kpi_percent }}</td>
                                         </tr>
                                     @endforeach

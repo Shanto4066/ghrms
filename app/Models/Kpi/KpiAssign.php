@@ -58,4 +58,9 @@ class KpiAssign extends Model
         return $this->belongsTo(KpiPerformance::class, 'id', 'kpi_assign_id');
     }
 
+    public function performances()
+    {
+        return $this->hasMany(KpiPerformance::class, 'kpi_assign_id', 'id');
+    }
+
 }
