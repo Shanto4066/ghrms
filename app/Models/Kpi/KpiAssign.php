@@ -60,6 +60,7 @@ class KpiAssign extends Model
 
     public function performances()
     {
+        dd($this);
         return $this->hasMany(KpiPerformance::class, 'kpi_assign_id', 'id');
     }
 

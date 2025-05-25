@@ -54,12 +54,26 @@
                                 <tbody>
                                     @foreach ($kpi_assign as $kpi_a)
                                         <tr>
-                                            <td>{{ $kpi_a->kpi->name ?? '' }}</td>
-                                            <td>{{ $kpi_a->kpi->kra->kra_name ?? '' }}</td>
+                                            <td>{{ $kpi_a->name  }}</td>
+                                            <td>{{ $kpi_a->kra_name  }}</td>
                                             <td>{{ $kpi_a->weight }}</td>
                                             <td>{{ $kpi_a->achive_weight }} </td>
                                             <td>{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} - {{ $kpi_a->measure_by }}) </small>
-                                            {{ $kpi_a->performances->count()   }}
+                                                <br>
+                                                {{ $kpi_a->pid }}
+                                                out of
+                                                @php
+                                                    if($kpi_a->frequency == 'Monthly') {
+                                                        $total = 12;
+                                                    } elseif ($kpi_a->frequency == 'Quarterly') {
+                                                        $total = 4;
+                                                    } elseif ($kpi_a->frequency == 'Yearly') {
+                                                        $total = 1;
+                                                    } else {
+                                                        $total = 52;
+                                                    }
+                                                @endphp
+                                                {{ $total }}
                                             </td>
                                             <td>{{ $kpi_a->kpi_percent }}</td>
                                         </tr>
