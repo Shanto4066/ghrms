@@ -50,10 +50,11 @@ use App\Http\Controllers\Leave\LeaveResponsibleController;
 use App\Http\Controllers\contact\ContactDirectoryController;
 use App\Http\Controllers\Leave\DutyTravelApprovalController;
 use App\Http\Controllers\Attendance\TeamAttendanceController;
+use App\Http\Controllers\Appraisal\EmpAppraisalScoreController;
+use App\Http\Controllers\Appraisal\EmpAppraisalReportController;
 use App\Http\Controllers\Attendance\AttendanceDashboardController;
 use App\Http\Controllers\Attendance\LateAttendanceApplicationController;
 use App\Http\Controllers\Attendance\LateAttendanceApplicationApproveController;
-use App\Http\Controllers\Appraisal\EmpAppraisalScoreController;
 
 
 /*
@@ -458,7 +459,11 @@ Route::group(['middleware' => ['auth','web']], function () {
 
     // Appraisal Score
     Route::post('/appraisal-score/save', [EmpAppraisalScoreController::class, 'save'])->name('appraisal.score.save');
+    Route::post('/appraisal-score/Hobu/save', [EmpAppraisalScoreController::class, 'saveHobu'])->name('appraisal.HoBu.save');
     Route::get('/appraisal-score/get', [EmpAppraisalScoreController::class, 'get'])->name('appraisal.score.get');
+
+    // apprisal report
+    Route::get('/appraisal-report', [EmpAppraisalReportController::class, 'index'])->name('appraisal.report.index');
 
 });
 Route::middleware('auth')->group(function () {

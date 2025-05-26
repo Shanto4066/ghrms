@@ -539,6 +539,7 @@
                                         <span class="fw-bold">Part-2 Job Specific KPI-100 [60%]</span>
                                         <b>Auto Increment Value BDT<span
                                                 class="clearfix float-end new_salary px-4"></span></b>
+                                        <input type="hidden" name="incremented_amount" id="incremented_amount">
                                     </div>
 
                                     <table class="table table-bordered table-sm mt-2">
@@ -759,6 +760,7 @@
 
             }
             $('.new_salary').html(new Intl.NumberFormat().format(new_salary.toFixed(0)));
+            $('#incremented_amount').val(new_salary.toFixed(2));
             return {
                 coreScore: coreScore.toFixed(2),
                 sectionAScore,
@@ -840,6 +842,7 @@
                 score_d5: $('input[name="score_d5"]').val(),
                 remarks: $('textarea[name="remarks"]').val(),
                 core_score: scores.coreScore,
+                incremented_amount: $('#incremented_amount').val(),
                 lm_salary_increment: $('#recommended_amount').val(),
                 kpi_score: $('.fourty_percent_of_achived_weight')
                     .text(), // This should be populated from KPI evaluation
@@ -865,6 +868,7 @@
                         message('Appraisal submitted successfully', '#29912b', 'white', 'error',
                             'Success');
                         // window.location.reload();
+                        window.location.href = '{{ route('appraisal.index') }}';
                     } else {
                         message(response.message || 'Failed to submit appraisal', '#FF0000',
                             'white', 'error',

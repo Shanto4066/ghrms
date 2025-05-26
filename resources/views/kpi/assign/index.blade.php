@@ -264,11 +264,23 @@
                                         </label>
                                         <select class="form-select" id="measure_by" name="measure_by" required disabled>
                                             <option value="">Select Measure</option>
-                                            <option value="Percent">Percent</option>
                                             <option value="Number">Number</option>
-                                            <option value="Time">Time</option>
+                                            <option value="Percent">Percent</option>
+                                            <option value="Currency Generate">Currency Generate</option>
+                                            <option value="Hours Log">Hours Log</option>
+                                            <option value="Days">Days</option>
+                                            <option value="Weeks">Weeks</option>
+                                            <option value="Months">Months</option>
+                                            <option value="Binary">Binary</option>
+                                            <option value="Rating">Rating</option>
+                                            <option value="Score">Score</option>
+                                            <option value="Time to Resolve">Time to Resolve</option>
+                                            <option value="Deadline">Deadline</option>
+                                            <option value="Frequency">Frequency</option>
+                                            <option value="Milestone">Milestone</option>
                                         </select>
                                         <div class="invalid-feedback">Please select measure type.</div>
+                                        <span class="text-black show-measure-info" style="font-size: 11px; margin-top: 10px;"></span>
                                     </div>
 
                                     <!-- Target Input -->
@@ -990,5 +1002,58 @@
                 });
             }, 100);
         });
+
+        // value of #measure_by
+        $('#measure_by').on('change', function() {
+            // Clear previous info
+            $('.show-measure-info').text('');
+            var measureByTexts = $(this).val();
+
+            if(measureByTexts == 'Number'){
+                $('.show-measure-info').text('ex: Number -Complete 12 projects, Handle 100 customer tickets');
+
+            }
+            else if(measureByTexts == 'Percent'){
+                $('.show-measure-info').text('ex: Percentage (%)- Achieve 95% customer satisfaction');
+            }
+            else if(measureByTexts == 'Currency Generate'){
+                $('.show-measure-info').text('ex: Currency Generate- BDT. 50,000 in sales');
+            }
+            else if(measureByTexts == 'Hours Log'){
+                $('.show-measure-info').text('ex: Hours Log- 160 work hours per month');
+            }
+            else if(measureByTexts == 'Days'){
+                $('.show-measure-info').text('ex: Days- Complete task within 5 days');
+            }
+            else if(measureByTexts == 'Weeks'){
+                $('.show-measure-info').text('ex: Weeks- Deliver module in 3 weeks');
+            }
+            else if(measureByTexts == 'Months'){
+                $('.show-measure-info').text('ex: Months- Achieve monthly target for 3 consecutive months');
+            }
+            else if(measureByTexts == 'Binary'){
+                $('.show-measure-info').text('ex: Binary- (Yes/No) Submit report (Yes/No)');
+            }
+            else if(measureByTexts == 'Rating'){
+                $('.show-measure-info').text('ex: Rating- Scale Get minimum 4/5 in performance rating');
+            }
+            else if(measureByTexts == 'Score'){
+                $('.show-measure-info').text('ex: Score- (Numeric) Achieve at least 80 out of 100 in training assessment');
+            }
+            else if(measureByTexts == 'Time to Resolve'){
+                $('.show-measure-info').text('ex: Time to Resolve- Resolve issues within 2 hours');
+            }
+            else if(measureByTexts == 'Deadline-Based'){
+                $('.show-measure-info').text('ex: Deadline-Based Finish task by 25th of the month');
+            }
+            else if(measureByTexts == 'Frequency'){
+                $('.show-measure-info').text('ex: Frequency- Conduct 2 team meetings per week');
+            }
+            else if(measureByTexts == 'Milestone'){
+                $('.show-measure-info').text('ex: Milestone-Launch phase 1 by Q2');
+            }
+
+        });
+
     </script>
 @endsection

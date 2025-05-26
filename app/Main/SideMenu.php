@@ -482,14 +482,7 @@ class SideMenu
                 'icon'     => 'server',
                 'title'    => 'Appraisal',
                 'sub_menu' => [
-                    'my_appraisal' => [
-                        'icon'       => 'airplay',
-                        'route_name' => 'appraisal.index',
-                        'params'     => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title'      => 'My Appraisal',
-                    ],
+
                     'emp_appraisal' => [
                         'icon'       => 'airplay',
                         'route_name' => 'appraisal.index',
@@ -497,7 +490,15 @@ class SideMenu
                             'layout' => 'side-menu',
                         ],
                         'title'      => 'Employee Appraisal',
-                    ]
+                    ],
+                    'apprial_reports' => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'appraisal.report.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Report',
+                    ],
                 ],
             ],
 

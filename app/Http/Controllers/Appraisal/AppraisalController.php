@@ -67,10 +67,6 @@ class AppraisalController extends Controller
 
     public function get_apprisal_data_by_empid($id)
     {
-        // $kpi_assign = KpiAssign::where('emp_id', $id)
-        //     ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
-        //     ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
-        //     ->get();
 
         $kpi_assign = DB::table('kpi_assigns as asi')
             ->leftJoin('kpis as kp', 'asi.kpi_id', '=', 'kp.id')

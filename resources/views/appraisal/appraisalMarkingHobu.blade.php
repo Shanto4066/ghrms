@@ -515,26 +515,9 @@
             const formData = {
                 emp_mid: '{{ $kpi_assign[0]->emp_id }}',
                 year: '{{ date('Y') }}',
-                score_a1: $('input[name="score_a1"]').val(),
-                score_a2: $('input[name="score_a2"]').val(),
-                score_a3: $('input[name="score_a3"]').val(),
-                score_a4: $('input[name="score_a4"]').val(),
-                score_a5: $('input[name="score_a5"]').val(),
-                score_b1: $('input[name="score_b1"]').val(),
-                score_b2: $('input[name="score_b2"]').val(),
-                score_b3: $('input[name="score_b3"]').val(),
-                score_c1: $('input[name="score_c1"]').val(),
-                score_c2: $('input[name="score_c2"]').val(),
-                score_c3: $('input[name="score_c3"]').val(),
-                score_c4: $('input[name="score_c4"]').val(),
-                score_d1: $('input[name="score_d1"]').val(),
-                score_d2: $('input[name="score_d2"]').val(),
-                score_d3: $('input[name="score_d3"]').val(),
-                score_d4: $('input[name="score_d4"]').val(),
-                score_d5: $('input[name="score_d5"]').val(),
                 remarks: $('textarea[name="remarks"]').val(),
                 core_score: scores.coreScore,
-                lm_salary_increment: $('#recommended_amount').val(),
+                hobu_salary_increment: $('#hobu_salary_increment').val(),
                 kpi_score: $('.fourty_percent_of_achived_weight')
                     .text(), // This should be populated from KPI evaluation
                 total_score: $('.total_perforance')
@@ -548,7 +531,7 @@
 
             // Send AJAX request
             $.ajax({
-                url: '{{ route('appraisal.score.save') }}',
+                url: '{{ route('appraisal.HoBu.save') }}',
                 method: 'POST',
                 data: formData,
                 headers: {
@@ -558,7 +541,9 @@
                     if (response.success) {
                         message('Appraisal submitted successfully', '#29912b', 'white', 'error',
                             'Success');
-                        window.location.reload();
+                        // window.location.reload();
+                        window.location.href = '{{ route('appraisal.index') }}';
+
                     } else {
                         message(response.message || 'Failed to submit appraisal', '#FF0000',
                             'white', 'error',
