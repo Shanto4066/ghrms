@@ -253,6 +253,10 @@
                                 '<button type="button" class="btn btn-sm btn-warning" onclick="viewDetailsHobu(' +
                                 row.emp_id + ')">' +
                                 '<i class="fas fa-eye me-1"></i>Details (HoBu)</button>';
+                                html +=
+                                '<button type="button" class="btn btn-sm w3-teal" onclick="viewDetailsHRD(' +
+                                row.emp_id + ')">' +
+                                '<i class="fas fa-eye me-1"></i>Details (HR)</button>';
                         } else if (auth == 4) {
 
                             html +=
@@ -445,6 +449,13 @@
 
 
             let url = "{{ route('appraisal.get-apprisal-data-by-empid-hobu', ':emp_id') }}";
+            url = url.replace(':emp_id', emp_id);
+            document.location.href = url;
+        }
+        function viewDetailsHRD(emp_id) {
+
+
+            let url = "{{ route('appraisal.get-apprisal-data-by-empid-hrd', ':emp_id') }}";
             url = url.replace(':emp_id', emp_id);
             document.location.href = url;
         }

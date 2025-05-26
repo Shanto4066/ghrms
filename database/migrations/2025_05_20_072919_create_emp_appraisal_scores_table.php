@@ -37,11 +37,14 @@ return new class extends Migration
             $table->boolean('promotionCheckbox')->default(false);
             $table->boolean('HoBupromotionCheckbox')->default(false);
             $table->integer('lm_recomended_designation')->nullable();
+            $table->text('hr_recommendation')->nullable();
+            $table->integer('HR_promotionCheckbox')->nullable();
             $table->text('remarks')->nullable();
             $table->text('lm_recommendation')->nullable();
             $table->decimal('incremented_amount', 9, 2)->nullable();
             $table->text('hobu_recommendation')->nullable();
             $table->decimal('lm_salary_increment', 9, 2)->nullable();
+            $table->decimal('hr_salary_increment', 9, 2)->nullable();
             $table->decimal('hobu_salary_increment', 9, 2)->nullable();
             $table->decimal('core_score', 5, 2)->default(0);
             $table->decimal('kpi_score', 5, 2)->default(0);

@@ -69,6 +69,20 @@ class EmpAppraisalScoreController extends Controller
         return response()->json(['success' => true, 'data' => $app]);
 
     }
+    public function saveHR(Request $request)
+    {
+        // dd($request->all());
+        $app = EmpAppraisalScore::where('emp_mid', $request->emp_mid)
+            ->where('year', $request->year)
+            ->first();
+        $app->hr_salary_increment = $request->hr_salary_increment;
+        $app->hr_recommendation = $request->remarks;
+        $app->HoBupromotionCheckbox = $request->HR_promotionCheckbox;
+        $app->save();
+        // dd($app);
+        return response()->json(['success' => true, 'data' => $app]);
+
+    }
 
     public function get(Request $request)
     {

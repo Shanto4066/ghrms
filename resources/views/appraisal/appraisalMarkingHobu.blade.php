@@ -327,6 +327,7 @@
                                                 <td class="text-center fw">
                                                     <input type="checkbox" id="notForThisCycleCheckbox"
                                                         name="notForThisCycleCheckbox" value="1">
+                                                </td>
 
                                             </tr>
                                         </tbody>
