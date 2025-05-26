@@ -15,13 +15,16 @@
                             <select class="custom-select w-100 form-control select2 department_list" id="comp_name"
                                 name="comp_name" form="attendance-search">
                                 <option value="">All Company</option>
+                                @foreach ($companies as $company)
+                                    <option value="{{ $company->cname }}">{{ $company->cname }}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-label-group in-border mt-3">
-                            <select class="custom-select w-100 form-control select2 department_list" id="comp_name"
-                                name="comp_name" form="attendance-search">
+                            <select class="custom-select w-100 form-control select2 department_list" id="period_id"
+                                name="period_id" form="attendance-search">
                                 <option value="">KPI Period</option>
                                 @foreach ($periods as $period)
                                     <option value="{{ $period->id }}">{{ $period->period }}</option>
@@ -36,13 +39,14 @@
 
         <div class="table-responsive">
 
-            <table class="table  table-hover table-striped border table-bordered table-hover" id="EntryTable" width="100%">
+            <table class="table  table-hover table-striped border table-bordered table-hover" id="EntryTable"
+                width="100%">
                 <thead>
                     <tr class="intro-y-">
                         <th>Employee Details</th>
                         <th>Designation & Department</th>
                         <th>Company</th>
-                        <th>Own Achivment</th>
+                        <th>KPI Score</th>
                         <th>LM Evaulation</th>
                         <th>Auto Increment</th>
                         <th>LM Increment Amount</th>
@@ -52,8 +56,34 @@
                         <th>HR Remarks</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody class="filtered-data">
+                    @foreach ($EmpAppraisalScores as $eas)
+                        <tr>
+                            <td>
+                                {{ $eas->full_name }}
+                                <br>
+                                <span class="w3-text-blue">{{ $eas->emp_code }}</span>
 
+                            </td>
+                            <td>
+                                {{ $eas->desig_name }}
+                                <br>
+                                <span class="w3-text-blue">{{ $eas->depart_name }}</span>
+                            </td>
+                            <td>{{ $eas->company }}</td>
+                            <td>{{ $eas->kpi_score }}</td>
+                            <td>{{ $eas->core_score }}</td>
+                            <td>{{ $eas->incremented_amount }}</td>
+                            <td>{{ $eas->lm_salary_increment }}</td>
+                            <td>{{ $eas->hobu_salary_increment }}</td>
+                            <td>{{ $eas->remarks }}</td>
+                            <td>{{ $eas->hobu_recommendation }}</td>
+                            <td>
+                                <textarea name="" id="" cols="10" rows="1"></textarea>
+                            </td>
+
+                        </tr>
+                    @endforeach
                 </tbody>
             </table>
         </div>
@@ -63,5 +93,48 @@
     @endpush
 @endsection
 @section('script')
-    <script></script>
+    <script>
+        $("#comp_name").on("change", function() {
+            var selectedCompany = $(this).val();
+
+
+            $.ajax({
+
+                url: "{{ route('appraisal.report.filter') }}",
+                type: 'GET',
+                data: {
+                    comp_name: selectedCompany,
+                    // period_id: $("#period_id").val()
+                },
+                success: function(response) {
+                    // Update the table with the filtered data
+                    $('.filtered-data').empty();
+                    if (response.length === 0) {
+                        $('.filtered-data').append('<tr><td colspan="11" class="text-center">No data found</td></tr>');
+                        return;
+                    }
+                    $.each(response, function(index, value) {
+                        $('.filtered-data').append(
+                            `<tr>
+                                <td>${value.full_name} <br>
+
+                                    <span class="w3-text-blue">${value.emp_code}</span></td>
+                                <td>${value.desig_name}<br><span class="w3-text-blue">${value.depart_name}</span></td>
+                                <td>${value.company}</td>
+                                <td>${value.kpi_score}</td>
+                                <td>${value.core_score}</td>
+                                <td>${value.incremented_amount}</td>
+                                <td>${value.lm_salary_increment}</td>
+                                <td>${value.hobu_salary_increment}</td>
+                                <td>${value.remarks}</td>
+                                <td>${value.hobu_recommendation}</td>
+                                <td><textarea name="" id="" cols="10" rows="1"></textarea></td>
+                            </tr>`
+                        );
+
+                    });
+                }
+            });
+        });
+    </script>
 @endsection
