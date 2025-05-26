@@ -298,6 +298,43 @@
 
                                 </table>
                             </div>
+                            @if ($kpi_assign[0]->promotionCheckbox == 1)
+                                <div class=" mt-2">
+                                    <span class="fw-bold">Promosion Recommendation</span>
+                                    <br>
+
+                                    <table class="table table-bordered table-sm mt-2">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center">Current Designation</th>
+                                                <th class="text-center">Recommended Designation</th>
+                                                <th class="text-center">Recommended </th>
+                                                <th class="text-center">Not for this cycle</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-center">
+                                                    <b>{{ $kpi_assign[0]->desig_name }}</b>
+                                                </td>
+                                                <td class="text-center fw">
+                                                    <b>{{ $designation->desig_name }}</b>
+                                                </td>
+                                                <td class="text-center fw">
+                                                    <input type="checkbox" id="HoBupromotionCheckbox"
+                                                        name="promotionCheckbox" value="1">
+                                                </td>
+                                                <td class="text-center fw">
+                                                    <input type="checkbox" id="notForThisCycleCheckbox"
+                                                        name="notForThisCycleCheckbox" value="1">
+
+                                            </tr>
+                                        </tbody>
+
+                                    </table>
+                                </div>
+                            @endif
+
                             <div class="mb-2 mt-3">
                                 <div class="row mt-2">
 
@@ -522,6 +559,7 @@
                     .text(), // This should be populated from KPI evaluation
                 total_score: $('.total_perforance')
                     .text(), // Initially same as core score, will be updated with KPI
+                HoBupromotionCheckbox: $('#HoBupromotionCheckbox').is(':checked') ? 1 : 0,
             };
 
             // Show loading state

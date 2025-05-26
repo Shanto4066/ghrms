@@ -40,6 +40,8 @@ class EmpAppraisalScoreController extends Controller
             'kpi_score' => 'nullable',
             'total_score' => 'nullable',
             'incremented_amount' => 'nullable',
+            'promotionCheckbox' => 'nullable',
+            'lm_recomended_designation' => 'nullable',
         ]);
 
         $score = EmpAppraisalScore::updateOrCreate(
@@ -55,12 +57,13 @@ class EmpAppraisalScoreController extends Controller
 
     public function saveHobu(Request $request)
     {
-
+        // dd($request->all());
         $app = EmpAppraisalScore::where('emp_mid', $request->emp_mid)
             ->where('year', $request->year)
             ->first();
         $app->hobu_salary_increment = $request->hobu_salary_increment;
         $app->hobu_recommendation = $request->remarks;
+        $app->HoBupromotionCheckbox = $request->HoBupromotionCheckbox;
         $app->save();
 
         return response()->json(['success' => true, 'data' => $app]);

@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\Appraisal;
 
 use App\Http\Controllers\Controller;
+use App\Models\designations;
 use App\Models\Kpi\KpiAssign;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -68,6 +69,8 @@ class AppraisalController extends Controller
     public function get_apprisal_data_by_empid($id)
     {
 
+        $designations = designations::orderBy('id', 'DESC')->get();
+
         $kpi_assign = DB::table('kpi_assigns as asi')
             ->leftJoin('kpis as kp', 'asi.kpi_id', '=', 'kp.id')
             ->leftJoin('kras as kr', 'kp.kra_id', '=', 'kr.id')
@@ -77,18 +80,18 @@ class AppraisalController extends Controller
             ->select(
                 'asi.id', 'ei.emp_code', 'ei.desig_name', 'ei.depart_name', 'ei.company',
                 'kp.name', 'kr.kra_name', 'asi.weight', 'asi.achive_weight', 'asi.target',
-                'asi.frequency', 'asi.measure_by', 'asi.kpi_percent', 'ei.full_name','ei.gross_salary','ei.id as emp_id','kp_period.end_date',
+                'asi.frequency', 'asi.measure_by', 'ei.desig_name', 'asi.kpi_percent', 'ei.full_name', 'ei.gross_salary', 'ei.id as emp_id', 'kp_period.end_date',
                 DB::raw('COUNT(per.id) as pid')
             )
             ->where('asi.emp_id', $id)
             ->groupBy(
                 'asi.id', 'ei.emp_code', 'ei.desig_name', 'ei.depart_name', 'ei.company',
                 'kp.name', 'kr.kra_name', 'asi.weight', 'asi.achive_weight', 'asi.target',
-                'asi.frequency', 'asi.measure_by', 'asi.kpi_percent','ei.full_name','ei.gross_salary','ei.id'
+                'asi.frequency', 'asi.measure_by', 'asi.kpi_percent', 'ei.full_name', 'ei.gross_salary', 'ei.id', 'ei.desig_name'
             )
             ->get();
         // dd($kpi_assign);
-        return view('appraisal.appraisalMarking', compact('kpi_assign'));
+        return view('appraisal.appraisalMarking', compact('kpi_assign', 'designations'));
     }
 
     public function get_apprisal_data_by_empid_hobu($id)
@@ -99,7 +102,14 @@ class AppraisalController extends Controller
             ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->get();
 
-        return view('appraisal.appraisalMarkingHobu', compact('kpi_assign'));
+            if($kpi_assign[0]->lm_recomended_designation){
+
+                $designation = designations::where('id', $kpi_assign[0]->lm_recomended_designation)->first();
+            }else{
+                $designation = [];
+            }
+
+        return view('appraisal.appraisalMarkingHobu', compact('kpi_assign','designation'));
     }
 
 }

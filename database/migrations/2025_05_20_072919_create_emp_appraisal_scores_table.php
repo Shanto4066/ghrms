@@ -34,6 +34,9 @@ return new class extends Migration
             $table->integer('score_d3')->default(0);
             $table->integer('score_d4')->default(0);
             $table->integer('score_d5')->default(0);
+            $table->boolean('promotionCheckbox')->default(false);
+            $table->boolean('HoBupromotionCheckbox')->default(false);
+            $table->integer('lm_recomended_designation')->nullable();
             $table->text('remarks')->nullable();
             $table->text('lm_recommendation')->nullable();
             $table->decimal('incremented_amount', 9, 2)->nullable();

@@ -601,7 +601,49 @@
                                                 name="lm_salary_increment" value="">
                                         </div>
                                     </div>
+                                </div>
+                                <div class="mb-2 mt-3">
+                                    <div class="row mt-2">
 
+                                        <div class="col-md-2 form-check d-flex align-items-center justify-content-center" style="padding-left: 60px;">
+                                            <input class="form-check-input" type="checkbox" id="promotionCheckbox"
+                                                name="promotion" value="1">
+                                            <label class="form-check-label" for="promotionCheckbox">
+                                                Promotion
+                                            </label>
+                                        </div>
+                                        <div class="col-md-2 form-check d-flex align-items-center justify-content-center" >
+                                            <input  class="form-check-input" type="checkbox" id="promotionCheckbox1"
+                                                name="promotion" value="1">
+                                            <label class="form-check-label" for="promotionCheckbox1">
+                                                Not this Cycle
+                                            </label>
+                                        </div>
+
+                                        <div class="col-md-3 " id="present_design_div">
+
+                                            <label class="form-check-label" for="">
+                                                Present Designation
+                                            </label>
+
+                                            <input class="form-control " type="text" id="present_designation"
+                                                name="" value="{{ $kpi_assign[0]->desig_name }}" disabled>
+                                        </div>
+
+                                        <div class="col-md-3 d-none" id="recommended_design_div">
+                                            <label class="form-check-label" for="incrementCheckbox">
+                                                Recommended Designation
+                                            </label>
+
+                                            <select name="lm_recomended_designation" class="form-control designation" id="lm_recomended_designation">
+                                                <option value="">Select Designation</option>
+                                                @foreach ($designations as $designation)
+                                                    <option value="{{ $designation->id }}">{{ $designation->desig_name }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="mb-3 mt-4">
 
@@ -666,6 +708,22 @@
                 // $('#present_salary_div').addClass('d-none');
                 $('#recommended_amount_div').addClass('d-none');
             }
+        });
+
+        $('#promotionCheckbox').change(function() {
+            if ($(this).is(':checked')) {
+                // $('#present_salary_div').removeClass('d-none');
+                $('#recommended_design_div').removeClass('d-none');
+            } else {
+                // $('#present_salary_div').addClass('d-none');
+                $('#recommended_design_div').addClass('d-none');
+            }
+        });
+
+        $('.designation').select2({
+            placeholder: 'Select Designation',
+            allowClear: true,
+            width: '100%'
         });
         // Handle paste
         $('.score-input').on('paste', function(e) {
@@ -848,6 +906,8 @@
                     .text(), // This should be populated from KPI evaluation
                 total_score: $('.total_perforance')
                     .text(), // Initially same as core score, will be updated with KPI
+                promotionCheckbox: $('#promotionCheckbox').is(':checked') ? 1 : 0,
+                lm_recomended_designation: $('#lm_recomended_designation').val(),
             };
 
             // Show loading state
