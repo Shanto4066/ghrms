@@ -78,14 +78,14 @@ class AppraisalController extends Controller
             ->leftJoin('kpi_periods as kp_period', 'asi.period_id', '=', 'kp_period.id')
             ->leftJoin('kpi_performances as per', 'asi.id', '=', 'per.kpi_assign_id')
             ->select(
-                'asi.id', 'ei.emp_code', 'ei.desig_name', 'ei.depart_name', 'ei.company',
+                'asi.id', 'ei.emp_code','ei.image_path' ,'ei.desig_name', 'ei.depart_name', 'ei.company',
                 'kp.name', 'kr.kra_name', 'asi.weight', 'asi.achive_weight', 'asi.target',
                 'asi.frequency', 'asi.measure_by', 'ei.desig_name', 'asi.kpi_percent', 'ei.full_name', 'ei.gross_salary', 'ei.id as emp_id', 'kp_period.end_date',
                 DB::raw('COUNT(per.id) as pid')
             )
             ->where('asi.emp_id', $id)
             ->groupBy(
-                'asi.id', 'ei.emp_code', 'ei.desig_name', 'ei.depart_name', 'ei.company',
+                'asi.id', 'ei.emp_code','ei.image_path' , 'ei.desig_name', 'ei.depart_name', 'ei.company',
                 'kp.name', 'kr.kra_name', 'asi.weight', 'asi.achive_weight', 'asi.target',
                 'asi.frequency', 'asi.measure_by', 'asi.kpi_percent', 'ei.full_name', 'ei.gross_salary', 'ei.id', 'ei.desig_name'
             )
