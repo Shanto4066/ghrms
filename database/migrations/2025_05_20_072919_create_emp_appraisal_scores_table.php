@@ -46,13 +46,34 @@ return new class extends Migration
             $table->decimal('lm_salary_increment', 9, 2)->nullable();
             $table->decimal('hr_salary_increment', 9, 2)->nullable();
             $table->decimal('hobu_salary_increment', 9, 2)->nullable();
+
+            $table->boolean('lm_succession_planing_pool')->default(false);
+            $table->boolean('lm_hipo')->default(false);
+            $table->boolean('lm_training_recommended')->default(false);
+            $table->text('lm_training_name')->nullable();
+
+            $table->boolean('hobu_succession_planing_pool')->default(false);
+            $table->boolean('hobu_hipo')->default(false);
+            $table->boolean('hobu_training_recommended')->default(false);
+
+            $table->boolean('hr_succession_planing_pool')->default(false);
+            $table->boolean('hr_hipo')->default(false);
+            $table->boolean('hr_training_recommended')->default(false);
+
+            $table->decimal('approved_increment', 9, 2)->nullable();
+            $table->text('final_note')->nullable();
+            $table->integer('approved_designation')->nullable();
+
+            $table->boolean('approved_succession_planing_pool')->default(false);
+            $table->boolean('approved_hipo')->default(false);
+            $table->boolean('approve_training_recommended')->default(false);
+
             $table->decimal('core_score', 5, 2)->default(0);
             $table->decimal('kpi_score', 5, 2)->default(0);
             $table->decimal('total_score', 5, 2)->default(0);
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
-
         });
     }
 

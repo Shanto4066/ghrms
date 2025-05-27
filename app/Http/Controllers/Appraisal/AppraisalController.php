@@ -80,14 +80,14 @@ class AppraisalController extends Controller
             ->select(
                 'asi.id', 'ei.emp_code','ei.image_path' ,'ei.desig_name', 'ei.depart_name', 'ei.company',
                 'kp.name', 'kr.kra_name', 'asi.weight', 'asi.achive_weight', 'asi.target',
-                'asi.frequency', 'asi.measure_by', 'ei.desig_name', 'asi.kpi_percent', 'ei.full_name', 'ei.gross_salary', 'ei.id as emp_id', 'kp_period.end_date',
+                'asi.frequency', 'asi.measure_by', 'ei.desig_name', 'asi.kpi_percent', 'ei.full_name', 'ei.gross_salary', 'ei.id as emp_id', 'kp_period.end_date','ei.doj',
                 DB::raw('COUNT(per.id) as pid')
             )
             ->where('asi.emp_id', $id)
             ->groupBy(
                 'asi.id', 'ei.emp_code','ei.image_path' , 'ei.desig_name', 'ei.depart_name', 'ei.company',
                 'kp.name', 'kr.kra_name', 'asi.weight', 'asi.achive_weight', 'asi.target',
-                'asi.frequency', 'asi.measure_by', 'asi.kpi_percent', 'ei.full_name', 'ei.gross_salary', 'ei.id', 'ei.desig_name'
+                'asi.frequency', 'asi.measure_by', 'asi.kpi_percent', 'ei.full_name', 'ei.gross_salary', 'ei.id', 'ei.desig_name','ei.doj'
             )
             ->get();
         // dd($kpi_assign);
@@ -127,6 +127,23 @@ class AppraisalController extends Controller
             }
 
         return view('appraisal.appraisalMarkingHRD', compact('kpi_assign','designation'));
+    }
+    public function get_apprisal_data_by_empid_mgt($id)
+    {
+        $kpi_assign = KpiAssign::where('emp_id', $id)
+            ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
+            ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
+            ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
+            ->get();
+
+            if($kpi_assign[0]->lm_recomended_designation){
+
+                $designation = designations::where('id', $kpi_assign[0]->lm_recomended_designation)->first();
+            }else{
+                $designation = [];
+            }
+
+        return view('appraisal.appraisalMarkingMGT', compact('kpi_assign','designation'));
     }
 
 }

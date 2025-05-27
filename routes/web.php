@@ -454,6 +454,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/get-apprisal-data-by-empid/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid'])->name('appraisal.get-apprisal-data-by-empid');
     Route::get('/get-apprisal-data-by-empid/hobu/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid_hobu'])->name('appraisal.get-apprisal-data-by-empid-hobu');
     Route::get('/get-apprisal-data-by-empid/hrd/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid_hrd'])->name('appraisal.get-apprisal-data-by-empid-hrd');
+    Route::get('/get-apprisal-data-by-empid/mgt/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid_mgt'])->name('appraisal.get-apprisal-data-by-empid-mgt');
 
     // New route for bulk LM assessment saving
     Route::post('/kpi/lm-assessment/bulk', [KpiEvaluationController::class, 'saveBulkLmAssessment'])->name('kpi.lmAssessment.bulk');
@@ -462,6 +463,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/appraisal-score/save', [EmpAppraisalScoreController::class, 'save'])->name('appraisal.score.save');
     Route::post('/appraisal-score/Hobu/save', [EmpAppraisalScoreController::class, 'saveHobu'])->name('appraisal.HoBu.save');
     Route::post('/appraisal-score/HR/save', [EmpAppraisalScoreController::class, 'saveHR'])->name('appraisal.HR.save');
+    Route::post('/appraisal-score/final/save', [EmpAppraisalScoreController::class, 'saveFinal'])->name('appraisal.final.save');
     Route::get('/appraisal-score/get', [EmpAppraisalScoreController::class, 'get'])->name('appraisal.score.get');
 
     // apprisal report

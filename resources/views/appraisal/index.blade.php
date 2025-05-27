@@ -3,49 +3,151 @@
 @section('subhead')
     <title>Employee Apprisal</title>
     <style>
-        .titles {
-            font-weight: 500;
+        <style>
+        .select2-container--default .select2-selection--single {
+            height: 38px !important;
+            border: 1px solid #ced4da;
+            border-radius: 0.25rem;
         }
 
-        .rSummery {
-            font-size: 1.2rem;
-            font-weight: 500;
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 38px !important;
+            padding-left: 12px;
         }
 
-        .titles_blue {
-            color: cornflowerblue;
-            font-size: 11px;
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 36px !important;
         }
 
-        .progress-bar-success {
+        .select2-container {
+            width: 100% !important;
+        }
+
+        .select2-container .select2-selection--single {
             display: flex;
-            flex-direction: column;
-            justify-content: center;
-            overflow: hidden;
-            color: #fff;
+            align-items: center;
+        }
+        .chart-container {
+            position: relative;
+            height: 100px;
+            width: 100%;
+        }
+        .kpi-badge {
+            min-width: 48px;
+            display: inline-block;
             text-align: center;
-            white-space: nowrap;
-            background-color: #14ae5c;
-            transition: width 0.6s ease;
+            font-size: 0.95em;
+            font-family: 'Roboto Mono', 'Consolas', monospace;
+            padding: 2px 0;
+            border-radius: 12px;
         }
-
-        .progress-bar-failure {
-
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+        .kpi-progress {
+            position: relative;
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 6px;
             overflow: hidden;
-            color: #fff;
+            margin-bottom: 6px;
+        }
+        .kpi-progress-bar {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.4s;
+        }
+        .kpi-progress-label {
+            position: absolute;
+            right: 8px;
+            top: -18px;
+            font-size: 0.85em;
+            color: #333;
+            font-family: 'Roboto Mono', 'Consolas', monospace;
+        }
+        .badge.bg-success, .badge.bg-warning, .badge.bg-danger {
+            border-radius: 12px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+        .kpi-status-badge {
+            display: inline-flex;
+            align-items: center;
+            min-width: 90px;
+            padding: 4px 14px 4px 10px;
+            font-size: 1em;
+            font-weight: 500;
             text-align: center;
-            white-space: nowrap;
-            background-color: #ec221f;
-            transition: width 0.6s ease;
+            border-radius: 8px;
+            opacity: 1;
+            background: #f4f6fa;
+            border: none;
+            box-shadow: none;
+        }
+        .kpi-status-ontrack {
+            color: #22b573;
+            background: #d4f5e9 !important;
+        }
+        .kpi-status-behind {
+            color: #e6a700;
+            background: #fff6d6 !important;
+        }
+        .kpi-status-risk {
+            color: #e74c3c;
+            background: #ffd6d6 !important;
+        }
+        .kpi-status-na {
+            color: #888;
+            background: #f4f6fa !important;
+        }
+        .kpi-status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .kpi-status-dot.ontrack { background: #22b573; }
+        .kpi-status-dot.behind { background: #e6a700; }
+        .kpi-status-dot.risk { background: #e74c3c; }
+        .kpi-status-dot.na { background: #bbb; }
+        .clickable-value {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
         }
 
-        .table.dataTable td.fixed_width {
-            width: 10px;
+        .clickable-value:hover {
+            background: #e9ecef;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
+
+        .value-badge {
+            font-weight: 600;
+            font-size: 1.1em;
+            color: #2c3e50;
+        }
+
+        .clickable-value i {
+            font-size: 0.8em;
+            opacity: 0.7;
+            transition: all 0.2s ease;
+        }
+
+        .clickable-value:hover i {
+            opacity: 1;
+            transform: translateX(2px);
+        }
+
+        .progress-bg-success { background-color: #d4f5e9 !important; }
+        .progress-bg-warning { background-color: #fff6d6 !important; }
+        .progress-bg-danger  { background-color: #ffd6d6 !important; }
     </style>
+
 @endsection
 
 
@@ -248,15 +350,19 @@
                             html +=
                                 '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' +
                                 row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i>Details (LM)</button>';
+                                '<i class="fas fa-eye me-1"></i>(LM)</button>';
                             html +=
                                 '<button type="button" class="btn btn-sm btn-warning" onclick="viewDetailsHobu(' +
                                 row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i>Details (HoBu)</button>';
+                                '<i class="fas fa-eye me-1"></i>(HoBu)</button>';
                                 html +=
                                 '<button type="button" class="btn btn-sm w3-teal" onclick="viewDetailsHRD(' +
                                 row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i>Details (HR)</button>';
+                                '<i class="fas fa-eye me-1"></i>(HR)</button>';
+                                html +=
+                                '<button type="button" class="btn btn-sm w3-red" onclick="viewDetailsMGT(' +
+                                row.emp_id + ')">' +
+                                '<i class="fas fa-eye me-1"></i>Final Decision</button>';
                         } else if (auth == 4) {
 
                             html +=
@@ -456,6 +562,13 @@
 
 
             let url = "{{ route('appraisal.get-apprisal-data-by-empid-hrd', ':emp_id') }}";
+            url = url.replace(':emp_id', emp_id);
+            document.location.href = url;
+        }
+        function viewDetailsMGT(emp_id) {
+
+
+            let url = "{{ route('appraisal.get-apprisal-data-by-empid-mgt', ':emp_id') }}";
             url = url.replace(':emp_id', emp_id);
             document.location.href = url;
         }

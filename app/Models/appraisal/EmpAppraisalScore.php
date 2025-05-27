@@ -23,6 +23,16 @@ class EmpAppraisalScore extends Model
         'hr_salary_increment',
         'HR_promotionCheckbox',
         'hr_recommendation',
+        'lm_succession_planing_pool',
+        'lm_hipo',
+        'lm_training_recommended',
+        'lm_training_name',
+        'hobu_succession_planing_pool',
+        'hobu_hipo',
+        'hobu_training_recommended',
+        'hr_succession_planing_pool',
+        'hr_hipo',
+        'hr_training_recommended',
         'created_by', 'updated_by',
 
     ];

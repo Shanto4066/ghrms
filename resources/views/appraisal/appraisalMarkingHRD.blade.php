@@ -22,6 +22,10 @@
                         <p id="emp_designation" class="text-muted mb-1">{{ $kpi_assign[0]->desig_name }}</p>
                         <p id="emp_department" class="text-muted mb-1">{{ $kpi_assign[0]->depart_name }}</p>
                         <p id="emp_company" class="text-muted">{{ $kpi_assign[0]->company }}</p>
+                        <p id="doj" class="text-muted">Date of Joining: {{ $kpi_assign[0]->doj }}</p>
+<p class="text-muted">Last Increment Date: -</p>
+                            <p class="text-muted">Last Promotion: - </p>
+                            <p class="text-muted">Last Promotion Date: -</p>
                     </div>
                 </div>
             </div>
@@ -186,7 +190,8 @@
                                     </tr>
                                     <tr>
                                         <td class="p-0  text-center">3</td>
-                                        <td class="p-0"><span style="margin-left: 1rem; display: inline-block;">Following
+                                        <td class="p-0"><span
+                                                style="margin-left: 1rem; display: inline-block;">Following
                                                 Instructions</span></td>
                                         <td class="p-0  text-center">5</td>
                                         <td class="p-0 text-center">{{ $kpi_assign[0]->score_c3 }}</td>
@@ -309,8 +314,8 @@
                                                 <th class="text-center">Current Designation</th>
                                                 <th class="text-center">LM Recommended Designation</th>
                                                 <th class="text-center">HoBu Recommended </th>
-                                                <th class="text-center">HR Recommended</th>
-                                                <th class="text-center">Not For This Cycle</th>
+                                                <th class="text-center">HR Recommended <br> <small>(checked if yes)</small></th>
+                                                {{-- <th class="text-center">Not For This Cycle</th> --}}
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -333,10 +338,10 @@
                                                         name="promotionCheckbox" value="1">
 
                                                 </td>
-                                                <td class="text-center fw">
+                                                {{-- <td class="text-center fw">
                                                     <input type="checkbox" id="notForThisCycleCheckbox"
                                                         name="notForThisCycleCheckbox" value="1">
-                                                </td>
+                                                </td> --}}
 
 
                                             </tr>
@@ -347,34 +352,147 @@
                             @endif
 
                             <div class=" mt-2">
-                                    <span class="fw-bold">Salary Increment Recommendation</span>
-                                    <br>
+                                <span class="fw-bold">Salary Increment Recommendation</span>
+                                <br>
 
-                                    <table class="table table-bordered table-sm mt-2">
-                                        <thead>
-                                            <tr>
-                                                <th class="text-center">Current Salary</th>
-                                                <th class="text-center">LM Recommended Salary</th>
-                                                <th class="text-center">HoBu Salary </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
+                                <table class="table table-bordered table-sm mt-2">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center">Current Salary</th>
+                                            <th class="text-center">LM Recommended Salary</th>
+                                            <th class="text-center">HoBu Salary </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="text-center">
+                                                <b><span id="current_gross">{{ $kpi_assign[0]->gross_salary }}</span></b>
+                                            </td>
+                                            <td class="text-center fw">
+                                                <b>{{ $kpi_assign[0]->lm_salary_increment }}</b>
+                                            </td>
+                                            <td class="text-center fw">
+                                                <b>{{ $kpi_assign[0]->hobu_salary_increment }}</b>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+
+                                </table>
+                            </div>
+
+                            <div class=" mt-2">
+                                <span class="fw-bold">Other Recommendation</span>
+                                <br>
+
+                                <table class="table table-bordered table-sm mt-2">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center">Name</th>
+                                            <th class="text-center">LM Recommended</th>
+                                            <th class="text-center">HoBU Recommended</th>
+                                            <th class="text-center">Recommended <small>(checked if yes)</small></th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="text-center">
+                                                <b>Succession Planning Pool</b>
+                                            </td>
+                                            <td class="text-center fw">
+                                                <b>
+                                                    @if ($kpi_assign[0]->lm_succession_planing_pool == 1)
+                                                        <i class="fas fa-check-circle w3-text-green"></i> Yes
+                                                    @else
+                                                        <i class="fas fa-times-circle w3-text-red"></i> No
+                                                    @endif
+
+                                                </b>
+                                            </td>
+                                            <td class="text-center fw">
+                                                <b>
+                                                    @if ($kpi_assign[0]->hobu_succession_planing_pool == 1)
+                                                        <i class="fas fa-check-circle w3-text-green"></i> Yes
+                                                    @else
+                                                        <i class="fas fa-times-circle w3-text-red"></i> No
+                                                    @endif
+
+                                                </b>
+                                            </td>
+                                            <td class="text-center fw">
+                                                <input type="checkbox" id="hr_succession_planing_pool"
+                                                    name="hr_succession_planing_pool" >
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center">
+                                                <b>High Potential (HiPo)</b>
+                                            </td>
+                                            <td class="text-center fw">
+                                                <b>
+                                                    @if ($kpi_assign[0]->lm_hipo == 1)
+                                                        <i class="fas fa-check-circle w3-text-green"></i> Yes
+                                                    @else
+                                                        <i class="fas fa-times-circle w3-text-red"></i> No
+                                                    @endif
+
+                                                </b>
+                                            </td>
+                                            <td class="text-center fw">
+                                                <b>
+                                                    @if ($kpi_assign[0]->hobu_hipo == 1)
+                                                        <i class="fas fa-check-circle w3-text-green"></i> Yes
+                                                    @else
+                                                        <i class="fas fa-times-circle w3-text-red"></i> No
+                                                    @endif
+
+                                                </b>
+                                            </td>
+                                            <td class="text-center fw">
+                                                <input type="checkbox" id="hr_hipo" name="hr_hipo" value="1">
+                                            </td>
+                                        </tr>
+                                        @if ($kpi_assign[0]->lm_training_recommended == 1)
                                             <tr>
                                                 <td class="text-center">
-                                                    <b>{{ $kpi_assign[0]->gross_salary }}</b>
+                                                    <b>Training </b>
                                                 </td>
                                                 <td class="text-center fw">
-                                                    <b>{{ $kpi_assign[0]->lm_salary_increment }}</b>
-                                                </td>
-                                                <td class="text-center fw">
-                                                    <b>{{ $kpi_assign[0]->hobu_salary_increment }}</b>
-                                                </td>
 
+                                                    @if ($kpi_assign[0]->lm_training_recommended == 1)
+                                                        Training Name: <b>
+                                                            {{ ucfirst($kpi_assign[0]->lm_training_name) }}</b>
+                                                    @else
+                                                        <i class="fas fa-times-circle w3-text-red"></i> No
+                                                    @endif
+
+
+                                                </td>
+                                                <td class="text-center fw">
+                                                    <b>
+
+                                                        @if ($kpi_assign[0]->hobu_training_recommended == 1)
+                                                            <i class="fas fa-check-circle w3-text-green"></i> Yes
+                                                        @else
+                                                            <i class="fas fa-times-circle w3-text-red"></i> No
+                                                        @endif
+                                                    </b>
+
+
+                                                </td>
+                                                <td class="text-center fw">
+
+                                                    <input type="checkbox" id="hr_training_recommended"
+                                                        name="hr_training_recommended" value="1">
+                                                </td>
                                             </tr>
-                                        </tbody>
+                                        @endif
+                                    </tbody>
 
-                                    </table>
-                                </div>
+                                </table>
+                            </div>
+
                             <div class="mb-2 mt-3">
                                 <div class="row mt-2">
 
@@ -394,12 +512,20 @@
                                         <input class="form-control " type="text" id="hr_salary_increment"
                                             name="hr_salary_increment" value="">
                                     </div>
+                                    <div class="col-md-3 d-none" id="recommended_amount_hr_div">
+                                        <label class="form-check-label" for="">
+                                            New Gross Salary
+                                        </label>
+
+                                        <input class="form-control " type="text" id="hr_new_gross_salary"
+                                            name="" value="" disabled>
+                                    </div>
                                 </div>
 
                             </div>
                             <div class="mb-3 mt-4">
 
-                                <label class="form-label">Remarks</label>
+                                <label class="form-label">Comments & Remarks</label>
                                 <textarea class="form-control" name="remarks" rows="3" placeholder="Enter your remarks here..."></textarea>
                             </div>
                             <div class="text-end">
@@ -450,9 +576,21 @@
         $('#incrementCheckbox').change(function() {
             if ($(this).is(':checked')) {
                 $('#recommended_amount_hobu_div').removeClass('d-none');
+                $('#recommended_amount_hr_div').removeClass('d-none');
             } else {
                 $('#recommended_amount_hobu_div').addClass('d-none');
-                // $('#recommended_amount_div').addClass('d-none');
+                $('#recommended_amount_hr_div').addClass('d-none');
+            }
+        });
+
+        $("#hr_salary_increment").on('input', function() {
+            var value = $(this).val();
+            var current_gross = parseFloat($('#current_gross').text().replace(/,/g, ''));
+            if (value) {
+                var new_gross_salary = current_gross + parseFloat(value);
+                $('#hr_new_gross_salary').val(new_gross_salary.toFixed(2));
+            } else {
+                $('#hr_new_gross_salary').val(current_gross.toFixed(2));
             }
         });
         // Handle paste
@@ -581,6 +719,10 @@
                 total_score: $('.total_perforance')
                     .text(), // Initially same as core score, will be updated with KPI
                 HR_promotionCheckbox: $('#HR_promotionCheckbox').is(':checked') ? 1 : 0,
+
+                hr_succession_planing_pool: $('#hr_succession_planing_pool').is(':checked') ? 1 : 0,
+                hr_hipo: $('#hr_hipo').is(':checked') ? 1 : 0,
+                hr_training_recommended: $('#hr_training_recommended').is(':checked') ? 1 : 0,
             };
 
             // Show loading state

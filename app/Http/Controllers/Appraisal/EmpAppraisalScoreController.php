@@ -42,6 +42,12 @@ class EmpAppraisalScoreController extends Controller
             'incremented_amount' => 'nullable',
             'promotionCheckbox' => 'nullable',
             'lm_recomended_designation' => 'nullable',
+
+            'lm_succession_planing_pool'   => 'nullable|boolean',
+            'lm_hipo' => 'nullable|boolean',
+            'lm_training_recommended' => 'nullable|boolean',
+            'lm_training_name' => 'nullable',
+
         ]);
 
         $score = EmpAppraisalScore::updateOrCreate(
@@ -64,6 +70,9 @@ class EmpAppraisalScoreController extends Controller
         $app->hobu_salary_increment = $request->hobu_salary_increment;
         $app->hobu_recommendation = $request->remarks;
         $app->HoBupromotionCheckbox = $request->HoBupromotionCheckbox;
+        $app->hobu_succession_planing_pool = $request->hobu_succession_planing_pool;
+        $app->hobu_hipo = $request->hobu_hipo;
+        $app->hobu_training_recommended = $request->hobu_training_recommended;
         $app->save();
 
         return response()->json(['success' => true, 'data' => $app]);
@@ -77,7 +86,29 @@ class EmpAppraisalScoreController extends Controller
             ->first();
         $app->hr_salary_increment = $request->hr_salary_increment;
         $app->hr_recommendation = $request->remarks;
-        $app->HoBupromotionCheckbox = $request->HR_promotionCheckbox;
+        $app->HR_promotionCheckbox = $request->HR_promotionCheckbox;
+
+        $app->hr_succession_planing_pool = $request->hr_succession_planing_pool;
+        $app->hr_hipo = $request->hr_hipo;
+        $app->hr_training_recommended = $request->hr_training_recommended;
+        $app->save();
+        // dd($app);
+        return response()->json(['success' => true, 'data' => $app]);
+
+    }
+    public function saveFinal(Request $request)
+    {
+        // dd($request->all());
+        $app = EmpAppraisalScore::where('emp_mid', $request->emp_mid)
+            ->where('year', $request->year)
+            ->first();
+        $app->approved_increment = $request->approved_increment;
+        $app->final_note = $request->remarks;
+        $app->approved_designation = $request->approved_designation;
+
+        $app->approved_succession_planing_pool = $request->approved_succession_planing_pool;
+        $app->approved_hipo = $request->approved_hipo;
+        $app->approve_training_recommended = $request->approve_training_recommended;
         $app->save();
         // dd($app);
         return response()->json(['success' => true, 'data' => $app]);

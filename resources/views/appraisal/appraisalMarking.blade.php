@@ -24,6 +24,11 @@
                             <p id="emp_designation" class="text-muted mb-1">{{ $kpi_assign[0]->desig_name }}</p>
                             <p id="emp_department" class="text-muted mb-1">{{ $kpi_assign[0]->depart_name }}</p>
                             <p id="emp_company" class="text-muted">{{ $kpi_assign[0]->company }}</p>
+                            <p id="doj" class="text-muted">Date of Joining: {{ $kpi_assign[0]->doj }}</p>
+
+                            <p class="text-muted">Last Increment Date: -</p>
+                            <p class="text-muted">Last Promotion: - </p>
+                            <p class="text-muted">Last Promotion Date: -</p>
                         </div>
                     </div>
                 </div>
@@ -582,7 +587,7 @@
                                             </label>
                                         </div>
 
-                                        <div class="col-md-3 " id="present_salary_div">
+                                        <div class="col-md-2" id="present_salary_div">
 
                                             <label class="form-check-label" for="incrementCheckbox">
                                                 Present Salary
@@ -593,31 +598,37 @@
                                         </div>
 
                                         <div class="col-md-3 d-none" id="recommended_amount_div">
-                                            <label class="form-check-label" for="incrementCheckbox">
+                                            <label class="form-check-label" for="">
                                                 Recommended Increse Amount
                                             </label>
 
                                             <input class="form-control " type="text" id="recommended_amount"
                                                 name="lm_salary_increment" value="">
                                         </div>
+                                        <div class="col-md-2 d-none" id="total_gross_amount_div">
+                                            <label class="form-check-label" for="">
+                                                New Gross Amount
+                                            </label>
+
+                                            <input class="form-control " type="text" id="gross_recommended_amount"
+                                                name="gross_recommended_amount" value="" disabled>
+                                        </div>
                                     </div>
                                 </div>
+
                                 <div class="mb-2 mt-3">
                                     <div class="row mt-2">
 
-                                        <div class="col-md-2 form-check d-flex align-items-center justify-content-center" style="padding-left: 60px;">
+                                        <div class="col-md-2 form-check d-flex align-items-center justify-content-center"
+                                            style="padding-left: 40px;">
                                             <input class="form-check-input" type="checkbox" id="promotionCheckbox"
                                                 name="promotion" value="1">
                                             <label class="form-check-label" for="promotionCheckbox">
                                                 Promotion
                                             </label>
                                         </div>
-                                        <div class="col-md-2 form-check d-flex align-items-center justify-content-center" >
-                                            <input  class="form-check-input" type="checkbox" id="promotionCheckbox1"
-                                                name="promotion" value="1">
-                                            <label class="form-check-label" for="promotionCheckbox1">
-                                                Not this Cycle
-                                            </label>
+                                        <div class="col-md-2 form-check d-flex align-items-center justify-content-center">
+
                                         </div>
 
                                         <div class="col-md-3 " id="present_design_div">
@@ -635,7 +646,8 @@
                                                 Recommended Designation
                                             </label>
 
-                                            <select name="lm_recomended_designation" class="form-control designation" id="lm_recomended_designation">
+                                            <select name="lm_recomended_designation" class="form-control designation"
+                                                id="lm_recomended_designation" required>
                                                 <option value="">Select Designation</option>
                                                 @foreach ($designations as $designation)
                                                     <option value="{{ $designation->id }}">{{ $designation->desig_name }}
@@ -645,9 +657,83 @@
                                         </div>
                                     </div>
                                 </div>
+
+                                {{-- Succession Planning Pool and hipo --}}
+                                <div class="mb-2 mt-3 ">
+                                    <div class="row ">
+                                        <div class="col-md-5 ml-3">
+                                            <div class="row" style="margin-left: 22px">
+                                                <div class="col-md-10">
+                                                    <span class="fw-bold">Succession Planning Pool</span>
+                                                </div>
+
+                                                <div class="col-md-2"></div>
+                                                <div style="margin-left: 15px"
+                                                    class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
+                                                    <input class="form-check-input" type="radio" id=""
+                                                        name="succession_planing_pool" value="1">
+                                                    <label for="">Yes</label>
+                                                </div>
+                                                <div
+                                                    class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
+                                                    <input class="form-check-input" type="radio" id=""
+                                                        name="succession_planing_pool" value="0">
+                                                    <label for="">No</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="row">
+
+                                                <div class="col-md-10">
+                                                    <span class="fw-bold">High Potential (HiPo)</span>
+                                                </div>
+                                                <div class="col-md-2"></div>
+                                                <div
+                                                    class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
+                                                    <input class="form-check-input" type="radio" id=""
+                                                        name="hipo" value="1">
+                                                    <label for="">Yes</label>
+                                                </div>
+                                                <div
+                                                    class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
+                                                    <input class="form-check-input" type="radio" id=""
+                                                        name="hipo" value="0">
+                                                    <label for="">No</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {{-- Training Recommended --}}
+                                <div class="mb-2 mt-3 ">
+                                    <div class="row mt-2">
+
+                                        <div class="col-md-10" style="margin-left: 31px">
+                                            <span class="fw-bold">Training Recommended</span>
+                                        </div>
+                                        <div
+                                            class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
+                                            <input class="form-check-input" type="checkbox" id="training_recommended"
+                                                name="training_recommended" value="1" style="padding-top: 5px;">
+                                            <label for="">Yes</label>
+                                        </div>
+
+                                        <div class="col-md-8 d-none" id="training_recommended_div">
+
+                                            <input class="form-control" placeholder="Enter Training Details"
+                                                type="text" id="training_name" name="training_name" value="">
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                {{-- comment and remarks --}}
                                 <div class="mb-3 mt-4">
 
-                                    <label class="form-label">Remarks</label>
+                                    <label class="form-label">Comments & Remarks</label>
                                     <textarea class="form-control" name="remarks" rows="3" placeholder="Enter your remarks here..."></textarea>
                                 </div>
                                 <div class="text-end">
@@ -702,21 +788,28 @@
     <script>
         $('#incrementCheckbox').change(function() {
             if ($(this).is(':checked')) {
-                // $('#present_salary_div').removeClass('d-none');
                 $('#recommended_amount_div').removeClass('d-none');
+                $('#total_gross_amount_div').removeClass('d-none');
             } else {
-                // $('#present_salary_div').addClass('d-none');
                 $('#recommended_amount_div').addClass('d-none');
+                $('#total_gross_amount_div').addClass('d-none');
             }
         });
 
         $('#promotionCheckbox').change(function() {
             if ($(this).is(':checked')) {
-                // $('#present_salary_div').removeClass('d-none');
                 $('#recommended_design_div').removeClass('d-none');
             } else {
-                // $('#present_salary_div').addClass('d-none');
                 $('#recommended_design_div').addClass('d-none');
+            }
+        });
+
+
+        $('#training_recommended').change(function() {
+            if ($(this).is(':checked')) {
+                $('#training_recommended_div').removeClass('d-none');
+            } else {
+                $('#training_recommended_div').addClass('d-none');
             }
         });
 
@@ -864,6 +957,14 @@
             calculateScores();
         }
 
+        $('#recommended_amount').on('input', function() {
+            $('#gross_recommended_amount').val(
+                new Intl.NumberFormat().format(parseFloat($(this).val()) + parseFloat($('#present_salary')
+                    .val()))
+            );
+        });
+
+
 
         // Submit Appraisal Function
         function submitAppraisal() {
@@ -875,6 +976,15 @@
                     return false;
                 }
 
+            }
+
+            var promotionCheckbox = $('#promotionCheckbox').is(':checked') ? 1 : 0;
+            if (promotionCheckbox == 1) {
+                if ($('#lm_recomended_designation').val() == '') {
+                    message('Please select recommended designation', '#FF0000', 'white', 'error', 'Error');
+                    $('#lm_recomended_designation').focus();
+                    return false;
+                }
             }
 
             const scores = calculateScores();
@@ -908,6 +1018,11 @@
                     .text(), // Initially same as core score, will be updated with KPI
                 promotionCheckbox: $('#promotionCheckbox').is(':checked') ? 1 : 0,
                 lm_recomended_designation: $('#lm_recomended_designation').val(),
+
+                lm_succession_planing_pool: $('input[name="succession_planing_pool"]:checked').val(),
+                lm_hipo: $('input[name="hipo"]:checked').val(),
+                lm_training_recommended: $('#training_recommended').is(':checked') ? 1 : 0,
+                lm_training_name: $('#training_name').val(),
             };
 
             // Show loading state
