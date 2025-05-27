@@ -300,7 +300,7 @@
                             </div>
                             @if ($kpi_assign[0]->promotionCheckbox == 1)
                                 <div class=" mt-2">
-                                    <span class="fw-bold">Promosion Recommendation</span>
+                                    <span class="fw-bold">Promotion Recommendation</span>
                                     <br>
 
                                     <table class="table table-bordered table-sm mt-2">

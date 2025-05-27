@@ -63,7 +63,8 @@
                                 {{ $eas->full_name }}
                                 <br>
                                 <span class="w3-text-blue">{{ $eas->emp_code }}</span>
-
+                                <br>
+                                <small class="w3-text-black">{{ $eas->job_age }}</small>
                             </td>
                             <td>
                                 {{ $eas->desig_name }}
@@ -118,7 +119,10 @@
                             `<tr>
                                 <td>${value.full_name} <br>
 
-                                    <span class="w3-text-blue">${value.emp_code}</span></td>
+                                    <span class="w3-text-blue">${value.emp_code}</span>
+                                    <br>
+                                    <small class="w3-text-black">${value.job_age}</small>
+                                    </td>
                                 <td>${value.desig_name}<br><span class="w3-text-blue">${value.depart_name}</span></td>
                                 <td>${value.company}</td>
                                 <td>${value.kpi_score}</td>
