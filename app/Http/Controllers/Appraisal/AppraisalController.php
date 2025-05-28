@@ -23,6 +23,7 @@ class AppraisalController extends Controller
     }
     public function get_apprisal_data(Request $request)
     {
+
         $query = KpiAssign::select(
             'kpi_assigns.id',
             'emp_id',
@@ -35,8 +36,10 @@ class AppraisalController extends Controller
             DB::raw('count(kpi_assigns.id) as total_kpi'),
             'v_emp_info.full_name',
             'v_emp_info.desig_name',
-            'v_emp_info.depart_name'
-        )->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id');
+            'v_emp_info.depart_name',
+            'kp.end_date'
+        )->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
+        ->join('kpi_periods as kp', 'kpi_assigns.period_id', '=', 'kp.id');
 
         if (Auth::user()->role_id == 1) {
             // Admin can see all KPI assignments

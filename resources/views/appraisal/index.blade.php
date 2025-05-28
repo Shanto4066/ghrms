@@ -228,6 +228,14 @@
                     width: '20%'
                 },
                 {
+                    title:"Year",
+                    render: function(data, type, row) {
+                        return '<div class="d-flex flex-column">' +
+                            '<span class="fw-bold"><i class="fas fa-calendar me-2 text-primary"></i>' + ( moment(row.end_date).format('YYYY') || '') + '</span>' +
+                            '</div>';
+                    }
+                },
+                {
                     title: '<i class="fas fa-weight-hanging me-2 text-primary"></i>Total Weight/Total KPI',
                     render: function(data, type, row) {
                         const weight = parseFloat(row.total_weight) || 0;
