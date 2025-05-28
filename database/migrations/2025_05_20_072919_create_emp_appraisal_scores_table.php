@@ -36,7 +36,7 @@ return new class extends Migration
             $table->integer('score_d5')->default(0);
             $table->boolean('promotionCheckbox')->default(false);
             $table->boolean('HoBupromotionCheckbox')->default(false);
-            $table->integer('lm_recomended_designation')->nullable();
+            $table->string('lm_recomended_designation')->nullable();
             $table->text('hr_recommendation')->nullable();
             $table->integer('HR_promotionCheckbox')->nullable();
             $table->text('remarks')->nullable();

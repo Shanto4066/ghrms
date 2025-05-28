@@ -42,7 +42,6 @@ class EmpAppraisalScoreController extends Controller
             'incremented_amount' => 'nullable',
             'promotionCheckbox' => 'nullable',
             'lm_recomended_designation' => 'nullable',
-
             'lm_succession_planing_pool'   => 'nullable|boolean',
             'lm_hipo' => 'nullable|boolean',
             'lm_training_recommended' => 'nullable|boolean',

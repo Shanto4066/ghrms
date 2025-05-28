@@ -4,7 +4,8 @@
 @endsection
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Apprisal</h2>
+        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Apprisal Of {{ $kpi_assign[0]->full_name }}
+            [{{ $kpi_assign[0]->emp_code }}]</h2>
     </div>
     <div class="box p-5">
         <div class="row">
@@ -44,8 +45,9 @@
                         <table class="table table-sm table-bordered small mb-2">
                             <thead>
                                 <tr>
-                                    <th>KPIs</th>
+                                    <th>#SL</th>
                                     <th>KRA</th>
+                                    <th>KPIs</th>
                                     <th>Weight</th>
                                     <th>Achived Weight</th>
                                     <th>Target</th>
@@ -55,8 +57,9 @@
                             <tbody>
                                 @foreach ($kpi_assign as $kpi_a)
                                     <tr>
-                                        <td>{{ $kpi_a->kpi->name ?? '' }}</td>
+                                        <td>{{ $loop->iteration }}</td>
                                         <td>{{ $kpi_a->kpi->kra->kra_name ?? '' }}</td>
+                                        <td>{{ $kpi_a->kpi->name ?? '' }}</td>
                                         <td>{{ $kpi_a->weight }}</td>
                                         <td>{{ $kpi_a->achive_weight }}</td>
                                         <td>{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
@@ -69,7 +72,7 @@
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <td colspan="2">Total</td>
+                                    <td colspan="3">Total</td>
                                     <td><b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b></td>
                                     <td><b><span
                                                 class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
@@ -275,6 +278,7 @@
                                         <tr>
                                             <th class="text-center">Weight Achived (KPIs)</th>
                                             <th class="text-center">60% of Achived Weight</th>
+                                            <th class="text-center">Core Competencies</th>
                                             <th class="text-center">40% of Core Competencies</th>
                                             <td>Total</td>
                                         </tr>
@@ -286,8 +290,9 @@
                                             </td>
                                             <td class="text-center fw">
                                                 <span
-                                                    class="fourty_percent_of_achived_weight">{{ (array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) * 60) / 100 }}</span>
+                                                    class="fourty_percent_of_achived_weight fw-bold">{{ (array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) * 60) / 100 }}</span>
                                             </td>
+                                            <td class="text-center fw-bold"> {{ ($kpi_assign[0]->core_score * 100) / 40 }}</td>
                                             <td class="text-center fw-bold">
                                                 <span class="core_score_of_core_competencies">
                                                     {{ $kpi_assign[0]->core_score }}</span>
@@ -315,7 +320,7 @@
                                                 <th class="text-center">LM Recommended Designation</th>
                                                 <th class="text-center">HoBu Recommended </th>
                                                 <th class="text-center">HR Recommended <br> <small>(checked if yes)</small></th>
-                                                {{-- <th class="text-center">Not For This Cycle</th> --}}
+
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -324,7 +329,7 @@
                                                     <b>{{ $kpi_assign[0]->desig_name }}</b>
                                                 </td>
                                                 <td class="text-center fw">
-                                                    <b>{{ $designation->desig_name }}</b>
+                                                    <b>{{ $kpi_assign[0]->lm_recomended_designation }}</b>
                                                 </td>
                                                 <td class="text-center fw">
                                                     @if ($kpi_assign[0]->HoBupromotionCheckbox == 1)
@@ -338,48 +343,12 @@
                                                         name="promotionCheckbox" value="1">
 
                                                 </td>
-                                                {{-- <td class="text-center fw">
-                                                    <input type="checkbox" id="notForThisCycleCheckbox"
-                                                        name="notForThisCycleCheckbox" value="1">
-                                                </td> --}}
-
-
                                             </tr>
                                         </tbody>
 
                                     </table>
                                 </div>
                             @endif
-
-                            <div class=" mt-2">
-                                <span class="fw-bold">Salary Increment Recommendation</span>
-                                <br>
-
-                                <table class="table table-bordered table-sm mt-2">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center">Current Salary</th>
-                                            <th class="text-center">LM Recommended Salary</th>
-                                            <th class="text-center">HoBu Salary </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="text-center">
-                                                <b><span id="current_gross">{{ $kpi_assign[0]->gross_salary }}</span></b>
-                                            </td>
-                                            <td class="text-center fw">
-                                                <b>{{ $kpi_assign[0]->lm_salary_increment }}</b>
-                                            </td>
-                                            <td class="text-center fw">
-                                                <b>{{ $kpi_assign[0]->hobu_salary_increment }}</b>
-                                            </td>
-
-                                        </tr>
-                                    </tbody>
-
-                                </table>
-                            </div>
 
                             <div class=" mt-2">
                                 <span class="fw-bold">Other Recommendation</span>
@@ -488,6 +457,55 @@
                                                 </td>
                                             </tr>
                                         @endif
+                                    </tbody>
+
+                                </table>
+                            </div>
+
+                            <div class=" mt-2">
+                                <span class="fw-bold">Comments & Remarks</span>
+                                <br>
+                                <table class="table table-bordered table-sm mt-2">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center">LM Comments</th>
+                                            <th class="text-center">HoBu Comments</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="text-center">{{ $kpi_assign[0]->remarks }}</td>
+                                            <td class="text-center">{{ $kpi_assign[0]->hobu_recommendation }}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class=" mt-2">
+                                <span class="fw-bold">Salary Increment Recommendation</span>
+                                <br>
+
+                                <table class="table table-bordered table-sm mt-2">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center">Current Salary</th>
+                                            <th class="text-center">LM Recommended Salary</th>
+                                            <th class="text-center">HoBu Salary</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="text-center">
+                                                <b><span id="current_gross">{{ $kpi_assign[0]->gross_salary }}</span></b>
+                                            </td>
+                                            <td class="text-center fw">
+                                                <b>{{ $kpi_assign[0]->lm_salary_increment }}</b>
+                                            </td>
+                                            <td class="text-center fw">
+                                                <b>{{ $kpi_assign[0]->hobu_salary_increment }}</b>
+                                            </td>
+
+                                        </tr>
                                     </tbody>
 
                                 </table>

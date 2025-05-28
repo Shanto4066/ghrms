@@ -48,8 +48,9 @@
                             <table class="table table-sm table-bordered small mb-2">
                                 <thead>
                                     <tr>
-                                        <th>KPIs</th>
+                                        <th>#SL</th>
                                         <th>KRA</th>
+                                        <th>KPIs</th>
                                         <th>Weight</th>
                                         <th>Achived Weight</th>
                                         <th>Target</th>
@@ -60,8 +61,9 @@
 
                                     @foreach ($kpi_assign as $kpi_a)
                                         <tr>
-                                            <td>{{ $kpi_a->name }}</td>
+                                            <td>{{ $loop->iteration }}</td>
                                             <td>{{ $kpi_a->kra_name }}</td>
+                                            <td>{{ $kpi_a->name }}</td>
                                             <td>{{ $kpi_a->weight }}</td>
                                             <td>{{ $kpi_a->achive_weight }} </td>
                                             <td>{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
@@ -102,7 +104,7 @@
                                 </tbody>
                                 <tfoot>
                                     <tr>
-                                        <td colspan="2">Total</td>
+                                        <td colspan="3">Total</td>
                                         <td><b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b></td>
                                         <td><b><span
                                                     class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
@@ -552,6 +554,7 @@
                                             <tr>
                                                 <th class="text-center">Weight Achived (KPIs)</th>
                                                 <th class="text-center">60% of Achived Weight</th>
+                                                <th class="text-center">Core Competencies</th>
                                                 <th class="text-center">40% of Core Competencies</th>
                                                 <td>Total</td>
                                             </tr>
@@ -564,6 +567,9 @@
                                                 <td class="text-center fw">
                                                     <span
                                                         class="fourty_percent_of_achived_weight">{{ (array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) * 60) / 100 }}</span>
+                                                </td>
+                                                <td>
+                                                    <span class="total_score_of_core_competencies text-end"></span>
                                                 </td>
                                                 <td class="text-center fw-bold">
                                                     <span class="core_score_of_core_competencies"></span>
@@ -587,7 +593,7 @@
                                             </label>
                                         </div>
 
-                                        <div class="col-md-2" id="present_salary_div">
+                                        <div class="col-md-3" id="present_salary_div">
 
                                             <label class="form-check-label" for="incrementCheckbox">
                                                 Present Salary
@@ -597,7 +603,18 @@
                                                 name="" value="{{ $kpi_assign[0]->gross_salary }}" disabled>
                                         </div>
 
-                                        <div class="col-md-3 d-none" id="recommended_amount_div">
+                                        <div class="col-md-3" id="present_salary_div">
+
+                                            <label class="form-check-label" for="incrementCheckbox">
+                                                Auto Increment Salary
+                                            </label>
+
+                                            <input class="form-control " type="text" id="auto_increment_salary"
+                                                name="" value="{{ $kpi_assign[0]->gross_salary }}" disabled>
+                                        </div>
+                                        <div class="col-md-4"></div>
+
+                                        <div class="col-md-3 mt-2 d-none" id="recommended_amount_div">
                                             <label class="form-check-label" for="">
                                                 Recommended Increse Amount
                                             </label>
@@ -605,7 +622,7 @@
                                             <input class="form-control " type="text" id="recommended_amount"
                                                 name="lm_salary_increment" value="">
                                         </div>
-                                        <div class="col-md-2 d-none" id="total_gross_amount_div">
+                                        <div class="col-md-3 mt-2 d-none" id="total_gross_amount_div">
                                             <label class="form-check-label" for="">
                                                 New Gross Amount
                                             </label>
@@ -645,15 +662,15 @@
                                             <label class="form-check-label" for="incrementCheckbox">
                                                 Recommended Designation
                                             </label>
-
-                                            <select name="lm_recomended_designation" class="form-control designation"
+                                            <input type="text" class="form-control designation-" id="lm_recomended_designation" name="lm_recomended_designation">
+                                            {{-- <select name="lm_recomended_designation" class="form-control designation"
                                                 id="lm_recomended_designation" required>
                                                 <option value="">Select Designation</option>
                                                 @foreach ($designations as $designation)
                                                     <option value="{{ $designation->id }}">{{ $designation->desig_name }}
                                                     </option>
                                                 @endforeach
-                                            </select>
+                                            </select> --}}
                                         </div>
                                     </div>
                                 </div>
@@ -670,15 +687,15 @@
                                                 <div class="col-md-2"></div>
                                                 <div style="margin-left: 15px"
                                                     class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
-                                                    <input class="form-check-input" type="radio" id=""
+                                                    <input class="form-check-input" type="checkbox" id=""
                                                         name="succession_planing_pool" value="1">
                                                     <label for="">Yes</label>
                                                 </div>
                                                 <div
                                                     class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
-                                                    <input class="form-check-input" type="radio" id=""
+                                                    {{-- <input class="form-check-input" type="radio" id=""
                                                         name="succession_planing_pool" value="0">
-                                                    <label for="">No</label>
+                                                    <label for="">No</label> --}}
                                                 </div>
                                             </div>
                                         </div>
@@ -692,16 +709,16 @@
                                                 <div class="col-md-2"></div>
                                                 <div
                                                     class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
-                                                    <input class="form-check-input" type="radio" id=""
+                                                    <input class="form-check-input" type="checkbox" id=""
                                                         name="hipo" value="1">
                                                     <label for="">Yes</label>
                                                 </div>
-                                                <div
+                                                {{-- <div
                                                     class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
                                                     <input class="form-check-input" type="radio" id=""
                                                         name="hipo" value="0">
                                                     <label for="">No</label>
-                                                </div>
+                                                </div> --}}
                                             </div>
                                         </div>
                                     </div>
@@ -912,6 +929,8 @@
             }
             $('.new_salary').html(new Intl.NumberFormat().format(new_salary.toFixed(0)));
             $('#incremented_amount').val(new_salary.toFixed(2));
+
+            $('#auto_increment_salary').val(parseFloat($("#present_salary").val()) + new_salary);
             return {
                 coreScore: coreScore.toFixed(2),
                 sectionAScore,

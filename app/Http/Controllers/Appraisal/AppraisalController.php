@@ -102,14 +102,7 @@ class AppraisalController extends Controller
             ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->get();
 
-            if($kpi_assign[0]->lm_recomended_designation){
-
-                $designation = designations::where('id', $kpi_assign[0]->lm_recomended_designation)->first();
-            }else{
-                $designation = [];
-            }
-
-        return view('appraisal.appraisalMarkingHobu', compact('kpi_assign','designation'));
+        return view('appraisal.appraisalMarkingHobu', compact('kpi_assign'));
     }
     public function get_apprisal_data_by_empid_hrd($id)
     {
@@ -136,14 +129,14 @@ class AppraisalController extends Controller
             ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->get();
 
-            if($kpi_assign[0]->lm_recomended_designation){
+            // if($kpi_assign[0]->lm_recomended_designation){
 
-                $designation = designations::where('id', $kpi_assign[0]->lm_recomended_designation)->first();
-            }else{
-                $designation = [];
-            }
+            //     $designation = designations::where('id', $kpi_assign[0]->lm_recomended_designation)->first();
+            // }else{
+            //     $designation = [];
+            // }
 
-        return view('appraisal.appraisalMarkingMGT', compact('kpi_assign','designation'));
+        return view('appraisal.appraisalMarkingMGT', compact('kpi_assign'));
     }
 
 }

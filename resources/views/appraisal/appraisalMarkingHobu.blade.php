@@ -4,7 +4,8 @@
 @endsection
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Apprisal</h2>
+        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Apprisal Of {{ $kpi_assign[0]->full_name }}
+            [{{ $kpi_assign[0]->emp_code }}]</h2>
     </div>
     <div class="box p-5">
         <div class="row">
@@ -23,9 +24,9 @@
                         <p id="emp_department" class="text-muted mb-1">{{ $kpi_assign[0]->depart_name }}</p>
                         <p id="emp_company" class="text-muted">{{ $kpi_assign[0]->company }}</p>
                         <p id="doj" class="text-muted">Date of Joining: {{ $kpi_assign[0]->doj }}</p>
-<p class="text-muted">Last Increment Date: -</p>
-                            <p class="text-muted">Last Promotion: - </p>
-                            <p class="text-muted">Last Promotion Date: -</p>
+                        <p class="text-muted">Last Increment Date: -</p>
+                        <p class="text-muted">Last Promotion: - </p>
+                        <p class="text-muted">Last Promotion Date: -</p>
                     </div>
                 </div>
             </div>
@@ -44,8 +45,9 @@
                         <table class="table table-sm table-bordered small mb-2">
                             <thead>
                                 <tr>
-                                    <th>KPIs</th>
+                                    <th>#SL</th>
                                     <th>KRA</th>
+                                    <th>KPIs</th>
                                     <th>Weight</th>
                                     <th>Achived Weight</th>
                                     <th>Target</th>
@@ -55,8 +57,9 @@
                             <tbody>
                                 @foreach ($kpi_assign as $kpi_a)
                                     <tr>
-                                        <td>{{ $kpi_a->kpi->name ?? '' }}</td>
+                                        <td>{{ $loop->iteration }}</td>
                                         <td>{{ $kpi_a->kpi->kra->kra_name ?? '' }}</td>
+                                        <td>{{ $kpi_a->kpi->name ?? '' }}</td>
                                         <td>{{ $kpi_a->weight }}</td>
                                         <td>{{ $kpi_a->achive_weight }}</td>
                                         <td>{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
@@ -69,7 +72,7 @@
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <td colspan="2">Total</td>
+                                    <td colspan="3">Total</td>
                                     <td><b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b></td>
                                     <td><b><span
                                                 class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
@@ -275,6 +278,7 @@
                                         <tr>
                                             <th class="text-center">Weight Achived (KPIs)</th>
                                             <th class="text-center">60% of Achived Weight</th>
+                                            <th class="text-center">Core Competencies</th>
                                             <th class="text-center">40% of Core Competencies</th>
                                             <td>Total</td>
                                         </tr>
@@ -285,8 +289,13 @@
                                                 <b>{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}%</b>
                                             </td>
                                             <td class="text-center fw">
-                                                <span
-                                                    class="fourty_percent_of_achived_weight">{{ (array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) * 60) / 100 }}</span>
+                                                <b>
+                                                    <span
+                                                        class="fourty_percent_of_achived_weight">{{ (array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) * 60) / 100 }}</span>
+                                                </b>
+                                            </td>
+                                            <td class="text-center fw">
+                                                <b>{{ ($kpi_assign[0]->core_score * 100) / 40 }}</b>
                                             </td>
                                             <td class="text-center fw-bold">
                                                 <span class="core_score_of_core_competencies">
@@ -312,7 +321,7 @@
                                         <thead>
                                             <tr>
                                                 <th class="text-center">Current Designation</th>
-                                                <th class="text-center">Recommended Designation</th>
+                                                <th class="text-center">LM Recommended Designation</th>
                                                 <th class="text-center">Recommended <small>(checked if yes)</small></th>
 
                                             </tr>
@@ -323,7 +332,7 @@
                                                     <b>{{ $kpi_assign[0]->desig_name }}</b>
                                                 </td>
                                                 <td class="text-center fw">
-                                                    <b>{{ $designation->desig_name }}</b>
+                                                    <b>{{ $kpi_assign[0]->lm_recomended_designation }}</b>
                                                 </td>
                                                 <td class="text-center fw">
                                                     <input type="checkbox" id="HoBupromotionCheckbox"
@@ -407,14 +416,40 @@
                                                 </td>
                                                 <td class="text-center fw">
 
-                                                    <input type="checkbox" id="hobu_training_recommended" name="hobu_training_recommended"
-                                                        value="1">
+                                                    <input type="checkbox" id="hobu_training_recommended"
+                                                        name="hobu_training_recommended" value="1">
                                                 </td>
                                             </tr>
                                         @endif
                                     </tbody>
 
                                 </table>
+                            </div>
+
+                            <div class=" mt-2">
+                                <span class="fw-bold">Salary Recommendation</span>
+                                <br>
+                                <table class="table table-bordered table-sm mt-2">
+                                    <thead>
+                                        <tr>
+                                            {{-- <th class="text-center">Current Salary</th> --}}
+                                            <th class="text-center">Auto Incremented Salary</th>
+                                            <th class="text-center">LM Recommended</th>
+
+                                            <th class="text-center">LM Comments & Remarks</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            {{-- <td class="text-center">{{ $kpi_assign[0]->gross_salary }}</td> --}}
+                                            <td class="text-center">{{ $kpi_assign[0]->incremented_amount }}</td>
+                                            <td class="text-center">{{ $kpi_assign[0]->lm_salary_increment }}</td>
+
+                                            <td class="text-center">{{ $kpi_assign[0]->remarks }}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
                             </div>
 
                             <div class="mb-2 mt-3">
@@ -437,7 +472,7 @@
                                             value="{{ $kpi_assign[0]->gross_salary }}" disabled>
                                     </div>
 
-                                    <div class="col-md-3 " id="recommended_amount_div">
+                                    {{-- <div class="col-md-3 " id="recommended_amount_div">
                                         <label class="form-check-label" for="incrementCheckbox">
                                             Recommended Increse Amount
                                         </label>
@@ -445,7 +480,7 @@
                                         <input class="form-control " type="text" id="recommended_amount"
                                             name="lm_salary_increment" value="{{ $kpi_assign[0]->lm_salary_increment }}"
                                             disabled>
-                                    </div>
+                                    </div> --}}
 
                                     <div class="col-md-3 d-none" id="recommended_amount_hobu_div">
                                         <label class="form-check-label" for="incrementCheckbox">
@@ -454,6 +489,15 @@
 
                                         <input class="form-control " type="text" id="hobu_salary_increment"
                                             name="hobu_salary_increment" value="">
+                                    </div>
+
+                                    <div class="col-md-3 d-none" id="recommended_amount_gross_div">
+                                        <label class="form-check-label" for="incrementCheckbox">
+                                            Gross Salary
+                                        </label>
+
+                                        <input class="form-control " type="text" id="gross_s_salary_increment"
+                                            name="gross_s_salary_increment" value="" disabled>
                                     </div>
                                 </div>
 
@@ -511,11 +555,21 @@
         $('#incrementCheckbox').change(function() {
             if ($(this).is(':checked')) {
                 $('#recommended_amount_hobu_div').removeClass('d-none');
+                $('#recommended_amount_gross_div').removeClass('d-none');
             } else {
                 $('#recommended_amount_hobu_div').addClass('d-none');
-                // $('#recommended_amount_div').addClass('d-none');
+                $('#recommended_amount_gross_div').addClass('d-none');
             }
         });
+
+        $('#hobu_salary_increment').on('input', function() {
+
+            $("#gross_s_salary_increment").val(
+                new Intl.NumberFormat().format(parseFloat($(this).val()) + parseFloat($('#present_salary')
+                    .val()))
+            );
+        });
+
         // Handle paste
         $('.score-input').on('paste', function(e) {
             e.preventDefault();

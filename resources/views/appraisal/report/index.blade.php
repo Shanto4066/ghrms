@@ -51,9 +51,12 @@
                         <th>Auto Increment</th>
                         <th>LM Increment Amount</th>
                         <th>HoBu Increment Amount</th>
+                        <th>HR Increment Amount</th>
+                        <th>Final Approved Amount</th>
                         <th>LM Remarks</th>
                         <th>HoBu Remarks</th>
                         <th>HR Remarks</th>
+                        <th>Final Remarks</th>
                     </tr>
                 </thead>
                 <tbody class="filtered-data">
@@ -77,10 +80,13 @@
                             <td>{{ $eas->incremented_amount }}</td>
                             <td>{{ $eas->lm_salary_increment }}</td>
                             <td>{{ $eas->hobu_salary_increment }}</td>
+                            <td>{{ $eas->hr_salary_increment }}</td>
+                            <td>{{ $eas->approved_increment }}</td>
                             <td>{{ $eas->remarks }}</td>
                             <td>{{ $eas->hobu_recommendation }}</td>
+                            <td>{{ $eas->hr_recommendation }}</td>
                             <td>
-                                <textarea name="" id="" cols="10" rows="1"></textarea>
+                                <span class="w3-text-blue">{{ $eas->final_note }}</span>
                             </td>
 
                         </tr>
