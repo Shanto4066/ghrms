@@ -636,17 +636,16 @@
                                 <div class="mb-2 mt-3">
                                     <div class="row mt-2">
 
-                                        <div class="col-md-2 form-check d-flex align-items-center justify-content-center"
-                                            style="padding-left: 40px;">
+                                        <div class="col-md-4 form-check d-flex align-items-center justify-content-center">
                                             <input class="form-check-input" type="checkbox" id="promotionCheckbox"
                                                 name="promotion" value="1">
                                             <label class="form-check-label" for="promotionCheckbox">
-                                                Promotion
+                                                Promotion Recommendation
                                             </label>
                                         </div>
-                                        <div class="col-md-2 form-check d-flex align-items-center justify-content-center">
+                                        {{-- <div class="col-md-2 form-check d-flex align-items-center justify-content-center">
 
-                                        </div>
+                                        </div> --}}
 
                                         <div class="col-md-3 " id="present_design_div">
 
