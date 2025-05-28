@@ -52,10 +52,13 @@ return new class extends Migration
             $table->boolean('lm_training_recommended')->default(false);
             $table->text('lm_training_name')->nullable();
 
+            $table->string('hobu_recomended_designation')->nullable();
             $table->boolean('hobu_succession_planing_pool')->default(false);
             $table->boolean('hobu_hipo')->default(false);
             $table->boolean('hobu_training_recommended')->default(false);
 
+            $table->string('hr_recomended_designation')->nullable();
+            $table->string('approved_designation_name')->nullable();
             $table->boolean('hr_succession_planing_pool')->default(false);
             $table->boolean('hr_hipo')->default(false);
             $table->boolean('hr_training_recommended')->default(false);

@@ -66,12 +66,13 @@ class EmpAppraisalScoreController extends Controller
         $app = EmpAppraisalScore::where('emp_mid', $request->emp_mid)
             ->where('year', $request->year)
             ->first();
-        $app->hobu_salary_increment = $request->hobu_salary_increment;
+        $app->hobu_salary_increment = $request->hobu_salary_increment ?? 0;
         $app->hobu_recommendation = $request->remarks;
         $app->HoBupromotionCheckbox = $request->HoBupromotionCheckbox;
         $app->hobu_succession_planing_pool = $request->hobu_succession_planing_pool;
         $app->hobu_hipo = $request->hobu_hipo;
         $app->hobu_training_recommended = $request->hobu_training_recommended;
+        $app->hobu_recomended_designation = $request->hobu_recomended_designation;
         $app->save();
 
         return response()->json(['success' => true, 'data' => $app]);
@@ -83,13 +84,14 @@ class EmpAppraisalScoreController extends Controller
         $app = EmpAppraisalScore::where('emp_mid', $request->emp_mid)
             ->where('year', $request->year)
             ->first();
-        $app->hr_salary_increment = $request->hr_salary_increment;
+        $app->hr_salary_increment = $request->hr_salary_increment ?? 0;
         $app->hr_recommendation = $request->remarks;
         $app->HR_promotionCheckbox = $request->HR_promotionCheckbox;
 
         $app->hr_succession_planing_pool = $request->hr_succession_planing_pool;
         $app->hr_hipo = $request->hr_hipo;
         $app->hr_training_recommended = $request->hr_training_recommended;
+        $app->hr_recomended_designation = $request->hr_recomended_designation;
         $app->save();
         // dd($app);
         return response()->json(['success' => true, 'data' => $app]);
@@ -108,6 +110,7 @@ class EmpAppraisalScoreController extends Controller
         $app->approved_succession_planing_pool = $request->approved_succession_planing_pool;
         $app->approved_hipo = $request->approved_hipo;
         $app->approve_training_recommended = $request->approve_training_recommended;
+        $app->approved_designation_name = $request->approved_designation_name;
         $app->save();
         // dd($app);
         return response()->json(['success' => true, 'data' => $app]);

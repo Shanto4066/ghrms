@@ -4,7 +4,8 @@
 @endsection
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Apprisal</h2>
+        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Apprisal of {{ $kpi_assign[0]->full_name }}
+            [{{ $kpi_assign[0]->emp_code }}]</h2>
     </div>
     <div class="box p-5">
         <div class="row">
@@ -36,17 +37,17 @@
                 <div class="col-md-9">
                     <div class="card shadow-sm">
                         <div class="card-body">
-                            <h4 class="card-title mb-4">Core Competency Appraisal</h4>
+                            <h4 class="card-title mb-4"><b>KPI</b></h4>
                             <div class="alert alert-secondary mb-4">
                                 <strong>Appraiser will invite Appraisee to Read and Provide Comments on the End of Year
-                                    Appraisal Performance on Core Competencies (40%) and Target Set (60%).</strong><br>
+                                    Appraisal Performance on KPI (60%) and Core Competencies (40%).</strong><br>
                                 <span class="fw-bold">Legend:</span> Use the +, - buttons to select the score
                                 for
                                 each competency. Maximum score is shown for each item.
                             </div>
 
                             <table class="table table-sm table-bordered small mb-2">
-                                <thead>
+                                <thead class="table-light">
                                     <tr>
                                         <th>#SL</th>
                                         <th>KRA</th>
@@ -64,9 +65,9 @@
                                             <td>{{ $loop->iteration }}</td>
                                             <td>{{ $kpi_a->kra_name }}</td>
                                             <td>{{ $kpi_a->name }}</td>
-                                            <td>{{ $kpi_a->weight }}</td>
-                                            <td>{{ $kpi_a->achive_weight }} </td>
-                                            <td>{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
+                                            <td class="text-center">{{ $kpi_a->weight }}</td>
+                                            <td class="text-center">{{ $kpi_a->achive_weight }} </td>
+                                            <td class="text-center">{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
                                                     {{ $kpi_a->measure_by }}) </small>
                                                 <br>
                                                 @php
@@ -97,24 +98,30 @@
                                                 <br>
 
                                             </td>
-                                            <td>{{ $kpi_a->kpi_percent }}</td>
+                                            <td class="text-center">{{ $kpi_a->kpi_percent }}</td>
                                         </tr>
                                     @endforeach
 
                                 </tbody>
                                 <tfoot>
                                     <tr>
-                                        <td colspan="3">Total</td>
-                                        <td><b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b></td>
-                                        <td><b><span
+                                        <td class="text-end fw-bold" colspan="3"><b>KPI Total</b></td>
+                                        <td class="text-center">
+                                            <b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b>
+                                        </td>
+                                        <td class="text-center"><b><span
                                                     class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
                                         </td>
-                                        <td>{{ array_sum(array_column($kpi_assign->toArray(), 'target')) }}</td>
-                                        <td>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'target')) : 0, 2) }}%
+                                        <td class="text-center">
+                                            {{-- {{ array_sum(array_column($kpi_assign->toArray(), 'target')) }} --}}
+                                        </td>
+                                        <td class="text-center">
+                                            <b>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'target')) : 0, 2) }}%</b>
                                         </td>
                                     </tr>
                                 </tfoot>
                             </table>
+
                             @if ($count > 0)
                                 <div class="my-5 float-end">
                                     <input type="checkbox" id="agreed" name="agreed" value=""
@@ -124,8 +131,10 @@
                                     </label>
                                 </div>
                             @endif
-
                             <form>
+                                <div class="mt-5 float-start">
+                                    <p><b>Core Competency</b></p>
+                                </div>
                                 <table class="table table-bordered align-middle">
                                     <thead class="table-light">
                                         <tr>
@@ -534,7 +543,7 @@
                                     </tbody>
                                     <tfoot>
                                         <tr>
-                                            <td colspan="2" class="text-end fw-bold">Grand Total</td>
+                                            <td colspan="2" class="text-end fw-bold">Core Competencies Total</td>
                                             <td class="text-center">100</td>
                                             <td class="total_score_of_core_competencies text-end">100</td>
                                         </tr>
@@ -543,32 +552,29 @@
 
                                 <div class=" mt-2">
                                     <div class="d-flex  justify-content-between">
-                                        <span class="fw-bold">Part-2 Job Specific KPI-100 [60%]</span>
-                                        <b>Auto Increment Value BDT<span
-                                                class="clearfix float-end new_salary px-4"></span></b>
-                                        <input type="hidden" name="incremented_amount" id="incremented_amount">
+                                        <span class="fw-bold"> Obtain Marks</span>
                                     </div>
 
                                     <table class="table table-bordered table-sm mt-2">
                                         <thead>
                                             <tr>
                                                 <th class="text-center">Weight Achived (KPIs)</th>
-                                                <th class="text-center">60% of Achived Weight</th>
-                                                <th class="text-center">Core Competencies</th>
-                                                <th class="text-center">40% of Core Competencies</th>
-                                                <td>Total</td>
+                                                <th class="text-center">60% of Achived Weight (KPIs)</th>
+                                                <th class="text-center">Core Competencies Weight </th>
+                                                <th class="text-center">40% of Achived <br> Core Competencies</th>
+                                                <td class="text-center fw-bold">Total</td>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <tr>
                                                 <td class="text-center">
-                                                    <b>{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}%</b>
+                                                    <b>{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</b>
                                                 </td>
-                                                <td class="text-center fw">
+                                                <td class="text-center fw-bold">
                                                     <span
                                                         class="fourty_percent_of_achived_weight">{{ (array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) * 60) / 100 }}</span>
                                                 </td>
-                                                <td>
+                                                <td class="text-center fw-bold">
                                                     <span class="total_score_of_core_competencies text-end"></span>
                                                 </td>
                                                 <td class="text-center fw-bold">
@@ -581,11 +587,16 @@
                                         </tbody>
 
                                     </table>
-                                </div>
-                                <div class="mb-2 mt-3">
-                                    <div class="row mt-2">
+                                    <div class="mb-2 float-end ">
+                                        {{-- <b>Auto Increment Value BDT<span class="clearfix float-end new_salary- px-4"></span></b> --}}
+                                        <input type="hidden" name="incremented_amount" id="incremented_amount">
+                                    </div>
 
-                                        <div class="col-md-4 form-check d-flex align-items-center justify-content-center">
+                                </div>
+                                <div class="mb-2 mt-5 p-2">
+                                    <p class="w3-blue fw-bold p-1">LM Recommendation</p>
+                                    <div class="row mt-2">
+                                        <div class="col-md-4 form-check" style="padding-left: 12px">
                                             <input class="form-check-input" type="checkbox" id="incrementCheckbox"
                                                 name="increment" value="1">
                                             <label class="form-check-label" for="incrementCheckbox">
@@ -616,7 +627,7 @@
 
                                         <div class="col-md-3 mt-2 d-none" id="recommended_amount_div">
                                             <label class="form-check-label" for="">
-                                                Recommended Increse Amount
+                                                Market Adjustment
                                             </label>
 
                                             <input class="form-control " type="text" id="recommended_amount"
@@ -624,7 +635,7 @@
                                         </div>
                                         <div class="col-md-3 mt-2 d-none" id="total_gross_amount_div">
                                             <label class="form-check-label" for="">
-                                                New Gross Amount
+                                                Recommended Gross Salary
                                             </label>
 
                                             <input class="form-control " type="text" id="gross_recommended_amount"
@@ -633,10 +644,10 @@
                                     </div>
                                 </div>
 
-                                <div class="mb-2 mt-3">
+                                <div class="mb-2 mt-4">
                                     <div class="row mt-2">
 
-                                        <div class="col-md-4 form-check d-flex align-items-center justify-content-center">
+                                        <div class="col-md-4 form-check" style="padding: 19px;">
                                             <input class="form-check-input" type="checkbox" id="promotionCheckbox"
                                                 name="promotion" value="1">
                                             <label class="form-check-label" for="promotionCheckbox">
@@ -661,7 +672,8 @@
                                             <label class="form-check-label" for="incrementCheckbox">
                                                 Recommended Designation
                                             </label>
-                                            <input type="text" class="form-control designation-" id="lm_recomended_designation" name="lm_recomended_designation">
+                                            <input type="text" class="form-control designation-"
+                                                id="lm_recomended_designation" name="lm_recomended_designation">
                                             {{-- <select name="lm_recomended_designation" class="form-control designation"
                                                 id="lm_recomended_designation" required>
                                                 <option value="">Select Designation</option>
@@ -676,25 +688,22 @@
 
                                 {{-- Succession Planning Pool and hipo --}}
                                 <div class="mb-2 mt-3 ">
-                                    <div class="row ">
+                                    <div class="row">
                                         <div class="col-md-5 ml-3">
-                                            <div class="row" style="margin-left: 22px">
+                                            <div class="row" >
                                                 <div class="col-md-10">
                                                     <span class="fw-bold">Succession Planning Pool</span>
                                                 </div>
 
                                                 <div class="col-md-2"></div>
-                                                <div style="margin-left: 15px"
-                                                    class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
+                                                <div style="margin-left: 19px"
+                                                    class="col-md-2 mt-2 form-check">
                                                     <input class="form-check-input" type="checkbox" id=""
                                                         name="succession_planing_pool" value="1">
                                                     <label for="">Yes</label>
                                                 </div>
-                                                <div
-                                                    class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
-                                                    {{-- <input class="form-check-input" type="radio" id=""
-                                                        name="succession_planing_pool" value="0">
-                                                    <label for="">No</label> --}}
+                                                <div class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
+
                                                 </div>
                                             </div>
                                         </div>
@@ -727,11 +736,10 @@
                                 <div class="mb-2 mt-3 ">
                                     <div class="row mt-2">
 
-                                        <div class="col-md-10" style="margin-left: 31px">
+                                        <div class="col-md-12 " >
                                             <span class="fw-bold">Training Recommended</span>
                                         </div>
-                                        <div
-                                            class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
+                                        <div class="col-md-3 mt-2 form-check" style="padding-left: 19px;">
                                             <input class="form-check-input" type="checkbox" id="training_recommended"
                                                 name="training_recommended" value="1" style="padding-top: 5px;">
                                             <label for="">Yes</label>
@@ -929,7 +937,7 @@
             $('.new_salary').html(new Intl.NumberFormat().format(new_salary.toFixed(0)));
             $('#incremented_amount').val(new_salary.toFixed(2));
 
-            $('#auto_increment_salary').val(parseFloat($("#present_salary").val()) + new_salary);
+            $('#auto_increment_salary').val( new_salary);
             return {
                 coreScore: coreScore.toFixed(2),
                 sectionAScore,
@@ -978,7 +986,7 @@
         $('#recommended_amount').on('input', function() {
             $('#gross_recommended_amount').val(
                 new Intl.NumberFormat().format(parseFloat($(this).val()) + parseFloat($('#present_salary')
-                    .val()))
+                    .val()) + parseFloat($('#incremented_amount').val()))
             );
         });
 
