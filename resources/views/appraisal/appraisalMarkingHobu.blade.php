@@ -472,23 +472,24 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td class="text-center current_sal">
+                                            <td class="text-center current_sal" width="10">
                                                 {{ number_format($kpi_assign[0]->gross_salary, 0) }}
                                             </td>
-                                            <td class="text-center">
+                                            <td class="text-center" width="10">
                                                 {{ number_format($kpi_assign[0]->incremented_amount, 0) }}</td>
-                                            <td class="text-center">
+                                            <td class="text-center" width="20">
                                                 {{ number_format($kpi_assign[0]->lm_salary_increment, 0) }}</td>
-                                            <td class="text-center">
+                                            <td class="text-center" width="20">
                                                 {{ number_format($kpi_assign[0]->gross_salary + $kpi_assign[0]->incremented_amount + $kpi_assign[0]->lm_salary_increment, 0) }}
                                             </td>
 
-                                            <td class="text-start">
+                                            <td class="text-start" width="40">
                                                 {{ substr($kpi_assign[0]->remarks, 0, 30) }}
-                                                @if (strlen($kpi_assign[0]->remarks) > 20)
+                                                @if (strlen($kpi_assign[0]->remarks) > 30)
                                                     <br>
-                                                    {{ substr($kpi_assign[0]->remarks, 20) }}
+                                                    {{ substr($kpi_assign[0]->remarks, 30) }}
                                                 @endif
+
                                             </td>
                                         </tr>
                                     </tbody>
