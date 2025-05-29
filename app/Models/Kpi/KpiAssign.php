@@ -1,12 +1,11 @@
 <?php
-
 namespace App\Models\Kpi;
 
-use App\Models\User;
 use App\Models\emp\v_emp_info;
+use App\Models\User;
 use App\Traits\CreatedUpdatedBy;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class KpiAssign extends Model
 {
@@ -40,7 +39,7 @@ class KpiAssign extends Model
 
     public function kpi_period()
     {
-        return $this->belongsTo(Kpi_period::class,'period_id','id');
+        return $this->belongsTo(Kpi_period::class, 'period_id', 'id');
     }
 
     public function createdBy()
@@ -60,8 +59,10 @@ class KpiAssign extends Model
 
     public function performances()
     {
-        dd($this);
-        return $this->hasMany(KpiPerformance::class, 'kpi_assign_id', 'id');
+        // dd($this);
+        $data = KpiPerformance::where('kpi_assign_id', $this->id)->get()->count();
+        return $data;
+        // return $this->hasMany(KpiPerformance::class, 'kpi_assign_id', 'id');
     }
 
 }

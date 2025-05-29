@@ -25,11 +25,20 @@
                             <p id="emp_designation" class="text-muted mb-1">{{ $kpi_assign[0]->desig_name }}</p>
                             <p id="emp_department" class="text-muted mb-1">{{ $kpi_assign[0]->depart_name }}</p>
                             <p id="emp_company" class="text-muted">{{ $kpi_assign[0]->company }}</p>
-                            <p id="doj" class="text-muted">Date of Joining: {{ $kpi_assign[0]->doj }}</p>
+                        </div>
+                    </div>
 
-                            <p class="text-muted">Last Increment Date: -</p>
-                            <p class="text-muted">Last Promotion: - </p>
-                            <p class="text-muted">Last Promotion Date: -</p>
+                    <div class="card shadow-sm mt-4">
+                        <div class="card-body">
+                            <p class="pre_gross_salary  fw-bold">
+                                Pre Gross Salary:
+                                <b>{{ $kpi_assign[0]->gross_salary ? number_format($kpi_assign[0]->gross_salary, 2) : 'N/A' }}</b>
+                            </p>
+                            <p id="doj" class="text-muted- fw-bold">Date of Joining: {{ $kpi_assign[0]->doj }}</p>
+
+                            <p class="text-muted- fw-bold">Last Increment Date: -</p>
+                            <p class="text-muted- fw-bold">Last Promotion: - </p>
+                            <p class="text-muted- fw-bold">Last Promotion Date: -</p>
                         </div>
                     </div>
                 </div>
@@ -124,7 +133,7 @@
 
                             @if ($count > 0)
                                 <div class="my-5 float-end">
-                                    <input type="checkbox" id="agreed" name="agreed" value=""
+                                    <input type="checkbox" id="agreed" name="incomplete_kpi_agreed" value=""
                                         class="form-check-input me-2">
                                     <label for="agreeCheckbox" class="form-check-label">
                                         <b>Incomplete KPI, please check if you agree.</b>
@@ -556,13 +565,13 @@
                                     </div>
 
                                     <table class="table table-bordered table-sm mt-2">
-                                        <thead>
+                                        <thead class="table-light">
                                             <tr>
                                                 <th class="text-center">Weight Achived (KPIs)</th>
-                                                <th class="text-center">60% of Achived Weight (KPIs)</th>
+                                                <th class="text-center">60% of Achived KPIs</th>
                                                 <th class="text-center">Core Competencies Weight </th>
                                                 <th class="text-center">40% of Achived <br> Core Competencies</th>
-                                                <td class="text-center fw-bold">Total</td>
+                                                <td class="text-center fw-bold">Total Achived</td>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -581,7 +590,7 @@
                                                     <span class="core_score_of_core_competencies"></span>
                                                 </td>
                                                 <td>
-                                                    <b><span class="total_perforance"></span>%</b>
+                                                    <b><span class="total_perforance"></span></b>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -598,16 +607,16 @@
                                     <div class="row mt-2">
                                         <div class="col-md-4 form-check" style="padding-left: 12px">
                                             <input class="form-check-input" type="checkbox" id="incrementCheckbox"
-                                                name="increment" value="1">
+                                                name="increment" value="1" required>
                                             <label class="form-check-label" for="incrementCheckbox">
-                                                Increment Recommendation
+                                                <b>Increment Recommendation</b>
                                             </label>
                                         </div>
 
                                         <div class="col-md-3" id="present_salary_div">
 
                                             <label class="form-check-label" for="incrementCheckbox">
-                                                Present Salary
+                                                <b>Present Salary</b>
                                             </label>
 
                                             <input class="form-control " type="text" id="present_salary"
@@ -617,7 +626,7 @@
                                         <div class="col-md-3" id="present_salary_div">
 
                                             <label class="form-check-label" for="incrementCheckbox">
-                                                Auto Increment Salary
+                                                <b>Auto Incremented Amount</b>
                                             </label>
 
                                             <input class="form-control " type="text" id="auto_increment_salary"
@@ -625,17 +634,17 @@
                                         </div>
                                         <div class="col-md-4"></div>
 
-                                        <div class="col-md-3 mt-2 d-none" id="recommended_amount_div">
+                                        <div class="col-md-3 mt-2">
                                             <label class="form-check-label" for="">
-                                                Market Adjustment
+                                               <b> Market Adjustment</b>
                                             </label>
 
                                             <input class="form-control " type="text" id="recommended_amount"
-                                                name="lm_salary_increment" value="">
+                                                name="lm_salary_increment" value="" disabled>
                                         </div>
-                                        <div class="col-md-3 mt-2 d-none" id="total_gross_amount_div">
+                                        <div class="col-md-3 mt-2">
                                             <label class="form-check-label" for="">
-                                                Recommended Gross Salary
+                                               <b> Recommended Gross Salary</b>
                                             </label>
 
                                             <input class="form-control " type="text" id="gross_recommended_amount"
@@ -651,7 +660,7 @@
                                             <input class="form-check-input" type="checkbox" id="promotionCheckbox"
                                                 name="promotion" value="1">
                                             <label class="form-check-label" for="promotionCheckbox">
-                                                Promotion Recommendation
+                                                <b>Promotion Recommendation</b>
                                             </label>
                                         </div>
                                         {{-- <div class="col-md-2 form-check d-flex align-items-center justify-content-center">
@@ -661,7 +670,7 @@
                                         <div class="col-md-3 " id="present_design_div">
 
                                             <label class="form-check-label" for="">
-                                                Present Designation
+                                                <b>Present Designation</b>
                                             </label>
 
                                             <input class="form-control " type="text" id="present_designation"
@@ -670,7 +679,7 @@
 
                                         <div class="col-md-3 d-none" id="recommended_design_div">
                                             <label class="form-check-label" for="incrementCheckbox">
-                                                Recommended Designation
+                                                <b>Recommended Designation</b>
                                             </label>
                                             <input type="text" class="form-control designation-"
                                                 id="lm_recomended_designation" name="lm_recomended_designation">
@@ -757,7 +766,7 @@
                                 {{-- comment and remarks --}}
                                 <div class="mb-3 mt-4">
 
-                                    <label class="form-label">Comments & Remarks</label>
+                                    <label class="form-label"><b>Comments & Remarks</b></label>
                                     <textarea class="form-control" name="remarks" rows="3" placeholder="Enter your remarks here..."></textarea>
                                 </div>
                                 <div class="text-end">
@@ -812,11 +821,13 @@
     <script>
         $('#incrementCheckbox').change(function() {
             if ($(this).is(':checked')) {
-                $('#recommended_amount_div').removeClass('d-none');
-                $('#total_gross_amount_div').removeClass('d-none');
+
+
+                $('#recommended_amount').removeAttr('disabled');
             } else {
-                $('#recommended_amount_div').addClass('d-none');
-                $('#total_gross_amount_div').addClass('d-none');
+
+                $('#recommended_amount').attr('disabled', 'disabled');
+
             }
         });
 
@@ -937,6 +948,10 @@
             $('.new_salary').html(new Intl.NumberFormat().format(new_salary.toFixed(0)));
             $('#incremented_amount').val(new_salary.toFixed(2));
 
+            $("#gross_recommended_amount").val(
+                new Intl.NumberFormat().format(parseFloat($('#present_salary').val()) + parseFloat(new_salary))
+            );
+
             $('#auto_increment_salary').val( new_salary);
             return {
                 coreScore: coreScore.toFixed(2),
@@ -992,6 +1007,8 @@
 
 
 
+
+
         // Submit Appraisal Function
         function submitAppraisal() {
             const count = '{{ $count }}';
@@ -1003,6 +1020,12 @@
                 }
 
             }
+
+            if ($("#incrementCheckbox").prop('checked') != true) {
+                    message('Increment Recommendation Not Checked', '#FF0000', 'white', 'error', 'Error');
+                    $('#incrementCheckbox').focus();
+                    return false;
+                }
 
             var promotionCheckbox = $('#promotionCheckbox').is(':checked') ? 1 : 0;
             if (promotionCheckbox == 1) {
@@ -1049,6 +1072,7 @@
                 lm_hipo: $('input[name="hipo"]:checked').val(),
                 lm_training_recommended: $('#training_recommended').is(':checked') ? 1 : 0,
                 lm_training_name: $('#training_name').val(),
+                incomplete_kpi_agreed: $('#agreed').is(':checked') ? 1 : 0,
             };
 
             // Show loading state

@@ -358,15 +358,16 @@
                             html +=
                                 '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' +
                                 row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i>(LM)</button>';
+                                '<i class="fas fa-eye me-1"></i> LM</button>';
                             html +=
                                 '<button type="button" class="btn btn-sm btn-warning" onclick="viewDetailsHobu(' +
                                 row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i>(HoBu)</button>';
+                                '<i class="fas fa-eye me-1"></i> HoBu</button>';
+
                                 html +=
-                                '<button type="button" class="btn btn-sm w3-teal" onclick="viewDetailsHRD(' +
+                                ' <button type="button" class="btn btn-sm w3-teal" onclick="viewDetailsHRD(' +
                                 row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i>(HR)</button>';
+                                '<i class="fas fa-eye me-1"></i> HR</button>';
                                 html +=
                                 '<button type="button" class="btn btn-sm w3-red" onclick="viewDetailsMGT(' +
                                 row.emp_id + ')">' +
@@ -376,13 +377,44 @@
                             html +=
                                 '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' +
                                 row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i>Details (LM)</button>';
-                        } else if (auth == 4) {
+                                '<i class="fas fa-eye me-1"></i> LM</button>';
+                        } else if (auth == 5) {
 
                             html +=
                                 '<button type="button" class="btn btn-sm btn-warning" onclick="viewDetailsHobu(' +
                                 row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i>Details (HoBu)</button>';
+                                '<i class="fas fa-eye me-1"></i> HoBu</button>';
+                        }
+                        else if(auth == 6){
+html +=
+                                '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' +
+                                row.emp_id + ')">' +
+                                '<i class="fas fa-eye me-1"></i> LM</button>';
+                            html +=
+                                '<button type="button" class="btn btn-sm btn-warning" onclick="viewDetailsHobu(' +
+                                row.emp_id + ')">' +
+                                '<i class="fas fa-eye me-1"></i> HoBu</button>';
+
+                                html +=
+                                ' <button type="button" class="btn btn-sm w3-teal" onclick="viewDetailsHRD(' +
+                                row.emp_id + ')">' +
+                                '<i class="fas fa-eye me-1"></i> HR</button>';
+                                html +=
+                                '<button type="button" class="btn btn-sm w3-red" onclick="viewDetailsMGT(' +
+                                row.emp_id + ')">' +
+                                '<i class="fas fa-eye me-1"></i>Final Decision</button>';
+                        }
+                        else if(auth == 7){
+
+
+                                html +=
+                                ' <button type="button" class="btn btn-sm w3-teal" onclick="viewDetailsHRD(' +
+                                row.emp_id + ')">' +
+                                '<i class="fas fa-eye me-1"></i> HR</button>';
+                                html +=
+                                '<button type="button" class="btn btn-sm w3-red" onclick="viewDetailsMGT(' +
+                                row.emp_id + ')">' +
+                                '<i class="fas fa-eye me-1"></i>Final Decision</button>';
                         }
 
                         html += '</div>';

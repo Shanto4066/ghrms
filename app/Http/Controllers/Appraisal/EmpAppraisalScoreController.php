@@ -46,6 +46,7 @@ class EmpAppraisalScoreController extends Controller
             'lm_hipo' => 'nullable|boolean',
             'lm_training_recommended' => 'nullable|boolean',
             'lm_training_name' => 'nullable',
+            'incomplete_kpi_agreed' => 'nullable|boolean',
 
         ]);
 

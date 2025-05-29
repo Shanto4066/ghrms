@@ -23,7 +23,6 @@ class AppraisalController extends Controller
     }
     public function get_apprisal_data(Request $request)
     {
-
         $query = KpiAssign::select(
             'kpi_assigns.id',
             'emp_id',
@@ -56,6 +55,7 @@ class AppraisalController extends Controller
                             ->from('v_emp_info')
                             ->where('hobu_id', $userId);
                     })
+                    ->where('v_emp_info.emp_status', '==', 'Active')
                     ->orWhere('v_emp_info.id', $userId);
             })
                 ->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name')

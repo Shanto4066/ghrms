@@ -33,6 +33,7 @@ class EmpAppraisalScore extends Model
         'hr_succession_planing_pool',
         'hr_hipo',
         'hr_training_recommended',
+        'incomplete_kpi_agreed',
         'created_by', 'updated_by',
 
     ];

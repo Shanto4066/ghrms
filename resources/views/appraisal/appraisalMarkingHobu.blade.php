@@ -23,25 +23,36 @@
                         <p id="emp_designation" class="text-muted mb-1">{{ $kpi_assign[0]->desig_name }}</p>
                         <p id="emp_department" class="text-muted mb-1">{{ $kpi_assign[0]->depart_name }}</p>
                         <p id="emp_company" class="text-muted">{{ $kpi_assign[0]->company }}</p>
-                        <p id="doj" class="text-muted">Date of Joining: {{ $kpi_assign[0]->doj }}</p>
-                        <p class="text-muted">Last Increment Date: -</p>
-                        <p class="text-muted">Last Promotion: - </p>
-                        <p class="text-muted">Last Promotion Date: -</p>
                     </div>
                 </div>
+                <div class="card shadow-sm mt-4">
+                        <div class="card-body">
+                            <p class="pre_gross_salary  fw-bold">
+                                Pre Gross Salary:
+                                <b>{{ $kpi_assign[0]->gross_salary ? number_format($kpi_assign[0]->gross_salary, 2) : 'N/A' }}</b>
+                            </p>
+                            <p id="doj" class="text-muted- fw-bold">Date of Joining: {{ $kpi_assign[0]->doj }}</p>
+
+                            <p class="text-muted- fw-bold">Last Increment Date: -</p>
+                            <p class="text-muted- fw-bold">Last Promotion: - </p>
+                            <p class="text-muted- fw-bold">Last Promotion Date: -</p>
+                        </div>
+                    </div>
             </div>
 
             <div class="col-md-9">
                 <div class="card shadow-sm">
                     <div class="card-body">
                         <h4 class="card-title mb-4"><b>KPI</b></h4>
-                            <div class="alert alert-secondary mb-4">
-                                <strong>Appraiser will invite Appraisee to Read and Provide Comments on the End of Year
-                                    Appraisal Performance on KPI (60%) and Core Competencies (40%).</strong><br>
-                                <span class="fw-bold">Legend:</span> Use the +, - buttons to select the score
-                                for
-                                each competency. Maximum score is shown for each item.
-                            </div>
+                        <div class="alert alert-secondary mb-4">
+                            <strong>Appraiser will invite Appraisee to Read and Provide Comments on the End of Year
+                                Appraisal Performance on KPI (60%) and Core Competencies (40%).</strong><br>
+                            <span class="fw-bold">Legend:</span> Use the +, - buttons to select the score
+                            for
+                            each competency. Maximum score is shown for each item.
+                        </div>
+
+
 
                         <table class="table table-sm table-bordered small mb-2">
                             <thead class="table-light">
@@ -64,7 +75,39 @@
                                         <td class="text-center">{{ $kpi_a->weight }}</td>
                                         <td class="text-center">{{ $kpi_a->achive_weight }}</td>
                                         <td class="text-center">{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
-                                                {{ $kpi_a->measure_by }}) </small></td>
+                                                {{ $kpi_a->measure_by }}) </small>
+
+<br>
+                                                @php
+                                                    if ($kpi_a->frequency == 'Monthly') {
+                                                        $total = 12;
+                                                    } elseif ($kpi_a->frequency == 'Quarterly') {
+                                                        $total = 4;
+                                                    } elseif ($kpi_a->frequency == 'Yearly') {
+                                                        $total = 1;
+                                                    } else {
+                                                        $total = 52;
+                                                    }
+
+                                                    $count = 0;
+                                                    if ($kpi_a->pid != $total) {
+                                                        $count++;
+                                                    } else {
+                                                    }
+                                                @endphp
+                                                {{ $kpi_a->performances() }} out of
+                                                {{ $total }}
+
+                                                {{-- @if ($kpi_a->performances->count() != $total)
+                                                    <span class="text-danger">{{ $kpi_a->performances->count() }} out of
+                                                        {{ $total }}</span>
+                                                @else
+                                                    <span class="text-success">{{ $kpi_a->performances->count() }} out of
+                                                        {{ $total }}</span>
+                                                @endif --}}
+
+                                                <br>
+                                        </td>
 
                                         <td class="text-center">{{ $kpi_a->kpi_percent }}</td>
                                     </tr>
@@ -72,28 +115,37 @@
 
                             </tbody>
                             <tfoot>
-                                    <tr>
-                                        <td class="text-end fw-bold" colspan="3"><b>KPI Total</b></td>
-                                        <td class="text-center">
-                                            <b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b>
-                                        </td>
-                                        <td class="text-center"><b><span
-                                                    class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
-                                        </td>
-                                        <td class="text-center">
-                                            {{-- {{ array_sum(array_column($kpi_assign->toArray(), 'target')) }} --}}
-                                        </td>
-                                        <td class="text-center">
-                                            <b>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'target')) : 0, 2) }}%</b>
-                                        </td>
-                                    </tr>
-                                </tfoot>
+                                <tr>
+                                    <td class="text-end fw-bold" colspan="3"><b>KPI Total</b></td>
+                                    <td class="text-center">
+                                        <b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b>
+                                    </td>
+                                    <td class="text-center"><b><span
+                                                class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
+                                    </td>
+                                    <td class="text-center">
+                                        {{-- {{ array_sum(array_column($kpi_assign->toArray(), 'target')) }} --}}
+                                    </td>
+                                    <td class="text-center">
+                                        <b>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'target')) : 0, 2) }}%</b>
+                                    </td>
+                                </tr>
+                            </tfoot>
                         </table>
 
+                        @if ($kpi_assign[0]->incomplete_kpi_agreed == 1)
+                            <div class="my-5 float-end">
+
+                                <label for="agreeCheckbox" class="form-check-label text-danger">
+                                    N.B: <b>Incomplete KPI</b>
+                                </label>
+                            </div>
+                        @endif
                         <form>
                             <div class="mt-5 mb-2 float-start">
-                                    <p><b>Core Competency</b></p>
-                                </div>
+                                <p><b>Core Competency</b></p>
+
+                            </div>
                             <table class="table table-bordered align-middle">
                                 <thead class="table-light">
                                     <tr>
@@ -171,7 +223,8 @@
                                     </tr>
                                     <tr>
                                         <td class="p-0  text-center">3</td>
-                                        <td class="p-0"><span style="margin-left: 1rem; display: inline-block;">Adherence
+                                        <td class="p-0"><span
+                                                style="margin-left: 1rem; display: inline-block;">Adherence
                                                 to Work
                                                 Schedule</span></td>
                                         <td class="p-0  text-center">5</td>
@@ -268,9 +321,9 @@
                                 </tbody>
                                 <tfoot>
                                     <tr>
-                                        <td colspan="2" class="text-end fw-bold">Grand Total</td>
-                                        <td class="text-center">100</td>
-                                        <td class="text-center">
+                                        <td colspan="2" class="text-end fw-bold">Core Competencies Total</td>
+                                        <td class="text-center fw-bold">100</td>
+                                        <td class="text-center fw-bold">
                                             {{ ($kpi_assign[0]->core_score * 100) / 40 }}</td>
                                         </td>
                                     </tr>
@@ -282,13 +335,13 @@
                                 <br>
 
                                 <table class="table table-bordered table-sm mt-2">
-                                    <thead>
+                                    <thead class="table-light">
                                         <tr>
                                             <th class="text-center">Weight Achived (KPIs)</th>
-                                            <th class="text-center">60% of Achived Weight (KPIs)</th>
+                                            <th class="text-center">60% of Achived KPIs</th>
                                             <th class="text-center">Core Competencies Weight</th>
                                             <th class="text-center">40% of Achived <br> Core Competencies</th>
-                                            <td>Total</td>
+                                            <td class="text-center fw-bold">Total Achived</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -312,7 +365,7 @@
                                             </td>
                                             <td>
                                                 <b><span class="total_perforance">
-                                                        {{ $kpi_assign[0]->total_score }}%
+                                                        {{ $kpi_assign[0]->total_score }}
                                                     </span> </b>
                                             </td>
                                         </tr>
@@ -331,7 +384,8 @@
                                         <tr>
                                             <th class="text-center">Name</th>
                                             <th class="text-center"> Recommended</th>
-                                            <th class="text-center w3-blue"> HoBu Recommendation <small>(checked if yes)</small></th>
+                                            <th class="text-center w3-blue"> HoBu Recommendation <small>(checked if
+                                                    yes)</small></th>
 
                                         </tr>
                                     </thead>
@@ -402,13 +456,14 @@
                             </div>
 
                             <div class=" mt-2">
-                                <span class="fw-bold">Salary Recommendation  [LM]</span>
+                                <span class="fw-bold">Salary Recommendation [LM]</span>
                                 <br>
+                                {{-- <div class="table-responsive"> --}}
                                 <table class="table table-bordered table-sm mt-2">
-                                    <thead>
+                                    <thead class="table-light">
                                         <tr>
                                             <th class="text-center">Current Salary</th>
-                                            <th class="text-center">Auto Incremented Salary</th>
+                                            <th class="text-center">Auto Increased Amount</th>
                                             <th class="text-center">Market Adjustment</th>
                                             <th class="text-center">Recommended Salary</th>
 
@@ -417,15 +472,28 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td class="text-center">{{ number_format($kpi_assign[0]->gross_salary, 0) }}</td>
-                                            <td class="text-center">{{ number_format($kpi_assign[0]->incremented_amount, 0) }}</td>
-                                            <td class="text-center">{{ number_format($kpi_assign[0]->lm_salary_increment, 0) }}</td>
-                                            <td class="text-center">{{ number_format($kpi_assign[0]->gross_salary + $kpi_assign[0]->incremented_amount + $kpi_assign[0]->lm_salary_increment, 0) }}</td>
+                                            <td class="text-center current_sal">
+                                                {{ number_format($kpi_assign[0]->gross_salary, 0) }}
+                                            </td>
+                                            <td class="text-center">
+                                                {{ number_format($kpi_assign[0]->incremented_amount, 0) }}</td>
+                                            <td class="text-center">
+                                                {{ number_format($kpi_assign[0]->lm_salary_increment, 0) }}</td>
+                                            <td class="text-center">
+                                                {{ number_format($kpi_assign[0]->gross_salary + $kpi_assign[0]->incremented_amount + $kpi_assign[0]->lm_salary_increment, 0) }}
+                                            </td>
 
-                                            <td class="text-center">{{ $kpi_assign[0]->remarks }}</td>
+                                            <td class="text-start">
+                                                {{ substr($kpi_assign[0]->remarks, 0, 30) }}
+                                                @if (strlen($kpi_assign[0]->remarks) > 20)
+                                                    <br>
+                                                    {{ substr($kpi_assign[0]->remarks, 20) }}
+                                                @endif
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
+                                {{-- </div> --}}
 
                             </div>
 
@@ -434,7 +502,7 @@
                             <div class="mb-2 mt-3">
                                 <div class="w3-blue fw-bold p-1">
 
-                                    <b >HoBu Recommendation</b>
+                                    <b>HoBu Recommendation</b>
                                 </div>
                                 <div class="row mt-2">
 
@@ -448,7 +516,7 @@
 
                                     <div class="col-md-3 " id="present_salary_div">
                                         <label class="form-check-label" for="incrementCheckbox">
-                                            Present Salary
+                                            <b>Present Salary</b>
                                         </label>
 
                                         <input class="form-control " type="text" id="present_salary" name=""
@@ -457,18 +525,18 @@
 
 
 
-                                    <div class="col-md-3 d-none" id="recommended_amount_hobu_div">
+                                    <div class="col-md-3 d-none-">
                                         <label class="form-check-label" for="incrementCheckbox">
-                                            Recommended Increse Amount
+                                            <b>Recommended Increse Amount</b>
                                         </label>
 
-                                        <input class="form-control " type="text" id="hobu_salary_increment"
-                                            name="hobu_salary_increment" value="">
+                                        <input class="form-control" type="text" id="hobu_salary_increment"
+                                            name="hobu_salary_increment" value="" disabled>
                                     </div>
 
-                                    <div class="col-md-3 d-none" id="recommended_amount_gross_div">
+                                    <div class="col-md-3 d-none-" id="recommended_amount_gross_div">
                                         <label class="form-check-label" for="incrementCheckbox">
-                                            Recommended Salary
+                                            <b>Recommended Salary</b>
                                         </label>
 
                                         <input class="form-control " type="text" id="gross_s_salary_increment"
@@ -479,49 +547,54 @@
                             </div>
 
                             {{-- @if ($kpi_assign[0]->promotionCheckbox == 1) --}}
-                                <div class=" mt-2">
-                                    <span class="fw-bold">Promotion Recommendation  [LM]</span>
-                                    <br>
+                            <div class=" mt-2">
+                                <span class="fw-bold">Promotion Recommendation [LM]</span>
+                                <br>
 
-                                    <table class="table table-bordered table-sm mt-2">
-                                        <thead>
-                                            <tr>
-                                                <th class="text-center">Current Designation</th>
-                                                <th class="text-center">Recommended Designation</th>
-                                                <th class="text-center w3-blue">HoBu Recommendation <small>(checked if yes)</small></th>
-                                                <th class="text-center hobu-recommended-designation d-none ">HoBu Recommendation Designation</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td class="text-center">
-                                                    <b>{{ $kpi_assign[0]->desig_name }}</b>
-                                                </td>
-                                                <td class="text-center fw">
-                                                    @if ($kpi_assign[0]->promotionCheckbox == 1)
-                                                    <b class="value_desi">{{ $kpi_assign[0]->lm_recomended_designation }}</b>
-                                                    @else
+                                <table class="table table-bordered table-sm mt-2">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center">Current Designation</th>
+                                            <th class="text-center">Recommended Designation</th>
+                                            <th class="text-center w3-blue">HoBu Recommendation <small>(checked if
+                                                    yes)</small></th>
+                                            <th class="text-center hobu-recommended-designation d-none ">HoBu
+                                                Recommendation Designation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="text-center">
+                                                <b>{{ $kpi_assign[0]->desig_name }}</b>
+                                            </td>
+                                            <td class="text-center fw">
+                                                @if ($kpi_assign[0]->promotionCheckbox == 1)
+                                                    <b
+                                                        class="value_desi">{{ $kpi_assign[0]->lm_recomended_designation }}</b>
+                                                @else
                                                     <span> <i class="fas fa-times-circle w3-text-red"></i> No</span>
-                                                    @endif
-                                                </td>
-                                                <td class="text-center fw">
-                                                    <input type="checkbox" id="HoBupromotionCheckbox"
-                                                        name="promotionCheckbox" value="1">
-                                                </td>
-                                                <td class="hobu-recommended-designation d-none">
-                                                    <input type="text" class="form-control" id="hobu_recomended_designation" name="hobu_recomended_designation" placeholder="Enter Designation">
-                                                </td>
+                                                @endif
+                                            </td>
+                                            <td class="text-center fw">
+                                                <input type="checkbox" id="HoBupromotionCheckbox"
+                                                    name="promotionCheckbox" value="1">
+                                            </td>
+                                            <td class="hobu-recommended-designation d-none">
+                                                <input type="text" class="form-control"
+                                                    id="hobu_recomended_designation" name="hobu_recomended_designation"
+                                                    placeholder="Enter Designation">
+                                            </td>
 
 
-                                            </tr>
-                                        </tbody>
+                                        </tr>
+                                    </tbody>
 
-                                    </table>
-                                </div>
+                                </table>
+                            </div>
                             {{-- @endif --}}
                             <div class="mb-3 mt-4">
 
-                                <label class="form-label">Comments & Remarks</label>
+                                <label class="form-label fw-bold">Comments & Remarks</label>
                                 <textarea class="form-control" name="remarks" rows="3" placeholder="Enter your remarks here..."></textarea>
                             </div>
                             <div class="text-end">
@@ -569,13 +642,14 @@
 @endsection
 @section('script')
     <script>
+        $("#gross_s_salary_increment").val($('.current_sal').html());
         $('#incrementCheckbox').change(function() {
             if ($(this).is(':checked')) {
-                $('#recommended_amount_hobu_div').removeClass('d-none');
-                $('#recommended_amount_gross_div').removeClass('d-none');
+                $("#hobu_salary_increment").removeAttr('disabled');
+
             } else {
-                $('#recommended_amount_hobu_div').addClass('d-none');
-                $('#recommended_amount_gross_div').addClass('d-none');
+                $("#hobu_salary_increment").attr('disabled', 'disabled');
+
             }
         });
 

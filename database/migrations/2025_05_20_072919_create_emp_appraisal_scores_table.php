@@ -67,6 +67,7 @@ return new class extends Migration
             $table->text('final_note')->nullable();
             $table->integer('approved_designation')->nullable();
 
+            $table->boolean('incomplete_kpi_agreed')->default(false);
             $table->boolean('approved_succession_planing_pool')->default(false);
             $table->boolean('approved_hipo')->default(false);
             $table->boolean('approve_training_recommended')->default(false);
