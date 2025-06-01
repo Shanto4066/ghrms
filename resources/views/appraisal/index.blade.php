@@ -3,8 +3,7 @@
 @section('subhead')
     <title>Employee Apprisal</title>
     <style>
-        <style>
-        .select2-container--default .select2-selection--single {
+        <style>.select2-container--default .select2-selection--single {
             height: 38px !important;
             border: 1px solid #ced4da;
             border-radius: 0.25rem;
@@ -27,11 +26,13 @@
             display: flex;
             align-items: center;
         }
+
         .chart-container {
             position: relative;
             height: 100px;
             width: 100%;
         }
+
         .kpi-badge {
             min-width: 48px;
             display: inline-block;
@@ -41,6 +42,7 @@
             padding: 2px 0;
             border-radius: 12px;
         }
+
         .kpi-progress {
             position: relative;
             height: 10px;
@@ -49,11 +51,13 @@
             overflow: hidden;
             margin-bottom: 6px;
         }
+
         .kpi-progress-bar {
             height: 100%;
             border-radius: 6px;
             transition: width 0.4s;
         }
+
         .kpi-progress-label {
             position: absolute;
             right: 8px;
@@ -62,11 +66,15 @@
             color: #333;
             font-family: 'Roboto Mono', 'Consolas', monospace;
         }
-        .badge.bg-success, .badge.bg-warning, .badge.bg-danger {
+
+        .badge.bg-success,
+        .badge.bg-warning,
+        .badge.bg-danger {
             border-radius: 12px;
             font-weight: 500;
             opacity: 0.9;
         }
+
         .kpi-status-badge {
             display: inline-flex;
             align-items: center;
@@ -81,22 +89,27 @@
             border: none;
             box-shadow: none;
         }
+
         .kpi-status-ontrack {
             color: #22b573;
             background: #d4f5e9 !important;
         }
+
         .kpi-status-behind {
             color: #e6a700;
             background: #fff6d6 !important;
         }
+
         .kpi-status-risk {
             color: #e74c3c;
             background: #ffd6d6 !important;
         }
+
         .kpi-status-na {
             color: #888;
             background: #f4f6fa !important;
         }
+
         .kpi-status-dot {
             width: 12px;
             height: 12px;
@@ -105,10 +118,23 @@
             display: inline-block;
             vertical-align: middle;
         }
-        .kpi-status-dot.ontrack { background: #22b573; }
-        .kpi-status-dot.behind { background: #e6a700; }
-        .kpi-status-dot.risk { background: #e74c3c; }
-        .kpi-status-dot.na { background: #bbb; }
+
+        .kpi-status-dot.ontrack {
+            background: #22b573;
+        }
+
+        .kpi-status-dot.behind {
+            background: #e6a700;
+        }
+
+        .kpi-status-dot.risk {
+            background: #e74c3c;
+        }
+
+        .kpi-status-dot.na {
+            background: #bbb;
+        }
+
         .clickable-value {
             display: inline-flex;
             align-items: center;
@@ -123,7 +149,7 @@
         .clickable-value:hover {
             background: #e9ecef;
             transform: translateY(-1px);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
         }
 
         .value-badge {
@@ -143,11 +169,18 @@
             transform: translateX(2px);
         }
 
-        .progress-bg-success { background-color: #d4f5e9 !important; }
-        .progress-bg-warning { background-color: #fff6d6 !important; }
-        .progress-bg-danger  { background-color: #ffd6d6 !important; }
-    </style>
+        .progress-bg-success {
+            background-color: #d4f5e9 !important;
+        }
 
+        .progress-bg-warning {
+            background-color: #fff6d6 !important;
+        }
+
+        .progress-bg-danger {
+            background-color: #ffd6d6 !important;
+        }
+    </style>
 @endsection
 
 
@@ -228,10 +261,11 @@
                     width: '20%'
                 },
                 {
-                    title:"Year",
+                    title: "Year",
                     render: function(data, type, row) {
                         return '<div class="d-flex flex-column">' +
-                            '<span class="fw-bold"><i class="fas fa-calendar me-2 text-primary"></i>' + ( moment(row.end_date).format('YYYY') || '') + '</span>' +
+                            '<span class="fw-bold"><i class="fas fa-calendar me-2 text-primary"></i>' + (
+                                moment(row.end_date).format('YYYY') || '') + '</span>' +
                             '</div>';
                     }
                 },
@@ -354,7 +388,7 @@
                         var html = '';
 
                         html += '<div class="d-flex gap-2">';
-                        if ((auth == 1) || (auth == 2) ) {
+                        if ((auth == 1) || (auth == 2)) {
                             html +=
                                 '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' +
                                 row.emp_id + ')">' +
@@ -364,11 +398,11 @@
                                 row.emp_id + ')">' +
                                 '<i class="fas fa-eye me-1"></i> HoBu</button>';
 
-                                html +=
+                            html +=
                                 ' <button type="button" class="btn btn-sm w3-teal" onclick="viewDetailsHRD(' +
                                 row.emp_id + ')">' +
                                 '<i class="fas fa-eye me-1"></i> HR</button>';
-                                html +=
+                            html +=
                                 '<button type="button" class="btn btn-sm w3-red" onclick="viewDetailsMGT(' +
                                 row.emp_id + ')">' +
                                 '<i class="fas fa-eye me-1"></i>Final Decision</button>';
@@ -384,9 +418,8 @@
                                 '<button type="button" class="btn btn-sm btn-warning" onclick="viewDetailsHobu(' +
                                 row.emp_id + ')">' +
                                 '<i class="fas fa-eye me-1"></i> HoBu</button>';
-                        }
-                        else if(auth == 6){
-html +=
+                        } else if (auth == 6) {
+                            html +=
                                 '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' +
                                 row.emp_id + ')">' +
                                 '<i class="fas fa-eye me-1"></i> LM</button>';
@@ -395,23 +428,22 @@ html +=
                                 row.emp_id + ')">' +
                                 '<i class="fas fa-eye me-1"></i> HoBu</button>';
 
-                                html +=
+                            html +=
                                 ' <button type="button" class="btn btn-sm w3-teal" onclick="viewDetailsHRD(' +
                                 row.emp_id + ')">' +
                                 '<i class="fas fa-eye me-1"></i> HR</button>';
-                                html +=
+                            html +=
                                 '<button type="button" class="btn btn-sm w3-red" onclick="viewDetailsMGT(' +
                                 row.emp_id + ')">' +
                                 '<i class="fas fa-eye me-1"></i>Final Decision</button>';
-                        }
-                        else if(auth == 7){
+                        } else if (auth == 7) {
 
 
-                                html +=
+                            html +=
                                 ' <button type="button" class="btn btn-sm w3-teal" onclick="viewDetailsHRD(' +
                                 row.emp_id + ')">' +
                                 '<i class="fas fa-eye me-1"></i> HR</button>';
-                                html +=
+                            html +=
                                 '<button type="button" class="btn btn-sm w3-red" onclick="viewDetailsMGT(' +
                                 row.emp_id + ')">' +
                                 '<i class="fas fa-eye me-1"></i>Final Decision</button>';
@@ -598,6 +630,7 @@ html +=
             url = url.replace(':emp_id', emp_id);
             document.location.href = url;
         }
+
         function viewDetailsHRD(emp_id) {
 
 
@@ -605,6 +638,7 @@ html +=
             url = url.replace(':emp_id', emp_id);
             document.location.href = url;
         }
+
         function viewDetailsMGT(emp_id) {
 
 
