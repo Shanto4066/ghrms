@@ -17,7 +17,7 @@
                 <div class="row">
                     @foreach ($helps as $item)
 
-                    <div class="col-md-12">
+                    <div class="col-md-12 mt-5">
                         <iframe src="{{ asset('public/'.$item->attachment_path) }}" width="100%" height="700" alt="pdf"></iframe>
 
                     </div>
