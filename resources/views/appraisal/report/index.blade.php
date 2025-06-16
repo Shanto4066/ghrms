@@ -170,22 +170,67 @@
                     $.each(response, function(index, value) {
                         $('.filtered-data').append(
                             `<tr>
-                                <td>${value.full_name} <br>
+                                <td>
+                                {{ $eas->full_name }}
+                                <br>
+                                <span class="w3-text-blue">{{ $eas->emp_code }}</span>
+                                <br>
+                                <small class="w3-text-black">{{ $eas->doj }} | {{ $eas->job_age }}</small>
+                            </td>
+                            <td>
+                                {{ $eas->desig_name }}
+                                <br>
+                                <span class="w3-text-blue">{{ $eas->depart_name }}</span>
+                                <br>
+                                <small class="w3-text-black">{{ $eas->company }}</small>
+                            </td>
+                            <td>KPI: <b>{{ $eas->kpi_score }}</b>
+                                <br>
+                                Core: <b>{{ $eas->core_score }}</b>
+                            </td>
+                            <td><b>BDT {{ number_format($eas->gross_salary, 0) }}</b></td>
 
-                                    <span class="w3-text-blue">${value.emp_code}</span>
-                                    <br>
-                                    <small class="w3-text-black">${value.job_age}</small>
-                                    </td>
-                                <td>${value.desig_name}<br><span class="w3-text-blue">${value.depart_name}</span></td>
-                                <td>${value.company}</td>
-                                <td>${value.kpi_score}</td>
-                                <td>${value.core_score}</td>
-                                <td>${value.incremented_amount}</td>
-                                <td>${value.lm_salary_increment}</td>
-                                <td>${value.hobu_salary_increment}</td>
-                                <td>${value.remarks}</td>
-                                <td>${value.hobu_recommendation}</td>
-                                <td><textarea name="" id="" cols="10" rows="1"></textarea></td>
+                            <td><b>BDT {{ number_format($eas->incremented_amount + $eas->lm_salary_increment, 0) }}</b>
+                                <b>({{ number_format((($eas->incremented_amount + $eas->lm_salary_increment )* 100) / ( $eas->gross_salary + $eas->incremented_amount + $eas->lm_salary_increment), 2) }}%)</b>
+                                <br>
+                                <small>Market adj.: {{ number_format($eas->lm_salary_increment, 0) }}</small>
+                                <br>
+                                <small>Auto Inc.: {{ number_format($eas->incremented_amount, 0) }}</small>
+                            </td>
+                            <td>
+                                <b>BDT {{ number_format($eas->hobu_salary_increment, 0) }}</b>
+                               <b>({{ number_format((($eas->hobu_salary_increment )* 100) / ( $eas->gross_salary + $eas->hobu_salary_increment), 2) }}%)</b>
+                            </td>
+
+
+                            <td>
+                                <b>BDT {{ number_format($eas->hr_salary_increment, 0) }}</b>
+                               <b> ({{ number_format((($eas->hr_salary_increment )* 100) / ( $eas->gross_salary + $eas->hr_salary_increment), 2) }}%)</b>
+                            </td>
+<td>
+                                @if ($eas->promotionCheckbox == 1)
+                                    LM: <span class="w3-text-black">Yes</span> (<b>{{ $eas->lm_recomended_designation }}</b>)
+                                @else
+                                    LM:<span class="badge-danger">No</span>
+                                @endif
+                                <br>
+                                @if ($eas->HoBupromotionCheckbox == 1)
+                                    Hobu: <span class="w3-text-black">Yes (<b>{{ $eas->hobu_recomended_designation }}</b>)</span>
+                                @else
+                                    Hobu: <span class="badge-danger">No</span>
+                                @endif
+                                <br>
+                                @if ($eas->HR_promotionCheckbox == 1)
+                                    HR: <span class="w3-text-black">Yes (<b>{{ $eas->hr_recomended_designation }}</b>)</span>
+                                @else
+                                    HR: <span class="badge-danger">No</span>
+                                @endif
+
+
+                            </td>
+                            <td>{{ $eas->remarks }}</td>
+                            <td>{{ $eas->hobu_recommendation }}</td>
+                            <td>{{ $eas->hr_recommendation }}</td>
                             </tr>`
                         );
 
@@ -217,22 +262,67 @@
                     $.each(response, function(index, value) {
                         $('.filtered-data').append(
                             `<tr>
-                                <td>${value.full_name} <br>
+                                <td>
+                                {{ $eas->full_name }}
+                                <br>
+                                <span class="w3-text-blue">{{ $eas->emp_code }}</span>
+                                <br>
+                                <small class="w3-text-black">{{ $eas->doj }} | {{ $eas->job_age }}</small>
+                            </td>
+                            <td>
+                                {{ $eas->desig_name }}
+                                <br>
+                                <span class="w3-text-blue">{{ $eas->depart_name }}</span>
+                                <br>
+                                <small class="w3-text-black">{{ $eas->company }}</small>
+                            </td>
+                            <td>KPI: <b>{{ $eas->kpi_score }}</b>
+                                <br>
+                                Core: <b>{{ $eas->core_score }}</b>
+                            </td>
+                            <td><b>BDT {{ number_format($eas->gross_salary, 0) }}</b></td>
 
-                                    <span class="w3-text-blue">${value.emp_code}</span>
-                                    <br>
-                                    <small class="w3-text-black">${value.job_age}</small>
-                                    </td>
-                                <td>${value.desig_name}<br><span class="w3-text-blue">${value.depart_name}</span></td>
-                                <td>${value.company}</td>
-                                <td>${value.kpi_score}</td>
-                                <td>${value.core_score}</td>
-                                <td>${value.incremented_amount}</td>
-                                <td>${value.lm_salary_increment}</td>
-                                <td>${value.hobu_salary_increment}</td>
-                                <td>${value.remarks}</td>
-                                <td>${value.hobu_recommendation}</td>
-                                <td><textarea name="" id="" cols="10" rows="1"></textarea></td>
+                            <td><b>BDT {{ number_format($eas->incremented_amount + $eas->lm_salary_increment, 0) }}</b>
+                                <b>({{ number_format((($eas->incremented_amount + $eas->lm_salary_increment )* 100) / ( $eas->gross_salary + $eas->incremented_amount + $eas->lm_salary_increment), 2) }}%)</b>
+                                <br>
+                                <small>Market adj.: {{ number_format($eas->lm_salary_increment, 0) }}</small>
+                                <br>
+                                <small>Auto Inc.: {{ number_format($eas->incremented_amount, 0) }}</small>
+                            </td>
+                            <td>
+                                <b>BDT {{ number_format($eas->hobu_salary_increment, 0) }}</b>
+                               <b>({{ number_format((($eas->hobu_salary_increment )* 100) / ( $eas->gross_salary + $eas->hobu_salary_increment), 2) }}%)</b>
+                            </td>
+
+
+                            <td>
+                                <b>BDT {{ number_format($eas->hr_salary_increment, 0) }}</b>
+                               <b> ({{ number_format((($eas->hr_salary_increment )* 100) / ( $eas->gross_salary + $eas->hr_salary_increment), 2) }}%)</b>
+                            </td>
+<td>
+                                @if ($eas->promotionCheckbox == 1)
+                                    LM: <span class="w3-text-black">Yes</span> (<b>{{ $eas->lm_recomended_designation }}</b>)
+                                @else
+                                    LM:<span class="badge-danger">No</span>
+                                @endif
+                                <br>
+                                @if ($eas->HoBupromotionCheckbox == 1)
+                                    Hobu: <span class="w3-text-black">Yes (<b>{{ $eas->hobu_recomended_designation }}</b>)</span>
+                                @else
+                                    Hobu: <span class="badge-danger">No</span>
+                                @endif
+                                <br>
+                                @if ($eas->HR_promotionCheckbox == 1)
+                                    HR: <span class="w3-text-black">Yes (<b>{{ $eas->hr_recomended_designation }}</b>)</span>
+                                @else
+                                    HR: <span class="badge-danger">No</span>
+                                @endif
+
+
+                            </td>
+                            <td>{{ $eas->remarks }}</td>
+                            <td>{{ $eas->hobu_recommendation }}</td>
+                            <td>{{ $eas->hr_recommendation }}</td>
                             </tr>`
                         );
 
