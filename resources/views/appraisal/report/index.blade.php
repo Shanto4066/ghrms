@@ -9,7 +9,9 @@
     <div class="box p-5">
         <div class="intro-y d-flex flex-row-reverse mt-5">
             <div class="text-right">
-                <a href="javascript:;" id="export_excel" class="btn btn-primary w-20 mr-2"><i data-feather="file-text" class="w-4 h-4 mr-2"></i> Excel</a>
+                <a href="javascript:;" id="export_excel" class="btn btn-primary w-20 mr-2"><i data-feather="file-text"
+                        class="w-4 h-4 mr-2"></i> Excel</a>
+
             </div>
         </div>
 
@@ -49,8 +51,8 @@
                 width="100%">
                 <thead>
                     <tr class="intro-y-">
-                        <th>Employee <br> Details</th>
-                        <th>Designation, Department <br> & Company</th>
+                        <th>Employee Details</th>
+                        <th>Designation, Department & Company</th>
                         <th>Score</th>
                         <th>Gross Salary</th>
 
@@ -91,7 +93,7 @@
                             <td><b>BDT {{ number_format($eas->gross_salary, 0) }}</b></td>
 
                             <td><b>BDT {{ number_format($eas->incremented_amount + $eas->lm_salary_increment, 0) }}</b>
-                                <b>({{ number_format((($eas->incremented_amount + $eas->lm_salary_increment )* 100) / ( $eas->gross_salary + $eas->incremented_amount + $eas->lm_salary_increment), 2) }}%)</b>
+                                <b>({{ number_format((($eas->incremented_amount + $eas->lm_salary_increment) * 100) / ($eas->gross_salary + $eas->incremented_amount + $eas->lm_salary_increment), 2) }}%)</b>
                                 <br>
                                 <small>Market adj.: {{ number_format($eas->lm_salary_increment, 0) }}</small>
                                 <br>
@@ -99,13 +101,14 @@
                             </td>
                             <td>
                                 <b>BDT {{ number_format($eas->hobu_salary_increment, 0) }}</b>
-                               <b>({{ number_format((($eas->hobu_salary_increment )* 100) / ( $eas->gross_salary + $eas->hobu_salary_increment), 2) }}%)</b>
+                                <b>({{ number_format(($eas->hobu_salary_increment * 100) / ($eas->gross_salary + $eas->hobu_salary_increment), 2) }}%)</b>
                             </td>
 
 
                             <td>
                                 <b>BDT {{ number_format($eas->hr_salary_increment, 0) }}</b>
-                               <b> ({{ number_format((($eas->hr_salary_increment )* 100) / ( $eas->gross_salary + $eas->hr_salary_increment), 2) }}%)</b>
+                                <b>
+                                    ({{ number_format(($eas->hr_salary_increment * 100) / ($eas->gross_salary + $eas->hr_salary_increment), 2) }}%)</b>
                             </td>
 
 
@@ -116,19 +119,22 @@
                             </td> --}}
                             <td>
                                 @if ($eas->promotionCheckbox == 1)
-                                    LM: <span class="w3-text-black">Yes</span> (<b>{{ $eas->lm_recomended_designation }}</b>)
+                                    LM: <span class="w3-text-black">Yes</span>
+                                    (<b>{{ $eas->lm_recomended_designation }}</b>)
                                 @else
                                     LM:<span class="badge-danger">No</span>
                                 @endif
                                 <br>
                                 @if ($eas->HoBupromotionCheckbox == 1)
-                                    Hobu: <span class="w3-text-black">Yes (<b>{{ $eas->hobu_recomended_designation }}</b>)</span>
+                                    Hobu: <span class="w3-text-black">Yes
+                                        (<b>{{ $eas->hobu_recomended_designation }}</b>)</span>
                                 @else
                                     Hobu: <span class="badge-danger">No</span>
                                 @endif
                                 <br>
                                 @if ($eas->HR_promotionCheckbox == 1)
-                                    HR: <span class="w3-text-black">Yes (<b>{{ $eas->hr_recomended_designation }}</b>)</span>
+                                    HR: <span class="w3-text-black">Yes
+                                        (<b>{{ $eas->hr_recomended_designation }}</b>)</span>
                                 @else
                                     HR: <span class="badge-danger">No</span>
                                 @endif
@@ -152,10 +158,11 @@
     @endpush
 @endsection
 @section('script')
+    
     <script>
+        
         $("#comp_name").on("change", function() {
             var selectedCompany = $(this).val();
-
 
             $.ajax({
 
@@ -197,7 +204,7 @@
                             <td><b>BDT {{ number_format($eas->gross_salary, 0) }}</b></td>
 
                             <td><b>BDT {{ number_format($eas->incremented_amount + $eas->lm_salary_increment, 0) }}</b>
-                                <b>({{ number_format((($eas->incremented_amount + $eas->lm_salary_increment )* 100) / ( $eas->gross_salary + $eas->incremented_amount + $eas->lm_salary_increment), 2) }}%)</b>
+                                <b>({{ number_format((($eas->incremented_amount + $eas->lm_salary_increment) * 100) / ($eas->gross_salary + $eas->incremented_amount + $eas->lm_salary_increment), 2) }}%)</b>
                                 <br>
                                 <small>Market adj.: {{ number_format($eas->lm_salary_increment, 0) }}</small>
                                 <br>
@@ -205,15 +212,15 @@
                             </td>
                             <td>
                                 <b>BDT {{ number_format($eas->hobu_salary_increment, 0) }}</b>
-                               <b>({{ number_format((($eas->hobu_salary_increment )* 100) / ( $eas->gross_salary + $eas->hobu_salary_increment), 2) }}%)</b>
+                               <b>({{ number_format(($eas->hobu_salary_increment * 100) / ($eas->gross_salary + $eas->hobu_salary_increment), 2) }}%)</b>
                             </td>
 
 
                             <td>
                                 <b>BDT {{ number_format($eas->hr_salary_increment, 0) }}</b>
-                               <b> ({{ number_format((($eas->hr_salary_increment )* 100) / ( $eas->gross_salary + $eas->hr_salary_increment), 2) }}%)</b>
+                               <b> ({{ number_format(($eas->hr_salary_increment * 100) / ($eas->gross_salary + $eas->hr_salary_increment), 2) }}%)</b>
                             </td>
-<td>
+                            <td>
                                 @if ($eas->promotionCheckbox == 1)
                                     LM: <span class="w3-text-black">Yes</span> (<b>{{ $eas->lm_recomended_designation }}</b>)
                                 @else
@@ -289,7 +296,7 @@
                             <td><b>BDT {{ number_format($eas->gross_salary, 0) }}</b></td>
 
                             <td><b>BDT {{ number_format($eas->incremented_amount + $eas->lm_salary_increment, 0) }}</b>
-                                <b>({{ number_format((($eas->incremented_amount + $eas->lm_salary_increment )* 100) / ( $eas->gross_salary + $eas->incremented_amount + $eas->lm_salary_increment), 2) }}%)</b>
+                                <b>({{ number_format((($eas->incremented_amount + $eas->lm_salary_increment) * 100) / ($eas->gross_salary + $eas->incremented_amount + $eas->lm_salary_increment), 2) }}%)</b>
                                 <br>
                                 <small>Market adj.: {{ number_format($eas->lm_salary_increment, 0) }}</small>
                                 <br>
@@ -297,15 +304,15 @@
                             </td>
                             <td>
                                 <b>BDT {{ number_format($eas->hobu_salary_increment, 0) }}</b>
-                               <b>({{ number_format((($eas->hobu_salary_increment )* 100) / ( $eas->gross_salary + $eas->hobu_salary_increment), 2) }}%)</b>
+                               <b>({{ number_format(($eas->hobu_salary_increment * 100) / ($eas->gross_salary + $eas->hobu_salary_increment), 2) }}%)</b>
                             </td>
 
 
                             <td>
                                 <b>BDT {{ number_format($eas->hr_salary_increment, 0) }}</b>
-                               <b> ({{ number_format((($eas->hr_salary_increment )* 100) / ( $eas->gross_salary + $eas->hr_salary_increment), 2) }}%)</b>
+                               <b> ({{ number_format(($eas->hr_salary_increment * 100) / ($eas->gross_salary + $eas->hr_salary_increment), 2) }}%)</b>
                             </td>
-<td>
+                            <td>
                                 @if ($eas->promotionCheckbox == 1)
                                     LM: <span class="w3-text-black">Yes</span> (<b>{{ $eas->lm_recomended_designation }}</b>)
                                 @else
