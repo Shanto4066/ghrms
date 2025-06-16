@@ -1,10 +1,10 @@
 @extends('../layout/' . $layout)
 @section('subhead')
-    <title>Apprisal Report</title>
+    <title>Appraisal Report</title>
 @endsection
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Apprisal Report</h2>
+        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Appraisal Report</h2>
     </div>
     <div class="box p-5">
         <div class="row">
@@ -111,7 +111,53 @@
                 type: 'GET',
                 data: {
                     comp_name: selectedCompany,
-                    // period_id: $("#period_id").val()
+                    period_id: $("#period_id").val()
+                },
+                success: function(response) {
+                    // Update the table with the filtered data
+                    $('.filtered-data').empty();
+                    if (response.length === 0) {
+                        $('.filtered-data').append('<tr><td colspan="11" class="text-center">No data found</td></tr>');
+                        return;
+                    }
+                    $.each(response, function(index, value) {
+                        $('.filtered-data').append(
+                            `<tr>
+                                <td>${value.full_name} <br>
+
+                                    <span class="w3-text-blue">${value.emp_code}</span>
+                                    <br>
+                                    <small class="w3-text-black">${value.job_age}</small>
+                                    </td>
+                                <td>${value.desig_name}<br><span class="w3-text-blue">${value.depart_name}</span></td>
+                                <td>${value.company}</td>
+                                <td>${value.kpi_score}</td>
+                                <td>${value.core_score}</td>
+                                <td>${value.incremented_amount}</td>
+                                <td>${value.lm_salary_increment}</td>
+                                <td>${value.hobu_salary_increment}</td>
+                                <td>${value.remarks}</td>
+                                <td>${value.hobu_recommendation}</td>
+                                <td><textarea name="" id="" cols="10" rows="1"></textarea></td>
+                            </tr>`
+                        );
+
+                    });
+                }
+            });
+        });
+
+        $("#period_id").on("change", function() {
+            var period_id = $(this).val();
+
+
+            $.ajax({
+
+                url: "{{ route('appraisal.report.filter') }}",
+                type: 'GET',
+                data: {
+                    period_id: period_id,
+                    comp_name: $("#comp_name").val()
                 },
                 success: function(response) {
                     // Update the table with the filtered data
