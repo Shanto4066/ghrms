@@ -7,6 +7,12 @@
         <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Appraisal Report</h2>
     </div>
     <div class="box p-5">
+        <div class="intro-y d-flex flex-row-reverse mt-5">
+            <div class="text-right">
+                <a href="javascript:;" id="export_excel" class="btn btn-primary w-20 mr-2">Excel</a>
+            </div>
+        </div>
+
         <div class="row">
             <div class="table-responsive">
                 <div class="row pt-0 mt-1 mb-1">
