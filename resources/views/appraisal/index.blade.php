@@ -385,21 +385,27 @@
                         // console.log(row);
 
                         var auth = '{{ Auth::user()->role_id }}';
-                        // console.log(auth);
 
                         var html = '';
 
                         html += '<div class="d-flex gap-2">';
-                        if ((auth == 1) || (auth == 2)) {
+
+                        if (row.is_lm == 1) {
+
                             html +=
                                 '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' +
                                 row.emp_id + ')">' +
                                 '<i class="fas fa-eye me-1"></i> LM</button>';
+                        }
+                        if (row.is_hobu == 1) {
+
                             html +=
                                 '<button type="button" class="btn btn-sm btn-warning" onclick="viewDetailsHobu(' +
                                 row.emp_id + ')">' +
                                 '<i class="fas fa-eye me-1"></i> HoBu</button>';
+                        }
 
+                        if (auth == 6 || auth == 7 || auth == 1) {
                             html +=
                                 ' <button type="button" class="btn btn-sm w3-teal" onclick="viewDetailsHRD(' +
                                 row.emp_id + ')">' +
@@ -408,47 +414,7 @@
                                 '<button type="button" class="btn btn-sm w3-red" onclick="viewDetailsMGT(' +
                                 row.emp_id + ')">' +
                                 '<i class="fas fa-eye me-1"></i>Final Decision</button>';
-                        } else if (auth == 4) {
 
-                            html +=
-                                '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' +
-                                row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i> LM</button>';
-                        } else if (auth == 5) {
-
-                            html +=
-                                '<button type="button" class="btn btn-sm btn-warning" onclick="viewDetailsHobu(' +
-                                row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i> HoBu</button>';
-                        } else if (auth == 6) {
-                            html +=
-                                '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' +
-                                row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i> LM</button>';
-                            html +=
-                                '<button type="button" class="btn btn-sm btn-warning" onclick="viewDetailsHobu(' +
-                                row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i> HoBu</button>';
-
-                            html +=
-                                ' <button type="button" class="btn btn-sm w3-teal" onclick="viewDetailsHRD(' +
-                                row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i> HR</button>';
-                            html +=
-                                '<button type="button" class="btn btn-sm w3-red" onclick="viewDetailsMGT(' +
-                                row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i>Final Decision</button>';
-                        } else if (auth == 7) {
-
-
-                            html +=
-                                ' <button type="button" class="btn btn-sm w3-teal" onclick="viewDetailsHRD(' +
-                                row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i> HR</button>';
-                            html +=
-                                '<button type="button" class="btn btn-sm w3-red" onclick="viewDetailsMGT(' +
-                                row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i>Final Decision</button>';
                         }
 
                         html += '</div>';
