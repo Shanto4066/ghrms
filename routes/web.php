@@ -463,6 +463,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     // apprisal report
     Route::get('/appraisal-report', [EmpAppraisalReportController::class, 'index'])->name('appraisal.report.index');
     Route::get('/appraisal-report-filter', [EmpAppraisalReportController::class, 'filter'])->name('appraisal.report.filter');
+    Route::get('/appraisal-report-export', [EmpAppraisalReportController::class, 'exportExcel'])->name('appraisal.report.export');
 
 });
 Route::middleware('auth')->group(function () {
