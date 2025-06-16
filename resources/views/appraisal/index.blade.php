@@ -382,8 +382,10 @@
                 {
                     title: '<i class="fas fa-tools me-2 text-primary"></i>Actions',
                     render: function(data, type, row) {
+                        // console.log(row);
+
                         var auth = '{{ Auth::user()->role_id }}';
-                        console.log(auth);
+                        // console.log(auth);
 
                         var html = '';
 

@@ -23,9 +23,7 @@ class AppraisalController extends Controller
     }
     public function get_apprisal_data(Request $request)
     {
-        $query = KpiAssign::select(
-            'kpi_assigns.id',
-            'emp_id',
+        $query = KpiAssign::select('kpi_assigns.id','emp_id',
             DB::raw('SUM(weight) as total_weight'),
             DB::raw('SUM(target) as total_target'),
             DB::raw('SUM(kpi_percent) as total_kpi_percent'),
