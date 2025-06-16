@@ -142,6 +142,7 @@
     @endpush
 @endsection
 @section('script')
+
     <script>
         function exportExcel() {
             var company = $("#comp_name").val();
@@ -159,7 +160,6 @@
 
         $("#comp_name").on("change", function() {
             var selectedCompany = $(this).val();
-
 
             $.ajax({
 
