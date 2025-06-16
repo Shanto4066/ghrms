@@ -9,7 +9,7 @@
     <div class="box p-5">
         <div class="intro-y d-flex flex-row-reverse mt-5">
             <div class="text-right">
-                <a href="javascript:;" id="export_excel" class="btn btn-primary w-20 mr-2">Excel</a>
+                <a href="javascript:;" id="export_excel" class="btn btn-primary w-20 mr-2"><i data-feather="file-text" class="w-4 h-4 mr-2"></i> Excel</a>
             </div>
         </div>
 
