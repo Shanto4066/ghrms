@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Appraisal;
 
 use App\Http\Controllers\Controller;
@@ -11,41 +12,62 @@ use Yajra\DataTables\Facades\DataTables;
 
 class AppraisalController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+
+    //index page
     public function index()
     {
         // Return the view with the appraisals data
         return view('appraisal.index');
     }
+
+    //get appraisal data
     public function get_apprisal_data(Request $request)
     {
-        $query = KpiAssign::select('kpi_assigns.id','emp_id',
-            DB::raw('SUM(weight) as total_weight'),
-            DB::raw('SUM(target) as total_target'),
-            DB::raw('SUM(kpi_percent) as total_kpi_percent'),
-            DB::raw('SUM(achive_weight) as total_achive_weight'),
-            DB::raw('ROUND((SUM(kpi_percent)/SUM(target))*100, 0) as target_achive_percent'),
-            DB::raw('ROUND((SUM(achive_weight)/SUM(weight))*100, 0) as weight_achive_percent'),
-            DB::raw('count(kpi_assigns.id) as total_kpi'),
-            'v_emp_info.full_name',
-            'v_emp_info.desig_name',
-            'v_emp_info.depart_name',
-            'kp.end_date'
-        )->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
-        ->join('kpi_periods as kp', 'kpi_assigns.period_id', '=', 'kp.id');
+        $userId = Auth::user()->emp_id;
+        $userRole = Auth::user()->role_id;
 
-        if (Auth::user()->role_id == 1) {
-            // Admin can see all KPI assignments
-            $data = $query->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name')->get();
+        if ($userRole == 1) {
+            $query = KpiAssign::select(
+                'kpi_assigns.id',
+                'emp_id',
+                DB::raw('SUM(weight) as total_weight'),
+                DB::raw('SUM(target) as total_target'),
+                DB::raw('SUM(kpi_percent) as total_kpi_percent'),
+                DB::raw('SUM(achive_weight) as total_achive_weight'),
+                DB::raw('ROUND((SUM(kpi_percent)/SUM(target))*100, 0) as target_achive_percent'),
+                DB::raw('ROUND((SUM(achive_weight)/SUM(weight))*100, 0) as weight_achive_percent'),
+                DB::raw('count(kpi_assigns.id) as total_kpi'),
+                'v_emp_info.full_name',
+                'v_emp_info.desig_name',
+                'v_emp_info.depart_name',
+                'kp.end_date',
+                DB::raw('1 as is_lm'),
+                DB::raw('1 as is_hobu')
+            )
+            ->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
+            ->join('kpi_periods as kp', 'kpi_assigns.period_id', '=', 'kp.id')
+            ->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name');
         } else {
-            $userId = Auth::user()->emp_id;
-
-            // Apply the same hierarchical access logic
-            $data = $query->where(function ($query) use ($userId) {
+            $query = KpiAssign::select(
+                'kpi_assigns.id',
+                'emp_id',
+                DB::raw('SUM(weight) as total_weight'),
+                DB::raw('SUM(target) as total_target'),
+                DB::raw('SUM(kpi_percent) as total_kpi_percent'),
+                DB::raw('SUM(achive_weight) as total_achive_weight'),
+                DB::raw('ROUND((SUM(kpi_percent)/SUM(target))*100, 0) as target_achive_percent'),
+                DB::raw('ROUND((SUM(achive_weight)/SUM(weight))*100, 0) as weight_achive_percent'),
+                DB::raw('count(kpi_assigns.id) as total_kpi'),
+                'v_emp_info.full_name',
+                'v_emp_info.desig_name',
+                'v_emp_info.depart_name',
+                'kp.end_date',
+                DB::raw('(SELECT COUNT(*) > 0 FROM v_emp_info as vei WHERE vei.lm_id = ' . $userId . ') as is_lm'),
+                DB::raw('(SELECT COUNT(*) > 0 FROM v_emp_info as vei WHERE vei.hobu_id = ' . $userId . ') as is_hobu')
+            )
+            ->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
+            ->join('kpi_periods as kp', 'kpi_assigns.period_id', '=', 'kp.id')
+            ->where(function ($query) use ($userId) {
                 $query->where('v_emp_info.hobu_id', $userId)
                     ->orWhere('v_emp_info.lm_id', $userId)
                     ->orWhereIn('v_emp_info.lm_id', function ($subquery) use ($userId) {
@@ -56,11 +78,12 @@ class AppraisalController extends Controller
                     ->where('v_emp_info.emp_status', '==', 'Active')
                     ->orWhere('v_emp_info.id', $userId);
             })
-                ->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name')
-                ->get();
+            ->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name');
         }
 
-        // dd($data);
+
+
+        $data = $query->get();
 
         return DataTables::of($data)
             ->addIndexColumn()
@@ -79,16 +102,49 @@ class AppraisalController extends Controller
             ->leftJoin('kpi_periods as kp_period', 'asi.period_id', '=', 'kp_period.id')
             ->leftJoin('kpi_performances as per', 'asi.id', '=', 'per.kpi_assign_id')
             ->select(
-                'asi.id', 'ei.emp_code','ei.image_path' ,'ei.desig_name', 'ei.depart_name', 'ei.company',
-                'kp.name', 'kr.kra_name', 'asi.weight', 'asi.achive_weight', 'asi.target',
-                'asi.frequency', 'asi.measure_by', 'ei.desig_name', 'asi.kpi_percent', 'ei.full_name', 'ei.gross_salary', 'ei.id as emp_id', 'kp_period.end_date','ei.doj',
+                'asi.id',
+                'ei.emp_code',
+                'ei.image_path',
+                'ei.desig_name',
+                'ei.depart_name',
+                'ei.company',
+                'kp.name',
+                'kr.kra_name',
+                'asi.weight',
+                'asi.achive_weight',
+                'asi.target',
+                'asi.frequency',
+                'asi.measure_by',
+                'ei.desig_name',
+                'asi.kpi_percent',
+                'ei.full_name',
+                'ei.gross_salary',
+                'ei.id as emp_id',
+                'kp_period.end_date',
+                'ei.doj',
                 DB::raw('COUNT(per.id) as pid')
             )
             ->where('asi.emp_id', $id)
             ->groupBy(
-                'asi.id', 'ei.emp_code','ei.image_path' , 'ei.desig_name', 'ei.depart_name', 'ei.company',
-                'kp.name', 'kr.kra_name', 'asi.weight', 'asi.achive_weight', 'asi.target',
-                'asi.frequency', 'asi.measure_by', 'asi.kpi_percent', 'ei.full_name', 'ei.gross_salary', 'ei.id', 'ei.desig_name','ei.doj'
+                'asi.id',
+                'ei.emp_code',
+                'ei.image_path',
+                'ei.desig_name',
+                'ei.depart_name',
+                'ei.company',
+                'kp.name',
+                'kr.kra_name',
+                'asi.weight',
+                'asi.achive_weight',
+                'asi.target',
+                'asi.frequency',
+                'asi.measure_by',
+                'asi.kpi_percent',
+                'ei.full_name',
+                'ei.gross_salary',
+                'ei.id',
+                'ei.desig_name',
+                'ei.doj'
             )
             ->get();
         // dd($kpi_assign);
@@ -113,14 +169,14 @@ class AppraisalController extends Controller
             ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->get();
 
-            if($kpi_assign[0]->lm_recomended_designation){
+        if ($kpi_assign[0]->lm_recomended_designation) {
 
-                $designation = designations::where('id', $kpi_assign[0]->lm_recomended_designation)->first();
-            }else{
-                $designation = [];
-            }
+            $designation = designations::where('id', $kpi_assign[0]->lm_recomended_designation)->first();
+        } else {
+            $designation = [];
+        }
 
-        return view('appraisal.appraisalMarkingHRD', compact('kpi_assign','designation'));
+        return view('appraisal.appraisalMarkingHRD', compact('kpi_assign', 'designation'));
     }
     public function get_apprisal_data_by_empid_mgt($id)
     {
@@ -130,14 +186,13 @@ class AppraisalController extends Controller
             ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->get();
 
-            // if($kpi_assign[0]->lm_recomended_designation){
+        // if($kpi_assign[0]->lm_recomended_designation){
 
-            //     $designation = designations::where('id', $kpi_assign[0]->lm_recomended_designation)->first();
-            // }else{
-            //     $designation = [];
-            // }
+        //     $designation = designations::where('id', $kpi_assign[0]->lm_recomended_designation)->first();
+        // }else{
+        //     $designation = [];
+        // }
 
         return view('appraisal.appraisalMarkingMGT', compact('kpi_assign'));
     }
-
 }

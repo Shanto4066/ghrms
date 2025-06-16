@@ -432,12 +432,6 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/kpi/assign/get-user-target', [KpiAssignController::class, 'getUserTarget'])->name('kpi.assign.getUserTarget');
     Route::get('/kpi/assign/getEmployeeKpis', [KpiAssignController::class, 'getEmployeeKpis'])->name('kpi.assign.getEmployeeKpis');
 
-    Route::get('/assign-kpi-to-employee/{id}', [AssignKpiController::class, 'create'])->name('kpiAssign.create');
-    Route::get('/get-team-kpi-data', [AssignKpiController::class, 'getDate'])->name('kpiAssign.get-team-kpi-data');
-    Route::get('/achived-kpi-to-employee/{id}', [AssignKpiController::class, 'achived'])->name('kpiAssign.achived');
-    Route::get('/get-filter-data', [AssignKpiController::class, 'GetFilterData'])->name('kpiAssign.get-filter-data');
-    Route::post('/store-kpi-assign', [AssignKpiController::class, 'store'])->name('kpiAssign.store');
-
     // kpi evaluation part
     Route::get('/kpi-evaluation-list', [KpiEvaluationController::class, 'index'])->name('kpiEvaluation.index');
     Route::get('/kpi-evaluation-getList', [KpiEvaluationController::class, 'getList'])->name('kpiEvaluation.getList');
