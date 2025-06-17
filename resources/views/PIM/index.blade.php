@@ -1179,7 +1179,7 @@
                                                     @isset($emp)
                                                     value="{{ $emp->gross_salary }}"
                                                     @endisset
-                                                    autocomplete="off">
+                                                    autocomplete="off" {{  $salary_master->count() == 0 ? '' : 'readonly' }}>
                                                 <label for="tt8">Enter Gross</label>
                                             </div>
 

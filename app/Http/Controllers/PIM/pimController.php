@@ -299,7 +299,7 @@ class pimController extends Controller
 
     public function serviceStore(Request $request)
     {
-        // dd($request->all());
+
         $new_date = date('Y-m-d', strtotime($request->joining_date . '+' . ($request->probation) . ' month'));
 
         $rowId = $request->id;
@@ -320,16 +320,17 @@ class pimController extends Controller
         $emps->office_location = $request->office_location;
         $emps->save();
 
-        $salary_master = salary_ms::where('emp_mid', $rowId)->where('entry_type', 'Initial')->first();
+        $salary_master = salary_m::where('emp_mid', $rowId)->where('entry_type', 'Initial')->first();
 
         if(!$salary_master){
-            $salary_master = new salary_ms;
+            $salary_master = new salary_m;
             $salary_master->emp_mid = $rowId;
             $salary_master->full_name = $emps->f_name;
             $salary_master->effective_from = date('Y-m-d');//$emps->doj;
             $salary_master->status = '1';
             $salary_master->gross_salary = $request->gross;
             $salary_master->entry_type = 'Initial';
+            $salary_master->created_by = Auth::user()->id;
             $salary_master->save();
         }
 
