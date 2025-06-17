@@ -307,24 +307,27 @@
     <!-- END: Modal hvr-grow-->
 
     <div class="box p-5">
-        <table class="table table-hover table-striped" id="EntryTable" width="100%">
-            <thead>
-                <tr class="intro-y-">
-                    <th>SL#</th>
-                    <th>Email</th>
-                    <th>Display Name</th>
-                    <th>Employee Details</th>
-                    <th>Access & Configure</th>
-                    <th>Assigned By</th>
-                    <th>Status</th>
-                    {{-- <th>Created By</th> --}}
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
+        <div class="table-responsive">
 
-            </tbody>
-        </table>
+            <table class="table table-hover table-striped" id="EntryTable" width="100%">
+                <thead>
+                    <tr class="intro-y-">
+                        <th>SL#</th>
+                        <th>Email</th>
+                        <th>Display Name</th>
+                        <th>Employee Details</th>
+                        <th>Access & Configure</th>
+                        <th>Assigned By</th>
+                        <th>Status</th>
+                        {{-- <th>Created By</th> --}}
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+        </div>
     </div>
 @endsection
 
@@ -527,7 +530,7 @@
         $(document).ready(function() {
 
             aTable = $('#EntryTable').DataTable({
-                responsive: true,
+                responsive: false,
                 processing: false,
                 serverSide: false,
 
