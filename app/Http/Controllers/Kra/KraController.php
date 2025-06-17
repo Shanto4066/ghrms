@@ -30,10 +30,19 @@ class KraController extends Controller
     public function getDate(Request $request)
     {
         // dd($request->all());
-        $data = DB::table('kras as k')
+        if (Auth::user()->role_id == 1) {
+            $data = DB::table('kras as k')
             ->join('departments as d', 'k.department_id', '=', 'd.id')
             ->join('users as u', 'k.created_by', '=', 'u.id')
             ->select('k.*', 'd.depart_name', 'u.name as createdBy')->orderby('k.id', 'desc');
+        }else{
+            $data = DB::table('kras as k')
+            ->join('departments as d', 'k.department_id', '=', 'd.id')
+            ->join('users as u', 'k.created_by', '=', 'u.id')
+            ->select('k.*', 'd.depart_name', 'u.name as createdBy')
+            ->where('k.department_id', Auth::user()->emp_detail->department_id)
+            ->orderby('k.id', 'desc');
+        }
 
         return DataTables::of($data)->addIndexColumn()->make(true);
     }
