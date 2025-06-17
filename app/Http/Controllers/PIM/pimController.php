@@ -352,7 +352,10 @@ class pimController extends Controller
 
     public function salaryCreate()
     {
-        return view('PIM.salary.create');
+        $bus = DB::table('company_bu_levels')->select('id', 'bu_name')->get();
+        $sbus = DB::table('company_sbu_levels')->select('id', 'sbu_name','bu_id')->get();
+        $brands = DB::table('company_brand_levels')->select('id', 'brand_name','sbu_id')->get();
+        return view('PIM.salary.create', compact('bus', 'sbus', 'brands'));
     }
 
     public function salaryBreak(salary_m $master_data,Request $request)
