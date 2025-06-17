@@ -310,14 +310,14 @@
         <table class="table table-hover table-striped" id="EntryTable" width="100%">
             <thead>
                 <tr class="intro-y-">
-                    <th>SL#</th>
+                    {{-- <th>SL#</th> --}}
                     <th>Email</th>
                     <th>Display Name</th>
                     <th>Employee Details</th>
                     <th>Access & Configure</th>
                     <th>Assigned By</th>
                     <th>Status</th>
-                    <th>Created By</th>
+                    {{-- <th>Created By</th> --}}
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -536,10 +536,11 @@
                     "defaultContent": "-",
                     "targets": "_all",
                 }],
-                columns: [{
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex'
-                    },
+                columns: [
+                    // {
+                    //     data: 'DT_RowIndex',
+                    //     name: 'DT_RowIndex'
+                    // },
                     {
                         data: 'email',
                         render: function(data, type, row) {
@@ -554,7 +555,7 @@
                         name: 'display_name',
                     },
                     {
-
+                        width: '20%',
                         data: 'full_name',
                         render: function(data, type, row) {
                             var html = '';
@@ -630,17 +631,17 @@
                             return data;
                         }
                     },
-                    {
-                        data: 'createdBy',
-                        render: function(data, type, row) {
+                    // {
+                    //     data: 'createdBy',
+                    //     render: function(data, type, row) {
 
-                            var html = '';
-                            html += row.createdBy;
+                    //         var html = '';
+                    //         html += row.createdBy;
 
-                            return html;
-                        }
+                    //         return html;
+                    //     }
 
-                    },
+                    // },
 
 
                     {
