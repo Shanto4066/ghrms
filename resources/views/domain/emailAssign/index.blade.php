@@ -310,7 +310,7 @@
         <table class="table table-hover table-striped" id="EntryTable" width="100%">
             <thead>
                 <tr class="intro-y-">
-                    {{-- <th>SL#</th> --}}
+                    <th>SL#</th>
                     <th>Email</th>
                     <th>Display Name</th>
                     <th>Employee Details</th>
@@ -537,10 +537,10 @@
                     "targets": "_all",
                 }],
                 columns: [
-                    // {
-                    //     data: 'DT_RowIndex',
-                    //     name: 'DT_RowIndex'
-                    // },
+                    {
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex'
+                    },
                     {
                         data: 'email',
                         render: function(data, type, row) {
