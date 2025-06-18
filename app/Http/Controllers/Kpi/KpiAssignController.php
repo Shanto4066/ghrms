@@ -18,15 +18,20 @@ class KpiAssignController extends Controller
 {
     public function index()
     {
-        $kpis = Kpi::with('kra', 'kra.department')->get();
+
         $periods = Kpi_period::select('id', DB::raw("CONCAT(DATE_FORMAT(start_date, '%d-%b-%Y'), ' to ', DATE_FORMAT(end_date, '%d-%b-%Y')) as period"))->get();
 
         // Get employees based on user role
-        if (Auth::user()->role_id == 1) {
+        if (Auth::user()->role_id == 1 || Auth::user()->role_id == 11) {
             // Admin can see all employees
             $emps = v_emp_info::where('emp_status', 'Active')->get();
+
+            $kpis = Kpi::with('kra', 'kra.department')->get();
         } else {
             $userId = Auth::user()->emp_id;
+            $kpis = Kpi::with('kra', 'kra.department')
+            ->where('kra.department_id', Auth::user()->emp_detail->department_id)
+            ->get();
 
             // Get all employees based on user's position in hierarchy
             $emps = v_emp_info::where(function ($query) use ($userId) {
