@@ -30,7 +30,9 @@ class KpiAssignController extends Controller
         } else {
             $userId = Auth::user()->emp_id;
             $kpis = Kpi::with('kra', 'kra.department')
-            ->where('kra.department_id', Auth::user()->emp_detail->department_id)
+            ->whereHas('kra.department', function ($query) {
+                $query->where('id', Auth::user()->emp_detail->department_id);
+            })
             ->get();
 
             // Get all employees based on user's position in hierarchy
