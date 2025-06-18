@@ -1179,7 +1179,7 @@
                                                     @isset($emp)
                                                     value="{{ $emp->gross_salary }}"
                                                     @endisset
-                                                    autocomplete="off">
+                                                    autocomplete="off" {{  $salary_master->count() == 0 ? '' : 'readonly' }}>
                                                 <label for="tt8">Enter Gross</label>
                                             </div>
 
@@ -1836,7 +1836,7 @@
                         </form> --}}
                         <div class="card">
                             <div class="card-header">
-                                <a href="{{ route('pim-salary-create') }}"
+                                <a href="{{ route('pim-salary-create', ['emp_id' => $emp->id ?? null]) }}"
                                     class="btn btn-sm btn-outline-info float-end">Add New</a>
 
                             </div>

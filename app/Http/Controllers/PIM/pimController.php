@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\PIM;
 
+use ms;
 use App\Models\User;
 use App\Models\emp\Emp;
 use App\Models\salary_d;
@@ -28,6 +29,7 @@ use App\Models\payroll\Payroll_master;
 use App\Models\company\company_bu_levels;
 use App\Models\company\company_sbu_levels;
 use App\Models\company\company_brand_levels;
+use App\Models\Salary\salary_ms;
 
 class pimController extends Controller
 {
@@ -45,9 +47,6 @@ class pimController extends Controller
         $emp_health = emp_health::where('emp_mid', $request->emp)->first();
         $emp_service_multi = emp_multiple_acl::where('emp_mid', $request->emp)->get('emp_ids');
         $roles = Role::where('status', 1)->get();
-
-        // dd($emp );
-        // dd($emp_service_multi);
 
         $user_info = User::where('emp_id', $request->emp)->first();
 
@@ -300,7 +299,7 @@ class pimController extends Controller
 
     public function serviceStore(Request $request)
     {
-        // dd($request->all());
+
         $new_date = date('Y-m-d', strtotime($request->joining_date . '+' . ($request->probation) . ' month'));
 
         $rowId = $request->id;
@@ -320,6 +319,21 @@ class pimController extends Controller
         $emps->hobu = $request->hobu;
         $emps->office_location = $request->office_location;
         $emps->save();
+
+        $salary_master = salary_m::where('emp_mid', $rowId)->where('entry_type', 'Initial')->first();
+
+        if(!$salary_master){
+            $salary_master = new salary_m;
+            $salary_master->emp_mid = $rowId;
+            $salary_master->full_name = $emps->f_name;
+            $salary_master->effective_from = date('Y-m-d');//$emps->doj;
+            $salary_master->status = '1';
+            $salary_master->gross_salary = $request->gross;
+            $salary_master->entry_type = 'Initial';
+            $salary_master->created_by = Auth::user()->id;
+            $salary_master->save();
+        }
+
 
         $acl1=emp_multiple_acl::where('emp_mid',$request->id);
 
@@ -350,12 +364,15 @@ class pimController extends Controller
         return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $rowId]);
     }
 
-    public function salaryCreate()
+    public function salaryCreate($emp_id)
     {
+        $emp = Emp::where('id', $emp_id)->first();
         $bus = DB::table('company_bu_levels')->select('id', 'bu_name')->get();
         $sbus = DB::table('company_sbu_levels')->select('id', 'sbu_name','bu_id')->get();
         $brands = DB::table('company_brand_levels')->select('id', 'brand_name','sbu_id')->get();
-        return view('PIM.salary.create', compact('bus', 'sbus', 'brands'));
+        $emp = DB::table('v_emp_info')->where('id', $emp_id)->first();
+
+        return view('PIM.salary.create', compact('bus', 'sbus', 'brands', 'emp'));
     }
 
     public function salaryBreak(salary_m $master_data,Request $request)
