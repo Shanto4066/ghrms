@@ -278,6 +278,8 @@
                     render: function(data, type, row) {
                         var dept = row.kra.department.depart_name || '';
                         var created_by = row.created_by.name || '';
+                        console.log(row);
+
                         return '<i class="fas fa-sitemap me-2"></i>' + dept +
                             '<br><small class="w3-text-blue"><i class="fas fa-user me-2"></i>' +
                             created_by + '</small>';

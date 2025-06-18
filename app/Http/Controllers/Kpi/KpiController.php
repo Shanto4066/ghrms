@@ -38,23 +38,19 @@ class KpiController extends Controller
         // $data = Kpi::with(['kra', 'kra.department', 'createdBy'])->get();
 
         if (Auth::user()->role_id == 1) {
-            $data = Kpi::with(['kra', 'kra.department', 'assignments' => function ($query) {
+            $data = Kpi::with(['kra', 'kra.department','createdBy','assignments' => function ($query) {
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])->get();
         }
         else{
-            $data = Kpi::with(['kra', 'kra.department', 'assignments' => function ($query) {
+            $data = Kpi::with(['kra', 'kra.department','createdBy','assignments' => function ($query) {
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])->whereHas('kra.department', function ($query) {
                 $query->where('id', Auth::user()->emp_detail->department_id);
             })->get();
         }
-
-        // return response()->json($data);
-
-        // dd($data);
 
         return DataTables::of($data)
             ->addIndexColumn()
