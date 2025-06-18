@@ -21,7 +21,7 @@ class KpiController extends Controller
         // Fetch all KPIs from the database
         $periods = Kpi_period::where('status', 1)->get();
 
-        if (Auth::user()->role_id == 1) {
+        if (Auth::user()->role_id == 1 || Auth::user()->role_id == 11) {
             $kras    = Kra::where('status', 1)->get(['id', 'kra_name']);
             $departments = departments::where('depart_status', 1)->orderBy('id', 'DESC')->get();
         } else {
