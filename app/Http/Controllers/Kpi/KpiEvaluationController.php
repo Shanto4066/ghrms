@@ -76,13 +76,19 @@ class KpiEvaluationController extends Controller
                 $query->where(function ($query) use ($userId) {
                     $query->where('hobu_id', $userId)
                         ->orWhere('lm_id', $userId)
+                        ->orWhere('hobu_id', $userId)
                         ->where('kpi_assigns.frequency_measurement', '>', 0)
                         ->where('kpi_performances.own_assessment', '>', 0)
                         ->where('kpi_performances.lm_assessment', '=', 0)
-                        ->orWhereIn('lm_id', function ($subquery) use ($userId) {
+                        ->orWhereIn('hobu_id', function ($subquery) use ($userId) {
                             $subquery->select('id')
                                 ->from('v_emp_info')
                                 ->where('hobu_id', $userId);
+                        })
+                        ->orWhereIn('lm_id', function ($subquery) use ($userId) {
+                            $subquery->select('id')
+                                ->from('v_emp_info')
+                                ->where('lm_id', $userId);
                         })
                         ->orWhere('id', $userId);
                 });
