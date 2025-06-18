@@ -137,7 +137,7 @@
                                         @if ($item->payroll_item->type == 2)
                                             <tr>
                                                 <td>{{ $item->payroll_item->item_name }}</td>
-                                                <td class="text-center">
+                                                <td>
                                                     @if ($item->editable_item != 1)
                                                         <i class="fa-solid fa-bangladeshi-taka-sign"></i>
                                                         {{ $allowance = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}

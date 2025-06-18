@@ -405,7 +405,7 @@
 
         }
 
-        function cancel(del_id) {
+        function del(del_id) {
             var numItems = $('#kra_modal .ui-switcher').length;
             if (numItems > 1) {
                 $('#kra_modal .ui-switcher').last().remove();
@@ -427,7 +427,7 @@
                     $("#loading-overlay").hide();
                 },
                 type: 'GET',
-                url: "{{ route('other.destroy-leave') }}", // Route
+                url: "{{ route('kra.delete') }}", // Route
                 data: {
                     'del_id': del_id
                 },
