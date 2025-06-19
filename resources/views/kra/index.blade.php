@@ -390,6 +390,7 @@
                             '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit(' +
                             idd + ',' + kra_name + ',' + department_id + ',' + row.status + ');">';
                         html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
+
                         html +=
                             '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
                             idd + ');">';
@@ -403,6 +404,11 @@
 
         function edit(idd, kra_name, department_id, status) {
 
+            var role = "{{ Auth::user()->role_id }}";
+            if (role != 1) {
+                message('You are not authorized to access this page!', '#FF0000', 'white', 'error', 'Error');
+                return false;
+            }
             $('#kra_name').val(kra_name);
             $('#kra_id').val(idd);
             $('.status').val(status).change();
@@ -413,6 +419,13 @@
         }
 
         function del(del_id) {
+
+            var role = "{{ Auth::user()->role_id }}";
+            if (role != 1) {
+                message('You are not authorized to access this page!', '#FF0000', 'white', 'error', 'Error');
+                return false;
+            }
+
             var numItems = $('#kra_modal .ui-switcher').length;
             if (numItems > 1) {
                 $('#kra_modal .ui-switcher').last().remove();

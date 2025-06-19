@@ -68,7 +68,28 @@ class KpiEvaluationController extends Controller
         if (Auth::user()->role_id == 1) {
             // Admin can see all KPI evaluations
             $data = $query->get();
-        } else {
+        }
+        else if(Auth::user()->role_id == 11) {
+            // ceo can see KPI evaluations
+            $userId = Auth::user()->emp_id;
+            // dd($userId);
+            $data = $query->whereHas('emp', function ($query) use ($userId) {
+                $query->where(function ($query) use ($userId) {
+                    $query->where('hobu_id', $userId)
+                        ->orWhere('lm_id', $userId)
+                        ->where('kpi_assigns.frequency_measurement', '>', 0)
+                        ->where('kpi_performances.own_assessment', '>', 0)
+                        ->where('kpi_performances.lm_assessment', '=', 0)
+                        ->orWhereIn('lm_id', function ($subquery) use ($userId) {
+                            $subquery->select('id')
+                                ->from('v_emp_info')
+                                ->where('hobu_id', $userId);
+                        })
+                        ->orWhere('id', $userId);
+                });
+            })->get();
+        }
+        else {
             $userId = Auth::user()->emp_id;
 
             // Apply the same hierarchical access logic

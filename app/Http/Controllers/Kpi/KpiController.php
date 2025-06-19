@@ -1,16 +1,17 @@
 <?php
 namespace App\Http\Controllers\Kpi;
 
-use App\Http\Controllers\Controller;
-use App\Models\departments;
-use App\Models\Kpi\Kpi;
-use App\Models\Kpi\Kpi_period;
-use App\Models\Kpi\Kra;
 use Exception;
+use App\Models\Kpi\Kpi;
+use App\Models\Kpi\Kra;
+use App\Models\departments;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
+use App\Models\Kpi\KpiAssign;
+use App\Models\Kpi\Kpi_period;
 use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class KpiController extends Controller
 {
@@ -19,11 +20,12 @@ class KpiController extends Controller
     {
         // Fetch all KPIs from the database
         $periods = Kpi_period::where('status', 1)->get();
-        $kras    = Kra::where('status', 1)->get(['id', 'kra_name']);
 
-        if (Auth::user()->role_id == 1) {
+        if (Auth::user()->role_id == 1 || Auth::user()->role_id == 11) {
+            $kras    = Kra::where('status', 1)->get(['id', 'kra_name']);
             $departments = departments::where('depart_status', 1)->orderBy('id', 'DESC')->get();
         } else {
+            $kras    = Kra::where('status', 1)->where('department_id', Auth::user()->emp_detail->department_id)->get(['id', 'kra_name']);
             $departments = departments::where('id', Auth::user()->emp_detail->department_id)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
         }
 
@@ -36,23 +38,19 @@ class KpiController extends Controller
         // $data = Kpi::with(['kra', 'kra.department', 'createdBy'])->get();
 
         if (Auth::user()->role_id == 1) {
-            $data = Kpi::with(['kra', 'kra.department', 'assignments' => function ($query) {
+            $data = Kpi::with(['kra', 'kra.department','createdBy','assignments' => function ($query) {
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])->get();
         }
         else{
-            $data = Kpi::with(['kra', 'kra.department', 'assignments' => function ($query) {
+            $data = Kpi::with(['kra', 'kra.department','createdBy','assignments' => function ($query) {
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])->whereHas('kra.department', function ($query) {
                 $query->where('id', Auth::user()->emp_detail->department_id);
             })->get();
         }
-
-        // return response()->json($data);
-
-        // dd($data);
 
         return DataTables::of($data)
             ->addIndexColumn()
@@ -78,6 +76,21 @@ class KpiController extends Controller
         } catch (Exception $e) {
             DB::rollBack();
             return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function delete(Request $request)
+    {
+
+        $kpi = Kpi::find($request->del_id);
+        $kpi_assign = KpiAssign::where('kpi_id', $request->del_id)->first();
+        if ($kpi_assign) {
+
+            return response()->json(['messege' => 'This KPI is assigned to employees and cannot be deleted.', 'types' => 'e']);
+        }
+        else{
+            $kpi->delete();
+            return response()->json(['messege' => 'KRA deleted successfully.', 'types' => 's']);
         }
     }
 

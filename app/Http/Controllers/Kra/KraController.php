@@ -16,7 +16,7 @@ class KraController extends Controller
 
     public function index()
     {
-        if (Auth::user()->role_id == 1) {
+        if ((Auth::user()->role_id == 1) || (Auth::user()->role_id == 11)) {
             # code...
             $depts = departments::where('depart_status', 1)->orderBy('id', 'DESC')->get();
         } else {
@@ -30,7 +30,7 @@ class KraController extends Controller
     public function getDate(Request $request)
     {
         // dd($request->all());
-        if (Auth::user()->role_id == 1) {
+        if ((Auth::user()->role_id == 1) || (Auth::user()->role_id == 11)) {
             $data = DB::table('kras as k')
                 ->join('departments as d', 'k.department_id', '=', 'd.id')
                 ->join('users as u', 'k.created_by', '=', 'u.id')

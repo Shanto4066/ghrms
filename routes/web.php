@@ -412,12 +412,13 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/kra-store-post', [KraController::class, 'store'])->name('kra.store');
     Route::get('/get-kra-data', [KraController::class, 'getDate'])->name('kra.get-kra-data');
     Route::post('/krastatusupdate', [KraController::class, 'krastatusupdate'])->name('krastatusupdate');
-    Route::get('/delete', [KraController::class, 'delete'])->name('kra.delete');
+    Route::get('/kra-delete', [KraController::class, 'delete'])->name('kra.delete');
 
     // kpi part
     Route::get('/kpi-list', [KpiController::class, 'index'])->name('mkpi.index');
     Route::get('/get-kpi-data', [KpiController::class, 'getList'])->name('kpi.get-kpi-data');
     Route::post('/store-kpi', [KpiController::class, 'store'])->name('store.kpi');
+    Route::get('/kpi-delete', [KpiController::class, 'delete'])->name('kpi.delete');
 
     //own kpi
     Route::get('/own-kpi-list', [KpiAssignController::class, 'ownKpi'])->name('ownKpi.index');

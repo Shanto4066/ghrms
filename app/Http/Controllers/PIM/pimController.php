@@ -369,6 +369,7 @@ class pimController extends Controller
         $brands = DB::table('company_brand_levels')->select('id', 'brand_name', 'sbu_id')->get();
         $emp = DB::table('v_emp_info')->where('id', $emp_id)->first();
 
+        //emp allowance and deduction
         $salaryDs = DB::table('salary_ds as sd')
             ->select('sd.*')
             ->join('salary_ms as sm', 'sd.salary_mid', '=', 'sm.id')
@@ -377,6 +378,8 @@ class pimController extends Controller
             ->latest()
             ->get();
 
+
+        //Salary History
         $empSalaryIncrements = DB::table('salary_ms')
             ->selectRaw('
                 entry_type,
@@ -396,7 +399,7 @@ class pimController extends Controller
             ->get();
 
 
-
+        //Emp company wise payroll items
         $payroll_masters = DB::table('payroll_masters as pm')
             ->select('pd.type', 'pd.percent', 'pd.flat', 'pd.amount_type', 'pd.editable_item', 'pi.item_name')
             ->join('payroll_details as pd', 'pm.id', '=', 'pd.payroll_master_id')
@@ -422,8 +425,24 @@ class pimController extends Controller
             }
         }
 
+        //allowance and deduction items
+        $payroll_items = DB::table('payroll_items as pi')
+            ->select('pi.id', 'pi.item_name', 'pi.type')
+            ->where('pi.status', 1)
+            ->whereNotIn('pi.type', [1])
+            ->get();
 
-        return view('PIM.salary.create', compact('bus', 'sbus', 'brands', 'emp', 'Salary', 'Allowance', 'Deduction', 'salaryDs', 'empSalaryIncrements'));
+        $Allowance_items = [];
+        $Deduction_items = [];
+        foreach ($payroll_items as $item) {
+            if ($item->type == 2) {
+                $Allowance_items[] = $item;
+            } elseif ($item->type == 3) {
+                $Deduction_items[] = $item;
+            }
+        }
+
+        return view('PIM.salary.create', compact('bus', 'sbus', 'brands', 'emp', 'Salary', 'Allowance', 'Deduction', 'salaryDs', 'empSalaryIncrements', 'payroll_items', 'Allowance_items', 'Deduction_items'));
     }
 
     public function salaryBreak(salary_m $master_data, Request $request)

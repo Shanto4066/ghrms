@@ -283,6 +283,32 @@
             </div>
         </div>
     </div>
+
+    <!-- Deduction Modal -->
+    <div class="modal fade" id="deductionModal" tabindex="-1" aria-labelledby="deductionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deductionModalLabel">Add Deduction</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-bordered" id="allDeductionTable">
+                        <thead>
+                            <tr>
+                                <th>Item Name</th>
+                                <th>Amount (Tk)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- JS will populate -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('script')
@@ -292,7 +318,10 @@
         const Deductions = @json($Deduction);
         const salaryDs = @json($salaryDs);
 
-        console.log(Allowances, Deductions);
+        const Allowance_items = @json($Allowance_items);
+        const Deduction_items = @json($Deduction_items);
+
+        console.log(Allowances);
 
         let basicSalary = 0;
 
@@ -428,10 +457,12 @@
                 } else {
                     amountCell = amount;
                 }
-                const row = `<tr style=\"display:none;\">
-                    <td>${icon} <span class=\"ms-2\">${item.item_name}</span></td>
-                    <td>${amountCell}</td>
-                </tr>`;
+                // Add remove button for editable items
+                let removeBtn = '';
+                if (item.editable_item == 1) {
+                    removeBtn = `<button type=\"button\" class=\"btn btn-outline-danger btn-sm remove-allowance-row\" data-item=\"${item.item_name}\" title=\"Remove\"><i class=\"fa fa-trash\"></i></button>`;
+                }
+                const row = `<tr style=\"display:none;\">\n                    <td>${icon} <span class=\"ms-2\">${item.item_name}</span></td>\n                    <td>${amountCell}</td>\n                    <td style=\"width:40px;\">${removeBtn}</td>\n                </tr>`;
                 $tbody.append(row);
             });
             if (Allowances.length > 0) {
@@ -476,10 +507,12 @@
                 } else {
                     amountCell = amount;
                 }
-                const row = `<tr style=\"display:none;\">
-                    <td>${icon} <span class=\"ms-2\">${item.item_name}</span></td>
-                    <td>${amountCell}</td>
-                </tr>`;
+                // Add remove button for editable items
+                let removeBtn = '';
+                if (item.editable_item == 1) {
+                    removeBtn = `<button type=\"button\" class=\"btn btn-outline-danger btn-sm remove-deduction-row\" data-item=\"${item.item_name}\" title=\"Remove\"><i class=\"fa fa-trash\"></i></button>`;
+                }
+                const row = `<tr style=\"display:none;\">\n                    <td>${icon} <span class=\"ms-2\">${item.item_name}</span></td>\n                    <td>${amountCell}</td>\n                    <td style=\"width:40px;\">${removeBtn}</td>\n                </tr>`;
                 $tbody.append(row);
             });
             if (Deductions.length > 0) {
@@ -662,22 +695,16 @@
             });
 
             // 2. Filter Allowances to only those not already in the table
-            const availableAllowances = Allowances.filter(a => !currentItems.includes(a.item_name));
+            const availableAllowances = Allowance_items.filter(a => !currentItems.includes(a.item_name));
 
             // 3. Build table rows
             const $tbody = $('#allAllowanceTable tbody');
             $tbody.empty();
             availableAllowances.forEach(item => {
-                let amountInput = '';
-                if (item.editable_item == 1) {
-                    amountInput = `<input type="text" class="form-control allowance-modal-amount" data-item="${item.item_name}" value="${item.flat ?? ''}" style="max-width:100px;display:inline-block;">`;
-                } else {
-                    amountInput = item.flat ?? '';
-                }
                 $tbody.append(`
                     <tr>
                         <td>${item.item_name}</td>
-                        <td>${amountInput}</td>
+                        <td><input type="text" class="form-control allowance-modal-amount" data-item="${item.item_name}" style="max-width:100px;display:inline-block;"></td>
                         <td>
                             <button type="button" class="btn btn-success btn-sm add-allowance-row" data-item='${JSON.stringify(item)}'>Add</button>
                         </td>
@@ -691,17 +718,17 @@
 
         $(document).on('click', '.add-allowance-row', function() {
             const item = JSON.parse($(this).attr('data-item'));
-            let amount = '';
-            if (item.editable_item == 1) {
-                amount = $(this).closest('tr').find('.allowance-modal-amount').val();
-            } else {
-                amount = item.flat ?? '';
-            }
+            // Always get the value from the input field in the same row
+            let amount = $(this).closest('tr').find('.allowance-modal-amount').val();
 
             // Add to salaryDs (if you want to keep it in sync)
-            salaryDs.push({
-                item: item.item_name,
-                amount: amount
+            Allowances.push({
+                item_name: item.item_name,
+                flat: amount,
+                editable_item: 1,
+                amount_type: 'Flat',
+                percent: '',
+                type: 2,
             });
 
             // Optionally, update Allowance table immediately:
@@ -717,7 +744,82 @@
         });
 
         $('#addDeductionBtn').on('click', function() {
-            // Your logic to add a new deduction row or open a modal
+            // 1. Get current deduction items in the table
+            const currentItems = [];
+            $('#deduction-list-table tbody tr').each(function() {
+                const item = $(this).find('span.ms-2').text();
+                if (item) currentItems.push(item);
+            });
+
+            // 2. Filter Deductions to only those not already in the table
+            const availableDeductions = Deduction_items.filter(a => !currentItems.includes(a.item_name));
+
+            // 3. Build table rows
+            const $tbody = $('#allDeductionTable tbody');
+            $tbody.empty();
+            availableDeductions.forEach(item => {
+                $tbody.append(`
+                    <tr>
+                        <td>${item.item_name}</td>
+                        <td><input type="text" class="form-control deduction-modal-amount" data-item="${item.item_name}" style="max-width:100px;display:inline-block;"></td>
+                        <td>
+                            <button type="button" class="btn btn-success btn-sm add-deduction-row" data-item='${JSON.stringify(item)}'>Add</button>
+                        </td>
+                    </tr>
+                `);
+            });
+
+            // 4. Show modal
+            $('#deductionModal').modal('show');
+        });
+
+        // Add deduction row from modal
+        $(document).on('click', '.add-deduction-row', function() {
+            const item = JSON.parse($(this).attr('data-item'));
+            // Always get the value from the input field in the same row
+            let amount = $(this).closest('tr').find('.deduction-modal-amount').val();
+
+            // Add to Deductions array
+            Deductions.push({
+                item_name: item.item_name,
+                flat: amount,
+                editable_item: 1,
+                amount_type: 'Flat',
+                percent: '',
+                type: 3,
+            });
+
+            // Optionally, update Deduction table immediately:
+            renderDeductionList();
+
+            // Remove the row from modal table (or close modal if you want)
+            $(this).closest('tr').remove();
+
+            // Optionally, close modal if no more items left
+            if ($('#allDeductionTable tbody tr').length === 0) {
+                $('#deductionModal').modal('hide');
+            }
+        });
+
+        // Remove Allowance row
+        $(document).on('click', '.remove-allowance-row', function() {
+            const itemName = $(this).data('item');
+            // Remove from Allowances array
+            const idx = Allowances.findIndex(a => a.item_name === itemName && a.editable_item == 1);
+            if (idx !== -1) {
+                Allowances.splice(idx, 1);
+            }
+            renderAllowanceList();
+        });
+        // Remove Deduction row
+        $(document).on('click', '.remove-deduction-row', function() {
+            const itemName = $(this).data('item');
+            // Remove from Deductions array
+            const idx = Deductions.findIndex(a => a.item_name === itemName && a.editable_item == 1);
+            if (idx !== -1) {
+                Deductions.splice(idx, 1);
+            }
+            renderDeductionList();
         });
     </script>
 @endsection

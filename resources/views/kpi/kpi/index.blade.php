@@ -278,6 +278,8 @@
                     render: function(data, type, row) {
                         var dept = row.kra.department.depart_name || '';
                         var created_by = row.created_by.name || '';
+                        console.log(row);
+
                         return '<i class="fas fa-sitemap me-2"></i>' + dept +
                             '<br><small class="w3-text-blue"><i class="fas fa-user me-2"></i>' +
                             created_by + '</small>';
@@ -321,6 +323,43 @@
 
             // Show the modal
             $('#kpi-modal').modal('show');
+        }
+
+        function deleteKpi(id) {
+            $.ajax({
+                beforeSend: function() {
+                    $("#llogo").addClass("spinner");
+                    $("#loading-overlay").show();
+                },
+                error: function(res) {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                    var errorMessage = res.status + ': ' + res.statusText
+                    message(errorMessage, '#FF0000', 'white', 'error', 'Error');
+                },
+                complete: function() {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                },
+                type: 'GET',
+                url: "{{ route('kpi.delete') }}", // Route
+                data: {
+                    'del_id': id
+                },
+                success: function(res) {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                    if (res.types == 'e') {
+                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+                    } else {
+                        message(res.messege, '#29912b', 'white', 'error', 'Success');
+
+                        $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
+                            $.switcher();
+                        });
+                    }
+                }
+            });
         }
 
 
