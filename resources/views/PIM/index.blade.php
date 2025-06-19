@@ -1836,8 +1836,10 @@
                         </form> --}}
                         <div class="card">
                             <div class="card-header">
+                                @isset($emp)
                                 <a href="{{ route('pim-salary-create', ['emp_id' => $emp->id ?? null]) }}"
                                     class="btn btn-sm btn-outline-info float-end">Add New</a>
+                                @endisset
 
                             </div>
                             <div class="card-body">

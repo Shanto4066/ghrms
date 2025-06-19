@@ -1,17 +1,16 @@
 <?php
-
 namespace App\Http\Controllers\Kpi;
 
-use Exception;
-use App\Models\Kpi\Kpi;
-use App\Models\Kpi\Kra;
-use App\Models\departments;
-use Illuminate\Http\Request;
-use App\Models\Kpi\Kpi_period;
-use Yajra\DataTables\DataTables;
-use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use App\Models\departments;
+use App\Models\Kpi\Kpi;
+use App\Models\Kpi\Kpi_period;
+use App\Models\Kpi\Kra;
+use Exception;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Yajra\DataTables\DataTables;
 
 class KpiController extends Controller
 {
@@ -20,7 +19,7 @@ class KpiController extends Controller
     {
         // Fetch all KPIs from the database
         $periods = Kpi_period::where('status', 1)->get();
-        $kras = Kra::where('status', 1)->get(['id', 'kra_name']);
+        $kras    = Kra::where('status', 1)->get(['id', 'kra_name']);
 
         if (Auth::user()->role_id == 1) {
             $departments = departments::where('depart_status', 1)->orderBy('id', 'DESC')->get();
@@ -32,27 +31,34 @@ class KpiController extends Controller
         return view('kpi.kpi.index', compact('periods', 'kras', 'departments'));
     }
 
-
     public function getList()
     {
         // $data = Kpi::with(['kra', 'kra.department', 'createdBy'])->get();
 
-        $data = Kpi::with(['kra', 'kra.department', 'assignments' => function($query) {
-            $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
-                  ->groupBy('kpi_id');
-        }])->get();
+        if (Auth::user()->role_id == 1) {
+            $data = Kpi::with(['kra', 'kra.department', 'assignments' => function ($query) {
+                $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
+                    ->groupBy('kpi_id');
+            }])->get();
+        }
+        else{
+            $data = Kpi::with(['kra', 'kra.department', 'assignments' => function ($query) {
+                $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
+                    ->groupBy('kpi_id');
+            }])->whereHas('kra.department', function ($query) {
+                $query->where('id', Auth::user()->emp_detail->department_id);
+            })->get();
+        }
 
         // return response()->json($data);
 
         // dd($data);
 
-            return DataTables::of($data)
+        return DataTables::of($data)
             ->addIndexColumn()
             ->make(true);
 
     }
-
-
 
     public function store(Request $request)
     {

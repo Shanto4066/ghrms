@@ -51,15 +51,14 @@ class pimController extends Controller
         $user_info = User::where('emp_id', $request->emp)->first();
 
         // vertion 1.0
-        if($emp){
-            $payRoll = Payroll_master::where('company_type',$emp->company_type)->where('company_id',$emp->company_id)->first();
+        if ($emp) {
+            $payRoll = Payroll_master::where('company_type', $emp->company_type)->where('company_id', $emp->company_id)->first();
             $counter = 1;
 
-            $deductions_item = Payroll_item::where('type',3)->where('status',1)->get();
-            $allowances_item = Payroll_item::where('type',2)->where('status',1)->get();
-
-        }else{
-            $payRoll= [];
+            $deductions_item = Payroll_item::where('type', 3)->where('status', 1)->get();
+            $allowances_item = Payroll_item::where('type', 2)->where('status', 1)->get();
+        } else {
+            $payRoll = [];
             $counter = 0;
             $deductions_item = [];
             $allowances_item = [];
@@ -70,7 +69,7 @@ class pimController extends Controller
 
 
 
-        return view('PIM.index', compact('emp_service_multi','salary_master','emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health','payRoll','counter','deductions_item','allowances_item'));
+        return view('PIM.index', compact('emp_service_multi', 'salary_master', 'emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health', 'payRoll', 'counter', 'deductions_item', 'allowances_item'));
     }
 
     public function index()
@@ -93,7 +92,6 @@ class pimController extends Controller
         );
 
         return response()->json(['messege' => 'Password Change Successfully', 'types' => 's']);
-
     }
 
     public function store(Request $request)
@@ -322,11 +320,11 @@ class pimController extends Controller
 
         $salary_master = salary_m::where('emp_mid', $rowId)->where('entry_type', 'Initial')->first();
 
-        if(!$salary_master){
+        if (!$salary_master) {
             $salary_master = new salary_m;
             $salary_master->emp_mid = $rowId;
             $salary_master->full_name = $emps->f_name;
-            $salary_master->effective_from = date('Y-m-d');//$emps->doj;
+            $salary_master->effective_from = date('Y-m-d'); //$emps->doj;
             $salary_master->status = '1';
             $salary_master->gross_salary = $request->gross;
             $salary_master->entry_type = 'Initial';
@@ -335,27 +333,26 @@ class pimController extends Controller
         }
 
 
-        $acl1=emp_multiple_acl::where('emp_mid',$request->id);
+        $acl1 = emp_multiple_acl::where('emp_mid', $request->id);
 
         if ($acl1) {
             $acl1->delete();
             if ($request->special_user) {
                 foreach ($request->special_user as $key => $value) {
-                    $acl=new emp_multiple_acl;
-                    $acl->emp_mid=$rowId;
-                    $acl->auth_type='Attend';
-                    $acl->emp_ids=$value;
+                    $acl = new emp_multiple_acl;
+                    $acl->emp_mid = $rowId;
+                    $acl->auth_type = 'Attend';
+                    $acl->emp_ids = $value;
                     $acl->save();
                 }
             }
-
         } else {
 
             foreach ($request->special_user as $key => $value) {
-                $acl=new emp_multiple_acl;
-                $acl->emp_mid=403;
-                $acl->auth_type='Attend';
-                $acl->emp_ids=$value;
+                $acl = new emp_multiple_acl;
+                $acl->emp_mid = 403;
+                $acl->auth_type = 'Attend';
+                $acl->emp_ids = $value;
                 $acl->save();
             }
         }
@@ -368,30 +365,84 @@ class pimController extends Controller
     {
         $emp = Emp::where('id', $emp_id)->first();
         $bus = DB::table('company_bu_levels')->select('id', 'bu_name')->get();
-        $sbus = DB::table('company_sbu_levels')->select('id', 'sbu_name','bu_id')->get();
-        $brands = DB::table('company_brand_levels')->select('id', 'brand_name','sbu_id')->get();
+        $sbus = DB::table('company_sbu_levels')->select('id', 'sbu_name', 'bu_id')->get();
+        $brands = DB::table('company_brand_levels')->select('id', 'brand_name', 'sbu_id')->get();
         $emp = DB::table('v_emp_info')->where('id', $emp_id)->first();
 
-        return view('PIM.salary.create', compact('bus', 'sbus', 'brands', 'emp'));
+        $salaryDs = DB::table('salary_ds as sd')
+            ->select('sd.*')
+            ->join('salary_ms as sm', 'sd.salary_mid', '=', 'sm.id')
+            ->where('sm.emp_mid', $emp_id)
+            ->whereIn('category', ['Allowance', 'Deduction'])
+            ->latest()
+            ->get();
+
+        $empSalaryIncrements = DB::table('salary_ms')
+            ->selectRaw('
+                entry_type,
+                gross_salary,
+                effective_from,
+                gross_salary - COALESCE(
+                    LAG(gross_salary) OVER (PARTITION BY emp_mid ORDER BY effective_from),
+                    gross_salary
+                ) AS changed_salary,
+                TIMESTAMPDIFF(MONTH,
+                    LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),
+                    effective_from
+                ) AS diff_months
+            ')
+            ->where('emp_mid', $emp_id)
+            ->orderBy('effective_from')
+            ->get();
+
+
+
+        $payroll_masters = DB::table('payroll_masters as pm')
+            ->select('pd.type', 'pd.percent', 'pd.flat', 'pd.amount_type', 'pd.editable_item', 'pi.item_name')
+            ->join('payroll_details as pd', 'pm.id', '=', 'pd.payroll_master_id')
+            ->leftJoin('payroll_items as pi', 'pd.payroll_item_id', '=', 'pi.id')
+            ->where('pm.company_type', $emp->company_type)
+            ->where('pm.company_id', $emp->company_id)
+            ->where('pm.status', 1)
+            ->get();
+
+        // dd($payroll_masters,$salaryDs);
+
+        $Salary = [];
+        $Allowance = [];
+        $Deduction = [];
+
+        foreach ($payroll_masters as $item) {
+            if ($item->type == 1) {
+                $Salary[] = $item;
+            } elseif ($item->type == 2) {
+                $Allowance[] = $item;
+            } elseif ($item->type == 3) {
+                $Deduction[] = $item;
+            }
+        }
+
+
+        return view('PIM.salary.create', compact('bus', 'sbus', 'brands', 'emp', 'Salary', 'Allowance', 'Deduction', 'salaryDs', 'empSalaryIncrements'));
     }
 
-    public function salaryBreak(salary_m $master_data,Request $request)
+    public function salaryBreak(salary_m $master_data, Request $request)
     {
 
-        $salary_details = salary_d::where('salary_mid',$master_data->id)->where('emp_mid',$master_data->emp_mid)->get();
+        // dd($master_data);
+        $salary_details = salary_d::where('salary_mid', $master_data->id)->where('emp_mid', $master_data->emp_mid)->get();
 
         $emp = Emp::where('id', $request->emp)->first();
 
         // vertion 1.0
-        if($emp){
-            $payRoll = Payroll_master::where('company_type',$emp->company_type)->where('company_id',$emp->company_id)->first();
+        if ($emp) {
+            $payRoll = Payroll_master::where('company_type', $emp->company_type)->where('company_id', $emp->company_id)->first();
             $counter = 1;
 
-            $deductions_item = Payroll_item::where('type',3)->where('status',1)->get();
-            $allowances_item = Payroll_item::where('type',2)->where('status',1)->get();
-
-        }else{
-            $payRoll= [];
+            $deductions_item = Payroll_item::where('type', 3)->where('status', 1)->get();
+            $allowances_item = Payroll_item::where('type', 2)->where('status', 1)->get();
+        } else {
+            $payRoll = [];
             $counter = 0;
             $deductions_item = [];
             $allowances_item = [];
@@ -400,8 +451,7 @@ class pimController extends Controller
         // version 2.0
         $salary_master = salary_m::where('emp_mid', $request->emp)->get();
 
-        return view('PIM.salary.view',compact('emp','payRoll','counter','deductions_item','allowances_item','salary_details','master_data'));
-
+        return view('PIM.salary.view', compact('emp', 'payRoll', 'counter', 'deductions_item', 'allowances_item', 'salary_details', 'master_data'));
     }
 
     public function educationStore(Request $request)
@@ -788,9 +838,8 @@ class pimController extends Controller
 
         if ($request->ajax()) {
 
-            return response()->json(['messege' => 'Successfully Saved.', 'types' => 's','page' => $page,]);
+            return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'page' => $page,]);
         }
-
     }
 
     public function uploadUserImage(Request $request)
@@ -908,7 +957,8 @@ class pimController extends Controller
         $emp->save();
 
         return response()->json([
-            'mes' => 'Update Success.', 'types' => 's',
+            'mes' => 'Update Success.',
+            'types' => 's',
             'dob' => date_format(date_create($emp->dob), "d-M-Y"),
             'religion' => $emp->religion,
             'marital_status' => $emp->marital_status,
@@ -932,7 +982,6 @@ class pimController extends Controller
             'language_name' => $lang->language_name ?? '',
             'language_proficiency' => $lang->proficiency ?? '',
         ]);
-
     }
 
     public function allContactStore(Request $request)
@@ -948,5 +997,60 @@ class pimController extends Controller
         }
 
         return response()->json(['messege' => 'Successfully Saved.', 'types' => 's']);
+    }
+
+    public function salarystore(Request $request)
+    {
+        // Validate input
+        $request->validate([
+            'master.emp_mid' => 'required|integer',
+            'master.full_name' => 'required|string',
+            'master.gross_salary' => 'required|numeric',
+            'master.effective_from' => 'required|date',
+            'master.entry_type' => 'required|string',
+            'master.status' => 'required',
+            'master.created_by' => 'required',
+            // details is an array
+            'details' => 'required|array',
+        ]);
+
+        DB::beginTransaction();
+        try {
+            // Save master
+            $masterData = $request->input('master');
+            $salary_m = new \App\Models\salary_m();
+            $salary_m->emp_mid = $masterData['emp_mid'];
+            $salary_m->full_name = $masterData['full_name'];
+            $salary_m->gross_salary = $masterData['gross_salary'];
+            $salary_m->effective_from = date('Y-m-d', strtotime($masterData['effective_from']));
+            $salary_m->entry_type = $masterData['entry_type'];
+            $salary_m->status = $masterData['status'];
+            $salary_m->created_by = $masterData['created_by'];
+            $salary_m->updated_by = $masterData['updated_by'] ?? null;
+            $salary_m->save();
+
+            $salary_mid = $salary_m->id;
+
+            // Save details
+            foreach ($request->input('details') as $detail) {
+                $salary_d = new \App\Models\salary_d();
+                $salary_d->salary_mid = $salary_mid;
+                $salary_d->emp_mid = $masterData['emp_mid'];
+                $salary_d->category = $detail['category'];
+                $salary_d->item = $detail['item'];
+                $salary_d->effective_from = date('Y-m-d', strtotime($detail['effective_from']));
+                $salary_d->status = $detail['status'];
+                $salary_d->amount = $detail['amount'];
+                $salary_d->created_by = $detail['created_by'];
+                $salary_d->updated_by = $detail['updated_by'] ?? null;
+                $salary_d->save();
+            }
+
+            DB::commit();
+            return response()->json(['success' => true, 'message' => 'Salary saved successfully.']);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json(['success' => false, 'message' => 'Error saving salary: ' . $e->getMessage()], 500);
+        }
     }
 }

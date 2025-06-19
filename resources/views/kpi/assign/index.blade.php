@@ -898,16 +898,16 @@
                     },
                     width: '15%'
                 },
-                {
-                    title: '<i class="fas fa-tools me-2 text-primary"></i>Actions',
-                    render: function(data, type, row) {
-                        return '<div class="d-flex gap-2">' +
-                            '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' + row.emp_id + ')">' +
-                            '<i class="fas fa-eye me-1"></i>View Details</button>' +
-                            '</div>';
-                    },
-                    width: '13%'
-                }
+                // {
+                //     title: '<i class="fas fa-tools me-2 text-primary"></i>Actions',
+                //     render: function(data, type, row) {
+                //         return '<div class="d-flex gap-2">' +
+                //             '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' + row.emp_id + ')">' +
+                //             '<i class="fas fa-eye me-1"></i>View Details</button>' +
+                //             '</div>';
+                //     },
+                //     width: '13%'
+                // }
             ]
         });
 

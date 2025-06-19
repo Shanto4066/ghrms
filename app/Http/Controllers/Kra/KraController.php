@@ -1,8 +1,8 @@
 <?php
-
 namespace App\Http\Controllers\Kra;
 
 use Exception;
+use App\Models\Kpi\Kpi;
 use App\Models\Kpi\Kra;
 use App\Models\departments;
 use Illuminate\Http\Request;
@@ -30,20 +30,27 @@ class KraController extends Controller
     public function getDate(Request $request)
     {
         // dd($request->all());
-        $data = DB::table('kras as k')
-            ->join('departments as d', 'k.department_id', '=', 'd.id')
-            ->join('users as u', 'k.created_by', '=', 'u.id')
-            ->select('k.*', 'd.depart_name', 'u.name as createdBy')->orderby('k.id', 'desc');
+        if (Auth::user()->role_id == 1) {
+            $data = DB::table('kras as k')
+                ->join('departments as d', 'k.department_id', '=', 'd.id')
+                ->join('users as u', 'k.created_by', '=', 'u.id')
+                ->select('k.*', 'd.depart_name', 'u.name as createdBy')->orderby('k.id', 'desc');
+        } else {
+            $data = DB::table('kras as k')
+                ->join('departments as d', 'k.department_id', '=', 'd.id')
+                ->join('users as u', 'k.created_by', '=', 'u.id')
+                ->select('k.*', 'd.depart_name', 'u.name as createdBy')
+                ->where('k.department_id', Auth::user()->emp_detail->department_id)
+                ->orderby('k.id', 'desc');
+        }
 
         return DataTables::of($data)->addIndexColumn()->make(true);
     }
-
 
     public function create()
     {
         //
     }
-
 
     public function store(Request $request)
     {
@@ -65,13 +72,12 @@ class KraController extends Controller
         }
     }
 
-
     public function krastatusupdate(Request $request)
     {
         // dd($request->all());
         try {
             DB::beginTransaction();
-            $kra = Kra::find($request->rowId);
+            $kra         = Kra::find($request->rowId);
             $kra->status = $request->status == 1 ? 0 : 1;
             $kra->save();
             DB::commit();
@@ -82,21 +88,27 @@ class KraController extends Controller
         }
     }
 
-
     public function edit($id)
     {
         //
     }
-
 
     public function update(Request $request, $id)
     {
         //
     }
 
-
-    public function destroy($id)
+    public function delete(Request $request)
     {
-        //
+
+        $kra = Kra::find($request->del_id);
+        $kpi = Kpi::where('kra_id', $request->del_id)->first();
+        if ($kpi) {
+            return response()->json(['messege' => 'KRA cannot be deleted because it has associated KPIs.', 'types' => 'e']);
+        }
+        else{
+            $kra->delete();
+            return response()->json(['messege' => 'KRA deleted successfully.', 'types' => 's']);
+        }
     }
 }

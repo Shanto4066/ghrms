@@ -187,6 +187,13 @@
 
         //Call New Form
         function new_button() {
+            //check role
+            var role = "{{ Auth::user()->role_id }}";
+            if (role != 1) {
+                message('You are not authorized to access this page!', '#FF0000', 'white', 'error', 'Error');
+                return false;
+            }
+
             document.getElementById('myform').reset();
             $('#dept_name').val(null).trigger('change');
             $('#kra_id').val('');
@@ -405,7 +412,7 @@
 
         }
 
-        function cancel(del_id) {
+        function del(del_id) {
             var numItems = $('#kra_modal .ui-switcher').length;
             if (numItems > 1) {
                 $('#kra_modal .ui-switcher').last().remove();
@@ -427,7 +434,7 @@
                     $("#loading-overlay").hide();
                 },
                 type: 'GET',
-                url: "{{ route('other.destroy-leave') }}", // Route
+                url: "{{ route('kra.delete') }}", // Route
                 data: {
                     'del_id': del_id
                 },
