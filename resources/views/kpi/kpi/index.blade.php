@@ -88,8 +88,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-2">
-                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
-                                        data-bs-target="#kra-modal"><i class="fas fa-plus me-1"></i>Add KRA
+                                    <button type="button" class="btn btn-primary" onclick="addKra(this)"><i class="fas fa-plus me-1"></i>Add KRA
                                     </button>
                                 </div>
                             </div>
@@ -172,6 +171,15 @@
             });
         });
 
+        function addKra(button) {
+            var role = "{{ Auth::user()->role_id }}";
+            if (role != 1) {
+                message('You are not authorized to access this page!', '#FF0000', 'white', 'error', 'Error');
+                return false;
+            }
+            $('#kra-modal').modal('show');
+        }
+
 
         // KPI Form Submit
         function storeKpi(button) {
@@ -204,6 +212,13 @@
         // KPI Form Submit
         function storekra(button) {
             // Get the form data
+
+            var role = "{{ Auth::user()->role_id }}";
+            if (role != 1) {
+                message('You are not authorized to access this page!', '#FF0000', 'white', 'error', 'Error');
+                return false;
+            }
+
             var formData = $('#kra-form').serialize();
 
             $.ajax({
@@ -317,11 +332,7 @@
         // Edit KPI Function
         function editKpi(row) {
             // Fill the form with the row data
-            var role = "{{ Auth::user()->role_id }}";
-            if (role != 1) {
-                message('You are not authorized to access this page!', '#FF0000', 'white', 'error', 'Error');
-                return false;
-            }
+
             $('#rowId').val(row.id);
             $('#name').val(row.name);
             $('#kra_id').val(row.kra_id).trigger('change');
