@@ -172,7 +172,6 @@ class pimController extends Controller
                     $new_user->staff_id = $request->emp_code;
                     $new_user->name = $request->full_name;
                     $new_user->email = $new_user->email;
-                    $new_user->photo = $data->image_path;
                     // $new_user->password = Hash::make("12345678");
                     $new_user->active = 1;
                     $new_user->user_type = 'internal';
@@ -369,39 +368,28 @@ class pimController extends Controller
         $brands = DB::table('company_brand_levels')->select('id', 'brand_name', 'sbu_id')->get();
         $emp = DB::table('v_emp_info')->where('id', $emp_id)->first();
 
-        //emp allowance and deduction
-        $salaryDs = DB::table('salary_ds as sd')
-            ->select('sd.*')
-            ->join('salary_ms as sm', 'sd.salary_mid', '=', 'sm.id')
+        // First get the latest salary_ms record for this employee
+        $latest_salary_master = DB::table('salary_ms as sm')
+            ->select('sm.id')
             ->where('sm.emp_mid', $emp_id)
-            ->whereIn('category', ['Allowance', 'Deduction'])
-            ->latest()
-            ->get();
+            ->orderBy('sm.id', 'desc')
+            ->first();
 
+        // Then get all salary_ds records for that latest master
+        $salaryDs = collect();
+        if ($latest_salary_master) {
+            $salaryDs = DB::table('salary_ds as sd')
+                ->select('sd.*')
+                ->where('sd.salary_mid', $latest_salary_master->id)
+                ->whereIn('sd.category', ['Allowance', 'Deduction'])
+                ->get();
+        }
 
-        //Salary History
-        $empSalaryIncrements = DB::table('salary_ms')
-            ->selectRaw('
-                entry_type,
-                gross_salary,
-                effective_from,
-                gross_salary - COALESCE(
-                    LAG(gross_salary) OVER (PARTITION BY emp_mid ORDER BY effective_from),
-                    gross_salary
-                ) AS changed_salary,
-                TIMESTAMPDIFF(MONTH,
-                    LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),
-                    effective_from
-                ) AS diff_months
-            ')
-            ->where('emp_mid', $emp_id)
-            ->orderBy('effective_from')
-            ->get();
-
+        // dd($salaryDs);
 
         //Emp company wise payroll items
         $payroll_masters = DB::table('payroll_masters as pm')
-            ->select('pd.type', 'pd.percent', 'pd.flat', 'pd.amount_type', 'pd.editable_item', 'pi.item_name')
+            ->select('pd.type', 'pd.percent', 'pd.flat', 'pd.amount_type', 'pd.editable_item', 'pi.item_name', 'pi.id as payroll_item_id')
             ->join('payroll_details as pd', 'pm.id', '=', 'pd.payroll_master_id')
             ->leftJoin('payroll_items as pi', 'pd.payroll_item_id', '=', 'pi.id')
             ->where('pm.company_type', $emp->company_type)
@@ -409,21 +397,53 @@ class pimController extends Controller
             ->where('pm.status', 1)
             ->get();
 
-        // dd($payroll_masters,$salaryDs);
-
         $Salary = [];
         $Allowance = [];
         $Deduction = [];
 
+        // Always populate Salary from payroll_masters where type is 1
         foreach ($payroll_masters as $item) {
             if ($item->type == 1) {
                 $Salary[] = $item;
-            } elseif ($item->type == 2) {
-                $Allowance[] = $item;
-            } elseif ($item->type == 3) {
-                $Deduction[] = $item;
             }
         }
+
+        // Check if salaryDs has values
+        if ($salaryDs->count() > 0) {
+            // Create a lookup map from payroll_masters
+            $payrollMasterItems = $payroll_masters->keyBy('item_name');
+
+            // Add 'editable_item' and 'amount_type' to each item in salaryDs
+            $salaryDs->transform(function ($item) use ($payrollMasterItems) {
+                if (isset($payrollMasterItems[$item->item])) {
+                    $item->editable_item = $payrollMasterItems[$item->item]->editable_item;
+                    $item->amount_type = $payrollMasterItems[$item->item]->amount_type;
+                } else {
+                    $item->editable_item = null; // Default value if not found
+                    $item->amount_type = null; // Default value if not found
+                }
+                return $item;
+            });
+
+            // Use salaryDs and categorize by category field
+            foreach ($salaryDs as $item) {
+                if ($item->category == 'Allowance') {
+                    $Allowance[] = $item;
+                } elseif ($item->category == 'Deduction') {
+                    $Deduction[] = $item;
+                }
+            }
+        } else {
+            // Use payroll_masters for Allowance and Deduction
+            foreach ($payroll_masters as $item) {
+                if ($item->type == 2) {
+                    $Allowance[] = $item;
+                } elseif ($item->type == 3) {
+                    $Deduction[] = $item;
+                }
+            }
+        }
+        // dd($Salary, $Allowance, $Deduction);
 
         //allowance and deduction items
         $payroll_items = DB::table('payroll_items as pi')
@@ -441,6 +461,25 @@ class pimController extends Controller
                 $Deduction_items[] = $item;
             }
         }
+
+        //Salary History
+        $empSalaryIncrements = DB::table('salary_ms')
+            ->selectRaw('
+                    entry_type,
+                    gross_salary,
+                    effective_from,
+                    gross_salary - COALESCE(
+                        LAG(gross_salary) OVER (PARTITION BY emp_mid ORDER BY effective_from),
+                        gross_salary
+                    ) AS changed_salary,
+                    TIMESTAMPDIFF(MONTH,
+                        LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),
+                        effective_from
+                    ) AS diff_months
+                ')
+            ->where('emp_mid', $emp_id)
+            ->orderBy('effective_from')
+            ->get();
 
         return view('PIM.salary.create', compact('bus', 'sbus', 'brands', 'emp', 'Salary', 'Allowance', 'Deduction', 'salaryDs', 'empSalaryIncrements', 'payroll_items', 'Allowance_items', 'Deduction_items'));
     }

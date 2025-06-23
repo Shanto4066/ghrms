@@ -317,6 +317,11 @@
         // Edit KPI Function
         function editKpi(row) {
             // Fill the form with the row data
+            var role = "{{ Auth::user()->role_id }}";
+            if (role != 1) {
+                message('You are not authorized to access this page!', '#FF0000', 'white', 'error', 'Error');
+                return false;
+            }
             $('#rowId').val(row.id);
             $('#name').val(row.name);
             $('#kra_id').val(row.kra_id).trigger('change');

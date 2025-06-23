@@ -139,48 +139,52 @@
         </div>
         <div class="col-md-5">
             <div class="box p-5">
-                @if(isset($empSalaryIncrements) && count($empSalaryIncrements) > 0)
-                <div class="row">
-                    <div class="col-12">
-                        <p class="text-center salaryheader">Salary History</p>
-                        <table class="table table-bordered table-striped">
-                            <thead>
-                                <tr>
-                                    <th>Entry Type</th>
-                                    <th>Salary</th>
-                                    <th>Effective From</th>
-                                    <th>Increments</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($empSalaryIncrements as $row)
+                @if (isset($empSalaryIncrements) && count($empSalaryIncrements) > 0)
+                    <div class="row">
+                        <div class="col-12">
+                            <p class="text-center salaryheader">Salary History</p>
+                            <table class="table table-bordered table-striped">
+                                <thead>
                                     <tr>
-                                        <td>{{ $row->entry_type }}</td>
-                                        <td>{{ number_format($row->gross_salary) }}</td>
-                                        <td>
-                                            {{ \Carbon\Carbon::parse($row->effective_from)->format('d-M-Y') }}
-                                            @if(!$loop->first && isset($row->diff_months))
-                                                @php
-                                                    $months = $row->diff_months;
-                                                    $years = intdiv($months, 12);
-                                                    $remMonths = $months % 12;
-                                                    $parts = [];
-                                                    if ($years > 0) $parts[] = $years . 'Y';
-                                                    if ($remMonths > 0) $parts[] = $remMonths . 'M';
-                                                    $gapText = $months > 0 ? 'After ' . implode(' ', $parts) : '';
-                                                @endphp
-                                                @if($gapText)
-                                                    ({{ $gapText }})
-                                                @endif
-                                            @endif
-                                        </td>
-                                        <td>{{ number_format($row->changed_salary) }}</td>
+                                        <th>Entry Type</th>
+                                        <th>Salary</th>
+                                        <th>Effective From</th>
+                                        <th>Increments</th>
                                     </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    @foreach ($empSalaryIncrements as $row)
+                                        <tr>
+                                            <td>{{ $row->entry_type }}</td>
+                                            <td>{{ number_format($row->gross_salary) }}</td>
+                                            <td>
+                                                {{ \Carbon\Carbon::parse($row->effective_from)->format('d-M-Y') }}
+                                                @if (!$loop->first && isset($row->diff_months))
+                                                    @php
+                                                        $months = $row->diff_months;
+                                                        $years = intdiv($months, 12);
+                                                        $remMonths = $months % 12;
+                                                        $parts = [];
+                                                        if ($years > 0) {
+                                                            $parts[] = $years . 'Y';
+                                                        }
+                                                        if ($remMonths > 0) {
+                                                            $parts[] = $remMonths . 'M';
+                                                        }
+                                                        $gapText = $months > 0 ? 'After ' . implode(' ', $parts) : '';
+                                                    @endphp
+                                                    @if ($gapText)
+                                                        ({{ $gapText }})
+                                                    @endif
+                                                @endif
+                                            </td>
+                                            <td>{{ number_format($row->changed_salary) }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
-                </div>
                 @endif
             </div>
         </div>
@@ -206,19 +210,21 @@
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <p class="text-center allowanceheader">Allowance</p>
+                        <div class="d-flex justify-content-center align-items-center mb-2">
+                            <p class="text-center allowanceheader mb-0 flex-grow-1">Allowance</p>
+                            <button type="button" class="btn btn-sm btn-primary" id="addAllowanceBtn"
+                                title="Add Allowance">
+                                <i class="fa fa-plus"></i><span class="ms-2">Add More</span>
+                            </button>
+                        </div>
                         <div id="allowance-list-table-wrapper">
                             <table class="table table-bordered align-middle mb-0" id="allowance-list-table"
                                 style="display:none;">
                                 <thead>
                                     <tr>
                                         <th class="allowance-header">Item Name</th>
-                                        <th class="allowance-header">
-                                            Amount (Tk)
-                                            <button type="button" class="btn btn-sm btn-light ms-2" id="addAllowanceBtn" title="Add Allowance">
-                                                <i class="fa fa-plus"></i><span class="ms-2">Add More</span>
-                                            </button>
-                                        </th>
+                                        <th class="allowance-header">Amount (Tk)</th>
+                                        <th class="allowance-header">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody></tbody>
@@ -226,19 +232,21 @@
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <p class="text-center deductionheader">Deduction</p>
+                        <div class="d-flex justify-content-center align-items-center mb-2">
+                            <p class="text-center deductionheader mb-0 flex-grow-1">Deduction</p>
+                            <button type="button" class="btn btn-sm btn-primary" id="addDeductionBtn"
+                                title="Add Deduction">
+                                <i class="fa fa-plus"></i><span class="ms-2">Add More</span>
+                            </button>
+                        </div>
                         <div id="deduction-list-table-wrapper">
                             <table class="table table-bordered align-middle mb-0" id="deduction-list-table"
                                 style="display:none;">
                                 <thead>
                                     <tr>
                                         <th class="deduction-header">Item Name</th>
-                                        <th class="deduction-header">
-                                            Amount (Tk)
-                                            <button type="button" class="btn btn-sm btn-light ms-2" id="addDeductionBtn" title="Add Deduction">
-                                                <i class="fa fa-plus"></i><span class="ms-2">Add More</span>
-                                            </button>
-                                        </th>
+                                        <th class="deduction-header">Amount (Tk)</th>
+                                        <th class="deduction-header">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody></tbody>
@@ -259,7 +267,8 @@
     </div>
 
     <!-- Allowance Modal -->
-    <div class="modal fade" id="allowanceModal" tabindex="-1" aria-labelledby="allowanceModalLabel" aria-hidden="true">
+    <div class="modal fade" id="allowanceModal" tabindex="-1" aria-labelledby="allowanceModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -285,7 +294,8 @@
     </div>
 
     <!-- Deduction Modal -->
-    <div class="modal fade" id="deductionModal" tabindex="-1" aria-labelledby="deductionModalLabel" aria-hidden="true">
+    <div class="modal fade" id="deductionModal" tabindex="-1" aria-labelledby="deductionModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -321,7 +331,8 @@
         const Allowance_items = @json($Allowance_items);
         const Deduction_items = @json($Deduction_items);
 
-        console.log(Allowances);
+        console.log(Deduction_items);
+
 
         let basicSalary = 0;
 
@@ -371,7 +382,17 @@
                 case 'Fuel':
                     return ['fa-gas-pump', '#20c997'];
                 case 'Mobile':
-                    return ['fa-mobile-alt', '#6610f2'];
+                    return ['fa-mobile-alt', '#07553B'];
+                case 'Car':
+                    return ['fa-car', '#815854'];
+                case 'Internet':
+                    return ['fa-wifi', '#6610f2'];
+                case 'NSP':
+                    return ['fa-brands fa-first-order-alt', '#007bff'];
+                case 'Laundry':
+                    return ['fa-solid fa-shirt', '#1AAFBC'];
+                case 'Meal':
+                    return ['fa-solid fa-plate-wheat', '#DAA03D'];
                 default:
                     return ['fa-coins', '#343a40'];
             }
@@ -438,31 +459,40 @@
             const grossSalary = parseFloat($('#gross_salary').val().replace(/,/g, '')) || 0;
             Allowances.forEach(function(item) {
                 let amount = '';
-                // Check if item_name exists in salaryDs
-                const dsMatch = salaryDs.find(ds => ds.item === item.item_name);
-                if (dsMatch) {
-                    amount = dsMatch.amount;
-                } else if (item.amount_type === 'Percentage') {
-                    amount = (grossSalary * parseFloat(item.percent) / 100).toFixed(0);
-                } else {
-                    amount = item.flat ?? '';
+                const itemName = item.item || item.item_name; // Use 'item' or 'item_name'
+
+                // Check if the amount is already provided (from salaryDs)
+                if (typeof item.amount !== 'undefined' && item.amount !== null) {
+                    amount = item.amount;
+                } else { // Otherwise, calculate it (from payroll_masters)
+                    if (item.amount_type === 'Percentage') {
+                        amount = (grossSalary * parseFloat(item.percent) / 100).toFixed(0);
+                    } else {
+                        amount = item.flat ?? '';
+                    }
                 }
+
                 amount = formatNumberWithCommas(amount);
-                const [iconClass, color] = getSalaryIcon(item.item_name);
-                const icon = `<i class=\"fa ${iconClass}\" style=\"color:${color};font-size:1.5em;\"></i>`;
+                const [iconClass, color] = getSalaryIcon(itemName);
+                const icon = `<i class="fa ${iconClass}" style="color:${color};font-size:1.5em;"></i>`;
                 let amountCell = '';
-                if (item.editable_item == 1) {
+                if (item.editable_item == 1 || item.editable_item == null) {
                     amountCell =
-                        `<input type=\"text\" class=\"form-control editable-amount\" data-item=\"${item.item_name}\" value=\"${amount}\" style=\"max-width:100px;display:inline-block;\">`;
+                        `<input type="text" class="form-control editable-amount" data-item="${itemName}" value="${amount}" style="max-width:100px;display:inline-block;">`;
                 } else {
                     amountCell = amount;
                 }
                 // Add remove button for editable items
                 let removeBtn = '';
-                if (item.editable_item == 1) {
-                    removeBtn = `<button type=\"button\" class=\"btn btn-outline-danger btn-sm remove-allowance-row\" data-item=\"${item.item_name}\" title=\"Remove\"><i class=\"fa fa-trash\"></i></button>`;
+                if (item.editable_item == 1 || item.editable_item == null) {
+                    removeBtn =
+                        `<button type="button" class="btn btn-outline-danger btn-sm remove-allowance-row" data-item="${itemName}" title="Remove"><i class="fa fa-trash"></i></button>`;
                 }
-                const row = `<tr style=\"display:none;\">\n                    <td>${icon} <span class=\"ms-2\">${item.item_name}</span></td>\n                    <td>${amountCell}</td>\n                    <td style=\"width:40px;\">${removeBtn}</td>\n                </tr>`;
+                const row = `<tr style="display:none;">
+                    <td>${icon} <span class="ms-2">${itemName}</span></td>
+                    <td>${amountCell}</td>
+                    <td style="width:40px;">${removeBtn}</td>
+                </tr>`;
                 $tbody.append(row);
             });
             if (Allowances.length > 0) {
@@ -483,36 +513,44 @@
             const grossSalary = parseFloat($('#gross_salary').val().replace(/,/g, '')) || 0;
             Deductions.forEach(function(item) {
                 let amount = '';
-                // Special case for PF/provident fund/pf
-                if (["PF", "provident fund", "pf"].includes(item.item_name.trim().toLowerCase())) {
-                    amount = (basicSalary * parseFloat(item.percent) / 100).toFixed(0);
-                } else {
-                    // Check if item_name exists in salaryDs
-                    const dsMatch = salaryDs.find(ds => ds.item === item.item_name);
-                    if (dsMatch) {
-                        amount = dsMatch.amount;
+                const itemName = item.item || item.item_name; // Use 'item' or 'item_name'
+
+                // Check if the amount is already provided (from salaryDs)
+                if (typeof item.amount !== 'undefined' && item.amount !== null) {
+                    amount = item.amount;
+                } else { // Otherwise, calculate it (from payroll_masters)
+                    // Special case for PF
+                    if (["PF", "provident fund", "pf"].includes(itemName.trim().toLowerCase())) {
+                        amount = (basicSalary * parseFloat(item.percent) / 100).toFixed(0);
                     } else if (item.amount_type === 'Percentage') {
                         amount = (grossSalary * parseFloat(item.percent) / 100).toFixed(0);
                     } else {
                         amount = item.flat ?? '';
                     }
                 }
+
                 amount = formatNumberWithCommas(amount);
-                const [iconClass, color] = getSalaryIcon(item.item_name);
-                const icon = `<i class=\"fa ${iconClass}\" style=\"color:${color};font-size:1.5em;\"></i>`;
+                const [iconClass, color] = getSalaryIcon(itemName);
+                const icon = `<i class="fa ${iconClass}" style="color:${color};font-size:1.5em;"></i>`;
                 let amountCell = '';
-                if (item.editable_item == 1) {
+
+                if (item.editable_item == 1 || item.editable_item == null) {
                     amountCell =
-                        `<input type=\"text\" class=\"form-control editable-amount\" data-item=\"${item.item_name}\" value=\"${amount}\" style=\"max-width:100px;display:inline-block;\">`;
+                        `<input type="text" class="form-control editable-amount" data-item="${itemName}" value="${amount}" style="max-width:100px;display:inline-block;">`;
                 } else {
                     amountCell = amount;
                 }
                 // Add remove button for editable items
                 let removeBtn = '';
-                if (item.editable_item == 1) {
-                    removeBtn = `<button type=\"button\" class=\"btn btn-outline-danger btn-sm remove-deduction-row\" data-item=\"${item.item_name}\" title=\"Remove\"><i class=\"fa fa-trash\"></i></button>`;
+                if (item.editable_item == 1 || item.editable_item == null) {
+                    removeBtn =
+                        `<button type="button" class="btn btn-outline-danger btn-sm remove-deduction-row" data-item="${itemName}" title="Remove"><i class="fa fa-trash"></i></button>`;
                 }
-                const row = `<tr style=\"display:none;\">\n                    <td>${icon} <span class=\"ms-2\">${item.item_name}</span></td>\n                    <td>${amountCell}</td>\n                    <td style=\"width:40px;\">${removeBtn}</td>\n                </tr>`;
+                const row = `<tr style="display:none;">
+                    <td>${icon} <span class="ms-2">${itemName}</span></td>
+                    <td>${amountCell}</td>
+                    <td style="width:40px;">${removeBtn}</td>
+                </tr>`;
                 $tbody.append(row);
             });
             if (Deductions.length > 0) {
@@ -754,6 +792,7 @@
             // 2. Filter Deductions to only those not already in the table
             const availableDeductions = Deduction_items.filter(a => !currentItems.includes(a.item_name));
 
+
             // 3. Build table rows
             const $tbody = $('#allDeductionTable tbody');
             $tbody.empty();
@@ -776,6 +815,7 @@
         // Add deduction row from modal
         $(document).on('click', '.add-deduction-row', function() {
             const item = JSON.parse($(this).attr('data-item'));
+
             // Always get the value from the input field in the same row
             let amount = $(this).closest('tr').find('.deduction-modal-amount').val();
 
@@ -785,9 +825,13 @@
                 flat: amount,
                 editable_item: 1,
                 amount_type: 'Flat',
+                amount: amount,
+                category: "Deduction",
                 percent: '',
                 type: 3,
             });
+
+            console.log(Deductions);
 
             // Optionally, update Deduction table immediately:
             renderDeductionList();
