@@ -5,8 +5,6 @@ namespace App\Http\Controllers\PIM;
 use ms;
 use App\Models\User;
 use App\Models\emp\Emp;
-use App\Models\salary_d;
-use App\Models\salary_m;
 use App\Models\role\Role;
 use Illuminate\Http\Request;
 use App\Models\emp\emp_health;
@@ -29,7 +27,8 @@ use App\Models\payroll\Payroll_master;
 use App\Models\company\company_bu_levels;
 use App\Models\company\company_sbu_levels;
 use App\Models\company\company_brand_levels;
-use App\Models\Salary\salary_ms;
+use App\Models\Salarys\salary_ms;
+use App\Models\Salarys\salary_ds;
 
 class pimController extends Controller
 {
@@ -50,6 +49,10 @@ class pimController extends Controller
 
         $user_info = User::where('emp_id', $request->emp)->first();
 
+        $BUs = company_bu_levels::select('id', 'bu_name', 'bu_code')->get();
+        $SBUs = company_sbu_levels::select('id', 'bu_id', 'sbu_name', 'sbu_code')->get();
+        $BOs = company_brand_levels::select('id', 'sbu_id', 'brand_name', 'brand_code')->get();
+
         // vertion 1.0
         if ($emp) {
             $payRoll = Payroll_master::where('company_type', $emp->company_type)->where('company_id', $emp->company_id)->first();
@@ -65,11 +68,101 @@ class pimController extends Controller
         }
 
         // version 2.0
-        $salary_master = salary_m::where('emp_mid', $request->emp)->get();
+        $salary_master = salary_ms::where('emp_mid', $request->emp)->get();
+
+        // dd($salary_master);
+
+        //Salary History
+        $empSalaryIncrements = DB::table('salary_ms')
+            ->selectRaw('id,emp_mid,entry_type,
+                gross_salary,
+                status,
+                effective_from,
+                gross_salary - COALESCE(
+                    LAG(gross_salary) OVER (PARTITION BY emp_mid ORDER BY effective_from),
+                    gross_salary
+                ) AS changed_salary,f_month_to_year(TIMESTAMPDIFF(MONTH,LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),effective_from)) AS diff_months')
+            ->where('emp_mid', $request->emp)
+            ->orderBy('effective_from')
+            ->get();
 
 
 
-        return view('PIM.index', compact('emp_service_multi', 'salary_master', 'emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health', 'payRoll', 'counter', 'deductions_item', 'allowances_item'));
+        return view('PIM.index', compact('emp_service_multi', 'salary_master', 'emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health', 'payRoll', 'counter', 'deductions_item', 'allowances_item', 'empSalaryIncrements'));
+    }
+
+    public function SalaryHistory(Request $request)
+    {
+        $empSalaryIncrements = DB::table('salary_ms')
+            ->selectRaw('id,emp_mid,entry_type,
+                gross_salary,
+                status,
+                effective_from,
+                gross_salary - COALESCE(
+                    LAG(gross_salary) OVER (PARTITION BY emp_mid ORDER BY effective_from),
+                    gross_salary
+                ) AS changed_salary,f_month_to_year(TIMESTAMPDIFF(MONTH,LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),effective_from)) AS diff_months')
+            ->where('emp_mid', $request->emp)
+            ->orderBy('effective_from')
+            ->get();
+
+        return response()->json($empSalaryIncrements);
+    }
+
+    public function StoreSalaryMs(Request $request)
+    {
+
+        if ($request->SalaryId == 0) {
+            $salary_master = new salary_ms;
+            $salary_master->emp_mid = $request->emp_id;
+            $salary_master->effective_from = $request->effective_from;
+            $salary_master->status = 1;
+            $salary_master->gross_salary = $request->gross_salary;
+            $salary_master->entry_type = $request->entry_type;
+            $salary_master->created_by = Auth::user()->id;
+            $salary_master->created_at = now();
+            $salary_master->save();
+        } else {
+            $salary_master = salary_ms::find($request->SalaryId);
+            $salary_master->gross_salary = $request->gross_salary;
+            $salary_master->entry_type = $request->entry_type;
+            $salary_master->effective_from = $request->effective_from;
+            $salary_master->save();
+        }
+
+
+        //if salary_master is created then all salary status will be 0
+        if ($salary_master) {
+            salary_ms::where('id', '!=', $salary_master->id)->where('emp_mid', $request->emp_id)->update(['status' => 0]);
+        }
+
+        return response()->json(['messege' => 'Salary Created Successfully', 'types' => 's']);
+    }
+
+    public function PayrollDetails(Request $request)
+    {
+        $empId = $request->empId;
+        $emp = DB::table('v_emp_info')->where('id', $empId)->first();
+
+        $latestSalaryMs = salary_ms::where('emp_mid', $empId)->orderBy('id', 'desc')->first();
+        $payRollpolicy = Payroll_master::where('company_type', $emp->company_type)->where('company_id', $emp->company_id)->first();
+
+        if ($latestSalaryMs) {
+
+            $salaryDsExist = salary_ds::where('salary_mid', $latestSalaryMs->id)->where('emp_mid', $empId)->exists();
+
+            if ($salaryDsExist) {
+
+            } else {
+                $salary_details = [];
+            }
+
+
+        } else {
+            $salary_details = [];
+        }
+
+        return response()->json($salary_details);
     }
 
     public function index()
@@ -317,10 +410,10 @@ class pimController extends Controller
         $emps->office_location = $request->office_location;
         $emps->save();
 
-        $salary_master = salary_m::where('emp_mid', $rowId)->where('entry_type', 'Initial')->first();
+        $salary_master = salary_ms::where('emp_mid', $rowId)->where('entry_type', 'Initial')->first();
 
         if (!$salary_master) {
-            $salary_master = new salary_m;
+            $salary_master = new salary_ms;
             $salary_master->emp_mid = $rowId;
             $salary_master->full_name = $emps->f_name;
             $salary_master->effective_from = date('Y-m-d'); //$emps->doj;
@@ -484,11 +577,11 @@ class pimController extends Controller
         return view('PIM.salary.create', compact('bus', 'sbus', 'brands', 'emp', 'Salary', 'Allowance', 'Deduction', 'salaryDs', 'empSalaryIncrements', 'payroll_items', 'Allowance_items', 'Deduction_items'));
     }
 
-    public function salaryBreak(salary_m $master_data, Request $request)
+    public function salaryBreak(salary_ms $master_data, Request $request)
     {
 
         // dd($master_data);
-        $salary_details = salary_d::where('salary_mid', $master_data->id)->where('emp_mid', $master_data->emp_mid)->get();
+        $salary_details = salary_ds::where('salary_mid', $master_data->id)->where('emp_mid', $master_data->emp_mid)->get();
 
         $emp = Emp::where('id', $request->emp)->first();
 
@@ -507,7 +600,7 @@ class pimController extends Controller
         }
 
         // version 2.0
-        $salary_master = salary_m::where('emp_mid', $request->emp)->get();
+        $salary_master = Salary_ms::where('emp_mid', $request->emp)->get();
 
         return view('PIM.salary.view', compact('emp', 'payRoll', 'counter', 'deductions_item', 'allowances_item', 'salary_details', 'master_data'));
     }
@@ -1076,7 +1169,7 @@ class pimController extends Controller
         try {
             // Save master
             $masterData = $request->input('master');
-            $salary_m = new \App\Models\salary_m();
+            $salary_m = new salary_ms();
             $salary_m->emp_mid = $masterData['emp_mid'];
             $salary_m->full_name = $masterData['full_name'];
             $salary_m->gross_salary = $masterData['gross_salary'];
@@ -1091,7 +1184,7 @@ class pimController extends Controller
 
             // Save details
             foreach ($request->input('details') as $detail) {
-                $salary_d = new \App\Models\salary_d();
+                $salary_d = new salary_ds();
                 $salary_d->salary_mid = $salary_mid;
                 $salary_d->emp_mid = $masterData['emp_mid'];
                 $salary_d->category = $detail['category'];

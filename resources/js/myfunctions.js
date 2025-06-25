@@ -17,7 +17,7 @@ function initCap(value) {
 }
 
   function date_format(date) {
-    var df=moment(date).format('DD/MMM/YYYY');
+    var df=moment(date).format('DD-MMM-YYYY');
     return df;
 }
   function time_format(time) {

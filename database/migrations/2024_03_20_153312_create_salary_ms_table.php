@@ -15,15 +15,21 @@ return new class extends Migration
     {
         Schema::create('salary_ms', function (Blueprint $table) {
             $table->increments('id')->unsigned();
-            $table->integer('emp_mid');
-            $table->string('full_name');
+            $table->integer('emp_mid')->unsigned();
             $table->integer('gross_salary');
             $table->date('effective_from');
             $table->string('entry_type');// initial, increment, special review,
             $table->string('status')->default('1'); // active
-            $table->string('created_by');
-            $table->string('updated_by')->nullable();
+            $table->integer('created_by')->unsigned();
+            $table->integer('updated_by')->nullable();
             $table->timestamps();
+
+            $table->foreign('emp_mid')->references('id')->on('emps');
+            $table->foreign('created_by')->references('id')->on('users');
+
+            $table->index('entry_type');
+            $table->index('status');
+            $table->index('effective_from');
         });
     }
 

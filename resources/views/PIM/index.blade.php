@@ -11,6 +11,7 @@
             .form-switch .form-check-input:before {
                 background: white;
             }
+
             .select2 {
                 width: 100% !important;
                 padding: 0;
@@ -165,7 +166,45 @@
                     border-radius: 4px;
                 }
             </style>
+
         @endif
+
+        <style>
+            .action-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                border: 2px solid transparent;
+                background: transparent;
+                margin: 0 1px;
+                font-size: 12px;
+                transition: background 0.2s, border-color 0.2s;
+                text-decoration: none;
+            }
+
+            .action-btn-view {
+                border-color: #4e73df;
+                color: #4e73df;
+            }
+
+            .action-btn-edit {
+                border-color: #1cc88a;
+                color: #1cc88a;
+            }
+
+            .action-btn-delete {
+                border-color: #f6c23e;
+                color: #f6c23e;
+            }
+
+            .action-btn:hover {
+                background: #f8f9fc;
+                text-decoration: none;
+            }
+        </style>
     @endpush
     <div class="intro-y d-flex align-items-center mt-8">
         <h2 class="fs-lg fw-medium me-auto">Personal Information</h2>
@@ -486,10 +525,11 @@
                     style="background: #34328f; color: white;">
                     <h2 id="TabFormTitle" class="fw-medium fs-base me-auto">General</h2>
                     <div class="form-check form-switch w-full w-sm-auto ms-sm-auto mt-3 mt-sm-0 ps-0">
-                        <label class="form-check-label ms-0 ms-sm-2 w3-text-white" for="show-example-2">Employee Status</label>
+                        <label class="form-check-label ms-0 ms-sm-2 w3-text-white" for="show-example-2">Employee
+                            Status</label>
                         <input id="empl_status"
-                        @isset($emp)
-                        @if ($emp->status=='Active')
+                            @isset($emp)
+                        @if ($emp->status == 'Active')
 
                         checked
                         style="background:green;"
@@ -497,10 +537,10 @@
                         style="background:red;border:aliceblue;"
                         @endif
                         @endisset
-                        data-target="#input-sizing" class="show-code form-check-input me-0 ms-3" type="checkbox">
+                            data-target="#input-sizing" class="show-code form-check-input me-0 ms-3" type="checkbox">
 
                         <input type="hidden" name="emp_id_hidden" id="emp_id_hidden"
-                                        @isset($emp)
+                            @isset($emp)
                                     value="{{ $emp->id }}"
                                     @endisset>
                     </div>
@@ -1179,7 +1219,8 @@
                                                     @isset($emp)
                                                     value="{{ $emp->gross_salary }}"
                                                     @endisset
-                                                    autocomplete="off" {{  $salary_master->count() == 0 ? '' : 'readonly' }}>
+                                                    autocomplete="off"
+                                                    {{ $salary_master->count() == 0 ? '' : 'readonly' }}>
                                                 <label for="tt8">Enter Gross</label>
                                             </div>
 
@@ -1332,11 +1373,11 @@
                                                     <option value="">Choose...</option>
                                                     @foreach ($emps as $empd)
                                                         <option
-                                                        @foreach ($emp_service_multi as $item)
-                                                            {{ $item->emp_ids == $empd->id ? 'selected' : '' }}
-                                                        @endforeach
-
-                                                        value="{{ $empd->id }}">{{ $empd->full_name }} ({{ $empd->emp_code }})</option>
+                                                            @foreach ($emp_service_multi as $item)
+                                                            {{ $item->emp_ids == $empd->id ? 'selected' : '' }} @endforeach
+                                                            value="{{ $empd->id }}">{{ $empd->full_name }}
+                                                            ({{ $empd->emp_code }})
+                                                        </option>
                                                     @endforeach
                                                 </select>
                                                 <label for="office_location">Others Manager</label>
@@ -1693,180 +1734,32 @@
                     @endphp
                     {{-- Salary --}}
                     <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="Salary">
-
-
-                        {{-- <form action="" id="form_salary">
-                            <div class="form-label-group in-border">
-                                <input form="form_salary"  type="text" id="effective_from"
-                                class="form-control" placeholder="Effective From"
-                                name="effective_from" autocomplete="off">
-                                <label for="effective_from">Effective From</label>
-                            </div>
-
-
-                            <input type="hidden" name="id" id="form_salary_id" form="form_salary" @isset($emp) value="{{ $emp->id }}"  @endisset>
-                            <div class="card">
-                                <div class="card-body">
-                                    @isset($payRoll)
-                                        <h3 class="w3-text-red">Salary</h3> <br>
-                                        @if ($counter > 0)
-                                            @foreach ($payRoll->payrole_details as $item)
-                                                @if ($item->payroll_item->type == 1)
-                                                    <table class="table table-hover">
-                                                        <tbody>
-                                                            <td>{{ $item->payroll_item->item_name }}</td>
-                                                            <td>
-
-                                                                <i class="fa-solid fa-bangladeshi-taka-sign"></i>
-                                                                {{ $salary = ($emp->gross_salary * $item->percent ?? $item->flat) / 100 }}
-                                                            </td>
-                                                        </tbody>
-                                                    </table>
-                                                    @php
-                                                        $total_salary = $total_salary + $salary;
-                                                    @endphp
-                                                @endif
-                                            @endforeach
-                                            <table class="table table-hover">
-                                                <tbody>
-                                                    <td><b>Total</b></td>
-                                                    <td><i class="fa-solid fa-bangladeshi-taka-sign"></i>
-                                                        <b>{{ $total_salary }}</b></td>
-                                                        <input type="hidden" name="gross_salary" id="gross_salary" form="form_salary" value="{{ $total_salary }}">
-                                                </tbody>
-                                            </table>
-                                        @endif
-                                        <br>
-
-                                        <h3 class="w3-text-green">Deduction <button type="button" id="add_deduction"
-                                                class="btn btn-sm btn-outline-success">
-                                                Add More +
-                                            </button></h3> <br>
-                                        @if ($counter > 0)
-                                            @foreach ($payRoll->payrole_details as $item)
-                                                @if ($item->payroll_item->type == 3)
-                                                    <table class="table table-hover">
-                                                        <tbody>
-                                                            <td>{{ $item->payroll_item->item_name }}</td>
-                                                            <td>
-                                                                @if ($item->editable_item != 1)
-                                                                    <i class="fa-solid fa-bangladeshi-taka-sign"></i>
-                                                                    @if ($item->applied_on)
-                                                                        @php
-                                                                            $which_info = $item->payroll_item_rate($payRoll->id,$item->applied_on);
-
-                                                                            $per_info = $item->payroll_item_rate($payRoll->id,$item->payroll_item_id);
-
-                                                                            $grss = ($emp->gross_salary * $which_info->percent) / 100;
-                                                                        @endphp
-                                                                        {{ $deduction =  ($grss * $per_info->percent) / 100 }}
-                                                                    @else
-                                                                        {{ $deduction = ($emp->gross_salary * $item->percent ?? $item->flat) / 100 }}
-                                                                    @endif
-                                                                @else
-                                                                    <input type="text" class="form-control" id=""
-                                                                        name=""
-                                                                        value="{{ $item->percent ?? $item->flat }}">
-                                                                @endif
-                                                            </td>
-
-                                                        </tbody>
-                                                    </table>
-                                                    @php
-                                                        $total_deduction = $total_deduction + $deduction;
-                                                    @endphp
-                                                @endif
-                                            @endforeach
-
-                                            <table width="100%" id="dynamicTable">
-
-                                            </table>
-
-                                            <table class="table table-hover">
-                                                <tbody>
-                                                    <td><b>Total</b></td>
-                                                    <td><i class="fa-solid fa-bangladeshi-taka-sign"></i>
-                                                        <b>{{ $total_deduction }}</b></td>
-                                                </tbody>
-                                            </table>
-                                        @endif
-                                        <br>
-
-                                        <h3 class="w3-text-blue">Allowance <button type="button" id="add_allowance"
-                                                class="btn btn-sm btn-outline-info mb-2"> Add More + </button></h3>
-                                        @if ($counter > 0)
-                                            @foreach ($payRoll->payrole_details as $item)
-                                                @if ($item->payroll_item->type == 2)
-                                                    <table class="table table-hover">
-                                                        <tbody>
-                                                            <td>{{ $item->payroll_item->item_name }}</td>
-                                                            <td>
-                                                                @if ($item->editable_item != 1)
-                                                                    <i class="fa-solid fa-bangladeshi-taka-sign"></i>
-                                                                    {{ $allowance = ($emp->gross_salary * $item->payroll_item->itemDetail->percent) / 100 }}
-                                                                @else
-                                                                    <input type="text" class="form-control" id=""
-                                                                        name=""
-                                                                        value="{{ $item->percent ?? $item->flat }}">
-                                                                @endif
-
-                                                            </td>
-                                                        </tbody>
-                                                    </table>
-                                                @endif
-                                            @endforeach
-                                            <table width="100%" id="dynamicTable2">
-
-                                            </table>
-                                        @endif
-                                    @else
-                                        <p class="text-center w3-text-red">Payroll Policy Not Configured.</p>
-                                    @endisset
-                                </div>
-                                <div class="text-end mt-3">
-                                    @isset($payRoll)
-
-                                    <button type="button" onclick="salaryFormCheck()" id="salary_form"
-                                        class="btn-hover-sm color-5 hvr-grow m-3"><i class="w-5 h-5"></i>
-                                        Save</button>
-                                    @endisset
-
-                                </div>
-                            </div>
-                        </form> --}}
                         <div class="card">
                             <div class="card-header">
+                                <button onclick="SalaryRefresh()"
+                                    class="btn btn-sm btn-outline-success mr-2 ml-2 intro-y">Refresh</button>
                                 @isset($emp)
-                                <a href="{{ route('pim-salary-create', ['emp_id' => $emp->id ?? null]) }}"
-                                    class="btn btn-sm btn-outline-info float-end">Add New</a>
+                                    <button onclick="addSalary()" class="btn btn-sm btn-outline-info float-end intro-y"
+                                        data-bs-toggle="modal" data-bs-target="#new-salary-modal">Add New</button>
                                 @endisset
 
                             </div>
                             <div class="card-body">
-                                <table class="table table-responsive border table-bordered table-striped table-hover">
+                                <table id="salary-history-table"
+                                    class="table table-responsive border table-bordered table-striped table-hover">
                                     <thead>
                                         <tr>
-                                            <th>Gross Salary</th>
                                             <th>Entry Type</th>
+                                            <th>Salary</th>
+                                            <th>Changed</th>
+                                            <th>After</th>
+                                            <th>Status</th>
                                             <th>Effective From</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @foreach ($salary_master as $sm)
-                                            <tr>
-
-                                                <td>
-                                                    {{ $sm->gross_salary }}
-                                                </td>
-                                                <td>{{ $sm->entry_type }}</td>
-                                                <td>
-                                                    {{ date_format(new DateTime($sm->effective_from), 'd-M-Y') }}
-                                                </td>
-                                                <td><a href="{{ route('pim-salary-break-down', [$sm->id,$emp]) }}"
-                                                        class="btn btn-sm btn-outline-success">Details</a></td>
-                                            </tr>
-                                        @endforeach
+                                        <!-- JS will populate -->
                                     </tbody>
                                 </table>
                             </div>
@@ -1933,7 +1826,8 @@
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="office_phone" class="form-control"
-                                                        form="form_contact" placeholder="Enter Phone" name="office_phone"
+                                                        form="form_contact" placeholder="Enter Phone"
+                                                        name="office_phone"
                                                         @isset($emp_contact)
                                                             value="{{ $emp_contact->office_phone }}"
                                                         @endisset
@@ -4217,6 +4111,153 @@
     <!-- END: employment Modal -->
 
     {{-- ./end modal section --}}
+
+    <!-- BEGIN: salary Modal -->
+    <div id="new-salary-modal" class="modal fade w3-animate-zoom" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <!-- BEGIN: Modal Header -->
+                <div class="modal-header">
+                    <h2 id="salary-modal-title" class="fw-medium fs-base me-auto"><i class="fa fa-dollar-sign me-2"></i> Add New Salary</h2>
+                </div>
+                <!-- END: Modal Header -->
+                <form id="form_salary">
+                    <!-- BEGIN: Modal Body -->
+                    <input type="hidden" id="SalaryId" value="0" name="SalaryId">
+                    <div class="modal-body">
+                        <input type="hidden" name="emp_mid" id="form_salary_id"
+                            @isset($emp) value="{{ $emp->id }}" @endisset>
+                        <div class="row">
+                            <div class="col-md-6 col-sm-6 col-lg-4">
+                                <div class="form-group mt-3">
+                                    <div class="form-label-group in-border">
+                                        <input type="number" id="gross_salary" class="form-control"
+                                            name="gross_salary" placeholder="Enter Gross Salary" autocomplete="off">
+                                        <label for="gross_salary">Gross Salary</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-lg-4">
+                                <div class="form-group mt-3">
+                                    <div class="form-label-group in-border">
+                                        <select class="form-control" id="entry_type" name="entry_type" required>
+                                            <option value="" selected>=Select=</option>
+                                            @if ($salary_master->count() > 0)
+                                                <option value="Increment">Increment</option>
+                                                <option value="Special Review">Special Review</option>
+                                            @else
+                                                <option value="Initial">Initial</option>
+                                            @endif
+                                        </select>
+                                        <label for="entry_type">Entry Type</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-lg-4">
+                                <div class="form-group mt-3">
+                                    <div class="form-label-group in-border">
+                                        <input type="text" id="effective_from" class="form-control"
+                                            name="effective_from" placeholder="Effective From" autocomplete="off"
+                                            readonly>
+                                        <label for="effective_from">Effective From</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END: Modal Body -->
+                    <!-- BEGIN: Modal Footer -->
+                    <div class="modal-footer text-end">
+                        <button type="button" class="btn-hover-sm color-12 hvr-grow me-2"
+                            onclick="document.getElementById('form_salary').reset();"><i class="fa fa-eraser"></i>
+                            Clear</button>
+                        <button type="button" class="btn-hover-sm color-5 hvr-grow me-2"
+                            onclick="salaryFormCheck()"><i class="fa fa-save"></i> Save</button>
+                        <button type="button" onclick="document.getElementById('form_salary').reset();" class="btn-hover-sm color-11 hvr-grow" id="close-salary-modal"
+                            data-bs-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                    </div>
+                    <!-- END: Modal Footer -->
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- END: salary Modal -->
+
+    <!-- BEGIN: Salary Breakdown Modal -->
+    <div id="salary-breakdown-modal" class="modal fade w3-animate-zoom" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="w-100">
+                        <h2 class="fw-bold mb-1" id="breakdown-emp-name">EMPLOYEE NAME</h2>
+                        <h3 class="fw-bold mb-1" id="breakdown-total-salary">TOTAL SALARY</h3>
+                        <h5 class="mb-0" id="breakdown-distribution">DISTRIBUTED FROM ...</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card border-primary">
+                                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold">Salary</span>
+                                </div>
+                                <div class="card-body p-2">
+                                    <div class="row">
+                                        <div class="col-md-6">
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card border-primary">
+                                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold">Salary</span>
+                                </div>
+                                <div class="card-body p-2">
+                                    <table class="table table-bordered mb-0" id="breakdown-salary-table">
+                                        <thead>
+                                            <tr><th>#</th><th>Type</th><th></th><th></th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- JS will populate -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-success">
+                                <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold">Allowances</span>
+                                    <button class="btn btn-outline-light btn-sm" id="add-allowance-btn">Add</button>
+                                </div>
+                                <div class="card-body p-2" id="breakdown-allowances">
+                                    <!-- JS will populate -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-danger">
+                                <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold">Deductions</span>
+                                    <button class="btn btn-outline-light btn-sm" id="add-deduction-btn">Add</button>
+                                </div>
+                                <div class="card-body p-2" id="breakdown-deductions">
+                                    <!-- JS will populate -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END: Salary Breakdown Modal -->
 @endsection
 
 @section('script')
@@ -4227,6 +4268,19 @@
         if (data_id_form) {
             $('#company_type').trigger('change');
         }
+
+        function number_format(nStr) {
+            nStr += '';
+            x = nStr.split('.');
+            x1 = x[0];
+            x2 = x.length > 1 ? '.' + x[1] : '';
+            var rgx = /(\d+)(\d{3})/;
+            while (rgx.test(x1)) {
+                x1 = x1.replace(rgx, '$1' + ',' + '$2');
+            }
+            return x1;
+        }
+
 
         $('#passport_expiry').daterangepicker({
             singleDatePicker: true,
@@ -4767,17 +4821,6 @@
             }
         }
 
-        function salaryFormCheck() {
-
-            var btn = document.getElementById('salary_form');
-            const x = ['gross_salary'];
-
-            if (EmptyValueFocus(x)) {
-                // btn.disabled = true;
-                salarySave();
-            }
-        }
-
         function healthFormCheck() {
 
             var btn = document.getElementById('health_forms');
@@ -4789,7 +4832,6 @@
                 healthSave();
             }
         }
-
 
         function healthSave() {
             var allInputs = $("#form_health").serialize();
@@ -4900,52 +4942,52 @@
 
         }
 
-        function salarySave() {
-            var allInputs = $("#form_salary").serialize();
-            // alert(allInputs);
-            // if (salaryValue == allInputs) {
-            //     message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
-            // } else {
-            $.ajax({
-                beforeSend: function() {
-                    $('#llogo').show();
-                },
-                error: function(res) {
-                    $('#llogo').hide();
-                    const ErrowArray = res.responseJSON['message'];
-                    const EE = res.responseJSON['exception'];
-                    const msgs = ErrowArray.split(':');
-                    if (EE == 'ErrorException') {
+        // function salarySave() {
+        //     var allInputs = $("#form_salary").serialize();
+        //     // alert(allInputs);
+        //     // if (salaryValue == allInputs) {
+        //     //     message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
+        //     // } else {
+        //     $.ajax({
+        //         beforeSend: function() {
+        //             $('#llogo').show();
+        //         },
+        //         error: function(res) {
+        //             $('#llogo').hide();
+        //             const ErrowArray = res.responseJSON['message'];
+        //             const EE = res.responseJSON['exception'];
+        //             const msgs = ErrowArray.split(':');
+        //             if (EE == 'ErrorException') {
 
-                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
-                    } else {
-                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
-                    }
-                },
-                complete: function() {
-                    $('#llogo').hide();
-                },
-                type: 'POST',
-                url: "{{ route('pim-salary-store') }}",
+        //                 message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+        //             } else {
+        //                 message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+        //             }
+        //         },
+        //         complete: function() {
+        //             $('#llogo').hide();
+        //         },
+        //         type: 'POST',
+        //         url: "{{ route('pim-salary-store') }}",
 
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                data: allInputs,
-                success: function(res) {
-                    if (res.types == 'e') {
-                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+        //         headers: {
+        //             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        //         },
+        //         data: allInputs,
+        //         success: function(res) {
+        //             if (res.types == 'e') {
+        //                 message(res.messege, '#FF0000', 'white', 'error', 'error');
 
-                    } else {
+        //             } else {
 
-                        window.location.href = "/pimindexNew/" + res.emp_table_id;
+        //                 window.location.href = "/pimindexNew/" + res.emp_table_id;
 
-                        message(res.messege, '#29912b', 'white', 'error', 'Success');
-                    }
-                }
-            });
-            // }
-        }
+        //                 message(res.messege, '#29912b', 'white', 'error', 'Success');
+        //             }
+        //         }
+        //     });
+        //     // }
+        // }
 
         function referenceSave() {
             var allInputs = $("#form_reference").serialize();
@@ -5318,63 +5360,11 @@
         }
 
 
-        // deducation dynamic table
+        $("#empl_status").change(function() {
+            var id = $("#emp_id_hidden").val();
 
-        var i = 0;
-
-        $("#add_deduction").click(function() {
-
-            ++i;
-
-
-            $("#dynamicTable").append(
-                '<tr> <td> <select class="form-select form-select-sm deduction_ad' +
-                i + '" id="deduction_ad' + i + '" name="addmore[' + i +
-                '][deduction_ad]"> <option  value="">Choose...</option> @foreach ($deductions_item as $itemdata) <option value="{{ $itemdata->id }}">{{ ucfirst($itemdata->item_name) }} </option> @endforeach </select>  </td><td> <input form="form_service" type="text"  class="form-control" placeholder="" name="addmore[' +
-                i +
-                '][input]" id="payroll_item_value' + i +
-                '"  value="" autocomplete="off"> </td> <td><button class="btn btn-sm btn-outline-danger remove-tr"> <i class="fa fa-trash"></i> </button></td> </tr>'
-            );
-            $("#deduction_ad" + i).select2({
-                theme: "bootstrap"
-            });
-        });
-
-
-        $("#add_allowance").click(function() {
-
-            ++i;
-
-
-            $("#dynamicTable2").append(
-                '<tr> <td> <select class="form-select form-select-sm allowance_ad' +
-                i + '" id="allowance_ad' + i + '" name="addmore[' + i +
-                '][allowance_ad]"> <option  value="">Choose...</option> @foreach ($allowances_item as $itemdata) <option value="{{ $itemdata->id }}">{{ ucfirst($itemdata->item_name) }} </option> @endforeach </select>  </td> <td><input form="form_service" type="text"  class="form-control" placeholder="" name="addmore[' +
-                i +
-                '][input]" id="payroll_item_value' + i +
-                '"  value="" autocomplete="off"></td> <td><button class="btn btn-sm btn-outline-danger remove-tr-allowance"> <i class="fa fa-trash"></i> </button></td> </tr>'
-            );
-            $("#allowance_ad" + i).select2({
-                theme: "bootstrap"
-            });
-        });
-
-        $('.select2').select2();
-
-
-        $(document).on('click', '.remove-tr', function() {
-            $(this).parents('tr').remove();
-        });
-        $(document).on('click', '.remove-tr-allowance', function() {
-            $(this).parents('tr').remove();
-        });
-
-
-        $("#empl_status").change(function(){
-            var id= $("#emp_id_hidden").val();
-
-            if($(this).prop("checked") == true){
-                $(this).css('background','green');
+            if ($(this).prop("checked") == true) {
+                $(this).css('background', 'green');
 
                 $.ajax({
                     beforeSend: function() {
@@ -5403,7 +5393,10 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                     },
-                    data:  {rowId: id,Status_value:'Active'},
+                    data: {
+                        rowId: id,
+                        Status_value: 'Active'
+                    },
 
                     success: function(res) {
                         if (res.types == 'e') {
@@ -5418,9 +5411,9 @@
                     }
                 });
 
-            }else{
-                $(this).css('background','red');
-                $(this).css('border','aliceblue');
+            } else {
+                $(this).css('background', 'red');
+                $(this).css('border', 'aliceblue');
 
                 $.ajax({
                     beforeSend: function() {
@@ -5452,7 +5445,10 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                     },
-                    data:  {rowId: id,Status_value:'Inactive'},
+                    data: {
+                        rowId: id,
+                        Status_value: 'Inactive'
+                    },
 
 
                     success: function(res) {
@@ -5469,5 +5465,158 @@
                 });
             }
         });
+
+        function addSalary() {
+            $('#new-salary-modal').modal('show');
+        }
+
+        function loadSalaryHistory() {
+            var empId = $('#emp_id_hidden').val();
+            var empName = "'" + "{{ $emp->full_name }}" + "'";
+            if (!empId) return;
+            $.ajax({
+                url: "{{ route('pim-salary-history') }}",
+                type: 'GET',
+                data: {
+                    emp: empId
+                },
+                success: function(data) {
+                    var tbody = '';
+                    if (data.length === 0) {
+                        $('#salary-history-table tbody').html('<tr><td colspan="7" class="text-center text-danger">No Salary Configured</td></tr>');
+                        return;
+                    }
+                    data.forEach(function(sm) {
+                        var statusBadge = sm.status == 1 ?
+                            '<span class="badge bg-success">Active</span>' :
+                            '<span class="badge bg-danger">Inactive</span>';
+                        var effectiveFrom = sm.effective_from ? moment(sm.effective_from).format('DD-MMM-YYYY') : '';
+                        tbody += '<tr style="display:none">' +
+                            '<td>' + (sm.entry_type || '') + '</td>' +
+                            '<td>' + (number_format(sm.gross_salary) || '') + '</td>' +
+                            '<td>' + (number_format(sm.changed_salary) || '') + '</td>' +
+                            '<td>' + (sm.diff_months || '') + '</td>' +
+                            '<td>' + statusBadge + '</td>' +
+                            '<td>' + effectiveFrom + '</td>' +
+                            '<td>' +
+                            '<a href="#" class="action-btn action-btn-view" onclick="prepareSalary(' + sm.id + ','+empId+','+empName+','+sm.gross_salary+')" title="View"><i class="fa-solid fa-eye"></i></a>' +
+                            (sm.status == 1 ?
+                                '<a href="#" class="action-btn action-btn-edit" title="Edit" onclick="editSalary(' + sm.id + ',' + sm.gross_salary + ',\'' + sm.entry_type + '\',\'' + sm.effective_from + '\')"><i class="fa fa-pencil"></i></a>' +
+                                '<a href="#" class="action-btn action-btn-delete" title="Delete"><i class="fa-regular fa-trash-can"></i></a>'
+                                :
+                                ''
+                            ) +
+                            '</td>' +
+                            '</tr>';
+                    });
+                    $('#salary-history-table tbody').html(tbody);
+                    // Animate each row in sequence for a smooth effect
+                    var rows = $('#salary-history-table tbody tr');
+                    var i = 0;
+                    function fadeInNextRow() {
+                        if (i < rows.length) {
+                            $(rows[i]).fadeIn(180, fadeInNextRow);
+                            i++;
+                        }
+                    }
+                    fadeInNextRow();
+                },
+                error: function() {
+                    $('#salary-history-table tbody').html('<tr><td colspan="7" class="text-center text-danger">Failed to load data</td></tr>');
+                }
+            });
+        }
+
+        function salaryFormCheck() {
+            var emp_id = $('#emp_id_hidden').val();
+            var gross_salary = $('#gross_salary').val();
+            var entry_type = $('#entry_type').val();
+            var effective_from = $('#effective_from').val();
+            var SalaryId = $('#SalaryId').val();
+            //change effective_from to date format
+            effective_from = moment(effective_from).format("YYYY-MM-DD");
+
+            if (!gross_salary || !entry_type || !effective_from) {
+                message('All fields are required!', '#FF0000', 'white', 'error', 'Error');
+                return;
+            }
+            $.ajax({
+                url: "{{ route('pim-salary-master-store') }}",
+                type: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                },
+                data: {
+                    emp_id: emp_id,
+                    gross_salary: gross_salary,
+                    entry_type: entry_type,
+                    effective_from: effective_from,
+                    SalaryId: SalaryId
+                },
+                beforeSend: function() {
+                    // Optionally show a loader
+                },
+                success: function(res) {
+                    if (res.types === 's') {
+                        $('#new-salary-modal').modal('hide');
+                        $('#form_salary')[0].reset();
+                        message(res.messege, '#29912b', 'white', 'success', 'Success');
+                        loadSalaryHistory();
+                    } else {
+                        message(res.messege || 'Error occurred', '#FF0000', 'white', 'error', 'Error');
+                    }
+                },
+                error: function(xhr) {
+                    let msg = 'Error occurred';
+                    if (xhr.responseJSON && xhr.responseJSON.messege) msg = xhr.responseJSON.messege;
+                    message(msg, '#FF0000', 'white', 'error', 'Error');
+                }
+            });
+        }
+
+        $(document).ready(function() {
+            loadSalaryHistory();
+
+            // Smooth modal animation for salary modal
+            $('#new-salary-modal').on('show.bs.modal', function (e) {
+                var modal = $(this).find('.modal-dialog');
+                modal.css({opacity: 0, transform: 'translateY(-40px)'});
+                setTimeout(function() {
+                    modal.css({transition: 'all 0.3s', opacity: 1, transform: 'translateY(0)'});
+                }, 10);
+            });
+            $('#new-salary-modal').on('hide.bs.modal', function (e) {
+                var modal = $(this).find('.modal-dialog');
+                modal.css({transition: 'all 0.2s', opacity: 0, transform: 'translateY(-40px)'});
+            });
+        });
+
+        function SalaryRefresh() {
+            loadSalaryHistory();
+        }
+
+        function editSalary(id, gross_salary, entry_type, effective_from) {
+            $('#SalaryId').val(id);
+            $('#gross_salary').val(gross_salary);
+            $('#entry_type').val(entry_type);
+            $('#effective_from').val(date_format(effective_from));
+            $('#salary-modal-title').text('Edit Salary');
+            $('#new-salary-modal').modal('show');
+        }
+
+        function prepareSalary(id, empId, empName, gross_salary) {
+            // Set modal header
+            $('#breakdown-emp-name').text(empName);
+            $('#breakdown-total-salary').text('TOTAL SALARY ' + number_format(gross_salary) + ' BDT');
+            $('#breakdown-distribution').text('DISTRUBATED FROM BLPL, ORX, SAUDIA');
+            // Example: populate salary table (replace with AJAX if needed)
+
+            // $('#breakdown-salary-table tbody').html(tbody);
+            // Clear Allowances and Deductions for now
+            $('#breakdown-allowances').html('');
+            $('#breakdown-deductions').html('');
+            // Show modal
+            $('#salary-breakdown-modal').modal('show');
+        }
     </script>
 @endsection

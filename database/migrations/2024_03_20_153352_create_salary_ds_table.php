@@ -16,16 +16,32 @@ return new class extends Migration
         Schema::create('salary_ds', function (Blueprint $table) {
             $table->increments('id')->unsigned();
             $table->integer('salary_mid')->unsigned();
-            $table->integer('emp_mid');
-            $table->string('category'); //salary, deduction, allowance
-            $table->string('item'); // item of salary, deduction or allowance
+            $table->integer('emp_mid')->unsigned();
+            $table->enum('company_type', ['BU', 'SBU', 'BO']);
+            $table->integer('company_id');
+            $table->enum('payment_type', ['Cash', 'Bank', 'Cheque']);
+            $table->string('bank_name')->nullable();
+            $table->string('account_no')->nullable();
+            $table->integer('item_type')->comment('1: salary, 2: deduction, 3: allowance'); // 1: salary, 2: deduction, 3: allowance
+            $table->string('item_name')->comment('name of salary, deduction or allowance');
             $table->date('effective_from');
-            $table->string('status')->default('1');
+            $table->integer('status')->default('1');
             $table->decimal('amount', 10, 2);
-            $table->string('created_by');
-            $table->string('updated_by')->nullable();
+            $table->integer('created_by')->unsigned();
+            $table->integer('updated_by')->nullable();
             $table->timestamps();
+
             $table->foreign('salary_mid')->references('id')->on('salary_ms')->onDelete('cascade');
+            $table->foreign('emp_mid')->references('id')->on('emps');
+            $table->foreign('created_by')->references('id')->on('users');
+
+            // Indexes
+            $table->index('emp_mid');  // For employee lookups
+            $table->index(['company_type', 'company_id']);  // Composite index for company filtering
+            $table->index('item_type');  // For filtering by salary/deduction/allowance type
+            $table->index('effective_from');  // For date-based queries
+            $table->index('status');  // For active/inactive filtering
+            $table->index('payment_type');  // For payment method filtering
         });
     }
 

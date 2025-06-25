@@ -277,6 +277,7 @@
             }
         </style>
         @stack('css')
+        <link rel="stylesheet" href="{{ asset('resources/css/app.css') }}">
     </head>
     <!-- END: Head -->
 
