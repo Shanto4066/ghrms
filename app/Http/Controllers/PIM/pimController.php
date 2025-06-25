@@ -49,9 +49,12 @@ class pimController extends Controller
 
         $user_info = User::where('emp_id', $request->emp)->first();
 
-        $BUs = company_bu_levels::select('id', 'bu_name', 'bu_code')->get();
-        $SBUs = company_sbu_levels::select('id', 'bu_id', 'sbu_name', 'sbu_code')->get();
-        $BOs = company_brand_levels::select('id', 'sbu_id', 'brand_name', 'brand_code')->get();
+        $BUs = DB::table('company_bu_levels')->select('id', 'bu_name')->get();
+
+        $SBUs = DB::table('company_sbu_levels')->select('id', 'bu_id', 'sbu_name')->get();
+        $BOs = DB::table('company_brand_levels')->select('id', 'sbu_id', 'brand_name')->get();
+
+        // dd($BUs, $SBUs, $BOs);
 
         // vertion 1.0
         if ($emp) {
@@ -88,7 +91,7 @@ class pimController extends Controller
 
 
 
-        return view('PIM.index', compact('emp_service_multi', 'salary_master', 'emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health', 'payRoll', 'counter', 'deductions_item', 'allowances_item', 'empSalaryIncrements'));
+        return view('PIM.index', compact('emp_service_multi', 'salary_master', 'emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health', 'payRoll', 'counter', 'deductions_item', 'allowances_item', 'empSalaryIncrements', 'BUs', 'SBUs', 'BOs'));
     }
 
     public function SalaryHistory(Request $request)

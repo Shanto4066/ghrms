@@ -166,7 +166,6 @@
                     border-radius: 4px;
                 }
             </style>
-
         @endif
 
         <style>
@@ -4113,12 +4112,14 @@
     {{-- ./end modal section --}}
 
     <!-- BEGIN: salary Modal -->
-    <div id="new-salary-modal" class="modal fade w3-animate-zoom" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div id="new-salary-modal" class="modal fade w3-animate-zoom" tabindex="-1" aria-hidden="true"
+        data-bs-backdrop="static" data-bs-keyboard="false">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <!-- BEGIN: Modal Header -->
                 <div class="modal-header">
-                    <h2 id="salary-modal-title" class="fw-medium fs-base me-auto"><i class="fa fa-dollar-sign me-2"></i> Add New Salary</h2>
+                    <h2 id="salary-modal-title" class="fw-medium fs-base me-auto"><i
+                            class="fa fa-dollar-sign me-2"></i> Add New Salary</h2>
                 </div>
                 <!-- END: Modal Header -->
                 <form id="form_salary">
@@ -4173,8 +4174,9 @@
                             Clear</button>
                         <button type="button" class="btn-hover-sm color-5 hvr-grow me-2"
                             onclick="salaryFormCheck()"><i class="fa fa-save"></i> Save</button>
-                        <button type="button" onclick="document.getElementById('form_salary').reset();" class="btn-hover-sm color-11 hvr-grow" id="close-salary-modal"
-                            data-bs-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                        <button type="button" onclick="document.getElementById('form_salary').reset();"
+                            class="btn-hover-sm color-11 hvr-grow" id="close-salary-modal" data-bs-dismiss="modal"><i
+                                class="fa fa-times"></i> Close</button>
                     </div>
                     <!-- END: Modal Footer -->
                 </form>
@@ -4199,29 +4201,78 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="card border-primary">
-                                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                                <div
+                                    class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
                                     <span class="fw-bold">Salary</span>
                                 </div>
                                 <div class="card-body p-2">
-                                    <div class="row">
-                                        <div class="col-md-6">
 
-                                        </div>
-                                    </div>
+                                    <table class="table table-bordered mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th class="m-0 p-0" width="10%">Company Type</th>
+                                                <th class="m-0 p-0" width="30%">Company</th>
+                                                <th class="m-0 p-0" width="15%">Payment Type</th>
+                                                <th class="m-0 p-0" width="15%">Bank Name</th>
+                                                <th class="m-0 p-0" width="20%">Account No</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="m-0 p-0">
+                                                    <select class="form-control" id="SalaryCompanyType">
+                                                        <option value="">Company Type</option>
+                                                        <!-- JS will populate -->
+                                                    </select>
+                                                </td>
+                                                <td class="m-0 p-0">
+                                                    <select class="form-control" id="SalarycomId">
+                                                        <option value="">Select Company</option>
+                                                        <!-- JS will populate -->
+                                                    </select>
+                                                </td>
+                                                <td class="m-0 p-0">
+                                                    <select class="form-control" id="SalaryPaymentType">
+                                                        <option value="">=Select=</option>
+                                                        <option value="Cheque">Cheque</option>
+                                                        <option value="Cash">Cash</option>
+                                                        <option value="Bank">Bank</option>
+                                                    </select>
+                                                </td>
+                                                <td class="m-0 p-0">
+                                                    <select class="form-control" id="SalaryBankName">
+                                                        <option value="">=Select=</option>
+                                                        <option value="BANK ASIA">BANK ASIA</option>
+                                                        <option value="SCB">SCB</option>
+                                                        <option value="HSBC">HSBC</option>
+                                                    </select>
+                                                </td>
+                                                <td class="m-0 p-0">
+                                                    <input type="text" class="form-control" id="SalaryAccountNo" placeholder="Enter Account No">
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row mt-5">
                         <div class="col-md-4">
                             <div class="card border-primary">
-                                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                                <div
+                                    class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
                                     <span class="fw-bold">Salary</span>
                                 </div>
                                 <div class="card-body p-2">
                                     <table class="table table-bordered mb-0" id="breakdown-salary-table">
                                         <thead>
-                                            <tr><th>#</th><th>Type</th><th></th><th></th></tr>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Type</th>
+                                                <th></th>
+                                                <th></th>
+                                            </tr>
                                         </thead>
                                         <tbody>
                                             <!-- JS will populate -->
@@ -4232,7 +4283,8 @@
                         </div>
                         <div class="col-md-4">
                             <div class="card border-success">
-                                <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                                <div
+                                    class="card-header bg-success text-white d-flex justify-content-between align-items-center">
                                     <span class="fw-bold">Allowances</span>
                                     <button class="btn btn-outline-light btn-sm" id="add-allowance-btn">Add</button>
                                 </div>
@@ -4243,7 +4295,8 @@
                         </div>
                         <div class="col-md-4">
                             <div class="card border-danger">
-                                <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+                                <div
+                                    class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
                                     <span class="fw-bold">Deductions</span>
                                     <button class="btn btn-outline-light btn-sm" id="add-deduction-btn">Add</button>
                                 </div>
@@ -4414,7 +4467,6 @@
         $('input[name="passport_expiry"]').on('apply.daterangepicker', function(ev, picker) {
             $(this).val(picker.startDate.format('DD-MMM-Y'));
         });
-
 
         $('input[name="start_date"]').on('apply.daterangepicker', function(ev, picker) {
 
@@ -4593,8 +4645,7 @@
             }, 1000);
         }
 
-
-        // name concatenation function
+       // name concatenation function
         function username() {
             var f = document.getElementById('f_name').value;
             var m = document.getElementById('m_name').value;
@@ -4602,7 +4653,6 @@
             var fullname = f + ' ' + m + ' ' + l;
             document.getElementById('full_name').value = fullname;
         }
-
 
         function getCompany(flag, type) {
 
@@ -4707,7 +4757,6 @@
                 });
             }
         }
-
 
         function getMaxEmp(flag, event) {
             // alert(flag);
@@ -5359,7 +5408,6 @@
             }
         }
 
-
         $("#empl_status").change(function() {
             var id = $("#emp_id_hidden").val();
 
@@ -5483,14 +5531,17 @@
                 success: function(data) {
                     var tbody = '';
                     if (data.length === 0) {
-                        $('#salary-history-table tbody').html('<tr><td colspan="7" class="text-center text-danger">No Salary Configured</td></tr>');
+                        $('#salary-history-table tbody').html(
+                            '<tr><td colspan="7" class="text-center text-danger">No Salary Configured</td></tr>'
+                            );
                         return;
                     }
                     data.forEach(function(sm) {
                         var statusBadge = sm.status == 1 ?
                             '<span class="badge bg-success">Active</span>' :
                             '<span class="badge bg-danger">Inactive</span>';
-                        var effectiveFrom = sm.effective_from ? moment(sm.effective_from).format('DD-MMM-YYYY') : '';
+                        var effectiveFrom = sm.effective_from ? moment(sm.effective_from).format(
+                            'DD-MMM-YYYY') : '';
                         tbody += '<tr style="display:none">' +
                             '<td>' + (sm.entry_type || '') + '</td>' +
                             '<td>' + (number_format(sm.gross_salary) || '') + '</td>' +
@@ -5499,11 +5550,14 @@
                             '<td>' + statusBadge + '</td>' +
                             '<td>' + effectiveFrom + '</td>' +
                             '<td>' +
-                            '<a href="#" class="action-btn action-btn-view" onclick="prepareSalary(' + sm.id + ','+empId+','+empName+','+sm.gross_salary+')" title="View"><i class="fa-solid fa-eye"></i></a>' +
+                            '<a href="#" class="action-btn action-btn-view" onclick="prepareSalary(' +
+                            sm.id + ',' + empId + ',' + empName + ',' + sm.gross_salary +
+                            ')" title="View"><i class="fa-solid fa-eye"></i></a>' +
                             (sm.status == 1 ?
-                                '<a href="#" class="action-btn action-btn-edit" title="Edit" onclick="editSalary(' + sm.id + ',' + sm.gross_salary + ',\'' + sm.entry_type + '\',\'' + sm.effective_from + '\')"><i class="fa fa-pencil"></i></a>' +
-                                '<a href="#" class="action-btn action-btn-delete" title="Delete"><i class="fa-regular fa-trash-can"></i></a>'
-                                :
+                                '<a href="#" class="action-btn action-btn-edit" title="Edit" onclick="editSalary(' +
+                                sm.id + ',' + sm.gross_salary + ',\'' + sm.entry_type + '\',\'' + sm
+                                .effective_from + '\')"><i class="fa fa-pencil"></i></a>' +
+                                '<a href="#" class="action-btn action-btn-delete" title="Delete"><i class="fa-regular fa-trash-can"></i></a>' :
                                 ''
                             ) +
                             '</td>' +
@@ -5513,6 +5567,7 @@
                     // Animate each row in sequence for a smooth effect
                     var rows = $('#salary-history-table tbody tr');
                     var i = 0;
+
                     function fadeInNextRow() {
                         if (i < rows.length) {
                             $(rows[i]).fadeIn(180, fadeInNextRow);
@@ -5522,7 +5577,8 @@
                     fadeInNextRow();
                 },
                 error: function() {
-                    $('#salary-history-table tbody').html('<tr><td colspan="7" class="text-center text-danger">Failed to load data</td></tr>');
+                    $('#salary-history-table tbody').html(
+                        '<tr><td colspan="7" class="text-center text-danger">Failed to load data</td></tr>');
                 }
             });
         }
@@ -5577,17 +5633,57 @@
         $(document).ready(function() {
             loadSalaryHistory();
 
-            // Smooth modal animation for salary modal
-            $('#new-salary-modal').on('show.bs.modal', function (e) {
-                var modal = $(this).find('.modal-dialog');
-                modal.css({opacity: 0, transform: 'translateY(-40px)'});
-                setTimeout(function() {
-                    modal.css({transition: 'all 0.3s', opacity: 1, transform: 'translateY(0)'});
-                }, 10);
-            });
-            $('#new-salary-modal').on('hide.bs.modal', function (e) {
-                var modal = $(this).find('.modal-dialog');
-                modal.css({transition: 'all 0.2s', opacity: 0, transform: 'translateY(-40px)'});
+            // Initialize Select2 for BU dropdown
+            const BUs = @json($BUs);
+            const SBUs = @json($SBUs);
+            const BOs = @json($BOs);
+
+            // SalaryCompanyType
+            // SalarycomId
+            const CompanyType = [{ id: 'BU',text: 'BU'}, {id: 'SBU',text: 'SBU' }, {  id: 'BO', text: 'BO' }];
+
+            $('#SalaryCompanyType').select2({
+                width: '100%',
+                placeholder: 'Select Company Type',
+                data: CompanyType
+            }).on('change', function() {
+                var companyType = $(this).val();
+                $('#SalarycomId').html('');
+                if (companyType == 'BU') {
+                    $('#SalarycomId').select2({
+                        width: '100%',
+                        dropdownParent: $('#salary-breakdown-modal'),
+                        placeholder: 'Select Company',
+                        data: BUs.map(function(item) {
+                            return {
+                                id: item.id,
+                                text: item.bu_name
+                            };
+                        })
+                    });
+                } else if (companyType == 'SBU') {
+                    $('#SalarycomId').select2({
+                        width: '100%',
+                        placeholder: 'Select Company',
+                        data: SBUs.map(function(item) {
+                            return {
+                                id: item.id,
+                                text: item.sbu_name
+                            };
+                        })
+                    });
+                } else if (companyType == 'BO') {
+                    $('#SalarycomId').select2({
+                        width: '100%',
+                        placeholder: 'Select Company',
+                        data: BOs.map(function(item) {
+                            return {
+                                id: item.id,
+                                text: item.brand_name
+                            };
+                        })
+                    });
+                }
             });
         });
 
@@ -5618,5 +5714,6 @@
             // Show modal
             $('#salary-breakdown-modal').modal('show');
         }
+
     </script>
 @endsection
