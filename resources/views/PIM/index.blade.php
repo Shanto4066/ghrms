@@ -4187,7 +4187,7 @@
 
     <!-- BEGIN: Salary Breakdown Modal -->
     <div id="salary-breakdown-modal" class="modal fade w3-animate-zoom" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-xl">
+        <div class="modal-dialog modal-fullscreen-lg-down" style="max-width: 95%; width: 95%;">
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="w-100">
@@ -4204,25 +4204,28 @@
                                 <div
                                     class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
                                     <span class="fw-bold">Salary</span>
+                                    <button class="btn btn-outline-light btn-sm" id="add_company_item">Add</button>
                                 </div>
                                 <div class="card-body p-2">
 
                                     <table class="table table-bordered mb-0">
                                         <thead>
                                             <tr>
-                                                <th class="m-0 p-0" width="10%">Company Type</th>
-                                                <th class="m-0 p-0" width="30%">Company</th>
-                                                <th class="m-0 p-0" width="15%">Payment Type</th>
-                                                <th class="m-0 p-0" width="15%">Bank Name</th>
-                                                <th class="m-0 p-0" width="20%">Account No</th>
+                                                <th class="m-0 p-0" width="7%">Company Type</th>
+                                                <th class="m-0 p-0" width="25%">Company</th>
+                                                <th class="m-0 p-0" width="10%">Payment Type</th>
+                                                <th class="m-0 p-0" width="10%">Bank Name</th>
+                                                <th class="m-0 p-0" width="18%">Account No</th>
+                                                <th class="m-0 p-0" width="10%">Amount</th>
+                                                <th class="m-0 p-0 text-center" width="10%">Action</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <tr>
                                                 <td class="m-0 p-0">
                                                     <select class="form-control" id="SalaryCompanyType">
-                                                        <option value="">Company Type</option>
-                                                        <!-- JS will populate -->
+                                                        <option value="">=Select=</option>
+                                                        <!-- JS will populate Line 5653 -->
                                                     </select>
                                                 </td>
                                                 <td class="m-0 p-0">
@@ -4250,6 +4253,14 @@
                                                 <td class="m-0 p-0">
                                                     <input type="text" class="form-control" id="SalaryAccountNo" placeholder="Enter Account No">
                                                 </td>
+                                                <td class="m-0 p-0">
+                                                    <input type="text" class="form-control" id="SalaryAmount" placeholder="Enter Amount">
+                                                </td>
+                                                <td class="m-0 p-0 text-center">
+                                                    <a href="#" class="action-btn action-btn-view" title="View"><i class="fa-solid fa-eye"></i></a>
+                                                    <a href="#" class="action-btn action-btn-edit" title="Edit"><i class="fa fa-pencil"></i></a>
+                                                    <a href="#" class="action-btn action-btn-delete" title="Delete"><i class="fa-regular fa-trash-can"></i></a>
+                                                </td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -4265,17 +4276,20 @@
                                     <span class="fw-bold">Salary</span>
                                 </div>
                                 <div class="card-body p-2">
-                                    <table class="table table-bordered mb-0" id="breakdown-salary-table">
+                                    <table class="table table-bordered mb-0" id="salary-distribution-table">
                                         <thead>
                                             <tr>
-                                                <th>#</th>
-                                                <th>Type</th>
-                                                <th></th>
-                                                <th></th>
+                                                <th class="m-0 p-0" width="7%">Company Type</th>
+                                                <th class="m-0 p-0" width="25%">Company</th>
+                                                <th class="m-0 p-0" width="10%">Payment Type</th>
+                                                <th class="m-0 p-0" width="10%">Bank Name</th>
+                                                <th class="m-0 p-0" width="18%">Account No</th>
+                                                <th class="m-0 p-0" width="10%">Amount</th>
+                                                <th class="m-0 p-0 text-center" width="10%">Action</th>
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <!-- JS will populate -->
+                                            <!-- Dynamic rows will be added here -->
                                         </tbody>
                                     </table>
                                 </div>
@@ -5639,21 +5653,27 @@
             const BOs = @json($BOs);
 
             // SalaryCompanyType
-            // SalarycomId
+            // SalarycomId line 4227
             const CompanyType = [{ id: 'BU',text: 'BU'}, {id: 'SBU',text: 'SBU' }, {  id: 'BO', text: 'BO' }];
 
             $('#SalaryCompanyType').select2({
                 width: '100%',
-                placeholder: 'Select Company Type',
+                placeholder: '=Select=',
                 data: CompanyType
             }).on('change', function() {
                 var companyType = $(this).val();
-                $('#SalarycomId').html('');
+
+                // Safely destroy existing select2 instance if it exists
+                if ($('#SalarycomId').hasClass('select2-hidden-accessible')) {
+                    $('#SalarycomId').select2('destroy');
+                }
+                $('#SalarycomId').html('<option value="">=Select Company=</option>');
+
                 if (companyType == 'BU') {
                     $('#SalarycomId').select2({
                         width: '100%',
                         dropdownParent: $('#salary-breakdown-modal'),
-                        placeholder: 'Select Company',
+                        placeholder: '=Select Company=',
                         data: BUs.map(function(item) {
                             return {
                                 id: item.id,
@@ -5664,7 +5684,8 @@
                 } else if (companyType == 'SBU') {
                     $('#SalarycomId').select2({
                         width: '100%',
-                        placeholder: 'Select Company',
+                        dropdownParent: $('#salary-breakdown-modal'),
+                        placeholder: '=Select Company=',
                         data: SBUs.map(function(item) {
                             return {
                                 id: item.id,
@@ -5675,7 +5696,8 @@
                 } else if (companyType == 'BO') {
                     $('#SalarycomId').select2({
                         width: '100%',
-                        placeholder: 'Select Company',
+                        dropdownParent: $('#salary-breakdown-modal'),
+                        placeholder: '=Select Company=',
                         data: BOs.map(function(item) {
                             return {
                                 id: item.id,
@@ -5684,6 +5706,9 @@
                         })
                     });
                 }
+
+                // Ensure no value is selected initially
+                $('#SalarycomId').val(null).trigger('change');
             });
         });
 
@@ -5711,9 +5736,154 @@
             // Clear Allowances and Deductions for now
             $('#breakdown-allowances').html('');
             $('#breakdown-deductions').html('');
+
+            // Initialize the salary distribution table with one empty row
+            initializeSalaryDistributionTable();
+
             // Show modal
             $('#salary-breakdown-modal').modal('show');
         }
+
+        // Initialize salary distribution table
+        function initializeSalaryDistributionTable() {
+            // Clear existing table body and add one empty row
+            // Target the first table in the salary breakdown modal that has company type columns
+            $('#salary-breakdown-modal .card:first .table tbody').empty();
+            addCompanyRow();
+        }
+
+        // Add new company row
+        function addCompanyRow() {
+            const rowId = 'company-row-' + Date.now();
+            const newRow = `
+                <tr id="${rowId}">
+                    <td class="m-0 p-0">
+                        <select class="form-control company-type-select" data-row="${rowId}">
+                            <option value="">=Select=</option>
+                            <option value="BU">BU</option>
+                            <option value="SBU">SBU</option>
+                            <option value="BO">BO</option>
+                        </select>
+                    </td>
+                    <td class="m-0 p-0">
+                        <select class="form-control company-id-select" data-row="${rowId}">
+                            <option value="">=Select Company=</option>
+                        </select>
+                    </td>
+                    <td class="m-0 p-0">
+                        <select class="form-control payment-type-select">
+                            <option value="">=Select=</option>
+                            <option value="Cheque">Cheque</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Bank">Bank</option>
+                        </select>
+                    </td>
+                    <td class="m-0 p-0">
+                        <select class="form-control bank-name-select">
+                            <option value="">=Select=</option>
+                            <option value="BANK ASIA">BANK ASIA</option>
+                            <option value="SCB">SCB</option>
+                            <option value="HSBC">HSBC</option>
+                        </select>
+                    </td>
+                    <td class="m-0 p-0">
+                        <input type="text" class="form-control account-no-input" placeholder="Enter Account No">
+                    </td>
+                    <td class="m-0 p-0">
+                        <input type="text" class="form-control amount-input" placeholder="Enter Amount">
+                    </td>
+                    <td class="m-0 p-0 text-center">
+                        <button type="button" class="btn btn-danger btn-sm delete-company-row" data-row="${rowId}" title="Delete">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+            $('#salary-breakdown-modal .card:first .table tbody').append(newRow);
+
+            // Initialize Select2 for the new row
+            initializeSelect2ForCompanyRow(rowId);
+        }
+
+        // Initialize Select2 for a specific company row
+        function initializeSelect2ForCompanyRow(rowId) {
+            const BUs = @json($BUs);
+            const SBUs = @json($SBUs);
+            const BOs = @json($BOs);
+
+            // Initialize company type select2
+            $(`#${rowId} .company-type-select`).select2({
+                width: '100%',
+                dropdownParent: $('#salary-breakdown-modal'),
+                placeholder: '=Select='
+            }).on('change', function() {
+                const companyType = $(this).val();
+                const companySelect = $(`#${rowId} .company-id-select`);
+
+                // Safely destroy existing select2 instance if it exists
+                if (companySelect.hasClass('select2-hidden-accessible')) {
+                    companySelect.select2('destroy');
+                }
+                companySelect.html('<option value="">=Select Company=</option>');
+
+                if (companyType == 'BU') {
+                    companySelect.select2({
+                        width: '100%',
+                        dropdownParent: $('#salary-breakdown-modal'),
+                        placeholder: '=Select Company=',
+                        data: BUs.map(function(item) {
+                            return {
+                                id: item.id,
+                                text: item.bu_name
+                            };
+                        })
+                    });
+                } else if (companyType == 'SBU') {
+                    companySelect.select2({
+                        width: '100%',
+                        dropdownParent: $('#salary-breakdown-modal'),
+                        placeholder: '=Select Company=',
+                        data: SBUs.map(function(item) {
+                            return {
+                                id: item.id,
+                                text: item.sbu_name
+                            };
+                        })
+                    });
+                } else if (companyType == 'BO') {
+                    companySelect.select2({
+                        width: '100%',
+                        dropdownParent: $('#salary-breakdown-modal'),
+                        placeholder: '=Select Company=',
+                        data: BOs.map(function(item) {
+                            return {
+                                id: item.id,
+                                text: item.brand_name
+                            };
+                        })
+                    });
+                }
+
+                // Ensure no value is selected initially
+                companySelect.val(null).trigger('change');
+            });
+        }
+
+        // Event handlers for dynamic functionality
+        $(document).ready(function() {
+            // Add company row button click (using event delegation)
+            $(document).on('click', '#add_company_item', function() {
+                console.log('Add button clicked!');
+                addCompanyRow();
+            });
+
+            // Delete company row button click (using event delegation)
+            $(document).on('click', '.delete-company-row', function() {
+                console.log('Delete button clicked!');
+                const rowId = $(this).data('row');
+                $(`#${rowId}`).remove();
+            });
+        });
 
     </script>
 @endsection
