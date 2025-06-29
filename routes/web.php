@@ -398,6 +398,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/email-list', [EmailController::class, 'index'])->name('email.dashboard');
     Route::post('/d-email-store-post', [EmailController::class, 'store'])->name('d-email.store');
     Route::get('/get-emails', [EmailController::class, 'getDate'])->name('email.get-emails');
+    Route::get('/delete-item-emails', [EmailController::class, 'delete'])->name('email.delete-emails-item');
 
     //email assign part
     Route::get('/email-assign-list', [EmailAssignController::class, 'index'])->name('emailAssign.dashboard');

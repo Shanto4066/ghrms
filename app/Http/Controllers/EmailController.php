@@ -70,4 +70,17 @@ class EmailController extends Controller
         ->make(true);
     }
 
+    public function delete(Request $request)
+    {
+        // dd($request->all());
+        $del_id = $request->del_id;
+        $email = Email::find($del_id);
+        if ($email) {
+            $email->delete();
+            return response()->json(['messege' => 'Email deleted successfully.', 'types' => 's']);
+        } else {
+            return response()->json(['messege' => 'Email not found.', 'types' => 'e']);
+        }
+    }
+
 }

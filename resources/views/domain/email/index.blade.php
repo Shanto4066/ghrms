@@ -427,6 +427,8 @@
                                 return html;
                             }
 
+
+
                             return data;
                         }
                     },
@@ -458,6 +460,11 @@
                                 html += '<i class="fa fa-edit"></i> </button>';
 
                             }
+
+                            html +=
+                                    '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1 w3-text-white" style="width: 30px" onclick="cancel(' +
+                                    idd + ',' + status + ');">';
+                            html += '<i class="fa fa-trash"></i> </button>';
 
                             html += '</div>';
                             return html;
@@ -491,7 +498,7 @@
 
         }
 
-        function cancel(del_id) {
+        function cancel(del_id,status) {
             var numItems = $('#domain_modal .ui-switcher').length;
             if (numItems > 1) {
                 $('#domain_modal .ui-switcher').last().remove();
@@ -513,7 +520,7 @@
                     $("#loading-overlay").hide();
                 },
                 type: 'GET',
-                url: "{{ route('other.destroy-leave') }}", // Route
+                url: "{{ route('email.delete-emails-item') }}", // Route
                 data: {
                     'del_id': del_id
                 },
