@@ -558,7 +558,7 @@
                         name: 'display_name',
                     },
                     {
-                        width: '20%',
+                        width: '15%',
                         data: 'full_name',
                         render: function(data, type, row) {
                             var html = '';
