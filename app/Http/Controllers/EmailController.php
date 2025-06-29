@@ -72,7 +72,6 @@ class EmailController extends Controller
 
     public function delete(Request $request)
     {
-        // dd($request->all());
         $del_id = $request->del_id;
         $email = Email::find($del_id);
         if ($email) {
