@@ -4187,17 +4187,35 @@
 
     <!-- BEGIN: Salary Breakdown Modal -->
     <div id="salary-breakdown-modal" class="modal fade w3-animate-zoom" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-fullscreen-lg-down" style="max-width: 95%; width: 95%;">
+        <div class="modal-dialog modal-fullscreen-lg-down" style="max-width: 85%; width: 85%;">
             <div class="modal-content">
                 <div class="modal-header">
-                    <div class="w-100">
-                        <h2 class="fw-bold mb-1" id="breakdown-emp-name">EMPLOYEE NAME</h2>
-                        <h3 class="fw-bold mb-1" id="breakdown-total-salary">TOTAL SALARY</h3>
-                        <h5 class="mb-0" id="breakdown-distribution">DISTRIBUTED FROM ...</h5>
-                    </div>
+
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
+                    <div class="d-flex justify-content-between align-items-center my-5">
+                        <div>
+                            <h2 class="fw-bold mb-1" style="font-size: 1.5rem;" id="breakdown-emp-name">EMPLOYEE NAME
+                            </h2>
+                            <h3 class="mb-1" id="breakdown-total-salary">TOTAL SALARY</h3>
+                            <h3 class="mb-1" id="breakdown-effective-from">EFFECTIVE FROM</h3>
+                        </div>
+                        <div>
+                            <div class="spinner-border" id="salary-distribution-spinner" role="status">
+                            </div>
+                        </div>
+                        <div>
+                            <!-- Progress Bar -->
+                            <div class="progress mt-3" style="height: 24px; background: #e9ecef;">
+                                <div id="salary-distribution-progress" class="progress-bar progress-bar-striped"
+                                    role="progressbar"
+                                    style="width: 0%; transition: width 0.7s cubic-bezier(0.4,0,0.2,1); font-weight: bold; font-size: 1rem; color: #DDA94B;"
+                                    aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+                            </div>
+                            <div class="small mt-1" id="progress-bar-label"></div>
+                        </div>
+                    </div>
                     <div class="row">
                         <div class="col-md-12">
                             <div class="card border-primary">
@@ -4221,47 +4239,7 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <tr>
-                                                <td class="m-0 p-0">
-                                                    <select class="form-control" id="SalaryCompanyType">
-                                                        <option value="">=Select=</option>
-                                                        <!-- JS will populate Line 5653 -->
-                                                    </select>
-                                                </td>
-                                                <td class="m-0 p-0">
-                                                    <select class="form-control" id="SalarycomId">
-                                                        <option value="">Select Company</option>
-                                                        <!-- JS will populate -->
-                                                    </select>
-                                                </td>
-                                                <td class="m-0 p-0">
-                                                    <select class="form-control" id="SalaryPaymentType">
-                                                        <option value="">=Select=</option>
-                                                        <option value="Cheque">Cheque</option>
-                                                        <option value="Cash">Cash</option>
-                                                        <option value="Bank">Bank</option>
-                                                    </select>
-                                                </td>
-                                                <td class="m-0 p-0">
-                                                    <select class="form-control" id="SalaryBankName">
-                                                        <option value="">=Select=</option>
-                                                        <option value="BANK ASIA">BANK ASIA</option>
-                                                        <option value="SCB">SCB</option>
-                                                        <option value="HSBC">HSBC</option>
-                                                    </select>
-                                                </td>
-                                                <td class="m-0 p-0">
-                                                    <input type="text" class="form-control" id="SalaryAccountNo" placeholder="Enter Account No">
-                                                </td>
-                                                <td class="m-0 p-0">
-                                                    <input type="text" class="form-control" id="SalaryAmount" placeholder="Enter Amount">
-                                                </td>
-                                                <td class="m-0 p-0 text-center">
-                                                    <a href="#" class="action-btn action-btn-view" title="View"><i class="fa-solid fa-eye"></i></a>
-                                                    <a href="#" class="action-btn action-btn-edit" title="Edit"><i class="fa fa-pencil"></i></a>
-                                                    <a href="#" class="action-btn action-btn-delete" title="Delete"><i class="fa-regular fa-trash-can"></i></a>
-                                                </td>
-                                            </tr>
+
                                         </tbody>
                                     </table>
                                 </div>
@@ -4269,23 +4247,37 @@
                         </div>
                     </div>
                     <div class="row mt-5">
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <div class="card border-primary">
                                 <div
                                     class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
                                     <span class="fw-bold">Salary</span>
+                                    <button class="btn btn-outline-light btn-sm" id="add-allofdsfwance-btn">Add</button>
                                 </div>
                                 <div class="card-body p-2">
                                     <table class="table table-bordered mb-0" id="salary-distribution-table">
                                         <thead>
                                             <tr>
-                                                <th class="m-0 p-0" width="7%">Company Type</th>
-                                                <th class="m-0 p-0" width="25%">Company</th>
-                                                <th class="m-0 p-0" width="10%">Payment Type</th>
-                                                <th class="m-0 p-0" width="10%">Bank Name</th>
-                                                <th class="m-0 p-0" width="18%">Account No</th>
-                                                <th class="m-0 p-0" width="10%">Amount</th>
-                                                <th class="m-0 p-0 text-center" width="10%">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Dynamic rows will be added here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="card border-success">
+                                <div
+                                    class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold">Allowances</span>
+                                    <button class="btn btn-outline-light btn-sm" id="add-allowance-btn">Add</button>
+                                </div>
+                                <div class="card-body p-2">
+                                    <table class="table table-bordered mb-0" id="Allowance-distribution-table" style="table-layout:fixed;width:100%;">
+                                        <thead>
+                                            <tr>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -4296,26 +4288,22 @@
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div class="card border-success">
-                                <div
-                                    class="card-header bg-success text-white d-flex justify-content-between align-items-center">
-                                    <span class="fw-bold">Allowances</span>
-                                    <button class="btn btn-outline-light btn-sm" id="add-allowance-btn">Add</button>
-                                </div>
-                                <div class="card-body p-2" id="breakdown-allowances">
-                                    <!-- JS will populate -->
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
                             <div class="card border-danger">
                                 <div
                                     class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
                                     <span class="fw-bold">Deductions</span>
                                     <button class="btn btn-outline-light btn-sm" id="add-deduction-btn">Add</button>
                                 </div>
-                                <div class="card-body p-2" id="breakdown-deductions">
-                                    <!-- JS will populate -->
+                                <div class="card-body p-2">
+                                    <table class="table table-bordered mb-0" id="Deduction-distribution-table" style="table-layout:fixed;width:100%;">
+                                        <thead>
+                                            <tr>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Dynamic rows will be added here -->
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
                         </div>
@@ -4659,7 +4647,7 @@
             }, 1000);
         }
 
-       // name concatenation function
+        // name concatenation function
         function username() {
             var f = document.getElementById('f_name').value;
             var m = document.getElementById('m_name').value;
@@ -5547,7 +5535,7 @@
                     if (data.length === 0) {
                         $('#salary-history-table tbody').html(
                             '<tr><td colspan="7" class="text-center text-danger">No Salary Configured</td></tr>'
-                            );
+                        );
                         return;
                     }
                     data.forEach(function(sm) {
@@ -5654,7 +5642,16 @@
 
             // SalaryCompanyType
             // SalarycomId line 4227
-            const CompanyType = [{ id: 'BU',text: 'BU'}, {id: 'SBU',text: 'SBU' }, {  id: 'BO', text: 'BO' }];
+            const CompanyType = [{
+                id: 'BU',
+                text: 'BU'
+            }, {
+                id: 'SBU',
+                text: 'SBU'
+            }, {
+                id: 'BO',
+                text: 'BO'
+            }];
 
             $('#SalaryCompanyType').select2({
                 width: '100%',
@@ -5725,36 +5722,149 @@
             $('#new-salary-modal').modal('show');
         }
 
-        function prepareSalary(id, empId, empName, gross_salary) {
+        function prepareSalary(id, empId, empName, gross_salary, effective_from) {
             // Set modal header
             $('#breakdown-emp-name').text(empName);
             $('#breakdown-total-salary').text('TOTAL SALARY ' + number_format(gross_salary) + ' BDT');
-            $('#breakdown-distribution').text('DISTRUBATED FROM BLPL, ORX, SAUDIA');
-            // Example: populate salary table (replace with AJAX if needed)
-
-            // $('#breakdown-salary-table tbody').html(tbody);
-            // Clear Allowances and Deductions for now
-            $('#breakdown-allowances').html('');
-            $('#breakdown-deductions').html('');
-
-            // Initialize the salary distribution table with one empty row
-            initializeSalaryDistributionTable();
-
-            // Show modal
+            $('#breakdown-effective-from').text('EFFECTIVE FROM ' + date_format(effective_from));
+            // Show modal immediately
             $('#salary-breakdown-modal').modal('show');
-        }
+            // Hide table/progress bar UI, show spinner
+            $('#salary-distribution-spinner').show();
+            $('#salary-breakdown-modal .progress').hide();
+            $('#progress-bar-label').hide();
+            $('#salary-distribution-table').closest('.card-body').hide();
 
-        // Initialize salary distribution table
-        function initializeSalaryDistributionTable() {
-            // Clear existing table body and add one empty row
-            // Target the first table in the salary breakdown modal that has company type columns
-            $('#salary-breakdown-modal .card:first .table tbody').empty();
-            addCompanyRow();
+            // AJAX for data
+            $.ajax({
+                url: '/salary-existing-distribution',
+                type: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                },
+                data: {
+                    emp_id: empId,
+                    salary_mid: id
+                },
+                success: function(data) {
+                    var $tbody = $('#salary-breakdown-modal .card:first .table tbody');
+                    $tbody.empty();
+                    if (data && data.length > 0) {
+                        data.forEach(function(row) {
+                            const rowId = 'company-row-' + Date.now() + Math.floor(Math.random() *
+                            1000);
+                            const newRow = `
+                                <tr id="${rowId}">
+                                    <td class="m-0 p-0">
+                                        <select class="form-control company-type-select" data-row="${rowId}">
+                                            <option value="">=Select=</option>
+                                            <option value="BU">BU</option>
+                                            <option value="SBU">SBU</option>
+                                            <option value="BO">BO</option>
+                                        </select>
+                                    </td>
+                                    <td class="m-0 p-0">
+                                        <select class="form-control company-id-select" data-row="${rowId}">
+                                            <option value="">=Select Company=</option>
+                                        </select>
+                                    </td>
+                                    <td class="m-0 p-0">
+                                        <select class="form-control payment-type-select">
+                                            <option value="">=Select=</option>
+                                            <option value="Cheque">Cheque</option>
+                                            <option value="Cash">Cash</option>
+                                            <option value="Bank">Bank</option>
+                                        </select>
+                                    </td>
+                                    <td class="m-0 p-0">
+                                        <select class="form-control bank-name-select">
+                                            <option value="">=Select=</option>
+                                            <option value="BANK ASIA">BANK ASIA</option>
+                                            <option value="SCB">SCB</option>
+                                            <option value="HSBC">HSBC</option>
+                                        </select>
+                                    </td>
+                                    <td class="m-0 p-0">
+                                        <input type="text" class="form-control account-no-input" placeholder="Enter Account No">
+                                    </td>
+                                    <td class="m-0 p-0">
+                                        <input type="text" class="form-control amount-input" placeholder="Enter Amount">
+                                    </td>
+                                    <td class="m-0 p-0 text-center">
+                                        <button type="button" class="btn btn-primary btn-sm show-existing-distribution" data-row="${rowId}" >
+                                            <i class="fa-solid fa-binoculars"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-success btn-sm show-policy-distribution" data-row="${rowId}" >
+                                            <i class="fa fa-eye"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-danger btn-sm delete-company-row" data-row="${rowId}" >
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            `;
+                            $tbody.append(newRow);
+                            initializeSelect2ForCompanyRow(rowId);
+                            setTimeout(function() {
+                                $(`#${rowId} .company-type-select`).val(row.company_type)
+                                    .trigger('change');
+                                setTimeout(function() {
+                                    $(`#${rowId} .company-id-select`).val(row
+                                        .company_id).trigger('change');
+                                }, 300);
+                                $(`#${rowId} .payment-type-select`).val(row.payment_type)
+                                    .trigger('change');
+                                $(`#${rowId} .bank-name-select`).val(row.bank_name).trigger(
+                                    'change');
+                                $(`#${rowId} .account-no-input`).val(row.account_no);
+                                $(`#${rowId} .amount-input`).val(parseFloat(row.amount)
+                                    .toLocaleString());
+                                updateSalaryProgressBar();
+                                // Initialize Tippy tooltips for action buttons in this row
+
+
+
+                                tippy(`#${rowId} .show-existing-distribution`, {
+                                    theme: 'custom',
+                                    animation: 'scale',
+                                    content: 'Show Existing Distribution',
+                                    placement: 'top'
+                                });
+                                tippy(`#${rowId} .show-policy-distribution`, {
+                                    theme: 'custom',
+                                    animation: 'scale',
+                                    content: 'Show Policy Distribution',
+                                    placement: 'top'
+                                });
+                                tippy(`#${rowId} .delete-company-row`, {
+                                    theme: 'custom',
+                                    animation: 'scale',
+                                    content: 'Delete Row',
+                                    placement: 'top'
+                                });
+                            }, 200);
+                        });
+                    }
+                    // Hide spinner, fade in UI
+                    $('#salary-distribution-spinner').fadeOut(200, function() {
+                        $('#salary-breakdown-modal .progress').fadeIn(400);
+                        $('#progress-bar-label').fadeIn(400);
+                        $('#salary-distribution-table').closest('.card-body').fadeIn(400);
+                    });
+                    setTimeout(updateSalaryProgressBar, 400);
+                },
+                error: function() {
+                    $('#salary-distribution-spinner').fadeOut(200);
+                    $('#salary-breakdown-modal .progress').fadeIn(400);
+                    $('#progress-bar-label').fadeIn(400);
+                    $('#salary-distribution-table').closest('.card-body').fadeIn(400);
+                }
+            });
         }
 
         // Add new company row
-        function addCompanyRow() {
-            const rowId = 'company-row-' + Date.now();
+        function addCompanyRow(prefill) {
+            const rowId = 'company-row-' + Date.now() + Math.floor(Math.random() * 1000);
             const newRow = `
                 <tr id="${rowId}">
                     <td class="m-0 p-0">
@@ -5793,7 +5903,13 @@
                         <input type="text" class="form-control amount-input" placeholder="Enter Amount">
                     </td>
                     <td class="m-0 p-0 text-center">
-                        <button type="button" class="btn btn-danger btn-sm delete-company-row" data-row="${rowId}" title="Delete">
+                        <button type="button" class="btn btn-primary btn-sm show-existing-distribution" data-row="${rowId}" title="Show Existing Distribution" data-tippy-content="Show Existing Distribution">
+                            <i class="fa-solid fa-binoculars"></i>
+                        </button>
+                        <button type="button" class="btn btn-success btn-sm show-policy-distribution" data-row="${rowId}" title="Show Policy Distribution" data-tippy-content="Show Policy Distribution">
+                            <i class="fa fa-eye"></i>
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm delete-company-row" data-row="${rowId}" title="Delete" data-tippy-content="Delete Row">
                             <i class="fa fa-trash"></i>
                         </button>
                     </td>
@@ -5803,6 +5919,20 @@
 
             // Initialize Select2 for the new row
             initializeSelect2ForCompanyRow(rowId);
+
+            // If prefill data is provided, set the values
+            if (prefill) {
+                // Set company type
+                $(`#${rowId} .company-type-select`).val(prefill.company_type).trigger('change');
+                // Wait for company id select2 to populate, then set value
+                setTimeout(function() {
+                    $(`#${rowId} .company-id-select`).val(prefill.company_id).trigger('change');
+                }, 300);
+                $(`#${rowId} .payment-type-select`).val(prefill.payment_type).trigger('change');
+                $(`#${rowId} .bank-name-select`).val(prefill.bank_name).trigger('change');
+                $(`#${rowId} .account-no-input`).val(prefill.account_no);
+                $(`#${rowId} .amount-input`).val(prefill.amount);
+            }
         }
 
         // Initialize Select2 for a specific company row
@@ -5885,5 +6015,203 @@
             });
         });
 
+        // Update progress bar when .amount-input changes
+        $(document).on('input', '.amount-input', function() {
+            updateSalaryProgressBar();
+        });
+
+        // Helper to parse currency string to float
+        function parseCurrency(val) {
+            if (!val) return 0;
+            return parseFloat((val + '').replace(/,/g, '')) || 0;
+        }
+
+        // Update the salary distribution progress bar
+        function updateSalaryProgressBar() {
+            // Get total salary from #breakdown-total-salary (extract number)
+            var totalSalaryText = $('#breakdown-total-salary').text();
+            // Extract only the number (remove non-digits, commas, and BDT)
+            var match = totalSalaryText.replace(/[^0-9.,]/g, '').replace(/,/g, '');
+            var totalSalary = parseFloat(match) || 0;
+
+            // Sum all .amount-input values
+            var sum = 0;
+            $('.amount-input').each(function() {
+                sum += parseCurrency($(this).val());
+            });
+            // Calculate percent
+            var percent = totalSalary > 0 ? Math.min((sum / totalSalary) * 100, 100) : 0;
+            percent = Math.round(percent * 100) / 100;
+            // Animate progress bar
+            var $bar = $('#salary-distribution-progress');
+            $bar.attr('aria-valuenow', sum);
+            $bar.attr('aria-valuemax', totalSalary);
+            $bar.css('width', percent + '%');
+            $bar.text(percent + '%');
+            // Show label
+            $('#progress-bar-label').text('Distributed: ' + sum.toLocaleString() + ' / ' + totalSalary.toLocaleString() +
+                ' BDT');
+        }
+
+        // Show Policy Distribution button click handler
+        $(document).on('click', '.show-policy-distribution', function() {
+            // Remove highlight from all rows
+            $('#salary-breakdown-modal .table tbody tr').removeClass('active-policy-row').css('box-shadow', '').css('background', '');
+            // Highlight the current row
+            var $row = $(this).closest('tr');
+            $row.addClass('active-policy-row').css({
+                'box-shadow': '0 0 0 2px #0dcaf0', // Bootstrap info color
+                'background': '#e7f6fa'
+            });
+            var company_type = $row.find('.company-type-select').val();
+            var company_id = $row.find('.company-id-select').val();
+            // Get the base amount from the clicked row's .amount-input
+            var baseAmount = 0;
+            var $amountInput = $row.find('.amount-input');
+            if ($amountInput.length) {
+                var val = $amountInput.val().replace(/[^0-9.]/g, '');
+                baseAmount = parseFloat(val) || 0;
+            }
+            if (!company_type || !company_id) {
+                message('Please select both Company Type and Company.', '#FF0000', 'white', 'error', 'Error');
+                return;
+            }
+            // Show spinner, hide tables
+            $('#salary-distribution-spinner').show();
+            $('#Allowance-distribution-table').closest('.card').hide();
+            $('#Deduction-distribution-table').closest('.card').hide();
+            $.ajax({
+                type: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                },
+                data: {
+                    company_type: company_type,
+                    company_id: company_id
+                },
+                url: route('show-policy-distribution'),
+                success: function(data) {
+                    // Hide spinner, show tables
+                    $('#salary-distribution-spinner').hide();
+                    $('#Allowance-distribution-table').closest('.card').fadeIn(200);
+                    $('#Deduction-distribution-table').closest('.card').fadeIn(200);
+                    // Clear all tables
+                    $('#salary-distribution-table tbody').empty();
+                    $('#Allowance-distribution-table tbody').empty();
+                    $('#Deduction-distribution-table tbody').empty();
+                    // Use baseAmount for percentage calculation
+                    // First, process type 1 (Salary) and build a map of payroll_item_id to amount
+                    var type1AmountMap = {};
+                    data.forEach(function(item) {
+                        if (item.type == 1) {
+                            var amount = '';
+                            if (item.amount_type === 'Percentage') {
+                                amount = Math.round((parseFloat(item.percentFlat) / 100) * baseAmount);
+                            } else {
+                                amount = Math.round(parseFloat(item.percentFlat));
+                            }
+                            type1AmountMap[item.payroll_item_id] = amount;
+                            var formattedAmount = amount.toLocaleString('en-US');
+                            var amountCell = '';
+                            amountCell = '<span>' + formattedAmount + '</span>';
+                            var rowHtml = '<tr>' +
+                                '<td class="d-none">' + (item.payroll_item_id || '') + '</td>' +
+                                '<td class="pl-1 py-2">' + (item.item_name || '') + (item.amount_type === 'Percentage' ? ' (' + number_format(item.percentFlat) + ')' : '') + '</td>' +
+                                '<td class="pl-1 py-2 text-end">' + amountCell + '</td>' +
+                                '</tr>';
+                            $('#salary-distribution-table tbody').append(rowHtml);
+                        }
+                    });
+                    // Now process type 2 and 3 (Allowance/Deduction)
+                    data.forEach(function(item) {
+                        if (item.type == 2 || item.type == 3) {
+                            var baseForThis = baseAmount;
+                            if (item.applied_on) {
+                                // Use the amount from type 1 with matching payroll_item_id
+                                if (type1AmountMap[item.applied_on]) {
+                                    baseForThis = type1AmountMap[item.applied_on];
+                                }
+                            }
+                            var amount = '';
+                            if (item.amount_type === 'Percentage') {
+                                amount = Math.round((parseFloat(item.percentFlat) / 100) * baseForThis);
+                            } else {
+                                amount = Math.round(parseFloat(item.percentFlat));
+                            }
+                            var formattedAmount = amount.toLocaleString('en-US');
+                            var amountCell = '';
+                            if (item.editable_item == 1) {
+                                amountCell = '<input type="text" class="form-control amount-input" value="' + formattedAmount + '" style="text-align:right;" />';
+                            } else {
+                                amountCell = '<span>' + formattedAmount + '</span>';
+                            }
+                            // Add delete button
+                            var deleteBtn = '<div class="d-flex justify-content-center align-items-center h-100 w-100 cursor-pointer"><i class="fa-regular fa-trash-can text-danger delete-policy-row"></i></div>';
+                            // Get effective_from date from #breakdown-effective-from
+                            var effText = $('#breakdown-effective-from').text();
+                            var effDate = '';
+                            var match = effText.match(/\d{4}-\d{2}-\d{2}/);
+                            if (match) {
+                                effDate = match[0];
+                            } else {
+                                effDate = new Date().toISOString().split('T')[0];
+                            }
+                            // Format date as DD-MMM-YYYY
+                            function formatDateDMY(dateStr) {
+                                var d = new Date(dateStr);
+                                if (isNaN(d)) return '';
+                                var day = ('0' + d.getDate()).slice(-2);
+                                var month = d.toLocaleString('en-US', { month: 'short' });
+                                var year = d.getFullYear();
+                                return day + '-' + month + '-' + year;
+                            }
+                            var formattedEffDate = formatDateDMY(effDate);
+                            var dateId = 'eff-date-' + Math.random().toString(36).substr(2, 9);
+                            var dateSpan = '<span class="effective-from-span cursor-pointer" id="' + dateId + '">' + formattedEffDate + ' <i class="fa fa-calendar ms-1"></i></span>';
+                            var rowHtml = '<tr>' +
+                                '<td class="d-none">' + (item.payroll_item_id || '') + '</td>' +
+                                '<td class="pl-1 py-2">' + (item.item_name || '') + (item.amount_type === 'Percentage' ? ' (' + number_format(item.percentFlat) + ')' : '') + '</td>' +
+                                '<td class="pl-1 py-2">' + dateSpan + '</td>' +
+                                '<td class="p-0 m-0 text-end">' + amountCell + '</td>' +
+                                '<td class="delete-col">' + deleteBtn + '</td>' +
+                                '</tr>';
+                            if (item.type == 2) {
+                                $('#Allowance-distribution-table tbody').append(rowHtml);
+                            } else if (item.type == 3) {
+                                $('#Deduction-distribution-table tbody').append(rowHtml);
+                            }
+                            // Initialize daterangepicker after row is added
+                            setTimeout(function() {
+                                $('#' + dateId).daterangepicker({
+                                    singleDatePicker: true,
+                                    showDropdowns: true,
+                                    autoUpdateInput: false,
+                                    locale: {
+                                        format: 'DD-MMM-YYYY'
+                                    }
+                                }, function(start) {
+                                    $('#' + dateId).html(start.format('DD-MMM-YYYY') + ' <i class="fa fa-calendar ms-1"></i>');
+                                });
+                            }, 0);
+                        }
+                    });
+                    // Attach delete handler and tippy
+                    $(document).off('click', '.delete-policy-row').on('click', '.delete-policy-row', function() {
+                        var $row = $(this).closest('tr');
+                        $row.css('background', '#f8d7da'); // Bootstrap danger background
+                        $row.fadeOut(400, function() {
+                            $row.remove();
+                        });
+                    });
+                    tippy('.delete-policy-row', { placement: 'top' });
+                },
+                error: function() {
+                    $('#salary-distribution-spinner').hide();
+                    $('#Allowance-distribution-table').closest('.card').fadeIn(200);
+                    $('#Deduction-distribution-table').closest('.card').fadeIn(200);
+                    message('Failed to load policy distribution.', '#FF0000', 'white', 'error', 'Error');
+                }
+            });
+        });
     </script>
 @endsection

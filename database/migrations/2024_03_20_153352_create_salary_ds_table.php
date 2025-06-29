@@ -22,14 +22,17 @@ return new class extends Migration
             $table->enum('payment_type', ['Cash', 'Bank', 'Cheque']);
             $table->string('bank_name')->nullable();
             $table->string('account_no')->nullable();
-            $table->integer('item_type')->comment('1: salary, 2: deduction, 3: allowance'); // 1: salary, 2: deduction, 3: allowance
-            $table->string('item_name')->comment('name of salary, deduction or allowance');
+            $table->integer('type')->comment('1: salary, 2: deduction, 3: allowance'); // 1: salary, 2: deduction, 3: allowance
+            $table->unsignedBigInteger('payroll_item_id')->comment('payroll_items table id');
             $table->date('effective_from');
             $table->integer('status')->default('1');
             $table->decimal('amount', 10, 2);
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->nullable();
             $table->timestamps();
+
+
+            $table->foreign('payroll_item_id')->references('id')->on('payroll_items');
 
             $table->foreign('salary_mid')->references('id')->on('salary_ms')->onDelete('cascade');
             $table->foreign('emp_mid')->references('id')->on('emps');

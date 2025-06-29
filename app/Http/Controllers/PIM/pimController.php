@@ -1207,4 +1207,50 @@ class pimController extends Controller
             return response()->json(['success' => false, 'message' => 'Error saving salary: ' . $e->getMessage()], 500);
         }
     }
+
+    public function showExistingDistribution(Request $request)
+    {
+        $emp_id = $request->emp_id;
+        $salary_mid = $request->salary_mid;
+
+        $distribution = DB::table('salary_ds')
+            ->select(
+                'company_type',
+                'company_id',
+                'payment_type',
+                'bank_name',
+                'account_no',
+                DB::raw('SUM(amount) as amount')
+            )
+            ->where('emp_mid', $emp_id)
+            ->where('salary_mid', $salary_mid)
+            ->groupBy('company_type', 'company_id', 'payment_type', 'bank_name', 'account_no')
+            ->get();
+
+        return response()->json($distribution);
+    }
+
+    public function showPolicyDistribution(Request $request)
+    {
+        $company_type = $request->company_type;
+        $company_id = $request->company_id;
+
+        $result = DB::table('payroll_masters as pm')
+            ->join('payroll_details as pd', 'pm.id', '=', 'pd.payroll_master_id')
+            ->join('payroll_items as pi2', 'pi2.id', '=', 'pd.payroll_item_id')
+            ->select(
+                'pd.type',
+                'pd.payroll_item_id',
+                'pi2.item_name',
+                'pd.amount_type',
+                DB::raw("IF(pd.amount_type='Percentage', pd.percent, pd.flat) as percentFlat"),
+                'pd.editable_item',
+                'pd.applied_on'
+            )
+            ->where('pm.company_type', $company_type)
+            ->where('pm.company_id', $company_id)
+            ->get();
+
+        return response()->json($result);
+    }
 }

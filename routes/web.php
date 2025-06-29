@@ -279,6 +279,8 @@ Route::group(['middleware' => ['auth','web']], function () {
 
     Route::get('/pim-salary-details/{master_data}/{emp}', [pimController::class, 'salaryBreak'])->name('pim-salary-break-down');
     Route::get('/pim-salary-create/{emp_id}', [pimController::class, 'salaryCreate'])->name('pim-salary-create');
+    Route::post('/salary-existing-distribution', [pimController::class, 'showExistingDistribution'])->name('salary-existing-distribution');
+    Route::post('/show-policy-distribution', [pimController::class, 'showPolicyDistribution'])->name('show-policy-distribution');
 
     // weekend Management
     Route::get('/weekend-list', [WeekendController::class, 'index'])->name('weekend.index');
@@ -468,6 +470,8 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/appraisal-report', [EmpAppraisalReportController::class, 'index'])->name('appraisal.report.index');
     Route::get('/appraisal-report-filter', [EmpAppraisalReportController::class, 'filter'])->name('appraisal.report.filter');
     Route::get('/appraisal-report-export', [EmpAppraisalReportController::class, 'exportExcel'])->name('appraisal.report.export');
+
+
 
 });
 Route::middleware('auth')->group(function () {
