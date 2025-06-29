@@ -689,6 +689,11 @@
                                 html += '<i class="fa fa-arrows-rotate"></i> </button>';
                             }
 
+                            html +=
+                                    '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1 w3-text-white" style="width: 30px" onclick="DeleteAssignEmail(' +
+                                    idd + ',' + status + ');">';
+                                html += '<i class="fa fa-trash"></i> </button>';
+
                             html += '</div>';
                             return html;
 
@@ -703,7 +708,7 @@
 
         function edit(idd, domain, email, status, created_at, assign_date, email_assigned_by, employee_id, display_name,
             work_status, web, mobile, subscribe_all) {
-            console.log(subscribe_all);
+
 
             $('#email_assign_modal').modal('show');
 
@@ -752,6 +757,44 @@
             $('#email_assign_change_modal').modal('show');
             $('#assign_email_id').val(idd);
             $('#estatus').val(status).change();
+        }
+        function DeleteAssignEmail(idd, status) {
+            // console.log(idd, status);
+
+            $.ajax({
+                beforeSend: function() {
+                    $("#llogo").addClass("spinner");
+                    $("#loading-overlay").show();
+                },
+                error: function(res) {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                    var errorMessage = res.status + ': ' + res.statusText
+                    message(errorMessage, '#FF0000', 'white', 'error', 'Error');
+                },
+                complete: function() {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                },
+                type: 'GET',
+                url: "{{ route('emailAssign.destroy-assign-email') }}", // Route
+                data: {
+                    'del_id': idd
+                },
+                success: function(res) {
+                    $("#llogo").removeClass("spinner");
+                    $("#loading-overlay").hide();
+                    if (res.types == 'e') {
+                        message(res.messege, '#FF0000', 'white', 'error', 'error');
+                    } else {
+                        message(res.messege, '#29912b', 'white', 'error', 'Success');
+
+                        $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
+                            $.switcher();
+                        });
+                    }
+                }
+            });
         }
     </script>
 @endsection
