@@ -61,7 +61,10 @@ class EmailController extends Controller
         $data = DB::table('emails')
             ->join('domains', 'emails.doamin', '=', 'domains.id')
             ->join('users', 'emails.created_by', '=', 'users.id')
-            ->select('emails.*', 'emails.id as idd', 'domains.domain_name as domain_name','users.name as createdBy')->orderby('emails.id', 'desc');
+            ->leftJoin('email_assigns', 'email_assigns.email', '=', 'emails.id')
+            ->selectRaw('emails.*, emails.id as idd, domains.domain_name as domain_name, users.name as createdBy, COALESCE(count(email_assigns.id), 0) as assigned')
+            ->groupBy('emails.id', 'domains.domain_name', 'users.name')
+            ->orderBy('emails.id', 'desc');
 
         return DataTables::of($data)->addIndexColumn()
         ->addColumn('name_email_created_by', function ($data) {

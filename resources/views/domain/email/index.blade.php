@@ -192,6 +192,7 @@
                     <th>Email Creator</th>
                     <th>Created By</th>
                     <th>Status</th>
+                    <th>Assigned</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -430,6 +431,22 @@
 
 
                             return data;
+                        }
+                    },
+                    {
+                        data: 'assigned',
+                        render: function(data, type, row) {
+                            var html = '';
+                            if (row.assigned == 1) {
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
+                                html += 'Assigned </span>';
+                            } else {
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium">';
+                                html += 'Not Assigned </span>';
+                            }
+                            return html;
                         }
                     },
 
