@@ -192,7 +192,7 @@
                     <th>Email Creator</th>
                     <th>Created By</th>
                     <th>Status</th>
-                    <th>Assigned</th>
+                    {{-- <th>Assigned</th> --}}
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -410,14 +410,14 @@
 
                     {
                         data: 'status',
-                        render: function(data, row) {
+                        render: function(data,type, row) {
                             if (data == 'Deactive') {
                                 var html = '';
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill fs-xs w3-deep-orange text-white cursor-pointer fw-medium">';
                                 html += ' Deactive </span>';
 
-                                return html;
+                                // return html;
 
                             } else if (data == 'Active') {
                                 var html = '';
@@ -425,30 +425,40 @@
                                     '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
                                 html += 'Active </span>';
 
-                                return html;
+                                // return html;
                             }
-
-
-
-                            return data;
-                        }
-                    },
-                    {
-                        data: 'assigned',
-                        render: function(data, type, row) {
-                            var html = '';
+                            html += '<div class="mt-2"></div>';
                             if (row.assigned == 1) {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
+                                    '<span class="py-1 px-2 rounded-pill bg-light w3-text-blue">';
                                 html += 'Assigned </span>';
                             } else {
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium">';
+                                    '<span class="py-1 px-2 rounded-pill bg-light text-danger">';
                                 html += 'Not Assigned </span>';
                             }
+
+
+
                             return html;
                         }
                     },
+                    // {
+                    //     data: 'assigned',
+                    //     render: function(data, type, row) {
+                    //         var html = '';
+                    //         if (row.assigned == 1) {
+                    //             html +=
+                    //                 '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
+                    //             html += 'Assigned </span>';
+                    //         } else {
+                    //             html +=
+                    //                 '<span class="py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium">';
+                    //             html += 'Not Assigned </span>';
+                    //         }
+                    //         return html;
+                    //     }
+                    // },
 
 
 
