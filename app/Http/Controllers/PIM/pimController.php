@@ -1210,6 +1210,7 @@ class pimController extends Controller
 
     public function showExistingDistribution(Request $request)
     {
+        // dd($request->all());
         $emp_id = $request->emp_id;
         $salary_mid = $request->salary_mid;
 
@@ -1232,8 +1233,31 @@ class pimController extends Controller
 
     public function showPolicyDistribution(Request $request)
     {
+        // dd($request->all());
         $company_type = $request->company_type;
         $company_id = $request->company_id;
+
+
+        $PayrollItems = DB::table('payroll_items as pi')
+        ->select([
+            'pi.item_name',
+            'pi.id as payroll_item_id',
+            DB::raw("IFNULL(pd.amount_type, 'Flat') as amount_type"),
+            DB::raw("IFNULL(pd.flat, 0) as flat"),
+            DB::raw("IFNULL(pd.percent, 0) as percent"),
+            DB::raw("IFNULL(pd.editable_item, 0) as editable_item"),
+            'pi.type',
+        ])
+        ->leftJoin('payroll_details as pd', 'pd.payroll_item_id', '=', 'pi.id')
+        ->leftJoin('payroll_masters as pm', function($join) use ($company_type, $company_id) {
+            $join->on('pm.id', '=', 'pd.payroll_master_id')
+                 ->where('pm.company_type', '=', $company_type)
+                 ->where('pm.company_id', '=', $company_id);
+        })
+        ->where('pi.status', 1)
+        ->where('pi.type', '<>', 1)
+        ->distinct()
+        ->get();
 
         $result = DB::table('payroll_masters as pm')
             ->join('payroll_details as pd', 'pm.id', '=', 'pd.payroll_master_id')
@@ -1251,7 +1275,8 @@ class pimController extends Controller
             ->where('pm.company_id', $company_id)
             ->get();
 
-        return response()->json($result);
+
+        return response()->json(['result' => $result, 'PayrollItems' => $PayrollItems]);
     }
 
     public function saveSalaryDistribution(Request $request)
