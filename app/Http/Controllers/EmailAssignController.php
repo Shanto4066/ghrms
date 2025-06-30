@@ -104,4 +104,17 @@ class EmailAssignController extends Controller
 
         return response()->json(['messege' => 'Eamil assign to employee(s) successfully.', 'types' => 's']);
     }
+
+    public function delete(Request $request)
+    {
+        // dd($request->del_id);
+        $assign_email_id = $request->del_id;
+        $assEmail = EmailAssign::find($assign_email_id);
+        if ($assEmail) {
+            $assEmail->delete();
+            return response()->json(['messege' => 'Eamil assign deleted successfully.', 'types' => 's']);
+        } else {
+            return response()->json(['messege' => 'Eamil assign not found.', 'types' => 'e']);
+        }
+    }
 }

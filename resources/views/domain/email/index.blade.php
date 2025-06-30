@@ -192,6 +192,7 @@
                     <th>Email Creator</th>
                     <th>Created By</th>
                     <th>Status</th>
+                    {{-- <th>Assigned</th> --}}
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -409,14 +410,14 @@
 
                     {
                         data: 'status',
-                        render: function(data, row) {
+                        render: function(data,type, row) {
                             if (data == 'Deactive') {
                                 var html = '';
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill fs-xs w3-deep-orange text-white cursor-pointer fw-medium">';
                                 html += ' Deactive </span>';
 
-                                return html;
+                                // return html;
 
                             } else if (data == 'Active') {
                                 var html = '';
@@ -424,12 +425,40 @@
                                     '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
                                 html += 'Active </span>';
 
-                                return html;
+                                // return html;
+                            }
+                            html += '<div class="mt-2"></div>';
+                            if (row.assigned == 1) {
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill bg-light w3-text-blue">';
+                                html += 'Assigned </span>';
+                            } else {
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill bg-light text-danger">';
+                                html += 'Not Assigned </span>';
                             }
 
-                            return data;
+
+
+                            return html;
                         }
                     },
+                    // {
+                    //     data: 'assigned',
+                    //     render: function(data, type, row) {
+                    //         var html = '';
+                    //         if (row.assigned == 1) {
+                    //             html +=
+                    //                 '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
+                    //             html += 'Assigned </span>';
+                    //         } else {
+                    //             html +=
+                    //                 '<span class="py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium">';
+                    //             html += 'Not Assigned </span>';
+                    //         }
+                    //         return html;
+                    //     }
+                    // },
 
 
 
@@ -458,6 +487,11 @@
                                 html += '<i class="fa fa-edit"></i> </button>';
 
                             }
+
+                            html +=
+                                    '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1 w3-text-white" style="width: 30px" onclick="cancel(' +
+                                    idd + ',' + status + ');">';
+                            html += '<i class="fa fa-trash"></i> </button>';
 
                             html += '</div>';
                             return html;
@@ -491,7 +525,7 @@
 
         }
 
-        function cancel(del_id) {
+        function cancel(del_id,status) {
             var numItems = $('#domain_modal .ui-switcher').length;
             if (numItems > 1) {
                 $('#domain_modal .ui-switcher').last().remove();
@@ -513,7 +547,7 @@
                     $("#loading-overlay").hide();
                 },
                 type: 'GET',
-                url: "{{ route('other.destroy-leave') }}", // Route
+                url: "{{ route('email.delete-emails-item') }}", // Route
                 data: {
                     'del_id': del_id
                 },
