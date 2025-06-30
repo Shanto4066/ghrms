@@ -82,7 +82,7 @@
                                         <select class="form-select" id="kra_id" name="kra_id" required>
                                             <option value="">=KRA=</option>
                                             @foreach ($kras as $kra)
-                                                <option value="{{ $kra->id }}">{{ $kra->kra_name }}</option>
+                                                <option value="{{ $kra->id }}">{{ $kra->kra_name }} [ {{ $kra->department->depart_name ?? '' }} ]</option>
                                             @endforeach
                                         </select>
                                     </div>
