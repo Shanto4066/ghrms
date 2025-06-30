@@ -40,7 +40,7 @@ class KraController extends Controller
                 ->join('departments as d', 'k.department_id', '=', 'd.id')
                 ->join('users as u', 'k.created_by', '=', 'u.id')
                 ->select('k.*', 'd.depart_name', 'u.name as createdBy')
-                ->where('k.department_id', Auth::user()->emp_detail->department_id)
+                // ->where('k.department_id', Auth::user()->emp_detail->department_id)
                 ->orderby('k.id', 'desc');
         }
 
