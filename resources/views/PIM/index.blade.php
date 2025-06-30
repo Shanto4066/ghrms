@@ -106,6 +106,22 @@
                     margin-top: 15px;
                 }
             }
+
+            #Allowance-distribution-table td.delete-col,
+            #Deduction-distribution-table td.delete-col {
+                width: 25px !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                text-align: center;
+                vertical-align: middle;
+            }
+
+            .delete-policy-row {
+                font-size: 15px !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                line-height: 1 !important;
+            }
         </style>
         @if ($dark_mode == 1)
             <style>
@@ -678,7 +694,7 @@
                                     @else
                                     value="1"
                                 @endisset>
-                                    <div class="col-md-6 col-sm-6 col-lg-4 margin-top-after-radio">
+                                    <div class="col-md-6 col-sm-6 col-lg-4">
                                         <div class="form-label-group in-border mt-3">
                                             <select form="form_general" class="custom-select w-100 form-control select2"
                                                 onchange="getCompany($('#gen_emp_id').val(),this.value)" id="company_type"
@@ -4187,7 +4203,7 @@
 
     <!-- BEGIN: Salary Breakdown Modal -->
     <div id="salary-breakdown-modal" class="modal fade w3-animate-zoom" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-fullscreen-lg-down" style="max-width: 85%; width: 85%;">
+        <div class="modal-dialog modal-fullscreen-lg-down" style="max-width: 95%; width: 95%;">
             <div class="modal-content">
                 <div class="modal-header">
 
@@ -4226,7 +4242,7 @@
                                 </div>
                                 <div class="card-body p-2">
 
-                                    <table class="table table-bordered mb-0">
+                                    <table class="table table-bordered mb-0" id="company-distribution-table">
                                         <thead>
                                             <tr>
                                                 <th class="m-0 p-0" width="7%">Company Type</th>
@@ -4249,10 +4265,10 @@
                     <div class="row mt-5">
                         <div class="col-md-3">
                             <div class="card border-primary">
-                                <div
-                                    class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center"
+                                    style="min-height: 44px !important;">
                                     <span class="fw-bold">Salary</span>
-                                    <button class="btn btn-outline-light btn-sm" id="add-allofdsfwance-btn">Add</button>
+                                    {{-- <button class="btn btn-outline-light btn-sm d-none" id="add-allofdsfwance-btn">Add</button> --}}
                                 </div>
                                 <div class="card-body p-2">
                                     <table class="table table-bordered mb-0" id="salary-distribution-table">
@@ -4275,7 +4291,8 @@
                                     <button class="btn btn-outline-light btn-sm" id="add-allowance-btn">Add</button>
                                 </div>
                                 <div class="card-body p-2">
-                                    <table class="table table-bordered mb-0" id="Allowance-distribution-table" style="table-layout:fixed;width:100%;">
+                                    <table class="table table-bordered mb-0" id="Allowance-distribution-table"
+                                        style="table-layout:fixed;width:100%;">
                                         <thead>
                                             <tr>
                                             </tr>
@@ -4295,7 +4312,8 @@
                                     <button class="btn btn-outline-light btn-sm" id="add-deduction-btn">Add</button>
                                 </div>
                                 <div class="card-body p-2">
-                                    <table class="table table-bordered mb-0" id="Deduction-distribution-table" style="table-layout:fixed;width:100%;">
+                                    <table class="table table-bordered mb-0" id="Deduction-distribution-table"
+                                        style="table-layout:fixed;width:100%;">
                                         <thead>
                                             <tr>
                                             </tr>
@@ -4307,7 +4325,16 @@
                                 </div>
                             </div>
                         </div>
+
                     </div>
+                    <div class="d-none clearfix float-end mt-5" id="salary-breakdown-modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" onclick="saveSalaryDistribution()" class="btn btn-primary">Save
+                            changes</button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+
                 </div>
             </div>
         </div>
@@ -4317,6 +4344,10 @@
 
 @section('script')
     <script type="text/javascript">
+
+        var SalaryMid;
+        var EmpMid;
+
         var cropImage;
         var data_id_form = $("#form_general_id").val();
 
@@ -4992,53 +5023,6 @@
             }
 
         }
-
-        // function salarySave() {
-        //     var allInputs = $("#form_salary").serialize();
-        //     // alert(allInputs);
-        //     // if (salaryValue == allInputs) {
-        //     //     message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
-        //     // } else {
-        //     $.ajax({
-        //         beforeSend: function() {
-        //             $('#llogo').show();
-        //         },
-        //         error: function(res) {
-        //             $('#llogo').hide();
-        //             const ErrowArray = res.responseJSON['message'];
-        //             const EE = res.responseJSON['exception'];
-        //             const msgs = ErrowArray.split(':');
-        //             if (EE == 'ErrorException') {
-
-        //                 message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
-        //             } else {
-        //                 message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
-        //             }
-        //         },
-        //         complete: function() {
-        //             $('#llogo').hide();
-        //         },
-        //         type: 'POST',
-        //         url: "{{ route('pim-salary-store') }}",
-
-        //         headers: {
-        //             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        //         },
-        //         data: allInputs,
-        //         success: function(res) {
-        //             if (res.types == 'e') {
-        //                 message(res.messege, '#FF0000', 'white', 'error', 'error');
-
-        //             } else {
-
-        //                 window.location.href = "/pimindexNew/" + res.emp_table_id;
-
-        //                 message(res.messege, '#29912b', 'white', 'error', 'Success');
-        //             }
-        //         }
-        //     });
-        //     // }
-        // }
 
         function referenceSave() {
             var allInputs = $("#form_reference").serialize();
@@ -5723,6 +5707,10 @@
         }
 
         function prepareSalary(id, empId, empName, gross_salary, effective_from) {
+
+            SalaryMid = id;
+            EmpMid = empId;
+
             // Set modal header
             $('#breakdown-emp-name').text(empName);
             $('#breakdown-total-salary').text('TOTAL SALARY ' + number_format(gross_salary) + ' BDT');
@@ -5734,6 +5722,10 @@
             $('#salary-breakdown-modal .progress').hide();
             $('#progress-bar-label').hide();
             $('#salary-distribution-table').closest('.card-body').hide();
+
+            $('#salary-distribution-table tbody').empty();
+            $('#Allowance-distribution-table tbody').empty();
+            $('#Deduction-distribution-table tbody').empty();
 
             // AJAX for data
             $.ajax({
@@ -5752,9 +5744,12 @@
                     if (data && data.length > 0) {
                         data.forEach(function(row) {
                             const rowId = 'company-row-' + Date.now() + Math.floor(Math.random() *
-                            1000);
+                                1000);
                             const newRow = `
                                 <tr id="${rowId}">
+                                    <td class="d-none m-0 p-0">
+                                        <input type="checkbox" class="form-check-input" id="CompanyRowCheckbox" data-row="${rowId}">
+                                    </td>
                                     <td class="m-0 p-0">
                                         <select class="form-control company-type-select" data-row="${rowId}">
                                             <option value="">=Select=</option>
@@ -5867,6 +5862,9 @@
             const rowId = 'company-row-' + Date.now() + Math.floor(Math.random() * 1000);
             const newRow = `
                 <tr id="${rowId}">
+                    <td class="d-none m-0 p-0">
+                        <input type="checkbox" class="form-check-input" id="CompanyRowCheckbox" data-row="${rowId}">
+                    </td>
                     <td class="m-0 p-0">
                         <select class="form-control company-type-select" data-row="${rowId}">
                             <option value="">=Select=</option>
@@ -6003,7 +6001,10 @@
         $(document).ready(function() {
             // Add company row button click (using event delegation)
             $(document).on('click', '#add_company_item', function() {
-                console.log('Add button clicked!');
+                $('#salary-breakdown-modal-footer').addClass('d-none');
+                $('#salary-distribution-table tbody').empty();
+                $('#Allowance-distribution-table tbody').empty();
+                $('#Deduction-distribution-table tbody').empty();
                 addCompanyRow();
             });
 
@@ -6055,8 +6056,19 @@
 
         // Show Policy Distribution button click handler
         $(document).on('click', '.show-policy-distribution', function() {
+
+            // checked this row checkbox
+            var $row = $(this).closest('tr');
+            var $checkbox = $row.find('#CompanyRowCheckbox');
+            $checkbox.prop('checked', true);
+
+            //also other row checkbox should be unchecked
+            $('#salary-breakdown-modal .table tbody tr').not($row).find('#CompanyRowCheckbox').prop('checked',
+                false);
+
             // Remove highlight from all rows
-            $('#salary-breakdown-modal .table tbody tr').removeClass('active-policy-row').css('box-shadow', '').css('background', '');
+            $('#salary-breakdown-modal .table tbody tr').removeClass('active-policy-row').css('box-shadow', '').css(
+                'background', '');
             // Highlight the current row
             var $row = $(this).closest('tr');
             $row.addClass('active-policy-row').css({
@@ -6106,7 +6118,8 @@
                         if (item.type == 1) {
                             var amount = '';
                             if (item.amount_type === 'Percentage') {
-                                amount = Math.round((parseFloat(item.percentFlat) / 100) * baseAmount);
+                                amount = Math.round((parseFloat(item.percentFlat) / 100) *
+                                    baseAmount);
                             } else {
                                 amount = Math.round(parseFloat(item.percentFlat));
                             }
@@ -6116,7 +6129,9 @@
                             amountCell = '<span>' + formattedAmount + '</span>';
                             var rowHtml = '<tr>' +
                                 '<td class="d-none">' + (item.payroll_item_id || '') + '</td>' +
-                                '<td class="pl-1 py-2">' + (item.item_name || '') + (item.amount_type === 'Percentage' ? ' (' + number_format(item.percentFlat) + ')' : '') + '</td>' +
+                                '<td class="pl-1 py-2">' + (item.item_name || '') + (item
+                                    .amount_type === 'Percentage' ? ' (' + number_format(item
+                                        .percentFlat) + ')' : '') + '</td>' +
                                 '<td class="pl-1 py-2 text-end">' + amountCell + '</td>' +
                                 '</tr>';
                             $('#salary-distribution-table tbody').append(rowHtml);
@@ -6134,19 +6149,23 @@
                             }
                             var amount = '';
                             if (item.amount_type === 'Percentage') {
-                                amount = Math.round((parseFloat(item.percentFlat) / 100) * baseForThis);
+                                amount = Math.round((parseFloat(item.percentFlat) / 100) *
+                                    baseForThis);
                             } else {
                                 amount = Math.round(parseFloat(item.percentFlat));
                             }
                             var formattedAmount = amount.toLocaleString('en-US');
                             var amountCell = '';
                             if (item.editable_item == 1) {
-                                amountCell = '<input type="text" class="form-control amount-input" value="' + formattedAmount + '" style="text-align:right;" />';
+                                amountCell =
+                                    '<input type="text" class="form-control amount-input" value="' +
+                                    formattedAmount + '" style="text-align:right;" />';
                             } else {
                                 amountCell = '<span>' + formattedAmount + '</span>';
                             }
                             // Add delete button
-                            var deleteBtn = '<div class="d-flex justify-content-center align-items-center h-100 w-100 cursor-pointer"><i class="fa-regular fa-trash-can text-danger delete-policy-row"></i></div>';
+                            var deleteBtn =
+                                '<div class="d-flex justify-content-center align-items-center h-100 w-100 cursor-pointer"><i class="fa-regular fa-trash-can text-danger delete-policy-row"></i></div>';
                             // Get effective_from date from #breakdown-effective-from
                             var effText = $('#breakdown-effective-from').text();
                             var effDate = '';
@@ -6161,16 +6180,23 @@
                                 var d = new Date(dateStr);
                                 if (isNaN(d)) return '';
                                 var day = ('0' + d.getDate()).slice(-2);
-                                var month = d.toLocaleString('en-US', { month: 'short' });
+                                var month = d.toLocaleString('en-US', {
+                                    month: 'short'
+                                });
                                 var year = d.getFullYear();
                                 return day + '-' + month + '-' + year;
                             }
                             var formattedEffDate = formatDateDMY(effDate);
                             var dateId = 'eff-date-' + Math.random().toString(36).substr(2, 9);
-                            var dateSpan = '<span class="effective-from-span cursor-pointer" id="' + dateId + '">' + formattedEffDate + ' <i class="fa fa-calendar ms-1"></i></span>';
+                            var dateSpan =
+                                '<span class="effective-from-span cursor-pointer" id="' +
+                                dateId + '">' + formattedEffDate +
+                                ' <i class="fa fa-calendar ms-1"></i></span>';
                             var rowHtml = '<tr>' +
                                 '<td class="d-none">' + (item.payroll_item_id || '') + '</td>' +
-                                '<td class="pl-1 py-2">' + (item.item_name || '') + (item.amount_type === 'Percentage' ? ' (' + number_format(item.percentFlat) + ')' : '') + '</td>' +
+                                '<td class="pl-1 py-2">' + (item.item_name || '') + (item
+                                    .amount_type === 'Percentage' ? ' (' + number_format(item
+                                        .percentFlat) + ')' : '') + '</td>' +
                                 '<td class="pl-1 py-2">' + dateSpan + '</td>' +
                                 '<td class="p-0 m-0 text-end">' + amountCell + '</td>' +
                                 '<td class="delete-col">' + deleteBtn + '</td>' +
@@ -6182,36 +6208,139 @@
                             }
                             // Initialize daterangepicker after row is added
                             setTimeout(function() {
+                                $('#salary-breakdown-modal-footer').removeClass(
+                                    'd-none');
+
                                 $('#' + dateId).daterangepicker({
                                     singleDatePicker: true,
                                     showDropdowns: true,
+                                    autoApply: true,
                                     autoUpdateInput: false,
                                     locale: {
                                         format: 'DD-MMM-YYYY'
                                     }
                                 }, function(start) {
-                                    $('#' + dateId).html(start.format('DD-MMM-YYYY') + ' <i class="fa fa-calendar ms-1"></i>');
+                                    $('#' + dateId).html(start.format(
+                                            'DD-MMM-YYYY') +
+                                        ' <i class="fa fa-calendar ms-1"></i>'
+                                    );
                                 });
                             }, 0);
                         }
                     });
                     // Attach delete handler and tippy
-                    $(document).off('click', '.delete-policy-row').on('click', '.delete-policy-row', function() {
-                        var $row = $(this).closest('tr');
-                        $row.css('background', '#f8d7da'); // Bootstrap danger background
-                        $row.fadeOut(400, function() {
-                            $row.remove();
+                    $(document).off('click', '.delete-policy-row').on('click', '.delete-policy-row',
+                        function() {
+                            var $row = $(this).closest('tr');
+                            console.log($row);
+
+                            $row.css('background', '#f8d7da'); // Bootstrap danger background
+                            $row.fadeOut(400, function() {
+                                $row.remove();
+                            });
                         });
+                    tippy('.delete-policy-row', {
+                        placement: 'top'
                     });
-                    tippy('.delete-policy-row', { placement: 'top' });
                 },
                 error: function() {
                     $('#salary-distribution-spinner').hide();
                     $('#Allowance-distribution-table').closest('.card').fadeIn(200);
                     $('#Deduction-distribution-table').closest('.card').fadeIn(200);
-                    message('Failed to load policy distribution.', '#FF0000', 'white', 'error', 'Error');
+                    message('Failed to load policy distribution.', '#FF0000', 'white', 'error',
+                        'Error');
                 }
             });
         });
+
+        // --- Save Salary Distribution ---
+        function saveSalaryDistribution() {
+            // Try both .data() and .attr() in case one is not set
+            var salary_mid = SalaryMid;
+            var emp_mid = EmpMid;
+
+            var $checkedRow = $('#company-distribution-table tbody tr').has('input[type=\"checkbox\"]:checked');
+            if ($checkedRow.length === 0) {
+                message('Please select a company distribution row.', '#FF0000', 'white', 'error', 'Error');
+                return;
+            }
+
+            // Get the selected row from salary-distribution-table
+            var $selectedSalaryRow = $('#salary-distribution-table tbody tr');
+            var $selectedAllowanceRow = $('#Allowance-distribution-table tbody tr');
+            var $selectedDeductionRow = $('#Deduction-distribution-table tbody tr');
+
+            // Merge all rows from all three tables
+            var $allDistributionRows = $selectedSalaryRow.add($selectedAllowanceRow).add($selectedDeductionRow);
+
+            // Array to store all distribution data
+            var allDistributionData = [];
+
+            // Iterate through all rows and collect column values based on table type
+            $allDistributionRows.each(function(index, row) {
+                var $row = $(row);
+                var tableId = $row.closest('table').attr('id') || '';
+                var tds = $row.find('td');
+                var rowData = {
+                    payroll_item_id: tds.eq(0).text().trim() || null,
+                    item_name: tds.eq(1).text().trim() || '',
+                    table_source: tableId,
+                    emp_mid: emp_mid,
+                    salary_mid: salary_mid,
+                    company_type: $checkedRow.find('.company-type-select').val(),
+                    company_id: $checkedRow.find('.company-id-select').val(),
+                    payment_type: $checkedRow.find('.payment-type-select').val(),
+                    bank_name: $checkedRow.find('.bank-name-select').val(),
+                    account_no: $checkedRow.find('.account-no-input').val(),
+                    this_company_amount: ($checkedRow.find('.amount-input').val() || '0').replace(/,/g, '')
+                };
+
+                if (tableId === 'salary-distribution-table') {
+                    // Salary: [hidden id, name, amount]
+                    rowData.amount = tds.eq(2).find('span').text().trim() || tds.eq(2).text().trim() || '0';
+                    rowData.effective_date = '';
+                } else if (tableId === 'Allowance-distribution-table' || tableId === 'Deduction-distribution-table') {
+                    // Allowance/Deduction: [hidden id, name, date, amount, delete]
+                    rowData.effective_date = tds.eq(2).find('span').text().trim() || tds.eq(2).text().trim() || '';
+                    var $amountTd = tds.eq(3);
+                    rowData.amount = $amountTd.find('input').val() || $amountTd.find('span').text().trim() || $amountTd.text().trim() || '0';
+                }
+                allDistributionData.push(rowData);
+            });
+
+            console.log(allDistributionData);
+
+            var rowData = {
+                salary_mid: salary_mid,
+                emp_mid: emp_mid,
+                company_type: $checkedRow.find('.company-type-select').val(),
+                company_id: $checkedRow.find('.company-id-select').val(),
+                payment_type: $checkedRow.find('.payment-type-select').val(),
+                bank_name: $checkedRow.find('.bank-name-input').val(),
+                account_no: $checkedRow.find('.account-no-input').val(),
+                amount: ($checkedRow.find('.amount-input').val() || '0').replace(/,/g, ''),
+                payroll_item_id: $allDistributionRows.find('td:first').text() || null,
+                all_distribution_data: allDistributionData
+            };
+
+            console.log('Selected company row:', rowData);
+        }
     </script>
+@endsection
+
+@section('styles')
+    <style>
+        #salary-distribution-table tbody tr.active-policy-row {
+            background-color: #e3f2fd !important;
+            border: 2px solid #1976d2;
+        }
+
+        #salary-distribution-table tbody tr {
+            cursor: pointer;
+        }
+
+        #salary-distribution-table tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
 @endsection

@@ -160,6 +160,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/destroy-payroll-item',[PayrollItemController::class,'destroy'])->name('destroy-payroll-item');
 
     Route::get('/get-all-payroll-item-list-by-id-{id}', [PayrollItemController::class, 'getAllPayrollItemListById'])->name('payroll.get-all-payroll-item-list-by-id');
+    Route::post('/save-salary-distribution', [pimController::class, 'saveSalaryDistribution'])->name('salary.distribution.save');
 
     //payroll-policy
     Route::get('/payroll-policy-list', [PayrollMasterController::class, 'index'])->name('payroll.payroll-policy');

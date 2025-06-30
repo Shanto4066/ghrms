@@ -1253,4 +1253,9 @@ class pimController extends Controller
 
         return response()->json($result);
     }
+
+    public function saveSalaryDistribution(Request $request)
+    {
+        dd($request->all());
+    }
 }
