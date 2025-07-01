@@ -50,9 +50,9 @@ class KpiController extends Controller
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])
-            ->whereHas('kra.department', function ($query) {
-                $query->where('id', Auth::user()->emp_detail->department_id);
-            })
+            // ->whereHas('kra.department', function ($query) {
+            //     $query->where('id', Auth::user()->emp_detail->department_id);
+            // })
             ->get();
         }
 
