@@ -21,7 +21,7 @@ class KpiController extends Controller
         // Fetch all KPIs from the database
         $periods = Kpi_period::where('status', 1)->get();
 
-        if (Auth::user()->role_id == 1 || Auth::user()->role_id == 11) {
+        if (Auth::user()->role_id == 1 || Auth::user()->role_id == 11 || Auth::user()->role_id == 6 || Auth::user()->role_id == 7) {
             $kras    = Kra::where('status', 1)->get(['id', 'kra_name','department_id']);
             $departments = departments::where('depart_status', 1)->orderBy('id', 'DESC')->get();
         } else {
@@ -39,20 +39,21 @@ class KpiController extends Controller
     {
         // $data = Kpi::with(['kra', 'kra.department', 'createdBy'])->get();
 
-        if (Auth::user()->role_id == 1) {
-            $data = Kpi::with(['kra', 'kra.department','createdBy','assignments' => function ($query) {
+        if ((Auth::user()->role_id == 1) || (Auth::user()->role_id == 6) || (Auth::user()->role_id == 7)) {
+            $data = Kpi::with(['kra','department' ,'kra.department','createdBy','assignments' => function ($query) {
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])->get();
         }
         else{
-            $data = Kpi::with(['kra', 'kra.department','createdBy','assignments' => function ($query) {
+            $data = Kpi::with(['kra','department' ,'kra.department','createdBy','assignments' => function ($query) {
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])
-            ->whereHas('kra.department', function ($query) {
-                $query->where('id', Auth::user()->emp_detail->department_id);
-            })
+            // ->whereHas('kra.department', function ($query) {
+            //     $query->where('id', Auth::user()->emp_detail->department_id);
+            // })
+            ->where('department_id', Auth::user()->emp_detail->department_id)
             ->get();
         }
 
@@ -64,6 +65,7 @@ class KpiController extends Controller
 
     public function store(Request $request)
     {
+
         try {
             DB::beginTransaction();
 

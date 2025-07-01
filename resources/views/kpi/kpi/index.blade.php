@@ -82,14 +82,39 @@
                                         <select class="form-select" id="kra_id" name="kra_id" required>
                                             <option value="">=KRA=</option>
                                             @foreach ($kras as $kra)
-                                                <option value="{{ $kra->id }}">{{ $kra->kra_name }} [{{ $kra->department->depart_name ?? '' }}]</option>
+                                                <option value="{{ $kra->id }}">{{ $kra->kra_name }} </option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-md-2">
-                                    <button type="button" class="btn btn-primary" onclick="addKra(this)"><i class="fas fa-plus me-1"></i>Add KRA
+                                    <button type="button" class="btn btn-primary" onclick="addKra(this)"><i
+                                            class="fas fa-plus me-1"></i>Add KRA
                                     </button>
+                                </div>
+                            </div>
+                            <div class="mb-4 mt-2">
+                                <label for="kra_id" class="form-label">
+                                    <i class="fas fa-list me-2"></i>Department
+                                </label>
+                                <div class="row">
+
+                                    <div class="col-md-12">
+                                        <div class="input-group">
+                                            <select class="form-select" id="department_ids" name="department_id" required>
+                                                <option value="">=Department=</option>
+                                                @foreach ($departments as $department)
+                                                    @if ((Auth::user()->role_id == 1) || (Auth::user()->role_id == 7) || (Auth::user()->role_id == 6))
+                                                        <option value="{{ $department->id }}">{{ $department->depart_name }}</option>
+                                                    @else
+                                                    <option selected value="{{ $department->id }}">{{ $department->depart_name }}
+                                                    </option>
+                                                    @endif
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
                                 </div>
                             </div>
                         </div>
@@ -163,6 +188,11 @@
                 dropdownParent: $('#kpi-modal'),
                 width: '100%',
                 placeholder: '=KRA=',
+            });
+            $('#department_ids').select2({
+                dropdownParent: $('#kpi-modal'),
+                width: '100%',
+                placeholder: '=Department=',
             });
             $('#department_id').select2({
                 dropdownParent: $('#kra-modal'),
@@ -291,7 +321,9 @@
                 {
                     title: '<i class="fas fa-building me-2"></i>Department & Created By',
                     render: function(data, type, row) {
-                        var dept = row.kra.department.depart_name || '';
+                        // console.log(row.department.depart_name);
+
+                        var dept = row.department.depart_name || '';
                         var created_by = row.created_by.name || '';
                         console.log(row);
 
@@ -303,8 +335,10 @@
                 {
                     title: '<i class="fas fa-users me-2"></i>Assignments',
                     render: function(data, type, row) {
-                        var count = row.assignments && row.assignments[0] ? row.assignments[0].assignment_count : 0;
-                        return '<span class="badge bg-success p-2"><i class="fas fa-user-plus me-1"></i>' + count + '</span>';
+                        var count = row.assignments && row.assignments[0] ? row.assignments[0]
+                            .assignment_count : 0;
+                        return '<span class="badge bg-success p-2"><i class="fas fa-user-plus me-1"></i>' +
+                            count + '</span>';
                     }
                 },
                 {
@@ -336,6 +370,7 @@
             $('#rowId').val(row.id);
             $('#name').val(row.name);
             $('#kra_id').val(row.kra_id).trigger('change');
+            $('#department_ids').val(row.department_id).trigger('change');
 
             // Show the modal
             $('#kpi-modal').modal('show');

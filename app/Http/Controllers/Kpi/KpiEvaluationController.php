@@ -194,6 +194,7 @@ class KpiEvaluationController extends Controller
 
         if ($kpiPerformance) {
             $kpiPerformance->lm_assessment = $request->lm_assessment ?? $kpiPerformance->own_assessment;
+            $kpiPerformance->lm_comment = $request->lm_comment;
             $kpiPerformance->save();
 
             $kpiAssignId = $kpiPerformance->kpi_assign_id;

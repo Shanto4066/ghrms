@@ -30,9 +30,10 @@ class KpiAssignController extends Controller
         } else {
             $userId = Auth::user()->emp_id;
             $kpis = Kpi::with('kra', 'kra.department')
-            ->whereHas('kra.department', function ($query) {
-                $query->where('id', Auth::user()->emp_detail->department_id);
-            })
+            // ->whereHas('kra.department', function ($query) {
+            //     $query->where('id', Auth::user()->emp_detail->department_id);
+            // })
+            ->where('department_id', Auth::user()->emp_detail->department_id)
             ->get();
 
             // Get all employees based on user's position in hierarchy
@@ -182,10 +183,11 @@ class KpiAssignController extends Controller
 
             $kpiAssign = KpiAssign::findOrFail($kpiAssignId);
             $kpiPerformance = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->where('frequency_value', $frequencyValue)->first();
-
+            // dd($kpiPerformance);
             if ($kpiPerformance) {
                 //update
                 $kpiPerformance->own_assessment = $ownAssessment;
+                $kpiPerformance->own_comment = $request->own_comment; // own comment
                 $kpiPerformance->updated_by = Auth::id();
                 $kpiPerformance->save();
             } else {
@@ -194,6 +196,7 @@ class KpiAssignController extends Controller
                 $kpiPerformance->kpi_assign_id = $kpiAssignId;
                 $kpiPerformance->frequency_value = $frequencyValue;
                 $kpiPerformance->own_assessment = $ownAssessment;
+                $kpiPerformance->own_comment = $request->own_comment; // own comment
                 $kpiPerformance->created_by = Auth::id();
                 $kpiPerformance->save();
             }
