@@ -40,13 +40,13 @@ class KpiController extends Controller
         // $data = Kpi::with(['kra', 'kra.department', 'createdBy'])->get();
 
         if (Auth::user()->role_id == 1) {
-            $data = Kpi::with(['kra', 'kra.department','createdBy','assignments' => function ($query) {
+            $data = Kpi::with(['kra','department' ,'kra.department','createdBy','assignments' => function ($query) {
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])->get();
         }
         else{
-            $data = Kpi::with(['kra', 'kra.department','createdBy','assignments' => function ($query) {
+            $data = Kpi::with(['kra','department' ,'kra.department','createdBy','assignments' => function ($query) {
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])
@@ -64,6 +64,7 @@ class KpiController extends Controller
 
     public function store(Request $request)
     {
+
         try {
             DB::beginTransaction();
 
