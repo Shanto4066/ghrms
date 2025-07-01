@@ -104,8 +104,12 @@
                                             <select class="form-select" id="department_ids" name="department_id" required>
                                                 <option value="">=Department=</option>
                                                 @foreach ($departments as $department)
-                                                    <option value="{{ $department->id }}">{{ $department->depart_name }}
+                                                    @if ((Auth::user()->role_id == 1) || (Auth::user()->role_id == 7) || (Auth::user()->role_id == 6))
+                                                        <option value="{{ $department->id }}">{{ $department->depart_name }}</option>
+                                                    @else
+                                                    <option selected value="{{ $department->id }}">{{ $department->depart_name }}
                                                     </option>
+                                                    @endif
                                                 @endforeach
                                             </select>
                                         </div>
