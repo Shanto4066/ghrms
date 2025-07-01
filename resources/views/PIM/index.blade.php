@@ -4288,7 +4288,7 @@
                                 <div
                                     class="card-header bg-success text-white d-flex justify-content-between align-items-center">
                                     <span class="fw-bold">Allowances</span>
-                                    <button class="btn btn-outline-light btn-sm" id="add-allowance-btn">Add</button>
+                                    <button class="btn btn-outline-light btn-sm" onclick="addAllowance()" id="add-allowance-btn">Add</button>
                                 </div>
                                 <div class="card-body p-2">
                                     <table class="table table-bordered mb-0" id="Allowance-distribution-table"
@@ -4340,6 +4340,37 @@
         </div>
     </div>
     <!-- END: Salary Breakdown Modal -->
+
+    <!-- Payroll Items Modal -->
+    <div class="modal fade" id="payrollItemsModal" tabindex="-1" role="dialog" aria-labelledby="payrollItemsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="payrollItemsModalLabel">Add Allowance Item</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <table class="table table-bordered" id="payrollItemsTable">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Flat</th>
+                    <th>Percent</th>
+                    <th>Add</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- JS will populate -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
 @endsection
 
 @section('script')
@@ -4347,6 +4378,9 @@
 
         var SalaryMid;
         var EmpMid;
+        var EffectiveDate;
+
+        var PayrollItems = [];
 
         var cropImage;
         var data_id_form = $("#form_general_id").val();
@@ -5538,7 +5572,7 @@
                             '<td>' +
                             '<a href="#" class="action-btn action-btn-view" onclick="prepareSalary(' +
                             sm.id + ',' + empId + ',' + empName + ',' + sm.gross_salary +
-                            ')" title="View"><i class="fa-solid fa-eye"></i></a>' +
+                            ',\'' + effectiveFrom + '\')" title="View"><i class="fa-solid fa-eye"></i></a>' +
                             (sm.status == 1 ?
                                 '<a href="#" class="action-btn action-btn-edit" title="Edit" onclick="editSalary(' +
                                 sm.id + ',' + sm.gross_salary + ',\'' + sm.entry_type + '\',\'' + sm
@@ -5710,6 +5744,10 @@
 
             SalaryMid = id;
             EmpMid = empId;
+            // Convert "30/Jun/2025" to "30-Jun-2025" format
+
+            // console.log(effective_from);
+            EffectiveDate = effective_from ? effective_from.replace(/\//g, '-') : '';
 
             // Set modal header
             $('#breakdown-emp-name').text(empName);
@@ -6103,6 +6141,7 @@
                 },
                 url: route('show-policy-distribution'),
                 success: function(data) {
+                    PayrollItems = data.PayrollItems;
                     // Hide spinner, show tables
                     $('#salary-distribution-spinner').hide();
                     $('#Allowance-distribution-table').closest('.card').fadeIn(200);
@@ -6114,7 +6153,7 @@
                     // Use baseAmount for percentage calculation
                     // First, process type 1 (Salary) and build a map of payroll_item_id to amount
                     var type1AmountMap = {};
-                    data.forEach(function(item) {
+                    data.result.forEach(function(item) {
                         if (item.type == 1) {
                             var amount = '';
                             if (item.amount_type === 'Percentage') {
@@ -6138,7 +6177,7 @@
                         }
                     });
                     // Now process type 2 and 3 (Allowance/Deduction)
-                    data.forEach(function(item) {
+                    data.result.forEach(function(item) {
                         if (item.type == 2 || item.type == 3) {
                             var baseForThis = baseAmount;
                             if (item.applied_on) {
@@ -6190,7 +6229,7 @@
                             var dateId = 'eff-date-' + Math.random().toString(36).substr(2, 9);
                             var dateSpan =
                                 '<span class="effective-from-span cursor-pointer" id="' +
-                                dateId + '">' + formattedEffDate +
+                                dateId + '">' + EffectiveDate +
                                 ' <i class="fa fa-calendar ms-1"></i></span>';
                             var rowHtml = '<tr>' +
                                 '<td class="d-none">' + (item.payroll_item_id || '') + '</td>' +
@@ -6298,33 +6337,99 @@
                 if (tableId === 'salary-distribution-table') {
                     // Salary: [hidden id, name, amount]
                     rowData.amount = tds.eq(2).find('span').text().trim() || tds.eq(2).text().trim() || '0';
-                    rowData.effective_date = '';
+                    rowData.effective_date = EffectiveDate;
+                    rowData.type = 1;
                 } else if (tableId === 'Allowance-distribution-table' || tableId === 'Deduction-distribution-table') {
                     // Allowance/Deduction: [hidden id, name, date, amount, delete]
                     rowData.effective_date = tds.eq(2).find('span').text().trim() || tds.eq(2).text().trim() || '';
                     var $amountTd = tds.eq(3);
                     rowData.amount = $amountTd.find('input').val() || $amountTd.find('span').text().trim() || $amountTd.text().trim() || '0';
+                    rowData.type = tableId === 'Allowance-distribution-table' ? 2 : 3;
                 }
                 allDistributionData.push(rowData);
             });
 
             console.log(allDistributionData);
 
-            var rowData = {
-                salary_mid: salary_mid,
-                emp_mid: emp_mid,
-                company_type: $checkedRow.find('.company-type-select').val(),
-                company_id: $checkedRow.find('.company-id-select').val(),
-                payment_type: $checkedRow.find('.payment-type-select').val(),
-                bank_name: $checkedRow.find('.bank-name-input').val(),
-                account_no: $checkedRow.find('.account-no-input').val(),
-                amount: ($checkedRow.find('.amount-input').val() || '0').replace(/,/g, ''),
-                payroll_item_id: $allDistributionRows.find('td:first').text() || null,
-                all_distribution_data: allDistributionData
-            };
 
-            console.log('Selected company row:', rowData);
         }
+
+        function addAllowance() {
+            // Filter PayrollItems: type==2 and not in Allowance-distribution-table
+            var usedIds = [];
+            $('#Allowance-distribution-table tbody tr').each(function() {
+                var id = $(this).find('td').eq(0).text().trim();
+                if (id) usedIds.push(id);
+            });
+
+            var filtered = PayrollItems.filter(function(item) {
+                return item.type == 2 && !usedIds.includes(item.payroll_item_id.toString());
+            });
+
+            // Populate table
+            var $tbody = $('#payrollItemsTable tbody');
+            $tbody.empty();
+            filtered.forEach(function(item) {
+                var row = `<tr>
+                    <td>${item.payroll_item_id}</td>
+                    <td>${item.item_name}</td>
+                    <td>${item.amount_type}</td>
+                    <td>${item.flat}</td>
+                    <td>${item.percent}</td>
+                    <td><button class="btn btn-success btn-sm add-allowance-btn" data-id="${item.payroll_item_id}">Add</button></td>
+                </tr>`;
+                $tbody.append(row);
+            });
+
+            // Show modal
+            $('#payrollItemsModal').modal('show');
+        }
+
+        $(document).on('click', '.add-allowance-btn', function() {
+            var id = $(this).data('id');
+            var item = PayrollItems.find(function(i) { return i.payroll_item_id == id; });
+            if (!item) return;
+
+            var deleteBtn =
+                            '<div class="d-flex justify-content-center align-items-center h-100 w-100 cursor-pointer"><i class="fa-regular fa-trash-can text-danger delete-policy-row"></i></div>';
+
+            var dateId = 'eff-date-' + Math.random().toString(36).substr(2, 9);
+            var dateSpan ='<span class="effective-from-span cursor-pointer" id="' +dateId + '">' + EffectiveDate + ' <i class="fa fa-calendar ms-1"></i></span>';
+
+            // Add new row to Allowance-distribution-table
+            var newRow = `<tr>
+                <td class="d-none">${item.payroll_item_id}</td>
+                <td>${item.item_name}</td>
+                <td>${dateSpan}</td>
+                <td><input type="text" class="form-control amount-input" value="${item.flat}"></td>
+                <td class="delete-col">${deleteBtn}</td>
+            </tr>`;
+            $('#Allowance-distribution-table tbody').append(newRow);
+
+            // Initialize daterangepicker after row is added
+            setTimeout(function() {
+
+                $('#' + dateId).daterangepicker({
+                    singleDatePicker: true,
+                    showDropdowns: true,
+                    autoApply: true,
+                    autoUpdateInput: false,
+                    locale: {
+                        format: 'DD-MMM-YYYY'
+                    }
+                }, function(start) {
+                    $('#' + dateId).html(start.format(
+                            'DD-MMM-YYYY') +
+                        ' <i class="fa fa-calendar ms-1"></i>'
+                    );
+                });
+            }, 0);
+
+            // Remove from modal table
+            $(this).closest('tr').remove();
+        });
+
+
     </script>
 @endsection
 
