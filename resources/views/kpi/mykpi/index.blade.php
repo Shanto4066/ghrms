@@ -44,7 +44,7 @@
         <h2 class="fs-lg fw-medium me-auto">My KPIs</h2>
         <div class="w-sm-auto d-flex mb-3">
             <a href="{{ route('ownKpi.achivement') }}" class="btn btn-primary"><i class="fas fa-plus-circle me-2"></i>Input
-                Achivemnet
+                Achivement
             </a>
         </div>
     </div>
@@ -244,7 +244,7 @@
                                         <div class="row mt-4">
                                             <div class="col-12">
                                                 <div class="border rounded p-3">
-                                                    <h6 class="text-muted mb-3"><i class="fas fa-edit me-2"></i>Achivemnet
+                                                    <h6 class="text-muted mb-3"><i class="fas fa-edit me-2"></i>Achivement
                                                         Input</h6>
                                                     <div class="row">
                                                         <input type="hidden" id="kpi_assign_id" name="kpi_assign_id">
@@ -271,6 +271,12 @@
                                                         <small class="text-danger" id="evaluation_error"
                                                             style="display: none;">Evaluation cannot exceed target
                                                             value</small>
+
+                                                        <div class="col-md-12 mb-3">
+                                                            <label class="form-label">Comment (If any)</label>
+                                                            <textarea class="form-control" placeholder="Write your comment here"
+                                                                    id="own_comment" name="own_comment" cols="3" rows="2"></textarea>
+                                                        </div>
 
                                                     </div>
                                                 </div>

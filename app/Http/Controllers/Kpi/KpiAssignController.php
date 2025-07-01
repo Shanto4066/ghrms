@@ -182,10 +182,11 @@ class KpiAssignController extends Controller
 
             $kpiAssign = KpiAssign::findOrFail($kpiAssignId);
             $kpiPerformance = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->where('frequency_value', $frequencyValue)->first();
-
+            // dd($kpiPerformance);
             if ($kpiPerformance) {
                 //update
                 $kpiPerformance->own_assessment = $ownAssessment;
+                $kpiPerformance->own_comment = $request->own_comment; // own comment
                 $kpiPerformance->updated_by = Auth::id();
                 $kpiPerformance->save();
             } else {
@@ -194,6 +195,7 @@ class KpiAssignController extends Controller
                 $kpiPerformance->kpi_assign_id = $kpiAssignId;
                 $kpiPerformance->frequency_value = $frequencyValue;
                 $kpiPerformance->own_assessment = $ownAssessment;
+                $kpiPerformance->own_comment = $request->own_comment; // own comment
                 $kpiPerformance->created_by = Auth::id();
                 $kpiPerformance->save();
             }

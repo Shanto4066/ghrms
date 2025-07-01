@@ -15,6 +15,8 @@ class KpiPerformance extends Model
         'frequency_value',
         'own_assessment',
         'lm_assessment',
+        'own_comment',
+        'lm_comment',
         'created_by',
         'updated_by',
     ];

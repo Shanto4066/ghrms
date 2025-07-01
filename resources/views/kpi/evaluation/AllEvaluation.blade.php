@@ -204,6 +204,16 @@
                                             </div>
                                         </div>
 
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <div class="border rounded p-3">
+                                                    <h6 class="text-muted mb-2"><i
+                                                            class="fas fa-balance-scale me-2"></i>Employee Comment</h6>
+                                                    <p id="own_comment" class="mb-0 fw-bold"></p>
+                                                </div>
+                                            </div>
+                                        </div>
+
                                         <!-- User Input Section -->
                                         <div class="row mt-4">
                                             <div class="col-12">
@@ -227,6 +237,11 @@
                                                         <small class="text-danger" id="evaluation_error"
                                                             style="display: none;">Evaluation cannot exceed target
                                                             value</small>
+                                                        <div class="col-md-12 mb-3">
+                                                            <label class="form-label">Comment (If any)</label>
+                                                            <textarea class="form-control" placeholder="Write your comment here" id="lm_comment" name="lm_comment"
+                                                                cols="3" rows="2"></textarea>
+                                                        </div>
 
                                                     </div>
                                                 </div>
@@ -400,6 +415,7 @@
             $('#emp_company').html(row.emp.company);
             // set frequency_value
             $('#frequency_value').html(row.frequency_value);
+            $('#own_comment').html(row.own_comment);
             $('#own_assessment').html(row.own_assessment);
 
 
