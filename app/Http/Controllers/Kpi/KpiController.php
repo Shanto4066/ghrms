@@ -53,6 +53,7 @@ class KpiController extends Controller
             // ->whereHas('kra.department', function ($query) {
             //     $query->where('id', Auth::user()->emp_detail->department_id);
             // })
+            ->where('department_id', Auth::user()->emp_detail->department_id)
             ->get();
         }
 
