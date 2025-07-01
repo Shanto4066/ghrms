@@ -35,6 +35,10 @@ function datetime_format(date) {
     return df;
 }
 
+function onlyNumberWithFormat(inputField) {
+    var value = $(inputField).val().replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+    $(inputField).val(value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+}
 
 function initCap(value) {
     return value

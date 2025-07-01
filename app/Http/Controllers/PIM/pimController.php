@@ -1279,22 +1279,52 @@ class pimController extends Controller
     public function showSaveSalaryDistribution(Request $request)
     {
 
+        $company_type = $request->company_type;
+        $company_id = $request->company_id;
+
+        $PayrollItems = DB::table('payroll_items as pi')
+        ->select([
+            'pi.item_name',
+            'pi.id as payroll_item_id',
+            'pi.type',
+            DB::raw('nvl(pd.editable_item, 0) as editable_item')
+        ])
+        ->leftJoin('payroll_details as pd', 'pd.payroll_item_id', '=', 'pi.id')
+        ->leftJoin('payroll_masters as pm', function($join) use ($company_type, $company_id) {
+            $join->on('pm.id', '=', 'pd.payroll_master_id')
+                 ->where('pm.company_type', '=', $company_type)
+                 ->where('pm.company_id', '=', $company_id);
+        })
+        ->where('pi.status', 1)
+        ->where('pi.type', '<>', 1)
+        ->distinct()
+        ->get();
+
         $salary_ds = DB::table('salary_ds as ds')
         ->join('payroll_items as pi', 'ds.payroll_item_id', '=', 'pi.id')
-        ->select(
+        ->join('payroll_details as pd', 'pd.payroll_item_id', '=', 'pi.id')
+        ->join('payroll_masters as pm', function ($join) use ($request) {
+            $join->on('pm.id', '=', 'pd.payroll_master_id')
+                ->where('pm.company_type', '=', $request->company_type)
+                ->where('pm.company_id', '=', $request->company_id);
+        })
+        ->select([
             'ds.type',
             'pi.item_name',
             'ds.payroll_item_id',
             'ds.effective_from',
-            'ds.amount'
-        )
+            'ds.amount',
+            DB::raw('IFNULL(pd.editable_item, 0) as editable_item'),
+            'ds.company_amount'
+        ])
         ->where('ds.emp_mid', $request->emp_mid)
         ->where('ds.salary_mid', $request->salary_mid)
         ->where('ds.company_type', $request->company_type)
         ->where('ds.company_id', $request->company_id)
         ->get();
 
-        return response()->json(['salary_ds' =>  $salary_ds]);
+
+        return response()->json(['salary_ds' =>  $salary_ds, 'PayrollItems' => $PayrollItems]);
     }
 
     public function saveSalaryDistribution(Request $request)
@@ -1354,5 +1384,20 @@ class pimController extends Controller
             DB::rollBack();
             return response()->json(['success' => false, 'message' => 'Error saving salary distribution: ' . $e->getMessage()], 500);
         }
+    }
+
+    public function deleteSalaryDistributionCompanyRow(Request $request)
+    {
+        $company_type = $request->company_type;
+        $company_id = $request->company_id;
+        $emp_mid = $request->emp_mid;
+        $salary_mid = $request->salary_mid;
+
+        salary_ds::where('company_type', $company_type)
+            ->where('company_id', $company_id)
+            ->where('emp_mid', $emp_mid)
+            ->where('salary_mid', $salary_mid)
+            ->delete();
+        return response()->json(['success' => true, 'message' => 'Salary distribution company row deleted successfully.']);
     }
 }
