@@ -160,7 +160,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/destroy-payroll-item',[PayrollItemController::class,'destroy'])->name('destroy-payroll-item');
 
     Route::get('/get-all-payroll-item-list-by-id-{id}', [PayrollItemController::class, 'getAllPayrollItemListById'])->name('payroll.get-all-payroll-item-list-by-id');
-    Route::post('/save-salary-distribution', [pimController::class, 'saveSalaryDistribution'])->name('salary.distribution.save');
+
 
     //payroll-policy
     Route::get('/payroll-policy-list', [PayrollMasterController::class, 'index'])->name('payroll.payroll-policy');
@@ -282,6 +282,8 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/pim-salary-create/{emp_id}', [pimController::class, 'salaryCreate'])->name('pim-salary-create');
     Route::post('/salary-existing-distribution', [pimController::class, 'showExistingDistribution'])->name('salary-existing-distribution');
     Route::post('/show-policy-distribution', [pimController::class, 'showPolicyDistribution'])->name('show-policy-distribution');
+    Route::post('/saveSalaryDistribution', [pimController::class, 'saveSalaryDistribution'])->name('saveSalaryDistribution');
+    Route::post('/showSaveSalaryDistribution', [pimController::class, 'showSaveSalaryDistribution'])->name('showSaveSalaryDistribution');
 
     // weekend Management
     Route::get('/weekend-list', [WeekendController::class, 'index'])->name('weekend.index');
