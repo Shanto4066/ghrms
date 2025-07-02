@@ -71,6 +71,10 @@ return new class extends Migration
             $table->boolean('approved_succession_planing_pool')->default(false);
             $table->boolean('approved_hipo')->default(false);
             $table->boolean('approve_training_recommended')->default(false);
+            $table->boolean('status')->default(false);
+            $table->boolean('lm_status')->default(false);
+            $table->boolean('hobu_status')->default(false);
+            $table->boolean('hr_status')->default(false);
 
             $table->decimal('core_score', 5, 2)->default(0);
             $table->decimal('kpi_score', 5, 2)->default(0);

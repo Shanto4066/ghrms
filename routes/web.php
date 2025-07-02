@@ -468,6 +468,11 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/get-apprisal-data-by-empid/hrd/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid_hrd'])->name('appraisal.get-apprisal-data-by-empid-hrd');
     Route::get('/get-apprisal-data-by-empid/mgt/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid_mgt'])->name('appraisal.get-apprisal-data-by-empid-mgt');
 
+    // lm evaluation report
+    Route::get('/appraisal.get-apprisal-data-by-empid-lm-evaluation/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid_lm_evaluation'])->name('appraisal.get_apprisal_data_by_empid_lm_evaluation');
+    Route::get('/appraisal.get-apprisal-data-by-empid-hobu-evaluation/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid_hobu_evaluation'])->name('appraisal.get_apprisal_data_by_empid_hobu_evaluation');
+    Route::get('/appraisal.get-apprisal-data-by-empid-hr-evaluation/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid_hr_evaluation'])->name('appraisal.get_apprisal_data_by_empid_hr_evaluation');
+
     // New route for bulk LM assessment saving
     Route::post('/kpi/lm-assessment/bulk', [KpiEvaluationController::class, 'saveBulkLmAssessment'])->name('kpi.lmAssessment.bulk');
 

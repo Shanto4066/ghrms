@@ -16,7 +16,7 @@
                         <div class="card-body text-center">
                             <div class="d-flex aligh-center justify-content-center  mb-3">
 
-                                <img id="emp_image" src="{{ asset($kpi_assign[0]->image_path ?? 'default-avatar.png') }}"
+                                <img id="emp_image" src="{{ asset('/public/'.$kpi_assign[0]->image_path ?? 'default-avatar.png') }}"
                                     alt="Employee" class="rounded-circle"
                                     style="width: 100px; height: 100px; object-fit: cover;">
                             </div>
@@ -72,6 +72,7 @@
 
                                         @foreach ($kpi_assign as $kpi_a)
                                             <tr>
+
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $kpi_a->kra_name }}</td>
                                                 <td>{{ $kpi_a->name }}</td>
@@ -1076,6 +1077,8 @@
                 lm_training_recommended: $('#training_recommended').is(':checked') ? 1 : 0,
                 lm_training_name: $('#training_name').val(),
                 incomplete_kpi_agreed: $('#agreed').is(':checked') ? 1 : 0,
+                lm_status: 1,
+                status: 1, // Assuming this is the status for LM evaluation
             };
 
             // Show loading state
