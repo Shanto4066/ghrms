@@ -72,6 +72,7 @@
 
                                         @foreach ($kpi_assign as $kpi_a)
                                             <tr>
+
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $kpi_a->kra_name }}</td>
                                                 <td>{{ $kpi_a->name }}</td>

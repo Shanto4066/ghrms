@@ -287,9 +287,10 @@
                                 <div class="d-flex justify-content-between align-items-center" style="min-width:120px;">
                                     <span>
                                         <i class="fas fa-list-ol text-info" style="font-size:1.1em;"></i>
-                                        <span class="ms-1" style="font-size:1.05em;">Total Achivement</span>
+                                        <span class="ms-1" style="font-size:1.05em;">Total Achivement </span>
                                     </span>
-                                    <span class="value-badge">${totalKpi}</span>
+
+                                    <span class="value-badge ps-2">${totalKpi}</span>
                                 </div>
                             </div>
                         `;
