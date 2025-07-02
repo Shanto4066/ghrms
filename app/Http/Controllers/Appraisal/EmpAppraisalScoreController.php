@@ -120,6 +120,8 @@ class EmpAppraisalScoreController extends Controller
         $app->approved_hipo = $request->approved_hipo;
         $app->approve_training_recommended = $request->approve_training_recommended;
         $app->approved_designation_name = $request->approved_designation_name;
+        $app->status = 4;
+
         $app->save();
         // dd($app);
         return response()->json(['success' => true, 'data' => $app]);

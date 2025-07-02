@@ -359,6 +359,9 @@
                         else if(row.status == 3){
                             html += '<div class="badge kpi-status-badge bg-success">HR Evaluation Complete</div>';
                         }
+                        else if(row.status == 4){
+                            html += '<div class="badge kpi-status-badge bg-success">Complete</div>';
+                        }
                         else{
                             html += '<div class="badge kpi-status-badge bg-danger"> Evaluation Pending</div>';
 
@@ -430,10 +433,13 @@
                                     row.emp_id + ')">' +
                                     '<i class="fas fa-eye me-1"></i> HR View</button>';
                             }
-                            html +=
-                                '<button type="button" class="btn btn-sm w3-red" onclick="viewDetailsMGT(' +
-                                row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i>Final Decision</button>';
+                            if(row.status !=4){
+
+                                html +=
+                                    '<button type="button" class="btn btn-sm w3-red" onclick="viewDetailsMGT(' +
+                                    row.emp_id + ')">' +
+                                    '<i class="fas fa-eye me-1"></i>Final Decision</button>';
+                            }
 
                         }
 
