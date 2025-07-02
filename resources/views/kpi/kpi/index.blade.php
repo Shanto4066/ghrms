@@ -64,14 +64,6 @@
                 <form id="kpi-form">
                     @csrf
                     <div class="modal-body">
-                        <div class="mb-4 mt-5">
-                            <label for="name" class="form-label">
-                                <i class="fas fa-tag me-2"></i>KPI Name
-                            </label>
-                            <input type="text" class="form-control" id="name" name="name" required
-                                placeholder="Enter KPI name">
-                            <input type="hidden" class="form-control" value="0" id="rowId" name="rowId">
-                        </div>
                         <div class="mb-4">
                             <label for="kra_id" class="form-label">
                                 <i class="fas fa-list me-2"></i>KRA
@@ -104,11 +96,13 @@
                                             <select class="form-select" id="department_ids" name="department_id" required>
                                                 <option value="">=Department=</option>
                                                 @foreach ($departments as $department)
-                                                    @if ((Auth::user()->role_id == 1) || (Auth::user()->role_id == 7) || (Auth::user()->role_id == 6))
-                                                        <option value="{{ $department->id }}">{{ $department->depart_name }}</option>
+                                                    @if (Auth::user()->role_id == 1 || Auth::user()->role_id == 7 || Auth::user()->role_id == 6)
+                                                        <option value="{{ $department->id }}">{{ $department->depart_name }}
+                                                        </option>
                                                     @else
-                                                    <option selected value="{{ $department->id }}">{{ $department->depart_name }}
-                                                    </option>
+                                                        <option selected value="{{ $department->id }}">
+                                                            {{ $department->depart_name }}
+                                                        </option>
                                                     @endif
                                                 @endforeach
                                             </select>
@@ -118,6 +112,15 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="mb-4 mt-5">
+                            <label for="name" class="form-label">
+                                <i class="fas fa-tag me-2"></i>KPI Name
+                            </label>
+                            <input type="text" class="form-control" id="name" name="name" required
+                                placeholder="Enter KPI name">
+                            <input type="hidden" class="form-control" value="0" id="rowId" name="rowId">
+                        </div>
+
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
