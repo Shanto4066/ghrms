@@ -430,6 +430,9 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/store-kpi', [KpiController::class, 'store'])->name('store.kpi');
     Route::get('/kpi-delete', [KpiController::class, 'delete'])->name('kpi.delete');
 
+    Route::get('/kpi-config-list', [KpiController::class, 'kpiConfig'])->name('mkpi.kpiConfig');
+
+
     //own kpi
     Route::get('/own-kpi-list', [KpiAssignController::class, 'ownKpi'])->name('ownKpi.index');
     Route::get('/own-kpi-achivement', [KpiAssignController::class, 'achivement'])->name('ownKpi.achivement');
