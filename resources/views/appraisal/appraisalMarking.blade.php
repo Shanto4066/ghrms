@@ -63,7 +63,7 @@
                                             <th>KRA</th>
                                             <th>KPIs</th>
                                             <th>Weight</th>
-                                            <th>Achived Weight</th>
+                                            <th>Weighted Achivement</th>
                                             <th>Target</th>
                                             <th>Achivement (%)</th>
                                         </tr>
@@ -127,7 +127,7 @@
                                                 {{-- {{ array_sum(array_column($kpi_assign->toArray(), 'target')) }} --}}
                                             </td>
                                             <td class="text-center">
-                                                <b>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'target')) : 0, 2) }}%</b>
+                                                {{-- <b>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'target')) : 0, 2) }}%</b> --}}
                                             </td>
                                         </tr>
                                     </tfoot>

@@ -100,4 +100,24 @@ class KpiController extends Controller
         }
     }
 
+
+    public function kpiConfig()
+    {
+        // Fetch all KPIs from the database
+        $periods = Kpi_period::where('status', 1)->get();
+
+        if (Auth::user()->role_id == 1 || Auth::user()->role_id == 11 ) {
+            $kras    = Kra::where('status', 1)->get(['id', 'kra_name','department_id']);
+            $departments = departments::where('depart_status', 1)->orderBy('id', 'DESC')->get();
+        } else {
+            $kras    = Kra::where('status', 1)
+            // ->where('department_id', Auth::user()->emp_detail->department_id)
+            ->get(['id', 'kra_name','department_id']);
+            $departments = departments::where('id', Auth::user()->emp_detail->department_id)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
+        }
+
+        // Return the KPIs to the view
+        return view('kpi.kpi.kpiConfig', compact('periods', 'kras', 'departments'));
+    }
+
 }

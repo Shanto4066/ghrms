@@ -262,8 +262,8 @@
                                                             <div class="input-group">
                                                                 <input type="number" class="form-control"
                                                                     id="own_assessment" name="own_assessment"
-                                                                    min="0" max="100" step="2"
-                                                                    oninput="validateEvaluation(this)">
+                                                                    min="0" step="2">
+                                                                    {{-- oninput="validateEvaluation(this)" --}}
                                                                 <span class="input-group-text"><i
                                                                         class="fa-solid fa-handshake-angle"></i></span>
                                                             </div>
@@ -476,9 +476,11 @@
             // Add event listener for achievement input
             $('#own_assessment').on('input', function() {
                 const newValue = $(this).val();
-                if (validateEvaluation(this)) {
+                // console.log(newValue);
+
+                // if (validateEvaluation(this)) {
                     updateProgressBar(row.target, newValue);
-                }
+                // }
             });
 
             // Show the modal
@@ -520,18 +522,20 @@
 
         function validateEvaluation(input) {
             const value = parseFloat(input.value);
+            // console.log(value);
+
             const target = parseFloat($('#kpi_target').text());
 
             const errorElement = $('#evaluation_error');
 
-            if (value > target) {
-                errorElement.css('display', 'block');
-                input.value = target;
-                return false;
-            } else {
+            // if (value > target) {
+            //     errorElement.css('display', 'block');
+            //     input.value = target;
+            //     return false;
+            // } else {
                 errorElement.css('display', 'none');
                 return true;
-            }
+            // }
         }
 
         function updateProgressBar(target, achieved) {
@@ -539,13 +543,17 @@
             const progressBar = $('#progress_bar');
 
             progressBar.css('width', progressPercentage + '%');
+            console.log(progressPercentage);
 
             // Set progress bar color based on achievement
             if (progressPercentage >= 100) {
+                console.log('tes');
+
                 progressBar.removeClass('bg-warning bg-danger').addClass('bg-success');
             } else if (progressPercentage >= 80) {
                 progressBar.removeClass('bg-success bg-danger').addClass('bg-warning');
-            } else {
+            }
+            else {
                 progressBar.removeClass('bg-success bg-warning').addClass('bg-danger');
             }
         }
