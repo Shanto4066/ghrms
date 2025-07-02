@@ -78,6 +78,8 @@ class AppraisalController extends Controller
                 DB::raw('(SELECT COUNT(*) > 0 FROM v_emp_info as vei WHERE vei.hobu_id = ' . $userId . ') as is_hobu')
             )
             ->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
+            ->leftJoin('emp_appraisal_scores as eas', 'kpi_assigns.emp_id', '=', 'eas.emp_mid')
+
             ->join('kpi_periods as kp', 'kpi_assigns.period_id', '=', 'kp.id')
             ->where(function ($query) use ($userId) {
                 $query->where('v_emp_info.hobu_id', $userId)
