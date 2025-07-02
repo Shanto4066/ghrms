@@ -55,81 +55,84 @@
                                 each competency. Maximum score is shown for each item.
                             </div>
 
-                            <table class="table table-sm table-bordered small mb-2">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th>#SL</th>
-                                        <th>KRA</th>
-                                        <th>KPIs</th>
-                                        <th>Weight</th>
-                                        <th>Achived Weight</th>
-                                        <th>Target</th>
-                                        <th>Achivement (%)</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-
-                                    @foreach ($kpi_assign as $kpi_a)
+                            <div class="table-responsive">
+                                <table class="table table-sm table-bordered small mb-2">
+                                    <thead class="table-light">
                                         <tr>
-                                            <td>{{ $loop->iteration }}</td>
-                                            <td>{{ $kpi_a->kra_name }}</td>
-                                            <td>{{ $kpi_a->name }}</td>
-                                            <td class="text-center">{{ $kpi_a->weight }}</td>
-                                            <td class="text-center">{{ $kpi_a->achive_weight }} </td>
-                                            <td class="text-center">{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
-                                                    {{ $kpi_a->measure_by }}) </small>
-                                                <br>
-                                                @php
-                                                    if ($kpi_a->frequency == 'Monthly') {
-                                                        $total = 12;
-                                                    } elseif ($kpi_a->frequency == 'Quarterly') {
-                                                        $total = 4;
-                                                    } elseif ($kpi_a->frequency == 'Yearly') {
-                                                        $total = 1;
-                                                    } else {
-                                                        $total = 52;
-                                                    }
-
-                                                    $count = 0;
-                                                    if ($kpi_a->pid != $total) {
-                                                        $count++;
-                                                    } else {
-                                                    }
-                                                @endphp
-                                                @if ($kpi_a->pid != $total)
-                                                    <span class="text-danger">{{ $kpi_a->pid }} out of
-                                                        {{ $total }}</span>
-                                                @else
-                                                    <span class="text-success">{{ $kpi_a->pid }} out of
-                                                        {{ $total }}</span>
-                                                @endif
-
-                                                <br>
-
-                                            </td>
-                                            <td class="text-center">{{ $kpi_a->kpi_percent }}</td>
+                                            <th>#SL</th>
+                                            <th>KRA</th>
+                                            <th>KPIs</th>
+                                            <th>Weight</th>
+                                            <th>Achived Weight</th>
+                                            <th>Target</th>
+                                            <th>Achivement (%)</th>
                                         </tr>
-                                    @endforeach
+                                    </thead>
+                                    <tbody>
 
-                                </tbody>
-                                <tfoot>
-                                    <tr>
-                                        <td class="text-end fw-bold" colspan="3"><b>KPI Total</b></td>
-                                        <td class="text-center">
-                                            <b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b>
-                                        </td>
-                                        <td class="text-center"><b><span
-                                                    class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
-                                        </td>
-                                        <td class="text-center">
-                                            {{-- {{ array_sum(array_column($kpi_assign->toArray(), 'target')) }} --}}
-                                        </td>
-                                        <td class="text-center">
-                                            <b>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'target')) : 0, 2) }}%</b>
-                                        </td>
-                                    </tr>
-                                </tfoot>
-                            </table>
+                                        @foreach ($kpi_assign as $kpi_a)
+                                            <tr>
+                                                <td>{{ $loop->iteration }}</td>
+                                                <td>{{ $kpi_a->kra_name }}</td>
+                                                <td>{{ $kpi_a->name }}</td>
+                                                <td class="text-center">{{ $kpi_a->weight }}</td>
+                                                <td class="text-center">{{ $kpi_a->achive_weight }} </td>
+                                                <td class="text-center">{{ $kpi_a->target }}
+                                                    <small>({{ $kpi_a->frequency }} -
+                                                        {{ $kpi_a->measure_by }}) </small>
+                                                    <br>
+                                                    @php
+                                                        if ($kpi_a->frequency == 'Monthly') {
+                                                            $total = 12;
+                                                        } elseif ($kpi_a->frequency == 'Quarterly') {
+                                                            $total = 4;
+                                                        } elseif ($kpi_a->frequency == 'Yearly') {
+                                                            $total = 1;
+                                                        } else {
+                                                            $total = 52;
+                                                        }
+
+                                                        $count = 0;
+                                                        if ($kpi_a->pid != $total) {
+                                                            $count++;
+                                                        } else {
+                                                        }
+                                                    @endphp
+                                                    @if ($kpi_a->pid != $total)
+                                                        <span class="text-danger">{{ $kpi_a->pid }} out of
+                                                            {{ $total }}</span>
+                                                    @else
+                                                        <span class="text-success">{{ $kpi_a->pid }} out of
+                                                            {{ $total }}</span>
+                                                    @endif
+
+                                                    <br>
+
+                                                </td>
+                                                <td class="text-center">{{ $kpi_a->kpi_percent }}</td>
+                                            </tr>
+                                        @endforeach
+
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td class="text-end fw-bold" colspan="3"><b>KPI Total</b></td>
+                                            <td class="text-center">
+                                                <b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b>
+                                            </td>
+                                            <td class="text-center"><b><span
+                                                        class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
+                                            </td>
+                                            <td class="text-center">
+                                                {{-- {{ array_sum(array_column($kpi_assign->toArray(), 'target')) }} --}}
+                                            </td>
+                                            <td class="text-center">
+                                                <b>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'target')) : 0, 2) }}%</b>
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
 
                             @if ($count > 0)
                                 <div class="my-5 float-end">
@@ -636,7 +639,7 @@
 
                                         <div class="col-md-3 mt-2">
                                             <label class="form-check-label" for="">
-                                               <b> Market Adjustment</b>
+                                                <b> Market Adjustment</b>
                                             </label>
 
                                             <input class="form-control " type="text" id="recommended_amount"
@@ -644,7 +647,7 @@
                                         </div>
                                         <div class="col-md-3 mt-2">
                                             <label class="form-check-label" for="">
-                                               <b> Recommended Gross Salary</b>
+                                                <b> Recommended Gross Salary</b>
                                             </label>
 
                                             <input class="form-control " type="text" id="gross_recommended_amount"
@@ -699,19 +702,19 @@
                                 <div class="mb-2 mt-3 ">
                                     <div class="row">
                                         <div class="col-md-5 ml-3">
-                                            <div class="row" >
+                                            <div class="row">
                                                 <div class="col-md-10">
                                                     <span class="fw-bold">Succession Planning Pool</span>
                                                 </div>
 
                                                 <div class="col-md-2"></div>
-                                                <div style="margin-left: 19px"
-                                                    class="col-md-2 mt-2 form-check">
+                                                <div style="margin-left: 19px" class="col-md-2 mt-2 form-check">
                                                     <input class="form-check-input" type="checkbox" id=""
                                                         name="succession_planing_pool" value="1">
                                                     <label for="">Yes</label>
                                                 </div>
-                                                <div class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
+                                                <div
+                                                    class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
 
                                                 </div>
                                             </div>
@@ -745,7 +748,7 @@
                                 <div class="mb-2 mt-3 ">
                                     <div class="row mt-2">
 
-                                        <div class="col-md-12 " >
+                                        <div class="col-md-12 ">
                                             <span class="fw-bold">Training Recommended</span>
                                         </div>
                                         <div class="col-md-3 mt-2 form-check" style="padding-left: 19px;">
@@ -952,7 +955,7 @@
                 new Intl.NumberFormat().format(parseFloat($('#present_salary').val()) + parseFloat(new_salary))
             );
 
-            $('#auto_increment_salary').val( new_salary);
+            $('#auto_increment_salary').val(new_salary);
             return {
                 coreScore: coreScore.toFixed(2),
                 sectionAScore,
@@ -1022,10 +1025,10 @@
             }
 
             if ($("#incrementCheckbox").prop('checked') != true) {
-                    message('Increment Recommendation Not Checked', '#FF0000', 'white', 'error', 'Error');
-                    $('#incrementCheckbox').focus();
-                    return false;
-                }
+                message('Increment Recommendation Not Checked', '#FF0000', 'white', 'error', 'Error');
+                $('#incrementCheckbox').focus();
+                return false;
+            }
 
             var promotionCheckbox = $('#promotionCheckbox').is(':checked') ? 1 : 0;
             if (promotionCheckbox == 1) {

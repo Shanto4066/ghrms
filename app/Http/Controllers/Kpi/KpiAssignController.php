@@ -277,9 +277,7 @@ class KpiAssignController extends Controller
                 $query->where('v_emp_info.hobu_id', $userId)
                       ->orWhere('v_emp_info.lm_id', $userId)
                       ->orWhereIn('v_emp_info.lm_id', function ($subquery) use ($userId) {
-                          $subquery->select('id')
-                                  ->from('v_emp_info')
-                                  ->where('hobu_id', $userId);
+                          $subquery->select('id')->from('v_emp_info')->where('hobu_id', $userId);
                       })
                       ->orWhere('v_emp_info.id', $userId);
             })
@@ -350,5 +348,22 @@ class KpiAssignController extends Controller
         return response()->json([
             'kpis' => $kpis
         ]);
+    }
+
+    public function deleteKpiAssign($id)
+    {
+        try {
+            DB::beginTransaction();
+
+            $kpiAssign = KpiAssign::find($id);
+            $kpiAssign->delete();
+
+            DB::commit();
+
+            return response()->json(['success' => true, 'message' => 'KPI deleted successfully']);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json(['success' => false, 'message' => $e->getMessage()]);
+        }
     }
 }

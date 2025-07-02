@@ -43,9 +43,9 @@
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
         <h2 class="fs-lg fw-medium me-auto">My KPIs</h2>
         <div class="w-sm-auto d-flex mb-3">
-            <a href="{{ route('ownKpi.achivement') }}" class="btn btn-primary"><i class="fas fa-plus-circle me-2"></i>Input
+            {{-- <a href="{{ route('ownKpi.achivement') }}" class="btn btn-primary"><i class="fas fa-plus-circle me-2"></i>Input
                 Achivement
-            </a>
+            </a> --}}
         </div>
     </div>
 
@@ -274,10 +274,15 @@
 
                                                         <div class="col-md-12 mb-3">
                                                             <label class="form-label">Comment (If any)</label>
-                                                            <textarea class="form-control" placeholder="Write your comment here"
-                                                                    id="own_comment" name="own_comment" cols="3" rows="2"></textarea>
+                                                            <textarea class="form-control" placeholder="Write your comment here" id="own_comment" name="own_comment"
+                                                                cols="3" rows="2"></textarea>
                                                         </div>
 
+                                                        <div class="col-md-12 mb-3">
+                                                            <label class="form-label">Next Year Goal</label>
+                                                            <textarea class="form-control" required placeholder="Write your goal here" id="next_goal" name="next_goal"
+                                                                cols="3" rows="2"></textarea>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -667,6 +672,7 @@
                 error: function(xhr, status, error) {
                     let msg = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message :
                         'An error occurred.';
+                    console.log(msg);
 
                     // Check for duplicate entry error
                     if (msg.includes('Duplicate entry') && msg.includes('kpi_performances_unique')) {
