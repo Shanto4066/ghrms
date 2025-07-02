@@ -36,6 +36,20 @@
             margin-left: auto;
             margin-right: auto;
         }
+
+        /* Important part */
+        .modal-body{
+    height: 250px;
+    overflow-y: auto;
+}
+
+@media (min-height: 500px) {
+    .modal-body { height: 400px; }
+}
+
+@media (min-height: 800px) {
+    .modal-body { height: 600px; }
+}
     </style>
 @endsection
 
@@ -263,7 +277,7 @@
                                                                 <input type="number" class="form-control"
                                                                     id="own_assessment" name="own_assessment"
                                                                     min="0" step="2">
-                                                                    {{-- oninput="validateEvaluation(this)" --}}
+                                                                {{-- oninput="validateEvaluation(this)" --}}
                                                                 <span class="input-group-text"><i
                                                                         class="fa-solid fa-handshake-angle"></i></span>
                                                             </div>
@@ -479,7 +493,7 @@
                 // console.log(newValue);
 
                 // if (validateEvaluation(this)) {
-                    updateProgressBar(row.target, newValue);
+                updateProgressBar(row.target, newValue);
                 // }
             });
 
@@ -533,8 +547,8 @@
             //     input.value = target;
             //     return false;
             // } else {
-                errorElement.css('display', 'none');
-                return true;
+            errorElement.css('display', 'none');
+            return true;
             // }
         }
 
@@ -552,8 +566,7 @@
                 progressBar.removeClass('bg-warning bg-danger').addClass('bg-success');
             } else if (progressPercentage >= 80) {
                 progressBar.removeClass('bg-success bg-danger').addClass('bg-warning');
-            }
-            else {
+            } else {
                 progressBar.removeClass('bg-success bg-warning').addClass('bg-danger');
             }
         }

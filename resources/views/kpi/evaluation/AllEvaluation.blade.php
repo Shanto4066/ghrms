@@ -36,6 +36,23 @@
             margin-left: auto;
             margin-right: auto;
         }
+
+        .modal-body {
+            height: 250px;
+            overflow-y: auto;
+        }
+
+        @media (min-height: 500px) {
+            .modal-body {
+                height: 400px;
+            }
+        }
+
+        @media (min-height: 800px) {
+            .modal-body {
+                height: 600px;
+            }
+        }
     </style>
 @endsection
 
