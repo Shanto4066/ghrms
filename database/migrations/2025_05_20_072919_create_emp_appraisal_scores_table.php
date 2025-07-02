@@ -74,6 +74,7 @@ return new class extends Migration
             $table->boolean('status')->default(false);
             $table->boolean('lm_status')->default(false);
             $table->boolean('hobu_status')->default(false);
+            $table->boolean('hr_status')->default(false);
 
             $table->decimal('core_score', 5, 2)->default(0);
             $table->decimal('kpi_score', 5, 2)->default(0);

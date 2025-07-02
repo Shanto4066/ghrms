@@ -274,7 +274,7 @@
                     render: function(data, type, row) {
                         const weight = parseFloat(row.total_weight) || 0;
                         const badgeColor = weight === 100 ? 'success' : 'warning';
-                        const totalKpi = row.total_kpi || 0;
+                        const totalKpi = row.total_score || 0;
                         return `
                             <div class="d-flex flex-column">
                                 <div class="d-flex justify-content-between align-items-center mb-1" style="min-width:120px;">
@@ -282,24 +282,14 @@
                                         <i class="fas fa-weight-hanging text-${badgeColor}" style="font-size:1.2em;"></i>
                                         <span class="ms-1" style="font-size:1.1em;">Total Weight</span>
                                     </span>
-                                    <span class="clickable-value clickable-weight"
-                                          data-emp-id="${row.emp_id}"
-                                          data-type="weight">
-                                        <span class="value-badge">${weight}</span>
-                                        <i class="fas fa-external-link-alt ms-1 text-primary"></i>
-                                    </span>
+                                    <span class="value-badge">${weight}</span>
                                 </div>
                                 <div class="d-flex justify-content-between align-items-center" style="min-width:120px;">
                                     <span>
                                         <i class="fas fa-list-ol text-info" style="font-size:1.1em;"></i>
-                                        <span class="ms-1" style="font-size:1.05em;">Total KPI</span>
+                                        <span class="ms-1" style="font-size:1.05em;">Total Achivement</span>
                                     </span>
-                                    <span class="clickable-value clickable-kpi"
-                                          data-emp-id="${row.emp_id}"
-                                          data-type="kpi">
-                                        <span class="value-badge">${totalKpi}</span>
-                                        <i class="fas fa-external-link-alt ms-1 text-primary"></i>
-                                    </span>
+                                    <span class="value-badge">${totalKpi}</span>
                                 </div>
                             </div>
                         `;
@@ -307,39 +297,19 @@
                     width: '15%'
                 },
                 {
-                    title: '<i class="fas fa-chart-line me-2 text-primary"></i>Progress',
+                    title: '<i class="fas fa-chart-line me-2 text-primary"></i>Obtain Marks',
                     render: function(data, type, row) {
-                        function progressBar(val, color, label) {
-                            val = parseInt(val);
-                            return `
-                                <div style="margin-bottom: 8px;">
-                                    <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <small class="text-muted">${label}</small>
-                                        <small class="text-muted">${val}%</small>
-                                    </div>
-                                    <div class="progress progress-bg-${color}" style="height: 12px;">
-                                        <div class="progress-bar bg-${color} progress-bar-striped progress-bar-animated"
-                                            role="progressbar"
-                                            style="width: 0%; transition: width 1.5s ease-in-out;"
-                                            data-width="${val > 100 ? 100 : val}"
-                                            aria-valuenow="${val}"
-                                            aria-valuemin="0"
-                                            aria-valuemax="100"></div>
-                                    </div>
-                                </div>
-                            `;
-                        }
-
-                        return `
-                            ${progressBar(row.target_achive_percent,
-                                row.target_achive_percent >= 80 ? 'success' :
-                                (row.target_achive_percent >= 60 ? 'warning' : 'danger'),
-                                'Target Achievement')}
-                            ${progressBar(row.weight_achive_percent,
-                                row.weight_achive_percent >= 80 ? 'success' :
-                                (row.weight_achive_percent >= 60 ? 'warning' : 'danger'),
-                                'Weight Achievement')}
-                        `;
+                        var kpi_score = row.kpi_score;
+                        var core_score = row.core_score;
+                        var html = '';
+                        html += '<b><div class="" style="font-size:1.05em;">60% of Achived KPIs: ';
+                        html +=kpi_score;
+                        html +='</div> </b>';
+                        html +='<br>'
+                        html +='<b><div class="" style="font-size:1.05em;">Core Competencies Weight: ';
+                        html += row.core_score;
+                        html +='</div></b>';
+                        return html;
                     },
                     width: '20%'
                 },

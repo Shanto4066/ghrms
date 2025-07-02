@@ -36,6 +36,10 @@ class AppraisalController extends Controller
                 'eas.hobu_status',
                 'eas.status',
                 'eas.hr_status',
+                'kpi_assigns.kpi_percent',
+                'eas.kpi_score',
+                'eas.core_score',
+                'eas.total_score',
                 DB::raw('SUM(weight) as total_weight'),
                 DB::raw('SUM(target) as total_target'),
                 DB::raw('SUM(kpi_percent) as total_kpi_percent'),
@@ -63,6 +67,10 @@ class AppraisalController extends Controller
                 'eas.hobu_status',
                 'eas.status',
                 'eas.hr_status',
+                'kpi_assigns.kpi_percent',
+                'eas.kpi_score',
+                'eas.core_score',
+                'eas.total_score',
                 DB::raw('SUM(weight) as total_weight'),
                 DB::raw('SUM(target) as total_target'),
                 DB::raw('SUM(kpi_percent) as total_kpi_percent'),
@@ -93,8 +101,6 @@ class AppraisalController extends Controller
             })
             ->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name');
         }
-
-
 
         $data = $query->get();
 
