@@ -99,6 +99,8 @@ class EmpAppraisalScoreController extends Controller
         $app->hr_training_recommended = $request->hr_training_recommended;
         $app->hr_recomended_designation = $request->hr_recomended_designation;
         $app->status = 3;
+        $app->hr_status = 1;
+
         $app->save();
         // dd($app);
         return response()->json(['success' => true, 'data' => $app]);

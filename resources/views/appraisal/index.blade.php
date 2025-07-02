@@ -409,7 +409,7 @@
                             else if ((row.hobu_status==1)) {
 
                                 html +=
-                                    '<button type="button" class="btn btn-sm btn-info" onclick="viewHobuEvaluationDetails(' +
+                                    '<button type="button" class="btn btn-sm btn-warning" onclick="viewHobuEvaluationDetails(' +
                                     row.emp_id + ')">' +
                                     '<i class="fas fa-eye me-1"></i> Hobu View</button>';
                             }
@@ -417,10 +417,19 @@
                         }
 
                         if (auth == 6 || auth == 7 || auth == 1) {
-                            html +=
-                                ' <button type="button" class="btn btn-sm w3-teal" onclick="viewDetailsHRD(' +
-                                row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i> HR</button>';
+                            if((row.hr_status==0) || (row.hr_status==null) ){
+
+                                html +=
+                                    ' <button type="button" class="btn btn-sm w3-teal" onclick="viewDetailsHRD(' +
+                                    row.emp_id + ')">' +
+                                    '<i class="fas fa-eye me-1"></i> HR</button>';
+                            }
+                            else if(row.hr_status == 1){
+                                html +=
+                                    ' <button type="button" class="btn btn-sm w3-teal" onclick="viewHREvaluationDetails(' +
+                                    row.emp_id + ')">' +
+                                    '<i class="fas fa-eye me-1"></i> HR View</button>';
+                            }
                             html +=
                                 '<button type="button" class="btn btn-sm w3-red" onclick="viewDetailsMGT(' +
                                 row.emp_id + ')">' +
@@ -612,6 +621,13 @@
         function viewHobuEvaluationDetails(emp_id) {
 
             let url = "{{ route('appraisal.get_apprisal_data_by_empid_hobu_evaluation', ':emp_id') }}";
+            url = url.replace(':emp_id', emp_id);
+            document.location.href = url;
+        }
+
+        function viewHREvaluationDetails(emp_id) {
+
+            let url = "{{ route('appraisal.get_apprisal_data_by_empid_hr_evaluation', ':emp_id') }}";
             url = url.replace(':emp_id', emp_id);
             document.location.href = url;
         }
