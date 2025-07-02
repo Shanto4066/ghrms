@@ -54,7 +54,8 @@
 
 
 
-                        <table class="table table-sm table-bordered small mb-2">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-bordered small mb-2">
                             <thead class="table-light">
                                 <tr>
                                     <th>#SL</th>
@@ -77,7 +78,7 @@
                                         <td class="text-center">{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
                                                 {{ $kpi_a->measure_by }}) </small>
 
-<br>
+                                    <br>
                                                 @php
                                                     if ($kpi_a->frequency == 'Monthly') {
                                                         $total = 12;
@@ -132,6 +133,7 @@
                                 </tr>
                             </tfoot>
                         </table>
+                        </div>
 
                         @if ($kpi_assign[0]->incomplete_kpi_agreed == 1)
                             <div class="my-5 float-end">
