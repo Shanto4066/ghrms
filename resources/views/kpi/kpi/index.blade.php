@@ -69,7 +69,7 @@
                                 <i class="fas fa-list me-2"></i>KRA
                             </label>
                             <div class="row">
-                                <div class="col-md-10">
+                                <div class="col-md-12">
                                     <div class="input-group">
                                         <select class="form-select" id="kra_id" name="kra_id" required>
                                             <option value="">=KRA=</option>
@@ -79,11 +79,11 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-md-2">
+                                {{-- <div class="col-md-2">
                                     <button type="button" class="btn btn-primary" onclick="addKra(this)"><i
                                             class="fas fa-plus me-1"></i>Add KRA
                                     </button>
-                                </div>
+                                </div> --}}
                             </div>
                             <div class="mb-4 mt-2">
                                 <label for="kra_id" class="form-label">

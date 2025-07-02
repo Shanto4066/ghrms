@@ -12,6 +12,7 @@ use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Kpi\KraConfigure;
 
 class KpiController extends Controller
 {
@@ -21,14 +22,23 @@ class KpiController extends Controller
         // Fetch all KPIs from the database
         $periods = Kpi_period::where('status', 1)->get();
 
+        $deptId= Auth::user()->emp_detail->department_id;
+
+        // dd($deptId);
+
         if (Auth::user()->role_id == 1 || Auth::user()->role_id == 11 ) {
             $kras    = Kra::where('status', 1)->get(['id', 'kra_name','department_id']);
             $departments = departments::where('depart_status', 1)->orderBy('id', 'DESC')->get();
         } else {
-            $kras    = Kra::where('status', 1)
-            // ->where('department_id', Auth::user()->emp_detail->department_id)
-            ->get(['id', 'kra_name','department_id']);
-            $departments = departments::where('id', Auth::user()->emp_detail->department_id)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
+            // $kras    = KraConfigure::where('department_id', $deptId)->get(['id', 'kra_name','department_id']);
+            $kras = DB::table('kra_configures as kc')
+                ->join('kras', 'kc.kra_id', '=', 'kras.id')
+                ->select('kras.id','kc.department_id','kras.kra_name')
+                ->where('kc.department_id', $deptId)
+                ->get();
+            // dd($kras);
+
+            $departments = departments::where('id', $deptId)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
         }
 
         // Return the KPIs to the view
@@ -103,21 +113,41 @@ class KpiController extends Controller
 
     public function kpiConfig()
     {
-        // Fetch all KPIs from the database
-        $periods = Kpi_period::where('status', 1)->get();
+        $kras    = Kra::where('status', 1)->get(['id', 'kra_name']);
+        $emp_mid = Auth::user()->emp_id;
 
-        if (Auth::user()->role_id == 1 || Auth::user()->role_id == 11 ) {
-            $kras    = Kra::where('status', 1)->get(['id', 'kra_name','department_id']);
-            $departments = departments::where('depart_status', 1)->orderBy('id', 'DESC')->get();
-        } else {
-            $kras  = Kra::where('status', 1)
-            // ->where('department_id', Auth::user()->emp_detail->department_id)
-            ->get(['id', 'kra_name','department_id']);
-            $departments = departments::where('id', Auth::user()->emp_detail->department_id)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
-        }
+        $emp_info=DB::table('v_emp_info')->where('id', $emp_mid)->first();
+
+        // $kraConfigs = KraConfigure::where('department_id', $emp_info->department_id)->get();
+        $kraConfigs = KraConfigure::where('department_id', $emp_info->department_id)->pluck('kra_id')->toArray();
+        // dd($kraConfigs);
 
         // Return the KPIs to the view
-        return view('kpi.kpi.kpiConfig', compact('periods', 'kras', 'departments'));
+        return view('kpi.kpi.kpiConfig', compact('kras', 'emp_info','kraConfigs'));
+    }
+
+    public function SaveKraConfiguration(Request $request)
+    {
+
+        $data = $request->input('selectedData'); // expects array of {kra_id, department_id}
+
+        // Optional: Remove existing configs for this department before saving new ones
+        if (!empty($data)) {
+            $departmentId = $data[0]['department_id'];
+            KraConfigure::where('department_id', $departmentId)->delete();
+        }
+
+        foreach ($data as $item) {
+            KraConfigure::create([
+                'kra_id'        => $item['kra_id'],
+                'department_id' => $item['department_id'],
+                'created_by'    => Auth::user()->emp_id,
+                'created_at'    => now(),
+                'updated_by'    => Auth::user()->emp_id,
+            ]);
+        }
+
+        return response()->json(['status' => 'success', 'message' => 'KRA configuration saved successfully.']);
     }
 
 }

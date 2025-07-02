@@ -424,6 +424,8 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/krastatusupdate', [KraController::class, 'krastatusupdate'])->name('krastatusupdate');
     Route::get('/kra-delete', [KraController::class, 'delete'])->name('kra.delete');
 
+    Route::post('/kra-configure/store', [KpiController::class, 'SaveKraConfiguration'])->name('kra.config.store');
+
     // kpi part
     Route::get('/kpi-list', [KpiController::class, 'index'])->name('mkpi.index');
     Route::get('/get-kpi-data', [KpiController::class, 'getList'])->name('kpi.get-kpi-data');

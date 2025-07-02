@@ -5895,7 +5895,7 @@
 
 
 
-                                tippy(`#${rowId} .show-existing-distribution`, {
+                                tippy(`#${rowId} .show-company-distribution`, {
                                     theme: 'custom',
                                     animation: 'scale',
                                     content: 'Show Existing Distribution',
@@ -5977,7 +5977,7 @@
                         <input type="text" oninput="onlyNumberWithFormat(this)" class="form-control  company-amount-input" placeholder="Enter Amount">
                     </td>
                     <td class="m-0 p-0 text-center">
-                        <button type="button" class="btn btn-primary btn-sm show-existing-distribution" data-row="${rowId}" title="Show Existing Distribution" data-tippy-content="Show Existing Distribution">
+                        <button type="button" class="btn btn-primary btn-sm show-company-distribution" data-row="${rowId}" title="Show Existing Distribution" data-tippy-content="Show Existing Distribution">
                             <i class="fa-solid fa-binoculars"></i>
                         </button>
                         <button type="button" class="btn btn-success btn-sm show-policy-distribution" data-row="${rowId}" title="Show Policy Distribution" data-tippy-content="Show Policy Distribution">
