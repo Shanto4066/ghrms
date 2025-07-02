@@ -10,7 +10,7 @@ class EmpAppraisalScoreController extends Controller
 {
     public function save(Request $request)
     {
-        dd($request->all());
+        // dd($request->all());
         $validated = $request->validate([
             'emp_mid' => 'required|integer',
             'year' => 'required|string|max:10',
@@ -47,6 +47,8 @@ class EmpAppraisalScoreController extends Controller
             'lm_training_recommended' => 'nullable|boolean',
             'lm_training_name' => 'nullable',
             'incomplete_kpi_agreed' => 'nullable|boolean',
+            'lm_status'=> 'nullable|boolean',
+            'status'=> 'nullable|boolean',
 
         ]);
 
@@ -74,6 +76,9 @@ class EmpAppraisalScoreController extends Controller
         $app->hobu_hipo = $request->hobu_hipo;
         $app->hobu_training_recommended = $request->hobu_training_recommended;
         $app->hobu_recomended_designation = $request->hobu_recomended_designation;
+        $app->hobu_status = 1;
+        $app->status = 2;
+
         $app->save();
 
         return response()->json(['success' => true, 'data' => $app]);
@@ -93,6 +98,7 @@ class EmpAppraisalScoreController extends Controller
         $app->hr_hipo = $request->hr_hipo;
         $app->hr_training_recommended = $request->hr_training_recommended;
         $app->hr_recomended_designation = $request->hr_recomended_designation;
+        $app->status = 3;
         $app->save();
         // dd($app);
         return response()->json(['success' => true, 'data' => $app]);

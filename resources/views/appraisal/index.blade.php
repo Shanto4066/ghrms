@@ -347,35 +347,23 @@
                     title: '<i class="fas fa-traffic-light me-2 text-primary"></i>Status',
                     className: 'text-center',
                     render: function(data, type, row) {
-                        const own = parseInt(row.own_assessment) || 0;
-                        const target = parseInt(row.total_target) || 0;
-                        let status = '';
-                        let badgeClass = '';
-                        let dotClass = '';
-                        if (target === 0) {
-                            status = 'N/A';
-                            badgeClass = 'kpi-status-badge kpi-status-na';
-                            dotClass = 'kpi-status-dot na';
-                        } else {
-                            const percent = row.target_achive_percent;
-                            if (percent >= 80) {
-                                status = 'On Track';
-                                badgeClass = 'kpi-status-badge kpi-status-ontrack';
-                                dotClass = 'kpi-status-dot ontrack';
-                            } else if (percent >= 60) {
-                                status = 'Behind';
-                                badgeClass = 'kpi-status-badge kpi-status-behind';
-                                dotClass = 'kpi-status-dot behind';
-                            } else {
-                                status = 'Risk';
-                                badgeClass = 'kpi-status-badge kpi-status-risk';
-                                dotClass = 'kpi-status-dot risk';
-                            }
+                        // console.log(row.lm_status);
+                        var html = '';
+                        if(row.status == 1){
+                            html += '<div class="badge kpi-status-badge bg-success">LM Evaluation Complete</div>';
+
                         }
-                        return `<span class="${badgeClass} d-inline-flex align-items-center justify-content-center">
-                            <span class="${dotClass}" style="margin-right:8px;"></span>
-                            ${status}
-                        </span>`;
+                        else if(row.status == 2){
+                            html += '<div class="badge kpi-status-badge bg-success">Hobu Evaluation Complete</div>';
+                        }
+                        else if(row.status == 3){
+                            html += '<div class="badge kpi-status-badge bg-success">HR Evaluation Complete</div>';
+                        }
+                        else{
+                            html += '<div class="badge kpi-status-badge bg-danger"> Evaluation Pending</div>';
+
+                        }
+                        return html;
                     },
                     width: '15%'
                 },
@@ -392,17 +380,40 @@
 
                         if (row.is_lm == 1) {
 
-                            html +=
-                                '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' +
-                                row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i> LM</button>';
+                            if ((row.lm_status==0) || (row.lm_status==null)) {
+
+                                html +=
+                                    '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' +
+                                    row.emp_id + ')">' +
+                                    '<i class="fas fa-check me-1"></i> LM</button>';
+                            }
+                            if(row.lm_status == 1){
+                                html +=
+                                    '<button type="button" class="btn btn-sm btn-info" onclick="viewLMEvaluationDetails(' +
+                                    row.emp_id + ')">' +
+                                    '<i class="fas fa-eye me-1"></i> LM View</button>';
+
+                            }
+
                         }
                         if (row.is_hobu == 1) {
 
-                            html +=
+                            if ((row.hobu_status==0) || (row.hobu_status==null)) {
+
+                               html +=
                                 '<button type="button" class="btn btn-sm btn-warning" onclick="viewDetailsHobu(' +
                                 row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i> HoBu</button>';
+                                '<i class="fas fas fa-check me-1"></i> HoBu</button>';
+                            }
+
+                            else if ((row.hobu_status==1)) {
+
+                                html +=
+                                    '<button type="button" class="btn btn-sm btn-info" onclick="viewHobuEvaluationDetails(' +
+                                    row.emp_id + ')">' +
+                                    '<i class="fas fa-eye me-1"></i> Hobu View</button>';
+                            }
+
                         }
 
                         if (auth == 6 || auth == 7 || auth == 1) {
@@ -587,6 +598,20 @@
             console.log(emp_id);
 
             let url = "{{ route('appraisal.get-apprisal-data-by-empid', ':emp_id') }}";
+            url = url.replace(':emp_id', emp_id);
+            document.location.href = url;
+        }
+
+        function viewLMEvaluationDetails(emp_id) {
+
+            let url = "{{ route('appraisal.get_apprisal_data_by_empid_lm_evaluation', ':emp_id') }}";
+            url = url.replace(':emp_id', emp_id);
+            document.location.href = url;
+        }
+
+        function viewHobuEvaluationDetails(emp_id) {
+
+            let url = "{{ route('appraisal.get_apprisal_data_by_empid_hobu_evaluation', ':emp_id') }}";
             url = url.replace(':emp_id', emp_id);
             document.location.href = url;
         }

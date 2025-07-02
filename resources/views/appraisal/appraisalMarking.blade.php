@@ -1076,6 +1076,8 @@
                 lm_training_recommended: $('#training_recommended').is(':checked') ? 1 : 0,
                 lm_training_name: $('#training_name').val(),
                 incomplete_kpi_agreed: $('#agreed').is(':checked') ? 1 : 0,
+                lm_status: 1,
+                status: 1, // Assuming this is the status for LM evaluation
             };
 
             // Show loading state

@@ -23,6 +23,7 @@ class AppraisalController extends Controller
     //get appraisal data
     public function get_apprisal_data(Request $request)
     {
+
         $userId = Auth::user()->emp_id;
         $userRole = Auth::user()->role_id;
 
@@ -30,6 +31,10 @@ class AppraisalController extends Controller
             $query = KpiAssign::select(
                 'kpi_assigns.id',
                 'emp_id',
+                'eas.id as eas_id',
+                'eas.lm_status',
+                'eas.hobu_status',
+                'eas.status',
                 DB::raw('SUM(weight) as total_weight'),
                 DB::raw('SUM(target) as total_target'),
                 DB::raw('SUM(kpi_percent) as total_kpi_percent'),
@@ -46,6 +51,7 @@ class AppraisalController extends Controller
             )
             ->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
             ->join('kpi_periods as kp', 'kpi_assigns.period_id', '=', 'kp.id')
+            ->leftJoin('emp_appraisal_scores as eas', 'kpi_assigns.emp_id', '=', 'eas.emp_mid')
             ->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name');
         } else {
             $query = KpiAssign::select(
@@ -194,5 +200,39 @@ class AppraisalController extends Controller
         // }
 
         return view('appraisal.appraisalMarkingMGT', compact('kpi_assign'));
+    }
+
+    public function get_apprisal_data_by_empid_lm_evaluation($id)
+    {
+        $kpi_assign = KpiAssign::where('emp_id', $id)
+            ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
+            ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
+            ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
+            ->get();
+
+        if ($kpi_assign[0]->lm_recomended_designation) {
+
+            $designation = designations::where('id', $kpi_assign[0]->lm_recomended_designation)->first();
+        } else {
+            $designation = [];
+        }
+        return view('appraisal.appraisalMarkingView', compact('kpi_assign', 'designation'));
+    }
+
+    public function get_apprisal_data_by_empid_hobu_evaluation($id)
+    {
+        $kpi_assign = KpiAssign::where('emp_id', $id)
+            ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
+            ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
+            ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
+            ->get();
+
+        if ($kpi_assign[0]->lm_recomended_designation) {
+
+            $designation = designations::where('id', $kpi_assign[0]->lm_recomended_designation)->first();
+        } else {
+            $designation = [];
+        }
+        return view('appraisal.appraisalMarkingViewHobu', compact('kpi_assign', 'designation'));
     }
 }

@@ -35,6 +35,8 @@ class EmpAppraisalScore extends Model
         'hr_training_recommended',
         'incomplete_kpi_agreed',
         'created_by', 'updated_by',
+        'lm_status',
+        'status'
 
     ];
 }
