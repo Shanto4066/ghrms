@@ -57,9 +57,9 @@
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
         <h2 class="fs-lg fw-medium me-auto">My KPIs</h2>
         <div class="w-sm-auto d-flex mb-3">
-            <a href="{{ route('ownKpi.achivement') }}" class="btn btn-primary"><i class="fas fa-plus-circle me-2"></i>Input
+            {{-- <a href="{{ route('ownKpi.achivement') }}" class="btn btn-primary"><i class="fas fa-plus-circle me-2"></i>Input
                 Achivement
-            </a>
+            </a> --}}
         </div>
     </div>
 

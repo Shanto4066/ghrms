@@ -27,11 +27,13 @@
             display: flex;
             align-items: center;
         }
+
         .chart-container {
             position: relative;
             height: 100px;
             width: 100%;
         }
+
         .kpi-badge {
             min-width: 48px;
             display: inline-block;
@@ -41,6 +43,7 @@
             padding: 2px 0;
             border-radius: 12px;
         }
+
         .kpi-progress {
             position: relative;
             height: 10px;
@@ -49,11 +52,13 @@
             overflow: hidden;
             margin-bottom: 6px;
         }
+
         .kpi-progress-bar {
             height: 100%;
             border-radius: 6px;
             transition: width 0.4s;
         }
+
         .kpi-progress-label {
             position: absolute;
             right: 8px;
@@ -62,11 +67,15 @@
             color: #333;
             font-family: 'Roboto Mono', 'Consolas', monospace;
         }
-        .badge.bg-success, .badge.bg-warning, .badge.bg-danger {
+
+        .badge.bg-success,
+        .badge.bg-warning,
+        .badge.bg-danger {
             border-radius: 12px;
             font-weight: 500;
             opacity: 0.9;
         }
+
         .kpi-status-badge {
             display: inline-flex;
             align-items: center;
@@ -81,22 +90,27 @@
             border: none;
             box-shadow: none;
         }
+
         .kpi-status-ontrack {
             color: #22b573;
             background: #d4f5e9 !important;
         }
+
         .kpi-status-behind {
             color: #e6a700;
             background: #fff6d6 !important;
         }
+
         .kpi-status-risk {
             color: #e74c3c;
             background: #ffd6d6 !important;
         }
+
         .kpi-status-na {
-            color: #888;
-            background: #f4f6fa !important;
+            color: #50586C;
+            background: #DCE2F0 !important;
         }
+
         .kpi-status-dot {
             width: 12px;
             height: 12px;
@@ -105,10 +119,23 @@
             display: inline-block;
             vertical-align: middle;
         }
-        .kpi-status-dot.ontrack { background: #22b573; }
-        .kpi-status-dot.behind { background: #e6a700; }
-        .kpi-status-dot.risk { background: #e74c3c; }
-        .kpi-status-dot.na { background: #bbb; }
+
+        .kpi-status-dot.ontrack {
+            background: #22b573;
+        }
+
+        .kpi-status-dot.behind {
+            background: #e6a700;
+        }
+
+        .kpi-status-dot.risk {
+            background: #e74c3c;
+        }
+
+        .kpi-status-dot.na {
+            background: #21e503;
+        }
+
         .clickable-value {
             display: inline-flex;
             align-items: center;
@@ -123,7 +150,7 @@
         .clickable-value:hover {
             background: #e9ecef;
             transform: translateY(-1px);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
         }
 
         .value-badge {
@@ -143,9 +170,21 @@
             transform: translateX(2px);
         }
 
-        .progress-bg-success { background-color: #d4f5e9 !important; }
-        .progress-bg-warning { background-color: #fff6d6 !important; }
-        .progress-bg-danger  { background-color: #ffd6d6 !important; }
+        .progress-bg-success {
+            background-color: #d4f5e9 !important;
+        }
+
+        .progress-bg-warning {
+            background-color: #fff6d6 !important;
+        }
+
+        .progress-bg-danger {
+            background-color: #ffd6d6 !important;
+        }
+
+        .progress-bg-na {
+            background-color: #888 !important;
+        }
     </style>
 @endsection
 
@@ -153,7 +192,8 @@
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
         <h2 class="fs-lg fw-medium me-auto">Employee KPI</h2>
         <div class="w-sm-auto d-flex mb-3">
-            <button type="button" id="newKpiAssign" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kpiassign-modal">
+            <button type="button" id="newKpiAssign" class="btn btn-primary" data-bs-toggle="modal"
+                data-bs-target="#kpiassign-modal">
                 <i class="fas fa-plus-circle me-2"></i>KPI Assign
             </button>
         </div>
@@ -171,14 +211,16 @@
     </div>
 
     <!-- KPI Modal -->
-    <div class="modal fade" id="kpiassign-modal" tabindex="-1" aria-labelledby="kpiassignModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal fade" id="kpiassign-modal" tabindex="-1" aria-labelledby="kpiassignModalLabel" aria-hidden="true"
+        data-bs-backdrop="static" data-bs-keyboard="false">
         <div class="modal-dialog modal-xl">
             <div class="modal-content">
                 <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title" id="kpiassignModalLabel">
                         <i class="fas fa-tasks me-2"></i>Assign KPI
                     </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <div class="row">
@@ -194,7 +236,7 @@
                                         </label>
                                         <select class="form-select select2" id="period" name="period_id" required>
                                             <option value="">Select Period</option>
-                                            @foreach($periods as $period)
+                                            @foreach ($periods as $period)
                                                 <option value="{{ $period->id }}">{{ $period->period }}</option>
                                             @endforeach
                                         </select>
@@ -208,11 +250,11 @@
                                         </label>
                                         <select class="form-select select2" id="kpi" name="kpi_id" required disabled>
                                             <option value="">Select KPI</option>
-                                            @foreach($kpis as $kpi)
-                                                <option value="{{ $kpi->id }}"
-                                                        data-kra="{{ $kpi->kra->kra_name }}"
-                                                        data-department="{{ $kpi->kra->department->depart_name }}">
-                                                    {{ $kpi->name }} - {{ $kpi->kra->kra_name }} -{{ $kpi->kra->department->depart_name }}
+                                            @foreach ($kpis as $kpi)
+                                                <option value="{{ $kpi->id }}" data-kra="{{ $kpi->kra->kra_name }}"
+                                                    data-department="{{ $kpi->kra->department->depart_name }}">
+                                                    {{ $kpi->name }} - {{ $kpi->kra->kra_name }}
+                                                    -{{ $kpi->kra->department->depart_name }}
                                                 </option>
                                             @endforeach
                                         </select>
@@ -224,8 +266,9 @@
                                         <label class="form-label">
                                             <i class="fas fa-users me-1"></i>Select Employees
                                         </label>
-                                        <select class="form-select select2-multiple" id="employees" name="employees[]" multiple disabled>
-                                            @foreach($emps as $emp)
+                                        <select class="form-select select2-multiple" id="employees" name="employees[]"
+                                            multiple disabled>
+                                            @foreach ($emps as $emp)
                                                 <option value="{{ $emp->id }}">{{ $emp->full_name }}</option>
                                             @endforeach
                                         </select>
@@ -252,8 +295,8 @@
                                         <label class="form-label">
                                             <i class="fas fa-weight-hanging me-1"></i>Weight
                                         </label>
-                                        <input type="text" class="form-control" id="weight" name="weight" required disabled
-                                               oninput="this.value = this.value.replace(/[^0-9.]/g, '')">
+                                        <input type="text" class="form-control" id="weight" name="weight" required
+                                            disabled oninput="this.value = this.value.replace(/[^0-9.]/g, '')">
                                         <div class="invalid-feedback">Please enter a valid weight (0-100).</div>
                                     </div>
 
@@ -280,7 +323,8 @@
                                             <option value="Milestone">Milestone</option>
                                         </select>
                                         <div class="invalid-feedback">Please select measure type.</div>
-                                        <span class="text-black show-measure-info" style="font-size: 11px; margin-top: 10px;"></span>
+                                        <span class="text-black show-measure-info"
+                                            style="font-size: 11px; margin-top: 10px;"></span>
                                     </div>
 
                                     <!-- Target Input -->
@@ -288,7 +332,8 @@
                                         <label class="form-label">
                                             <i class="fas fa-bullseye me-1"></i>Target
                                         </label>
-                                        <input type="text" class="form-control" id="target" name="target" required disabled>
+                                        <input type="text" class="form-control" id="target" name="target"
+                                            required disabled>
                                         <div class="invalid-feedback">Please enter a valid target number.</div>
                                     </div>
                                 </div>
@@ -335,7 +380,8 @@
                     <h5 class="modal-title" id="kpiListModalLabel">
                         <i class="fas fa-list-check me-2"></i>KPI Details
                     </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <div class="employee-info mb-4">
@@ -369,7 +415,6 @@
             </div>
         </div>
     </div>
-
 @endsection
 
 @section('script')
@@ -502,20 +547,28 @@
                                 if (response.has_kpi) {
                                     // Remove only the current user from select2
                                     const currentValues = $('#employees').val() || [];
-                                    const updatedValues = currentValues.filter(id => id !== userId);
-                                    $('#employees').val(updatedValues).trigger('change');
-                                    message('KPI already assigned to this employee', '#ff0000', 'white', 'info', 'Info');
+                                    const updatedValues = currentValues.filter(id =>
+                                        id !== userId);
+                                    $('#employees').val(updatedValues).trigger(
+                                    'change');
+                                    message('KPI already assigned to this employee',
+                                        '#ff0000', 'white', 'info', 'Info');
                                 } else {
-                                    userTargets[userId] = Math.round(response.total_weight || 0);
+                                    userTargets[userId] = Math.round(response
+                                        .total_weight || 0);
                                     updateUserTargetList();
                                 }
                             },
                             complete: function() {
                                 // Re-enable save button after all AJAX calls are complete
-                                if (Object.keys(userTargets).length === selectedUsers.length) {
-                                    const targetValue = parseFloat($('#weight').val()) || 0;
-                                    const hasExceeded = Object.values(userTargets).some(currentTarget =>
-                                        Math.round(currentTarget + targetValue) > 100
+                                if (Object.keys(userTargets).length === selectedUsers
+                                    .length) {
+                                    const targetValue = parseFloat($('#weight')
+                                    .val()) || 0;
+                                    const hasExceeded = Object.values(userTargets).some(
+                                        currentTarget =>
+                                        Math.round(currentTarget + targetValue) >
+                                        100
                                     );
                                     $('#saveKpiAssign').prop('disabled', hasExceeded);
                                 }
@@ -586,12 +639,12 @@
             });
 
             // Reset form and Select2 when modal is closed
-            $('#kpiassign-modal').on('hidden.bs.modal', function () {
+            $('#kpiassign-modal').on('hidden.bs.modal', function() {
                 clearKpiAssignForm();
             });
 
             // Reinitialize Select2 when modal is shown
-            $('#kpiassign-modal').on('shown.bs.modal', function () {
+            $('#kpiassign-modal').on('shown.bs.modal', function() {
                 $('#employees').select2({
                     dropdownParent: $('#kpiassign-modal'),
                     width: '100%',
@@ -770,8 +823,7 @@
                 "defaultContent": "-",
                 "targets": "_all",
             }],
-            columns: [
-                {
+            columns: [{
                     title: '<i class="fas fa-hashtag me-2"></i>SL#',
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex',
@@ -781,9 +833,12 @@
                     title: '<i class="fas fa-users me-2 text-primary"></i>Employee',
                     render: function(data, type, row) {
                         return '<div class="d-flex flex-column">' +
-                            '<span class="fw-bold"><i class="fas fa-user me-2 text-primary"></i>' + (row.full_name || '') + '</span>' +
-                            '<small class="text-muted"><i class="fas fa-id-badge me-2 text-info"></i>' + (row.desig_name || '') + '</small>' +
-                            '<small class="text-muted"><i class="fas fa-sitemap me-2 text-success"></i>' + (row.depart_name || '') + '</small>' +
+                            '<span class="fw-bold"><i class="fas fa-user me-2 text-primary"></i>' + (row
+                                .full_name || '') + '</span>' +
+                            '<small class="text-muted"><i class="fas fa-id-badge me-2 text-info"></i>' + (
+                                row.desig_name || '') + '</small>' +
+                            '<small class="text-muted"><i class="fas fa-sitemap me-2 text-success"></i>' + (
+                                row.depart_name || '') + '</small>' +
                             '</div>';
                     },
                     width: '20%'
@@ -849,15 +904,23 @@
                             `;
                         }
 
+                        // Determine if target is 0 for NA/gray progress
+                        const target = parseInt(row.total_kpi_percent) || 0;
+                        let colorTarget = '';
+                        let colorWeight = '';
+                        if (target === 0) {
+                            colorTarget = 'na';
+                            colorWeight = 'na';
+                        } else {
+                            colorTarget = row.target_achive_percent >= 80 ? 'success' : (row
+                                .target_achive_percent >= 60 ? 'warning' : 'danger');
+                            colorWeight = row.weight_achive_percent >= 80 ? 'success' : (row
+                                .weight_achive_percent >= 60 ? 'warning' : 'danger');
+                        }
+
                         return `
-                            ${progressBar(row.target_achive_percent,
-                                row.target_achive_percent >= 80 ? 'success' :
-                                (row.target_achive_percent >= 60 ? 'warning' : 'danger'),
-                                'Target Achievement')}
-                            ${progressBar(row.weight_achive_percent,
-                                row.weight_achive_percent >= 80 ? 'success' :
-                                (row.weight_achive_percent >= 60 ? 'warning' : 'danger'),
-                                'Weight Achievement')}
+                            ${progressBar(row.target_achive_percent, colorTarget, 'Target Achievement')}
+                            ${progressBar(row.weight_achive_percent, colorWeight, 'Weight Achievement')}
                         `;
                     },
                     width: '20%'
@@ -867,12 +930,12 @@
                     className: 'text-center',
                     render: function(data, type, row) {
                         const own = parseInt(row.own_assessment) || 0;
-                        const target = parseInt(row.total_target) || 0;
+                        const target = parseInt(row.total_kpi_percent) || 0;
                         let status = '';
                         let badgeClass = '';
                         let dotClass = '';
                         if (target === 0) {
-                            status = 'N/A';
+                            status = 'Assigned';
                             badgeClass = 'kpi-status-badge kpi-status-na';
                             dotClass = 'kpi-status-dot na';
                         } else {
@@ -898,18 +961,58 @@
                     },
                     width: '15%'
                 },
-                // {
-                //     title: '<i class="fas fa-tools me-2 text-primary"></i>Actions',
-                //     render: function(data, type, row) {
-                //         return '<div class="d-flex gap-2">' +
-                //             '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' + row.emp_id + ')">' +
-                //             '<i class="fas fa-eye me-1"></i>View Details</button>' +
-                //             '</div>';
-                //     },
-                //     width: '13%'
-                // }
+                {
+                    title: '<i class="fas fa-tools me-2 text-primary"></i>Actions',
+                    render: function(data, type, row) {
+                        var target = parseInt(row.total_kpi_percent) || 0;
+
+                        return '<div class="d-flex gap-2">' +
+                            '<button type="button" class="btn btn-sm btn-danger" onclick="deleteKpiAssign(' +
+                            row.id + ',' + target + ')">' +
+                            '<i class="fas fa-trash me-1"></i>Delete</button>' +
+                            '</div>';
+                    },
+                    width: '13%'
+                }
             ]
         });
+
+        function deleteKpiAssign(id, target) {
+            if (target > 0) {
+                message('KPI already Evaluated, Can\'t Delete.', '#A4193D', '#FFDFB9', 'info', 'Warning');
+                return;
+            }
+            $.ajax({
+                url: "{{ route('kpi.assign.delete', ['id' => ':id']) }}".replace(':id', id),
+                type: "GET",
+                beforeSend: function() {
+                    $("#llogo").addClass("spinner");
+                },
+                error: function(res) {
+                    $("#llogo").removeClass("spinner");
+
+                    const ErrowArray = res.responseJSON['message'];
+                    const EE = res.responseJSON['exception'];
+                    const msgs = ErrowArray.split(':');
+                    if (EE == 'ErrorException') {
+                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                    } else {
+                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                    }
+                },
+                complete: function() {
+                    $("#llogo").removeClass("spinner");
+                },
+                success: function(response) {
+                    if (response.success) {
+                        message(response.message, '#29912b', 'white', 'success', 'Success');
+                        aTable.ajax.reload();
+                    } else {
+                        message(response.message, '#A4193D', '#FFDFB9', 'info', 'Warning');
+                    }
+                }
+            });
+        }
 
         // Edit KPI Function
         function editKpi(row) {
@@ -942,7 +1045,8 @@
             $('#empDepartment').text(row.depart_name || '');
 
             // Show loading state
-            $('#kpiListContent').html('<div class="text-center"><i class="fas fa-spinner fa-spin fa-2x"></i></div>');
+            $('#kpiListContent').html(
+            '<div class="text-center"><i class="fas fa-spinner fa-spin fa-2x"></i></div>');
 
             // Show modal
             $('#kpiListModal').modal('show');
@@ -988,7 +1092,8 @@
                     $('#kpiListContent').html(html);
                 },
                 error: function() {
-                    $('#kpiListContent').html('<div class="alert alert-danger">Error loading KPI details.</div>');
+                    $('#kpiListContent').html(
+                        '<div class="alert alert-danger">Error loading KPI details.</div>');
                 }
             });
         });
@@ -1009,51 +1114,38 @@
             $('.show-measure-info').text('');
             var measureByTexts = $(this).val();
 
-            if(measureByTexts == 'Number'){
+            if (measureByTexts == 'Number') {
                 $('.show-measure-info').text('ex: Number -Complete 12 projects, Handle 100 customer tickets');
 
-            }
-            else if(measureByTexts == 'Percent'){
+            } else if (measureByTexts == 'Percent') {
                 $('.show-measure-info').text('ex: Percentage (%)- Achieve 95% customer satisfaction');
-            }
-            else if(measureByTexts == 'Currency Generate'){
+            } else if (measureByTexts == 'Currency Generate') {
                 $('.show-measure-info').text('ex: Currency Generate- BDT. 50,000 in sales');
-            }
-            else if(measureByTexts == 'Hours Log'){
+            } else if (measureByTexts == 'Hours Log') {
                 $('.show-measure-info').text('ex: Hours Log- 160 work hours per month');
-            }
-            else if(measureByTexts == 'Days'){
+            } else if (measureByTexts == 'Days') {
                 $('.show-measure-info').text('ex: Days- Complete task within 5 days');
-            }
-            else if(measureByTexts == 'Weeks'){
+            } else if (measureByTexts == 'Weeks') {
                 $('.show-measure-info').text('ex: Weeks- Deliver module in 3 weeks');
-            }
-            else if(measureByTexts == 'Months'){
+            } else if (measureByTexts == 'Months') {
                 $('.show-measure-info').text('ex: Months- Achieve monthly target for 3 consecutive months');
-            }
-            else if(measureByTexts == 'Binary'){
+            } else if (measureByTexts == 'Binary') {
                 $('.show-measure-info').text('ex: Binary- (Yes/No) Submit report (Yes/No)');
-            }
-            else if(measureByTexts == 'Rating'){
+            } else if (measureByTexts == 'Rating') {
                 $('.show-measure-info').text('ex: Rating- Scale Get minimum 4/5 in performance rating');
-            }
-            else if(measureByTexts == 'Score'){
-                $('.show-measure-info').text('ex: Score- (Numeric) Achieve at least 80 out of 100 in training assessment');
-            }
-            else if(measureByTexts == 'Time to Resolve'){
+            } else if (measureByTexts == 'Score') {
+                $('.show-measure-info').text(
+                    'ex: Score- (Numeric) Achieve at least 80 out of 100 in training assessment');
+            } else if (measureByTexts == 'Time to Resolve') {
                 $('.show-measure-info').text('ex: Time to Resolve- Resolve issues within 2 hours');
-            }
-            else if(measureByTexts == 'Deadline-Based'){
+            } else if (measureByTexts == 'Deadline-Based') {
                 $('.show-measure-info').text('ex: Deadline-Based Finish task by 25th of the month');
-            }
-            else if(measureByTexts == 'Frequency'){
+            } else if (measureByTexts == 'Frequency') {
                 $('.show-measure-info').text('ex: Frequency- Conduct 2 team meetings per week');
-            }
-            else if(measureByTexts == 'Milestone'){
+            } else if (measureByTexts == 'Milestone') {
                 $('.show-measure-info').text('ex: Milestone-Launch phase 1 by Q2');
             }
 
         });
-
     </script>
 @endsection

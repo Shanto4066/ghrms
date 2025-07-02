@@ -446,6 +446,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/kpi.assign.getList', [KpiAssignController::class, 'getList'])->name('kpi.assign.getList');
     Route::get('/kpi/assign/get-user-target', [KpiAssignController::class, 'getUserTarget'])->name('kpi.assign.getUserTarget');
     Route::get('/kpi/assign/getEmployeeKpis', [KpiAssignController::class, 'getEmployeeKpis'])->name('kpi.assign.getEmployeeKpis');
+    Route::get('/kpi/assign/delete/{id}', [KpiAssignController::class, 'deleteKpiAssign'])->name('kpi.assign.delete');
 
     // kpi evaluation part
     Route::get('/kpi-evaluation-list', [KpiEvaluationController::class, 'index'])->name('kpiEvaluation.index');
