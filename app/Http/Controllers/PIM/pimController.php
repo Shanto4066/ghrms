@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\PIM;
 
 use ms;
+use Exception;
 use App\Models\User;
 use App\Models\emp\Emp;
 use App\Models\role\Role;
@@ -15,6 +16,8 @@ use App\Models\emp_multiple_acl;
 use Yajra\DataTables\DataTables;
 use App\Models\emp\emp_education;
 use App\Models\emp\emp_reference;
+use App\Models\Salarys\salary_ds;
+use App\Models\Salarys\salary_ms;
 use App\Models\emp\emp_employment;
 use App\Models\emp\EmploymentType;
 use Illuminate\Support\Facades\DB;
@@ -27,8 +30,6 @@ use App\Models\payroll\Payroll_master;
 use App\Models\company\company_bu_levels;
 use App\Models\company\company_sbu_levels;
 use App\Models\company\company_brand_levels;
-use App\Models\Salarys\salary_ms;
-use App\Models\Salarys\salary_ds;
 
 class pimController extends Controller
 {
@@ -1221,11 +1222,11 @@ class pimController extends Controller
                 'payment_type',
                 'bank_name',
                 'account_no',
-                DB::raw('SUM(amount) as amount')
+                'company_amount'
             )
             ->where('emp_mid', $emp_id)
             ->where('salary_mid', $salary_mid)
-            ->groupBy('company_type', 'company_id', 'payment_type', 'bank_name', 'account_no')
+            ->groupBy('company_type', 'company_id')
             ->get();
 
         return response()->json($distribution);
@@ -1242,10 +1243,6 @@ class pimController extends Controller
         ->select([
             'pi.item_name',
             'pi.id as payroll_item_id',
-            DB::raw("IFNULL(pd.amount_type, 'Flat') as amount_type"),
-            DB::raw("IFNULL(pd.flat, 0) as flat"),
-            DB::raw("IFNULL(pd.percent, 0) as percent"),
-            DB::raw("IFNULL(pd.editable_item, 0) as editable_item"),
             'pi.type',
         ])
         ->leftJoin('payroll_details as pd', 'pd.payroll_item_id', '=', 'pi.id')
@@ -1279,8 +1276,128 @@ class pimController extends Controller
         return response()->json(['result' => $result, 'PayrollItems' => $PayrollItems]);
     }
 
+    public function showSaveSalaryDistribution(Request $request)
+    {
+
+        $company_type = $request->company_type;
+        $company_id = $request->company_id;
+
+        $PayrollItems = DB::table('payroll_items as pi')
+        ->select([
+            'pi.item_name',
+            'pi.id as payroll_item_id',
+            'pi.type',
+            DB::raw('nvl(pd.editable_item, 0) as editable_item')
+        ])
+        ->leftJoin('payroll_details as pd', 'pd.payroll_item_id', '=', 'pi.id')
+        ->leftJoin('payroll_masters as pm', function($join) use ($company_type, $company_id) {
+            $join->on('pm.id', '=', 'pd.payroll_master_id')
+                 ->where('pm.company_type', '=', $company_type)
+                 ->where('pm.company_id', '=', $company_id);
+        })
+        ->where('pi.status', 1)
+        ->where('pi.type', '<>', 1)
+        ->distinct()
+        ->get();
+
+        $salary_ds = DB::table('salary_ds as ds')
+        ->join('payroll_items as pi', 'ds.payroll_item_id', '=', 'pi.id')
+        ->join('payroll_details as pd', 'pd.payroll_item_id', '=', 'pi.id')
+        ->join('payroll_masters as pm', function ($join) use ($request) {
+            $join->on('pm.id', '=', 'pd.payroll_master_id')
+                ->where('pm.company_type', '=', $request->company_type)
+                ->where('pm.company_id', '=', $request->company_id);
+        })
+        ->select([
+            'ds.type',
+            'pi.item_name',
+            'ds.payroll_item_id',
+            'ds.effective_from',
+            'ds.amount',
+            DB::raw('IFNULL(pd.editable_item, 0) as editable_item'),
+            'ds.company_amount'
+        ])
+        ->where('ds.emp_mid', $request->emp_mid)
+        ->where('ds.salary_mid', $request->salary_mid)
+        ->where('ds.company_type', $request->company_type)
+        ->where('ds.company_id', $request->company_id)
+        ->get();
+
+
+        return response()->json(['salary_ds' =>  $salary_ds, 'PayrollItems' => $PayrollItems]);
+    }
+
     public function saveSalaryDistribution(Request $request)
     {
-        dd($request->all());
+        $data = $request->all();
+        $distribution = $data;
+        if (isset($data['allDistributionData'])) {
+            $distribution = $data['allDistributionData'];
+        }
+        if (!is_array($distribution) || count($distribution) == 0) {
+            return response()->json(['success' => false, 'message' => 'No distribution data provided.'], 400);
+        }
+
+        // Use the first row to get the keys for deletion
+        $first = $distribution[0];
+        $salary_mid = $first['salary_mid'] ?? null;
+        $emp_mid = $first['emp_mid'] ?? null;
+        $company_type = $first['company_type'] ?? null;
+        $company_id = $first['company_id'] ?? null;
+
+        if (!$salary_mid || !$emp_mid || !$company_type || !$company_id) {
+            return response()->json(['success' => false, 'message' => 'Missing required identifiers.'], 400);
+        }
+
+        DB::beginTransaction();
+        try {
+            // Delete existing rows for this salary_mid, emp_mid, company_type, company_id
+            salary_ds::where('salary_mid', $salary_mid)
+                ->where('emp_mid', $emp_mid)
+                ->where('company_type', $company_type)
+                ->where('company_id', $company_id)
+                ->delete();
+
+            // Insert new rows
+            foreach ($distribution as $row) {
+                $salaryDs = new salary_ds();
+                $salaryDs->salary_mid = $row['salary_mid'] ?? null;
+                $salaryDs->emp_mid = $row['emp_mid'] ?? null;
+                $salaryDs->company_type = $row['company_type'] ?? null;
+                $salaryDs->company_id = $row['company_id'] ?? null;
+                $salaryDs->payment_type = $row['payment_type'] ?? null;
+                $salaryDs->bank_name = $row['bank_name'] ?? null;
+                $salaryDs->account_no = $row['account_no'] ?? null;
+                $salaryDs->type = $row['type'] ?? null;
+                $salaryDs->payroll_item_id = $row['payroll_item_id'] ?? null;
+                $salaryDs->effective_from = isset($row['effective_from']) && !empty($row['effective_from'])
+                    ? \Carbon\Carbon::createFromFormat('d-M-Y', $row['effective_from'])->format('Y-m-d')
+                    : null;
+                $salaryDs->amount = $row['amount'] ?? ($row['this_company_amount'] ?? 0);
+                $salaryDs->company_amount = $row['company_amount'] ?? 0;
+                $salaryDs->created_by = Auth::user()->id;
+                $salaryDs->save();
+            }
+            DB::commit();
+            return response()->json(['success' => true, 'message' => 'Salary distribution saved successfully.']);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json(['success' => false, 'message' => 'Error saving salary distribution: ' . $e->getMessage()], 500);
+        }
+    }
+
+    public function deleteSalaryDistributionCompanyRow(Request $request)
+    {
+        $company_type = $request->company_type;
+        $company_id = $request->company_id;
+        $emp_mid = $request->emp_mid;
+        $salary_mid = $request->salary_mid;
+
+        salary_ds::where('company_type', $company_type)
+            ->where('company_id', $company_id)
+            ->where('emp_mid', $emp_mid)
+            ->where('salary_mid', $salary_mid)
+            ->delete();
+        return response()->json(['success' => true, 'message' => 'Salary distribution company row deleted successfully.']);
     }
 }

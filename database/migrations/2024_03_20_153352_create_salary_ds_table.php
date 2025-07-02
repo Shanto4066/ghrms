@@ -27,6 +27,7 @@ return new class extends Migration
             $table->date('effective_from');
             $table->integer('status')->default('1');
             $table->decimal('amount', 10, 2);
+            $table->decimal('company_amount', 10, 2);
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->nullable();
             $table->timestamps();
@@ -41,7 +42,6 @@ return new class extends Migration
             // Indexes
             $table->index('emp_mid');  // For employee lookups
             $table->index(['company_type', 'company_id']);  // Composite index for company filtering
-            $table->index('item_type');  // For filtering by salary/deduction/allowance type
             $table->index('effective_from');  // For date-based queries
             $table->index('status');  // For active/inactive filtering
             $table->index('payment_type');  // For payment method filtering
