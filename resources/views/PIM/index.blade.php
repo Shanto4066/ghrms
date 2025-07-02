@@ -4238,7 +4238,7 @@
                                 <div
                                     class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
                                     <span class="fw-bold">Salary</span>
-                                    <button class="btn btn-outline-light btn-sm" id="add_company_item">Add</button>
+                                    <button class="btn btn-outline-light btn-sm" id="add_company_item">Add Company</button>
                                 </div>
                                 <div class="card-body p-2">
 
@@ -5859,7 +5859,7 @@
                                         <input type="text" class="form-control account-no-input" placeholder="Enter Account No">
                                     </td>
                                     <td class="m-0 p-0">
-                                        <input type="text" class="form-control company-amount-input" placeholder="Enter Amount">
+                                        <input type="text" oninput="onlyNumberWithFormat(this)" class="form-control company-amount-input" placeholder="Enter Amount">
                                     </td>
                                     <td class="m-0 p-0 text-center">
                                         <button type="button" class="btn btn-primary btn-sm show-company-distribution" data-row="${rowId}" >
@@ -5974,7 +5974,7 @@
                         <input type="text" class="form-control account-no-input" placeholder="Enter Account No">
                     </td>
                     <td class="m-0 p-0">
-                        <input type="text" class="form-control company-amount-input" placeholder="Enter Amount">
+                        <input type="text" oninput="onlyNumberWithFormat(this)" class="form-control  company-amount-input" placeholder="Enter Amount">
                     </td>
                     <td class="m-0 p-0 text-center">
                         <button type="button" class="btn btn-primary btn-sm show-existing-distribution" data-row="${rowId}" title="Show Existing Distribution" data-tippy-content="Show Existing Distribution">
@@ -6629,8 +6629,15 @@
                 var $row = $(row);
                 var tableId = $row.closest('table').attr('id') || '';
                 var tds = $row.find('td');
+                var payroll_item_id = tds.eq(0).text().trim() || null;
+
+                // Skip rows where payroll_item_id is null
+                if (!payroll_item_id) {
+                    return;
+                }
+
                 var rowData = {
-                    payroll_item_id: tds.eq(0).text().trim() || null,
+                    payroll_item_id: payroll_item_id,
                     emp_mid: emp_mid,
                     salary_mid: salary_mid,
                     company_type: $checkedRow.find('.company-type-select').val(),
@@ -6638,7 +6645,7 @@
                     payment_type: $checkedRow.find('.payment-type-select').val(),
                     bank_name: $checkedRow.find('.bank-name-select').val(),
                     account_no: $checkedRow.find('.account-no-input').val(),
-                    company_amount: ($checkedRow.find('.amount-input').val() || '0').replace(/,/g, '')
+                    company_amount: ($checkedRow.find('.company-amount-input').val() || '0').replace(/,/g, '')
                 };
 
                 if (tableId === 'salary-distribution-table') {
@@ -6669,8 +6676,8 @@
                 allDistributionData.push(rowData);
             });
 
-            console.log(allDistributionData);
-            return;
+            // console.log(allDistributionData);
+            // return;
 
             // AJAX operation to save data
             $.ajax({
