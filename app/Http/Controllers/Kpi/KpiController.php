@@ -110,7 +110,7 @@ class KpiController extends Controller
             $kras    = Kra::where('status', 1)->get(['id', 'kra_name','department_id']);
             $departments = departments::where('depart_status', 1)->orderBy('id', 'DESC')->get();
         } else {
-            $kras    = Kra::where('status', 1)
+            $kras  = Kra::where('status', 1)
             // ->where('department_id', Auth::user()->emp_detail->department_id)
             ->get(['id', 'kra_name','department_id']);
             $departments = departments::where('id', Auth::user()->emp_detail->department_id)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
