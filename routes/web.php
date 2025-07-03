@@ -285,6 +285,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/saveSalaryDistribution', [pimController::class, 'saveSalaryDistribution'])->name('saveSalaryDistribution');
     Route::post('/showSaveSalaryDistribution', [pimController::class, 'showSaveSalaryDistribution'])->name('showSaveSalaryDistribution');
     Route::post('/deleteSalaryDistributionCompanyRow', [pimController::class, 'deleteSalaryDistributionCompanyRow'])->name('deleteSalaryDistributionCompanyRow');
+    Route::post('/getSalaryDistributionAccountNo', [pimController::class, 'getSalaryDistributionAccountNo'])->name('getSalaryDistributionAccountNo');
 
     // weekend Management
     Route::get('/weekend-list', [WeekendController::class, 'index'])->name('weekend.index');

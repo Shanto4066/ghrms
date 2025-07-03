@@ -1400,4 +1400,17 @@ class pimController extends Controller
             ->delete();
         return response()->json(['success' => true, 'message' => 'Salary distribution company row deleted successfully.']);
     }
+
+    public function getSalaryDistributionAccountNo(Request $request)
+    {
+        $bank_name = $request->bank_name;
+
+        $account_no = DB::table('salary_ds')
+            ->select('bank_name','account_no')
+            ->where('bank_name', $bank_name)
+            ->distinct()
+            ->get();
+
+        return response()->json(['success' => true, 'account_no' => $account_no]);
+    }
 }

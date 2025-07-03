@@ -185,6 +185,8 @@
         @endif
 
         <style>
+
+
             .action-btn {
                 display: inline-flex;
                 align-items: center;
@@ -4234,6 +4236,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
+                            <div class="text-center text-success fw-bold" id="Salarymessages"></div>
                             <div class="card border-primary">
                                 <div
                                     class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
@@ -4404,9 +4407,63 @@
         </div>
     </div>
     <!-- ./end Payroll Items Modal for Deductions -->
+
+        <!-- Custom Confirm Modal -->
+    <!-- Custom Confirm Modal -->
+    <div class="modal fade" id="customConfirmModal" tabindex="-1" aria-labelledby="customConfirmModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content" style="border-radius: 1rem;">
+            <div class="modal-header bg-danger text-white" style="border-top-left-radius: 1rem; border-top-right-radius: 1rem;">
+              <h5 class="modal-title" id="customConfirmModalLabel"><i class="fa fa-exclamation-triangle"></i> Confirm Delete</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+              <p style="font-size:1.1rem;">Are you sure you want to delete this company row?</p>
+            </div>
+            <div class="modal-footer justify-content-center">
+              <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+              <button type="button" class="btn btn-danger px-4" id="customConfirmModalYes">Yes, Delete</button>
+            </div>
+          </div>
+        </div>
+    </div>
+    <!-- ./end Custom Confirm Modal -->
+
+    <!-- Payroll Items Modal for Account No -->
+    <div class="modal fade" id="payrollItemsModalAccountNo" tabindex="-1" role="dialog"
+        aria-labelledby="payrollItemsModalAccountNoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white d-flex justify-content-between align-items-center">
+                    <h5 class="modal-title" id="payrollItemsModalAccountNoLabel"><i class="fa-solid fa-money-bill"></i> Add
+                        Account No</h5>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-bordered" id="payrollItemsTableAccountNo">
+                        <thead>
+                            <tr>
+                                <th>Bank Name</th>
+                                <th>Account No</th>
+                                <th>Add</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- JS will populate -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ./end Payroll Items Modal for Account No -->
+
 @endsection
 
 @section('script')
+    <script src="{{ asset('/resources/js/jquery.sweet-modal.min.js') }}"></script>
     <script type="text/javascript">
         var SalaryMid;
         var EmpMid;
@@ -6086,38 +6143,49 @@
 
             // Delete company row button click (using event delegation)
             $(document).on('click', '.delete-company-row', function() {
-                console.log('Delete button clicked! line 6089');
-                const rowId = $(this).data('row');
-                var company_type = $(`#${rowId} .company-type-select`).val();
-                var company_id = $(`#${rowId} .company-id-select`).val();
-                if(company_type && company_id){
-                    $('#salary-distribution-spinner').show();
-                    $.ajax({
-                        url: route('deleteSalaryDistributionCompanyRow'),
-                        type: 'POST',
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
-                        },
-                        data: {
-                            company_type: company_type,
-                            company_id: company_id,
-                            emp_mid: EmpMid,
-                            salary_mid: SalaryMid
-                        },
-                        success: function(response){
-                            console.log(response);
-                            $(`#${rowId}`).remove();
-                            updateSalaryProgressBar();
-                            $('#salary-distribution-spinner').hide();
-                        },
-                        error: function(error){
-                            console.log(error);
-                            $('#salary-distribution-spinner').hide();
-                        }
-                    });
-                }else{
-                    message('Please select both Company Type and Company.', '#FF0000', 'white', 'error', 'Error');
-                }
+                console.log('Delete button clicked! line 6115');
+
+                const $deleteBtn = $(this);
+                $('#customConfirmModal').modal('show');
+
+                // Remove any previous click handlers to avoid stacking
+                $('#customConfirmModalYes').off('click').on('click', function() {
+
+
+                    const rowId = $deleteBtn.data('row');
+                    var company_type = $(`#${rowId} .company-type-select`).val();
+                    var company_id = $(`#${rowId} .company-id-select`).val();
+                    if(company_type && company_id){
+                        $('#salary-distribution-spinner').show();
+                        $.ajax({
+                            url: route('deleteSalaryDistributionCompanyRow'),
+                            type: 'POST',
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                            },
+                            data: {
+                                company_type: company_type,
+                                company_id: company_id,
+                                emp_mid: EmpMid,
+                                salary_mid: SalaryMid
+                            },
+                            success: function(response){
+                                console.log(response);
+                                $(`#${rowId}`).remove();
+                                updateSalaryProgressBar();
+                                $('#customConfirmModal').modal('hide');
+                                $('#salary-distribution-spinner').hide();
+                            },
+                            error: function(error){
+                                console.log(error);
+                                $('#customConfirmModal').modal('hide');
+                                $('#salary-distribution-spinner').hide();
+                            }
+                        });
+                    }else{
+                        message('Please select both Company Type and Company.', '#FF0000', 'white', 'error', 'Error');
+                    }
+                });
 
             });
         });
@@ -6882,11 +6950,80 @@
         $(document).off('input', '.amount-input-field').on('input', '.amount-input-field', function() {
             this.value = this.value.replace(/[^0-9]/g, '');
         });
+        // ---bank-name-select on change---
+        $(document).off('change', '.bank-name-select').on('change', '.bank-name-select', function() {
+            var bank_name = $(this).val();
+            var $row = $(this).closest('tr'); // get the row
+            $('#Salarymessages').html('');
+            //Clear account no input
+            $row.find('.account-no-input').val('');
+            if (bank_name) {
+                $('#Salarymessages').html('Searching For Account No...');
+                $.ajax({
+                    url: route('getSalaryDistributionAccountNo'),
+                    type: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                    },
+                    data: {
+                        bank_name: bank_name
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            $('#Salarymessages').html('');
+                            if(response.account_no.length > 0){
+                                $('#payrollItemsModalAccountNo').modal('show');
+                                $('#payrollItemsTableAccountNo tbody').empty();
+                                // Store the row in the modal for later use
+                                $('#payrollItemsModalAccountNo').data('targetRow', $row);
+                                response.account_no.forEach(function(item) {
+                                    $('#payrollItemsTableAccountNo tbody').append('<tr><td>' + item.bank_name + '</td><td>' + item.account_no + '</td><td><button class="btn btn-success btn-sm add-account-no-btn" data-account-no="' + item.account_no + '">Add</button></td></tr>');
+                                });
+                            }else{
+                                $('#Salarymessages').addClass('text-danger');
+                                $('#Salarymessages').html('No Account No Found, Please Add Account No Manually');
+                                $row.find('.account-no-input').focus();
+                                setTimeout(function() {
+                                    $('#Salarymessages').html('');
+                                }, 5000);
+                            }
+                        }
+                    },
+                    error: function(xhr) {
+                        var msg = 'Error saving salary distribution.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            msg = xhr.responseJSON.message;
+                        }
+                        message(msg, '#FF0000', 'white', 'error', 'Error');
+                    }
+                });
+            } else {
+                console.log('No bank name selected');
+            }
+        });
+
+        $(document).off('click', '.add-account-no-btn').on('click', '.add-account-no-btn', function() {
+            var accountNo = $(this).data('account-no');
+            var $modal = $('#payrollItemsModalAccountNo');
+            var $targetRow = $modal.data('targetRow');
+            if ($targetRow && $targetRow.length) {
+                // Make sure .account-no-input exists in the row
+                var $input = $targetRow.find('.account-no-input');
+                if ($input.length) {
+                    $input.val(accountNo);
+                } else {
+                    // Developer note: Ensure .account-no-input exists in the row HTML
+                    console.warn('No .account-no-input found in the target row. Please add <input type="text" class="account-no-input" ...> to the row.');
+                }
+            }
+            $modal.modal('hide');
+        });
     </script>
 @endsection
 
 @section('styles')
     <style>
+        <link rel="stylesheet" href="{{ asset('/resources/css/jquery.sweet-modal.min.css') }}">
         #salary-distribution-table tbody tr.active-policy-row {
             background-color: #e3f2fd !important;
             border: 2px solid #1976d2;
