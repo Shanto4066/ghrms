@@ -304,12 +304,12 @@
                         var core_score = row.core_score;
                         var html = '';
                         html += '<b><div class="" style="font-size:1.05em;">60% of Achived KPIs: ';
-                        html +=kpi_score;
-                        html +='</div> </b>';
-                        html +='<br>'
-                        html +='<b><div class="" style="font-size:1.05em;">Core Competencies Weight: ';
+                        html += kpi_score;
+                        html += '</div> </b>';
+                        html += '<br>'
+                        html += '<b><div class="" style="font-size:1.05em;">Core Competencies Weight: ';
                         html += row.core_score;
-                        html +='</div></b>';
+                        html += '</div></b>';
                         return html;
                     },
                     width: '20%'
@@ -320,21 +320,21 @@
                     render: function(data, type, row) {
                         // console.log(row.lm_status);
                         var html = '';
-                        if(row.status == 1){
-                            html += '<div class="badge kpi-status-badge bg-success">LM Evaluation Complete</div>';
+                        if (row.status == 1) {
+                            html +=
+                                '<div class="badge kpi-status-badge bg-success">LM Evaluation Complete</div>';
 
-                        }
-                        else if(row.status == 2){
-                            html += '<div class="badge kpi-status-badge bg-success">Hobu Evaluation Complete</div>';
-                        }
-                        else if(row.status == 3){
-                            html += '<div class="badge kpi-status-badge bg-success">HR Evaluation Complete</div>';
-                        }
-                        else if(row.status == 4){
+                        } else if (row.status == 2) {
+                            html +=
+                                '<div class="badge kpi-status-badge bg-success">Hobu Evaluation Complete</div>';
+                        } else if (row.status == 3) {
+                            html +=
+                                '<div class="badge kpi-status-badge bg-success">HR Evaluation Complete</div>';
+                        } else if (row.status == 4) {
                             html += '<div class="badge kpi-status-badge bg-success">Complete</div>';
-                        }
-                        else{
-                            html += '<div class="badge kpi-status-badge bg-danger"> Evaluation Pending</div>';
+                        } else {
+                            html +=
+                                '<div class="badge kpi-status-badge bg-danger"> Evaluation Pending</div>';
 
                         }
                         return html;
@@ -354,8 +354,8 @@
 
                         if (row.is_lm == 1) {
 
-                            if ((row.lm_status==0) || (row.lm_status==null)) {
-                                if(weight==100){
+                            if ((row.lm_status == 0) || (row.lm_status == null)) {
+                                if (weight == 100) {
 
                                     html +=
                                         '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' +
@@ -363,7 +363,7 @@
                                         '<i class="fas fa-check me-1"></i> LM</button>';
                                 }
                             }
-                            if(row.lm_status == 1){
+                            if (row.lm_status == 1) {
                                 html +=
                                     '<button type="button" class="btn btn-sm btn-info" onclick="viewLMEvaluationDetails(' +
                                     row.emp_id + ')">' +
@@ -374,15 +374,14 @@
                         }
                         if (row.is_hobu == 1) {
 
-                            if ((row.hobu_status==0) || (row.hobu_status==null)) {
-
-                               html +=
-                                '<button type="button" class="btn btn-sm btn-warning" onclick="viewDetailsHobu(' +
-                                row.emp_id + ')">' +
-                                '<i class="fas fas fa-check me-1"></i> HoBu</button>';
-                            }
-
-                            else if ((row.hobu_status==1)) {
+                            if ((row.hobu_status == 0) || (row.hobu_status == null)) {
+                                if (weight == 100) {
+                                    html +=
+                                        '<button type="button" class="btn btn-sm btn-warning" onclick="viewDetailsHobu(' +
+                                        row.emp_id + ')">' +
+                                        '<i class="fas fas fa-check me-1"></i> HoBu</button>';
+                                }
+                            } else if ((row.hobu_status == 1)) {
 
                                 html +=
                                     '<button type="button" class="btn btn-sm btn-warning" onclick="viewHobuEvaluationDetails(' +
@@ -393,20 +392,19 @@
                         }
 
                         if (auth == 6 || auth == 7 || auth == 1) {
-                            if((row.hr_status==0) || (row.hr_status==null) ){
+                            if ((row.hr_status == 0) || (row.hr_status == null)) {
 
                                 html +=
                                     ' <button type="button" class="btn btn-sm w3-teal" onclick="viewDetailsHRD(' +
                                     row.emp_id + ')">' +
                                     '<i class="fas fa-eye me-1"></i> HR</button>';
-                            }
-                            else if(row.hr_status == 1){
+                            } else if (row.hr_status == 1) {
                                 html +=
                                     ' <button type="button" class="btn btn-sm w3-teal" onclick="viewHREvaluationDetails(' +
                                     row.emp_id + ')">' +
                                     '<i class="fas fa-eye me-1"></i> HR View</button>';
                             }
-                            if(row.status !=4){
+                            if (row.status != 4) {
 
                                 html +=
                                     '<button type="button" class="btn btn-sm w3-red" onclick="viewDetailsMGT(' +
