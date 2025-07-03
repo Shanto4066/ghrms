@@ -47,7 +47,7 @@
                         <h4 class="card-title mb-4"><b>KPI</b></h4>
                         <div class="alert alert-secondary mb-4">
                             <strong>Appraiser will invite Appraisee to Read and Provide Comments on the End of Year
-                                Appraisal Performance on KPI (60%) and Core Competencies (40%).</strong><br>
+                                Appraisal Performance on KPI (60%) and Non-Kpi Assessment (40%).</strong><br>
                             <span class="fw-bold">Legend:</span> Use the +, - buttons to select the score
                             for
                             each competency. Maximum score is shown for each item.
@@ -113,13 +113,13 @@
 
                         <form>
                             <div class="mt-5 mb-2 float-start">
-                                <p><b>Core Competency</b></p>
+                                <p><b>Non-Kpi Assessment</b></p>
                             </div>
                             <table class="table table-bordered align-middle">
                                 <thead class="table-light">
                                     <tr>
                                         <th style="width: 40px;">Sl#</th>
-                                        <th>Core Competency</th>
+                                        <th>Non-Kpi Assessment</th>
                                         <th style="width: 80px;">Score</th>
                                         <th class="text-center" style="width: 260px;">LM Score</th>
                                     </tr>
@@ -290,7 +290,7 @@
                                 </tbody>
                                 <tfoot>
                                     <tr>
-                                        <td colspan="2" class="text-end fw-bold">Core Competencies Total</td>
+                                        <td colspan="2" class="text-end fw-bold">Non-Kpi Assessment Total</td>
                                         <td class="text-center fw-bold">100</td>
                                         <td class="text-center fw-bold">
                                             {{ ($kpi_assign[0]->core_score * 100) / 40 }}</td>
@@ -308,8 +308,8 @@
                                         <tr>
                                             <th class="text-center fw-bold">Weight Achived (KPIs)</th>
                                             <th class="text-center fw-bold">60% of Achived KPIs</th>
-                                            <th class="text-center fw-bold">Core Competencies Weight</th>
-                                            <th class="text-center fw-bold">40% of Achived <br> Core Competencies</th>
+                                            <th class="text-center fw-bold">Non-Kpi Assessment Weight</th>
+                                            <th class="text-center fw-bold">40% of Achived <br> Non-Kpi Assessment</th>
                                             <td class="text-center fw-bold">Total Achived</td>
                                         </tr>
                                     </thead>
@@ -462,7 +462,7 @@
                                         <tr>
                                             <th class="text-center">Current Salary</th>
                                             <th class="text-center">Auto Increased Amount</th>
-                                            <th class="text-center">Market Adjustment</th>
+                                            <th class="text-center">Discretionary Increment</th>
                                             <th class="text-center">Recommended Salary</th>
 
                                             <th class="text-center">Comments & Remarks</th>

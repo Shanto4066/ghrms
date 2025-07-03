@@ -60,6 +60,9 @@ return new class extends Migration
             $table->date('confirmation_date')->nullable();
 
             $table->string('line_manager')->nullable();
+            $table->boolean('has_cof')->default(false);
+
+            $table->string('cof')->nullable();
             $table->string('hobu')->nullable();
             $table->integer('shift_id')->nullable();
 

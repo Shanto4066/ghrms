@@ -58,8 +58,8 @@
                                         <tr>
                                             <th class="text-center fw-bold">Weight Achived (KPIs)</th>
                                             <th class="text-center fw-bold">60% of Achived KPIs</th>
-                                            <th class="text-center fw-bold">Core Competencies Weight</th>
-                                            <th class="text-center fw-bold">40% of Achived <br> Core Competencies</th>
+                                            <th class="text-center fw-bold">Non-Kpi Assessment Weight</th>
+                                            <th class="text-center fw-bold">40% of Achived <br> Non-Kpi Assessment</th>
                                             <td class="text-center fw-bold">Total Achived</td>
                                         </tr>
                                     </thead>
@@ -246,7 +246,7 @@
                                         <tr>
                                             <th class="text-center">Current Salary</th>
                                             <th class="text-center">Auto Increased Amount</th>
-                                            <th class="text-center">Market Adjustment</th>
+                                            <th class="text-center">Discretionary Increment</th>
                                             <th class="text-center">Recommended Salary</th>
                                             <th class="text-center">Comments & Remarks</th>
                                         </tr>

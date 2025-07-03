@@ -49,7 +49,7 @@
                             <h4 class="card-title mb-4"><b>KPI</b></h4>
                             <div class="alert alert-secondary mb-4">
                                 <strong>Appraiser will invite Appraisee to Read and Provide Comments on the End of Year
-                                    Appraisal Performance on KPI (60%) and Core Competencies (40%).</strong><br>
+                                    Appraisal Performance on KPI (60%) and Non-Kpi Assessment (40%).</strong><br>
                                 <span class="fw-bold">Legend:</span> Use the +, - buttons to select the score
                                 for
                                 each competency. Maximum score is shown for each item.
@@ -125,6 +125,7 @@
                                                         class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
                                             </td>
                                             <td class="text-center">
+
                                                 {{-- {{ array_sum(array_column($kpi_assign->toArray(), 'target')) }} --}}
                                             </td>
                                             <td class="text-center">
@@ -146,13 +147,13 @@
                             @endif
                             <form>
                                 <div class="mt-5 float-start">
-                                    <p><b>Core Competency</b></p>
+                                    <p><b>Non-Kpi Assessment</b></p>
                                 </div>
                                 <table class="table table-bordered align-middle">
                                     <thead class="table-light">
                                         <tr>
                                             <th style="width: 40px;">Sl#</th>
-                                            <th>Core Competency</th>
+                                            <th>Non-Kpi Assessment</th>
                                             <th style="width: 80px;">Score</th>
                                             <th class="text-center" style="width: 260px;">Obtained Score</th>
                                         </tr>
@@ -556,7 +557,7 @@
                                     </tbody>
                                     <tfoot>
                                         <tr>
-                                            <td colspan="2" class="text-end fw-bold">Core Competencies Total</td>
+                                            <td colspan="2" class="text-end fw-bold">Non-Kpi Assessment Total</td>
                                             <td class="text-center">100</td>
                                             <td class="total_score_of_core_competencies text-end">100</td>
                                         </tr>
@@ -573,8 +574,8 @@
                                             <tr>
                                                 <th class="text-center">Weight Achived (KPIs)</th>
                                                 <th class="text-center">60% of Achived KPIs</th>
-                                                <th class="text-center">Core Competencies Weight </th>
-                                                <th class="text-center">40% of Achived <br> Core Competencies</th>
+                                                <th class="text-center">Non-Kpi Assessment Weight </th>
+                                                <th class="text-center">40% of Achived <br> Non-Kpi Assessment</th>
                                                 <td class="text-center fw-bold">Total Achived</td>
                                             </tr>
                                         </thead>
@@ -640,7 +641,7 @@
 
                                         <div class="col-md-3 mt-2">
                                             <label class="form-check-label" for="">
-                                                <b> Market Adjustment</b>
+                                                <b> Discretionary Increment (if any)</b>
                                             </label>
 
                                             <input class="form-control " type="text" id="recommended_amount"
@@ -926,24 +927,19 @@
             var gross_salary = '{{ $kpi_assign[0]->gross_salary }}';
             if (total_perforance >= 90) {
                 var percent_val = 25;
-
                 var new_salary = ((gross_salary * percent_val) / 100);
 
             } else if (total_perforance >= 85 && total_perforance < 90) {
                 var percent_val = 20;
-
                 var new_salary = ((gross_salary * percent_val) / 100);
             } else if (total_perforance >= 80 && total_perforance < 85) {
                 var percent_val = 15;
-
                 var new_salary = ((gross_salary * percent_val) / 100);
             } else if (total_perforance >= 75 && total_perforance < 80) {
                 var percent_val = 10;
-
                 var new_salary = ((gross_salary * percent_val) / 100);
             } else if (total_perforance >= 50 && total_perforance < 75) {
                 var percent_val = 5;
-
                 var new_salary = ((gross_salary * percent_val) / 100);
             } else {
                 var new_salary = 0;
@@ -955,6 +951,7 @@
             $("#gross_recommended_amount").val(
                 new Intl.NumberFormat().format(parseFloat($('#present_salary').val()) + parseFloat(new_salary))
             );
+            // console.log(new_salary);
 
             $('#auto_increment_salary').val(new_salary);
             return {

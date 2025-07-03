@@ -393,6 +393,7 @@ class pimController extends Controller
 
     public function serviceStore(Request $request)
     {
+        // dd($request->all());
 
         $new_date = date('Y-m-d', strtotime($request->joining_date . '+' . ($request->probation) . ' month'));
 
@@ -411,6 +412,8 @@ class pimController extends Controller
         $emps->confirmation_date = $request->confirmation_date ?? ''; // auto
         $emps->line_manager = $request->line_man;
         $emps->hobu = $request->hobu;
+        $emps->has_cof = $request->has_cof ? 1 : 0;
+        $emps->cof = $request->cof ?? null;
         $emps->office_location = $request->office_location;
         $emps->save();
 

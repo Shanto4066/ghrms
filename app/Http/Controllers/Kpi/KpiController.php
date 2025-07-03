@@ -22,7 +22,6 @@ class KpiController extends Controller
         // Fetch all KPIs from the database
         $periods = Kpi_period::where('status', 1)->get();
 
-        $deptId= Auth::user()->emp_detail->department_id;
 
         // dd($deptId);
 
@@ -30,6 +29,7 @@ class KpiController extends Controller
             $kras    = Kra::where('status', 1)->get(['id', 'kra_name','department_id']);
             $departments = departments::where('depart_status', 1)->orderBy('id', 'DESC')->get();
         } else {
+            $deptId= Auth::user()->emp_detail->department_id;
             // $kras    = KraConfigure::where('department_id', $deptId)->get(['id', 'kra_name','department_id']);
             $kras = DB::table('kra_configures as kc')
                 ->join('kras', 'kc.kra_id', '=', 'kras.id')
@@ -119,7 +119,14 @@ class KpiController extends Controller
         $emp_info=DB::table('v_emp_info')->where('id', $emp_mid)->first();
 
         // $kraConfigs = KraConfigure::where('department_id', $emp_info->department_id)->get();
-        $kraConfigs = KraConfigure::where('department_id', $emp_info->department_id)->pluck('kra_id')->toArray();
+        if (Auth::user()->role_id == 1) {
+            # code...
+            $kraConfigs = KraConfigure::pluck('kra_id')->toArray();
+
+        }else{
+
+            $kraConfigs = KraConfigure::where('department_id', $emp_info->department_id)->pluck('kra_id')->toArray();
+        }
         // dd($kraConfigs);
 
         // Return the KPIs to the view

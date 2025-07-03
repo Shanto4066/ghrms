@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>KPI Config</title>
+    <title>KRA Templates</title>
     <style>
         .select2-container--default .select2-selection--single {
             height: 38px !important;
@@ -68,7 +68,7 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">KPIs</h2>
+        <h2 class="fs-lg fw-medium me-auto">KRA Templates</h2>
 
     </div>
 
@@ -79,6 +79,7 @@
                 <div class="card">
                     <div class="card-title">
                         <h4 id="karaCount" class="text-center fw-bold mt-2">...</h4>
+                        <h4 class="fw-bold mt-3 ps-1"><span class="text-danger">NB</span> : Click on a KRA to add it to your team’s list. If want to delete click on trash icon (<span class="text-danger">red color</span>) show in right side.</h4>
                     </div>
                     <div class="card-body border-top">
                         {{-- search kra --}}

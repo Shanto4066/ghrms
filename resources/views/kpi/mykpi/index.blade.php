@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title> My KPI</title>
+    <title> My Assigned KPIs</title>
     <style>
         .select2-container--default .select2-selection--single {
             height: 38px !important;
@@ -55,7 +55,7 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">My KPIs</h2>
+        <h2 class="fs-lg fw-medium me-auto">My Assigned KPIs</h2>
         <div class="w-sm-auto d-flex mb-3">
             {{-- <a href="{{ route('ownKpi.achivement') }}" class="btn btn-primary"><i class="fas fa-plus-circle me-2"></i>Input
                 Achivement
