@@ -119,7 +119,14 @@ class KpiController extends Controller
         $emp_info=DB::table('v_emp_info')->where('id', $emp_mid)->first();
 
         // $kraConfigs = KraConfigure::where('department_id', $emp_info->department_id)->get();
-        $kraConfigs = KraConfigure::where('department_id', $emp_info->department_id)->pluck('kra_id')->toArray();
+        if (Auth::user()->role_id == 1) {
+            # code...
+            $kraConfigs = KraConfigure::pluck('kra_id')->toArray();
+
+        }else{
+
+            $kraConfigs = KraConfigure::where('department_id', $emp_info->department_id)->pluck('kra_id')->toArray();
+        }
         // dd($kraConfigs);
 
         // Return the KPIs to the view
