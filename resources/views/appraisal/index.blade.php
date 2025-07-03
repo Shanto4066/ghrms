@@ -319,7 +319,14 @@
                     className: 'text-center',
                     render: function(data, type, row) {
                         // console.log(row.lm_status);
+                        const weight = parseFloat(row.total_weight) || 0;
+
                         var html = '';
+                        if (weight != 100) {
+                            html +=
+                                '<div class="badge kpi-status-badge w3-orange">KPI Incomplete</div>';
+                            return html;
+                        }
                         if (row.status == 1) {
                             html +=
                                 '<div class="badge kpi-status-badge bg-success">LM Evaluation Complete</div>';
