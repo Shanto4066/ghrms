@@ -5655,7 +5655,7 @@
 
         function loadSalaryHistory() {
             var empId = $('#emp_id_hidden').val();
-            var empName = "'" + "{{ $emp->full_name }}" + "'";
+            var empName = "'" + "{{ $emp->full_name ?? '' }}" + "'";
             if (!empId) return;
             $.ajax({
                 url: "{{ route('pim-salary-history') }}",
