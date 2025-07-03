@@ -927,24 +927,19 @@
             var gross_salary = '{{ $kpi_assign[0]->gross_salary }}';
             if (total_perforance >= 90) {
                 var percent_val = 25;
-
                 var new_salary = ((gross_salary * percent_val) / 100);
 
             } else if (total_perforance >= 85 && total_perforance < 90) {
                 var percent_val = 20;
-
                 var new_salary = ((gross_salary * percent_val) / 100);
             } else if (total_perforance >= 80 && total_perforance < 85) {
                 var percent_val = 15;
-
                 var new_salary = ((gross_salary * percent_val) / 100);
             } else if (total_perforance >= 75 && total_perforance < 80) {
                 var percent_val = 10;
-
                 var new_salary = ((gross_salary * percent_val) / 100);
             } else if (total_perforance >= 50 && total_perforance < 75) {
                 var percent_val = 5;
-
                 var new_salary = ((gross_salary * percent_val) / 100);
             } else {
                 var new_salary = 0;

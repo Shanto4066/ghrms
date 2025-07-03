@@ -345,7 +345,7 @@
                     title: '<i class="fas fa-tools me-2 text-primary"></i>Actions',
                     render: function(data, type, row) {
                         // console.log(row);
-
+                        const weight = parseFloat(row.total_weight) || 0;
                         var auth = '{{ Auth::user()->role_id }}';
 
                         var html = '';
@@ -355,11 +355,13 @@
                         if (row.is_lm == 1) {
 
                             if ((row.lm_status==0) || (row.lm_status==null)) {
+                                if(weight==100){
 
-                                html +=
-                                    '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' +
-                                    row.emp_id + ')">' +
-                                    '<i class="fas fa-check me-1"></i> LM</button>';
+                                    html +=
+                                        '<button type="button" class="btn btn-sm btn-info" onclick="viewDetails(' +
+                                        row.emp_id + ')">' +
+                                        '<i class="fas fa-check me-1"></i> LM</button>';
+                                }
                             }
                             if(row.lm_status == 1){
                                 html +=
