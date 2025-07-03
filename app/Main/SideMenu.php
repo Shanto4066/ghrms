@@ -439,7 +439,7 @@ class SideMenu
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title'      => 'KRA Configuration',
+                        'title'      => 'KRA Templates',
                     ],
                     'kpilist'            => [
                         'icon'       => 'airplay',
@@ -456,7 +456,7 @@ class SideMenu
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title'      => 'My KPI',
+                        'title'      => 'My Assigned KPIs',
                     ],
                     'myKpi'              => [
                         'icon'       => 'airplay',
@@ -464,7 +464,7 @@ class SideMenu
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title'      => 'Employee KPI',
+                        'title'      => 'Team KPIs',
                     ],
 
                     'kpi_evaluation'     => [
@@ -473,7 +473,7 @@ class SideMenu
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title'      => 'KPI Evaluation',
+                        'title'      => 'KPI Review',
                     ],
 
                     'all_kpi_evaluation' => [
@@ -498,7 +498,7 @@ class SideMenu
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title'      => 'Employee Appraisal',
+                        'title'      => 'Performance Review',
                     ],
                     'apprial_reports' => [
                         'icon'       => 'airplay',
