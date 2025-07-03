@@ -433,14 +433,6 @@ class SideMenu
                         ],
                         'title'      => 'KRA',
                     ],
-                    'kpilist'            => [
-                        'icon'       => 'airplay',
-                        'route_name' => 'mkpi.index',
-                        'params'     => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title'      => 'KPI',
-                    ],
                     'kpi_config'            => [
                         'icon'       => 'airplay',
                         'route_name' => 'mkpi.kpiConfig',
@@ -449,6 +441,15 @@ class SideMenu
                         ],
                         'title'      => 'KRA Configuration',
                     ],
+                    'kpilist'            => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'mkpi.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'KPI Formation',
+                    ],
+
                     'empKpi'             => [
                         'icon'       => 'airplay',
                         'route_name' => 'ownKpi.index',
