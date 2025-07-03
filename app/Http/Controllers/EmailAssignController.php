@@ -93,16 +93,11 @@ class EmailAssignController extends Controller
 
     public  function statusChange(Request $request)
     {
-        dd($request->all());
         $assEmail = EmailAssign::where('id',  $request->assign_email_id)->first();
 
         if($assEmail->status == 'Active'){
-            $assEmail->status = 'Suspend';
-        }
-        else if($assEmail->status == 'Delete'){
-            $assEmail->status = 'Delete';
-        }
-        else{
+            $assEmail->status = 'Deactive';
+        }else{
             $assEmail->status = 'Active';
         }
         $assEmail->save();
