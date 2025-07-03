@@ -125,6 +125,7 @@
                                                         class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
                                             </td>
                                             <td class="text-center">
+
                                                 {{-- {{ array_sum(array_column($kpi_assign->toArray(), 'target')) }} --}}
                                             </td>
                                             <td class="text-center">
@@ -955,6 +956,7 @@
             $("#gross_recommended_amount").val(
                 new Intl.NumberFormat().format(parseFloat($('#present_salary').val()) + parseFloat(new_salary))
             );
+            // console.log(new_salary);
 
             $('#auto_increment_salary').val(new_salary);
             return {
