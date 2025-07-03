@@ -6905,11 +6905,12 @@
         });
 
         $(document).on('click', '#has_cof', function() {
-            console.log($(this).prop('checked'));
+            // console.log($(this).prop('checked'));
 
             if ($(this).prop('checked') == true) {
                 $('.has-cof').removeClass('d-none');
             }else{
+                $("#cof").val('');
                 $('.has-cof').addClass('d-none');
             }
         });

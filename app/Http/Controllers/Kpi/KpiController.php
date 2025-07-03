@@ -22,7 +22,6 @@ class KpiController extends Controller
         // Fetch all KPIs from the database
         $periods = Kpi_period::where('status', 1)->get();
 
-        $deptId= Auth::user()->emp_detail->department_id;
 
         // dd($deptId);
 
@@ -30,6 +29,7 @@ class KpiController extends Controller
             $kras    = Kra::where('status', 1)->get(['id', 'kra_name','department_id']);
             $departments = departments::where('depart_status', 1)->orderBy('id', 'DESC')->get();
         } else {
+            $deptId= Auth::user()->emp_detail->department_id;
             // $kras    = KraConfigure::where('department_id', $deptId)->get(['id', 'kra_name','department_id']);
             $kras = DB::table('kra_configures as kc')
                 ->join('kras', 'kc.kra_id', '=', 'kras.id')
