@@ -268,7 +268,8 @@
                                                             form="myformChange" id="estatus">
                                                             <option value="">Select One</option>
                                                             <option value="Active" selected>Active</option>
-                                                            <option value="Deactive">Deactive</option>
+                                                            <option value="Suspend">Suspend</option>
+                                                            <option value="Delete">Delete</option>
                                                         </select>
                                                         <label for="Status">Status</label>
                                                     </div>
@@ -613,20 +614,28 @@
                     },
                     {
                         data: 'status',
-                        render: function(data, row) {
-                            if (data == 'Deactive') {
+                        render: function(data,type, row) {
+                            if (data == 'Suspend') {
                                 var html = '';
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill fs-xs w3-deep-orange text-white cursor-pointer fw-medium">';
-                                html += ' Deactive </span>';
+                                html += ' Suspend </span>';
 
                                 return html;
 
                             } else if (data == 'Active') {
                                 var html = '';
                                 html +=
-                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium">';
                                 html += 'Active </span>';
+
+                                return html;
+                            }
+                            else if (data == 'Delete') {
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
+                                html += 'Delete </span>';
 
                                 return html;
                             }

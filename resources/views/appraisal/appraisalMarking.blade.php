@@ -640,7 +640,7 @@
 
                                         <div class="col-md-3 mt-2">
                                             <label class="form-check-label" for="">
-                                                <b> Market Adjustment</b>
+                                                <b> Performance Top-Up (if any)</b>
                                             </label>
 
                                             <input class="form-control " type="text" id="recommended_amount"
