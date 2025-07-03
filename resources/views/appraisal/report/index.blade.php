@@ -1,10 +1,10 @@
 @extends('../layout/' . $layout)
 @section('subhead')
-    <title>Appraisal Report</title>
+    <title> Report</title>
 @endsection
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Appraisal Report</h2>
+        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;"> Report</h2>
     </div>
     <div class="box p-5">
         <div class="intro-y d-flex flex-row-reverse mt-5">

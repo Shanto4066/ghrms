@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>Employee Apprisal</title>
+    <title>Performance Review</title>
     <style>
         <style>.select2-container--default .select2-selection--single {
             height: 38px !important;
@@ -186,7 +186,7 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Employee Apprisal</h2>
+        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Performance Review</h2>
 
     </div>
 
