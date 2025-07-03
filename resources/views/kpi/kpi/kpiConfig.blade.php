@@ -79,7 +79,7 @@
                 <div class="card">
                     <div class="card-title">
                         <h4 id="karaCount" class="text-center fw-bold mt-2">...</h4>
-                        <h4 class="fw-bold mt-3 ps-1"><span class="text-danger">NB</span> : Click on a KRA to add it to your team’s list. If want to delete click trash icon (<span class="text-danger">red color</span>)</h4>
+                        <h4 class="fw-bold mt-3 ps-1"><span class="text-danger">NB</span> : Click on a KRA to add it to your team’s list. If want to delete click on trash icon (<span class="text-danger">red color</span>) show in right side.</h4>
                     </div>
                     <div class="card-body border-top">
                         {{-- search kra --}}
