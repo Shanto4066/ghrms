@@ -4799,6 +4799,7 @@
             $('.select2').select2();
 
             $('#shift_id').select2();
+
             $("#employee_status_id_1").select2({
                 dropdownParent: $("#new-employment-modal")
             });
