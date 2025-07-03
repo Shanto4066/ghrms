@@ -58,8 +58,8 @@
                                         <tr>
                                             <th class="text-center fw-bold">Weight Achived (KPIs)</th>
                                             <th class="text-center fw-bold">60% of Achived KPIs</th>
-                                            <th class="text-center fw-bold">Core Competencies Weight</th>
-                                            <th class="text-center fw-bold">40% of Achived <br> Core Competencies</th>
+                                            <th class="text-center fw-bold">Non-Kpi Assessment Weight</th>
+                                            <th class="text-center fw-bold">40% of Achived <br> Non-Kpi Assessment</th>
                                             <td class="text-center fw-bold">Total Achived</td>
                                         </tr>
                                     </thead>
