@@ -1361,6 +1361,7 @@
                                         </div>
                                     </div>
 
+
                                     <div class="col-md-6 col-sm-6 col-lg-4">
                                         <div class="form-label-group in-border mt-3">
                                             <select form="form_service" class="custom-select w-100 form-control select2"
@@ -1376,6 +1377,26 @@
                                                 @endforeach
                                             </select>
                                             <label for="office_location">Office Location </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mt-3">
+                                        <label for="has_cof"><b>Has any Chief of Finance(CoF)</b></label>
+                                        &nbsp;&nbsp;
+                                        <input class="form-check-input" type="checkbox" id="has_cof" name="has_cof" value="1">
+                                    </div>
+
+                                    <div class="col-md-6 col-sm-6 col-lg-4 has-cof d-none">
+                                        <div class="form-label-group in-border mt-3">
+                                            <select form="form_service" class="custom-select w-100 form-control select2"
+                                                id="cof" name="cof">
+                                                <option value="">Choose...</option>
+                                                @foreach ($emps as $empd)
+                                                    <option
+                                                        @isset($emp) {{ $emp->cof == $empd->id ? 'selected' : '' }} @endisset
+                                                        value="{{ $empd->id }}">{{ $empd->full_name }}</option>
+                                                @endforeach
+                                            </select>
+                                            <label for="cof">CoF</label>
                                         </div>
                                     </div>
 
@@ -6881,6 +6902,16 @@
         // Optionally, restrict input to numbers only
         $(document).off('input', '.amount-input-field').on('input', '.amount-input-field', function() {
             this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        $(document).on('click', '#has_cof', function() {
+            console.log($(this).prop('checked'));
+
+            if ($(this).prop('checked') == true) {
+                $('.has-cof').removeClass('d-none');
+            }else{
+                $('.has-cof').addClass('d-none');
+            }
         });
     </script>
 @endsection

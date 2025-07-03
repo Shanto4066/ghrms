@@ -447,7 +447,7 @@ class SideMenu
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title'      => 'KPI Configuration',
+                        'title'      => 'KRA Configuration',
                     ],
                     'empKpi'             => [
                         'icon'       => 'airplay',
