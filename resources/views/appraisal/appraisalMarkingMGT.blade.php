@@ -246,7 +246,7 @@
                                         <tr>
                                             <th class="text-center">Current Salary</th>
                                             <th class="text-center">Auto Increased Amount</th>
-                                            <th class="text-center">Market Adjustment</th>
+                                            <th class="text-center">Performance Top-Up</th>
                                             <th class="text-center">Recommended Salary</th>
                                             <th class="text-center">Comments & Remarks</th>
                                         </tr>
