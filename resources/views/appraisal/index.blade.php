@@ -409,14 +409,14 @@
                             if ((row.cof_status == 0) || (row.hobu_status == null)) {
                             if (weight == 100) {
                                 html +=
-                                    '<button type="button" class="btn btn-sm btn-info" onclick="viewDetailsCoF(' +
+                                    '<button type="button" class="btn btn-sm w3-lime" onclick="viewDetailsCoF(' +
                                     row.emp_id + ')">' +
                                     '<i class="fas fas fa-check me-1"></i> CoF</button>';
                             }
                             } else if ((row.cof_status == 1)) {
 
                             html +=
-                                '<button type="button" class="btn btn-sm btn-info" onclick="viewCoFEvaluationDetails(' +
+                                '<button type="button" class="btn btn-sm w3-lime" onclick="viewCoFEvaluationDetails(' +
                                 row.emp_id + ')">' +
                                 '<i class="fas fa-eye me-1"></i> CoF View</button>';
                             }
@@ -436,12 +436,12 @@
                                     row.emp_id + ')">' +
                                     '<i class="fas fa-eye me-1"></i> HR View</button>';
                             }
-                            if (row.status != 4) {
+                            if (row.status != 5) {
 
                                 html +=
                                     '<button type="button" class="btn btn-sm w3-red" onclick="viewDetailsMGT(' +
                                     row.emp_id + ')">' +
-                                    '<i class="fas fa-eye me-1"></i>Final Decision</button>';
+                                    '<i class="fas fa-check me-1"></i>Final Decision</button>';
                             }
 
                         }
