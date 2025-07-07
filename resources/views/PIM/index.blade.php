@@ -219,6 +219,20 @@
                 background: #f8f9fc;
                 text-decoration: none;
             }
+
+
+            #salary-distribution-table tbody tr.active-policy-row {
+                background-color: #e3f2fd !important;
+                border: 2px solid #1976d2;
+            }
+
+            #salary-distribution-table tbody tr {
+                cursor: pointer;
+            }
+
+            #salary-distribution-table tbody tr:hover {
+                background-color: #f5f5f5;
+            }
         </style>
     @endpush
     <div class="intro-y d-flex align-items-center mt-8">
@@ -536,6 +550,7 @@
         <div class="intro-y g-col-12 g-col-lg-8 g-col-xl-9">
 
             <div class="intro-y box mt-lg-5">
+
                 <div class="d-flex align-items-center p-5 border-bottom border-gray-200 dark-border-dark-5 rounded"
                     style="background: #34328f; color: white;">
                     <h2 id="TabFormTitle" class="fw-medium fs-base me-auto">General</h2>
@@ -560,6 +575,7 @@
                                     @endisset>
                     </div>
                 </div>
+
                 <div class="tab-content p-5" id="v-pills-tabContent">
 
                     {{-- general --}}
@@ -575,10 +591,7 @@
                                             <div class="form-label-group in-border">
                                                 <input type="text" id="f_name" oninput="username()"
                                                     class="form-control" form="form_general"
-                                                    placeholder="Enter First Name"
-                                                    @isset($emp)
-                                                        value="{{ $emp->f_name }}"
-                                                    @endisset
+                                                    placeholder="Enter First Name" value="{{ $emp->f_name ?? '' }}"
                                                     name="f_name" autocomplete="off">
                                                 <label for="f_name">First Name</label>
                                             </div>
@@ -586,10 +599,8 @@
                                         </div>
                                     </div>
 
-                                    <input type="hidden" name="id" id="form_general_id" form="form_general"
-                                        @isset($emp)
-                                    value="{{ $emp->id }}"
-                                    @endisset>
+                                    <input type="hidden" name="id" id="form_general_id"
+                                        form="form_general"value="{{ $emp->id ?? '' }}">
                                     <div class="col-md-6 col-sm-6 col-lg-4">
                                         <div class="form-group mt-3">
                                             <div class="form-label-group in-border">
@@ -626,10 +637,7 @@
                                             <div class="form-label-group in-border">
                                                 <input type="text" form="form_general" id="full_name"
                                                     class="form-control" readonly placeholder="Enter Full Name"
-                                                    name="full_name"
-                                                    @isset($emp)
-                                                    value="{{ $emp->full_name }}"
-                                                    @endisset
+                                                    name="full_name" value="{{ $emp->full_name ?? '' }}"
                                                     autocomplete="off">
                                                 <label for="full_name">Full Name</label>
                                             </div>
@@ -659,7 +667,6 @@
 
                                     <div class="col-md-6 col-sm-6 col-lg-4 mt-3">
 
-
                                         <div class="d-flex flex-coloumn flex-sm-row border rounded-2 border-2 p-1">
                                             <label for="exampleInputEmail1" class="pb-1 fw-medium">Gender: </label>
                                             &nbsp;
@@ -686,14 +693,10 @@
                                             </div>
 
                                         </div>
-                                    </div>
-                                    <input type="hidden" id="gen_emp_id"
-                                        @isset($emp)
-                                value="0"
 
-                                    @else
-                                    value="1"
-                                @endisset>
+                                    </div>
+                                    <input type="hidden" id="gen_emp_id" value="{{ $emp ? 0 : 1 }}">
+
                                     <div class="col-md-6 col-sm-6 col-lg-4">
                                         <div class="form-label-group in-border mt-3">
                                             <select form="form_general" class="custom-select w-100 form-control select2"
@@ -732,8 +735,7 @@
                                             <div class="form-label-group in-border mt-3">
                                                 <input type="text" form="form_general" id="machine_id"
                                                     class="form-control" readonly placeholder="Enter Company Name"
-                                                    name="machine_id"
-                                                    @isset($emp) value="{{ $emp->machine_id }}" @endisset
+                                                    name="machine_id" value="{{ $emp->machine_id ?? '' }}"
                                                     autocomplete="off" value="">
                                                 <label for="machine_id">Emp-ID</label>
                                             </div>
@@ -746,8 +748,7 @@
                                             <div class="form-label-group in-border mt-3">
                                                 <input type="text" form="form_general" id="emp_code"
                                                     class="form-control" placeholder="Enter Company Name" name="emp_code"
-                                                    autocomplete="off"
-                                                    @isset($emp) value="{{ $emp->emp_code }}" @endisset>
+                                                    autocomplete="off" value="{{ $emp->emp_code ?? '' }}">
                                                 <label for="emp_code">Emp Code</label>
                                             </div>
 
@@ -788,6 +789,7 @@
                                             <label for="marital_status">Marital Status</label>
                                         </div>
                                     </div>
+
                                     <div class="col-md-6 col-sm-6 col-lg-4">
                                         <div class="form-label-group in-border mt-3">
                                             <select form="form_general" class="custom-select w-100 form-control select2"
@@ -829,6 +831,7 @@
                                             <label for="blood_group">Blood Group</label>
                                         </div>
                                     </div>
+
                                     <div class="col-md-6 col-sm-6 col-lg-2">
                                         <div class="form-group mt-3">
                                             <div class="form-label-group in-border">
@@ -976,10 +979,8 @@
                                             <div class="form-label-group in-border">
                                                 <input type="text" id="nationality" form="form_general"
                                                     class="form-control" placeholder="Nationality"
-                                                    @isset($emp)
-                                                    value="{{ $emp->nationality }}"
-                                                    @endisset
-                                                    name="nationality" autocomplete="off">
+                                                    value="{{ $emp->nationality ?? '' }}" name="nationality"
+                                                    autocomplete="off">
                                                 <label for="nationality">Nationality</label>
                                             </div>
                                         </div>
@@ -1004,10 +1005,7 @@
                                             <div class="form-label-group in-border">
                                                 <input type="text" id="tin" class="form-control"
                                                     form="form_general" placeholder="TIN No." name="tin"
-                                                    @isset($emp)
-                                                    value="{{ $emp->tin }}"
-                                                    @endisset
-                                                    autocomplete="off">
+                                                    value="{{ $emp->tin ?? '' }}" autocomplete="off">
                                                 <label for="tin">TIN No.</label>
                                             </div>
                                         </div>
@@ -1018,10 +1016,7 @@
                                             <div class="form-label-group in-border">
                                                 <input type="text" id="passrort_no" class="form-control"
                                                     form="form_general" placeholder="Passport No." name="passrort_no"
-                                                    @isset($emp)
-                                                    value="{{ $emp->passrort_no }}"
-                                                    @endisset
-                                                    autocomplete="off">
+                                                    value="{{ $emp->passrort_no ?? '' }}" autocomplete="off">
                                                 <label for="passrort_no">Passport No.</label>
                                             </div>
                                         </div>
@@ -1033,17 +1028,13 @@
                                             <div class="form-label-group in-border">
                                                 <input type="text" id="passport_expiry" form="form_general"
                                                     class="form-control" placeholder="Passport Expiry Date"
-                                                    @isset($emp)
-                                                    @if ($emp->passport_expiry)
-
-                                                    value="{{ date_format(new DateTime($emp->passport_expiry), 'd-m-Y') }}"
-                                                    @endif
-                                                    @endisset
-                                                    name="passport_expiry" autocomplete="off">
+                                                    value="{{ $emp->passport_expiry ?? '' }}" name="passport_expiry"
+                                                    autocomplete="off">
 
                                                 <label for="passport_expiry">Passport Expiry Date</label>
                                             </div>
                                         </div>
+
                                     </div>
 
                                     <div class="col-md-6 col-sm-6 col-lg-4">
@@ -1129,20 +1120,15 @@
                                             </div>
                                         </div>
                                     </div>
+
                                     <div class="col-md-4 col-sm-4 col-lg-4">
                                         <div class="form-group mt-3">
                                             <div class="form-label-group in-border">
                                                 <textarea name="present_address" form="form_general" class="form-control" id="present_address" cols="3"
-                                                    rows="2">
-                    @isset($emp)
-{{ $emp->present_address }}
-@endisset
-                    </textarea>
-
+                                                    rows="2"> {{ $emp->present_address ?? '' }}  </textarea>
                                                 <label for="present_address">Present Address</label>
                                             </div>
                                         </div>
-
                                     </div>
 
                                     <div
@@ -1157,16 +1143,10 @@
                                         <div class="form-group mt-3">
                                             <div class="form-label-group in-border">
                                                 <textarea name="permanent_address" form="form_general" class="form-control" id="permanent_address" cols="3"
-                                                    rows="2">
-                                                    @isset($emp)
-{{ $emp->permanent_address }}
-@endisset
-                                                    </textarea>
-
+                                                    rows="2"> {{ $emp->permanent_address ?? '' }} </textarea>
                                                 <label for="permanent_address">Permanent Addr.</label>
                                             </div>
                                         </div>
-
                                     </div>
                                 </div>
 
@@ -1186,7 +1166,8 @@
                         <form action="" id="form_service">
                             <div class="container-fluid">
                                 <input type="hidden" name="id" id="form_general_id" form="form_service"
-                                    @isset($emp) value="{{ $emp->id }}"  @endisset>
+                                    value="{{ $emp->id ?? '' }}">
+
                                 <div class="row">
 
                                     <div class="col-md-6 col-sm-6 col-lg-4">
@@ -1231,14 +1212,10 @@
                                             <div class="form-label-group in-border">
                                                 <input form="form_service" type="text" id="gross"
                                                     class="form-control" placeholder="Enter Gross" name="gross"
-                                                    @isset($emp)
-                                                    value="{{ $emp->gross_salary }}"
-                                                    @endisset
-                                                    autocomplete="off"
+                                                    value="{{ $emp->gross_salary ?? '' }}" autocomplete="off"
                                                     {{ $salary_master->count() == 0 ? '' : 'readonly' }}>
                                                 <label for="tt8">Enter Gross</label>
                                             </div>
-
                                         </div>
                                     </div>
 
@@ -1266,10 +1243,7 @@
                                             <div class="form-label-group in-border">
                                                 <input form="form_service" type="text" id="joining_date"
                                                     class="form-control" placeholder="Joining Date"
-                                                    @isset($emp)
-                                                    {{-- value="{{ $emp->doj }}" --}}
-                                                    value="{{ date_format(new DateTime($emp->doj), 'd-M-Y') }}"
-                                                    @endisset
+                                                    value="{{ isset($emp->doj) && $emp->doj ? date_format(new DateTime($emp->doj), 'd-M-Y') : '' }}"
                                                     name="joining_date" autocomplete="off">
 
                                                 <label for="joining_date">Joining Date</label>
@@ -1282,11 +1256,7 @@
                                             <div class="form-label-group in-border">
                                                 <input form="form_service" type="text" id="probation"
                                                     class="form-control" placeholder="Probation (Month)" name="probation"
-                                                    @isset($emp)
-                                                    value="{{ $emp->probation_month }}"
-
-                                                    @endisset
-                                                    autocomplete="off">
+                                                    value="{{ $emp->probation_month ?? '' }}" autocomplete="off">
                                                 <label for="tt8">Probation (Month)</label>
                                             </div>
 
@@ -1298,14 +1268,10 @@
                                             <div class="form-label-group in-border">
                                                 <input form="form_service" type="text" id="due_date"
                                                     class="form-control" readonly placeholder="Due Date"
-                                                    @isset($emp)
-                                                    {{-- value="{{ $emp->confirmation_due }}" --}}
-                                                    value="{{ date_format(new DateTime($emp->confirmation_due), 'd-M-Y') }}"
-
-                                                    @endisset
+                                                    value="{{ !empty($emp->confirmation_due) ? \Carbon\Carbon::parse($emp->confirmation_due)->format('d-M-Y') : '' }}"
                                                     name="due_date" autocomplete="off">
 
-                                                <label for="confirmation_date">Confirmation Due Date</label>
+                                                <label for="due_date">Confirmation Due Date</label>
                                             </div>
                                         </div>
                                     </div>
@@ -1314,13 +1280,7 @@
                                         <div class="form-group mt-3">
                                             <div class="form-label-group in-border">
                                                 <input form="form_service" type="text" id="confirmation_date"
-                                                    @isset($emp)
-                                                    {{-- value="{{ $emp->confirmation_date }}" --}}
-                                                        @if ($emp->confirmation_date)
-
-                                                        value="{{ date_format(new DateTime($emp->confirmation_date), 'd-M-Y') }}"
-                                                        @endif
-                                                    @endisset
+                                                    value="{{ !empty($emp->confirmation_date) ? \Carbon\Carbon::parse($emp->confirmation_date)->format('d-M-Y') : '' }}"
                                                     class=" form-control" placeholder="" name="confirmation_date"
                                                     autocomplete="off">
 
@@ -1361,7 +1321,6 @@
                                         </div>
                                     </div>
 
-
                                     <div class="col-md-6 col-sm-6 col-lg-4">
                                         <div class="form-label-group in-border mt-3">
                                             <select form="form_service" class="custom-select w-100 form-control select2"
@@ -1379,15 +1338,16 @@
                                             <label for="office_location">Office Location </label>
                                         </div>
                                     </div>
+
                                     <div class="col-md-4 mt-3">
                                         <label for="has_cof"><b>Has any Chief of Finance(CoF)</b></label>
                                         &nbsp;&nbsp;
                                         <input class="form-check-input" type="checkbox" id="has_cof"
-                                            {{ $emp->has_cof == 1 ? 'checked' : '' }} name="has_cof" value="1">
+                                            {{ isset($emp) && $emp->has_cof == 1 ? 'checked' : '' }} name="has_cof" value="1">
                                     </div>
 
                                     <div
-                                        class="col-md-6 col-sm-6 col-lg-4 has-cof {{ $emp->has_cof == 1 ? '' : 'd-none' }} ">
+                                        class="col-md-6 col-sm-6 col-lg-4 has-cof {{ isset($emp) && $emp->has_cof == 1 ? '' : 'd-none' }} ">
                                         <div class="form-label-group in-border mt-3">
                                             <select form="form_service" class="custom-select w-100 form-control select2"
                                                 id="cof" name="cof">
@@ -1439,7 +1399,6 @@
                     <div class="tab-pane fade" id="v-pills-education" role="tabpanel"
                         aria-labelledby="v-pills-education-tab">
 
-
                         <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
                             <h2 class="fs-lg fw-medium me-auto"></h2>
                             <div class="w-sm-auto d-flex mb-3">
@@ -1448,10 +1407,10 @@
                                     New</button>
                             </div>
                         </div>
+
                         <div class="container">
                             <div class="container">
                                 <div class="table-responsive">
-
                                     <table class="cell-border hover stripe table-sm" id="EntryTable">
                                         <thead>
                                             <tr>
@@ -1763,6 +1722,7 @@
                         </div>
 
                     </div>
+
                     @php
                         $total_salary = 0;
                         $total_deduction = 0;
@@ -1770,6 +1730,7 @@
                         $deduction = 0;
                         $allowance = 0;
                     @endphp
+
                     {{-- Salary --}}
                     <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="Salary">
                         <div class="card">
@@ -1836,9 +1797,7 @@
                                                     <input type="text" id="office_email" class="form-control"
                                                         form="form_contact" placeholder="Enter Email"
                                                         name="office_email"
-                                                        @isset($emp_contact)
-                                                            value="{{ $emp_contact->office_email }}"
-                                                        @endisset
+                                                        value="{{ $emp_contact->office_email ?? '' }}"
                                                         autocomplete="off">
                                                     <label for="office_email">Email</label>
                                                 </div>
@@ -1851,9 +1810,7 @@
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="office_ext_no" class="form-control"
                                                         placeholder="Enter Ext. Number" name="office_extension"
-                                                        @isset($emp_contact)
-                                                            value="{{ $emp_contact->office_extension }}"
-                                                        @endisset
+                                                        value="{{ $emp_contact->office_extension ?? '' }}"
                                                         form="form_contact" autocomplete="off">
                                                     <label for="office_ext_no">Ext. Number</label>
                                                 </div>
@@ -1867,9 +1824,7 @@
                                                     <input type="text" id="office_phone" class="form-control"
                                                         form="form_contact" placeholder="Enter Phone"
                                                         name="office_phone"
-                                                        @isset($emp_contact)
-                                                            value="{{ $emp_contact->office_phone }}"
-                                                        @endisset
+                                                        value="{{ $emp_contact->office_phone ?? '' }}"
                                                         autocomplete="off">
                                                     <label for="office_phone">Phone</label>
                                                 </div>
@@ -1890,9 +1845,7 @@
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="personal_mobile" form="form_contact"
                                                         class="form-control" placeholder="Enter Mobile"
-                                                        @isset($emp_contact)
-                                                            value="{{ $emp_contact->personal_mobile }}"
-                                                        @endisset
+                                                        value="{{ $emp_contact->personal_mobile ?? '' }}"
                                                         name="personal_mobile" autocomplete="off">
                                                     <label for="personal_mobile">Mobile</label>
                                                 </div>
@@ -1904,9 +1857,7 @@
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="personal_email" class="form-control"
-                                                        @isset($emp_contact)
-                                                            value="{{ $emp_contact->personal_email }}"
-                                                        @endisset
+                                                        value="{{ $emp_contact->personal_email ?? '' }}"
                                                         form="form_contact" placeholder="Enter Email"
                                                         name="personal_email" autocomplete="off">
                                                     <label for="personal_email">Email</label>
@@ -1920,10 +1871,8 @@
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="home_phone" class="form-control"
                                                         form="form_contact" placeholder="Enter Home Phone"
-                                                        @isset($emp_contact)
-                                                            value="{{ $emp_contact->home_phone }}"
-                                                        @endisset
-                                                        name="home_phone" autocomplete="off">
+                                                        value="{{ $emp_contact->home_phone ?? '' }}" name="home_phone"
+                                                        autocomplete="off">
                                                     <label for="home_phone">Home Phone</label>
                                                 </div>
 
@@ -1944,10 +1893,7 @@
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="linkedIn" class="form-control"
                                                         form="form_contact" placeholder="Enter LinkedIn"
-                                                        name="linkedin"
-                                                        @isset($emp_contact)
-                                                            value="{{ $emp_contact->linkedin }}"
-                                                        @endisset
+                                                        name="linkedin" value="{{ $emp_contact->linkedin ?? '' }}"
                                                         autocomplete="off">
                                                     <label for="linkedIn">LinkedIn</label>
                                                 </div>
@@ -1960,10 +1906,7 @@
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="facebook" class="form-control"
                                                         form="form_contact" placeholder="Enter Facebook"
-                                                        name="facebook"
-                                                        @isset($emp_contact)
-                                                            value="{{ $emp_contact->facebook }}"
-                                                        @endisset
+                                                        name="facebook" value="{{ $emp_contact->facebook ?? '' }}"
                                                         autocomplete="off">
                                                     <label for="facebook">Facebook</label>
                                                 </div>
@@ -1976,8 +1919,7 @@
                             </fieldset>
 
                             <input type="hidden" name="emp_mid" id="form_contact_id" form="form_contact"
-                                @isset($emp) value="{{ $emp->id }}"  @endisset>
-
+                                value="{{ $emp->id ?? '' }}">
 
                             <fieldset class="field-set-emergency mt-3">
                                 <legend>Emergency Contact</legend>
@@ -1989,9 +1931,7 @@
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="emergency_name" class="form-control"
                                                         placeholder="Enter Person Name" name="emergency_name"
-                                                        @isset($emp_contact)
-                                                        value="{{ $emp_contact->emergency_name }}"
-                                                    @endisset
+                                                        value="{{ $emp_contact->emergency_name ?? '' }}"
                                                         form="form_contact" autocomplete="off">
                                                     <label for="emergency_name">Person Name</label>
                                                 </div>
@@ -2004,9 +1944,7 @@
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="emergency_relation" class="form-control"
                                                         placeholder="Enter Relationship"
-                                                        @isset($emp_contact)
-                                                        value="{{ $emp_contact->emergency_relation }}"
-                                                    @endisset
+                                                        value="{{ $emp_contact->emergency_relation ?? '' }}"
                                                         name="emergency_relation" autocomplete="off">
                                                     <label for="emergency_relation">Relationship</label>
                                                 </div>
@@ -2018,9 +1956,7 @@
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="emergency_mobile" class="form-control"
-                                                        @isset($emp_contact)
-                                                        value="{{ $emp_contact->emergency_mobile }}"
-                                                    @endisset
+                                                        value="{{ $emp_contact->emergency_mobile ?? '' }}"
                                                         placeholder="Enter Mobile" name="emergency_mobile"
                                                         autocomplete="off">
                                                     <label for="emergency_mobile">Mobile</label>
@@ -2033,9 +1969,7 @@
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="emergency_phone" class="form-control"
-                                                        @isset($emp_contact)
-                                                        value="{{ $emp_contact->emergency_phone }}"
-                                                    @endisset
+                                                        value="{{ $emp_contact->emergency_phone ?? '' }}"
                                                         placeholder="Enter Phone" name="emergency_phone"
                                                         autocomplete="off">
                                                     <label for="emergency_phone">Phone</label>
@@ -2048,9 +1982,7 @@
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="emergency_email" class="form-control"
-                                                        @isset($emp_contact)
-                                                    value="{{ $emp_contact->emergency_email }}"
-                                                @endisset
+                                                        value="{{ $emp_contact->emergency_email ?? '' }}"
                                                         placeholder="Enter Email" name="emergency_email"
                                                         autocomplete="off">
                                                     <label for="emergency_email">Email</label>
@@ -2885,7 +2817,6 @@
                                 <div class="container">
                                     <div class="overflow-x-auto">
                                         <table class="table table-bordered">
-
                                             <tbody>
                                                 <tr>
                                                     <td>
@@ -3280,7 +3211,7 @@
                                 </div>
                             </fieldset>
                             <input type="hidden" name="emp_mid" id="form_health_id" form="form_health"
-                                @isset($emp) value="{{ $emp->id }}"  @endisset>
+                                value="{{ $emp->id ?? '' }}">
 
                             <div class="text-end mt-3">
                                 <button type="button" onclick="healthFormCheck()" id="health_forms"
@@ -3304,6 +3235,7 @@
                                     New</button>
                             </div>
                         </div>
+
                         <div class="table-responsive">
 
                             <table class="cell-border hover stripe table-sm" id="EntryTable">
@@ -3550,7 +3482,9 @@
                     </div>
                     {{-- ./ end reference --}}
                 </div>
+
             </div>
+
         </div>
         <!-- END: FAQ Content -->
     </div>
@@ -3570,8 +3504,10 @@
                 <form action="" id="form_education">
 
                     <div class="modal-body">
+
                         <input type="hidden" name="emp_mid" id="form_education_id" form="form_education"
-                            @isset($emp) value="{{ $emp->id }}"  @endisset>
+                            value="{{ $emp->id ?? '' }}">
+
                         <div class="row">
                             <div class="col-md-6 col-sm-6 col-lg-4">
                                 <div class="form-group">
@@ -3669,6 +3605,7 @@
                             </div>
 
                         </div>
+
                     </div>
                     <!-- END: Modal Body -->
                     <!-- BEGIN: Modal Footer -->
@@ -3747,8 +3684,9 @@
 
                                 </div>
                             </div>
+
                             <input type="hidden" name="emp_mid" id="form_training_id" form="form_training"
-                                @isset($emp) value="{{ $emp->id }}"  @endisset>
+                                value="{{ $emp->id ?? '' }}">
 
                             <div class="col-md-6 col-sm-6 col-lg-4">
                                 <div class="form-group mt-2">
@@ -3854,7 +3792,7 @@
                             </div>
 
                             <input type="hidden" name="emp_mid" id="form_language_id" form="form_language"
-                                @isset($emp) value="{{ $emp->id }}"  @endisset>
+                                value="{{ $emp->id ?? '' }}">
 
                             <div class="col-md-6 col-sm-6 col-lg-4">
                                 <div class="form-group">
@@ -3908,7 +3846,7 @@
                         <div class="row">
 
                             <input type="hidden" name="emp_mid" id="form_emploment_id" form="form_emploment"
-                                @isset($emp) value="{{ $emp->id }}"  @endisset>
+                                value="{{ $emp->id ?? '' }}">
 
                             <div class="col-md-6 col-sm-6 col-lg-4">
                                 <div class="form-group">
@@ -4035,7 +3973,7 @@
                     <div class="modal-body">
                         <div class="row">
                             <input type="hidden" name="emp_mid" id="form_reference_id" form="form_reference"
-                                @isset($emp) value="{{ $emp->id }}"  @endisset>
+                                value="{{ $emp->id ?? '' }}">
 
                             <div class="col-md-6 col-sm-6 col-lg-4">
                                 <div class="form-group">
@@ -4166,8 +4104,7 @@
                     <!-- BEGIN: Modal Body -->
                     <input type="hidden" id="SalaryId" value="0" name="SalaryId">
                     <div class="modal-body">
-                        <input type="hidden" name="emp_mid" id="form_salary_id"
-                            @isset($emp) value="{{ $emp->id }}" @endisset>
+                        <input type="hidden" name="emp_mid" id="form_salary_id" value="{{ $emp->id ?? '' }}">
                         <div class="row">
                             <div class="col-md-6 col-sm-6 col-lg-4">
                                 <div class="form-group mt-3">
@@ -4230,7 +4167,6 @@
         <div class="modal-dialog modal-fullscreen-lg-down" style="max-width: 95%; width: 95%;">
             <div class="modal-content">
                 <div class="modal-header">
-
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -4453,6 +4389,7 @@
             </div>
         </div>
     </div>
+
     <!-- ./end Custom Confirm Modal -->
 
     <!-- Payroll Items Modal for Account No -->
@@ -4522,7 +4459,6 @@
             return x1;
         }
 
-
         $('#passport_expiry').daterangepicker({
             singleDatePicker: true,
             autoApply: true,
@@ -4535,6 +4471,7 @@
                 cancelLabel: 'Clear'
             },
         });
+
         $('#dob').daterangepicker({
             singleDatePicker: true,
             autoApply: true,
@@ -4582,6 +4519,7 @@
                 cancelLabel: 'Clear'
             },
         });
+
         $('#effective_from').daterangepicker({
             singleDatePicker: true,
             autoApply: true,
@@ -4813,24 +4751,14 @@
 
         });
 
-        var emp_id = '<?php if (isset($emp)) {
-            $emp_id = $emp->id;
-            echo $emp_id;
-        } ?>';
+        var emp_id = '<?php echo $emp->id ?? ''; ?>';
 
-        if (emp_id) {
-            var company_type = '<?php if (isset($emp)) {
-                $company_type = $emp->company_type;
-                echo $company_type;
-            } ?>';
-            var company_id = '<?php if (isset($emp)) {
-                $company_id = $emp->company_id;
-                echo $company_id;
-            } ?>';
+        if (emp_id && window.empData) {
+            var company_type = empData.company_type || '';
+            var company_id = empData.company_id || '';
 
             setTimeout(function() {
                 $("#company_id").val(company_id).trigger('change');
-
             }, 1000);
         }
 
@@ -5495,6 +5423,7 @@
             }
 
         }
+
         $('.toastrDefaultSuccess').click(function() {
             message('Successfully Update', '#29912b', 'white', 'error', 'Success');
         });
@@ -6615,7 +6544,7 @@
                                 $(this).html(picker.startDate.format(
                                         'DD-MMM-YYYY') +
                                     ' <i class="fa fa-calendar text-success ms-1"></i>'
-                                    );
+                                );
                             });
                         }, 0);
                     });
@@ -6684,7 +6613,7 @@
                                 $(this).html(picker.startDate.format(
                                         'DD-MMM-YYYY') +
                                     ' <i class="fa fa-calendar text-danger ms-1"></i>'
-                                    );
+                                );
                             });
                         }, 0);
                     });
@@ -6979,10 +6908,8 @@
             $(this).closest('tr').remove();
         });
 
-        // Add this script at the end of the AJAX success function (after all tables are rendered):
-
+        // ---Add this script at the end of the AJAX success function (after all tables are rendered):---
         $(document).off('focus', '.amount-input-field').on('focus', '.amount-input-field', function() {
-            // On focus, show raw number (unformatted)
             var raw = $(this).val().replace(/,/g, '');
             $(this).val(raw);
         });
@@ -6996,10 +6923,11 @@
             }));
         });
 
-        // Optionally, restrict input to numbers only
+        // ---Optionally, restrict input to numbers only---
         $(document).off('input', '.amount-input-field').on('input', '.amount-input-field', function() {
             this.value = this.value.replace(/[^0-9]/g, '');
         });
+
         // ---bank-name-select on change---
         $(document).off('change', '.bank-name-select').on('change', '.bank-name-select', function() {
             var bank_name = $(this).val();
@@ -7061,23 +6989,17 @@
             var $modal = $('#payrollItemsModalAccountNo');
             var $targetRow = $modal.data('targetRow');
             if ($targetRow && $targetRow.length) {
-                // Make sure .account-no-input exists in the row
                 var $input = $targetRow.find('.account-no-input');
                 if ($input.length) {
                     $input.val(accountNo);
-                } else {
-                    // Developer note: Ensure .account-no-input exists in the row HTML
-                    console.warn(
-                        'No .account-no-input found in the target row. Please add <input type="text" class="account-no-input" ...> to the row.'
-                        );
                 }
             }
             $modal.modal('hide');
         });
 
+        // This should be outside the above handler:
         $(document).on('click', '#has_cof', function() {
             // console.log($(this).prop('checked'));
-
             if ($(this).prop('checked') == true) {
                 $('.has-cof').removeClass('d-none');
             } else {
@@ -7086,21 +7008,4 @@
             }
         });
     </script>
-@endsection
-
-@section('styles')
-    <style>
-        <link rel="stylesheet" href="{{ asset('/resources/css/jquery.sweet-modal.min.css') }}">#salary-distribution-table tbody tr.active-policy-row {
-            background-color: #e3f2fd !important;
-            border: 2px solid #1976d2;
-        }
-
-        #salary-distribution-table tbody tr {
-            cursor: pointer;
-        }
-
-        #salary-distribution-table tbody tr:hover {
-            background-color: #f5f5f5;
-        }
-    </style>
 @endsection
