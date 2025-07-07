@@ -403,24 +403,26 @@
 
                         }
                         // console.log(row.cof_status);
+                        if(row.cof_id !=null){
 
-                        if (row.is_cof == 1) {
+                            if (row.is_cof == 1) {
 
-                            if ((row.cof_status == 0) || (row.hobu_status == null)) {
-                            if (weight == 100) {
+                                if ((row.cof_status == 0) || (row.hobu_status == null)) {
+                                if (weight == 100) {
+                                    html +=
+                                        '<button type="button" class="btn btn-sm w3-lime" onclick="viewDetailsCoF(' +
+                                        row.emp_id + ')">' +
+                                        '<i class="fas fas fa-check me-1"></i> CoF</button>';
+                                }
+                                } else if ((row.cof_status == 1)) {
+
                                 html +=
-                                    '<button type="button" class="btn btn-sm w3-lime" onclick="viewDetailsCoF(' +
+                                    '<button type="button" class="btn btn-sm w3-lime" onclick="viewCoFEvaluationDetails(' +
                                     row.emp_id + ')">' +
-                                    '<i class="fas fas fa-check me-1"></i> CoF</button>';
-                            }
-                            } else if ((row.cof_status == 1)) {
+                                    '<i class="fas fa-eye me-1"></i> CoF View</button>';
+                                }
 
-                            html +=
-                                '<button type="button" class="btn btn-sm w3-lime" onclick="viewCoFEvaluationDetails(' +
-                                row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i> CoF View</button>';
                             }
-
                         }
 
                         if (auth == 6 || auth == 7 || auth == 1) {

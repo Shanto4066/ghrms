@@ -52,6 +52,7 @@ class AppraisalController extends Controller
                 'v_emp_info.full_name',
                 'v_emp_info.desig_name',
                 'v_emp_info.depart_name',
+                'v_emp_info.cof_id',
                 'kp.end_date',
                 DB::raw('1 as is_lm'),
                 DB::raw('1 as is_hobu'),
@@ -86,6 +87,7 @@ class AppraisalController extends Controller
                 'v_emp_info.desig_name',
                 'v_emp_info.depart_name',
                 'kp.end_date',
+                'v_emp_info.cof_id',
                 DB::raw('(SELECT COUNT(*) > 0 FROM v_emp_info as vei WHERE vei.lm_id = ' . $userId . ') as is_lm'),
                 DB::raw('(SELECT COUNT(*) > 0 FROM v_emp_info as vei WHERE vei.hobu_id = ' . $userId . ') as is_hobu'),
                 DB::raw('(SELECT COUNT(*) > 0 FROM v_emp_info as vei WHERE vei.cof_id = ' . $userId . ') as is_cof')
