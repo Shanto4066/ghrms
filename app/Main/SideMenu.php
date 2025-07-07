@@ -511,6 +511,62 @@ class SideMenu
                 ],
             ],
 
+            'Payrolls'     => [
+                'icon'     => 'file-text',
+                'title'    => 'Payrolls',
+                'sub_menu' => [
+
+                    'salary_process' => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'appraisal.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Salary Process',
+                    ],
+                    'salary_edit' => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'appraisal.report.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Salary Edit',
+                    ],
+                    'npb_upload' => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'appraisal.report.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'NPB Upload',
+                    ],
+                    'salary_summary' => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'appraisal.report.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Salary Summary',
+                    ],
+                    'salary_reports' => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'appraisal.report.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Salary Reports',
+                    ],
+                    'bonus_reports' => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'appraisal.report.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Bonus Reports',
+                    ],
+                ],
+            ],
+
             'log_out'       => [
                 'icon'       => 'log-out',
                 'route_name' => 'logout1',
