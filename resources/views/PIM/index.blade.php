@@ -185,8 +185,6 @@
         @endif
 
         <style>
-
-
             .action-btn {
                 display: inline-flex;
                 align-items: center;
@@ -1384,10 +1382,12 @@
                                     <div class="col-md-4 mt-3">
                                         <label for="has_cof"><b>Has any Chief of Finance(CoF)</b></label>
                                         &nbsp;&nbsp;
-                                        <input class="form-check-input" type="checkbox" id="has_cof" {{ $emp->has_cof==1 ? 'checked' : '' }} name="has_cof" value="1">
+                                        <input class="form-check-input" type="checkbox" id="has_cof"
+                                            {{ $emp->has_cof == 1 ? 'checked' : '' }} name="has_cof" value="1">
                                     </div>
 
-                                    <div class="col-md-6 col-sm-6 col-lg-4 has-cof {{ $emp->has_cof==1 ? '' : 'd-none' }} ">
+                                    <div
+                                        class="col-md-6 col-sm-6 col-lg-4 has-cof {{ $emp->has_cof == 1 ? '' : 'd-none' }} ">
                                         <div class="form-label-group in-border mt-3">
                                             <select form="form_service" class="custom-select w-100 form-control select2"
                                                 id="cof" name="cof">
@@ -1834,7 +1834,8 @@
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="office_email" class="form-control"
-                                                        form="form_contact" placeholder="Enter Email" name="office_email"
+                                                        form="form_contact" placeholder="Enter Email"
+                                                        name="office_email"
                                                         @isset($emp_contact)
                                                             value="{{ $emp_contact->office_email }}"
                                                         @endisset
@@ -4262,7 +4263,8 @@
                                 <div
                                     class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
                                     <span class="fw-bold">Salary</span>
-                                    <button class="btn btn-outline-light btn-sm" id="add_company_item">Add Company</button>
+                                    <button class="btn btn-outline-light btn-sm" id="add_company_item">Add
+                                        Company</button>
                                 </div>
                                 <div class="card-body p-2">
 
@@ -4429,23 +4431,26 @@
     </div>
     <!-- ./end Payroll Items Modal for Deductions -->
 
-        <!-- Custom Confirm Modal -->
     <!-- Custom Confirm Modal -->
-    <div class="modal fade" id="customConfirmModal" tabindex="-1" aria-labelledby="customConfirmModalLabel" aria-hidden="true">
+    <!-- Custom Confirm Modal -->
+    <div class="modal fade" id="customConfirmModal" tabindex="-1" aria-labelledby="customConfirmModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-          <div class="modal-content" style="border-radius: 1rem;">
-            <div class="modal-header bg-danger text-white" style="border-top-left-radius: 1rem; border-top-right-radius: 1rem;">
-              <h5 class="modal-title" id="customConfirmModalLabel"><i class="fa fa-exclamation-triangle"></i> Confirm Delete</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-content" style="border-radius: 1rem;">
+                <div class="modal-header bg-danger text-white"
+                    style="border-top-left-radius: 1rem; border-top-right-radius: 1rem;">
+                    <h5 class="modal-title" id="customConfirmModalLabel"><i class="fa fa-exclamation-triangle"></i>
+                        Confirm Delete</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p style="font-size:1.1rem;">Are you sure you want to delete this company row?</p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger px-4" id="customConfirmModalYes">Yes, Delete</button>
+                </div>
             </div>
-            <div class="modal-body text-center">
-              <p style="font-size:1.1rem;">Are you sure you want to delete this company row?</p>
-            </div>
-            <div class="modal-footer justify-content-center">
-              <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
-              <button type="button" class="btn btn-danger px-4" id="customConfirmModalYes">Yes, Delete</button>
-            </div>
-          </div>
         </div>
     </div>
     <!-- ./end Custom Confirm Modal -->
@@ -4456,7 +4461,8 @@
         <div class="modal-dialog modal-sm" role="document">
             <div class="modal-content">
                 <div class="modal-header bg-danger text-white d-flex justify-content-between align-items-center">
-                    <h5 class="modal-title" id="payrollItemsModalAccountNoLabel"><i class="fa-solid fa-money-bill"></i> Add
+                    <h5 class="modal-title" id="payrollItemsModalAccountNoLabel"><i
+                            class="fa-solid fa-money-bill"></i> Add
                         Account No</h5>
                 </div>
                 <div class="modal-body">
@@ -5967,7 +5973,8 @@
                                 $(`#${rowId} .bank-name-select`).val(row.bank_name).trigger(
                                     'change');
                                 $(`#${rowId} .account-no-input`).val(row.account_no);
-                                $(`#${rowId} .company-amount-input`).val(parseFloat(row.company_amount)
+                                $(`#${rowId} .company-amount-input`).val(parseFloat(row
+                                        .company_amount)
                                     .toLocaleString());
                                 updateSalaryProgressBar();
                                 // Initialize Tippy tooltips for action buttons in this row
@@ -6088,8 +6095,7 @@
             }
         }
 
-        function initializeSelect2ForCompanyRow(rowId)
-        {
+        function initializeSelect2ForCompanyRow(rowId) {
             const BUs = @json($BUs);
             const SBUs = @json($SBUs);
             const BOs = @json($BOs);
@@ -6177,13 +6183,14 @@
                     const rowId = $deleteBtn.data('row');
                     var company_type = $(`#${rowId} .company-type-select`).val();
                     var company_id = $(`#${rowId} .company-id-select`).val();
-                    if(company_type && company_id){
+                    if (company_type && company_id) {
                         $('#salary-distribution-spinner').show();
                         $.ajax({
                             url: route('deleteSalaryDistributionCompanyRow'),
                             type: 'POST',
                             headers: {
-                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
+                                    'content'),
                             },
                             data: {
                                 company_type: company_type,
@@ -6191,21 +6198,22 @@
                                 emp_mid: EmpMid,
                                 salary_mid: SalaryMid
                             },
-                            success: function(response){
+                            success: function(response) {
                                 console.log(response);
                                 $(`#${rowId}`).remove();
                                 updateSalaryProgressBar();
                                 $('#customConfirmModal').modal('hide');
                                 $('#salary-distribution-spinner').hide();
                             },
-                            error: function(error){
+                            error: function(error) {
                                 console.log(error);
                                 $('#customConfirmModal').modal('hide');
                                 $('#salary-distribution-spinner').hide();
                             }
                         });
-                    }else{
-                        message('Please select both Company Type and Company.', '#FF0000', 'white', 'error', 'Error');
+                    } else {
+                        message('Please select both Company Type and Company.', '#FF0000', 'white',
+                            'error', 'Error');
                     }
                 });
 
@@ -6348,7 +6356,8 @@
                         var totalRowHtml = '<tr class="table-info font-weight-bold">' +
                             '<td class="d-none"></td>' +
                             '<td class="pl-1 py-2"><strong>Total</strong></td>' +
-                            '<td class="pl-1 py-2 text-end"><strong>' + formattedTotal + '</strong></td>' +
+                            '<td class="pl-1 py-2 text-end"><strong>' + formattedTotal +
+                            '</strong></td>' +
                             '</tr>';
                         $('#salary-distribution-table tbody').append(totalRowHtml);
                     }
@@ -6373,7 +6382,9 @@
                             var formattedAmount = amount.toLocaleString('en-US');
                             var amountCell = '';
                             if (item.editable_item == 1) {
-                                amountCell = '<input type="text" class="form-control amount-input" value="' + formattedAmount + '" style="text-align:right;" />';
+                                amountCell =
+                                    '<input type="text" class="form-control amount-input" value="' +
+                                    formattedAmount + '" style="text-align:right;" />';
                             } else {
                                 amountCell = '<span>' + formattedAmount + '</span>';
                             }
@@ -6405,7 +6416,8 @@
                             var dateSpan =
                                 '<span class="effective-from-span cursor-pointer" id="' +
                                 dateId + '">' + EffectiveDate +
-                                ' <i class="fa fa-calendar ' + (item.type == 2 ? 'text-success' : 'text-danger') + ' ms-1"></i>';
+                                ' <i class="fa fa-calendar ' + (item.type == 2 ?
+                                    'text-success' : 'text-danger') + ' ms-1"></i>';
                             var rowHtml = '<tr>' +
                                 '<td class="d-none">' + (item.payroll_item_id || '') + '</td>' +
                                 '<td class="pl-1 py-2">' + (item.item_name || '') + (item
@@ -6436,7 +6448,9 @@
                                 }, function(start) {
                                     $('#' + dateId).html(start.format(
                                             'DD-MMM-YYYY') +
-                                        ' <i class="fa fa-calendar ' + (item.type == 2 ? 'text-success' : 'text-danger') + ' ms-1"></i>'
+                                        ' <i class="fa fa-calendar ' + (item
+                                            .type == 2 ? 'text-success' :
+                                            'text-danger') + ' ms-1"></i>'
                                     );
                                 });
                             }, 0);
@@ -6494,7 +6508,7 @@
 
             var deleteBtn =
                 '<div class="d-flex justify-content-center align-items-center h-100 w-100 cursor-pointer"><i class="fa-regular fa-trash-can text-danger delete-policy-row"></i></div>';
-                $('#salary-distribution-spinner').show();
+            $('#salary-distribution-spinner').show();
             $.ajax({
                 url: route('showSaveSalaryDistribution'),
                 type: 'POST',
@@ -6516,7 +6530,7 @@
                     $('#salary-distribution-spinner').hide();
 
                     var company_amount = response.salary_ds.find(item => item.type == 1).company_amount;
-                    company_amount=Number(company_amount).toLocaleString('en-US');
+                    company_amount = Number(company_amount).toLocaleString('en-US');
                     $checkbox.closest('tr').find('.company-amount-input').val(company_amount);
 
                     PayrollItems = response.PayrollItems;
@@ -6544,7 +6558,8 @@
                         var totalRowHtml = '<tr class="table-info font-weight-bold">' +
                             '<td class="d-none"></td>' +
                             '<td class="pl-1 py-2"><strong>Total</strong></td>' +
-                            '<td class="pl-1 py-2 text-end"><strong>' + formattedTotal + '</strong></td>' +
+                            '<td class="pl-1 py-2 text-end"><strong>' + formattedTotal +
+                            '</strong></td>' +
                             '</tr>';
                         $('#salary-distribution-table tbody').append(totalRowHtml);
                     }
@@ -6553,7 +6568,8 @@
                     response.salary_ds.forEach(function(item) {
 
                         var dateId = 'eff-date-' + Math.random().toString(36).substr(2, 9);
-                        var formattedDate = item.effective_from ? moment(item.effective_from, 'YYYY-MM-DD').format('DD-MMM-YYYY') : '';
+                        var formattedDate = item.effective_from ? moment(item.effective_from,
+                            'YYYY-MM-DD').format('DD-MMM-YYYY') : '';
                         var dateSpan = '<span class="effective-from-span cursor-pointer" id="' +
                             dateId + '">' + formattedDate +
                             ' <i class="fa fa-calendar text-success ms-1"></i></span>';
@@ -6563,18 +6579,21 @@
                             var formattedAmount = Number(amount).toLocaleString('en-US');
                             var amountCell = '';
                             if (item.editable_item == 1) {
-                                amountCell = '<input type="text" oninput="onlyNumberWithFormat(this)" class="form-control form-control-sm text-end salary-amount-input" value="' + formattedAmount + '" data-payroll-item-id="' + (item.payroll_item_id || '') + '">';
+                                amountCell =
+                                    '<input type="text" oninput="onlyNumberWithFormat(this)" class="form-control form-control-sm text-end salary-amount-input" value="' +
+                                    formattedAmount + '" data-payroll-item-id="' + (item
+                                        .payroll_item_id || '') + '">';
                             } else {
                                 var formattedAmount = Number(amount).toLocaleString('en-US');
                                 amountCell = '<span>' + formattedAmount + '</span>';
                             }
                             var rowHtml = '<tr>' +
-                            '<td class="d-none">' + (item.payroll_item_id || '') + '</td>' +
-                            '<td class="pl-1 py-2">' + (item.item_name || '') + '</td>' +
-                            '<td class="pl-1 py-2">' + dateSpan + '</td>' +
-                            '<td class="pl-1 py-2 text-end">' + amountCell + '</td>' +
-                            '<td class="delete-col">' + deleteBtn + '</td>' +
-                            '</tr>';
+                                '<td class="d-none">' + (item.payroll_item_id || '') + '</td>' +
+                                '<td class="pl-1 py-2">' + (item.item_name || '') + '</td>' +
+                                '<td class="pl-1 py-2">' + dateSpan + '</td>' +
+                                '<td class="pl-1 py-2 text-end">' + amountCell + '</td>' +
+                                '<td class="delete-col">' + deleteBtn + '</td>' +
+                                '</tr>';
                             $('#Allowance-distribution-table tbody').append(rowHtml);
                         }
                         // Attach delete handler and tippy
@@ -6595,13 +6614,14 @@
                                 picker) {
                                 $(this).html(picker.startDate.format(
                                         'DD-MMM-YYYY') +
-                                    ' <i class="fa fa-calendar text-success ms-1"></i>');
+                                    ' <i class="fa fa-calendar text-success ms-1"></i>'
+                                    );
                             });
                         }, 0);
                     });
 
-                        // Attach delete handler and tippy
-                        $(document).off('click', '.delete-policy-row').on('click', '.delete-policy-row',
+                    // Attach delete handler and tippy
+                    $(document).off('click', '.delete-policy-row').on('click', '.delete-policy-row',
                         function() {
                             var $row = $(this).closest('tr');
                             console.log($row);
@@ -6611,15 +6631,16 @@
                                 $row.remove();
                             });
                         });
-                        tippy('.delete-policy-row', {
-                            placement: 'top'
-                        });
+                    tippy('.delete-policy-row', {
+                        placement: 'top'
+                    });
 
                     //distribute data to Deduction-distribution-table
                     response.salary_ds.forEach(function(item) {
 
                         var dateId = 'eff-date-' + Math.random().toString(36).substr(2, 9);
-                        var formattedDate = item.effective_from ? moment(item.effective_from, 'YYYY-MM-DD').format('DD-MMM-YYYY') : '';
+                        var formattedDate = item.effective_from ? moment(item.effective_from,
+                            'YYYY-MM-DD').format('DD-MMM-YYYY') : '';
                         var dateSpan = '<span class="effective-from-span cursor-pointer" id="' +
                             dateId + '">' + formattedDate +
                             ' <i class="fa fa-calendar text-danger ms-1"></i></span>';
@@ -6629,7 +6650,10 @@
                             var formattedAmount = Number(amount).toLocaleString('en-US');
                             var amountCell = '';
                             if (item.editable_item == 1) {
-                                amountCell = '<input type="text" oninput="onlyNumberWithFormat(this)" class="form-control form-control-sm text-end salary-amount-input" value="' + formattedAmount + '" data-payroll-item-id="' + (item.payroll_item_id || '') + '">';
+                                amountCell =
+                                    '<input type="text" oninput="onlyNumberWithFormat(this)" class="form-control form-control-sm text-end salary-amount-input" value="' +
+                                    formattedAmount + '" data-payroll-item-id="' + (item
+                                        .payroll_item_id || '') + '">';
                             } else {
                                 var formattedAmount = Number(amount).toLocaleString('en-US');
                                 amountCell = '<span>' + formattedAmount + '</span>';
@@ -6659,13 +6683,14 @@
                                 picker) {
                                 $(this).html(picker.startDate.format(
                                         'DD-MMM-YYYY') +
-                                    ' <i class="fa fa-calendar text-danger ms-1"></i>');
+                                    ' <i class="fa fa-calendar text-danger ms-1"></i>'
+                                    );
                             });
                         }, 0);
                     });
 
-                        // Attach delete handler and tippy
-                        $(document).off('click', '.delete-policy-row').on('click', '.delete-policy-row',
+                    // Attach delete handler and tippy
+                    $(document).off('click', '.delete-policy-row').on('click', '.delete-policy-row',
                         function() {
                             var $row = $(this).closest('tr');
                             console.log($row);
@@ -6675,9 +6700,9 @@
                                 $row.remove();
                             });
                         });
-                        tippy('.delete-policy-row', {
-                            placement: 'top'
-                        });
+                    tippy('.delete-policy-row', {
+                        placement: 'top'
+                    });
 
                     // Hide spinner, fade in UI
                     $('#salary-distribution-spinner').fadeOut(200, function() {
@@ -6747,22 +6772,23 @@
                     ).replace(/,/g, '');
                     rowData.effective_from = EffectiveDate;
                     rowData.type = 1;
-                    } else if (tableId === 'Allowance-distribution-table' || tableId === 'Deduction-distribution-table') {
-                        // Date
-                        rowData.effective_from = tds.eq(2).find('span').text().trim() || tds.eq(2).text().trim() || '';
-                        // Amount
-                        var $amountInput = tds.eq(3).find('input');
-                        if ($amountInput.length) {
-                            rowData.amount = $amountInput.val().replace(/,/g, '') || '0';
-                        } else {
-                            rowData.amount = (
-                                tds.eq(3).find('span').text().trim() ||
-                                tds.eq(3).text().trim() ||
-                                '0'
-                            ).replace(/,/g, '');
-                        }
-                        rowData.type = tableId === 'Allowance-distribution-table' ? 2 : 3;
+                } else if (tableId === 'Allowance-distribution-table' || tableId ===
+                    'Deduction-distribution-table') {
+                    // Date
+                    rowData.effective_from = tds.eq(2).find('span').text().trim() || tds.eq(2).text().trim() || '';
+                    // Amount
+                    var $amountInput = tds.eq(3).find('input');
+                    if ($amountInput.length) {
+                        rowData.amount = $amountInput.val().replace(/,/g, '') || '0';
+                    } else {
+                        rowData.amount = (
+                            tds.eq(3).find('span').text().trim() ||
+                            tds.eq(3).text().trim() ||
+                            '0'
+                        ).replace(/,/g, '');
                     }
+                    rowData.type = tableId === 'Allowance-distribution-table' ? 2 : 3;
+                }
                 allDistributionData.push(rowData);
             });
 
@@ -6965,7 +6991,9 @@
             // On blur, format as 10,000 (no decimals)
             var val = $(this).val().replace(/,/g, '');
             var num = parseInt(val, 10) || 0;
-            $(this).val(num.toLocaleString('en-US', { maximumFractionDigits: 0 }));
+            $(this).val(num.toLocaleString('en-US', {
+                maximumFractionDigits: 0
+            }));
         });
 
         // Optionally, restrict input to numbers only
@@ -6993,17 +7021,21 @@
                     success: function(response) {
                         if (response.success) {
                             $('#Salarymessages').html('');
-                            if(response.account_no.length > 0){
+                            if (response.account_no.length > 0) {
                                 $('#payrollItemsModalAccountNo').modal('show');
                                 $('#payrollItemsTableAccountNo tbody').empty();
                                 // Store the row in the modal for later use
                                 $('#payrollItemsModalAccountNo').data('targetRow', $row);
                                 response.account_no.forEach(function(item) {
-                                    $('#payrollItemsTableAccountNo tbody').append('<tr><td>' + item.bank_name + '</td><td>' + item.account_no + '</td><td><button class="btn btn-success btn-sm add-account-no-btn" data-account-no="' + item.account_no + '">Add</button></td></tr>');
+                                    $('#payrollItemsTableAccountNo tbody').append('<tr><td>' +
+                                        item.bank_name + '</td><td>' + item.account_no +
+                                        '</td><td><button class="btn btn-success btn-sm add-account-no-btn" data-account-no="' +
+                                        item.account_no + '">Add</button></td></tr>');
                                 });
-                            }else{
+                            } else {
                                 $('#Salarymessages').addClass('text-danger');
-                                $('#Salarymessages').html('No Account No Found, Please Add Account No Manually');
+                                $('#Salarymessages').html(
+                                    'No Account No Found, Please Add Account No Manually');
                                 $row.find('.account-no-input').focus();
                                 setTimeout(function() {
                                     $('#Salarymessages').html('');
@@ -7035,7 +7067,9 @@
                     $input.val(accountNo);
                 } else {
                     // Developer note: Ensure .account-no-input exists in the row HTML
-                    console.warn('No .account-no-input found in the target row. Please add <input type="text" class="account-no-input" ...> to the row.');
+                    console.warn(
+                        'No .account-no-input found in the target row. Please add <input type="text" class="account-no-input" ...> to the row.'
+                        );
                 }
             }
             $modal.modal('hide');
@@ -7046,7 +7080,7 @@
 
             if ($(this).prop('checked') == true) {
                 $('.has-cof').removeClass('d-none');
-            }else{
+            } else {
                 $("#cof").val('');
                 $('.has-cof').addClass('d-none');
             }
@@ -7056,8 +7090,7 @@
 
 @section('styles')
     <style>
-        <link rel="stylesheet" href="{{ asset('/resources/css/jquery.sweet-modal.min.css') }}">
-        #salary-distribution-table tbody tr.active-policy-row {
+        <link rel="stylesheet" href="{{ asset('/resources/css/jquery.sweet-modal.min.css') }}">#salary-distribution-table tbody tr.active-policy-row {
             background-color: #e3f2fd !important;
             border: 2px solid #1976d2;
         }

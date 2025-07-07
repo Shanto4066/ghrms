@@ -87,7 +87,8 @@ class AppraisalController extends Controller
                 'v_emp_info.depart_name',
                 'kp.end_date',
                 DB::raw('(SELECT COUNT(*) > 0 FROM v_emp_info as vei WHERE vei.lm_id = ' . $userId . ') as is_lm'),
-                DB::raw('(SELECT COUNT(*) > 0 FROM v_emp_info as vei WHERE vei.hobu_id = ' . $userId . ') as is_hobu')
+                DB::raw('(SELECT COUNT(*) > 0 FROM v_emp_info as vei WHERE vei.hobu_id = ' . $userId . ') as is_hobu'),
+                DB::raw('(SELECT COUNT(*) > 0 FROM v_emp_info as vei WHERE vei.cof_id = ' . $userId . ') as is_cof')
             )
             ->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
             ->leftJoin('emp_appraisal_scores as eas', 'kpi_assigns.emp_id', '=', 'eas.emp_mid')
