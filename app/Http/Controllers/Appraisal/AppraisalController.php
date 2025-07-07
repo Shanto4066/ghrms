@@ -293,6 +293,8 @@ class AppraisalController extends Controller
 
     public function get_apprisal_data_by_empid_hr_evaluation($id)
     {
+        $emp = Emp::where('id', $id)->first();
+
         $kpi_assign = KpiAssign::where('emp_id', $id)
             ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
             ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
@@ -305,6 +307,6 @@ class AppraisalController extends Controller
         } else {
             $designation = [];
         }
-        return view('appraisal.appraisalMarkingViewHR', compact('kpi_assign', 'designation'));
+        return view('appraisal.appraisalMarkingViewHR', compact('kpi_assign', 'designation','emp'));
     }
 }
