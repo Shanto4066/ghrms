@@ -185,8 +185,6 @@
         @endif
 
         <style>
-
-
             .action-btn {
                 display: inline-flex;
                 align-items: center;
@@ -220,6 +218,20 @@
             .action-btn:hover {
                 background: #f8f9fc;
                 text-decoration: none;
+            }
+
+
+            #salary-distribution-table tbody tr.active-policy-row {
+                background-color: #e3f2fd !important;
+                border: 2px solid #1976d2;
+            }
+
+            #salary-distribution-table tbody tr {
+                cursor: pointer;
+            }
+
+            #salary-distribution-table tbody tr:hover {
+                background-color: #f5f5f5;
             }
         </style>
     @endpush
@@ -538,6 +550,7 @@
         <div class="intro-y g-col-12 g-col-lg-8 g-col-xl-9">
 
             <div class="intro-y box mt-lg-5">
+
                 <div class="d-flex align-items-center p-5 border-bottom border-gray-200 dark-border-dark-5 rounded"
                     style="background: #34328f; color: white;">
                     <h2 id="TabFormTitle" class="fw-medium fs-base me-auto">General</h2>
@@ -562,6 +575,7 @@
                                     @endisset>
                     </div>
                 </div>
+
                 <div class="tab-content p-5" id="v-pills-tabContent">
 
                     {{-- general --}}
@@ -577,10 +591,7 @@
                                             <div class="form-label-group in-border">
                                                 <input type="text" id="f_name" oninput="username()"
                                                     class="form-control" form="form_general"
-                                                    placeholder="Enter First Name"
-                                                    @isset($emp)
-                                                        value="{{ $emp->f_name }}"
-                                                    @endisset
+                                                    placeholder="Enter First Name" value="{{ $emp->f_name ?? '' }}"
                                                     name="f_name" autocomplete="off">
                                                 <label for="f_name">First Name</label>
                                             </div>
@@ -588,10 +599,8 @@
                                         </div>
                                     </div>
 
-                                    <input type="hidden" name="id" id="form_general_id" form="form_general"
-                                        @isset($emp)
-                                    value="{{ $emp->id }}"
-                                    @endisset>
+                                    <input type="hidden" name="id" id="form_general_id"
+                                        form="form_general"value="{{ $emp->id ?? '' }}">
                                     <div class="col-md-6 col-sm-6 col-lg-4">
                                         <div class="form-group mt-3">
                                             <div class="form-label-group in-border">
@@ -628,10 +637,7 @@
                                             <div class="form-label-group in-border">
                                                 <input type="text" form="form_general" id="full_name"
                                                     class="form-control" readonly placeholder="Enter Full Name"
-                                                    name="full_name"
-                                                    @isset($emp)
-                                                    value="{{ $emp->full_name }}"
-                                                    @endisset
+                                                    name="full_name" value="{{ $emp->full_name ?? '' }}"
                                                     autocomplete="off">
                                                 <label for="full_name">Full Name</label>
                                             </div>
@@ -661,7 +667,6 @@
 
                                     <div class="col-md-6 col-sm-6 col-lg-4 mt-3">
 
-
                                         <div class="d-flex flex-coloumn flex-sm-row border rounded-2 border-2 p-1">
                                             <label for="exampleInputEmail1" class="pb-1 fw-medium">Gender: </label>
                                             &nbsp;
@@ -688,14 +693,10 @@
                                             </div>
 
                                         </div>
-                                    </div>
-                                    <input type="hidden" id="gen_emp_id"
-                                        @isset($emp)
-                                value="0"
 
-                                    @else
-                                    value="1"
-                                @endisset>
+                                    </div>
+                                    <input type="hidden" id="gen_emp_id" value="{{ $emp ? 0 : 1 }}">
+
                                     <div class="col-md-6 col-sm-6 col-lg-4">
                                         <div class="form-label-group in-border mt-3">
                                             <select form="form_general" class="custom-select w-100 form-control select2"
@@ -734,8 +735,7 @@
                                             <div class="form-label-group in-border mt-3">
                                                 <input type="text" form="form_general" id="machine_id"
                                                     class="form-control" readonly placeholder="Enter Company Name"
-                                                    name="machine_id"
-                                                    @isset($emp) value="{{ $emp->machine_id }}" @endisset
+                                                    name="machine_id" value="{{ $emp->machine_id ?? '' }}"
                                                     autocomplete="off" value="">
                                                 <label for="machine_id">Emp-ID</label>
                                             </div>
@@ -748,8 +748,7 @@
                                             <div class="form-label-group in-border mt-3">
                                                 <input type="text" form="form_general" id="emp_code"
                                                     class="form-control" placeholder="Enter Company Name" name="emp_code"
-                                                    autocomplete="off"
-                                                    @isset($emp) value="{{ $emp->emp_code }}" @endisset>
+                                                    autocomplete="off" value="{{ $emp->emp_code ?? '' }}">
                                                 <label for="emp_code">Emp Code</label>
                                             </div>
 
@@ -790,6 +789,7 @@
                                             <label for="marital_status">Marital Status</label>
                                         </div>
                                     </div>
+
                                     <div class="col-md-6 col-sm-6 col-lg-4">
                                         <div class="form-label-group in-border mt-3">
                                             <select form="form_general" class="custom-select w-100 form-control select2"
@@ -831,6 +831,7 @@
                                             <label for="blood_group">Blood Group</label>
                                         </div>
                                     </div>
+
                                     <div class="col-md-6 col-sm-6 col-lg-2">
                                         <div class="form-group mt-3">
                                             <div class="form-label-group in-border">
@@ -978,10 +979,8 @@
                                             <div class="form-label-group in-border">
                                                 <input type="text" id="nationality" form="form_general"
                                                     class="form-control" placeholder="Nationality"
-                                                    @isset($emp)
-                                                    value="{{ $emp->nationality }}"
-                                                    @endisset
-                                                    name="nationality" autocomplete="off">
+                                                    value="{{ $emp->nationality ?? '' }}" name="nationality"
+                                                    autocomplete="off">
                                                 <label for="nationality">Nationality</label>
                                             </div>
                                         </div>
@@ -1006,10 +1005,7 @@
                                             <div class="form-label-group in-border">
                                                 <input type="text" id="tin" class="form-control"
                                                     form="form_general" placeholder="TIN No." name="tin"
-                                                    @isset($emp)
-                                                    value="{{ $emp->tin }}"
-                                                    @endisset
-                                                    autocomplete="off">
+                                                    value="{{ $emp->tin ?? '' }}" autocomplete="off">
                                                 <label for="tin">TIN No.</label>
                                             </div>
                                         </div>
@@ -1020,10 +1016,7 @@
                                             <div class="form-label-group in-border">
                                                 <input type="text" id="passrort_no" class="form-control"
                                                     form="form_general" placeholder="Passport No." name="passrort_no"
-                                                    @isset($emp)
-                                                    value="{{ $emp->passrort_no }}"
-                                                    @endisset
-                                                    autocomplete="off">
+                                                    value="{{ $emp->passrort_no ?? '' }}" autocomplete="off">
                                                 <label for="passrort_no">Passport No.</label>
                                             </div>
                                         </div>
@@ -1035,17 +1028,13 @@
                                             <div class="form-label-group in-border">
                                                 <input type="text" id="passport_expiry" form="form_general"
                                                     class="form-control" placeholder="Passport Expiry Date"
-                                                    @isset($emp)
-                                                    @if ($emp->passport_expiry)
-
-                                                    value="{{ date_format(new DateTime($emp->passport_expiry), 'd-m-Y') }}"
-                                                    @endif
-                                                    @endisset
-                                                    name="passport_expiry" autocomplete="off">
+                                                    value="{{ $emp->passport_expiry ?? '' }}" name="passport_expiry"
+                                                    autocomplete="off">
 
                                                 <label for="passport_expiry">Passport Expiry Date</label>
                                             </div>
                                         </div>
+
                                     </div>
 
                                     <div class="col-md-6 col-sm-6 col-lg-4">
@@ -1131,20 +1120,15 @@
                                             </div>
                                         </div>
                                     </div>
+
                                     <div class="col-md-4 col-sm-4 col-lg-4">
                                         <div class="form-group mt-3">
                                             <div class="form-label-group in-border">
                                                 <textarea name="present_address" form="form_general" class="form-control" id="present_address" cols="3"
-                                                    rows="2">
-                    @isset($emp)
-{{ $emp->present_address }}
-@endisset
-                    </textarea>
-
+                                                    rows="2"> {{ $emp->present_address ?? '' }}  </textarea>
                                                 <label for="present_address">Present Address</label>
                                             </div>
                                         </div>
-
                                     </div>
 
                                     <div
@@ -1159,16 +1143,10 @@
                                         <div class="form-group mt-3">
                                             <div class="form-label-group in-border">
                                                 <textarea name="permanent_address" form="form_general" class="form-control" id="permanent_address" cols="3"
-                                                    rows="2">
-                                                    @isset($emp)
-{{ $emp->permanent_address }}
-@endisset
-                                                    </textarea>
-
+                                                    rows="2"> {{ $emp->permanent_address ?? '' }} </textarea>
                                                 <label for="permanent_address">Permanent Addr.</label>
                                             </div>
                                         </div>
-
                                     </div>
                                 </div>
 
@@ -1188,7 +1166,8 @@
                         <form action="" id="form_service">
                             <div class="container-fluid">
                                 <input type="hidden" name="id" id="form_general_id" form="form_service"
-                                    @isset($emp) value="{{ $emp->id }}"  @endisset>
+                                    value="{{ $emp->id ?? '' }}">
+
                                 <div class="row">
 
                                     <div class="col-md-6 col-sm-6 col-lg-4">
@@ -1233,14 +1212,10 @@
                                             <div class="form-label-group in-border">
                                                 <input form="form_service" type="text" id="gross"
                                                     class="form-control" placeholder="Enter Gross" name="gross"
-                                                    @isset($emp)
-                                                    value="{{ $emp->gross_salary }}"
-                                                    @endisset
-                                                    autocomplete="off"
+                                                    value="{{ $emp->gross_salary ?? '' }}" autocomplete="off"
                                                     {{ $salary_master->count() == 0 ? '' : 'readonly' }}>
                                                 <label for="tt8">Enter Gross</label>
                                             </div>
-
                                         </div>
                                     </div>
 
@@ -1268,10 +1243,7 @@
                                             <div class="form-label-group in-border">
                                                 <input form="form_service" type="text" id="joining_date"
                                                     class="form-control" placeholder="Joining Date"
-                                                    @isset($emp)
-                                                    {{-- value="{{ $emp->doj }}" --}}
-                                                    value="{{ date_format(new DateTime($emp->doj), 'd-M-Y') }}"
-                                                    @endisset
+                                                    value="{{ isset($emp->doj) && $emp->doj ? date_format(new DateTime($emp->doj), 'd-M-Y') : '' }}"
                                                     name="joining_date" autocomplete="off">
 
                                                 <label for="joining_date">Joining Date</label>
@@ -1284,11 +1256,7 @@
                                             <div class="form-label-group in-border">
                                                 <input form="form_service" type="text" id="probation"
                                                     class="form-control" placeholder="Probation (Month)" name="probation"
-                                                    @isset($emp)
-                                                    value="{{ $emp->probation_month }}"
-
-                                                    @endisset
-                                                    autocomplete="off">
+                                                    value="{{ $emp->probation_month ?? '' }}" autocomplete="off">
                                                 <label for="tt8">Probation (Month)</label>
                                             </div>
 
@@ -1300,14 +1268,10 @@
                                             <div class="form-label-group in-border">
                                                 <input form="form_service" type="text" id="due_date"
                                                     class="form-control" readonly placeholder="Due Date"
-                                                    @isset($emp)
-                                                    {{-- value="{{ $emp->confirmation_due }}" --}}
-                                                    value="{{ date_format(new DateTime($emp->confirmation_due), 'd-M-Y') }}"
-
-                                                    @endisset
+                                                    value="{{ !empty($emp->confirmation_due) ? \Carbon\Carbon::parse($emp->confirmation_due)->format('d-M-Y') : '' }}"
                                                     name="due_date" autocomplete="off">
 
-                                                <label for="confirmation_date">Confirmation Due Date</label>
+                                                <label for="due_date">Confirmation Due Date</label>
                                             </div>
                                         </div>
                                     </div>
@@ -1316,13 +1280,7 @@
                                         <div class="form-group mt-3">
                                             <div class="form-label-group in-border">
                                                 <input form="form_service" type="text" id="confirmation_date"
-                                                    @isset($emp)
-                                                    {{-- value="{{ $emp->confirmation_date }}" --}}
-                                                        @if ($emp->confirmation_date)
-
-                                                        value="{{ date_format(new DateTime($emp->confirmation_date), 'd-M-Y') }}"
-                                                        @endif
-                                                    @endisset
+                                                    value="{{ !empty($emp->confirmation_date) ? \Carbon\Carbon::parse($emp->confirmation_date)->format('d-M-Y') : '' }}"
                                                     class=" form-control" placeholder="" name="confirmation_date"
                                                     autocomplete="off">
 
@@ -1363,7 +1321,6 @@
                                         </div>
                                     </div>
 
-
                                     <div class="col-md-6 col-sm-6 col-lg-4">
                                         <div class="form-label-group in-border mt-3">
                                             <select form="form_service" class="custom-select w-100 form-control select2"
@@ -1381,10 +1338,12 @@
                                             <label for="office_location">Office Location </label>
                                         </div>
                                     </div>
+
                                     <div class="col-md-4 mt-3">
                                         <label for="has_cof"><b>Has any Chief of Finance(CoF)</b></label>
                                         &nbsp;&nbsp;
-                                        <input class="form-check-input" type="checkbox" id="has_cof" name="has_cof" value="1">
+                                        <input class="form-check-input" type="checkbox" id="has_cof" name="has_cof"
+                                            value="1">
                                     </div>
 
                                     <div class="col-md-6 col-sm-6 col-lg-4 has-cof d-none">
@@ -1439,7 +1398,6 @@
                     <div class="tab-pane fade" id="v-pills-education" role="tabpanel"
                         aria-labelledby="v-pills-education-tab">
 
-
                         <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
                             <h2 class="fs-lg fw-medium me-auto"></h2>
                             <div class="w-sm-auto d-flex mb-3">
@@ -1448,10 +1406,10 @@
                                     New</button>
                             </div>
                         </div>
+
                         <div class="container">
                             <div class="container">
                                 <div class="table-responsive">
-
                                     <table class="cell-border hover stripe table-sm" id="EntryTable">
                                         <thead>
                                             <tr>
@@ -1763,6 +1721,7 @@
                         </div>
 
                     </div>
+
                     @php
                         $total_salary = 0;
                         $total_deduction = 0;
@@ -1770,6 +1729,7 @@
                         $deduction = 0;
                         $allowance = 0;
                     @endphp
+
                     {{-- Salary --}}
                     <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="Salary">
                         <div class="card">
@@ -1834,10 +1794,9 @@
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="office_email" class="form-control"
-                                                        form="form_contact" placeholder="Enter Email" name="office_email"
-                                                        @isset($emp_contact)
-                                                            value="{{ $emp_contact->office_email }}"
-                                                        @endisset
+                                                        form="form_contact" placeholder="Enter Email"
+                                                        name="office_email"
+                                                        value="{{ $emp_contact->office_email ?? '' }}"
                                                         autocomplete="off">
                                                     <label for="office_email">Email</label>
                                                 </div>
@@ -1850,9 +1809,7 @@
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="office_ext_no" class="form-control"
                                                         placeholder="Enter Ext. Number" name="office_extension"
-                                                        @isset($emp_contact)
-                                                            value="{{ $emp_contact->office_extension }}"
-                                                        @endisset
+                                                        value="{{ $emp_contact->office_extension ?? '' }}"
                                                         form="form_contact" autocomplete="off">
                                                     <label for="office_ext_no">Ext. Number</label>
                                                 </div>
@@ -1866,9 +1823,7 @@
                                                     <input type="text" id="office_phone" class="form-control"
                                                         form="form_contact" placeholder="Enter Phone"
                                                         name="office_phone"
-                                                        @isset($emp_contact)
-                                                            value="{{ $emp_contact->office_phone }}"
-                                                        @endisset
+                                                        value="{{ $emp_contact->office_phone ?? '' }}"
                                                         autocomplete="off">
                                                     <label for="office_phone">Phone</label>
                                                 </div>
@@ -1889,9 +1844,7 @@
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="personal_mobile" form="form_contact"
                                                         class="form-control" placeholder="Enter Mobile"
-                                                        @isset($emp_contact)
-                                                            value="{{ $emp_contact->personal_mobile }}"
-                                                        @endisset
+                                                        value="{{ $emp_contact->personal_mobile ?? '' }}"
                                                         name="personal_mobile" autocomplete="off">
                                                     <label for="personal_mobile">Mobile</label>
                                                 </div>
@@ -1903,9 +1856,7 @@
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="personal_email" class="form-control"
-                                                        @isset($emp_contact)
-                                                            value="{{ $emp_contact->personal_email }}"
-                                                        @endisset
+                                                        value="{{ $emp_contact->personal_email ?? '' }}"
                                                         form="form_contact" placeholder="Enter Email"
                                                         name="personal_email" autocomplete="off">
                                                     <label for="personal_email">Email</label>
@@ -1919,10 +1870,8 @@
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="home_phone" class="form-control"
                                                         form="form_contact" placeholder="Enter Home Phone"
-                                                        @isset($emp_contact)
-                                                            value="{{ $emp_contact->home_phone }}"
-                                                        @endisset
-                                                        name="home_phone" autocomplete="off">
+                                                        value="{{ $emp_contact->home_phone ?? '' }}" name="home_phone"
+                                                        autocomplete="off">
                                                     <label for="home_phone">Home Phone</label>
                                                 </div>
 
@@ -1943,10 +1892,7 @@
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="linkedIn" class="form-control"
                                                         form="form_contact" placeholder="Enter LinkedIn"
-                                                        name="linkedin"
-                                                        @isset($emp_contact)
-                                                            value="{{ $emp_contact->linkedin }}"
-                                                        @endisset
+                                                        name="linkedin" value="{{ $emp_contact->linkedin ?? '' }}"
                                                         autocomplete="off">
                                                     <label for="linkedIn">LinkedIn</label>
                                                 </div>
@@ -1959,10 +1905,7 @@
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="facebook" class="form-control"
                                                         form="form_contact" placeholder="Enter Facebook"
-                                                        name="facebook"
-                                                        @isset($emp_contact)
-                                                            value="{{ $emp_contact->facebook }}"
-                                                        @endisset
+                                                        name="facebook" value="{{ $emp_contact->facebook ?? '' }}"
                                                         autocomplete="off">
                                                     <label for="facebook">Facebook</label>
                                                 </div>
@@ -1975,8 +1918,7 @@
                             </fieldset>
 
                             <input type="hidden" name="emp_mid" id="form_contact_id" form="form_contact"
-                                @isset($emp) value="{{ $emp->id }}"  @endisset>
-
+                                value="{{ $emp->id ?? '' }}">
 
                             <fieldset class="field-set-emergency mt-3">
                                 <legend>Emergency Contact</legend>
@@ -1988,9 +1930,7 @@
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="emergency_name" class="form-control"
                                                         placeholder="Enter Person Name" name="emergency_name"
-                                                        @isset($emp_contact)
-                                                        value="{{ $emp_contact->emergency_name }}"
-                                                    @endisset
+                                                        value="{{ $emp_contact->emergency_name ?? '' }}"
                                                         form="form_contact" autocomplete="off">
                                                     <label for="emergency_name">Person Name</label>
                                                 </div>
@@ -2003,9 +1943,7 @@
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="emergency_relation" class="form-control"
                                                         placeholder="Enter Relationship"
-                                                        @isset($emp_contact)
-                                                        value="{{ $emp_contact->emergency_relation }}"
-                                                    @endisset
+                                                        value="{{ $emp_contact->emergency_relation ?? '' }}"
                                                         name="emergency_relation" autocomplete="off">
                                                     <label for="emergency_relation">Relationship</label>
                                                 </div>
@@ -2017,9 +1955,7 @@
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="emergency_mobile" class="form-control"
-                                                        @isset($emp_contact)
-                                                        value="{{ $emp_contact->emergency_mobile }}"
-                                                    @endisset
+                                                        value="{{ $emp_contact->emergency_mobile ?? '' }}"
                                                         placeholder="Enter Mobile" name="emergency_mobile"
                                                         autocomplete="off">
                                                     <label for="emergency_mobile">Mobile</label>
@@ -2032,9 +1968,7 @@
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="emergency_phone" class="form-control"
-                                                        @isset($emp_contact)
-                                                        value="{{ $emp_contact->emergency_phone }}"
-                                                    @endisset
+                                                        value="{{ $emp_contact->emergency_phone ?? '' }}"
                                                         placeholder="Enter Phone" name="emergency_phone"
                                                         autocomplete="off">
                                                     <label for="emergency_phone">Phone</label>
@@ -2047,9 +1981,7 @@
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="emergency_email" class="form-control"
-                                                        @isset($emp_contact)
-                                                    value="{{ $emp_contact->emergency_email }}"
-                                                @endisset
+                                                        value="{{ $emp_contact->emergency_email ?? '' }}"
                                                         placeholder="Enter Email" name="emergency_email"
                                                         autocomplete="off">
                                                     <label for="emergency_email">Email</label>
@@ -2884,7 +2816,6 @@
                                 <div class="container">
                                     <div class="overflow-x-auto">
                                         <table class="table table-bordered">
-
                                             <tbody>
                                                 <tr>
                                                     <td>
@@ -3279,7 +3210,7 @@
                                 </div>
                             </fieldset>
                             <input type="hidden" name="emp_mid" id="form_health_id" form="form_health"
-                                @isset($emp) value="{{ $emp->id }}"  @endisset>
+                                value="{{ $emp->id ?? '' }}">
 
                             <div class="text-end mt-3">
                                 <button type="button" onclick="healthFormCheck()" id="health_forms"
@@ -3303,6 +3234,7 @@
                                     New</button>
                             </div>
                         </div>
+
                         <div class="table-responsive">
 
                             <table class="cell-border hover stripe table-sm" id="EntryTable">
@@ -3549,7 +3481,9 @@
                     </div>
                     {{-- ./ end reference --}}
                 </div>
+
             </div>
+
         </div>
         <!-- END: FAQ Content -->
     </div>
@@ -3569,8 +3503,10 @@
                 <form action="" id="form_education">
 
                     <div class="modal-body">
+
                         <input type="hidden" name="emp_mid" id="form_education_id" form="form_education"
-                            @isset($emp) value="{{ $emp->id }}"  @endisset>
+                            value="{{ $emp->id ?? '' }}">
+
                         <div class="row">
                             <div class="col-md-6 col-sm-6 col-lg-4">
                                 <div class="form-group">
@@ -3668,6 +3604,7 @@
                             </div>
 
                         </div>
+
                     </div>
                     <!-- END: Modal Body -->
                     <!-- BEGIN: Modal Footer -->
@@ -3746,8 +3683,9 @@
 
                                 </div>
                             </div>
+
                             <input type="hidden" name="emp_mid" id="form_training_id" form="form_training"
-                                @isset($emp) value="{{ $emp->id }}"  @endisset>
+                                value="{{ $emp->id ?? '' }}">
 
                             <div class="col-md-6 col-sm-6 col-lg-4">
                                 <div class="form-group mt-2">
@@ -3853,7 +3791,7 @@
                             </div>
 
                             <input type="hidden" name="emp_mid" id="form_language_id" form="form_language"
-                                @isset($emp) value="{{ $emp->id }}"  @endisset>
+                                value="{{ $emp->id ?? '' }}">
 
                             <div class="col-md-6 col-sm-6 col-lg-4">
                                 <div class="form-group">
@@ -3907,7 +3845,7 @@
                         <div class="row">
 
                             <input type="hidden" name="emp_mid" id="form_emploment_id" form="form_emploment"
-                                @isset($emp) value="{{ $emp->id }}"  @endisset>
+                                value="{{ $emp->id ?? '' }}">
 
                             <div class="col-md-6 col-sm-6 col-lg-4">
                                 <div class="form-group">
@@ -4034,7 +3972,7 @@
                     <div class="modal-body">
                         <div class="row">
                             <input type="hidden" name="emp_mid" id="form_reference_id" form="form_reference"
-                                @isset($emp) value="{{ $emp->id }}"  @endisset>
+                                value="{{ $emp->id ?? '' }}">
 
                             <div class="col-md-6 col-sm-6 col-lg-4">
                                 <div class="form-group">
@@ -4165,8 +4103,7 @@
                     <!-- BEGIN: Modal Body -->
                     <input type="hidden" id="SalaryId" value="0" name="SalaryId">
                     <div class="modal-body">
-                        <input type="hidden" name="emp_mid" id="form_salary_id"
-                            @isset($emp) value="{{ $emp->id }}" @endisset>
+                        <input type="hidden" name="emp_mid" id="form_salary_id" value="{{ $emp->id ?? '' }}">
                         <div class="row">
                             <div class="col-md-6 col-sm-6 col-lg-4">
                                 <div class="form-group mt-3">
@@ -4229,7 +4166,6 @@
         <div class="modal-dialog modal-fullscreen-lg-down" style="max-width: 95%; width: 95%;">
             <div class="modal-content">
                 <div class="modal-header">
-
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -4262,7 +4198,8 @@
                                 <div
                                     class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
                                     <span class="fw-bold">Salary</span>
-                                    <button class="btn btn-outline-light btn-sm" id="add_company_item">Add Company</button>
+                                    <button class="btn btn-outline-light btn-sm" id="add_company_item">Add
+                                        Company</button>
                                 </div>
                                 <div class="card-body p-2">
 
@@ -4429,25 +4366,29 @@
     </div>
     <!-- ./end Payroll Items Modal for Deductions -->
 
-        <!-- Custom Confirm Modal -->
     <!-- Custom Confirm Modal -->
-    <div class="modal fade" id="customConfirmModal" tabindex="-1" aria-labelledby="customConfirmModalLabel" aria-hidden="true">
+    <!-- Custom Confirm Modal -->
+    <div class="modal fade" id="customConfirmModal" tabindex="-1" aria-labelledby="customConfirmModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-          <div class="modal-content" style="border-radius: 1rem;">
-            <div class="modal-header bg-danger text-white" style="border-top-left-radius: 1rem; border-top-right-radius: 1rem;">
-              <h5 class="modal-title" id="customConfirmModalLabel"><i class="fa fa-exclamation-triangle"></i> Confirm Delete</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-content" style="border-radius: 1rem;">
+                <div class="modal-header bg-danger text-white"
+                    style="border-top-left-radius: 1rem; border-top-right-radius: 1rem;">
+                    <h5 class="modal-title" id="customConfirmModalLabel"><i class="fa fa-exclamation-triangle"></i>
+                        Confirm Delete</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p style="font-size:1.1rem;">Are you sure you want to delete this company row?</p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger px-4" id="customConfirmModalYes">Yes, Delete</button>
+                </div>
             </div>
-            <div class="modal-body text-center">
-              <p style="font-size:1.1rem;">Are you sure you want to delete this company row?</p>
-            </div>
-            <div class="modal-footer justify-content-center">
-              <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
-              <button type="button" class="btn btn-danger px-4" id="customConfirmModalYes">Yes, Delete</button>
-            </div>
-          </div>
         </div>
     </div>
+
     <!-- ./end Custom Confirm Modal -->
 
     <!-- Payroll Items Modal for Account No -->
@@ -4456,7 +4397,8 @@
         <div class="modal-dialog modal-sm" role="document">
             <div class="modal-content">
                 <div class="modal-header bg-danger text-white d-flex justify-content-between align-items-center">
-                    <h5 class="modal-title" id="payrollItemsModalAccountNoLabel"><i class="fa-solid fa-money-bill"></i> Add
+                    <h5 class="modal-title" id="payrollItemsModalAccountNoLabel"><i
+                            class="fa-solid fa-money-bill"></i> Add
                         Account No</h5>
                 </div>
                 <div class="modal-body">
@@ -4516,7 +4458,6 @@
             return x1;
         }
 
-
         $('#passport_expiry').daterangepicker({
             singleDatePicker: true,
             autoApply: true,
@@ -4529,6 +4470,7 @@
                 cancelLabel: 'Clear'
             },
         });
+
         $('#dob').daterangepicker({
             singleDatePicker: true,
             autoApply: true,
@@ -4576,6 +4518,7 @@
                 cancelLabel: 'Clear'
             },
         });
+
         $('#effective_from').daterangepicker({
             singleDatePicker: true,
             autoApply: true,
@@ -4806,24 +4749,14 @@
 
         });
 
-        var emp_id = '<?php if (isset($emp)) {
-            $emp_id = $emp->id;
-            echo $emp_id;
-        } ?>';
+        var emp_id = '<?php echo $emp->id ?? ''; ?>';
 
-        if (emp_id) {
-            var company_type = '<?php if (isset($emp)) {
-                $company_type = $emp->company_type;
-                echo $company_type;
-            } ?>';
-            var company_id = '<?php if (isset($emp)) {
-                $company_id = $emp->company_id;
-                echo $company_id;
-            } ?>';
+        if (emp_id && window.empData) {
+            var company_type = empData.company_type || '';
+            var company_id = empData.company_id || '';
 
             setTimeout(function() {
                 $("#company_id").val(company_id).trigger('change');
-
             }, 1000);
         }
 
@@ -5488,6 +5421,7 @@
             }
 
         }
+
         $('.toastrDefaultSuccess').click(function() {
             message('Successfully Update', '#29912b', 'white', 'error', 'Success');
         });
@@ -5655,7 +5589,7 @@
 
         function loadSalaryHistory() {
             var empId = $('#emp_id_hidden').val();
-            var empName = "'" + "{{ $emp->full_name }}" + "'";
+            var empName = "'" + "{{ $emp->full_name ?? '' }}" + "'";
             if (!empId) return;
             $.ajax({
                 url: "{{ route('pim-salary-history') }}",
@@ -5966,7 +5900,8 @@
                                 $(`#${rowId} .bank-name-select`).val(row.bank_name).trigger(
                                     'change');
                                 $(`#${rowId} .account-no-input`).val(row.account_no);
-                                $(`#${rowId} .company-amount-input`).val(parseFloat(row.company_amount)
+                                $(`#${rowId} .company-amount-input`).val(parseFloat(row
+                                        .company_amount)
                                     .toLocaleString());
                                 updateSalaryProgressBar();
                                 // Initialize Tippy tooltips for action buttons in this row
@@ -6087,8 +6022,7 @@
             }
         }
 
-        function initializeSelect2ForCompanyRow(rowId)
-        {
+        function initializeSelect2ForCompanyRow(rowId) {
             const BUs = @json($BUs);
             const SBUs = @json($SBUs);
             const BOs = @json($BOs);
@@ -6176,13 +6110,14 @@
                     const rowId = $deleteBtn.data('row');
                     var company_type = $(`#${rowId} .company-type-select`).val();
                     var company_id = $(`#${rowId} .company-id-select`).val();
-                    if(company_type && company_id){
+                    if (company_type && company_id) {
                         $('#salary-distribution-spinner').show();
                         $.ajax({
                             url: route('deleteSalaryDistributionCompanyRow'),
                             type: 'POST',
                             headers: {
-                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
+                                    'content'),
                             },
                             data: {
                                 company_type: company_type,
@@ -6190,21 +6125,22 @@
                                 emp_mid: EmpMid,
                                 salary_mid: SalaryMid
                             },
-                            success: function(response){
+                            success: function(response) {
                                 console.log(response);
                                 $(`#${rowId}`).remove();
                                 updateSalaryProgressBar();
                                 $('#customConfirmModal').modal('hide');
                                 $('#salary-distribution-spinner').hide();
                             },
-                            error: function(error){
+                            error: function(error) {
                                 console.log(error);
                                 $('#customConfirmModal').modal('hide');
                                 $('#salary-distribution-spinner').hide();
                             }
                         });
-                    }else{
-                        message('Please select both Company Type and Company.', '#FF0000', 'white', 'error', 'Error');
+                    } else {
+                        message('Please select both Company Type and Company.', '#FF0000', 'white',
+                            'error', 'Error');
                     }
                 });
 
@@ -6347,7 +6283,8 @@
                         var totalRowHtml = '<tr class="table-info font-weight-bold">' +
                             '<td class="d-none"></td>' +
                             '<td class="pl-1 py-2"><strong>Total</strong></td>' +
-                            '<td class="pl-1 py-2 text-end"><strong>' + formattedTotal + '</strong></td>' +
+                            '<td class="pl-1 py-2 text-end"><strong>' + formattedTotal +
+                            '</strong></td>' +
                             '</tr>';
                         $('#salary-distribution-table tbody').append(totalRowHtml);
                     }
@@ -6372,7 +6309,9 @@
                             var formattedAmount = amount.toLocaleString('en-US');
                             var amountCell = '';
                             if (item.editable_item == 1) {
-                                amountCell = '<input type="text" class="form-control amount-input" value="' + formattedAmount + '" style="text-align:right;" />';
+                                amountCell =
+                                    '<input type="text" class="form-control amount-input" value="' +
+                                    formattedAmount + '" style="text-align:right;" />';
                             } else {
                                 amountCell = '<span>' + formattedAmount + '</span>';
                             }
@@ -6404,7 +6343,8 @@
                             var dateSpan =
                                 '<span class="effective-from-span cursor-pointer" id="' +
                                 dateId + '">' + EffectiveDate +
-                                ' <i class="fa fa-calendar ' + (item.type == 2 ? 'text-success' : 'text-danger') + ' ms-1"></i>';
+                                ' <i class="fa fa-calendar ' + (item.type == 2 ?
+                                    'text-success' : 'text-danger') + ' ms-1"></i>';
                             var rowHtml = '<tr>' +
                                 '<td class="d-none">' + (item.payroll_item_id || '') + '</td>' +
                                 '<td class="pl-1 py-2">' + (item.item_name || '') + (item
@@ -6435,7 +6375,9 @@
                                 }, function(start) {
                                     $('#' + dateId).html(start.format(
                                             'DD-MMM-YYYY') +
-                                        ' <i class="fa fa-calendar ' + (item.type == 2 ? 'text-success' : 'text-danger') + ' ms-1"></i>'
+                                        ' <i class="fa fa-calendar ' + (item
+                                            .type == 2 ? 'text-success' :
+                                            'text-danger') + ' ms-1"></i>'
                                     );
                                 });
                             }, 0);
@@ -6493,7 +6435,7 @@
 
             var deleteBtn =
                 '<div class="d-flex justify-content-center align-items-center h-100 w-100 cursor-pointer"><i class="fa-regular fa-trash-can text-danger delete-policy-row"></i></div>';
-                $('#salary-distribution-spinner').show();
+            $('#salary-distribution-spinner').show();
             $.ajax({
                 url: route('showSaveSalaryDistribution'),
                 type: 'POST',
@@ -6515,7 +6457,7 @@
                     $('#salary-distribution-spinner').hide();
 
                     var company_amount = response.salary_ds.find(item => item.type == 1).company_amount;
-                    company_amount=Number(company_amount).toLocaleString('en-US');
+                    company_amount = Number(company_amount).toLocaleString('en-US');
                     $checkbox.closest('tr').find('.company-amount-input').val(company_amount);
 
                     PayrollItems = response.PayrollItems;
@@ -6543,7 +6485,8 @@
                         var totalRowHtml = '<tr class="table-info font-weight-bold">' +
                             '<td class="d-none"></td>' +
                             '<td class="pl-1 py-2"><strong>Total</strong></td>' +
-                            '<td class="pl-1 py-2 text-end"><strong>' + formattedTotal + '</strong></td>' +
+                            '<td class="pl-1 py-2 text-end"><strong>' + formattedTotal +
+                            '</strong></td>' +
                             '</tr>';
                         $('#salary-distribution-table tbody').append(totalRowHtml);
                     }
@@ -6552,7 +6495,8 @@
                     response.salary_ds.forEach(function(item) {
 
                         var dateId = 'eff-date-' + Math.random().toString(36).substr(2, 9);
-                        var formattedDate = item.effective_from ? moment(item.effective_from, 'YYYY-MM-DD').format('DD-MMM-YYYY') : '';
+                        var formattedDate = item.effective_from ? moment(item.effective_from,
+                            'YYYY-MM-DD').format('DD-MMM-YYYY') : '';
                         var dateSpan = '<span class="effective-from-span cursor-pointer" id="' +
                             dateId + '">' + formattedDate +
                             ' <i class="fa fa-calendar text-success ms-1"></i></span>';
@@ -6562,18 +6506,21 @@
                             var formattedAmount = Number(amount).toLocaleString('en-US');
                             var amountCell = '';
                             if (item.editable_item == 1) {
-                                amountCell = '<input type="text" oninput="onlyNumberWithFormat(this)" class="form-control form-control-sm text-end salary-amount-input" value="' + formattedAmount + '" data-payroll-item-id="' + (item.payroll_item_id || '') + '">';
+                                amountCell =
+                                    '<input type="text" oninput="onlyNumberWithFormat(this)" class="form-control form-control-sm text-end salary-amount-input" value="' +
+                                    formattedAmount + '" data-payroll-item-id="' + (item
+                                        .payroll_item_id || '') + '">';
                             } else {
                                 var formattedAmount = Number(amount).toLocaleString('en-US');
                                 amountCell = '<span>' + formattedAmount + '</span>';
                             }
                             var rowHtml = '<tr>' +
-                            '<td class="d-none">' + (item.payroll_item_id || '') + '</td>' +
-                            '<td class="pl-1 py-2">' + (item.item_name || '') + '</td>' +
-                            '<td class="pl-1 py-2">' + dateSpan + '</td>' +
-                            '<td class="pl-1 py-2 text-end">' + amountCell + '</td>' +
-                            '<td class="delete-col">' + deleteBtn + '</td>' +
-                            '</tr>';
+                                '<td class="d-none">' + (item.payroll_item_id || '') + '</td>' +
+                                '<td class="pl-1 py-2">' + (item.item_name || '') + '</td>' +
+                                '<td class="pl-1 py-2">' + dateSpan + '</td>' +
+                                '<td class="pl-1 py-2 text-end">' + amountCell + '</td>' +
+                                '<td class="delete-col">' + deleteBtn + '</td>' +
+                                '</tr>';
                             $('#Allowance-distribution-table tbody').append(rowHtml);
                         }
                         // Attach delete handler and tippy
@@ -6594,13 +6541,14 @@
                                 picker) {
                                 $(this).html(picker.startDate.format(
                                         'DD-MMM-YYYY') +
-                                    ' <i class="fa fa-calendar text-success ms-1"></i>');
+                                    ' <i class="fa fa-calendar text-success ms-1"></i>'
+                                );
                             });
                         }, 0);
                     });
 
-                        // Attach delete handler and tippy
-                        $(document).off('click', '.delete-policy-row').on('click', '.delete-policy-row',
+                    // Attach delete handler and tippy
+                    $(document).off('click', '.delete-policy-row').on('click', '.delete-policy-row',
                         function() {
                             var $row = $(this).closest('tr');
                             console.log($row);
@@ -6610,15 +6558,16 @@
                                 $row.remove();
                             });
                         });
-                        tippy('.delete-policy-row', {
-                            placement: 'top'
-                        });
+                    tippy('.delete-policy-row', {
+                        placement: 'top'
+                    });
 
                     //distribute data to Deduction-distribution-table
                     response.salary_ds.forEach(function(item) {
 
                         var dateId = 'eff-date-' + Math.random().toString(36).substr(2, 9);
-                        var formattedDate = item.effective_from ? moment(item.effective_from, 'YYYY-MM-DD').format('DD-MMM-YYYY') : '';
+                        var formattedDate = item.effective_from ? moment(item.effective_from,
+                            'YYYY-MM-DD').format('DD-MMM-YYYY') : '';
                         var dateSpan = '<span class="effective-from-span cursor-pointer" id="' +
                             dateId + '">' + formattedDate +
                             ' <i class="fa fa-calendar text-danger ms-1"></i></span>';
@@ -6628,7 +6577,10 @@
                             var formattedAmount = Number(amount).toLocaleString('en-US');
                             var amountCell = '';
                             if (item.editable_item == 1) {
-                                amountCell = '<input type="text" oninput="onlyNumberWithFormat(this)" class="form-control form-control-sm text-end salary-amount-input" value="' + formattedAmount + '" data-payroll-item-id="' + (item.payroll_item_id || '') + '">';
+                                amountCell =
+                                    '<input type="text" oninput="onlyNumberWithFormat(this)" class="form-control form-control-sm text-end salary-amount-input" value="' +
+                                    formattedAmount + '" data-payroll-item-id="' + (item
+                                        .payroll_item_id || '') + '">';
                             } else {
                                 var formattedAmount = Number(amount).toLocaleString('en-US');
                                 amountCell = '<span>' + formattedAmount + '</span>';
@@ -6658,13 +6610,14 @@
                                 picker) {
                                 $(this).html(picker.startDate.format(
                                         'DD-MMM-YYYY') +
-                                    ' <i class="fa fa-calendar text-danger ms-1"></i>');
+                                    ' <i class="fa fa-calendar text-danger ms-1"></i>'
+                                );
                             });
                         }, 0);
                     });
 
-                        // Attach delete handler and tippy
-                        $(document).off('click', '.delete-policy-row').on('click', '.delete-policy-row',
+                    // Attach delete handler and tippy
+                    $(document).off('click', '.delete-policy-row').on('click', '.delete-policy-row',
                         function() {
                             var $row = $(this).closest('tr');
                             console.log($row);
@@ -6674,9 +6627,9 @@
                                 $row.remove();
                             });
                         });
-                        tippy('.delete-policy-row', {
-                            placement: 'top'
-                        });
+                    tippy('.delete-policy-row', {
+                        placement: 'top'
+                    });
 
                     // Hide spinner, fade in UI
                     $('#salary-distribution-spinner').fadeOut(200, function() {
@@ -6746,22 +6699,23 @@
                     ).replace(/,/g, '');
                     rowData.effective_from = EffectiveDate;
                     rowData.type = 1;
-                    } else if (tableId === 'Allowance-distribution-table' || tableId === 'Deduction-distribution-table') {
-                        // Date
-                        rowData.effective_from = tds.eq(2).find('span').text().trim() || tds.eq(2).text().trim() || '';
-                        // Amount
-                        var $amountInput = tds.eq(3).find('input');
-                        if ($amountInput.length) {
-                            rowData.amount = $amountInput.val().replace(/,/g, '') || '0';
-                        } else {
-                            rowData.amount = (
-                                tds.eq(3).find('span').text().trim() ||
-                                tds.eq(3).text().trim() ||
-                                '0'
-                            ).replace(/,/g, '');
-                        }
-                        rowData.type = tableId === 'Allowance-distribution-table' ? 2 : 3;
+                } else if (tableId === 'Allowance-distribution-table' || tableId ===
+                    'Deduction-distribution-table') {
+                    // Date
+                    rowData.effective_from = tds.eq(2).find('span').text().trim() || tds.eq(2).text().trim() || '';
+                    // Amount
+                    var $amountInput = tds.eq(3).find('input');
+                    if ($amountInput.length) {
+                        rowData.amount = $amountInput.val().replace(/,/g, '') || '0';
+                    } else {
+                        rowData.amount = (
+                            tds.eq(3).find('span').text().trim() ||
+                            tds.eq(3).text().trim() ||
+                            '0'
+                        ).replace(/,/g, '');
                     }
+                    rowData.type = tableId === 'Allowance-distribution-table' ? 2 : 3;
+                }
                 allDistributionData.push(rowData);
             });
 
@@ -6952,10 +6906,8 @@
             $(this).closest('tr').remove();
         });
 
-        // Add this script at the end of the AJAX success function (after all tables are rendered):
-
+        // ---Add this script at the end of the AJAX success function (after all tables are rendered):---
         $(document).off('focus', '.amount-input-field').on('focus', '.amount-input-field', function() {
-            // On focus, show raw number (unformatted)
             var raw = $(this).val().replace(/,/g, '');
             $(this).val(raw);
         });
@@ -6964,13 +6916,16 @@
             // On blur, format as 10,000 (no decimals)
             var val = $(this).val().replace(/,/g, '');
             var num = parseInt(val, 10) || 0;
-            $(this).val(num.toLocaleString('en-US', { maximumFractionDigits: 0 }));
+            $(this).val(num.toLocaleString('en-US', {
+                maximumFractionDigits: 0
+            }));
         });
 
-        // Optionally, restrict input to numbers only
+        // ---Optionally, restrict input to numbers only---
         $(document).off('input', '.amount-input-field').on('input', '.amount-input-field', function() {
             this.value = this.value.replace(/[^0-9]/g, '');
         });
+
         // ---bank-name-select on change---
         $(document).off('change', '.bank-name-select').on('change', '.bank-name-select', function() {
             var bank_name = $(this).val();
@@ -6992,17 +6947,21 @@
                     success: function(response) {
                         if (response.success) {
                             $('#Salarymessages').html('');
-                            if(response.account_no.length > 0){
+                            if (response.account_no.length > 0) {
                                 $('#payrollItemsModalAccountNo').modal('show');
                                 $('#payrollItemsTableAccountNo tbody').empty();
                                 // Store the row in the modal for later use
                                 $('#payrollItemsModalAccountNo').data('targetRow', $row);
                                 response.account_no.forEach(function(item) {
-                                    $('#payrollItemsTableAccountNo tbody').append('<tr><td>' + item.bank_name + '</td><td>' + item.account_no + '</td><td><button class="btn btn-success btn-sm add-account-no-btn" data-account-no="' + item.account_no + '">Add</button></td></tr>');
+                                    $('#payrollItemsTableAccountNo tbody').append('<tr><td>' +
+                                        item.bank_name + '</td><td>' + item.account_no +
+                                        '</td><td><button class="btn btn-success btn-sm add-account-no-btn" data-account-no="' +
+                                        item.account_no + '">Add</button></td></tr>');
                                 });
-                            }else{
+                            } else {
                                 $('#Salarymessages').addClass('text-danger');
-                                $('#Salarymessages').html('No Account No Found, Please Add Account No Manually');
+                                $('#Salarymessages').html(
+                                    'No Account No Found, Please Add Account No Manually');
                                 $row.find('.account-no-input').focus();
                                 setTimeout(function() {
                                     $('#Salarymessages').html('');
@@ -7028,44 +6987,23 @@
             var $modal = $('#payrollItemsModalAccountNo');
             var $targetRow = $modal.data('targetRow');
             if ($targetRow && $targetRow.length) {
-                // Make sure .account-no-input exists in the row
                 var $input = $targetRow.find('.account-no-input');
                 if ($input.length) {
                     $input.val(accountNo);
-                } else {
-                    // Developer note: Ensure .account-no-input exists in the row HTML
-                    console.warn('No .account-no-input found in the target row. Please add <input type="text" class="account-no-input" ...> to the row.');
                 }
             }
             $modal.modal('hide');
+        });
 
+        // This should be outside the above handler:
         $(document).on('click', '#has_cof', function() {
             // console.log($(this).prop('checked'));
-
             if ($(this).prop('checked') == true) {
                 $('.has-cof').removeClass('d-none');
-            }else{
+            } else {
                 $("#cof").val('');
                 $('.has-cof').addClass('d-none');
             }
         });
     </script>
-@endsection
-
-@section('styles')
-    <style>
-        <link rel="stylesheet" href="{{ asset('/resources/css/jquery.sweet-modal.min.css') }}">
-        #salary-distribution-table tbody tr.active-policy-row {
-            background-color: #e3f2fd !important;
-            border: 2px solid #1976d2;
-        }
-
-        #salary-distribution-table tbody tr {
-            cursor: pointer;
-        }
-
-        #salary-distribution-table tbody tr:hover {
-            background-color: #f5f5f5;
-        }
-    </style>
 @endsection
