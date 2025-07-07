@@ -336,8 +336,13 @@
                                 '<div class="badge kpi-status-badge bg-success">Hobu Evaluation Complete</div>';
                         } else if (row.status == 3) {
                             html +=
+                                '<div class="badge kpi-status-badge bg-success">CoF Evaluation Complete</div>';
+                        }
+                        else if (row.status == 4) {
+                            html +=
                                 '<div class="badge kpi-status-badge bg-success">HR Evaluation Complete</div>';
-                        } else if (row.status == 4) {
+                        }
+                        else if (row.status == 5) {
                             html += '<div class="badge kpi-status-badge bg-success">Complete</div>';
                         } else {
                             html +=
@@ -397,6 +402,26 @@
                             }
 
                         }
+                        // console.log(row.cof_status);
+
+                        if (row.is_cof == 1) {
+
+                            if ((row.cof_status == 0) || (row.hobu_status == null)) {
+                            if (weight == 100) {
+                                html +=
+                                    '<button type="button" class="btn btn-sm btn-info" onclick="viewDetailsCoF(' +
+                                    row.emp_id + ')">' +
+                                    '<i class="fas fas fa-check me-1"></i> CoF</button>';
+                            }
+                            } else if ((row.cof_status == 1)) {
+
+                            html +=
+                                '<button type="button" class="btn btn-sm btn-info" onclick="viewCoFEvaluationDetails(' +
+                                row.emp_id + ')">' +
+                                '<i class="fas fa-eye me-1"></i> CoF View</button>';
+                            }
+
+                        }
 
                         if (auth == 6 || auth == 7 || auth == 1) {
                             if ((row.hr_status == 0) || (row.hr_status == null)) {
@@ -404,7 +429,7 @@
                                 html +=
                                     ' <button type="button" class="btn btn-sm w3-teal" onclick="viewDetailsHRD(' +
                                     row.emp_id + ')">' +
-                                    '<i class="fas fa-eye me-1"></i> HR</button>';
+                                    '<i class="fas fa-check me-1"></i> HR</button>';
                             } else if (row.hr_status == 1) {
                                 html +=
                                     ' <button type="button" class="btn btn-sm w3-teal" onclick="viewHREvaluationDetails(' +
@@ -609,6 +634,12 @@
             document.location.href = url;
         }
 
+        function viewCoFEvaluationDetails(emp_id) {
+
+            let url = "{{ route('appraisal.get_apprisal_data_by_empid_cof_evaluation', ':emp_id') }}";
+            url = url.replace(':emp_id', emp_id);
+            document.location.href = url;
+        }
         function viewHREvaluationDetails(emp_id) {
 
             let url = "{{ route('appraisal.get_apprisal_data_by_empid_hr_evaluation', ':emp_id') }}";
@@ -620,6 +651,14 @@
 
 
             let url = "{{ route('appraisal.get-apprisal-data-by-empid-hobu', ':emp_id') }}";
+            url = url.replace(':emp_id', emp_id);
+            document.location.href = url;
+        }
+
+        function viewDetailsCoF(emp_id) {
+
+
+            let url = "{{ route('appraisal.get-apprisal-data-by-empid-cof', ':emp_id') }}";
             url = url.replace(':emp_id', emp_id);
             document.location.href = url;
         }

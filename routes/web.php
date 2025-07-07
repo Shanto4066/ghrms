@@ -466,12 +466,15 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/get-apprisal-data', [AppraisalController::class, 'get_apprisal_data'])->name('appraisal.get-apprisal-data');
     Route::get('/get-apprisal-data-by-empid/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid'])->name('appraisal.get-apprisal-data-by-empid');
     Route::get('/get-apprisal-data-by-empid/hobu/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid_hobu'])->name('appraisal.get-apprisal-data-by-empid-hobu');
+    Route::get('/get-apprisal-data-by-empid/cof/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid_cof'])->name('appraisal.get-apprisal-data-by-empid-cof');
+
     Route::get('/get-apprisal-data-by-empid/hrd/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid_hrd'])->name('appraisal.get-apprisal-data-by-empid-hrd');
     Route::get('/get-apprisal-data-by-empid/mgt/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid_mgt'])->name('appraisal.get-apprisal-data-by-empid-mgt');
 
     // lm evaluation report
     Route::get('/appraisal.get-apprisal-data-by-empid-lm-evaluation/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid_lm_evaluation'])->name('appraisal.get_apprisal_data_by_empid_lm_evaluation');
     Route::get('/appraisal.get-apprisal-data-by-empid-hobu-evaluation/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid_hobu_evaluation'])->name('appraisal.get_apprisal_data_by_empid_hobu_evaluation');
+    Route::get('/appraisal.get-apprisal-data-by-empid-cof-evaluation/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid_cof_evaluation'])->name('appraisal.get_apprisal_data_by_empid_cof_evaluation');
     Route::get('/appraisal.get-apprisal-data-by-empid-hr-evaluation/{empid}', [AppraisalController::class, 'get_apprisal_data_by_empid_hr_evaluation'])->name('appraisal.get_apprisal_data_by_empid_hr_evaluation');
 
     // New route for bulk LM assessment saving
@@ -480,6 +483,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     // Appraisal Score
     Route::post('/appraisal-score/save', [EmpAppraisalScoreController::class, 'save'])->name('appraisal.score.save');
     Route::post('/appraisal-score/Hobu/save', [EmpAppraisalScoreController::class, 'saveHobu'])->name('appraisal.HoBu.save');
+    Route::post('/appraisal-score/COF/save', [EmpAppraisalScoreController::class, 'saveCOF'])->name('appraisal.COF.save');
     Route::post('/appraisal-score/HR/save', [EmpAppraisalScoreController::class, 'saveHR'])->name('appraisal.HR.save');
     Route::post('/appraisal-score/final/save', [EmpAppraisalScoreController::class, 'saveFinal'])->name('appraisal.final.save');
     Route::get('/appraisal-score/get', [EmpAppraisalScoreController::class, 'get'])->name('appraisal.score.get');

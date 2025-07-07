@@ -84,6 +84,29 @@ class EmpAppraisalScoreController extends Controller
         return response()->json(['success' => true, 'data' => $app]);
 
     }
+    public function saveCOF(Request $request)
+    {
+        // dd($request->all());
+        $app = EmpAppraisalScore::where('emp_mid', $request->emp_mid)
+            ->where('year', $request->year)
+            ->first();
+
+        $app->cof_salary_increment = $request->cof_salary_increment ?? 0;
+        $app->cof_recommendation = $request->remarks;
+        $app->cof_promotionCheckbox = $request->COF_promotionCheckbox;
+
+        $app->cof_succession_planing_pool = $request->cof_succession_planing_pool;
+        $app->cof_hipo = $request->cof_hipo;
+        $app->cof_training_recommended = $request->cof_training_recommended;
+        $app->cof_recomended_designation = $request->cof_recomended_designation;
+        $app->status = 3;
+        $app->cof_status = 1;
+
+        $app->save();
+        // dd($app);
+        return response()->json(['success' => true, 'data' => $app]);
+
+    }
     public function saveHR(Request $request)
     {
         // dd($request->all());
@@ -98,7 +121,7 @@ class EmpAppraisalScoreController extends Controller
         $app->hr_hipo = $request->hr_hipo;
         $app->hr_training_recommended = $request->hr_training_recommended;
         $app->hr_recomended_designation = $request->hr_recomended_designation;
-        $app->status = 3;
+        $app->status = 4;
         $app->hr_status = 1;
 
         $app->save();
