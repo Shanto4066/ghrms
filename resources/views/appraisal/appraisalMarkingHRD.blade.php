@@ -351,6 +351,9 @@
                                             <th class="text-center">Name</th>
                                             <th class="text-center">LM Recommended</th>
                                             <th class="text-center">HoBU Recommended</th>
+                                            {{-- @if ($emp->has_cof ==1)
+                                            <td class="text-center">CoF Recommendation</td>
+                                            @endif --}}
                                             <th class="text-center w3-blue">HR Recommendation <small>(checked if
                                                     yes)</small></th>
 

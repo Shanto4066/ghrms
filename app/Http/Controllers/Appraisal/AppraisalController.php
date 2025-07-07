@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers\Appraisal;
 
-use App\Http\Controllers\Controller;
+use App\Models\emp\Emp;
 use App\Models\designations;
-use App\Models\Kpi\KpiAssign;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Models\Kpi\KpiAssign;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 
 class AppraisalController extends Controller
@@ -204,6 +205,8 @@ class AppraisalController extends Controller
     }
     public function get_apprisal_data_by_empid_hrd($id)
     {
+        $emp = Emp::where('id', $id)->first();
+
         $kpi_assign = KpiAssign::where('emp_id', $id)
             ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
             ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
@@ -211,13 +214,12 @@ class AppraisalController extends Controller
             ->get();
 
         if ($kpi_assign[0]->lm_recomended_designation) {
-
             $designation = designations::where('id', $kpi_assign[0]->lm_recomended_designation)->first();
         } else {
             $designation = [];
         }
 
-        return view('appraisal.appraisalMarkingHRD', compact('kpi_assign', 'designation'));
+        return view('appraisal.appraisalMarkingHRD', compact('kpi_assign', 'designation','emp'));
     }
     public function get_apprisal_data_by_empid_mgt($id)
     {
