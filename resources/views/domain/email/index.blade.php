@@ -437,7 +437,7 @@
                             } else {
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill bg-light text-danger">';
-                                html += 'Not Assigned </span>';
+                                html += 'Open </span>';
                             }
 
 
