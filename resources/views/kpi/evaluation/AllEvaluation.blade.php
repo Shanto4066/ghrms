@@ -255,7 +255,7 @@
                                                             style="display: none;">Evaluation cannot exceed target
                                                             value</small>
                                                         <div class="col-md-12 mb-3">
-                                                            <label class="form-label">Comment (If any)</label>
+                                                            <label class="form-label">Comment</label>
                                                             <textarea class="form-control" placeholder="Write your comment here" id="lm_comment" name="lm_comment"
                                                                 cols="3" rows="2"></textarea>
                                                         </div>
@@ -500,6 +500,13 @@
 
         function submitAssessment(type) {
 
+            var comment = $('#lm_comment').val();
+            if (comment == '') {
+                // focus lm_assessment input
+                $('#lm_comment').focus();
+                message('Please provide a comment.', '#FF0000', 'white', 'Error', 'Error');
+                return;
+            }
             // if type is agree then agree button disabled
             if (type == 'agree') {
                 var formData = $('#kpi-details-form').serialize();
@@ -540,6 +547,7 @@
 
                 // if type is disagree then disagree button disabled
             } else if (type == 'disagree') {
+
                 $('#agree').remove();
                 $('#disagree').prop('disabled', false);
 
