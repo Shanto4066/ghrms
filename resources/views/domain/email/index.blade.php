@@ -145,7 +145,9 @@
                                                             form="myform" id="status">
                                                             {{-- <option value="">Select One</option> --}}
                                                             <option value="Active" selected>Active</option>
-                                                            <option value="Deactive">Deactive</option>
+
+                                                            <option value="Suspend">Suspend</option>
+                                                            {{-- <option value="Deactive">Deactive</option> --}}
                                                         </select>
                                                         <label for="Status">Status</label>
                                                     </div>
@@ -411,11 +413,11 @@
                     {
                         data: 'status',
                         render: function(data,type, row) {
-                            if (data == 'Deactive') {
+                            if (data == 'Suspend') {
                                 var html = '';
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill fs-xs w3-deep-orange text-white cursor-pointer fw-medium">';
-                                html += ' Deactive </span>';
+                                html += ' Suspend </span>';
 
                                 // return html;
 
@@ -435,7 +437,7 @@
                             } else {
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill bg-light text-danger">';
-                                html += 'Not Assigned </span>';
+                                html += 'Open </span>';
                             }
 
 
@@ -477,7 +479,7 @@
                             var html = '';
                             html += '<div class="row align-items-center">';
 
-                            if ((row.status == 'Active') || (row.status == 'Deactive')) {
+                            if ((row.status == 'Active') || (row.status == 'Suspend')) {
                                 html +=
                                     '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
                                     idd + ',' + domain + ',' + email + ',' + status +

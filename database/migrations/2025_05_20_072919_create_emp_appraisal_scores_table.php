@@ -76,6 +76,16 @@ return new class extends Migration
             $table->boolean('hobu_status')->default(false);
             $table->boolean('hr_status')->default(false);
 
+
+            $table->decimal('cof_salary_increment', 9, 2)->nullable();
+            $table->text('cof_recommendation')->nullable();
+            $table->integer('cof_promotionCheckbox')->nullable();
+            $table->boolean('cof_succession_planing_pool')->default(false);
+            $table->boolean('cof_hipo')->default(false);
+            $table->boolean('cof_training_recommended')->default(false);
+            $table->string('cof_recomended_designation')->nullable();
+            $table->boolean('cof_status')->default(false);
+
             $table->decimal('core_score', 5, 2)->default(0);
             $table->decimal('kpi_score', 5, 2)->default(0);
             $table->decimal('total_score', 5, 2)->default(0);

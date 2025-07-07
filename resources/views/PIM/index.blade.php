@@ -1342,11 +1342,12 @@
                                     <div class="col-md-4 mt-3">
                                         <label for="has_cof"><b>Has any Chief of Finance(CoF)</b></label>
                                         &nbsp;&nbsp;
-                                        <input class="form-check-input" type="checkbox" id="has_cof" name="has_cof"
-                                            value="1">
+                                        <input class="form-check-input" type="checkbox" id="has_cof"
+                                            {{ isset($emp) && $emp->has_cof == 1 ? 'checked' : '' }} name="has_cof" value="1">
                                     </div>
 
-                                    <div class="col-md-6 col-sm-6 col-lg-4 has-cof d-none">
+                                    <div
+                                        class="col-md-6 col-sm-6 col-lg-4 has-cof {{ isset($emp) && $emp->has_cof == 1 ? '' : 'd-none' }} ">
                                         <div class="form-label-group in-border mt-3">
                                             <select form="form_service" class="custom-select w-100 form-control select2"
                                                 id="cof" name="cof">
@@ -1385,7 +1386,7 @@
                                 </div>
 
                                 <div class="text-end mt-3">
-                                    <button onclick="serviceFormCheck()" type="button" id="serv_form"
+                                    <button onclick="serviceFormCheck();" type="button" id="serv_form"
                                         class="btn-hover-sm color-5 hvr-grow m-3"><i class="w-5 h-5"></i>
                                         Save</button>
                                 </div>
@@ -4742,6 +4743,7 @@
             $('.select2').select2();
 
             $('#shift_id').select2();
+
             $("#employee_status_id_1").select2({
                 dropdownParent: $("#new-employment-modal")
             });
