@@ -52,6 +52,7 @@ use App\Http\Controllers\Leave\DutyTravelApprovalController;
 use App\Http\Controllers\Attendance\TeamAttendanceController;
 use App\Http\Controllers\Appraisal\EmpAppraisalScoreController;
 use App\Http\Controllers\Appraisal\EmpAppraisalReportController;
+use App\Http\Controllers\salary_process\SalaryProcessDController;
 use App\Http\Controllers\Attendance\AttendanceDashboardController;
 use App\Http\Controllers\Attendance\LateAttendanceApplicationController;
 use App\Http\Controllers\Attendance\LateAttendanceApplicationApproveController;
@@ -288,6 +289,10 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/getSalaryDistributionAccountNo', [pimController::class, 'getSalaryDistributionAccountNo'])->name('getSalaryDistributionAccountNo');
 
     //Salary
+    Route::get('/salary-process-index', [SalaryProcessDController::class, 'index'])->name('payroll.salary.process.index');
+    Route::get('/salary-edit', [SalaryProcessDController::class, 'edit'])->name('payroll.salary.process.edit');
+    Route::get('/npb-upload', [SalaryProcessDController::class, 'npbUpload'])->name('payroll.salary.npbUpload');
+    Route::get('/salary-index', [SalaryProcessDController::class, 'index'])->name('payroll.salary.index');
 
 
     // weekend Management
