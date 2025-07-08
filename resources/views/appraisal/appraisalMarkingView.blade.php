@@ -447,9 +447,9 @@
                                                 <td class="text-center"> <span id="current_gross">
                                                         {{ $kpi_assign[0]->gross_salary }} </span></td>
                                                 <td class="text-center">{{ $kpi_assign[0]->incremented_amount }}</td>
-                                                <td class="text-center">{{ $kpi_assign[0]->lm_salary_increment }}</td>
+                                                <td class="text-center">{{ number_format($kpi_assign[0]->lm_salary_increment, 0) }}</td>
                                                 <td class="text-center">
-                                                    {{ $kpi_assign[0]->gross_salary + $kpi_assign[0]->incremented_amount + $kpi_assign[0]->lm_salary_increment }}
+                                                    {{ number_format($kpi_assign[0]->gross_salary + $kpi_assign[0]->incremented_amount + $kpi_assign[0]->lm_salary_increment, 0) }}
                                                 </td>
 
                                                 <td class="text-start">
