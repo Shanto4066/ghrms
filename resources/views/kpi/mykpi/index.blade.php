@@ -287,7 +287,7 @@
                                                             value</small>
 
                                                         <div class="col-md-12 mb-3">
-                                                            <label class="form-label">Comment (If any)</label>
+                                                            <label class="form-label">Comment</label>
                                                             <textarea class="form-control" placeholder="Write your comment here" id="own_comment" name="own_comment"
                                                                 cols="3" rows="2"></textarea>
                                                         </div>
@@ -668,7 +668,12 @@
 
         function submitAssessment() {
             var formData = $('#kpi-details-form').serialize();
-            console.log(formData);
+
+            var comment = $('#own_comment').val();
+            if(comment == '') {
+                message('Please provide a comment.', '#FF0000', 'white', 'Error', 'Error');
+                return;
+            }
 
             $.ajax({
                 type: 'POST',

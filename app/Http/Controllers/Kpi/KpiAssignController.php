@@ -188,6 +188,7 @@ class KpiAssignController extends Controller
                 //update
                 $kpiPerformance->own_assessment = $ownAssessment;
                 $kpiPerformance->own_comment = $request->own_comment; // own comment
+                // $kpiPerformance->next_goal = $request->next_goal; // next goal
                 $kpiPerformance->updated_by = Auth::id();
                 $kpiPerformance->save();
             } else {
@@ -197,6 +198,7 @@ class KpiAssignController extends Controller
                 $kpiPerformance->frequency_value = $frequencyValue;
                 $kpiPerformance->own_assessment = $ownAssessment;
                 $kpiPerformance->own_comment = $request->own_comment; // own comment
+                // $kpiPerformance->next_goal = $request->next_goal; // next goal
                 $kpiPerformance->created_by = Auth::id();
                 $kpiPerformance->save();
             }

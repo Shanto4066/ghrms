@@ -14,7 +14,8 @@
                     <div class="card-body text-center">
                         <div class="d-flex aligh-center justify-content-center  mb-3">
 
-                            <img id="emp_image" src="{{ asset('/public/'.$kpi_assign[0]->image_path ?? 'default-avatar.png') }}"
+                            <img id="emp_image"
+                                src="{{ asset('/public/' . $kpi_assign[0]->image_path ?? 'default-avatar.png') }}"
                                 alt="Employee" class="rounded-circle"
                                 style="width: 100px; height: 100px; object-fit: cover;">
                         </div>
@@ -55,51 +56,51 @@
 
                         <div class="table-responsive">
                             <table class="table table-sm table-bordered small mb-2">
-                            <thead class="table-light">
-                                <tr>
-                                    <th>#SL</th>
-                                    <th>KRA</th>
-                                    <th>KPIs</th>
-                                    <th>Weight</th>
-                                    <th>Weighted Achivement</th>
-                                    <th>Target</th>
-                                    <th>Achivement</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($kpi_assign as $kpi_a)
+                                <thead class="table-light">
                                     <tr>
-                                        <td class="text-center">{{ $loop->iteration }}</td>
-                                        <td class="text-center">{{ $kpi_a->kpi->kra->kra_name ?? '' }}</td>
-                                        <td class="text-center">{{ $kpi_a->kpi->name ?? '' }}</td>
-                                        <td class="text-center">{{ $kpi_a->weight }}</td>
-                                        <td class="text-center">{{ $kpi_a->achive_weight }}</td>
-                                        <td class="text-center">{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
-                                                {{ $kpi_a->measure_by }}) </small></td>
-
-                                        <td class="text-center">{{ $kpi_a->kpi_percent }}</td>
+                                        <th>#SL</th>
+                                        <th>KRA</th>
+                                        <th>KPIs</th>
+                                        <th>Weight</th>
+                                        <th>Weighted Achivement</th>
+                                        <th>Target</th>
+                                        <th>Achivement</th>
                                     </tr>
-                                @endforeach
+                                </thead>
+                                <tbody>
+                                    @foreach ($kpi_assign as $kpi_a)
+                                        <tr>
+                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                            <td class="text-center">{{ $kpi_a->kpi->kra->kra_name ?? '' }}</td>
+                                            <td class="text-center">{{ $kpi_a->kpi->name ?? '' }}</td>
+                                            <td class="text-center">{{ $kpi_a->weight }}</td>
+                                            <td class="text-center">{{ $kpi_a->achive_weight }}</td>
+                                            <td class="text-center">{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
+                                                    {{ $kpi_a->measure_by }}) </small></td>
 
-                            </tbody>
-                            <tfoot>
-                                <tr>
-                                    <td class="text-end fw-bold" colspan="3"><b>KPI Total</b></td>
-                                    <td class="text-center">
-                                        <b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b>
-                                    </td>
-                                    <td class="text-center"><b><span
-                                                class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
-                                    </td>
-                                    <td class="text-center">
-                                        {{-- {{ array_sum(array_column($kpi_assign->toArray(), 'target')) }} --}}
-                                    </td>
-                                    <td class="text-center">
-                                        {{-- <b>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'target')) : 0, 2) }}%</b> --}}
-                                    </td>
-                                </tr>
-                            </tfoot>
-                        </table>
+                                            <td class="text-center">{{ $kpi_a->kpi_percent }}</td>
+                                        </tr>
+                                    @endforeach
+
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td class="text-end fw-bold" colspan="3"><b>KPI Total</b></td>
+                                        <td class="text-center">
+                                            <b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b>
+                                        </td>
+                                        <td class="text-center"><b><span
+                                                    class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
+                                        </td>
+                                        <td class="text-center">
+                                            {{-- {{ array_sum(array_column($kpi_assign->toArray(), 'target')) }} --}}
+                                        </td>
+                                        <td class="text-center">
+                                            {{-- <b>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'target')) : 0, 2) }}%</b> --}}
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
                         </div>
 
                         @if ($kpi_assign[0]->incomplete_kpi_agreed == 1)
@@ -345,116 +346,154 @@
                                 <span class="fw-bold">Other Recommendation</span>
                                 <br>
 
-                                <table class="table table-bordered table-sm mt-2">
-                                    <thead >
-                                        <tr>
-                                            <th class="text-center">Name</th>
-                                            <th class="text-center">LM Recommended</th>
-                                            <th class="text-center">HoBU Recommended</th>
-                                            {{-- @if ($emp->has_cof ==1)
-                                            <td class="text-center">CoF Recommendation</td>
-                                            @endif --}}
-                                            <th class="text-center w3-blue">HR Recommendation <small>(checked if
-                                                    yes)</small></th>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-sm mt-2">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center">Name</th>
+                                                <th class="text-center">LM Recommended</th>
+                                                <th class="text-center">HoBU Recommended</th>
+                                                @if ($emp->has_cof == 1)
+                                                    <th class="text-center">CoF Recommendation</th>
+                                                @endif
+                                                <th class="text-center w3-blue">HR Recommendation <small>(checked if
+                                                        yes)</small></th>
 
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="text-center">
-                                                <b>Succession Planning Pool</b>
-                                            </td>
-                                            <td class="text-center fw">
-                                                <b>
-                                                    @if ($kpi_assign[0]->lm_succession_planing_pool == 1)
-                                                        <i class="fas fa-check-circle w3-text-green"></i> Yes
-                                                    @else
-                                                        <i class="fas fa-times-circle w3-text-red"></i> No
-                                                    @endif
-
-                                                </b>
-                                            </td>
-                                            <td class="text-center fw">
-                                                <b>
-                                                    @if ($kpi_assign[0]->hobu_succession_planing_pool == 1)
-                                                        <i class="fas fa-check-circle w3-text-green"></i> Yes
-                                                    @else
-                                                        <i class="fas fa-times-circle w3-text-red"></i> No
-                                                    @endif
-
-                                                </b>
-                                            </td>
-                                            <td class="text-center fw">
-                                                <input type="checkbox" id="hr_succession_planing_pool"
-                                                    name="hr_succession_planing_pool">
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-center">
-                                                <b>High Potential (HiPo)</b>
-                                            </td>
-                                            <td class="text-center fw">
-                                                <b>
-                                                    @if ($kpi_assign[0]->lm_hipo == 1)
-                                                        <i class="fas fa-check-circle w3-text-green"></i> Yes
-                                                    @else
-                                                        <i class="fas fa-times-circle w3-text-red"></i> No
-                                                    @endif
-
-                                                </b>
-                                            </td>
-                                            <td class="text-center fw">
-                                                <b>
-                                                    @if ($kpi_assign[0]->hobu_hipo == 1)
-                                                        <i class="fas fa-check-circle w3-text-green"></i> Yes
-                                                    @else
-                                                        <i class="fas fa-times-circle w3-text-red"></i> No
-                                                    @endif
-
-                                                </b>
-                                            </td>
-                                            <td class="text-center fw">
-                                                <input type="checkbox" id="hr_hipo" name="hr_hipo" value="1">
-                                            </td>
-                                        </tr>
-                                        @if ($kpi_assign[0]->lm_training_recommended == 1)
+                                            </tr>
+                                        </thead>
+                                        <tbody>
                                             <tr>
                                                 <td class="text-center">
-                                                    <b>Training </b>
-                                                </td>
-                                                <td class="text-center fw">
-
-                                                    @if ($kpi_assign[0]->lm_training_recommended == 1)
-                                                        Training Name: <b>
-                                                            {{ ucfirst($kpi_assign[0]->lm_training_name) }}</b>
-                                                    @else
-                                                        <i class="fas fa-times-circle w3-text-red"></i> No
-                                                    @endif
-
-
+                                                    <b>Succession Planning Pool</b>
                                                 </td>
                                                 <td class="text-center fw">
                                                     <b>
-
-                                                        @if ($kpi_assign[0]->hobu_training_recommended == 1)
+                                                        @if ($kpi_assign[0]->lm_succession_planing_pool == 1)
                                                             <i class="fas fa-check-circle w3-text-green"></i> Yes
                                                         @else
                                                             <i class="fas fa-times-circle w3-text-red"></i> No
                                                         @endif
+
                                                     </b>
-
-
                                                 </td>
                                                 <td class="text-center fw">
+                                                    <b>
+                                                        @if ($kpi_assign[0]->hobu_succession_planing_pool == 1)
+                                                            <i class="fas fa-check-circle w3-text-green"></i> Yes
+                                                        @else
+                                                            <i class="fas fa-times-circle w3-text-red"></i> No
+                                                        @endif
 
-                                                    <input type="checkbox" id="hr_training_recommended"
-                                                        name="hr_training_recommended" value="1">
+                                                    </b>
+                                                </td>
+                                                @if ($emp->has_cof == 1)
+                                                    <td class="text-center">
+                                                        <b>
+                                                            @if ($kpi_assign[0]->cof_succession_planing_pool == 1)
+                                                                <i class="fas fa-check-circle w3-text-green"></i> Yes
+                                                            @else
+                                                                <i class="fas fa-times-circle w3-text-red"></i> No
+                                                            @endif
+
+                                                        </b>
+                                                    </td>
+                                                @endif
+                                                <td class="text-center fw">
+                                                    <input type="checkbox" id="hr_succession_planing_pool"
+                                                        name="hr_succession_planing_pool">
                                                 </td>
                                             </tr>
-                                        @endif
-                                    </tbody>
+                                            <tr>
+                                                <td class="text-center">
+                                                    <b>High Potential (HiPo)</b>
+                                                </td>
+                                                <td class="text-center fw">
+                                                    <b>
+                                                        @if ($kpi_assign[0]->lm_hipo == 1)
+                                                            <i class="fas fa-check-circle w3-text-green"></i> Yes
+                                                        @else
+                                                            <i class="fas fa-times-circle w3-text-red"></i> No
+                                                        @endif
 
-                                </table>
+                                                    </b>
+                                                </td>
+                                                <td class="text-center fw">
+                                                    <b>
+                                                        @if ($kpi_assign[0]->hobu_hipo == 1)
+                                                            <i class="fas fa-check-circle w3-text-green"></i> Yes
+                                                        @else
+                                                            <i class="fas fa-times-circle w3-text-red"></i> No
+                                                        @endif
+
+                                                    </b>
+                                                </td>
+                                                @if ($emp->has_cof == 1)
+                                                    <td class="text-center">
+                                                        <b>
+                                                            @if ($kpi_assign[0]->cof_hipo == 1)
+                                                                <i class="fas fa-check-circle w3-text-green"></i> Yes
+                                                            @else
+                                                                <i class="fas fa-times-circle w3-text-red"></i> No
+                                                            @endif
+
+                                                        </b>
+                                                    </td>
+                                                @endif
+                                                <td class="text-center fw">
+                                                    <input type="checkbox" id="hr_hipo" name="hr_hipo" value="1">
+                                                </td>
+                                            </tr>
+                                            @if ($kpi_assign[0]->lm_training_recommended == 1)
+                                                <tr>
+                                                    <td class="text-center">
+                                                        <b>Training </b>
+                                                    </td>
+                                                    <td class="text-center fw">
+
+                                                        @if ($kpi_assign[0]->lm_training_recommended == 1)
+                                                            Training Name: <b>
+                                                                {{ ucfirst($kpi_assign[0]->lm_training_name) }}</b>
+                                                        @else
+                                                            <i class="fas fa-times-circle w3-text-red"></i> No
+                                                        @endif
+
+
+                                                    </td>
+                                                    <td class="text-center fw">
+                                                        <b>
+
+                                                            @if ($kpi_assign[0]->hobu_training_recommended == 1)
+                                                                <i class="fas fa-check-circle w3-text-green"></i> Yes
+                                                            @else
+                                                                <i class="fas fa-times-circle w3-text-red"></i> No
+                                                            @endif
+                                                        </b>
+
+
+                                                    </td>
+                                                    @if ($emp->has_cof == 1)
+                                                        <td class="text-center">
+                                                            <b>
+
+                                                                @if ($kpi_assign[0]->cof_training_recommended == 1)
+                                                                    <i class="fas fa-check-circle w3-text-green"></i> Yes
+                                                                @else
+                                                                    <i class="fas fa-times-circle w3-text-red"></i> No
+                                                                @endif
+                                                            </b>
+                                                        </td>
+                                                    @endif
+                                                    <td class="text-center fw">
+
+                                                        <input type="checkbox" id="hr_training_recommended"
+                                                            name="hr_training_recommended" value="1">
+                                                    </td>
+                                                </tr>
+                                            @endif
+                                        </tbody>
+
+                                    </table>
+                                </div>
                             </div>
 
                             <div class=" mt-2">
@@ -530,6 +569,42 @@
 
                             </div>
 
+
+                            @if ($emp->has_cof == 1)
+                                <div class=" mt-2">
+                                    <span class="fw-bold">Salary Recommendation [CoF]</span>
+                                    <br>
+                                    <table class="table table-bordered table-sm mt-2">
+                                        <thead class="table-light">
+                                            <th class="text-center" width="20">Current Salary</th>
+                                            <th class="text-center" width="20">Increased Amount</th>
+                                            <th class="text-center" width="20">Recommended Salary</th>
+                                            <th class="text-center" width="40">Comments & Remarks</th>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-center" width="20">{{ $kpi_assign[0]->gross_salary }}
+                                                </td>
+                                                <td class="text-center" width="20">
+                                                    {{ $kpi_assign[0]->cof_salary_increment }}</td>
+                                                <td class="text-center" width="20">
+                                                    {{ $kpi_assign[0]->gross_salary + $kpi_assign[0]->cof_salary_increment }}
+                                                </td>
+
+                                                <td class="text-start" width="40">
+                                                    {{ substr($kpi_assign[0]->cof_recommendation, 0, 30) }}
+                                                    @if (strlen($kpi_assign[0]->cof_recommendation) > 20)
+                                                        <br>
+                                                        {{ substr($kpi_assign[0]->cof_recommendation, 20) }}
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            @endif
+
                             <div class="mb-2 mt-3">
                                 <div class="w3-blue fw-bold p-1">
                                     <b>HR Recommendation</b>
@@ -586,6 +661,9 @@
                                             <th class="text-center">Current Designation</th>
                                             <th class="text-center">LM Recommended Designation</th>
                                             <th class="text-center">HoBu <br> Recommended </th>
+                                            @if ($emp->has_cof == 1)
+                                                <th class="text-center">CoF Recommendation</th>
+                                            @endif
                                             <th class="text-center w3-blue">HR Recommendation <br> <small>(checked if
                                                     yes)</small>
                                             <th class="text-center hr-recommended-designation d-none ">HR Recommendation
@@ -616,6 +694,16 @@
                                                     <span> <i class="fas fa-times-circle w3-text-red"></i> No</span>
                                                 @endif
                                             </td>
+                                            @if ($emp->has_cof == 1)
+                                                <td class="text-center fw">
+                                                    @if ($kpi_assign[0]->cof_promotionCheckbox == 1)
+                                                        <b
+                                                            class="value_desi">{{ $kpi_assign[0]->cof_recomended_designation }}</b>
+                                                    @else
+                                                        <span> <i class="fas fa-times-circle w3-text-red"></i> No</span>
+                                                    @endif
+                                                </td>
+                                            @endif
                                             <td class="text-center fw">
                                                 <input type="checkbox" id="HR_promotionCheckbox" name="promotionCheckbox"
                                                     value="1">

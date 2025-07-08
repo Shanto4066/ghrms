@@ -402,7 +402,7 @@
 
 
                                                 </td>
-                                                <td class="text-center fw">
+                                                {{-- <td class="text-center fw">
                                                     <b>
 
                                                         @if ($kpi_assign[0]->hobu_training_recommended == 1)
@@ -413,12 +413,12 @@
                                                     </b>
 
 
-                                                </td>
-                                                <td class="text-center fw">
+                                                </td> --}}
+                                                {{-- <td class="text-center fw">
 
                                                     <input type="checkbox" id="hr_training_recommended"
                                                         name="hr_training_recommended" value="1">
-                                                </td>
+                                                </td> --}}
                                             </tr>
                                         @endif
                                     </tbody>

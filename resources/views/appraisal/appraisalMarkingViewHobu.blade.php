@@ -434,11 +434,11 @@
 
 
                                                 </td>
-                                                <td class="text-center fw">
+                                                {{-- <td class="text-center fw">
 
                                                     <input type="checkbox" id="hr_training_recommended"
                                                         name="hr_training_recommended" value="1">
-                                                </td>
+                                                </td> --}}
                                             </tr>
                                         @endif
                                     </tbody>

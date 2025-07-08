@@ -52,6 +52,7 @@ class AppraisalController extends Controller
                 'v_emp_info.full_name',
                 'v_emp_info.desig_name',
                 'v_emp_info.depart_name',
+                'v_emp_info.cof_id',
                 'kp.end_date',
                 DB::raw('1 as is_lm'),
                 DB::raw('1 as is_hobu'),
@@ -62,6 +63,7 @@ class AppraisalController extends Controller
             ->leftJoin('emp_appraisal_scores as eas', 'kpi_assigns.emp_id', '=', 'eas.emp_mid')
             ->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name');
         } else {
+
             $query = KpiAssign::select(
                 'kpi_assigns.id',
                 'emp_id',
@@ -86,6 +88,7 @@ class AppraisalController extends Controller
                 'v_emp_info.desig_name',
                 'v_emp_info.depart_name',
                 'kp.end_date',
+                'v_emp_info.cof_id',
                 DB::raw('(SELECT COUNT(*) > 0 FROM v_emp_info as vei WHERE vei.lm_id = ' . $userId . ') as is_lm'),
                 DB::raw('(SELECT COUNT(*) > 0 FROM v_emp_info as vei WHERE vei.hobu_id = ' . $userId . ') as is_hobu'),
                 DB::raw('(SELECT COUNT(*) > 0 FROM v_emp_info as vei WHERE vei.cof_id = ' . $userId . ') as is_cof')
@@ -96,6 +99,7 @@ class AppraisalController extends Controller
             ->where(function ($query) use ($userId) {
                 $query->where('v_emp_info.hobu_id', $userId)
                     ->orWhere('v_emp_info.lm_id', $userId)
+                    ->orWhere('v_emp_info.cof_id', $userId)
                     ->orWhereIn('v_emp_info.lm_id', function ($subquery) use ($userId) {
                         $subquery->select('id')
                             ->from('v_emp_info')
@@ -224,6 +228,8 @@ class AppraisalController extends Controller
     }
     public function get_apprisal_data_by_empid_mgt($id)
     {
+        $emp = Emp::where('id', $id)->first();
+
         $kpi_assign = KpiAssign::where('emp_id', $id)
             ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
             ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
@@ -237,7 +243,7 @@ class AppraisalController extends Controller
         //     $designation = [];
         // }
 
-        return view('appraisal.appraisalMarkingMGT', compact('kpi_assign'));
+        return view('appraisal.appraisalMarkingMGT', compact('kpi_assign','emp'));
     }
 
     public function get_apprisal_data_by_empid_lm_evaluation($id)
@@ -293,6 +299,8 @@ class AppraisalController extends Controller
 
     public function get_apprisal_data_by_empid_hr_evaluation($id)
     {
+        $emp = Emp::where('id', $id)->first();
+
         $kpi_assign = KpiAssign::where('emp_id', $id)
             ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
             ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
@@ -305,6 +313,6 @@ class AppraisalController extends Controller
         } else {
             $designation = [];
         }
-        return view('appraisal.appraisalMarkingViewHR', compact('kpi_assign', 'designation'));
+        return view('appraisal.appraisalMarkingViewHR', compact('kpi_assign', 'designation','emp'));
     }
 }

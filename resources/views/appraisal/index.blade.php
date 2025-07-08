@@ -356,7 +356,7 @@
                 {
                     title: '<i class="fas fa-tools me-2 text-primary"></i>Actions',
                     render: function(data, type, row) {
-                        // console.log(row);
+                        console.log(row);
                         const weight = parseFloat(row.total_weight) || 0;
                         var auth = '{{ Auth::user()->role_id }}';
 
@@ -403,24 +403,26 @@
 
                         }
                         // console.log(row.cof_status);
+                        if(row.cof_id != null){
 
-                        if (row.is_cof == 1) {
+                            if (row.is_cof == 1) {
 
-                            if ((row.cof_status == 0) || (row.hobu_status == null)) {
-                            if (weight == 100) {
+                                if ((row.cof_status == 0) || (row.hobu_status == null)) {
+                                if (weight == 100) {
+                                    html +=
+                                        '<button type="button" class="btn btn-sm w3-lime" onclick="viewDetailsCoF(' +
+                                        row.emp_id + ')">' +
+                                        '<i class="fas fas fa-check me-1"></i> CoF</button>';
+                                }
+                                } else if ((row.cof_status == 1)) {
+
                                 html +=
-                                    '<button type="button" class="btn btn-sm btn-info" onclick="viewDetailsCoF(' +
+                                    '<button type="button" class="btn btn-sm w3-lime" onclick="viewCoFEvaluationDetails(' +
                                     row.emp_id + ')">' +
-                                    '<i class="fas fas fa-check me-1"></i> CoF</button>';
-                            }
-                            } else if ((row.cof_status == 1)) {
+                                    '<i class="fas fa-eye me-1"></i> CoF View</button>';
+                                }
 
-                            html +=
-                                '<button type="button" class="btn btn-sm btn-info" onclick="viewCoFEvaluationDetails(' +
-                                row.emp_id + ')">' +
-                                '<i class="fas fa-eye me-1"></i> CoF View</button>';
                             }
-
                         }
 
                         if (auth == 6 || auth == 7 || auth == 1) {
@@ -436,12 +438,12 @@
                                     row.emp_id + ')">' +
                                     '<i class="fas fa-eye me-1"></i> HR View</button>';
                             }
-                            if (row.status != 4) {
+                            if (row.status != 5) {
 
                                 html +=
                                     '<button type="button" class="btn btn-sm w3-red" onclick="viewDetailsMGT(' +
                                     row.emp_id + ')">' +
-                                    '<i class="fas fa-eye me-1"></i>Final Decision</button>';
+                                    '<i class="fas fa-check me-1"></i>Final Decision</button>';
                             }
 
                         }
