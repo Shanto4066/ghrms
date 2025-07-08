@@ -165,8 +165,6 @@
             autoApply: true,
             showDropdowns: true,
             autoUpdateInput: false,
-            // maxDate: new Date(),
-
             locale: {
                 format: "DD-MMM-YYYY",
                 cancelLabel: 'Clear'
