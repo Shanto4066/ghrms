@@ -165,7 +165,7 @@
             autoApply: true,
             showDropdowns: true,
             autoUpdateInput: false,
-            maxDate: new Date(),
+            // maxDate: new Date(),
 
             locale: {
                 format: "DD-MMM-YYYY",
