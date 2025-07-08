@@ -9,6 +9,7 @@ class SalaryProcessDController extends Controller
 {
     public function index(Request $request)
     {
+
         return view('salary_process.index');
     }
 
