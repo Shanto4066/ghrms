@@ -64,14 +64,17 @@
 
 
     <div class="box p-5">
-        <table class="table table-hover table-striped" id="EntryTable" width="100%">
-            <thead>
-                <tr class="intro-y">
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-hover table-striped" id="EntryTable" width="100%">
+                <thead>
+                    <tr class="intro-y">
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
     </div>
 
 
