@@ -290,6 +290,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     //Salary
 
 
+
     // weekend Management
     Route::get('/weekend-list', [WeekendController::class, 'index'])->name('weekend.index');
     Route::get('/get-weekend-data', [WeekendController::class, 'getData'])->name('get-weekend-data');
