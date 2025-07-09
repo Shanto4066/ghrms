@@ -76,7 +76,6 @@
         </div>
     </div>
 
-
     <!-- Modal -->
     <div id="kpi_details" class="modal zoomer" data-bs-backdrop="static" data-keyboard="false" tabindex="-1"
         aria-hidden="true">
