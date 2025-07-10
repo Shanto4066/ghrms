@@ -14,7 +14,8 @@
                     <div class="card-body text-center">
                         <div class="d-flex aligh-center justify-content-center  mb-3">
 
-                            <img id="emp_image" src="{{ asset('/public/'.$kpi_assign[0]->image_path ?? 'default-avatar.png') }}"
+                            <img id="emp_image"
+                                src="{{ asset('/public/' . $kpi_assign[0]->image_path ?? 'default-avatar.png') }}"
                                 alt="Employee" class="rounded-circle"
                                 style="width: 100px; height: 100px; object-fit: cover;">
                         </div>
@@ -26,18 +27,18 @@
                     </div>
                 </div>
                 <div class="card shadow-sm mt-4">
-                        <div class="card-body">
-                            <p class="pre_gross_salary  fw-bold">
-                                Pre Gross Salary:
-                                <b>{{ $kpi_assign[0]->gross_salary ? number_format($kpi_assign[0]->gross_salary, 2) : 'N/A' }}</b>
-                            </p>
-                            <p id="doj" class="text-muted- fw-bold">Date of Joining: {{ $kpi_assign[0]->doj }}</p>
+                    <div class="card-body">
+                        <p class="pre_gross_salary  fw-bold">
+                            Pre Gross Salary:
+                            <b>{{ $kpi_assign[0]->gross_salary ? number_format($kpi_assign[0]->gross_salary, 2) : 'N/A' }}</b>
+                        </p>
+                        <p id="doj" class="text-muted- fw-bold">Date of Joining: {{ $kpi_assign[0]->doj }}</p>
 
-                            <p class="text-muted- fw-bold">Last Increment Date: -</p>
-                            <p class="text-muted- fw-bold">Last Promotion: - </p>
-                            <p class="text-muted- fw-bold">Last Promotion Date: -</p>
-                        </div>
+                        <p class="text-muted- fw-bold">Last Increment Date: -</p>
+                        <p class="text-muted- fw-bold">Last Promotion: - </p>
+                        <p class="text-muted- fw-bold">Last Promotion Date: -</p>
                     </div>
+                </div>
             </div>
 
             <div class="col-md-9">
@@ -56,29 +57,29 @@
 
                         <div class="table-responsive">
                             <table class="table table-sm table-bordered small mb-2">
-                            <thead class="table-light">
-                                <tr>
-                                    <th>#SL</th>
-                                    <th>KRA</th>
-                                    <th>KPIs</th>
-                                    <th>Weight</th>
-                                    <th>Weighted Achivement</th>
-                                    <th>Target</th>
-                                    <th>Achivement</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($kpi_assign as $kpi_a)
+                                <thead class="table-light">
                                     <tr>
-                                        <td class="text-center">{{ $loop->iteration }}</td>
-                                        <td class="text-center">{{ $kpi_a->kpi->kra->kra_name ?? '' }}</td>
-                                        <td class="text-center">{{ $kpi_a->kpi->name ?? '' }}</td>
-                                        <td class="text-center">{{ $kpi_a->weight }}</td>
-                                        <td class="text-center">{{ $kpi_a->achive_weight }}</td>
-                                        <td class="text-center">{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
-                                                {{ $kpi_a->measure_by }}) </small>
+                                        <th>#SL</th>
+                                        <th>KRA</th>
+                                        <th>KPIs</th>
+                                        <th>Weight</th>
+                                        <th>Weighted Achivement</th>
+                                        <th>Target</th>
+                                        <th>Achivement</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($kpi_assign as $kpi_a)
+                                        <tr>
+                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                            <td class="text-center">{{ $kpi_a->kpi->kra->kra_name ?? '' }}</td>
+                                            <td class="text-center">{{ $kpi_a->kpi->name ?? '' }}</td>
+                                            <td class="text-center">{{ $kpi_a->weight }}</td>
+                                            <td class="text-center">{{ $kpi_a->achive_weight }}</td>
+                                            <td class="text-center">{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
+                                                    {{ $kpi_a->measure_by }}) </small>
 
-                                    <br>
+                                                <br>
                                                 @php
                                                     if ($kpi_a->frequency == 'Monthly') {
                                                         $total = 12;
@@ -108,31 +109,31 @@
                                                 @endif --}}
 
                                                 <br>
+                                            </td>
+
+                                            <td class="text-center">{{ $kpi_a->kpi_percent }}</td>
+                                        </tr>
+                                    @endforeach
+
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td class="text-end fw-bold" colspan="3"><b>KPI Total</b></td>
+                                        <td class="text-center">
+                                            <b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b>
                                         </td>
-
-                                        <td class="text-center">{{ $kpi_a->kpi_percent }}</td>
+                                        <td class="text-center"><b><span
+                                                    class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
+                                        </td>
+                                        <td class="text-center">
+                                            {{-- {{ array_sum(array_column($kpi_assign->toArray(), 'target')) }} --}}
+                                        </td>
+                                        <td class="text-center">
+                                            {{-- <b>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'target')) : 0, 2) }}%</b> --}}
+                                        </td>
                                     </tr>
-                                @endforeach
-
-                            </tbody>
-                            <tfoot>
-                                <tr>
-                                    <td class="text-end fw-bold" colspan="3"><b>KPI Total</b></td>
-                                    <td class="text-center">
-                                        <b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b>
-                                    </td>
-                                    <td class="text-center"><b><span
-                                                class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
-                                    </td>
-                                    <td class="text-center">
-                                        {{-- {{ array_sum(array_column($kpi_assign->toArray(), 'target')) }} --}}
-                                    </td>
-                                    <td class="text-center">
-                                        {{-- <b>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'target')) : 0, 2) }}%</b> --}}
-                                    </td>
-                                </tr>
-                            </tfoot>
-                        </table>
+                                </tfoot>
+                            </table>
                         </div>
 
                         @if ($kpi_assign[0]->incomplete_kpi_agreed == 1)
@@ -460,43 +461,43 @@
                             <div class=" mt-2">
                                 <span class="fw-bold">Salary Recommendation [LM]</span>
                                 <br>
-                                {{-- <div class="table-responsive"> --}}
-                                <table class="table table-bordered table-sm mt-2">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th class="text-center">Current Salary</th>
-                                            <th class="text-center">Auto Increased Amount</th>
-                                            <th class="text-center">Discretionary Increment</th>
-                                            <th class="text-center">Recommended Salary</th>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-sm mt-2">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th class="text-center">Current Salary</th>
+                                                <th class="text-center">Auto Increased Amount</th>
+                                                <th class="text-center">Discretionary Increment</th>
+                                                <th class="text-center">Recommended Salary</th>
 
-                                            <th class="text-center">Comments & Remarks</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="text-center current_sal" width="10">
-                                                {{ number_format($kpi_assign[0]->gross_salary, 0) }}
-                                            </td>
-                                            <td class="text-center" width="10">
-                                                {{ number_format($kpi_assign[0]->incremented_amount, 0) }}</td>
-                                            <td class="text-center" width="20">
-                                                {{ number_format($kpi_assign[0]->lm_salary_increment, 0) }}</td>
-                                            <td class="text-center" width="20">
-                                                {{ number_format($kpi_assign[0]->gross_salary + $kpi_assign[0]->incremented_amount + $kpi_assign[0]->lm_salary_increment, 0) }}
-                                            </td>
+                                                <th class="text-center">Comments & Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-center current_sal" width="10">
+                                                    {{ number_format($kpi_assign[0]->gross_salary, 0) }}
+                                                </td>
+                                                <td class="text-center" width="10">
+                                                    {{ number_format($kpi_assign[0]->incremented_amount, 0) }}</td>
+                                                <td class="text-center" width="20">
+                                                    {{ number_format($kpi_assign[0]->lm_salary_increment, 0) }}</td>
+                                                <td class="text-center" width="20">
+                                                    {{ number_format($kpi_assign[0]->gross_salary + $kpi_assign[0]->incremented_amount + $kpi_assign[0]->lm_salary_increment, 0) }}
+                                                </td>
 
-                                            <td class="text-start" width="40">
-                                                {{ substr($kpi_assign[0]->remarks, 0, 30) }}
-                                                @if (strlen($kpi_assign[0]->remarks) > 30)
-                                                    <br>
-                                                    {{ substr($kpi_assign[0]->remarks, 30) }}
-                                                @endif
+                                                <td class="text-start" width="40">
+                                                    {{ substr($kpi_assign[0]->remarks, 0, 30) }}
+                                                    @if (strlen($kpi_assign[0]->remarks) > 30)
+                                                        <br>
+                                                        {{ substr($kpi_assign[0]->remarks, 30) }}
+                                                    @endif
 
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                                {{-- </div> --}}
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
 
                             </div>
 

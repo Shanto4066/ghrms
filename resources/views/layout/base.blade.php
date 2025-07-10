@@ -72,9 +72,25 @@
             src: url("{{ asset('/fonts/RobofanFree.otf') }}");
         }
 
+
         @font-face {
             font-family: 'Montserrat';
             src: url("{{ asset('/fonts/montserrat/Montserrat-ExtraBold.ttf') }}");
+        }
+
+        @font-face {
+            font-family: 'AlfaSlabOneRegular';
+            src: url("{{ asset('/fonts/AlfaSlabOne-Regular.ttf') }}");
+        }
+
+        @font-face {
+            font-family: 'BevanItalic';
+            src: url("{{ asset('/fonts/Bevan-Italic.ttf') }}");
+        }
+
+        @font-face {
+            font-family: 'BevanRegular';
+            src: url("{{ asset('/fonts/Bevan-Regular.ttf') }}");
         }
 
         .sh1 {

@@ -292,11 +292,11 @@
                                                                 cols="3" rows="2"></textarea>
                                                         </div>
 
-                                                        <div class="col-md-12 mb-3">
+                                                        {{-- <div class="col-md-12 mb-3">
                                                             <label class="form-label">Next Year Goal</label>
                                                             <textarea class="form-control" required placeholder="Write your goal here" id="next_goal" name="next_goal"
                                                                 cols="3" rows="2"></textarea>
-                                                        </div>
+                                                        </div> --}}
                                                     </div>
                                                 </div>
                                             </div>

@@ -10,11 +10,13 @@ class SalaryProcessM extends Model
 {
     use HasFactory, CreatedUpdatedBy;
 
+    protected $table = 'salary_process_m';
+
     protected $fillable = [
-        'kra_id',
-        'name',
-        'description',
-        'department_id',
+        'process_date',
+        'company_type',
+        'company_id',
+        'status',
         'created_by',
         'updated_by',
     ];

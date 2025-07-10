@@ -518,7 +518,7 @@ class SideMenu
 
                     'salary_process' => [
                         'icon'       => 'airplay',
-                        'route_name' => 'appraisal.index',
+                        'route_name' => 'payroll.salary.process.index',
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
@@ -526,7 +526,7 @@ class SideMenu
                     ],
                     'salary_edit' => [
                         'icon'       => 'airplay',
-                        'route_name' => 'appraisal.report.index',
+                        'route_name' => 'payroll.salary.process.edit',
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
@@ -534,7 +534,7 @@ class SideMenu
                     ],
                     'npb_upload' => [
                         'icon'       => 'airplay',
-                        'route_name' => 'appraisal.report.index',
+                        'route_name' => 'payroll.salary.npbUpload',
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
@@ -542,7 +542,7 @@ class SideMenu
                     ],
                     'salary_summary' => [
                         'icon'       => 'airplay',
-                        'route_name' => 'appraisal.report.index',
+                        'route_name' => 'payroll.salary.index',
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
@@ -550,7 +550,7 @@ class SideMenu
                     ],
                     'salary_reports' => [
                         'icon'       => 'airplay',
-                        'route_name' => 'appraisal.report.index',
+                        'route_name' => 'payroll.salary.index',
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
@@ -558,7 +558,7 @@ class SideMenu
                     ],
                     'bonus_reports' => [
                         'icon'       => 'airplay',
-                        'route_name' => 'appraisal.report.index',
+                        'route_name' => 'payroll.salary.index',
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
