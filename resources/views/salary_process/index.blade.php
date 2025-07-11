@@ -88,6 +88,60 @@
                 margin-left: 10px;
                 font-size: 12px;
             }
+
+            .modern-radio-group {
+                display: flex;
+                gap: 18px;
+            }
+
+            .modern-radio {
+                position: relative;
+                display: flex;
+                align-items: center;
+                background: #e0ede1;
+                color: #97BC62;
+                border: 2px solid #465c27;
+                border-radius: 8px;
+                padding: 5px 22px 5px 16px;
+                font-size: 1.1rem;
+                cursor: pointer;
+                transition: border-color 0.2s, box-shadow 0.2s;
+                min-width: 80px;
+                min-width: 146px;
+                font-weight: 500;
+            }
+
+            .modern-radio .icon {
+                margin-right: 10px;
+                font-size: 1.3rem;
+            }
+
+            .modern-radio input[type="radio"] {
+                position: absolute;
+                opacity: 0;
+                cursor: pointer;
+            }
+
+            .modern-radio .checkmark {
+                display: none;
+                margin-left: 10px;
+                color: #97BC62;
+                font-size: 1.2rem;
+            }
+
+            .modern-radio input[type="radio"]:checked~.checkmark {
+                display: inline-block;
+            }
+
+
+            .modern-radio input[type="radio"]:checked~.icon,
+            .modern-radio input[type="radio"]:checked~.checkmark {
+                color: #164790;
+            }
+
+            .modern-radio:has(input[type="radio"]:checked) {
+                color: #164790;
+            }
         </style>
         @if ($dark_mode == 1)
             <style>
@@ -158,11 +212,43 @@
         <div class="col-md-4">
             <div class="box p-5">
                 <div class="col-md 12">
-                    <div class="my-5"><i class="fa-solid fa-arrow-down-1-9 border rounded-circle p-2 w3-pale-blue"></i><span
+                    <div class="my-5"><i
+                            class="fa-solid fa-arrow-down-1-9 border rounded-circle p-2 w3-pale-blue"></i><span
                             class="h3title "> Select Parameters</span>
                     </div>
                 </div>
-                <div class="d-flex flex-column mb-3">
+                <div class="col-md-12 mb-3">
+                    <div class="form-group mt-3">
+                        <label class="mb-2">Select Type</label>
+                        <div class="modern-radio-group d-flex gap-3">
+                            <label class="modern-radio">
+                                <input type="radio" name="process_type" value="Salary" checked>
+                                <span class="icon"><i class="fa-solid fa-money-bill-wave"></i></span>
+                                Salary
+                                <span class="checkmark"><i class="fa-solid fa-check-double"></i></span>
+                            </label>
+                            <label class="modern-radio">
+                                <input type="radio" name="process_type" value="Bonus">
+                                <span class="icon"><i class="fa-solid fa-gift"></i></span>
+                                Bonus
+                                <span class="checkmark"><i class="fa-solid fa-check-double"></i></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mt-3 mb-5" id="bonus-type-group" style="display: none;">
+                    <label for="bonus_type" class="mb-2">Bonus Type</label>
+                    <select class="form-control" id="bonus_type" name="bonus_type">
+                        <option value="">=Select Bonus Type=</option>
+                        <option value="Eid al-Fitr">Eid al-Fitr</option>
+                        <option value="Eid al-Adha">Eid al-Adha</option>
+                        <option value="Special">Special</option>
+                        <option value="Incentive">Incentive</option>
+                    </select>
+                </div>
+
+                <div class="d-flex flex-column mb-3 mt-5">
                     <div class="form-group mt-3">
                         <div class="form-label-group in-border">
                             <input type="text" form="form_general" id="process_date" class="form-control"
@@ -227,6 +313,16 @@
         const SBUs = @json($SBU);
         const BRANDs = @json($BRAND);
 
+        // Helper to prefix company IDs by type
+        function prefixCompanyIds(data, prefix) {
+            return data.map(function(item) {
+                return {
+                    id: prefix + '-' + item.id,
+                    text: item.text
+                };
+            });
+        }
+
         // bu,sbu,Brand Select
 
         $(document).ready(function() {
@@ -234,37 +330,56 @@
                 placeholder: "=No Type Selected="
             });
 
+            // Bind initial event handler
+            $('#company_id').on('select2:select', handleCompanySelection);
 
             $('#company_type').select2({
                 placeholder: "=Select Company Type=",
-                // width: '100%'
             }).on('change', function() {
-
-                // $("#company_id").empty();
                 const company_type = $(this).val();
 
-                //clear company_id
-
+                // Destroy select2 and clear options
                 $('#company_id').val(null).trigger('change');
+                $('#company_id').select2('destroy');
+                $('#company_id').empty();
 
                 if (company_type == 'BU') {
+                    $('#company_id').empty();
                     $('#company_id').select2({
                         placeholder: "=Select BU=",
-                        data: BUs
+                        data: prefixCompanyIds(BUs, 'BU'),
+                        allowClear: true
                     });
+                    $('#company_id').val('').trigger('change');
                 } else if (company_type == 'SBU') {
-
+                    $('#company_id').empty();
                     $('#company_id').select2({
                         placeholder: "=Select SBU=",
-                        data: SBUs
+                        data: prefixCompanyIds(SBUs, 'SBU'),
+                        allowClear: true
                     });
+                    $('#company_id').val('').trigger('change');
                 } else if (company_type == 'BO') {
+                    $('#company_id').empty();
                     $('#company_id').select2({
                         placeholder: "=Select Brand=",
-                        data: BRANDs
+                        data: prefixCompanyIds(BRANDs, 'BRAND'),
+                        allowClear: true
                     });
+                    $('#company_id').val('').trigger('change');
+                } else {
+                    $('#company_id').empty();
+                    $('#company_id').select2({
+                        placeholder: "=Select Company=",
+                        data: [],
+                        allowClear: true
+                    });
+                    $('#company_id').val('').trigger('change');
                 }
 
+                // Rebind the select2:select event handler
+                $('#company_id').off('select2:select').on('select2:select', handleCompanySelection);
+                // Removed backup change event handler to avoid duplicate triggers
             });
 
             // Handle two-column layout if more than 3 companies
@@ -289,13 +404,22 @@
                     $('#process_button').removeAttr('hidden');
                 }
             }
-            // Handle company selection and add to list
-            $('#company_id').on('select2:select', function(e) {
+            // Function to handle company selection and add to list
+            function handleCompanySelection(e) {
                 var data = e.params.data;
+                var idToAdd = String(data.id);
+                var exists = $('#selected-company-list .selected-company-row').filter(function() {
+                    return String($(this).data('id')) === idToAdd;
+                }).length > 0;
+
+                console.log('Current IDs in list:', $('#selected-company-list .selected-company-row').map(
+                    function() {
+                        return $(this).data('id');
+                    }).get());
+                console.log('Trying to add:', idToAdd, data.text);
+
                 if (data.id && data.id !== "") {
-                    // Prevent duplicate
-                    if ($('#selected-company-list .selected-company-row[data-id="' + data.id + '"]')
-                        .length === 0) {
+                    if (!exists) {
                         var html =
                             '<div class="selected-company-row d-flex align-items-center mb-1 border px-1" data-id="' +
                             data.id + '" style="gap:4px; font-size:14px;">' +
@@ -305,15 +429,27 @@
                             '</div>';
                         $('#selected-company-list').append(html);
                         updateCompanyListColumns();
+                        console.log('Company added to list:', data.text);
+                    } else {
+                        console.log('Company already exists in list:', data.text);
                     }
                     // Optionally clear selection after add
                     $('#company_id').val('').trigger('change');
                 }
-            });
+            }
             // Remove company from list
             $(document).on('click', '.remove-company-btn', function() {
                 $(this).closest('.selected-company-row').remove();
                 updateCompanyListColumns();
+            });
+
+            $('input[name="process_type"]').on('change', function() {
+                if ($(this).val() === 'Bonus') {
+                    $('#bonus-type-group').show();
+                } else {
+                    $('#bonus-type-group').hide();
+                    $('#bonus_type').val('');
+                }
             });
         });
 
@@ -347,6 +483,9 @@
                 });
             });
 
+            // Get bonus_type if it's a bonus process
+            var bonus_type = $('#bonus_type').val();
+
             // Send AJAX POST request
             $.ajax({
                 url: "{{ route('SalaryProcess') }}",
@@ -355,6 +494,7 @@
                     process_date: process_date,
                     company_type: company_type,
                     companies: companies,
+                    bonus_type: bonus_type, // Include bonus_type in the data
                     _token: "{{ csrf_token() }}"
                 },
                 success: function(response) {
