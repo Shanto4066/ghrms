@@ -15,6 +15,8 @@ return new class extends Migration
     {
         Schema::create('salary_process_m', function (Blueprint $table) {
             $table->increments('id')->unsigned();
+            $table->enum('process_type', ['Salary', 'Bonus'])->index();
+            $table->enum('bonus_type', ['Eid al-Fitr', 'Eid al-Adha','Special','Incentive'])->nullable();
             $table->date('process_date')->index();
             $table->enum('company_type', ['BU', 'SBU', 'BO']);
             $table->unsignedInteger('company_id');

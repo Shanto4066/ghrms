@@ -16,6 +16,8 @@ class SalaryProcessM extends Model
         'process_date',
         'company_type',
         'company_id',
+        'process_type',
+        'bonus_type',
         'status',
         'created_by',
         'updated_by',

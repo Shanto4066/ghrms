@@ -41,9 +41,18 @@ class SalaryProcessDController extends Controller
 
     public function SalaryProcess(Request $request)
     {
+
+        $request->validate([
+            'process_type' => 'required|in:Salary,Bonus',
+            'bonus_type' => 'required_if:process_type,Bonus',
+            'process_date' => 'required',
+        ]);
+
         $process_date = $request->process_date;
         $company_type = $request->company_type;
         $companies = $request->companies;
+        $process_type = $request->process_type;
+        $bonus_type = $request->bonus_type;
 
         // 1. Get already processed company IDs
         $processedCompanyIds = SalaryProcessM::where('process_date', $process_date)
