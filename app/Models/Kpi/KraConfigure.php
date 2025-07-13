@@ -13,6 +13,7 @@ class KraConfigure extends Model
 
     protected $fillable = [
         'kra_id',
+        'emp_mid',
         'department_id',
         'created_by',
         'updated_by',

@@ -148,6 +148,7 @@ class KpiController extends Controller
             KraConfigure::create([
                 'kra_id'        => $item['kra_id'],
                 'department_id' => $item['department_id'],
+                'emp_mid'    => Auth::user()->emp_id,
                 'created_by'    => Auth::user()->emp_id,
                 'created_at'    => now(),
                 'updated_by'    => Auth::user()->emp_id,
