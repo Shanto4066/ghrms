@@ -289,7 +289,7 @@
             serverSide: false,
             ordering: false,
             paging: true,
-            pageLength: 5,
+            pageLength: 10,
             lengthMenu: [
                 [5, 10, 50, 100, -1],
                 [5, 10, 50, 100, "All"]
@@ -328,7 +328,7 @@
 
                         var dept = row.department.depart_name || '';
                         var created_by = row.created_by.name || '';
-                        console.log(row);
+                        // console.log(row);
 
                         return '<i class="fas fa-sitemap me-2"></i>' + dept +
                             '<br><small class="w3-text-blue"><i class="fas fa-user me-2"></i>' +

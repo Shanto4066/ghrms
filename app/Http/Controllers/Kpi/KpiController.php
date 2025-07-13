@@ -1,18 +1,18 @@
 <?php
 namespace App\Http\Controllers\Kpi;
 
-use Exception;
-use App\Models\Kpi\Kpi;
-use App\Models\Kpi\Kra;
+use App\Http\Controllers\Controller;
 use App\Models\departments;
-use Illuminate\Http\Request;
+use App\Models\Kpi\Kpi;
 use App\Models\Kpi\KpiAssign;
 use App\Models\Kpi\Kpi_period;
-use Yajra\DataTables\DataTables;
-use Illuminate\Support\Facades\DB;
-use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Auth;
+use App\Models\Kpi\Kra;
 use App\Models\Kpi\KraConfigure;
+use Exception;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Yajra\DataTables\DataTables;
 
 class KpiController extends Controller
 {
@@ -22,19 +22,17 @@ class KpiController extends Controller
         // Fetch all KPIs from the database
         $periods = Kpi_period::where('status', 1)->get();
 
-
-        // dd($deptId);
-
-        if (Auth::user()->role_id == 1 || Auth::user()->role_id == 11 ) {
-            $kras    = Kra::where('status', 1)->get(['id', 'kra_name','department_id']);
+        if (Auth::user()->role_id == 1 || Auth::user()->role_id == 11) {
+            $kras        = Kra::where('status', 1)->get(['id', 'kra_name', 'department_id']);
             $departments = departments::where('depart_status', 1)->orderBy('id', 'DESC')->get();
         } else {
-            $deptId= Auth::user()->emp_detail->department_id;
+            $deptId = Auth::user()->emp_detail->department_id;
             // $kras    = KraConfigure::where('department_id', $deptId)->get(['id', 'kra_name','department_id']);
             $kras = DB::table('kra_configures as kc')
                 ->join('kras', 'kc.kra_id', '=', 'kras.id')
-                ->select('kras.id','kc.department_id','kras.kra_name')
+                ->select('kras.id', 'kc.department_id', 'kras.kra_name')
                 ->where('kc.department_id', $deptId)
+                ->where('kc.emp_mid', Auth::user()->emp_id)
                 ->get();
             // dd($kras);
 
@@ -49,21 +47,23 @@ class KpiController extends Controller
     {
         // $data = Kpi::with(['kra', 'kra.department', 'createdBy'])->get();
 
-        if ((Auth::user()->role_id == 1) || (Auth::user()->role_id == 11) ) {
-            $data = Kpi::with(['kra','department' ,'kra.department','createdBy','assignments' => function ($query) {
+        if ((Auth::user()->role_id == 1) || (Auth::user()->role_id == 11)) {
+            $data = Kpi::with(['kra', 'department', 'kra.department', 'createdBy', 'assignments' => function ($query) {
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])->get();
-        }
-        else{
-            $data = Kpi::with(['kra','department' ,'kra.department','createdBy','assignments' => function ($query) {
+        } else {
+            $data = Kpi::with(['kra', 'department', 'kra.department', 'createdBy', 'assignments' => function ($query) {
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])
             // ->whereHas('kra.department', function ($query) {
             //     $query->where('id', Auth::user()->emp_detail->department_id);
             // })
-            ->where('department_id', Auth::user()->emp_detail->department_id)
+            // ->join('kras as r', 'kpis.kra_id', '=', 'r.id')
+            // ->leftJoin('kra_configures as kc', 'r.id', '=', 'kc.kra_id')
+            ->where('kpis.department_id', Auth::user()->emp_detail->department_id)
+            // ->where('kc.emp_mid', Auth::user()->emp_id)
             ->get();
 
         }
@@ -99,39 +99,37 @@ class KpiController extends Controller
     public function delete(Request $request)
     {
 
-        $kpi = Kpi::find($request->del_id);
+        $kpi        = Kpi::find($request->del_id);
         $kpi_assign = KpiAssign::where('kpi_id', $request->del_id)->first();
         if ($kpi_assign) {
 
             return response()->json(['messege' => 'This KPI is assigned to employees and cannot be deleted.', 'types' => 'e']);
-        }
-        else{
+        } else {
             $kpi->delete();
             return response()->json(['messege' => 'KRA deleted successfully.', 'types' => 's']);
         }
     }
-
 
     public function kpiConfig()
     {
         $kras    = Kra::where('status', 1)->get(['id', 'kra_name']);
         $emp_mid = Auth::user()->emp_id;
 
-        $emp_info=DB::table('v_emp_info')->where('id', $emp_mid)->first();
+        $emp_info = DB::table('v_emp_info')->where('id', $emp_mid)->first();
 
         // $kraConfigs = KraConfigure::where('department_id', $emp_info->department_id)->get();
         if (Auth::user()->role_id == 1) {
             # code...
             $kraConfigs = KraConfigure::pluck('kra_id')->toArray();
 
-        }else{
+        } else {
 
             $kraConfigs = KraConfigure::where('department_id', $emp_info->department_id)->pluck('kra_id')->toArray();
         }
         // dd($kraConfigs);
 
         // Return the KPIs to the view
-        return view('kpi.kpi.kpiConfig', compact('kras', 'emp_info','kraConfigs'));
+        return view('kpi.kpi.kpiConfig', compact('kras', 'emp_info', 'kraConfigs'));
     }
 
     public function SaveKraConfiguration(Request $request)
@@ -140,7 +138,7 @@ class KpiController extends Controller
         $data = $request->input('selectedData'); // expects array of {kra_id, department_id}
 
         // Optional: Remove existing configs for this department before saving new ones
-        if (!empty($data)) {
+        if (! empty($data)) {
             $departmentId = $data[0]['department_id'];
             KraConfigure::where('department_id', $departmentId)->delete();
         }
@@ -149,7 +147,7 @@ class KpiController extends Controller
             KraConfigure::create([
                 'kra_id'        => $item['kra_id'],
                 'department_id' => $item['department_id'],
-                'emp_mid'    => Auth::user()->emp_id,
+                'emp_mid'       => Auth::user()->emp_id,
                 'created_by'    => Auth::user()->emp_id,
                 'created_at'    => now(),
                 'updated_by'    => Auth::user()->emp_id,
