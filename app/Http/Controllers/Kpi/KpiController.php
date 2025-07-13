@@ -65,6 +65,7 @@ class KpiController extends Controller
             // })
             ->where('department_id', Auth::user()->emp_detail->department_id)
             ->get();
+
         }
 
         return DataTables::of($data)
