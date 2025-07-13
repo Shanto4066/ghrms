@@ -290,9 +290,11 @@ Route::group(['middleware' => ['auth','web']], function () {
 
     //Salary
     Route::get('/salary-process-index', [SalaryProcessDController::class, 'index'])->name('payroll.salary.process.index');
+    Route::post('/SalaryProcess', [SalaryProcessDController::class, 'SalaryProcess'])->name('SalaryProcess');
     Route::get('/salary-edit', [SalaryProcessDController::class, 'edit'])->name('payroll.salary.process.edit');
     Route::get('/npb-upload', [SalaryProcessDController::class, 'npbUpload'])->name('payroll.salary.npbUpload');
     Route::get('/salary-index', [SalaryProcessDController::class, 'index'])->name('payroll.salary.index');
+
 
 
     // weekend Management
