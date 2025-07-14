@@ -45,6 +45,7 @@ class KpiController extends Controller
 
     public function getList()
     {
+
         // $data = Kpi::with(['kra', 'kra.department', 'createdBy'])->get();
 
         if ((Auth::user()->role_id == 1) || (Auth::user()->role_id == 11)) {
