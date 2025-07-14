@@ -31,7 +31,7 @@ class Kpi extends Model
 
     public function department()
     {
-        return $this->belongsTo(departments::class);
+        return $this->belongsTo(departments::class,'department_id','id');
     }
 
     public function assignments()

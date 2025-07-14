@@ -53,7 +53,7 @@ class KpiController extends Controller
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])->get();
-            dd($data);
+            // dd($data);
         } else {
             $data = Kpi::with(['kra', 'department', 'kra.department', 'createdByEmp', 'assignments' => function ($query) {
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
