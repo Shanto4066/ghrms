@@ -27,8 +27,8 @@ class AppraisalController extends Controller
 
         $userId = Auth::user()->emp_id;
         $userRole = Auth::user()->role_id;
-
-        if ($userRole == 1 || $userRole == 6 || $userRole == 7) {
+        //|| $userRole == 7
+        if ($userRole == 1 || $userRole == 6 ) {
             $query = KpiAssign::select(
                 'kpi_assigns.id',
                 'emp_id',
