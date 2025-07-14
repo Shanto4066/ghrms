@@ -53,18 +53,19 @@ class KpiController extends Controller
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])->get();
+            // dd($data);
         } else {
-            $data = Kpi::with(['kra', 'department', 'kra.department', 'createdBy', 'assignments' => function ($query) {
+            $data = Kpi::with(['kra', 'department', 'kra.department', 'createdByEmp', 'assignments' => function ($query) {
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])
             // ->whereHas('kra.department', function ($query) {
             //     $query->where('id', Auth::user()->emp_detail->department_id);
             // })
-            // ->join('kras as r', 'kpis.kra_id', '=', 'r.id')
-            // ->leftJoin('kra_configures as kc', 'r.id', '=', 'kc.kra_id')
+            ->join('kras as r', 'kpis.kra_id', '=', 'r.id')
+            ->leftJoin('kra_configures as kc', 'r.id', '=', 'kc.kra_id')
             ->where('kpis.department_id', Auth::user()->emp_detail->department_id)
-            // ->where('kc.emp_mid', Auth::user()->emp_id)
+            ->where('kc.emp_mid', Auth::user()->emp_id)
             ->get();
 
         }

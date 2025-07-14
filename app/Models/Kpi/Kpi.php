@@ -45,6 +45,11 @@ class Kpi extends Model
         return $this->belongsTo(User::class, 'created_by','id');
     }
 
+    public function createdByEmp()
+    {
+        return $this->belongsTo(User::class, 'created_by','emp_id');
+    }
+
     //Updated by
     public function updatedBy()
     {
