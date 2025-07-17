@@ -548,7 +548,7 @@
                         width: '5%',
                     },
                     {
-                        width: '20%',
+                        width: '10%',
                         data: 'email',
                         render: function(data, type, row) {
                             var html = '';
@@ -558,7 +558,7 @@
 
                     },
                     {
-                        width: '20%',
+                        width: '25%',
 
                         data: 'display_name',
                         // name: 'display_name',
@@ -570,7 +570,7 @@
                         }
                     },
                     {
-                        width: '20%',
+                        width: '25%',
                         data: 'full_name',
                         render: function(data, type, row) {
                             var html = '';
