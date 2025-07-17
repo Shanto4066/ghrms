@@ -50,7 +50,7 @@
                     <div class="modal-header">
                         <i data-feather="plus-square" class="w-5 h-5 me-2"></i>
                         <h2 class="fw-medium fs-base me-auto"><span class="l_type">New Email</span></h2>
-                        <span id="employee_email_assign_status"></span>
+                        <span id="employee_email_assign_status" style="font-size: 20px;"></span>
                     </div>
                     <!-- END: Modal Header -->
                     <!-- BEGIN: Modal Body -->
