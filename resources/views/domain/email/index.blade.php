@@ -147,7 +147,7 @@
                                                             <option value="Active" selected>Active</option>
 
                                                             <option value="Suspend">Suspend</option>
-                                                            {{-- <option value="Deactive">Deactive</option> --}}
+                                                            <option value="Deleted">Deleted</option>
                                                         </select>
                                                         <label for="Status">Status</label>
                                                     </div>
@@ -429,6 +429,14 @@
 
                                 // return html;
                             }
+                            else if (data == 'Deleted') {
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium">';
+                                html += 'Deleted </span>';
+
+                                // return html;
+                            }
                             html += '<div class="mt-2"></div>';
                             if (row.assigned == 1) {
                                 html +=
@@ -479,7 +487,7 @@
                             var html = '';
                             html += '<div class="row align-items-center">';
 
-                            if ((row.status == 'Active') || (row.status == 'Suspend')) {
+                            if ((row.status == 'Active') || (row.status == 'Suspend')|| (row.status == 'Deleted')) {
                                 html +=
                                     '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
                                     idd + ',' + domain + ',' + email + ',' + status +
