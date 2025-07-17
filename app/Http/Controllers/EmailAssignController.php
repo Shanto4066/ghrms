@@ -34,7 +34,7 @@ class EmailAssignController extends Controller
 
     public function store(Request $request)
     {
-        // dd($request->all());
+        // dd($request->assign_id);
 
         $validator = validator($request->all(),
             ['email' => 'required'],
@@ -48,14 +48,14 @@ class EmailAssignController extends Controller
 
         if ($request->assign_id > 0) {
 
-            $assEmail = EmailAssign::where('id', $request->assign_id)->get();
-            foreach ($assEmail as $assEm) {
-                $assEm->delete();
-            }
+            $assEmail = EmailAssign::where('id', $request->assign_id)->first();
+            // foreach ($assEmail as $assEm) {
+            //     $assEm->delete();
+            // }
 
-            foreach ($request->employee_id as $eid) {
-                $assEmail                    = new EmailAssign;
-                $assEmail->emp_mid           = $eid;
+            // foreach ($request->employee_id as $eid) {
+            //     $assEmail                    = new EmailAssign;
+                $assEmail->emp_mid           = $request->employee_id;
                 $assEmail->email             = $request->email;
                 $assEmail->display_name      = $request->display_name;
                 $assEmail->assign_date       = $request->assign_date;
@@ -67,15 +67,15 @@ class EmailAssignController extends Controller
                 $assEmail->subscribe_all = $request->subscribe_all == 1 ? '1': '0';
 
                 $assEmail->save();
-            }
+            // }
 
             return response()->json(['messege' => 'Eamil assign to employee(s) successfully.', 'types' => 's']);
         } else {
 
-            foreach ($request->employee_id as $eid) {
+            // foreach ($request->employee_id as $eid) {
 
                 $assEmail                    = new EmailAssign;
-                $assEmail->emp_mid           = $eid;
+                $assEmail->emp_mid           = $request->employee_id;
                 $assEmail->email             = $request->email;
                 $assEmail->display_name      = $request->display_name;
                 $assEmail->assign_date       = $request->assign_date;
@@ -85,7 +85,7 @@ class EmailAssignController extends Controller
                 $assEmail->web = $request->web == 1 ? '1': '0';
                 $assEmail->subscribe_all = $request->subscribe_all == 1 ? '1': '0';
                 $assEmail->save();
-            }
+            // }
 
             return response()->json(['messege' => 'Eamil assign to employee(s) successfully.', 'types' => 's']);
         }

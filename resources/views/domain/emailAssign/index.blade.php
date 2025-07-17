@@ -82,9 +82,9 @@
                                             <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <select class="form-control employee_id select2" multiple="multiple"
-                                                            name="employee_id[]" form="myform" id="employee_id">
-                                                            {{-- <option value="">Select One</option> --}}
+                                                        <select class="form-control employee_id select2"
+                                                            name="employee_id" form="myform" id="employee_id">
+                                                            <option value="">Select One</option>
                                                             @foreach ($emps as $emp)
                                                                 <option value="{{ $emp->id }}">{{ $emp->full_name }}
                                                                     [{{ $emp->emp_code }} | {{ $emp->designation->desig_name ?? '' }} | {{ $emp->department->depart_name ?? '' }}]</option>
@@ -101,7 +101,7 @@
                                                     <div class="form-label-group in-border">
                                                         <select class="form-control email select2" name="email"
                                                             form="myform" id="email">
-                                                            <option value="">Select One</option>
+                                                            <option value="" selected>Select One</option>
                                                             @foreach ($emails as $email)
                                                                 <option value="{{ $email->id }}">
                                                                     {{ $email->email }}</option>
@@ -459,7 +459,7 @@
 
                         $('.select2').val(null).trigger('change');
                         $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-                            // $.switcher();
+
                         });
 
 
@@ -521,7 +521,7 @@
                                 $.switcher();
 
                             });
-                            window.location.href = "/email-assign-list/";
+                            // window.location.href = "/email-assign-list/";
                         }
                     }
                 });
