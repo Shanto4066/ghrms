@@ -12,8 +12,8 @@ class EmailAssignController extends Controller
 {
     public function index()
     {
-        $emails      = Email::where('status', 'Active')->get();
-        $emps        = Emp::where('status', 'Active')->get();
+        $emails      = Email::where('status', 'Active')->orWhere('status', 'Suspend')->get();
+        $emps        = Emp::where('status', 'Active')->orWhere('status', 'Inactive')->get();
         $assignedEmp = Emp::where('status', 'Active')->where('department_id', '11')->get();
 
         return view('domain.emailAssign.index', compact('emails', 'emps', 'assignedEmp'));
