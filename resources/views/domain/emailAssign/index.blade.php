@@ -697,7 +697,7 @@
                                     idd + ',' + status + ');">';
                                 html += '<i class="fa fa-arrows-rotate"></i> </button>';
                             }
-                            if (row.status == 'Open') {
+                            else if (row.status == 'Open') {
 
                                 html +=
                                     '<button type="button" class="btn btn-sm w3-blue hvr-grow m-1 w3-text-white" style="width: 30px" onclick="statusChange(' +
