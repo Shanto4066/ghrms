@@ -50,6 +50,7 @@
                     <div class="modal-header">
                         <i data-feather="plus-square" class="w-5 h-5 me-2"></i>
                         <h2 class="fw-medium fs-base me-auto"><span class="l_type">New Email</span></h2>
+                        <span id="employee_email_assign_status"></span>
                     </div>
                     <!-- END: Modal Header -->
                     <!-- BEGIN: Modal Body -->
@@ -732,6 +733,20 @@
         function edit(idd, domain, email, status, created_at, assign_date, email_assigned_by, employee_id, display_name,
             work_status, web, mobile, subscribe_all) {
 
+            // console.log(status);
+
+            if (status == 'Assigned') {
+                status = 'Assigned';
+                $('#employee_email_assign_status').html('<span class="badge bg-success">'+status+'</span>');
+
+            } else if (status == 'Revoked') {
+                status = 'Revoked';
+                $('#employee_email_assign_status').html('<span class="badge w3-red">'+status+'</span>');
+
+            } else if (status == 'Open') {
+                status = 'Open';
+                $('#employee_email_assign_status').html('<span class="badge w3-blue">'+status+'</span>');
+            }
 
             $('#email_assign_modal').modal('show');
 
