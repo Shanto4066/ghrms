@@ -693,7 +693,7 @@
                             if (row.status == 'Assigned') {
 
                                 html +=
-                                    '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1 w3-text-white" style="width: 30px" onclick="statusChange(' +
+                                    '<button type="button" class="btn btn-sm w3-deep-orange hvr-grow m-1 w3-text-white" style="width: 30px" onclick="statusChange(' +
                                     idd + ',' + status + ');">';
                                 html += '<i class="fa fa-arrows-rotate"></i> </button>';
                             }
