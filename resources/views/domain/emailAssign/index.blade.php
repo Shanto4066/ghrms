@@ -372,6 +372,14 @@
         //Call New Form
         function new_button() {
             $('#email_assign_modal').modal('show');
+
+            $('#email_assigned_by option:first').prop('selected', true).trigger("change"); // reset dropdown value
+            $('#employee_id').val(null).trigger('change');
+
+            $('#email option:first').prop('selected', true).trigger("change"); // reset dropdown value
+            $('#email').val(null).trigger('change');
+            $('#display_name').val('');
+            $('#assign_date').val();
         }
 
         function modalClose() {
