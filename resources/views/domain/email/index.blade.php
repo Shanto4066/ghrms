@@ -190,8 +190,8 @@
                 <tr class="intro-y-">
                     <th>SL#</th>
                     <th>Email</th>
-                    <th>Creation Date</th>
-                    <th>Email Creator</th>
+                    <th>Email Creator & Creation Date</th>
+                    {{-- <th>Email Creator</th> --}}
                     <th>Created By</th>
                     <th>Status</th>
                     {{-- <th>Assigned</th> --}}
@@ -376,24 +376,18 @@
                         render: function(data, type, row) {
                             var html = '';
 
-                            html += '<span class="">' + moment(row.email_create_date)
+                            html += row.name_email_created_by;
+                            html += '<br> <br>';
+                            html += '<span class="w3-text-blue">' + moment(row.email_create_date)
                                 .format("DD-MMM-YYYY") + '</span>';
 
+                            // return html;
                             return html;
                         }
 
                     },
 
-                    {
-                        data: 'name_email_created_by',
-                        render: function(data, type, row) {
-                            var html = '';
-                            html += row.name_email_created_by;
 
-                            return html;
-                        }
-
-                    },
                     {
                         data: 'createdBy',
                         data: 'createdBy',
@@ -412,41 +406,40 @@
 
                     {
                         data: 'status',
-                        render: function(data,type, row) {
+                        render: function(data, type, row) {
+                            var st = '';
+                            if (row.assigned == 1) {
+                                st += 'Assigned';
+                            } else {
+                                st += 'Open';
+                            }
+
                             if (data == 'Suspend') {
                                 var html = '';
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill fs-xs w3-deep-orange text-white cursor-pointer fw-medium">';
-                                html += ' Suspend </span>';
-
-                                // return html;
+                                html += ' Suspend - ';
+                                html += st;
+                                html += '</span>';
 
                             } else if (data == 'Active') {
                                 var html = '';
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
-                                html += 'Active </span>';
+                                html += 'Active - ';
 
-                                // return html;
-                            }
-                            else if (data == 'Deleted') {
+                                html += st;
+                                html += '</span>';
+                            } else if (data == 'Deleted') {
                                 var html = '';
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill fs-xs bg-danger text-white cursor-pointer fw-medium">';
-                                html += 'Deleted </span>';
+                                html += 'Deleted - ';
+                                html += st;
+                                html += '</span>';
+                            }
+                            // html += '<div class="mt-2"></div>';
 
-                                // return html;
-                            }
-                            html += '<div class="mt-2"></div>';
-                            if (row.assigned == 1) {
-                                html +=
-                                    '<span class="py-1 px-2 rounded-pill bg-light w3-text-blue">';
-                                html += 'Assigned </span>';
-                            } else {
-                                html +=
-                                    '<span class="py-1 px-2 rounded-pill bg-light text-danger">';
-                                html += 'Open </span>';
-                            }
 
 
 
@@ -487,7 +480,8 @@
                             var html = '';
                             html += '<div class="row align-items-center">';
 
-                            if ((row.status == 'Active') || (row.status == 'Suspend')|| (row.status == 'Deleted')) {
+                            if ((row.status == 'Active') || (row.status == 'Suspend') || (row
+                                    .status == 'Deleted')) {
                                 html +=
                                     '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
                                     idd + ',' + domain + ',' + email + ',' + status +
@@ -499,8 +493,8 @@
                             }
 
                             html +=
-                                    '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1 w3-text-white" style="width: 30px" onclick="cancel(' +
-                                    idd + ',' + status + ');">';
+                                '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1 w3-text-white" style="width: 30px" onclick="cancel(' +
+                                idd + ',' + status + ');">';
                             html += '<i class="fa fa-trash"></i> </button>';
 
                             html += '</div>';
@@ -535,7 +529,7 @@
 
         }
 
-        function cancel(del_id,status) {
+        function cancel(del_id, status) {
             var numItems = $('#domain_modal .ui-switcher').length;
             if (numItems > 1) {
                 $('#domain_modal .ui-switcher').last().remove();
