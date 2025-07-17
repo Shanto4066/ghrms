@@ -34,7 +34,7 @@ class EmailAssignController extends Controller
 
     public function store(Request $request)
     {
-
+        // dd($request->all());
 
         $validator = validator($request->all(),
             ['email' => 'required'],
@@ -95,10 +95,15 @@ class EmailAssignController extends Controller
     {
         $assEmail = EmailAssign::where('id',  $request->assign_email_id)->first();
 
-        if($assEmail->status == 'Active'){
-            $assEmail->status = 'Deactive';
-        }else{
-            $assEmail->status = 'Active';
+        if($request->status == 'Assigned'){
+            $assEmail->status = 'Assigned';
+        }
+        else if($request->status == 'Revoked'){
+            $assEmail->status = 'Revoked';
+        }
+
+        else{
+            $assEmail->status = 'Open';
         }
         $assEmail->save();
 

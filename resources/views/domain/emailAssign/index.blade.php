@@ -267,8 +267,9 @@
                                                         <select class="form-control estatus select2" name="status"
                                                             form="myformChange" id="estatus">
                                                             <option value="">Select One</option>
-                                                            <option value="Active" selected>Active</option>
-                                                            <option value="Deactive">Deactive</option>
+                                                            <option value="Assigned" selected>Assigned</option>
+                                                            <option value="Revoked">Revoked</option>
+                                                            <option value="Open">Open</option>
                                                         </select>
                                                         <label for="Status">Status</label>
                                                     </div>
@@ -614,19 +615,32 @@
                     {
                         data: 'status',
                         render: function(data, row) {
-                            if (data == 'Deactive') {
+
+                            // console.log(data);
+
+
+                            if (data == 'Revoked') {
                                 var html = '';
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill fs-xs w3-deep-orange text-white cursor-pointer fw-medium">';
-                                html += ' Deactive </span>';
+                                html += ' Revoked </span>';
 
                                 return html;
 
-                            } else if (data == 'Active') {
+                            }
+                            else if (data == 'Assigned') {
                                 var html = '';
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
-                                html += 'Active </span>';
+                                html += 'Assigned </span>';
+
+                                return html;
+                            }
+                            else if (data == 'Open') {
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-blue text-white cursor-pointer fw-medium">';
+                                html += 'Open </span>';
 
                                 return html;
                             }
@@ -676,13 +690,22 @@
                                 ',' + employee_id + ',' + display_name + ',' + work_status + ',' +
                                 web + ',' + mobile + ',' + subscribe_all + ');">';
                             html += '<i class="fa fa-edit"></i> </button>';
-                            if (row.status == 'Active') {
+                            if (row.status == 'Assigned') {
 
                                 html +=
                                     '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1 w3-text-white" style="width: 30px" onclick="statusChange(' +
                                     idd + ',' + status + ');">';
                                 html += '<i class="fa fa-arrows-rotate"></i> </button>';
-                            } else {
+                            }
+                            if (row.status == 'Open') {
+
+                                html +=
+                                    '<button type="button" class="btn btn-sm w3-blue hvr-grow m-1 w3-text-white" style="width: 30px" onclick="statusChange(' +
+                                    idd + ',' + status + ');">';
+                                html += '<i class="fa fa-arrows-rotate"></i> </button>';
+                            }
+
+                            else {
                                 html +=
                                     '<button type="button" class="btn btn-sm btn-success hvr-grow m-1 w3-text-white" style="width: 30px" onclick="statusChange(' +
                                     idd + ',' + status + ');">';
