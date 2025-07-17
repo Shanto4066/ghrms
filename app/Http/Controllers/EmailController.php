@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Domain\Domain;
-use App\Models\Domain\Email;
 use App\Models\emp\Emp;
+use App\Models\Domain\Email;
 use Illuminate\Http\Request;
+use App\Models\Domain\Domain;
+use App\Models\Domain\EmailAssign;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -32,7 +33,13 @@ class EmailController extends Controller
             return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
         }
         if ($request->email_id > 0) {
-
+            // dd($request->all());
+            if($request->status == 'Suspend' || $request->status == 'Deleted') {
+                $assignedEmail = EmailAssign::where('email', $request->email_id)->first();
+                if($assignedEmail->status == 'Assigned') {
+                    return response()->json(['messege' => 'This email is assigned to an employee. Please revoke it first.', 'types' => 'e']);
+                }
+            }
             $d = Domain::where('id',$request->doamin)->first();
             $email = Email::find($request->email_id);
             $email->email = $request->email.'@'.$d->domain_name;
@@ -41,7 +48,7 @@ class EmailController extends Controller
             $email->email_create_date = $request->email_create_date;
             $email->email_created_by = $request->email_created_by;
             $email->save();
-            return response()->json(['messege' => 'Leave application updated successfully.', 'types' => 's']);
+            return response()->json(['messege' => 'Email updated successfully.', 'types' => 's']);
         } else {
             $d = Domain::where('id',$request->doamin)->first();
             $email = new Email;
