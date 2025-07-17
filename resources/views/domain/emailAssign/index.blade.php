@@ -86,7 +86,7 @@
                                                             {{-- <option value="">Select One</option> --}}
                                                             @foreach ($emps as $emp)
                                                                 <option value="{{ $emp->id }}">{{ $emp->full_name }}
-                                                                    [{{ $emp->emp_code }}]
+                                                                    [{{ $emp->emp_code }} | {{ $emp->designation->desig_name ?? '' }} | {{ $emp->department->depart_name ?? '' }}]</option>
                                                                 </option>
                                                             @endforeach
                                                         </select>
