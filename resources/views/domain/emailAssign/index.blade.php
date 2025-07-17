@@ -544,9 +544,11 @@
                 columns: [
                     {
                         data: 'DT_RowIndex',
-                        name: 'DT_RowIndex'
+                        name: 'DT_RowIndex',
+                        width: '5%',
                     },
                     {
+                        width: '20%',
                         data: 'email',
                         render: function(data, type, row) {
                             var html = '';
@@ -556,6 +558,8 @@
 
                     },
                     {
+                        width: '20%',
+
                         data: 'display_name',
                         // name: 'display_name',
                         render: function(data, type, row) {
@@ -566,7 +570,7 @@
                         }
                     },
                     {
-                        width: '15%',
+                        width: '20%',
                         data: 'full_name',
                         render: function(data, type, row) {
                             var html = '';
@@ -581,6 +585,7 @@
                         }
                     },
                     {
+                        width: '10%',
                         data: 'web',
                         render: function(data, type, row) {
                             var html = '';
@@ -608,6 +613,7 @@
                         }
                     },
                     {
+                        width: '10%',
                         data: 'assign_date',
                         render: function(data, type, row) {
                             var html = '';
@@ -620,6 +626,7 @@
                         }
                     },
                     {
+                        width: '5%',
                         data: 'status',
                         render: function(data, row) {
 
@@ -669,6 +676,7 @@
 
 
                     {
+                        width: '10%',
                         render: function(data, type, row) {
 
                             var idd = "'" + row.id + "'";
