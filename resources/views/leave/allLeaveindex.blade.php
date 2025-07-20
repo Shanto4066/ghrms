@@ -1240,7 +1240,7 @@
 
                     {
                         data: 'status',
-                        render: function(data, row) {
+                        render: function(data,type, row) {
                             if (data == 1) {
                                 var html = '';
                                 html +=
