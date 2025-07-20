@@ -1,13 +1,12 @@
 <?php
 namespace App\Http\Controllers\salary_process;
 
-use App\Models\emp\Emp;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
-use App\Models\salary_process\VLatestSalary;
 use App\Models\salary_process\SalaryProcessD;
 use App\Models\salary_process\SalaryProcessM;
+use App\Models\salary_process\VLatestSalary;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class SalaryProcessDController extends Controller
 {
@@ -136,18 +135,39 @@ class SalaryProcessDController extends Controller
 
     public function getEmployeesByCompany($c_type, $companyId, $processDate)
     {
-        $employees = Emp::where('company_type', $c_type)
-            ->where('company_id', $companyId)
-            ->get(['id', 'f_name', 'emp_code']);
+        $employees = DB::table('v_latest_salary as vls')
+            ->where('vls.company_type', $c_type)
+            ->where('vls.company_id', $companyId)
+            ->leftjoin('emps as em', 'vls.emp_mid', '=', 'em.id')
+            ->groupBy('vls.emp_mid')
+            ->get(['em.id', 'em.f_name', 'em.emp_code']);
 
         return response()->json($employees);
     }
 
     public function getEmployeesDetails($employeeId)
     {
-        $employee = DB::table('v_emp_info')->where('id', $employeeId)
-            ->select('id', 'full_name', 'emp_code', 'company', 'emp_type','depart_name', 'desig_name',  'emp_type as status','confirmation_date as cod','doj')
+        $employee = DB::table('v_emp_info as vei')
+            ->where('vei.id', $employeeId)
+            ->select('vei.id', 'vei.full_name', 'vei.emp_code', 'vei.company', 'vei.emp_type', 'vei.depart_name', 'vei.desig_name', 'vei.emp_type as status', 'vei.confirmation_date as cod', 'vei.doj')
             ->first();
+        if ($employee) {
+            return response()->json($employee);
+        } else {
+            return response()->json(['error' => 'Employee not found'], 404);
+        }
+    }
+
+    public function getEmployeesSalaryDetails($employeeId, $processDate)
+    {
+        $employee = DB::table('salary_process_d as vls')
+            ->leftjoin('salary_process_m as spm', 'vls.salary_process_m_id', '=', 'spm.id')
+            ->leftjoin('payroll_items as pi', 'vls.payroll_item_id', '=', 'pi.id')
+            ->where('spm.process_date', $processDate)
+            ->where('vls.emp_mid', $employeeId)
+            ->select('vls.*','pi.item_name')
+            ->get();
+
         if ($employee) {
             return response()->json($employee);
         } else {
