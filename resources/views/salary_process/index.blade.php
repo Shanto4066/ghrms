@@ -485,12 +485,13 @@
 
             // Get bonus_type if it's a bonus process
             var bonus_type = $('#bonus_type').val();
-
+            var process_type = $('input[name="process_type"]:checked').val();
             // Send AJAX POST request
             $.ajax({
                 url: "{{ route('SalaryProcess') }}",
                 type: "POST",
                 data: {
+                    process_type: process_type,
                     process_date: process_date,
                     company_type: company_type,
                     companies: companies,

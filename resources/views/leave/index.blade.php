@@ -1162,7 +1162,9 @@
 
                     {
                         data: 'status',
-                        render: function(data, row) {
+                        render: function(data,type, row) {
+                            // console.log(data);
+
                             if (data == 1) {
                                 var html = '';
                                 html +=

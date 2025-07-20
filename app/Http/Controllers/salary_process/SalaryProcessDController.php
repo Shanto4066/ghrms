@@ -35,7 +35,7 @@ class SalaryProcessDController extends Controller
 
     public function SalaryProcess(Request $request)
     {
-
+        // dd($request->all());
         $request->validate([
             'process_type' => 'required|in:Salary,Bonus',
             'bonus_type'   => 'required_if:process_type,Bonus',
@@ -124,13 +124,21 @@ class SalaryProcessDController extends Controller
             ->select('tbu.id', 'tbu.brand_name as text', 'tbu.brand_code as cod')
             ->join('payroll_masters as pm', 'tbu.id', 'pm.company_id')
             ->where('pm.company_type', 'BO')->get();
-        return view('salary_process.edit1', compact('BU', 'SBU', 'BRAND'));
 
-        // return view('salary_process.edit');
+        return view('salary_process.edit', compact('BU', 'SBU', 'BRAND'));
     }
 
     public function npbUpload(Request $request)
     {
         return view('salary_process.index');
+    }
+
+    public function getEmployeesByCompany($c_type, $companyId, $processDate)
+    {
+        $employees = VLatestSalary::where('company_type', $c_type)
+            ->where('company_id', $companyId)
+            ->where('process_date', $processDate)
+            ->get(['emp_mid', 'emp_name', 'type', 'payroll_item_id', 'payment_type', 'bank_name', 'account_no', 'amount']);
+        return response()->json($employees);
     }
 }
