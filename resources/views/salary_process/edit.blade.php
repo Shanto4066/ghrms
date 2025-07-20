@@ -246,7 +246,7 @@
                     </div>
 
                     <div class="form-label-group in-border mt-3">
-                        <select form="form_general" class="custom-select w-100 form-control select2"
+                        <select form="form_general" onchange="getAllEmployeeData(this.value)" class="custom-select w-100 form-control select2"
                             id="employee_id" name="employee_id">
                             <option selected value="">=Select Employee=</option>
                         </select>
@@ -505,19 +505,17 @@
             var c_type = $('#company_type').val();
             var processDate = moment($('#process_date').val(), 'DD-MMM-YYYY').format('YYYY-MM-DD');
 
-
             if (companyId) {
                 $.ajax({
-                    url: '/get-employees/' + c_type + '/' + companyId + '/' + processDate,
+                    url: '/get-employees/'+ c_type + '/' + companyId + '/' + processDate,
                     type: 'GET',
                     success: function(data) {
                         $('#employee_id').empty();
-                        $('#employee_id').select2({
-                            placeholder: "=Select Employee=",
-                            data: data,
-                            allowClear: true
+                        $('#employee_id').append(new Option('=Select Employee=', '', true, true));
+                        $.each(data, function(index, employee) {
+                            $('#employee_id').append(new Option(employee.f_name + ' (' + employee.emp_code + ')', employee.id));
                         });
-                        $('#employee_id').val('').trigger('change');
+
                     },
                     error: function(xhr, status, error) {
                         console.error('Error fetching employees:', error);
@@ -531,8 +529,30 @@
                     }
                 });
             } else {
-                // Handle case when no company is selected
                 console.warn('No company selected');
+            }
+        }
+
+        function getAllEmployeeData(employeeId) {
+            if (employeeId) {
+                $.ajax({
+                    url: '/get-employee-details/' + employeeId,
+                    type: 'GET',
+                    success: function(data) {
+                        $('.employee_name').text(data.full_name + ' (' + data.emp_code + ')');
+                        $('.designation').text(data.desig_name);
+                        $('.department').text(data.depart_name);
+                        $('.employee_type').text(data.status);
+                        $('.company').text(data.company);
+                        $('.doj').text(data.doj);
+                        $('.cod').text(data.cod);
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error fetching employee details:', error);
+                    }
+                });
+            } else {
+                console.warn('No employee selected');
             }
         }
     </script>

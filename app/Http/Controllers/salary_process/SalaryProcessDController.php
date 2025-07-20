@@ -1,12 +1,13 @@
 <?php
 namespace App\Http\Controllers\salary_process;
 
-use App\Http\Controllers\Controller;
-use App\Models\salary_process\SalaryProcessD;
-use App\Models\salary_process\SalaryProcessM;
-use App\Models\salary_process\VLatestSalary;
+use App\Models\emp\Emp;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use App\Models\salary_process\VLatestSalary;
+use App\Models\salary_process\SalaryProcessD;
+use App\Models\salary_process\SalaryProcessM;
 
 class SalaryProcessDController extends Controller
 {
@@ -47,7 +48,7 @@ class SalaryProcessDController extends Controller
         $companies    = $request->companies;
         $process_type = $request->process_type;
         $bonus_type   = $request->bonus_type;
-
+        // dd($companies);
         // 1. Get already processed company IDs
         $processedCompanyIds = SalaryProcessM::where('process_date', $process_date)
             ->where('company_type', $company_type)
@@ -135,11 +136,22 @@ class SalaryProcessDController extends Controller
 
     public function getEmployeesByCompany($c_type, $companyId, $processDate)
     {
-        $employees = VLatestSalary::where('company_type', $c_type)
+        $employees = Emp::where('company_type', $c_type)
             ->where('company_id', $companyId)
-            ->where('process_date', $processDate)
-            ->get(['emp_mid', 'emp_name', 'type', 'payroll_item_id', 'payment_type', 'bank_name', 'account_no', 'amount']);
-        dd($employees);
+            ->get(['id', 'f_name', 'emp_code']);
+
         return response()->json($employees);
+    }
+
+    public function getEmployeesDetails($employeeId)
+    {
+        $employee = DB::table('v_emp_info')->where('id', $employeeId)
+            ->select('id', 'full_name', 'emp_code', 'company', 'emp_type','depart_name', 'desig_name',  'emp_type as status','confirmation_date as cod','doj')
+            ->first();
+        if ($employee) {
+            return response()->json($employee);
+        } else {
+            return response()->json(['error' => 'Employee not found'], 404);
+        }
     }
 }

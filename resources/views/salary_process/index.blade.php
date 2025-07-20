@@ -317,7 +317,8 @@
         function prefixCompanyIds(data, prefix) {
             return data.map(function(item) {
                 return {
-                    id: prefix + '-' + item.id,
+                    // id: prefix + '-' + item.id,
+                    id: item.id,
                     text: item.text
                 };
             });
