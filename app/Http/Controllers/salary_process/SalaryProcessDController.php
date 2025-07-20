@@ -139,6 +139,7 @@ class SalaryProcessDController extends Controller
             ->where('company_id', $companyId)
             ->where('process_date', $processDate)
             ->get(['emp_mid', 'emp_name', 'type', 'payroll_item_id', 'payment_type', 'bank_name', 'account_no', 'amount']);
+        dd($employees);
         return response()->json($employees);
     }
 }
