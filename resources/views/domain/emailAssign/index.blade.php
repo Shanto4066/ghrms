@@ -82,12 +82,14 @@
                                             <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <select class="form-control employee_id select2"
-                                                            name="employee_id" form="myform" id="employee_id">
+                                                        <select class="form-control employee_id select2" name="employee_id"
+                                                            form="myform" id="employee_id">
                                                             <option value="">Select One</option>
                                                             @foreach ($emps as $emp)
                                                                 <option value="{{ $emp->id }}">{{ $emp->full_name }}
-                                                                    [{{ $emp->emp_code }} | {{ $emp->designation->desig_name ?? '' }} | {{ $emp->department->depart_name ?? '' }}]</option>
+                                                                    [{{ $emp->emp_code }} |
+                                                                    {{ $emp->designation->desig_name ?? '' }} |
+                                                                    {{ $emp->department->depart_name ?? '' }}]</option>
                                                                 </option>
                                                             @endforeach
                                                         </select>
@@ -543,14 +545,14 @@
                 responsive: false,
                 processing: false,
                 serverSide: false,
+                stateSave: true,
 
                 ajax: "{{ route('emailAssign.get-email-assign') }}",
                 columnDefs: [{
                     "defaultContent": "-",
                     "targets": "_all",
                 }],
-                columns: [
-                    {
+                columns: [{
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex',
                         width: '5%',
@@ -572,7 +574,8 @@
                         // name: 'display_name',
                         render: function(data, type, row) {
                             var html = '';
-                            html += '<span class="" style="white-space: normal;">' + row.display_name + '</span>';
+                            html += '<span class="" style="white-space: normal;">' + row
+                                .display_name + '</span>';
 
                             return html;
                         }
@@ -590,7 +593,8 @@
                             html += '<br>';
                             html += '<small class="w3-text-blue">' + row.company_name + '</small>';
                             html += '<br>';
-                            html += '<small class="w3-text-black">' + row.office_location + '</small>';
+                            html += '<small class="w3-text-black">' + row.office_location +
+                                '</small>';
                             return html;
                         }
                     },
@@ -651,16 +655,14 @@
 
                                 return html;
 
-                            }
-                            else if (data == 'Assigned') {
+                            } else if (data == 'Assigned') {
                                 var html = '';
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
                                 html += 'Assigned </span>';
 
                                 return html;
-                            }
-                            else if (data == 'Open') {
+                            } else if (data == 'Open') {
                                 var html = '';
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill fs-xs w3-blue text-white cursor-pointer fw-medium">';
@@ -721,16 +723,13 @@
                                     '<button type="button" class="btn btn-sm w3-deep-orange hvr-grow m-1 w3-text-white" style="width: 30px" onclick="statusChange(' +
                                     idd + ',' + status + ');">';
                                 html += '<i class="fa fa-arrows-rotate"></i> </button>';
-                            }
-                            else if (row.status == 'Open') {
+                            } else if (row.status == 'Open') {
 
                                 html +=
                                     '<button type="button" class="btn btn-sm w3-blue hvr-grow m-1 w3-text-white" style="width: 30px" onclick="statusChange(' +
                                     idd + ',' + status + ');">';
                                 html += '<i class="fa fa-arrows-rotate"></i> </button>';
-                            }
-
-                            else {
+                            } else {
                                 html +=
                                     '<button type="button" class="btn btn-sm btn-success hvr-grow m-1 w3-text-white" style="width: 30px" onclick="statusChange(' +
                                     idd + ',' + status + ');">';
@@ -738,9 +737,9 @@
                             }
 
                             html +=
-                                    '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1 w3-text-white" style="width: 30px" onclick="DeleteAssignEmail(' +
-                                    idd + ',' + status + ');">';
-                                html += '<i class="fa fa-trash"></i> </button>';
+                                '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1 w3-text-white" style="width: 30px" onclick="DeleteAssignEmail(' +
+                                idd + ',' + status + ');">';
+                            html += '<i class="fa fa-trash"></i> </button>';
 
                             html += '</div>';
                             return html;
@@ -761,15 +760,15 @@
 
             if (status == 'Assigned') {
                 status = 'Assigned';
-                $('#employee_email_assign_status').html('<span class="badge bg-success">'+status+'</span>');
+                $('#employee_email_assign_status').html('<span class="badge bg-success">' + status + '</span>');
 
             } else if (status == 'Revoked') {
                 status = 'Revoked';
-                $('#employee_email_assign_status').html('<span class="badge w3-red">'+status+'</span>');
+                $('#employee_email_assign_status').html('<span class="badge w3-red">' + status + '</span>');
 
             } else if (status == 'Open') {
                 status = 'Open';
-                $('#employee_email_assign_status').html('<span class="badge w3-blue">'+status+'</span>');
+                $('#employee_email_assign_status').html('<span class="badge w3-blue">' + status + '</span>');
             }
 
             $('#email_assign_modal').modal('show');
@@ -820,6 +819,7 @@
             $('#assign_email_id').val(idd);
             $('#estatus').val(status).change();
         }
+
         function DeleteAssignEmail(idd, status) {
             // console.log(idd, status);
 
