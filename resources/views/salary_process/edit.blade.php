@@ -303,8 +303,94 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
 
-                <div class="col-md-12 mt-2">
+        <div class="col-md-3">
+            <div class="row">
+                <div class="col-md-12 salary-section d-none">
+
+                    <div class="box p-5">
+                        <h4 class="py-2 px-2 w3-deep-purple"><b>Salary</b></h4>
+                        <table class="table table-hover table-sm mt-2" id="salary-table">
+                            <tbody id="salary-table">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-md-12 mt-2 allowance-section d-none">
+
+                    <div class="box p-5">
+                        <h4 class="py-2 px-2 w3-blue"><b>Allowance</b></h4>
+                        <table class="table table-hover table-sm mt-2" id="allowance-salary-table">
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-md-12 mt-2 deduction-section d-none">
+
+                    <div class="box p-5">
+                        <h4 class="py-2 px-2 w3-red"><b>Deduction</b></h4>
+                        <table class="table table-hover table-sm mt-2" id="deduction-salary-table">
+                            <tbody id="deduction-salary-table">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-md-12 mt-2 deduction-section d-none">
+
+                    <div class="box p-5">
+                        <h4 class="py-2 px-2 w3-yellow"><b>Penalty</b></h4>
+                        <table class="table table-hover table-sm mt-2">
+                            <tbody id="penalty-table">
+                                <tr>
+                                    <td>Charge</td>
+                                    <td class="penalty">
+                                        <input type="text" class="form-control form-control-sm" name="charge"
+                                            value="0.00" id="charge">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Reason</td>
+                                    <td class="reason">
+                                        <textarea type="text" class="form-control form-control-sm" name="reason" id="reason" cols="3"
+                                            rows="4"></textarea>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="row">
+                <div class="col-md-12 payment-section details d-none">
+
+                    <div class="box p-5">
+                        <h4 class="py-2 px-2 w3-teal"><b>Payment Details</b></h4>
+                        <table class="table table-hover table-sm mt-2 payment-details-process">
+                            <thead>
+                                <tr>
+                                    <th>Payment Mode</th>
+                                    <th>Account No.</th>
+                                    <th>Bank Name</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-md-12 mt-2 payment-section d-none">
                     <div class="box p-5">
                         <div class="col-md 12">
                             <div class="my-5"><i
@@ -337,69 +423,19 @@
                         </table>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <div class="col-md-3">
-            <div class="row">
-                <div class="col-md-12 salary-section d-none">
-
-                    <div class="box p-5">
-                        <h4 class="py-2 px-2 w3-deep-purple"><b>Salary</b></h4>
-                        <table class="table table-hover table-sm mt-2" id="salary-table">
-                            <tbody id="salary-table">
-                            </tbody>
-                        </table>
-                    </div>
+                <div class="d-grid gap-2 col-md-6 payment-section d-none mt-4">
+                    <button class="btn btn-block btn-danger w-100" type="submit" id="clear">
+                        <i class="fa fa-times"></i> &nbsp; Clear
+                    </button>
                 </div>
 
-                <div class="col-md-12 mt-2 allowance-section d-none">
-
-                    <div class="box p-5">
-                        <h4 class="py-2 px-2 w3-blue"><b>Allowance</b></h4>
-                        <table class="table table-hover table-sm mt-2" id="allowance-salary-table">
-                            <tbody id="salary-table">
-                            </tbody>
-                        </table>
-                    </div>
+                <div class="d-grid gap-2 col-md-6 payment-section d-none mt-4">
+                    <button class="btn btn-block btn-primary w-100" type="submit" id="save">
+                        <i class="fa fa-save"></i> &nbsp; Save
+                    </button>
                 </div>
 
-                <div class="col-md-12 mt-2 deduction-section d-none">
-
-                    <div class="box p-5">
-                        <h4 class="py-2 px-2 w3-red"><b>Deduction</b></h4>
-                        <table class="table table-hover table-sm mt-2" id="deduction-salary-table">
-                            <tbody id="salary-table">
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-5">
-            <div class="row">
-                <div class="col-md-12 payment-details d-none-">
-
-                    <div class="box p-5">
-                        <h4 class="py-2 px-2 w3-teal"><b>Payment Details</b></h4>
-                        <table class="table table-hover table-sm mt-2">
-                            <thead>
-                                <tr>
-                                    <th>Payment Mode</th>
-                                    <th>Account No.</th>
-                                    <th>Bank Name</th>
-                                    <th>Salary Staus</th>
-                                    <th>PF Status</th>
-                                </tr>
-                            </thead>
-                            <tbody id="">
-
-                            </tbody>
-
-                        </table>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
@@ -661,14 +697,14 @@
                             } else if (value.type == 3) {
                                 deductions += parseFloat(value.amount);
                             }
-                            net_salary = parseFloat(gross_salary) - parseFloat(deductions);
-
+                            net_salary = parseFloat(gross_salary) + parseFloat(allowance) - parseFloat(
+                                deductions);
 
                             if (value.type == 1) {
-
                                 var rowHtml = '<tr class="m-0 p-0">' +
                                     '<td  class="m-0 p-0">' + value.item_name + '</td>' +
-                                    '<td  class="m-0 p-0"> <input type="text" class="form-control form-control-sm" value="' + parseFloat(
+                                    '<td  class="m-0 p-0"> <input type="text" class="form-control form-control-sm" value="' +
+                                    parseFloat(
                                         value.amount).toLocaleString('en-US') + '">'
                                 '</td>' +
                                 '</tr>';
@@ -678,7 +714,8 @@
 
                                 var rowHtml = '<tr class="m-0 p-0">' +
                                     '<td class="m-0 p-0">' + value.item_name + '</td>' +
-                                    '<td class="m-0 p-0"> <input type="text" class="form-control form-control-sm" value="' + parseFloat(
+                                    '<td class="m-0 p-0"> <input type="text" class="form-control form-control-sm" value="' +
+                                    parseFloat(
                                         value.amount).toLocaleString('en-US') + '">'
                                 '</td>' +
                                 '</tr>';
@@ -688,7 +725,8 @@
 
                                 var rowHtml = '<tr class="m-0 p-0">' +
                                     '<td class="m-0 p-0">' + value.item_name + '</td>' +
-                                    '<td class="m-0 p-0"> <input type="text" class="form-control form-control-sm" value="' + parseFloat(
+                                    '<td class="m-0 p-0"> <input type="text" class="form-control form-control-sm" value="' +
+                                    parseFloat(
                                         value.amount).toLocaleString('en-US') + '">'
                                 '</td>' +
                                 '</tr>';
@@ -710,10 +748,26 @@
                 });
 
                 $.ajax({
-                    // url: '/get-employee-payment-details/' + employeeId + '/' + prosess_date,
+                    url: '/get-employee-payment-details/' + employeeId + '/' + prosess_date,
                     type: 'GET',
                     success: function(data) {
-                        console.log(data);
+                        $('.payment-details-process').empty();
+
+                        $.each(data, function(index, payment) {
+                            var rowHtml = '<tr>' +
+                                '<td> <input class="form-control form-control-sm" type="text" value="' +
+                                payment.payment_type + '"></td>' +
+                                '<td> <input class="form-control form-control-sm" type="text" value="' +
+                                (payment.bank_name ? payment.bank_name : '-') + '"></td>' +
+                                '<td> <input class="form-control form-control-sm" type="text" value="' +
+                                (payment.account_no ? payment.account_no : '-') + '"></td>' +
+                                '</tr>';
+                            $('.payment-section').removeClass('d-none');
+                            $('.payment-details-process').append(rowHtml);
+                        });
+                        if (data.length == 0) {
+                            $('.payment-section').addClass('d-none');
+                        }
 
                     },
                     error: function(xhr, status, error) {
@@ -724,5 +778,36 @@
                 console.warn('No employee selected');
             }
         }
+
+        $(document).ready(function() {
+            $('#clear').click(function() {
+                $('.salary-section').addClass('d-none');
+                $('.allowance-section').addClass('d-none');
+                $('.deduction-section').addClass('d-none');
+                $('.payment-section').addClass('d-none');
+
+                $('#salary-table tbody').empty();
+                $('#allowance-salary-table tbody').empty();
+                $('#deduction-salary-table tbody').empty();
+                $('.payment-details-process').empty();
+                $('.gross_salary').text('-');
+                $('.allowance').text('-');
+                $('.deductions').text('-');
+                $('.net_salary').html('<strong>-</strong>');
+
+                $('.employee_name').text('-');
+                $('.designation').text('-');
+                $('.department').text('-');
+                $('.employee_type').text('-');
+                $('.company').text('-');
+                $('.doj').text('-');
+                $('.cod').text('-');
+
+                $('#process_date').val('');
+                $('#employee_id').val(null).trigger('change');
+                $('#company_type').val(null).trigger('change');
+                $('#company_id').val(null).trigger('change');
+            });
+        })
     </script>
 @endsection

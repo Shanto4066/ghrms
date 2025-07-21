@@ -301,6 +301,8 @@ Route::group(['middleware' => ['auth','web']], function () {
 
     Route::get('/get-employee-salary/{employeeId}/{processDate}', [SalaryProcessDController::class, 'getEmployeesSalaryDetails'])->name('payroll.salary.getEmployeesSalaryDetails');
 
+    Route::get('/get-employee-payment-details/{employeeId}/{processDate}', [SalaryProcessDController::class, 'getEmployeesPaymentDetails'])->name('payroll.salary.getEmployeesPaymentDetails');
+
 
     // weekend Management
     Route::get('/weekend-list', [WeekendController::class, 'index'])->name('weekend.index');

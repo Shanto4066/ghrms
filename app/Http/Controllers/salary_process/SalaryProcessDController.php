@@ -174,4 +174,21 @@ class SalaryProcessDController extends Controller
             return response()->json(['error' => 'Employee not found'], 404);
         }
     }
+
+    public function getEmployeesPaymentDetails($employeeId, $processDate)
+    {
+        $empPayD = DB::table('salary_process_d as vls')
+            ->leftjoin('salary_process_m as spm', 'vls.salary_process_m_id', '=', 'spm.id')
+            ->where('spm.process_date', $processDate)
+            ->where('vls.emp_mid', $employeeId)
+            ->select('vls.payment_type', 'vls.bank_name', 'vls.account_no', 'vls.amount')
+            ->groupBy('vls.emp_mid')
+            ->get();
+        // dd($empPayD);
+        if ($empPayD) {
+            return response()->json($empPayD);
+        } else {
+            return response()->json(['error' => 'Employee not found'], 404);
+        }
+    }
 }
