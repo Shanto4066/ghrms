@@ -209,7 +209,7 @@
     </div>
 
     <div class="row">
-        <div class="col-md-4">
+        <div class="col-md-3">
             <div class="row">
 
                 <div class="col-md-12">
@@ -267,38 +267,40 @@
                             </div>
                         </div>
 
-                        <table class="table table-hover table-sm">
-                            <tbody>
-                                <tr>
-                                    <td>Employee Name</td>
-                                    <td class="employee_name">-</td>
-                                </tr>
-                                <tr>
-                                    <td>Employee Designation</td>
-                                    <td class="designation">-</td>
-                                </tr>
-                                <tr>
-                                    <td>Department</td>
-                                    <td class="department">-</td>
-                                </tr>
-                                <tr>
-                                    <td>Employee Type</td>
-                                    <td class="employee_type">-</td>
-                                </tr>
-                                <tr>
-                                    <td>Company</td>
-                                    <td class="company">-</td>
-                                </tr>
-                                <tr>
-                                    <td>Joining Date</td>
-                                    <td class="doj">-</td>
-                                </tr>
-                                <tr>
-                                    <td>Confirmation Date</td>
-                                    <td class="cod">-</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm">
+                                <tbody>
+                                    <tr>
+                                        <td>Employee Name</td>
+                                        <td class="employee_name">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Employee Designation</td>
+                                        <td class="designation">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Department</td>
+                                        <td class="department">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Employee Type</td>
+                                        <td class="employee_type">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Company</td>
+                                        <td class="company">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Joining Date</td>
+                                        <td class="doj">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Confirmation Date</td>
+                                        <td class="cod">-</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
 
@@ -338,12 +340,13 @@
             </div>
         </div>
 
-        <div class="col-md-8">
+        <div class="col-md-3">
             <div class="row">
-                <div class="col-md-12">
+                <div class="col-md-12 salary-section d-none">
 
                     <div class="box p-5">
-                        <table class="table table-hover table-sm" id="salary-table">
+                        <h4 class="py-2 px-2 w3-deep-purple"><b>Salary</b></h4>
+                        <table class="table table-hover table-sm mt-2" id="salary-table">
                             <thead>
                                 <tr>
                                     <th>Salary Item</th>
@@ -358,10 +361,12 @@
                     </div>
                 </div>
 
-                <div class="col-md-12 mt-2">
+                <div class="col-md-12 mt-2 allowance-section d-none">
 
                     <div class="box p-5">
-                        <table class="table table-hover table-sm" id="allowance-salary-table">
+                        <h4 class="py-2 px-2 w3-blue"><b>Allowance</b></h4>
+
+                        <table class="table table-hover table-sm mt-2" id="allowance-salary-table">
                             <thead>
                                 <tr>
                                     <th>Allowance Item</th>
@@ -376,10 +381,12 @@
                     </div>
                 </div>
 
-                <div class="col-md-12 mt-2">
+                <div class="col-md-12 mt-2 deduction-section d-none">
 
                     <div class="box p-5">
-                        <table class="table table-hover table-sm" id="deduction-salary-table">
+                        <h4 class="py-2 px-2 w3-red"><b>Deduction</b></h4>
+
+                        <table class="table table-hover table-sm mt-2" id="deduction-salary-table">
                             <thead>
                                 <tr>
                                     <th>Deduction Item</th>
@@ -387,6 +394,32 @@
                                 </tr>
                             </thead>
                             <tbody id="salary-table">
+
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="row">
+                <div class="col-md-12 payment-details d-none-">
+
+                    <div class="box p-5">
+                        <h4 class="py-2 px-2 w3-teal"><b>Payment Details</b></h4>
+                        <table class="table table-hover table-sm mt-2">
+                            <thead>
+                                <tr>
+                                    <th>Payment Mode</th>
+                                    <th>Account No.</th>
+                                    <th>Bank Name</th>
+                                    <th>Salary Staus</th>
+                                    <th>PF Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="">
 
                             </tbody>
 
@@ -412,6 +445,7 @@
         });
 
         $('#process_date').on('apply.daterangepicker', function(ev, picker) {
+            $('#employee_id').val(null).trigger('change');
             $(this).val(picker.startDate.format('DD-MMM-Y'));
         });
 
@@ -452,9 +486,14 @@
                 $('#company_id').val(null).trigger('change');
                 $('#company_id').select2('destroy');
                 $('#company_id').empty();
+                // employee_id
+                $('#employee_id').val(null).trigger('change');
+                $('#employee_id').empty();
 
                 if (company_type == 'BU') {
                     $('#company_id').empty();
+                    $('#employee_id').empty();
+
                     $('#company_id').select2({
                         placeholder: "=Select BU=",
                         data: prefixCompanyIds(BUs, 'BU'),
@@ -463,6 +502,7 @@
                     $('#company_id').val('').trigger('change');
                 } else if (company_type == 'SBU') {
                     $('#company_id').empty();
+                    $('#employee_id').empty();
                     $('#company_id').select2({
                         placeholder: "=Select SBU=",
                         data: prefixCompanyIds(SBUs, 'SBU'),
@@ -471,6 +511,7 @@
                     $('#company_id').val('').trigger('change');
                 } else if (company_type == 'BO') {
                     $('#company_id').empty();
+                    $('#employee_id').empty();
                     $('#company_id').select2({
                         placeholder: "=Select Brand=",
                         data: prefixCompanyIds(BRANDs, 'BRAND'),
@@ -628,6 +669,15 @@
                         let allowance = 0;
                         let deductions = 0;
                         let net_salary = 0;
+                        $('#salary-table tbody').empty();
+                        $('#allowance-salary-table tbody').empty();
+                        $('#deduction-salary-table tbody').empty();
+
+                        if (data.length == 0) {
+                            $('.salary-section').addClass('d-none');
+                            $('.allowance-section').addClass('d-none');
+                            $('.deduction-section').addClass('d-none');
+                        }
                         $.each(data, function(key, value) {
 
                             if (value.type == 1) {
@@ -641,16 +691,16 @@
 
 
                             if (value.type == 1) {
-                                // gross_salary += parseFloat(value.amount);
+
                                 var rowHtml = '<tr>' +
                                     '<td>' + value.item_name + '</td>' +
                                     '<td> <input type="text" class="form-control" value="' + parseFloat(
                                         value.amount).toLocaleString('en-US') + '">'
                                 '</td>' +
                                 '</tr>';
+                                $('.salary-section').removeClass('d-none');
                                 $('#salary-table tbody').append(rowHtml);
-                            }
-                            else if (value.type == 2) {
+                            } else if (value.type == 2) {
                                 // allowance += parseFloat(value.amount);
                                 var rowHtml = '<tr>' +
                                     '<td>' + value.item_name + '</td>' +
@@ -658,6 +708,7 @@
                                         value.amount).toLocaleString('en-US') + '">'
                                 '</td>' +
                                 '</tr>';
+                                $('.allowance-section').removeClass('d-none');
                                 $('#allowance-salary-table tbody').append(rowHtml);
                             } else if (value.type == 3) {
                                 // deductions += parseFloat(value.amount);
@@ -667,12 +718,9 @@
                                         value.amount).toLocaleString('en-US') + '">'
                                 '</td>' +
                                 '</tr>';
+                                $('.deduction-section').removeClass('d-none');
                                 $('#deduction-salary-table tbody').append(rowHtml);
                             }
-
-
-
-
 
 
                         });
