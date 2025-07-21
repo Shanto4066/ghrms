@@ -209,7 +209,7 @@
     </div>
 
     <div class="row">
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="row">
 
                 <div class="col-md-12">
@@ -347,16 +347,8 @@
                     <div class="box p-5">
                         <h4 class="py-2 px-2 w3-deep-purple"><b>Salary</b></h4>
                         <table class="table table-hover table-sm mt-2" id="salary-table">
-                            <thead>
-                                <tr>
-                                    <th>Salary Item</th>
-                                    <th>Amount</th>
-                                </tr>
-                            </thead>
                             <tbody id="salary-table">
-
                             </tbody>
-
                         </table>
                     </div>
                 </div>
@@ -365,18 +357,9 @@
 
                     <div class="box p-5">
                         <h4 class="py-2 px-2 w3-blue"><b>Allowance</b></h4>
-
                         <table class="table table-hover table-sm mt-2" id="allowance-salary-table">
-                            <thead>
-                                <tr>
-                                    <th>Allowance Item</th>
-                                    <th>Amount</th>
-                                </tr>
-                            </thead>
                             <tbody id="salary-table">
-
                             </tbody>
-
                         </table>
                     </div>
                 </div>
@@ -385,25 +368,16 @@
 
                     <div class="box p-5">
                         <h4 class="py-2 px-2 w3-red"><b>Deduction</b></h4>
-
                         <table class="table table-hover table-sm mt-2" id="deduction-salary-table">
-                            <thead>
-                                <tr>
-                                    <th>Deduction Item</th>
-                                    <th>Amount</th>
-                                </tr>
-                            </thead>
                             <tbody id="salary-table">
-
                             </tbody>
-
                         </table>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-6">
+        <div class="col-md-5">
             <div class="row">
                 <div class="col-md-12 payment-details d-none-">
 
@@ -692,29 +666,29 @@
 
                             if (value.type == 1) {
 
-                                var rowHtml = '<tr>' +
-                                    '<td>' + value.item_name + '</td>' +
-                                    '<td> <input type="text" class="form-control" value="' + parseFloat(
+                                var rowHtml = '<tr class="m-0 p-0">' +
+                                    '<td  class="m-0 p-0">' + value.item_name + '</td>' +
+                                    '<td  class="m-0 p-0"> <input type="text" class="form-control form-control-sm" value="' + parseFloat(
                                         value.amount).toLocaleString('en-US') + '">'
                                 '</td>' +
                                 '</tr>';
                                 $('.salary-section').removeClass('d-none');
                                 $('#salary-table tbody').append(rowHtml);
                             } else if (value.type == 2) {
-                                // allowance += parseFloat(value.amount);
-                                var rowHtml = '<tr>' +
-                                    '<td>' + value.item_name + '</td>' +
-                                    '<td> <input type="text" class="form-control" value="' + parseFloat(
+
+                                var rowHtml = '<tr class="m-0 p-0">' +
+                                    '<td class="m-0 p-0">' + value.item_name + '</td>' +
+                                    '<td class="m-0 p-0"> <input type="text" class="form-control form-control-sm" value="' + parseFloat(
                                         value.amount).toLocaleString('en-US') + '">'
                                 '</td>' +
                                 '</tr>';
                                 $('.allowance-section').removeClass('d-none');
                                 $('#allowance-salary-table tbody').append(rowHtml);
                             } else if (value.type == 3) {
-                                // deductions += parseFloat(value.amount);
-                                var rowHtml = '<tr>' +
-                                    '<td>' + value.item_name + '</td>' +
-                                    '<td> <input type="text" class="form-control" value="' + parseFloat(
+
+                                var rowHtml = '<tr class="m-0 p-0">' +
+                                    '<td class="m-0 p-0">' + value.item_name + '</td>' +
+                                    '<td class="m-0 p-0"> <input type="text" class="form-control form-control-sm" value="' + parseFloat(
                                         value.amount).toLocaleString('en-US') + '">'
                                 '</td>' +
                                 '</tr>';
@@ -732,6 +706,18 @@
                     },
                     error: function(xhr, status, error) {
                         console.error('Error fetching employee salary:', error);
+                    }
+                });
+
+                $.ajax({
+                    // url: '/get-employee-payment-details/' + employeeId + '/' + prosess_date,
+                    type: 'GET',
+                    success: function(data) {
+                        console.log(data);
+
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error fetching employee payment details:', error);
                     }
                 });
             } else {
