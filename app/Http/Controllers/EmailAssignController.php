@@ -25,7 +25,7 @@ class EmailAssignController extends Controller
             ->join('users', 'email_assigns.created_by', '=', 'users.id')
             ->join('emails', 'email_assigns.email', '=', 'emails.id')
             ->join('v_emp_info', 'email_assigns.emp_mid', '=', 'v_emp_info.id')
-            ->selectRaw('email_assigns.*,emails.email as email_name,users.name as createdBy,email_assigns.id as idd,v_emp_info.full_name as full_name,v_emp_info.desig_name as desig_name,v_emp_info.company as company_name,v_emp_info.depart_name as depart_name,emp_name(email_assigns.email_assigned_by) as assignedBy');
+            ->selectRaw('email_assigns.*,emails.email as email_name,users.name as createdBy,email_assigns.id as idd,v_emp_info.full_name as full_name,v_emp_info.desig_name as desig_name,v_emp_info.company as company_name,v_emp_info.depart_name as depart_name,emp_name(email_assigns.email_assigned_by) as assignedBy,v_emp_info.office_location');
         // ->groupBy('email_assigns.email')
         return DataTables::of($data)
             ->addIndexColumn()

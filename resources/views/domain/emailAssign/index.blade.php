@@ -589,6 +589,8 @@
                             html += '<small class="w3-text-black">' + row.depart_name + '</small>';
                             html += '<br>';
                             html += '<small class="w3-text-blue">' + row.company_name + '</small>';
+                            html += '<br>';
+                            html += '<small class="w3-text-black">' + row.office_location + '</small>';
                             return html;
                         }
                     },
