@@ -306,7 +306,6 @@ class SalaryProcessDController extends Controller
 
     public function editPost(Request $request)
     {
-
         foreach ($request->payroll_id as $payroll_item_id => $sp) {
             $spd = SalaryProcessD::where('salary_process_m_id', $request->salary_process_id)
                 ->where('payroll_item_id', $payroll_item_id)
