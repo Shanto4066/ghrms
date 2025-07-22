@@ -24,6 +24,8 @@ return new class extends Migration
             $table->string('bank_name')->nullable();
             $table->string('account_no')->nullable();
             $table->decimal('amount', 10, 2);
+            $table->enum('status', ['Proccesed', 'Approved','Hold'])->default('Proccesed')->index();
+            $table->string('remark')->nullable();
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();

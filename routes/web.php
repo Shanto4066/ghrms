@@ -297,11 +297,13 @@ Route::group(['middleware' => ['auth','web']], function () {
 
     Route::get('/get-employees/{c_type}/{companyId}/{processDate}', [SalaryProcessDController::class, 'getEmployeesByCompany'])->name('payroll.salary.getEmployeesByCompany');
 
-    Route::get('/get-employee-details/{employeeId}', [SalaryProcessDController::class, 'getEmployeesDetails'])->name('payroll.salary.getEmployeesByCompany');
+    // Route::get('/get-employee-details/{employeeId}', [SalaryProcessDController::class, 'getEmployeesDetails'])->name('payroll.salary.getEmployeesByCompany');
 
     Route::get('/get-employee-salary/{employeeId}/{processDate}', [SalaryProcessDController::class, 'getEmployeesSalaryDetails'])->name('payroll.salary.getEmployeesSalaryDetails');
 
-    Route::get('/get-employee-payment-details/{employeeId}/{processDate}', [SalaryProcessDController::class, 'getEmployeesPaymentDetails'])->name('payroll.salary.getEmployeesPaymentDetails');
+    // Route::get('/get-employee-payment-details/{employeeId}/{processDate}', [SalaryProcessDController::class, 'getEmployeesPaymentDetails'])->name('payroll.salary.getEmployeesPaymentDetails');
+
+    Route::post('/salary-details/employee', [SalaryProcessDController::class, 'editPost'])->name('payroll.salary.process.editPost');
 
 
     // weekend Management

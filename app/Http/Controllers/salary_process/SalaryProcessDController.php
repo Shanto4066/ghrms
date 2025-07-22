@@ -1,12 +1,13 @@
 <?php
 namespace App\Http\Controllers\salary_process;
 
+use Illuminate\Http\Request;
+use App\Models\Penalty\Penalty;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use App\Models\salary_process\VLatestSalary;
 use App\Models\salary_process\SalaryProcessD;
 use App\Models\salary_process\SalaryProcessM;
-use App\Models\salary_process\VLatestSalary;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class SalaryProcessDController extends Controller
 {
@@ -145,50 +146,71 @@ class SalaryProcessDController extends Controller
         return response()->json($employees);
     }
 
-    public function getEmployeesDetails($employeeId)
-    {
-        $employee = DB::table('v_emp_info as vei')
-            ->where('vei.id', $employeeId)
-            ->select('vei.id', 'vei.full_name', 'vei.emp_code', 'vei.company', 'vei.emp_type', 'vei.depart_name', 'vei.desig_name', 'vei.emp_type as status', 'vei.confirmation_date as cod', 'vei.doj')
-            ->first();
-        if ($employee) {
-            return response()->json($employee);
-        } else {
-            return response()->json(['error' => 'Employee not found'], 404);
-        }
-    }
+
 
     public function getEmployeesSalaryDetails($employeeId, $processDate)
     {
-        $employee = DB::table('salary_process_d as vls')
+        $data = [];
+
+        $salary = DB::table('salary_process_d as vls')
             ->leftjoin('salary_process_m as spm', 'vls.salary_process_m_id', '=', 'spm.id')
             ->leftjoin('payroll_items as pi', 'vls.payroll_item_id', '=', 'pi.id')
             ->where('spm.process_date', $processDate)
             ->where('vls.emp_mid', $employeeId)
-            ->select('vls.*','pi.item_name')
+            ->select('vls.*', 'pi.item_name', 'vls.payroll_item_id', 'vls.salary_process_m_id','vls.status','vls.remark')
             ->get();
 
-        if ($employee) {
-            return response()->json($employee);
-        } else {
-            return response()->json(['error' => 'Employee not found'], 404);
-        }
-    }
+        // employee
+        $employee = DB::table('v_emp_info as vei')
+            ->where('vei.id', $employeeId)
+            ->select('vei.id', 'vei.full_name', 'vei.emp_code', 'vei.company', 'vei.emp_type', 'vei.depart_name', 'vei.desig_name', 'vei.emp_type as status', 'vei.confirmation_date as cod', 'vei.doj')
+            ->first();
 
-    public function getEmployeesPaymentDetails($employeeId, $processDate)
-    {
+        // payment details
         $empPayD = DB::table('salary_process_d as vls')
             ->leftjoin('salary_process_m as spm', 'vls.salary_process_m_id', '=', 'spm.id')
             ->where('spm.process_date', $processDate)
+            ->where('spm.status', 'Proccesed')
             ->where('vls.emp_mid', $employeeId)
             ->select('vls.payment_type', 'vls.bank_name', 'vls.account_no', 'vls.amount')
             ->groupBy('vls.emp_mid')
             ->get();
-        // dd($empPayD);
-        if ($empPayD) {
-            return response()->json($empPayD);
-        } else {
-            return response()->json(['error' => 'Employee not found'], 404);
+
+
+        $data = ['employee'=> $employee,'salary'=> $salary,'empPayD'=> $empPayD];
+
+        return response()->json($data);
+
+    }
+
+    public function editPost(Request $request)
+    {
+
+        foreach ($request->payroll_id as $payroll_item_id => $sp) {
+            $spd = SalaryProcessD::where('salary_process_m_id', $request->salary_process_id)
+                ->where('payroll_item_id', $payroll_item_id)
+                ->first();
+            $spd->amount = str_replace(',', '', $sp);
+            $spd->status = $request->salary_status==1 ? 'Hold' : 'Proccesed';
+            $spd->remark = $request->remark;
+            $spd->save();
         }
+
+        if ($request->charge > 0) {
+            $penalty = new Penalty();
+            $penalty->emp_mid = $request->employee_id;
+            $penalty->penalty_type = 'Salary';
+            $penalty->salary_process_mid = $request->salary_process_id;
+            $penalty->charge = $request->charge;
+            $penalty->penalty_date = date('Y-m-d', strtotime(str_replace('-', '/', $request->process_date)));
+            $penalty->reason = $request->reason;
+            $penalty->leave_type_id = null;
+            $penalty->action = 'Manual';
+            $penalty->created_by = auth()->user()->id;
+            $penalty->save();
+        }
+
+        return response()->json(['message' => 'Data updated successfully'], 200);
+
     }
 }
