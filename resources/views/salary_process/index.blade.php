@@ -313,13 +313,17 @@
         const SBUs = @json($SBU);
         const BRANDs = @json($BRAND);
 
+        // console.log(SBUs);
+
+
         // Helper to prefix company IDs by type
         function prefixCompanyIds(data, prefix) {
             return data.map(function(item) {
                 return {
-                    // id: prefix + '-' + item.id,
-                    id: item.id,
-                    text: item.text
+                    id: prefix + '-' + item.id,
+                    // id: item.id,
+                    text: item.text,
+                    empCount: item.total_emp_per_company
                 };
             });
         }
@@ -388,6 +392,9 @@
             function handleCompanySelection(e) {
                 var data = e.params.data;
                 var idToAdd = String(data.id);
+                var empCount = data.empCount;
+
+
                 var exists = $('#selected-company-list .selected-company-row').filter(function() {
                     return String($(this).data('id')) === idToAdd;
                 }).length > 0;
@@ -400,7 +407,7 @@
                             data.id + '" style="gap:4px; font-size:14px;">' +
                             '<input type="hidden" name="selected_company_ids[]" value="' + data.id + '">' +
                             '<input type="hidden" class="selected-company-type" value="' + company_type + '">' +
-                            '<div style="flex:1 1 0; min-width:0;">' + data.text + '</div>' +
+                            '<div style="flex:1 1 0; min-width:0;">' + data.text + ' <span class="text-muted">( Total Employee : ' + empCount + ')</span></div>' +
                             '<button type="button" class="remove-company-btn btn btn-link p-0 m-0" style="font-size:14px; color:#dc3545;">&times;</button>' +
                             '</div>';
                         $('#selected-company-list').append(html);
@@ -491,10 +498,10 @@
             // Send AJAX POST request
             $.ajax({
                 beforeSend: function() {
-                    $('#spinShowHide').show();
+                    $("#llogo").addClass("spinner");
                 },
                 error: function(res) {
-                    $('#spinShowHide').hide();
+                    $("#llogo").removeClass("spinner");
 
                     const ErrowArray = res.responseJSON['message'];
                     const EE = res.responseJSON['exception'];
@@ -506,7 +513,7 @@
                     }
                 },
                 complete: function() {
-                    $('#spinShowHide').hide();
+                    $("#llogo").removeClass("spinner");
                     updateCompanyListColumns();
                     // reset company type
                     $('#company_type').val('').trigger('change');
