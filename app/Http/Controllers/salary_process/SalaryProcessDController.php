@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\salary_process;
 
+use Exception;
 use Illuminate\Http\Request;
+use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use App\Models\company\company_bu_levels;
@@ -42,73 +44,72 @@ class SalaryProcessDController extends Controller
     public function SalaryProcess(Request $request)
     {
 
+        // dd($request->all());
+
         $request->validate([
             'process_type' => 'required|in:Salary,Bonus',
             'bonus_type' => 'required_if:process_type,Bonus',
-            'process_date' => 'required',
+            'process_date' => 'required'
         ]);
 
         $process_date = $request->process_date;
-        $company_type = $request->company_type;
         $companies = $request->companies;
         $process_type = $request->process_type;
         $bonus_type = $request->bonus_type;
 
         // 1. Get already processed company IDs
-        $processedCompanyIds = SalaryProcessM::where('process_date', $process_date)
-            ->where('company_type', $company_type)
-            ->pluck('company_id')
-            ->toArray();
-
-        // 2. Filter companies to only those not processed
-        $newCompanies = array_filter($companies, function ($company) use ($processedCompanyIds) {
-            return !in_array($company['id'], $processedCompanyIds);
-        });
-
-        // 3. Query salary data only for new companies
         $allSalaryData = [];
-        foreach ($newCompanies as $company) {
-            $company_id = $company['id'];
-            $salaryData = VLatestSalary::where('company_id', $company_id)
-                ->where('company_type', $company_type)
-                ->get();
-            $allSalaryData = array_merge($allSalaryData, $salaryData->toArray());
-        }
-
-        // 1. Create master records for each new company, and keep their IDs
         $spmIds = [];
-        foreach ($newCompanies as $company) {
-            $spm = new SalaryProcessM;
-            $spm->process_date = $process_date;
-            $spm->company_type = $company_type;
-            $spm->company_id = $company['id'];
-            $spm->status = 'Proccesed';
-            $spm->save();
-            $spmIds[$company['id']] = $spm->id;
+        try{
+        foreach ($companies as $company) {
+            $company_id = $company['id'];
+            $company_type_each = $company['company_type'];
+            // Check if already processed
+            $alreadyProcessed = SalaryProcessM::where('process_date', $process_date)
+                ->where('company_type', $company_type_each)
+                ->where('company_id', $company_id)
+                ->exists();
+            if ($alreadyProcessed) {
+                continue;
+            }
+            // Query salary data for this company and type
+            $salaryData = VLatestSalary::where('company_id', $company_id)
+                ->where('company_type', $company_type_each)
+                ->get();
+
+            if ($salaryData->count() > 0) {
+                $allSalaryData = array_merge($allSalaryData, $salaryData->toArray());
+                // Create master record
+                $spm = new SalaryProcessM;
+                $spm->process_type = $process_type;
+                $spm->bonus_type = $bonus_type;
+                $spm->process_date = $process_date;
+                $spm->company_type = $company_type_each;
+                $spm->company_id = $company_id;
+                $spm->status = 'Proccesed';
+                $spm->save();
+                $spmIds[$company_id] = $spm->id;
+                // For each salary row, use the correct master ID
+                foreach ($salaryData as $asData) {
+                    $spd = new SalaryProcessD;
+                    $spd->salary_process_m_id = $spm->id;
+                    $spd->emp_mid = $asData['emp_mid'];
+                    $spd->type = $asData['type'];
+                    $spd->payroll_item_id = $asData['payroll_item_id'];
+                    $spd->grade_id = '';
+                    $spd->payment_type = $asData['payment_type'];
+                    $spd->bank_name = $asData['bank_name'];
+                    $spd->account_no = $asData['account_no'];
+                    $spd->amount = $asData['amount'];
+                    $spd->save();
+                }
+            }
+            }
+
+            return response()->json(['status' => true, 'message' => 'Salary Process Successfully Completed']);
+        } catch (Exception $e) {
+            return response()->json(['status' => false, 'message' => $e->getMessage()]);
         }
-
-        // 2. For each salary row, use the correct master ID
-        foreach ($allSalaryData as $asData) {
-            $company_id = $asData['company_id'];
-            if (!isset($spmIds[$company_id])) continue; // safety check
-
-            $spd = new SalaryProcessD;
-            $spd->salary_process_m_id = $spmIds[$company_id];
-            $spd->emp_mid = $asData['emp_mid'];
-            $spd->type = $asData['type'];
-            $spd->payroll_item_id = $asData['payroll_item_id'];
-            $spd->grade_id = '';
-            $spd->payment_type = $asData['payment_type'];
-            $spd->bank_name = $asData['bank_name'];
-            $spd->account_no = $asData['account_no'];
-            $spd->amount = $asData['amount'];
-            $spd->save();
-        }
-
-        return response()->json([
-            'status' => 'success',
-            'data' => $allSalaryData
-        ]);
     }
 
     public function edit(Request $request)
@@ -119,5 +120,42 @@ class SalaryProcessDController extends Controller
     public function npbUpload(Request $request)
     {
         return view('salary_process.index');
+    }
+
+    public function salarySummeryIndex(Request $request)
+    {
+        return view('salary_process.indexsummery');
+    }
+
+    public function salarySummeryDatatable(Request $request)
+    {
+
+        // from SalaryProcessM table process_type,bonus_type,process_date,companyName and total employee and total salary
+
+        $salarySummery = SalaryProcessM::withCount('salaryProcessD as total_employee')
+            ->withSum('salaryProcessD as total_salary', 'amount')
+            ->get()
+            ->map(function($row) {
+                // Get company name based on type
+                $companyName = '';
+                if ($row->company_type === 'BU') {
+                    $company = DB::table('company_bu_levels')->where('id', $row->company_id)->first();
+                    $companyName = $company ? $company->bu_name : '';
+                } elseif ($row->company_type === 'SBU') {
+                    $company = DB::table('company_sbu_levels')->where('id', $row->company_id)->first();
+                    $companyName = $company ? $company->sbu_name : '';
+                } elseif ($row->company_type === 'BO' || $row->company_type === 'BRAND') {
+                    $company = DB::table('company_brand_levels')->where('id', $row->company_id)->first();
+                    $companyName = $company ? $company->brand_name : '';
+                }
+                $row->company_name = $companyName;
+                return $row;
+            });
+
+        // dd($salarySummery);
+
+        return DataTables::of($salarySummery)
+        ->addIndexColumn()
+        ->make(true);
     }
 }

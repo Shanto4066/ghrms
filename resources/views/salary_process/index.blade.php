@@ -382,28 +382,7 @@
                 // Removed backup change event handler to avoid duplicate triggers
             });
 
-            // Handle two-column layout if more than 3 companies
-            function updateCompanyListColumns() {
-                var $list = $('#selected-company-list');
-                var count = $list.children('.selected-company-row').length;
-                $('#companyCount').text('Selected Company List' + (count > 0 ? ' (' + count + ')' : ''));
-                if (count == 1) {
-                    $('#process_button').text('Click For Process (' + count + ') Company');
-                } else {
-                    $('#process_button').text('Click For Process (' + count + ') Companies');
-                }
-                if (count > 3) {
-                    $list.addClass('two-cols');
-                } else {
-                    $list.removeClass('two-cols');
-                }
-                if (count == 0) {
-                    // remove attrivute hidden
-                    $('#process_button').attr('hidden', 'hidden');
-                } else {
-                    $('#process_button').removeAttr('hidden');
-                }
-            }
+
             // Function to handle company selection and add to list
             function handleCompanySelection(e) {
                 var data = e.params.data;
@@ -412,18 +391,14 @@
                     return String($(this).data('id')) === idToAdd;
                 }).length > 0;
 
-                console.log('Current IDs in list:', $('#selected-company-list .selected-company-row').map(
-                    function() {
-                        return $(this).data('id');
-                    }).get());
-                console.log('Trying to add:', idToAdd, data.text);
-
                 if (data.id && data.id !== "") {
                     if (!exists) {
+                        var company_type = $('#company_type').val();
                         var html =
                             '<div class="selected-company-row d-flex align-items-center mb-1 border px-1" data-id="' +
                             data.id + '" style="gap:4px; font-size:14px;">' +
                             '<input type="hidden" name="selected_company_ids[]" value="' + data.id + '">' +
+                            '<input type="hidden" class="selected-company-type" value="' + company_type + '">' +
                             '<div style="flex:1 1 0; min-width:0;">' + data.text + '</div>' +
                             '<button type="button" class="remove-company-btn btn btn-link p-0 m-0" style="font-size:14px; color:#dc3545;">&times;</button>' +
                             '</div>';
@@ -453,6 +428,28 @@
             });
         });
 
+        // Handle two-column layout if more than 3 companies
+        function updateCompanyListColumns() {
+            var $list = $('#selected-company-list');
+            var count = $list.children('.selected-company-row').length;
+            $('#companyCount').text('Selected Company List' + (count > 0 ? ' (' + count + ')' : ''));
+            if (count == 1) {
+                $('#process_button').text('Click For Process (' + count + ') Company');
+            } else {
+                $('#process_button').text('Click For Process (' + count + ') Companies');
+            }
+            if (count > 3) {
+                $list.addClass('two-cols');
+            } else {
+                $list.removeClass('two-cols');
+            }
+            if (count == 0) {
+                // remove attrivute hidden
+                $('#process_button').attr('hidden', 'hidden');
+            } else {
+                $('#process_button').removeAttr('hidden');
+            }
+        }
 
         //function if process_date is null then disable company type
         $('#process_date').on('change', function() {
@@ -468,18 +465,22 @@
             // Get process_date
             var process_date = $('#process_date').val();
             var process_date = moment(process_date, 'DD-MMM-YYYY').format('YYYY-MM-DD');
+            var process_type = $('input[name="process_type"]:checked').val();
 
             // Get company_type
             var company_type = $('#company_type').val();
 
-            // Get selected companies (id and text)
+            // Get selected companies (id, raw_id, and text)
             var companies = [];
             $('#selected-company-list .selected-company-row').each(function() {
                 var id = $(this).data('id');
                 var text = $(this).find('div').first().text().trim();
+                var raw_id = id.replace(/^[A-Z\-]+/, '');
+                var company_type = $(this).find('.selected-company-type').val();
                 companies.push({
-                    id: id,
-                    text: text
+                    id: raw_id,
+                    text: text,
+                    company_type: company_type
                 });
             });
 
@@ -488,22 +489,48 @@
 
             // Send AJAX POST request
             $.ajax({
+                beforeSend: function() {
+                    $('#spinShowHide').show();
+                },
+                error: function(res) {
+                    $('#spinShowHide').hide();
+
+                    const ErrowArray = res.responseJSON['message'];
+                    const EE = res.responseJSON['exception'];
+                    const msgs = ErrowArray.split(':');
+                    if (EE == 'ErrorException') {
+                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                    } else {
+                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                    }
+                },
+                complete: function() {
+                    $('#spinShowHide').hide();
+                    updateCompanyListColumns();
+                    // reset company type
+                    $('#company_type').val('').trigger('change');
+                    $('#bonus_type').val('').trigger('change');
+                    $('#selected-company-list').empty();
+                    $('#companyCount').text('Selected Company List (0)');
+                },
                 url: "{{ route('SalaryProcess') }}",
                 type: "POST",
                 data: {
+                    process_type: process_type,
+                    bonus_type: bonus_type, // Include bonus_type in the data
                     process_date: process_date,
                     company_type: company_type,
                     companies: companies,
-                    bonus_type: bonus_type, // Include bonus_type in the data
                     _token: "{{ csrf_token() }}"
                 },
                 success: function(response) {
                     // Handle success (show message, redirect, etc.)
-                    alert('Salary process started!');
-                },
-                error: function(xhr) {
-                    // Handle error
-                    alert('Error processing salary.');
+                    if (response.status) {
+                        message(response.message, '#29912b', 'white', 'Success', 'Success');
+                        // Reset all items if successful
+                        $('#selected-company-list').empty();
+
+                    }
                 }
             });
         }

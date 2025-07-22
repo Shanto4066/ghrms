@@ -542,7 +542,7 @@ class SideMenu
                     ],
                     'salary_summary' => [
                         'icon'       => 'airplay',
-                        'route_name' => 'payroll.salary.index',
+                        'route_name' => 'payroll.salary.summery.index',
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
