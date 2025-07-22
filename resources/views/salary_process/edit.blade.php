@@ -439,15 +439,13 @@
                     </div>
 
                     <div class="d-grid gap-2 col-md-6 payment-section d-none mt-4">
-                        <button class="btn btn-block btn-danger w-100" type="submit" id="clear">
+                        <button class="btn btn-block btn-danger w-100" type="button" id="clear">
                             <i class="fa fa-times"></i> &nbsp; Clear
                         </button>
                     </div>
                     <input type="hidden" form="form_salary_data" name="salary_process_id" id="salary_process_id">
                     <div class="d-grid gap-2 col-md-6 payment-section d-none mt-4">
-                        <button class="btn btn-block btn-primary w-100 save"
-
-                        type="button" id="save">
+                        <button class="btn btn-block btn-primary w-100 save" type="button" id="save">
                             <i class="fa fa-save"></i> &nbsp; Save
                         </button>
                     </div>
@@ -832,7 +830,9 @@
                         ['<button class="save">Yes</button>', function(instance, toast, button, e, inputs) {
 
                             save();
-                            instance.hide({ transitionOut: 'fadeOut' }, toast, 'button');
+                            instance.hide({
+                                transitionOut: 'fadeOut'
+                            }, toast, 'button');
                         }, true],
                         ['<button>No</button>', function(instance, toast, button, e, inputs) {
                             instance.hide({
@@ -842,8 +842,38 @@
                     ],
 
                 });
-            } else {
-            }
+            } else {}
+        }
+
+        function clear() {
+            $('.salary-section').addClass('d-none');
+            $('.allowance-section').addClass('d-none');
+            $('.deduction-section').addClass('d-none');
+            $('.payment-section').addClass('d-none');
+
+            $('#salary-table tbody').empty();
+            $('#allowance-salary-table tbody').empty();
+            $('#deduction-salary-table tbody').empty();
+            $('.payment-details-process').empty();
+            $('.gross_salary').text('-');
+            $('.allowance').text('-');
+            $('.deductions').text('-');
+            $('.net_salary').html('<strong>-</strong>');
+
+            $('.employee_name').text('-');
+            $('.designation').text('-');
+            $('.department').text('-');
+            $('.employee_type').text('-');
+            $('.company').text('-');
+            $('.doj').text('-');
+            $('.cod').text('-');
+
+            $('#process_date').val('');
+            $('#employee_id').val(null).trigger('change');
+            $('#company_type').val(null).trigger('change');
+            $('#company_id').val(null).trigger('change');
+            // #hold-toggle
+            $('#hold-toggle').addClass('d-none');
         }
 
         function save() {
@@ -887,35 +917,7 @@
 
                         message(res.message, '#29912b', 'white', 'error', 'Success');
 
-                        $('.salary-section').addClass('d-none');
-                        $('.allowance-section').addClass('d-none');
-                        $('.deduction-section').addClass('d-none');
-                        $('.payment-section').addClass('d-none');
-
-                        $('#salary-table tbody').empty();
-                        $('#allowance-salary-table tbody').empty();
-                        $('#deduction-salary-table tbody').empty();
-                        $('.payment-details-process').empty();
-                        $('.gross_salary').text('-');
-                        $('.allowance').text('-');
-                        $('.deductions').text('-');
-                        $('.net_salary').html('<strong>-</strong>');
-
-                        $('.employee_name').text('-');
-                        $('.designation').text('-');
-                        $('.department').text('-');
-                        $('.employee_type').text('-');
-                        $('.company').text('-');
-                        $('.doj').text('-');
-                        $('.cod').text('-');
-
-                        $('#process_date').val('');
-                        $('#employee_id').val(null).trigger('change');
-                        $('#company_type').val(null).trigger('change');
-                        $('#company_id').val(null).trigger('change');
-
-                        // #hold-toggle
-                        $('#hold-toggle').addClass('d-none');
+                        clear();
                     }
                 }
             });
@@ -923,32 +925,7 @@
 
         $(document).ready(function() {
             $('#clear').click(function() {
-                $('.salary-section').addClass('d-none');
-                $('.allowance-section').addClass('d-none');
-                $('.deduction-section').addClass('d-none');
-                $('.payment-section').addClass('d-none');
-
-                $('#salary-table tbody').empty();
-                $('#allowance-salary-table tbody').empty();
-                $('#deduction-salary-table tbody').empty();
-                $('.payment-details-process').empty();
-                $('.gross_salary').text('-');
-                $('.allowance').text('-');
-                $('.deductions').text('-');
-                $('.net_salary').html('<strong>-</strong>');
-
-                $('.employee_name').text('-');
-                $('.designation').text('-');
-                $('.department').text('-');
-                $('.employee_type').text('-');
-                $('.company').text('-');
-                $('.doj').text('-');
-                $('.cod').text('-');
-
-                $('#process_date').val('');
-                $('#employee_id').val(null).trigger('change');
-                $('#company_type').val(null).trigger('change');
-                $('#company_id').val(null).trigger('change');
+                clear();
             });
 
             $('#save').click(function() {
