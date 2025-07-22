@@ -192,7 +192,7 @@ class SalaryProcessDController extends Controller
                 ->where('payroll_item_id', $payroll_item_id)
                 ->first();
             $spd->amount = str_replace(',', '', $sp);
-            $spd->status = $request->salary_status=='on' ? 'Hold' : 'Proccesed';
+            $spd->status = $request->salary_status == 'on' ? 'Hold' : 'Proccesed';
             $spd->remark = $request->remark;
             $spd->save();
         }

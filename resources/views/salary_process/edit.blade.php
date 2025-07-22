@@ -723,8 +723,10 @@
                             $('#salary_process_id').val(value.salary_process_m_id);
                             if (value.type == 1) {
                                 var rowHtml = '<tr class="m-0 p-0">' +
-                                    '<td  class="m-0 p-0">' + value.item_name + '</td>' +
-                                    '<td  class="m-0 p-0"> <input type="text" disabled class="form-control form-control-sm" form="form_salary_data" name="payroll_id[' +
+                                    '<td  class="m-0 p-1">' + value.item_name + '</td>' +
+                                    '<td  class="m-0 p-1"> ' +
+                                    parseFloat(
+                                        value.amount).toLocaleString('en-US') + ' <input type="hidden" class="form-control form-control-sm" form="form_salary_data" name="payroll_id[' +
                                     value.payroll_item_id + ']" value="' +
                                     parseFloat(
                                         value.amount).toLocaleString('en-US') + '">'
