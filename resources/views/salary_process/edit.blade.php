@@ -881,6 +881,7 @@
         function save() {
             var allInputs = $("#form_salary_data").serialize();
             var formData = new FormData(form_salary_data);
+            formData.append('process_date', moment($('#process_date').val()).format("YYYY-MM-DD"));
 
             $.ajax({
                 beforeSend: function() {

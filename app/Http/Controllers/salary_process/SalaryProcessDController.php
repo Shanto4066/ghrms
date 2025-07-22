@@ -307,7 +307,6 @@ class SalaryProcessDController extends Controller
     public function editPost(Request $request)
     {
 
-        // dd($request->all());
         foreach ($request->payroll_id as $payroll_item_id => $sp) {
             $spd = SalaryProcessD::where('salary_process_m_id', $request->salary_process_id)
                 ->where('payroll_item_id', $payroll_item_id)
@@ -324,7 +323,7 @@ class SalaryProcessDController extends Controller
             $penalty->penalty_type = 'Salary';
             $penalty->salary_process_mid = $request->salary_process_id;
             $penalty->charge = $request->charge;
-            $penalty->penalty_date = date('Y-m-d', strtotime(str_replace('-', '/', $request->process_date)));
+            $penalty->penalty_date = $request->process_date;
             $penalty->reason = $request->reason;
             $penalty->leave_type_id = null;
             $penalty->action = 'Manual';
