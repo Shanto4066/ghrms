@@ -186,12 +186,13 @@ class SalaryProcessDController extends Controller
     public function editPost(Request $request)
     {
 
+        // dd($request->all());
         foreach ($request->payroll_id as $payroll_item_id => $sp) {
             $spd = SalaryProcessD::where('salary_process_m_id', $request->salary_process_id)
                 ->where('payroll_item_id', $payroll_item_id)
                 ->first();
             $spd->amount = str_replace(',', '', $sp);
-            $spd->status = $request->salary_status==1 ? 'Hold' : 'Proccesed';
+            $spd->status = $request->salary_status=='on' ? 'Hold' : 'Proccesed';
             $spd->remark = $request->remark;
             $spd->save();
         }

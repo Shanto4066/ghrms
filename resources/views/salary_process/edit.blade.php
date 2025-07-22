@@ -265,11 +265,7 @@
                                         class="show-code form-check-input me-0 ms-3" name="salary_status" type="checkbox">
                                 </div>
 
-                                <div class="form-check d-none mt-2" id="remark">
-                                    <label class="form-check-label ms-0 ms-sm-2 w3-text-black"
-                                        for="show-example-2"><b>Remarks (if any)</b></label>
-                                    <textarea form="form_salary_data" class="form-control" id="remark_val" name="remark" cols="3" rows="4"></textarea>
-                                </div>
+
 
                             </div>
                         </div>
@@ -449,7 +445,9 @@
                     </div>
                     <input type="hidden" form="form_salary_data" name="salary_process_id" id="salary_process_id">
                     <div class="d-grid gap-2 col-md-6 payment-section d-none mt-4">
-                        <button class="btn btn-block btn-primary w-100" type="button" id="save">
+                        <button class="btn btn-block btn-primary w-100 save"
+
+                        type="button" id="save">
                             <i class="fa fa-save"></i> &nbsp; Save
                         </button>
                     </div>
@@ -708,10 +706,9 @@
                             if (value.status == 'Hold') {
                                 $('#salary_status').prop('checked', true);
                                 $('#remark').removeClass('d-none');
-                                $('#remark_val').val(value.remark);
+                                // $('#remark_val').val(value.remark);
                             } else {
-                                $('#remark_val').val();
-
+                                // $('#remark_val').val();
                             }
 
                             if (value.type == 1) {
@@ -729,7 +726,7 @@
                             if (value.type == 1) {
                                 var rowHtml = '<tr class="m-0 p-0">' +
                                     '<td  class="m-0 p-0">' + value.item_name + '</td>' +
-                                    '<td  class="m-0 p-0"> <input type="text" class="form-control form-control-sm" form="form_salary_data" name="payroll_id[' +
+                                    '<td  class="m-0 p-0"> <input type="text" disabled class="form-control form-control-sm" form="form_salary_data" name="payroll_id[' +
                                     value.payroll_item_id + ']" value="' +
                                     parseFloat(
                                         value.amount).toLocaleString('en-US') + '">'
@@ -779,11 +776,11 @@
 
                         $.each(data.empPayD, function(index, payment) {
                             var rowHtml = '<tr>' +
-                                '<td> <input class="form-control form-control-sm" type="text" value="' +
+                                '<td> <input class="form-control form-control-sm" disable type="text" value="' +
                                 payment.payment_type + '"></td>' +
-                                '<td> <input class="form-control form-control-sm" type="text" value="' +
+                                '<td> <input class="form-control form-control-sm" disable type="text" value="' +
                                 (payment.bank_name ? payment.bank_name : '-') + '"></td>' +
-                                '<td> <input class="form-control form-control-sm" type="text" value="' +
+                                '<td> <input class="form-control form-control-sm" disable type="text" value="' +
                                 (payment.account_no ? payment.account_no : '-') + '"></td>' +
                                 '</tr>';
                             $('.payment-section').removeClass('d-none');
@@ -806,24 +803,124 @@
 
         function holdFullSalary() {
             var toggleStatus = $('#salary_status').prop('checked');
-            console.log(toggleStatus);
 
-            if (toggleStatus==true) {
-                var result = confirm("Are you sure you want to hold the full salary?");
-                if (result) {
-                    $('#salary_status').val(1);
-                    $('#remark').removeClass('d-none');
-                } else {
-                    $('#salary_status').val(0).prop('checked', false);
-                    $('#remark_val').val();
-                }
-            }else{
+            if (toggleStatus == true) {
 
-                $('#remark').addClass('d-none');
 
-                $('#remark_val').val('');
+                iziToast.info({
+                    timeout: 20000,
+                    overlay: true,
+                    displayMode: 'once',
+                    id: 'inputs',
+                    zindex: 999,
+                    title: 'Are you sure you want to hold the full salary?',
+                    message: '',
+                    position: 'center',
+                    drag: false,
+                    inputs: [
+
+                        ['<input type="text" placeholder="Remark" form="form_salary_data" class="form-control" id="remark_val" name="remark">',
+                            'keyup',
+                            function(instance, toast, input, e) {
+                                // console.info(input.value);
+                            },
+                            true
+                        ]
+
+                    ],
+                    buttons: [
+                        ['<button class="save">Yes</button>', function(instance, toast, button, e, inputs) {
+
+                            save();
+                            instance.hide({ transitionOut: 'fadeOut' }, toast, 'button');
+                        }, true],
+                        ['<button>No</button>', function(instance, toast, button, e, inputs) {
+                            instance.hide({
+                                transitionOut: 'fadeOut'
+                            }, toast, 'button');
+                        }]
+                    ],
+
+                });
+            } else {
             }
         }
+
+        function save() {
+            var allInputs = $("#form_salary_data").serialize();
+            var formData = new FormData(form_salary_data);
+
+            $.ajax({
+                beforeSend: function() {
+                    $('#llogo').show();
+                },
+                error: function(res) {
+                    $('#llogo').hide();
+                    const ErrowArray = res.responseJSON['message'];
+                    const EE = res.responseJSON['exception'];
+                    const msgs = ErrowArray.split(':');
+                    if (EE == 'ErrorException') {
+
+                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                    } else {
+                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                    }
+                },
+                complete: function() {
+                    $('#llogo').hide();
+                },
+                type: 'POST',
+                url: "{{ route('payroll.salary.process.editPost') }}",
+                cache: false,
+                contentType: false,
+                processData: false,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: formData,
+                success: function(res) {
+
+                    if (res.types == 'e') {
+                        message(res.message, '#FF0000', 'white', 'error', 'error');
+
+                    } else {
+
+                        message(res.message, '#29912b', 'white', 'error', 'Success');
+
+                        $('.salary-section').addClass('d-none');
+                        $('.allowance-section').addClass('d-none');
+                        $('.deduction-section').addClass('d-none');
+                        $('.payment-section').addClass('d-none');
+
+                        $('#salary-table tbody').empty();
+                        $('#allowance-salary-table tbody').empty();
+                        $('#deduction-salary-table tbody').empty();
+                        $('.payment-details-process').empty();
+                        $('.gross_salary').text('-');
+                        $('.allowance').text('-');
+                        $('.deductions').text('-');
+                        $('.net_salary').html('<strong>-</strong>');
+
+                        $('.employee_name').text('-');
+                        $('.designation').text('-');
+                        $('.department').text('-');
+                        $('.employee_type').text('-');
+                        $('.company').text('-');
+                        $('.doj').text('-');
+                        $('.cod').text('-');
+
+                        $('#process_date').val('');
+                        $('#employee_id').val(null).trigger('change');
+                        $('#company_type').val(null).trigger('change');
+                        $('#company_id').val(null).trigger('change');
+
+                        // #hold-toggle
+                        $('#hold-toggle').addClass('d-none');
+                    }
+                }
+            });
+        }
+
         $(document).ready(function() {
             $('#clear').click(function() {
                 $('.salary-section').addClass('d-none');
@@ -855,50 +952,8 @@
             });
 
             $('#save').click(function() {
-
-                var allInputs = $("#form_salary_data").serialize();
-                var formData = new FormData(form_salary_data);
-
-                $.ajax({
-                    beforeSend: function() {
-                        $('#llogo').show();
-                    },
-                    error: function(res) {
-                        $('#llogo').hide();
-                        const ErrowArray = res.responseJSON['message'];
-                        const EE = res.responseJSON['exception'];
-                        const msgs = ErrowArray.split(':');
-                        if (EE == 'ErrorException') {
-
-                            message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
-                        } else {
-                            message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
-                        }
-                    },
-                    complete: function() {
-                        $('#llogo').hide();
-                    },
-                    type: 'POST',
-                    url: "{{ route('payroll.salary.process.editPost') }}",
-                    cache: false,
-                    contentType: false,
-                    processData: false,
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    data: formData,
-                    success: function(res) {
-
-                        if (res.types == 'e') {
-                            message(res.message, '#FF0000', 'white', 'error', 'error');
-
-                        } else {
-
-                            message(res.message, '#29912b', 'white', 'error', 'Success');
-                        }
-                    }
-                });
-            })
+                save();
+            });
         })
     </script>
 @endsection
