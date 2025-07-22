@@ -776,11 +776,11 @@
 
                         $.each(data.empPayD, function(index, payment) {
                             var rowHtml = '<tr>' +
-                                '<td> <input class="form-control form-control-sm" disable type="text" value="' +
+                                '<td> <input class="form-control form-control-sm" disabled type="text" value="' +
                                 payment.payment_type + '"></td>' +
-                                '<td> <input class="form-control form-control-sm" disable type="text" value="' +
+                                '<td> <input class="form-control form-control-sm" disabled type="text" value="' +
                                 (payment.bank_name ? payment.bank_name : '-') + '"></td>' +
-                                '<td> <input class="form-control form-control-sm" disable type="text" value="' +
+                                '<td> <input class="form-control form-control-sm" disabled type="text" value="' +
                                 (payment.account_no ? payment.account_no : '-') + '"></td>' +
                                 '</tr>';
                             $('.payment-section').removeClass('d-none');
