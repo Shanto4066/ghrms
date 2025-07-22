@@ -289,7 +289,7 @@
             serverSide: false,
             ordering: false,
             paging: true,
-            pageLength: 5,
+            pageLength: 10,
             lengthMenu: [
                 [5, 10, 50, 100, -1],
                 [5, 10, 50, 100, "All"]
@@ -324,11 +324,11 @@
                 {
                     title: '<i class="fas fa-building me-2"></i>Department & Created By',
                     render: function(data, type, row) {
-                        // console.log(row.department.depart_name);
+                        // console.log(row.DT_RowIndex,row.department);
 
                         var dept = row.department.depart_name || '';
-                        var created_by = row.created_by.name || '';
-                        console.log(row);
+                        var created_by = ({{ auth()->user()->role_id }} == 1) ? row.created_by.name : row.created_by_emp.name || '';
+                        // console.log(row);
 
                         return '<i class="fas fa-sitemap me-2"></i>' + dept +
                             '<br><small class="w3-text-blue"><i class="fas fa-user me-2"></i>' +

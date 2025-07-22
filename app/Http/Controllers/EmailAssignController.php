@@ -12,8 +12,8 @@ class EmailAssignController extends Controller
 {
     public function index()
     {
-        $emails      = Email::where('status', 'Active')->get();
-        $emps        = Emp::where('status', 'Active')->get();
+        $emails      = Email::where('status', 'Active')->orWhere('status', 'Suspend')->get();
+        $emps        = Emp::where('status', 'Active')->orWhere('status', 'Inactive')->get();
         $assignedEmp = Emp::where('status', 'Active')->where('department_id', '11')->get();
 
         return view('domain.emailAssign.index', compact('emails', 'emps', 'assignedEmp'));
@@ -25,7 +25,7 @@ class EmailAssignController extends Controller
             ->join('users', 'email_assigns.created_by', '=', 'users.id')
             ->join('emails', 'email_assigns.email', '=', 'emails.id')
             ->join('v_emp_info', 'email_assigns.emp_mid', '=', 'v_emp_info.id')
-            ->selectRaw('email_assigns.*,emails.email as email_name,users.name as createdBy,email_assigns.id as idd,v_emp_info.full_name as full_name,v_emp_info.desig_name as desig_name,v_emp_info.company as company_name,v_emp_info.depart_name as depart_name,emp_name(email_assigns.email_assigned_by) as assignedBy');
+            ->selectRaw('email_assigns.*,emails.email as email_name,users.name as createdBy,email_assigns.id as idd,v_emp_info.full_name as full_name,v_emp_info.desig_name as desig_name,v_emp_info.company as company_name,v_emp_info.depart_name as depart_name,emp_name(email_assigns.email_assigned_by) as assignedBy,v_emp_info.office_location');
         // ->groupBy('email_assigns.email')
         return DataTables::of($data)
             ->addIndexColumn()
@@ -34,7 +34,7 @@ class EmailAssignController extends Controller
 
     public function store(Request $request)
     {
-
+        // dd($request->assign_id);
 
         $validator = validator($request->all(),
             ['email' => 'required'],
@@ -48,14 +48,14 @@ class EmailAssignController extends Controller
 
         if ($request->assign_id > 0) {
 
-            $assEmail = EmailAssign::where('id', $request->assign_id)->get();
-            foreach ($assEmail as $assEm) {
-                $assEm->delete();
-            }
+            $assEmail = EmailAssign::where('id', $request->assign_id)->first();
+            // foreach ($assEmail as $assEm) {
+            //     $assEm->delete();
+            // }
 
-            foreach ($request->employee_id as $eid) {
-                $assEmail                    = new EmailAssign;
-                $assEmail->emp_mid           = $eid;
+            // foreach ($request->employee_id as $eid) {
+            //     $assEmail                    = new EmailAssign;
+                $assEmail->emp_mid           = $request->employee_id;
                 $assEmail->email             = $request->email;
                 $assEmail->display_name      = $request->display_name;
                 $assEmail->assign_date       = $request->assign_date;
@@ -67,15 +67,15 @@ class EmailAssignController extends Controller
                 $assEmail->subscribe_all = $request->subscribe_all == 1 ? '1': '0';
 
                 $assEmail->save();
-            }
+            // }
 
             return response()->json(['messege' => 'Eamil assign to employee(s) successfully.', 'types' => 's']);
         } else {
 
-            foreach ($request->employee_id as $eid) {
+            // foreach ($request->employee_id as $eid) {
 
                 $assEmail                    = new EmailAssign;
-                $assEmail->emp_mid           = $eid;
+                $assEmail->emp_mid           = $request->employee_id;
                 $assEmail->email             = $request->email;
                 $assEmail->display_name      = $request->display_name;
                 $assEmail->assign_date       = $request->assign_date;
@@ -85,7 +85,7 @@ class EmailAssignController extends Controller
                 $assEmail->web = $request->web == 1 ? '1': '0';
                 $assEmail->subscribe_all = $request->subscribe_all == 1 ? '1': '0';
                 $assEmail->save();
-            }
+            // }
 
             return response()->json(['messege' => 'Eamil assign to employee(s) successfully.', 'types' => 's']);
         }
@@ -95,10 +95,15 @@ class EmailAssignController extends Controller
     {
         $assEmail = EmailAssign::where('id',  $request->assign_email_id)->first();
 
-        if($assEmail->status == 'Active'){
-            $assEmail->status = 'Deactive';
-        }else{
-            $assEmail->status = 'Active';
+        if($request->status == 'Assigned'){
+            $assEmail->status = 'Assigned';
+        }
+        else if($request->status == 'Revoked'){
+            $assEmail->status = 'Revoked';
+        }
+
+        else{
+            $assEmail->status = 'Open';
         }
         $assEmail->save();
 

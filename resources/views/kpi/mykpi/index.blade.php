@@ -38,18 +38,22 @@
         }
 
         /* Important part */
-        .modal-body{
-    height: 250px;
-    overflow-y: auto;
-}
+        .modal-body {
+            height: 250px;
+            overflow-y: auto;
+        }
 
-@media (min-height: 500px) {
-    .modal-body { height: 400px; }
-}
+        @media (min-height: 500px) {
+            .modal-body {
+                height: 400px;
+            }
+        }
 
-@media (min-height: 800px) {
-    .modal-body { height: 600px; }
-}
+        @media (min-height: 800px) {
+            .modal-body {
+                height: 600px;
+            }
+        }
     </style>
 @endsection
 
@@ -116,14 +120,16 @@
     </div>
 
     <div class="box p-5">
-        <table class="table table-hover table-striped" id="EntryTable" width="100%">
-            <thead>
-                <tr class="intro-y">
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-hover table-striped" id="EntryTable" width="100%">
+                <thead>
+                    <tr class="intro-y">
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <!-- Modal -->
@@ -670,7 +676,7 @@
             var formData = $('#kpi-details-form').serialize();
 
             var comment = $('#own_comment').val();
-            if(comment == '') {
+            if (comment == '') {
                 message('Please provide a comment.', '#FF0000', 'white', 'Error', 'Error');
                 return;
             }

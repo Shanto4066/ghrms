@@ -511,9 +511,9 @@ class SideMenu
                 ],
             ],
 
-            'Payrolls'     => [
+            'Payroll'     => [
                 'icon'     => 'file-text',
-                'title'    => 'Payrolls',
+                'title'    => 'Payroll',
                 'sub_menu' => [
 
                     'salary_process' => [
@@ -522,7 +522,7 @@ class SideMenu
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title'      => 'Salary Process',
+                        'title'      => 'Payroll Process',
                     ],
                     'salary_edit' => [
                         'icon'       => 'airplay',
@@ -530,7 +530,7 @@ class SideMenu
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title'      => 'Salary Edit',
+                        'title'      => 'Payroll Edit',
                     ],
                     'npb_upload' => [
                         'icon'       => 'airplay',
@@ -546,7 +546,7 @@ class SideMenu
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title'      => 'Salary Summary',
+                        'title'      => 'Payroll Summary',
                     ],
                     'salary_reports' => [
                         'icon'       => 'airplay',

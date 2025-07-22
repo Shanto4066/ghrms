@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('email');
             $table->string('display_name');
             $table->date('assign_date');
-            $table->date('email_assigned_by');
+            $table->integer('email_assigned_by');
 
             $table->boolean('work_status');
             $table->boolean('mobile');

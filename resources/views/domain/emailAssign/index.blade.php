@@ -50,6 +50,7 @@
                     <div class="modal-header">
                         <i data-feather="plus-square" class="w-5 h-5 me-2"></i>
                         <h2 class="fw-medium fs-base me-auto"><span class="l_type">New Email</span></h2>
+                        <span id="employee_email_assign_status" style="font-size: 20px;"></span>
                     </div>
                     <!-- END: Modal Header -->
                     <!-- BEGIN: Modal Body -->
@@ -81,12 +82,14 @@
                                             <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <select class="form-control employee_id select2" multiple="multiple"
-                                                            name="employee_id[]" form="myform" id="employee_id">
-                                                            {{-- <option value="">Select One</option> --}}
+                                                        <select class="form-control employee_id select2" name="employee_id"
+                                                            form="myform" id="employee_id">
+                                                            <option value="">Select One</option>
                                                             @foreach ($emps as $emp)
                                                                 <option value="{{ $emp->id }}">{{ $emp->full_name }}
-                                                                    [{{ $emp->emp_code }}]
+                                                                    [{{ $emp->emp_code }} |
+                                                                    {{ $emp->designation->desig_name ?? '' }} |
+                                                                    {{ $emp->department->depart_name ?? '' }}]</option>
                                                                 </option>
                                                             @endforeach
                                                         </select>
@@ -100,7 +103,7 @@
                                                     <div class="form-label-group in-border">
                                                         <select class="form-control email select2" name="email"
                                                             form="myform" id="email">
-                                                            <option value="">Select One</option>
+                                                            <option value="" selected>Select One</option>
                                                             @foreach ($emails as $email)
                                                                 <option value="{{ $email->id }}">
                                                                     {{ $email->email }}</option>
@@ -267,8 +270,9 @@
                                                         <select class="form-control estatus select2" name="status"
                                                             form="myformChange" id="estatus">
                                                             <option value="">Select One</option>
-                                                            <option value="Active" selected>Active</option>
-                                                            <option value="Deactive">Deactive</option>
+                                                            <option value="Assigned" selected>Assigned</option>
+                                                            <option value="Revoked">Revoked</option>
+                                                            <option value="Open">Open</option>
                                                         </select>
                                                         <label for="Status">Status</label>
                                                     </div>
@@ -370,6 +374,14 @@
         //Call New Form
         function new_button() {
             $('#email_assign_modal').modal('show');
+
+            $('#email_assigned_by option:first').prop('selected', true).trigger("change"); // reset dropdown value
+            $('#employee_id').val(null).trigger('change');
+
+            $('#email option:first').prop('selected', true).trigger("change"); // reset dropdown value
+            $('#email').val(null).trigger('change');
+            $('#display_name').val('');
+            $('#assign_date').val();
         }
 
         function modalClose() {
@@ -457,7 +469,7 @@
 
                         $('.select2').val(null).trigger('change');
                         $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-                            // $.switcher();
+
                         });
 
 
@@ -516,10 +528,10 @@
 
                             $('.select2').val(null).trigger('change');
                             $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-                                $.switcher();
+                                // $.switcher();
 
                             });
-                            window.location.href = "/email-assign-list/";
+                            // window.location.href = "/email-assign-list/";
                         }
                     }
                 });
@@ -533,18 +545,20 @@
                 responsive: false,
                 processing: false,
                 serverSide: false,
+                stateSave: true,
 
                 ajax: "{{ route('emailAssign.get-email-assign') }}",
                 columnDefs: [{
                     "defaultContent": "-",
                     "targets": "_all",
                 }],
-                columns: [
-                    {
+                columns: [{
                         data: 'DT_RowIndex',
-                        name: 'DT_RowIndex'
+                        name: 'DT_RowIndex',
+                        width: '5%',
                     },
                     {
+                        width: '10%',
                         data: 'email',
                         render: function(data, type, row) {
                             var html = '';
@@ -554,11 +568,20 @@
 
                     },
                     {
+                        width: '25%',
+
                         data: 'display_name',
-                        name: 'display_name',
+                        // name: 'display_name',
+                        render: function(data, type, row) {
+                            var html = '';
+                            html += '<span class="" style="white-space: normal;">' + row
+                                .display_name + '</span>';
+
+                            return html;
+                        }
                     },
                     {
-                        width: '15%',
+                        width: '25%',
                         data: 'full_name',
                         render: function(data, type, row) {
                             var html = '';
@@ -569,10 +592,14 @@
                             html += '<small class="w3-text-black">' + row.depart_name + '</small>';
                             html += '<br>';
                             html += '<small class="w3-text-blue">' + row.company_name + '</small>';
+                            html += '<br>';
+                            html += '<small class="w3-text-black">' + row.office_location +
+                                '</small>';
                             return html;
                         }
                     },
                     {
+                        width: '10%',
                         data: 'web',
                         render: function(data, type, row) {
                             var html = '';
@@ -600,6 +627,7 @@
                         }
                     },
                     {
+                        width: '10%',
                         data: 'assign_date',
                         render: function(data, type, row) {
                             var html = '';
@@ -612,21 +640,33 @@
                         }
                     },
                     {
+                        width: '5%',
                         data: 'status',
                         render: function(data, row) {
-                            if (data == 'Deactive') {
+
+                            // console.log(data);
+
+
+                            if (data == 'Revoked') {
                                 var html = '';
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill fs-xs w3-deep-orange text-white cursor-pointer fw-medium">';
-                                html += ' Deactive </span>';
+                                html += ' Revoked </span>';
 
                                 return html;
 
-                            } else if (data == 'Active') {
+                            } else if (data == 'Assigned') {
                                 var html = '';
                                 html +=
                                     '<span class="py-1 px-2 rounded-pill fs-xs bg-success text-white cursor-pointer fw-medium">';
-                                html += 'Active </span>';
+                                html += 'Assigned </span>';
+
+                                return html;
+                            } else if (data == 'Open') {
+                                var html = '';
+                                html +=
+                                    '<span class="py-1 px-2 rounded-pill fs-xs w3-blue text-white cursor-pointer fw-medium">';
+                                html += 'Open </span>';
 
                                 return html;
                             }
@@ -648,6 +688,7 @@
 
 
                     {
+                        width: '10%',
                         render: function(data, type, row) {
 
                             var idd = "'" + row.id + "'";
@@ -676,10 +717,16 @@
                                 ',' + employee_id + ',' + display_name + ',' + work_status + ',' +
                                 web + ',' + mobile + ',' + subscribe_all + ');">';
                             html += '<i class="fa fa-edit"></i> </button>';
-                            if (row.status == 'Active') {
+                            if (row.status == 'Assigned') {
 
                                 html +=
-                                    '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1 w3-text-white" style="width: 30px" onclick="statusChange(' +
+                                    '<button type="button" class="btn btn-sm w3-deep-orange hvr-grow m-1 w3-text-white" style="width: 30px" onclick="statusChange(' +
+                                    idd + ',' + status + ');">';
+                                html += '<i class="fa fa-arrows-rotate"></i> </button>';
+                            } else if (row.status == 'Open') {
+
+                                html +=
+                                    '<button type="button" class="btn btn-sm w3-blue hvr-grow m-1 w3-text-white" style="width: 30px" onclick="statusChange(' +
                                     idd + ',' + status + ');">';
                                 html += '<i class="fa fa-arrows-rotate"></i> </button>';
                             } else {
@@ -690,9 +737,9 @@
                             }
 
                             html +=
-                                    '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1 w3-text-white" style="width: 30px" onclick="DeleteAssignEmail(' +
-                                    idd + ',' + status + ');">';
-                                html += '<i class="fa fa-trash"></i> </button>';
+                                '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1 w3-text-white" style="width: 30px" onclick="DeleteAssignEmail(' +
+                                idd + ',' + status + ');">';
+                            html += '<i class="fa fa-trash"></i> </button>';
 
                             html += '</div>';
                             return html;
@@ -709,6 +756,20 @@
         function edit(idd, domain, email, status, created_at, assign_date, email_assigned_by, employee_id, display_name,
             work_status, web, mobile, subscribe_all) {
 
+            // console.log(status);
+
+            if (status == 'Assigned') {
+                status = 'Assigned';
+                $('#employee_email_assign_status').html('<span class="badge bg-success">' + status + '</span>');
+
+            } else if (status == 'Revoked') {
+                status = 'Revoked';
+                $('#employee_email_assign_status').html('<span class="badge w3-red">' + status + '</span>');
+
+            } else if (status == 'Open') {
+                status = 'Open';
+                $('#employee_email_assign_status').html('<span class="badge w3-blue">' + status + '</span>');
+            }
 
             $('#email_assign_modal').modal('show');
 
@@ -758,6 +819,7 @@
             $('#assign_email_id').val(idd);
             $('#estatus').val(status).change();
         }
+
         function DeleteAssignEmail(idd, status) {
             // console.log(idd, status);
 

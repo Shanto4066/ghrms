@@ -16,6 +16,8 @@
         <script src="{{ asset('resources/js/jquery.rotate.js') }}"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.js"></script>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/js/iziToast.min.js"></script>
         <script src="//cdn.ckeditor.com/4.21.0/full/ckeditor.js"></script>
 
         <script src="{{ asset('/resources/js/myfunctions.js') }}"></script>

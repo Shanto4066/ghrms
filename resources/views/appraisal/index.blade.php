@@ -356,7 +356,7 @@
                 {
                     title: '<i class="fas fa-tools me-2 text-primary"></i>Actions',
                     render: function(data, type, row) {
-                        console.log(row);
+                        // console.log(row);
                         const weight = parseFloat(row.total_weight) || 0;
                         var auth = '{{ Auth::user()->role_id }}';
 

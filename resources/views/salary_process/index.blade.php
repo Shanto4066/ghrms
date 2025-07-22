@@ -317,7 +317,8 @@
         function prefixCompanyIds(data, prefix) {
             return data.map(function(item) {
                 return {
-                    id: prefix + '-' + item.id,
+                    // id: prefix + '-' + item.id,
+                    id: item.id,
                     text: item.text
                 };
             });
@@ -486,7 +487,7 @@
 
             // Get bonus_type if it's a bonus process
             var bonus_type = $('#bonus_type').val();
-
+            var process_type = $('input[name="process_type"]:checked').val();
             // Send AJAX POST request
             $.ajax({
                 beforeSend: function() {

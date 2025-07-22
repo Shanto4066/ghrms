@@ -295,9 +295,15 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/npb-upload', [SalaryProcessDController::class, 'npbUpload'])->name('payroll.salary.npbUpload');
     Route::get('/salary-index', [SalaryProcessDController::class, 'index'])->name('payroll.salary.index');
 
-    //Salary Summery
-    Route::get('/salary-summery-index', [SalaryProcessDController::class, 'salarySummeryIndex'])->name('payroll.salary.summery.index');
-    Route::get('/salary-summery-datatable', [SalaryProcessDController::class, 'salarySummeryDatatable'])->name('payroll.salary.summery.datatable');
+    Route::get('/get-employees/{c_type}/{companyId}/{processDate}', [SalaryProcessDController::class, 'getEmployeesByCompany'])->name('payroll.salary.getEmployeesByCompany');
+
+    // Route::get('/get-employee-details/{employeeId}', [SalaryProcessDController::class, 'getEmployeesDetails'])->name('payroll.salary.getEmployeesByCompany');
+
+    Route::get('/get-employee-salary/{employeeId}/{processDate}', [SalaryProcessDController::class, 'getEmployeesSalaryDetails'])->name('payroll.salary.getEmployeesSalaryDetails');
+
+    // Route::get('/get-employee-payment-details/{employeeId}/{processDate}', [SalaryProcessDController::class, 'getEmployeesPaymentDetails'])->name('payroll.salary.getEmployeesPaymentDetails');
+
+    Route::post('/salary-details/employee', [SalaryProcessDController::class, 'editPost'])->name('payroll.salary.process.editPost');
 
 
     // weekend Management
