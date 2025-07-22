@@ -538,7 +538,7 @@ class SideMenu
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title'      => 'NSPB Upload',
+                        'title'      => 'NSP Upload',
                     ],
                     'salary_summary' => [
                         'icon'       => 'airplay',
