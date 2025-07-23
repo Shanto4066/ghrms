@@ -26,7 +26,7 @@ class Kpi extends Model
 
     public function kra()
     {
-        return $this->belongsTo(Kra::class);
+        return $this->belongsTo(Kra::class,'kra_id','id');
     }
 
     public function department()

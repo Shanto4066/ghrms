@@ -22,4 +22,9 @@ class Kra extends Model
     {
         return $this->belongsTo(departments::class);
     }
+
+    public function kraConfigures()
+    {
+        return $this->hasMany(KraConfigure::class);
+    }
 }

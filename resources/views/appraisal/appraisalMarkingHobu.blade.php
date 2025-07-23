@@ -599,7 +599,7 @@
                             <div class="mb-3 mt-4">
 
                                 <label class="form-label fw-bold">Comments & Remarks</label>
-                                <textarea class="form-control" name="remarks" rows="3" placeholder="Enter your remarks here..."></textarea>
+                                <textarea class="form-control" id="remarkss" name="remarks" rows="3" placeholder="Enter your remarks here..."></textarea>
                             </div>
                             <div class="text-end">
                                 <button type="button" class="btn btn-primary" onclick="submitAppraisal()">Submit
@@ -791,6 +791,13 @@
 
         // Submit Appraisal Function
         function submitAppraisal() {
+            var remarkss = $('#remarkss').val();
+
+            if (remarkss === '') {
+                message('Please Enter comment & remarks', '#FF0000', 'white', 'error', 'Error');
+                $('#remarkss').focus();
+                return false;
+            }
             const scores = calculateScores();
             const formData = {
                 emp_mid: '{{ $kpi_assign[0]->emp_id }}',

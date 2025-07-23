@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Kpi;
 
 use App\Http\Controllers\Controller;
@@ -46,34 +47,27 @@ class KpiController extends Controller
     public function getList()
     {
 
-        // $data = Kpi::with(['kra', 'kra.department', 'createdBy'])->get();
-
         if ((Auth::user()->role_id == 1) || (Auth::user()->role_id == 11)) {
-            $data = Kpi::with(['kra', 'department', 'kra.department', 'createdBy', 'assignments' => function ($query) {
-                $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
-                    ->groupBy('kpi_id');
-            }])->get();
-            // dd($data);
-        } else {
-            $data = Kpi::with(['kra', 'department', 'kra.department', 'createdByEmp', 'assignments' => function ($query) {
+            $data = Kpi::with(['kra', 'department', 'createdBy', 'kra.kraConfigures', 'assignments' => function ($query) {
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])
-            // ->whereHas('kra.department', function ($query) {
-            //     $query->where('id', Auth::user()->emp_detail->department_id);
-            // })
-            ->join('kras as r', 'kpis.kra_id', '=', 'r.id')
-            ->leftJoin('kra_configures as kc', 'r.id', '=', 'kc.kra_id')
-            ->where('kpis.department_id', Auth::user()->emp_detail->department_id)
-            ->where('kc.emp_mid', Auth::user()->emp_id)
-            ->get();
-
+                ->get();
+        } else {
+            $data = Kpi::with(['kra', 'department', 'createdBy', 'kra.kraConfigures', 'assignments' => function ($query) {
+                $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
+                    ->groupBy('kpi_id');
+            }])
+                ->where('kpis.department_id', Auth::user()->emp_detail->department_id)
+                ->where('kpis.created_by', Auth::user()->id)
+                ->get();
         }
+
+        // dd($data);
 
         return DataTables::of($data)
             ->addIndexColumn()
             ->make(true);
-
     }
 
     public function store(Request $request)
@@ -123,7 +117,6 @@ class KpiController extends Controller
         if (Auth::user()->role_id == 1) {
             # code...
             $kraConfigs = KraConfigure::pluck('kra_id')->toArray();
-
         } else {
 
             $kraConfigs = KraConfigure::where('department_id', $emp_info->department_id)->pluck('kra_id')->toArray();
@@ -136,6 +129,8 @@ class KpiController extends Controller
 
     public function SaveKraConfiguration(Request $request)
     {
+
+        // dd($request->all());
 
         $data = $request->input('selectedData'); // expects array of {kra_id, department_id}
 
@@ -158,5 +153,4 @@ class KpiController extends Controller
 
         return response()->json(['status' => 'success', 'message' => 'KRA configuration saved successfully.']);
     }
-
 }

@@ -327,7 +327,7 @@
                         // console.log(row.DT_RowIndex,row.department);
 
                         var dept = row.department.depart_name || '';
-                        var created_by = ({{ auth()->user()->role_id }} == 1) ? row.created_by.name : row.created_by_emp.name || '';
+                        var created_by = row.created_by.name;
                         // console.log(row);
 
                         return '<i class="fas fa-sitemap me-2"></i>' + dept +
