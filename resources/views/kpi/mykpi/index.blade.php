@@ -676,6 +676,11 @@
             var formData = $('#kpi-details-form').serialize();
 
             var comment = $('#own_comment').val();
+            var own_assessment = $('#own_assessment').val();
+            if (own_assessment == '') {
+                message('Please provide own achievement value.', '#FF0000', 'white', 'Error', 'Error');
+                return;
+            }
             if (comment == '') {
                 message('Please provide a comment.', '#FF0000', 'white', 'Error', 'Error');
                 return;

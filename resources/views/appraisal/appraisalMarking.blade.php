@@ -772,7 +772,7 @@
                                 <div class="mb-3 mt-4">
 
                                     <label class="form-label"><b>Comments & Remarks</b></label>
-                                    <textarea class="form-control" name="remarks" rows="3" placeholder="Enter your remarks here..."></textarea>
+                                    <textarea class="form-control" id="remarkss" name="remarks" rows="3" placeholder="Enter your remarks here..."></textarea>
                                 </div>
                                 <div class="text-end">
                                     <button type="button" class="btn btn-primary" onclick="submitAppraisal()">Submit
@@ -1012,6 +1012,7 @@
 
         // Submit Appraisal Function
         function submitAppraisal() {
+
             const count = '{{ $count }}';
             if (count > 0) {
                 if ($("#agreed").prop('checked') != true) {
@@ -1035,6 +1036,14 @@
                     $('#lm_recomended_designation').focus();
                     return false;
                 }
+            }
+
+            var remarkss = $('#remarkss').val();
+
+            if (remarkss == '') {
+                message('Please Enter comment & remarks', '#FF0000', 'white', 'error', 'Error');
+                $('#remarkss').focus();
+                return false;
             }
 
             const scores = calculateScores();
