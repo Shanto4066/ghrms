@@ -530,7 +530,7 @@
                             // $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
 
                             // });
-                            $('#EntryTable').DataTable().reload(null, false);
+                            $('#EntryTable').DataTable().reload(null, true);
                             // window.location.href = "/email-assign-list/";
                         }
                     }
