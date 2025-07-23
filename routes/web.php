@@ -299,6 +299,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/salary-summery-index', [SalaryProcessDController::class, 'salarySummeryIndex'])->name('payroll.salary.summery.index');
     Route::get('/salary-summery-datatable', [SalaryProcessDController::class, 'salarySummeryDatatable'])->name('payroll.salary.summery.datatable');
     Route::get('/get-employees/{c_type}/{companyId}/{processDate}', [SalaryProcessDController::class, 'getEmployeesByCompany'])->name('payroll.salary.getEmployeesByCompany');
+    Route::delete('/delete-salary-summery/{id}', [SalaryProcessDController::class, 'deleteSalarySummery'])->name('payroll.salary.deleteSalarySummery');
 
     // Route::get('/get-employee-details/{employeeId}', [SalaryProcessDController::class, 'getEmployeesDetails'])->name('payroll.salary.getEmployeesByCompany');
 

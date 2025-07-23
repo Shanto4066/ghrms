@@ -267,7 +267,19 @@ class SalaryProcessDController extends Controller
         return response()->json($employees);
     }
 
-
+    public function deleteSalarySummery($id)
+    {
+        try{
+            DB::beginTransaction();
+            $salarySummery = SalaryProcessM::find($id);
+            $salarySummery->delete();
+            DB::commit();
+            return response()->json(['message' => 'Salary summery deleted successfully'], 200);
+        }catch(Exception $e){
+            DB::rollBack();
+            return response()->json(['message' => $e->getMessage()], 500);
+        }
+    }
 
     public function getEmployeesSalaryDetails($employeeId, $processDate)
     {
