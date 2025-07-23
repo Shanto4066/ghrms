@@ -528,7 +528,6 @@
 
                             $('.select2').val(null).trigger('change');
                             // $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-
                             // });
                             $('#EntryTable').DataTable().reload(null, true);
                             // window.location.href = "/email-assign-list/";
