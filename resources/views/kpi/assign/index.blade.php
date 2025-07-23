@@ -332,7 +332,7 @@
                                         <label class="form-label">
                                             <i class="fas fa-bullseye me-1"></i>Target
                                         </label>
-                                        <input type="text" class="form-control" id="target" name="target"
+                                        <input type="number" class="form-control" id="target" name="target"
                                             required disabled>
                                         <div class="invalid-feedback">Please enter a valid target number.</div>
                                     </div>
