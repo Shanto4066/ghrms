@@ -527,10 +527,10 @@
                             document.getElementById('myform').reset();
 
                             $('.select2').val(null).trigger('change');
-                            $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-                                // $.switcher();
+                            // $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
 
-                            });
+                            // });
+                            $('#EntryTable').DataTable().reload(null, false);
                             // window.location.href = "/email-assign-list/";
                         }
                     }
@@ -546,7 +546,7 @@
                 processing: false,
                 serverSide: false,
                 stateSave: true,
-
+                // pageLength: 1,
                 ajax: "{{ route('emailAssign.get-email-assign') }}",
                 columnDefs: [{
                     "defaultContent": "-",
