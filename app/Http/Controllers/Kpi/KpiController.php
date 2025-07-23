@@ -63,7 +63,7 @@ class KpiController extends Controller
             ->leftJoin('kra_configures as kc', 'r.id', '=', 'kc.kra_id')
             ->where('kpis.department_id', Auth::user()->emp_detail->department_id)
             ->where('kc.emp_mid', Auth::user()->emp_id)
-            ->where('kpis.created_by', Auth::user()->emp_id)
+            ->where('kpis.created_by', Auth::user()->id)
             ->get();
 
         }
