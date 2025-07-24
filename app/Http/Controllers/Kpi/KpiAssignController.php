@@ -34,6 +34,7 @@ class KpiAssignController extends Controller
             //     $query->where('id', Auth::user()->emp_detail->department_id);
             // })
             ->where('department_id', Auth::user()->emp_detail->department_id)
+            ->where('created_by', Auth::user()->id)
             ->get();
 
             // Get all employees based on user's position in hierarchy
