@@ -1,9 +1,9 @@
 <?php
-
 namespace App\Http\Controllers\Kpi;
 
 use App\Http\Controllers\Controller;
 use App\Models\departments;
+use App\Models\emp\Emp;
 use App\Models\Kpi\Kpi;
 use App\Models\Kpi\KpiAssign;
 use App\Models\Kpi\Kpi_period;
@@ -36,8 +36,12 @@ class KpiController extends Controller
                 ->where('kc.emp_mid', Auth::user()->emp_id)
                 ->get();
             // dd($kras);
+            $users_in_charge_depts = Emp::where('line_manager', Auth::user()->emp_id)->pluck('department_id')->toArray();
+            // $departments = departments::where('id', $deptId)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
+            array_push($users_in_charge_depts, $deptId);
 
-            $departments = departments::where('id', $deptId)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
+            $departments = departments::whereIn('id', $users_in_charge_depts)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
+            // dd($departments);
         }
 
         // Return the KPIs to the view
@@ -54,11 +58,17 @@ class KpiController extends Controller
             }])
                 ->get();
         } else {
+            $deptId                = Auth::user()->emp_detail->department_id;
+            $users_in_charge_depts = Emp::where('line_manager', Auth::user()->emp_id)->pluck('department_id')->toArray();
+            $departments           = departments::whereIn('id', $users_in_charge_depts)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
+
+            array_push($users_in_charge_depts, $deptId);
+
             $data = Kpi::with(['kra', 'department', 'createdBy', 'kra.kraConfigures', 'assignments' => function ($query) {
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])
-                ->where('kpis.department_id', Auth::user()->emp_detail->department_id)
+                ->whereIn('kpis.department_id', $users_in_charge_depts)
                 ->where('kpis.created_by', Auth::user()->id)
                 ->get();
         }

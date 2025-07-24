@@ -87,7 +87,7 @@
                                 </div> --}}
                             </div>
 
-                            @if (Auth::user()->role_id == 1)
+                            {{-- @if (Auth::user()->role_id == 1) --}}
 
                                 <div class="mb-4 mt-2">
                                     <label for="kra_id" class="form-label">
@@ -117,9 +117,9 @@
 
                                     </div>
                                 </div>
-                            @else
+                            {{-- @else
                             <input type="hidden" hidden class="department_ids"  name="department_id" value="{{ Auth::user()->emp_detail->department_id ?? '' }}">
-                            @endif
+                            @endif --}}
                         </div>
                         <div class="mb-4 mt-5">
                             <label for="name" class="form-label">
