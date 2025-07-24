@@ -269,7 +269,7 @@
                                         <select class="form-select select2-multiple" id="employees" name="employees[]"
                                             multiple disabled>
                                             @foreach ($emps as $emp)
-                                                <option value="{{ $emp->id }}">{{ $emp->full_name }} - [{{ $emp->emp_code }}] </option>
+                                                <option value="{{ $emp->id }}">{{ $emp->full_name }} - [{{ $emp->emp_code }} | {{ $emp->desig_name }} | {{ $emp->depart_name }}] </option>
                                             @endforeach
                                         </select>
                                         <div class="invalid-feedback">Please select at least one employee.</div>
