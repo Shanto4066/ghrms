@@ -51,7 +51,8 @@
     </div>
 
     <!-- KPI Modal -->
-    <div class="modal fade" id="kpi-modal" tabindex="-1" aria-labelledby="kpiModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal fade" id="kpi-modal" tabindex="-1" aria-labelledby="kpiModalLabel" aria-hidden="true"
+        data-bs-backdrop="static" data-bs-keyboard="false">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header bg-primary text-white">
@@ -85,32 +86,40 @@
                                     </button>
                                 </div> --}}
                             </div>
-                            <div class="mb-4 mt-2">
-                                <label for="kra_id" class="form-label">
-                                    <i class="fas fa-list me-2"></i>Department
-                                </label>
-                                <div class="row">
 
-                                    <div class="col-md-12">
-                                        <div class="input-group">
-                                            <select class="form-select" id="department_ids" name="department_id" required>
-                                                <option value="">=Department=</option>
-                                                @foreach ($departments as $department)
-                                                    @if (Auth::user()->role_id == 1 || Auth::user()->role_id == 7 || Auth::user()->role_id == 6)
-                                                        <option value="{{ $department->id }}">{{ $department->depart_name }}
-                                                        </option>
-                                                    @else
-                                                        <option selected value="{{ $department->id }}">
-                                                            {{ $department->depart_name }}
-                                                        </option>
-                                                    @endif
-                                                @endforeach
-                                            </select>
+                            @if (Auth::user()->role_id == 1)
+
+                                <div class="mb-4 mt-2">
+                                    <label for="kra_id" class="form-label">
+                                        <i class="fas fa-list me-2"></i>Department
+                                    </label>
+                                    <div class="row">
+
+                                        <div class="col-md-12">
+                                            <div class="input-group">
+                                                <select class="form-select" id="department_ids" name="department_id"
+                                                    required>
+                                                    <option value="">=Department=</option>
+                                                    @foreach ($departments as $department)
+                                                        @if (Auth::user()->role_id == 1 || Auth::user()->role_id == 7 || Auth::user()->role_id == 6)
+                                                            <option value="{{ $department->id }}">
+                                                                {{ $department->depart_name }}
+                                                            </option>
+                                                        @else
+                                                            <option selected value="{{ $department->id }}">
+                                                                {{ $department->depart_name }}
+                                                            </option>
+                                                        @endif
+                                                    @endforeach
+                                                </select>
+                                            </div>
                                         </div>
-                                    </div>
 
+                                    </div>
                                 </div>
-                            </div>
+                            @else
+                            <input type="hidden" hidden class="department_ids"  name="department_id" value="{{ Auth::user()->emp_detail->department_id ?? '' }}">
+                            @endif
                         </div>
                         <div class="mb-4 mt-5">
                             <label for="name" class="form-label">
@@ -322,17 +331,19 @@
                     }
                 },
                 {
-                    title: '<i class="fas fa-building me-2"></i>Department & Created By',
+                    title: '<i class="fas fa-building me-2"></i> Created By',
                     render: function(data, type, row) {
-                        // console.log(row.DT_RowIndex,row.department);
 
-                        var dept = row.department.depart_name || '';
+                        // var dept = row.department.depart_name || '';
+                        var dept = '';
                         var created_by = row.created_by.name;
                         // console.log(row);
-
-                        return '<i class="fas fa-sitemap me-2"></i>' + dept +
-                            '<br><small class="w3-text-blue"><i class="fas fa-user me-2"></i>' +
+                        return '<small class="w3-text-blue"><i class="fas fa-user me-2"></i>' +
                             created_by + '</small>';
+                        // return '<i class="fas fa-sitemap me-2"></i>' + dept +
+                        //     '<br><small class="w3-text-blue"><i class="fas fa-user me-2"></i>' +
+                        //     created_by + '</small>';
+
                     }
                 },
                 {
@@ -375,6 +386,10 @@
             $('#kra_id').val(row.kra_id).trigger('change');
             $('#department_ids').val(row.department_id).trigger('change');
 
+            var role = "{{ Auth::user()->role_id }}";
+            if (role != 1) {
+                $('.department_ids').val(row.department_id).trigger('change');
+            }
             // Show the modal
             $('#kpi-modal').modal('show');
         }

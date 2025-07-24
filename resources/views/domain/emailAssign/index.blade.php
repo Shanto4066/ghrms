@@ -514,7 +514,6 @@
                     processData: false,
                     data: formData,
                     success: function(res) {
-                        console.log(res);
 
                         if (res.types == 'e') {
                             message(res.messege, '#FF0000', 'white', 'error', 'error');
