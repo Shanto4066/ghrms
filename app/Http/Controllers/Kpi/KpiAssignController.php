@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Kpi;
 
 use Exception;
+use App\Models\emp\Emp;
 use App\Models\Kpi\Kpi;
 use Illuminate\Http\Request;
 use App\Models\Kpi\KpiAssign;
@@ -28,12 +29,14 @@ class KpiAssignController extends Controller
 
             $kpis = Kpi::with('kra', 'kra.department')->get();
         } else {
+            $deptId                = Auth::user()->emp_detail->department_id;
+            $users_in_charge_depts = Emp::where('line_manager', Auth::user()->emp_id)->pluck('department_id')->toArray();
+
+            array_push($users_in_charge_depts, $deptId);
             $userId = Auth::user()->emp_id;
             $kpis = Kpi::with('kra', 'kra.department')
-            // ->whereHas('kra.department', function ($query) {
-            //     $query->where('id', Auth::user()->emp_detail->department_id);
-            // })
-            ->where('department_id', Auth::user()->emp_detail->department_id)
+            // ->where('department_id', Auth::user()->emp_detail->department_id)
+            ->whereIn('department_id', $users_in_charge_depts)
             ->where('created_by', Auth::user()->id)
             ->get();
 
@@ -48,9 +51,9 @@ class KpiAssignController extends Controller
                         $subquery->select('id')
                             ->from('v_emp_info')
                             ->where('hobu_id', $userId);
-                    })
+                    });
                     // OR include the user themselves
-                    ->orWhere('id', $userId);
+                    // ->orWhere('id', $userId);
             })
                 ->where('emp_status', 'Active')
                 ->get();

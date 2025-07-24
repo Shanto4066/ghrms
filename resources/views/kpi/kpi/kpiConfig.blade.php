@@ -120,7 +120,7 @@
 
                 <div class="card mt-5">
                     <div class="card-title">
-                        <h4 class="text-center mt-2"><b>Selected KRA For ({{ $emp_info->depart_name ?? 'N/A' }})</b>
+                        <h4 class="text-center mt-2"><b>Selected KRA </b>
                         </h4>
                     </div>
                     <div class="card-body border-top">
