@@ -598,7 +598,6 @@
 
                                         </div>
                                     </div>
-
                                     <input type="hidden" name="id" id="form_general_id"
                                         form="form_general"value="{{ $emp->id ?? '' }}">
                                     <div class="col-md-6 col-sm-6 col-lg-4">
@@ -1343,7 +1342,8 @@
                                         <label for="has_cof"><b>Has any Chief of Finance(CoF)</b></label>
                                         &nbsp;&nbsp;
                                         <input class="form-check-input" type="checkbox" id="has_cof"
-                                            {{ isset($emp) && $emp->has_cof == 1 ? 'checked' : '' }} name="has_cof" value="1">
+                                            {{ isset($emp) && $emp->has_cof == 1 ? 'checked' : '' }} name="has_cof"
+                                            value="1">
                                     </div>
 
                                     <div
@@ -4753,13 +4753,14 @@
 
         var emp_id = '<?php echo $emp->id ?? ''; ?>';
 
+
         if (emp_id && window.empData) {
             var company_type = empData.company_type || '';
             var company_id = empData.company_id || '';
 
             setTimeout(function() {
                 $("#company_id").val(company_id).trigger('change');
-            }, 1000);
+            }, 3000);
         }
 
         // name concatenation function
@@ -4781,6 +4782,7 @@
             }
 
             if (flag == 1) {
+
 
                 $.ajax({
                     beforeSend: function() {
@@ -4821,12 +4823,15 @@
                                     cod.replace('-', '') + "</option>";
 
                                 $("#company_id").append(option).trigger('change');
+
                             }
+
                         }
 
                     }
                 });
             } else {
+
 
                 $.ajax({
                     beforeSend: function() {
@@ -4847,6 +4852,7 @@
                         'pType': type
                     },
                     success: function(res) {
+                        console.log(res);
 
                         // $("#machine_id").val(res[0][0]['maid']);
                         var len = 0;
@@ -4867,7 +4873,13 @@
                                     cod.replace('-', '') + "</option>";
 
                                 $("#company_id").append(option).trigger('change');
+
                             }
+                        }
+
+                        var empComId = '<?php echo $emp->company_id ?? ''; ?>';
+                        if (empComId) {
+                            $("#company_id").val(empComId).trigger('change');
                         }
 
                     }
