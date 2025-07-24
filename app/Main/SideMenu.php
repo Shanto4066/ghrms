@@ -235,6 +235,29 @@ class SideMenu
                 ],
                 'title'      => 'PIM',
             ],
+            'whistleblower'      => [
+                'icon'     => 'clock',
+                'title'    => 'Whistleblower',
+                'sub_menu' => [
+                    'Dashboard' => [
+                        'icon'       => 'clock',
+                        'route_name' => 'go_holidays',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Dashboard',
+                    ],
+                    'Create'  => [
+                        'icon'       => 'clock',
+                        'route_name' => 'weekend.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Create',
+                    ],
+                ],
+            ],
+
 
             'Attendance'    => [
                 'icon'     => 'clock',
