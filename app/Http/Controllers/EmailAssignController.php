@@ -87,7 +87,7 @@ class EmailAssignController extends Controller
                 $assEmail->save();
             // }
 
-            return response()->json(['messege' => 'Eamil assign to employee(s) successfully.', 'types' => 's']);
+            return response()->json(['messege' => 'Eamil assign to employee(s) successfully.', 'types' => 's','state' => 'new']);
         }
     }
 

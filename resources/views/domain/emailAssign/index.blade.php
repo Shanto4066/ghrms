@@ -514,6 +514,8 @@
                     processData: false,
                     data: formData,
                     success: function(res) {
+                        console.log(res);
+
                         if (res.types == 'e') {
                             message(res.messege, '#FF0000', 'white', 'error', 'error');
                         } else {
@@ -527,10 +529,15 @@
                             document.getElementById('myform').reset();
 
                             $('.select2').val(null).trigger('change');
-                            // $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-                            // });
-                            $('#EntryTable').DataTable().reload(null, true);
-                            // window.location.href = "/email-assign-list/";
+                            if (res.state == 'new') {
+                                $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
+                                });
+
+                            }else{
+
+                                $('#EntryTable').DataTable().reload(null, true);
+                                // window.location.href = "/email-assign-list/";
+                            }
                         }
                     }
                 });
