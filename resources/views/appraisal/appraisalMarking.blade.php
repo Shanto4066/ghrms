@@ -16,7 +16,8 @@
                         <div class="card-body text-center">
                             <div class="d-flex aligh-center justify-content-center  mb-3">
 
-                                <img id="emp_image" src="{{ asset('/public/'.$kpi_assign[0]->image_path ?? 'default-avatar.png') }}"
+                                <img id="emp_image"
+                                    src="{{ asset('/public/' . $kpi_assign[0]->image_path ?? 'default-avatar.png') }}"
                                     alt="Employee" class="rounded-circle"
                                     style="width: 100px; height: 100px; object-fit: cover;">
                             </div>
@@ -176,7 +177,7 @@
                                                             type="button" onclick="handleMinusClick(this)">-</button>
                                                     </div>
                                                     <input type="text" oninput="testValidation(this)"
-                                                        class="form-control score-input" value="1" name="score_a1">
+                                                        class="form-control score-input" value="0" name="score_a1">
                                                     <div class="input-group-append">
                                                         <button class="btn btn-outline-secondary btn-spin-plus"
                                                             type="button" onclick="handlePlusClick(this)">+</button>
@@ -198,7 +199,7 @@
                                                             type="button" onclick="handleMinusClick(this)">-</button>
                                                     </div>
                                                     <input type="text" oninput="testValidation(this)"
-                                                        class="form-control score-input" value="1" name="score_a2">
+                                                        class="form-control score-input" value="0" name="score_a2">
                                                     <div class="input-group-append">
                                                         <button class="btn btn-outline-secondary btn-spin-plus"
                                                             type="button" onclick="handlePlusClick(this)">+</button>
@@ -220,7 +221,7 @@
                                                             type="button" onclick="handleMinusClick(this)">-</button>
                                                     </div>
                                                     <input type="text" oninput="testValidation(this)"
-                                                        class="form-control score-input" value="1" name="score_a3">
+                                                        class="form-control score-input" value="0" name="score_a3">
                                                     <div class="input-group-append">
                                                         <button class="btn btn-outline-secondary btn-spin-plus"
                                                             type="button" onclick="handlePlusClick(this)">+</button>
@@ -242,7 +243,7 @@
                                                             type="button" onclick="handleMinusClick(this)">-</button>
                                                     </div>
                                                     <input type="text" oninput="testValidation(this)"
-                                                        class="form-control score-input" value="1" name="score_a4">
+                                                        class="form-control score-input" value="0" name="score_a4">
                                                     <div class="input-group-append">
                                                         <button class="btn btn-outline-secondary btn-spin-plus"
                                                             type="button" onclick="handlePlusClick(this)">+</button>
@@ -265,7 +266,7 @@
                                                             type="button" onclick="handleMinusClick(this)">-</button>
                                                     </div>
                                                     <input type="text" oninput="testValidation(this)"
-                                                        class="form-control score-input" value="1" name="score_a5">
+                                                        class="form-control score-input" value="0" name="score_a5">
                                                     <div class="input-group-append">
                                                         <button class="btn btn-outline-secondary btn-spin-plus"
                                                             type="button" onclick="handlePlusClick(this)">+</button>
@@ -292,7 +293,7 @@
                                                             type="button" onclick="handleMinusClick(this)">-</button>
                                                     </div>
                                                     <input type="text" oninput="testValidation(this)"
-                                                        class="form-control score-input" value="1" name="score_b1">
+                                                        class="form-control score-input" value="0" name="score_b1">
                                                     <div class="input-group-append">
                                                         <button class="btn btn-outline-secondary btn-spin-plus"
                                                             type="button" onclick="handlePlusClick(this)">+</button>
@@ -314,7 +315,7 @@
                                                             type="button" onclick="handleMinusClick(this)">-</button>
                                                     </div>
                                                     <input type="text" oninput="testValidation(this)"
-                                                        class="form-control score-input" value="1" name="score_b2">
+                                                        class="form-control score-input" value="0" name="score_b2">
                                                     <div class="input-group-append">
                                                         <button class="btn btn-outline-secondary btn-spin-plus"
                                                             type="button" onclick="handlePlusClick(this)">+</button>
@@ -336,7 +337,7 @@
                                                             type="button" onclick="handleMinusClick(this)">-</button>
                                                     </div>
                                                     <input type="text" oninput="testValidation(this)"
-                                                        class="form-control score-input" value="1" name="score_b3">
+                                                        class="form-control score-input" value="0" name="score_b3">
                                                     <div class="input-group-append">
                                                         <button class="btn btn-outline-secondary btn-spin-plus"
                                                             type="button" onclick="handlePlusClick(this)">+</button>
@@ -362,7 +363,7 @@
                                                             type="button" onclick="handleMinusClick(this)">-</button>
                                                     </div>
                                                     <input type="text" oninput="testValidation(this)"
-                                                        class="form-control score-input" value="1" name="score_c1">
+                                                        class="form-control score-input" value="0" name="score_c1">
                                                     <div class="input-group-append">
                                                         <button class="btn btn-outline-secondary btn-spin-plus"
                                                             type="button" onclick="handlePlusClick(this)">+</button>
@@ -383,7 +384,7 @@
                                                             type="button" onclick="handleMinusClick(this)">-</button>
                                                     </div>
                                                     <input type="text" oninput="testValidation(this)"
-                                                        class="form-control score-input" value="1" name="score_c2">
+                                                        class="form-control score-input" value="0" name="score_c2">
                                                     <div class="input-group-append">
                                                         <button class="btn btn-outline-secondary btn-spin-plus"
                                                             type="button" onclick="handlePlusClick(this)">+</button>
@@ -405,7 +406,7 @@
                                                             type="button" onclick="handleMinusClick(this)">-</button>
                                                     </div>
                                                     <input type="text" oninput="testValidation(this)"
-                                                        class="form-control score-input" value="1" name="score_c3">
+                                                        class="form-control score-input" value="0" name="score_c3">
                                                     <div class="input-group-append">
                                                         <button class="btn btn-outline-secondary btn-spin-plus"
                                                             type="button" onclick="handlePlusClick(this)">+</button>
@@ -427,7 +428,7 @@
                                                             type="button" onclick="handleMinusClick(this)">-</button>
                                                     </div>
                                                     <input type="text" oninput="testValidation(this)"
-                                                        class="form-control score-input" value="1" name="score_c4">
+                                                        class="form-control score-input" value="0" name="score_c4">
                                                     <div class="input-group-append">
                                                         <button class="btn btn-outline-secondary btn-spin-plus"
                                                             type="button" onclick="handlePlusClick(this)">+</button>
@@ -455,7 +456,7 @@
                                                             type="button" onclick="handleMinusClick(this)">-</button>
                                                     </div>
                                                     <input type="text" oninput="testValidation(this)"
-                                                        class="form-control score-input" value="1" name="score_d1">
+                                                        class="form-control score-input" value="0" name="score_d1">
                                                     <div class="input-group-append">
                                                         <button class="btn btn-outline-secondary btn-spin-plus"
                                                             type="button" onclick="handlePlusClick(this)">+</button>
@@ -479,7 +480,7 @@
                                                             type="button" onclick="handleMinusClick(this)">-</button>
                                                     </div>
                                                     <input type="text" oninput="testValidation(this)"
-                                                        class="form-control score-input" value="1" name="score_d2">
+                                                        class="form-control score-input" value="0" name="score_d2">
                                                     <div class="input-group-append">
                                                         <button class="btn btn-outline-secondary btn-spin-plus"
                                                             type="button" onclick="handlePlusClick(this)">+</button>
@@ -501,7 +502,7 @@
                                                             type="button" onclick="handleMinusClick(this)">-</button>
                                                     </div>
                                                     <input type="text" oninput="testValidation(this)"
-                                                        class="form-control score-input" value="1" name="score_d3">
+                                                        class="form-control score-input" value="0" name="score_d3">
                                                     <div class="input-group-append">
                                                         <button class="btn btn-outline-secondary btn-spin-plus"
                                                             type="button" onclick="handlePlusClick(this)">+</button>
@@ -523,7 +524,7 @@
                                                             type="button" onclick="handleMinusClick(this)">-</button>
                                                     </div>
                                                     <input type="text" oninput="testValidation(this)"
-                                                        class="form-control score-input" value="1" name="score_d4">
+                                                        class="form-control score-input" value="0" name="score_d4">
                                                     <div class="input-group-append">
                                                         <button class="btn btn-outline-secondary btn-spin-plus"
                                                             type="button" onclick="handlePlusClick(this)">+</button>
@@ -545,7 +546,7 @@
                                                             type="button" onclick="handleMinusClick(this)">-</button>
                                                     </div>
                                                     <input type="text" oninput="testValidation(this)"
-                                                        class="form-control score-input" value="1" name="score_d5">
+                                                        class="form-control score-input" value="0" name="score_d5">
                                                     <div class="input-group-append">
                                                         <button class="btn btn-outline-secondary btn-spin-plus"
                                                             type="button" onclick="handlePlusClick(this)">+</button>
@@ -612,7 +613,7 @@
                                     <div class="row mt-2">
                                         <div class="col-md-4 form-check" style="padding-left: 12px">
                                             <input class="form-check-input" type="checkbox" id="incrementCheckbox"
-                                                name="increment" value="1" required>
+                                                name="increment" value="0" required>
                                             <label class="form-check-label" for="incrementCheckbox">
                                                 <b>Increment Recommendation</b>
                                             </label>
@@ -663,7 +664,7 @@
 
                                         <div class="col-md-4 form-check" style="padding: 19px;">
                                             <input class="form-check-input" type="checkbox" id="promotionCheckbox"
-                                                name="promotion" value="1">
+                                                name="promotion" value="0">
                                             <label class="form-check-label" for="promotionCheckbox">
                                                 <b>Promotion Recommendation</b>
                                             </label>
@@ -712,7 +713,7 @@
                                                 <div class="col-md-2"></div>
                                                 <div style="margin-left: 19px" class="col-md-2 mt-2 form-check">
                                                     <input class="form-check-input" type="checkbox" id=""
-                                                        name="succession_planing_pool" value="1">
+                                                        name="succession_planing_pool" value="0">
                                                     <label for="">Yes</label>
                                                 </div>
                                                 <div
@@ -732,13 +733,13 @@
                                                 <div
                                                     class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
                                                     <input class="form-check-input" type="checkbox" id=""
-                                                        name="hipo" value="1">
+                                                        name="hipo" value="0">
                                                     <label for="">Yes</label>
                                                 </div>
                                                 {{-- <div
                                                     class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
                                                     <input class="form-check-input" type="radio" id=""
-                                                        name="hipo" value="1">
+                                                        name="hipo" value="0">
                                                     <label for="">No</label>
                                                 </div> --}}
                                             </div>
@@ -755,7 +756,7 @@
                                         </div>
                                         <div class="col-md-3 mt-2 form-check" style="padding-left: 19px;">
                                             <input class="form-check-input" type="checkbox" id="training_recommended"
-                                                name="training_recommended" value="1" style="padding-top: 5px;">
+                                                name="training_recommended" value="0" style="padding-top: 5px;">
                                             <label for="">Yes</label>
                                         </div>
 
@@ -772,7 +773,8 @@
                                 <div class="mb-3 mt-4">
 
                                     <label class="form-label"><b>Comments & Remarks</b></label>
-                                    <textarea class="form-control" id="remarkss" name="remarks" rows="3" placeholder="Enter your remarks here..."></textarea>
+                                    <textarea class="form-control" id="remarkss" name="remarks" rows="3"
+                                        placeholder="Enter your remarks here..."></textarea>
                                 </div>
                                 <div class="text-end">
                                     <button type="button" class="btn btn-primary" onclick="submitAppraisal()">Submit
@@ -1012,6 +1014,119 @@
 
         // Submit Appraisal Function
         function submitAppraisal() {
+
+            var score_a1 = $('input[name="score_a1"]').val();
+            if (score_a1 < 1) {
+                message('Please Enter minimum score.', '#FF0000', 'white', 'error', 'Error');
+                $('input[name="score_a1"]').focus();
+                return false;
+            }
+            var score_a2 = $('input[name="score_a2"]').val();
+            if (score_a2 < 1) {
+                message('Please Enter minimum score.', '#FF0000', 'white', 'error', 'Error');
+                $('input[name="score_a2"]').focus();
+                return false;
+            }
+            var score_a3 = $('input[name="score_a3"]').val();
+            if (score_a3 < 1) {
+                message('Please Enter minimum score.', '#FF0000', 'white', 'error', 'Error');
+                $('input[name="score_a3"]').focus();
+                return false;
+            }
+            var score_a4 = $('input[name="score_a4"]').val();
+            if (score_a4 < 1) {
+                message('Please Enter minimum score.', '#FF0000', 'white', 'error', 'Error');
+                $('input[name="score_a4"]').focus();
+                return false;
+            }
+            var score_a5 = $('input[name="score_a5"]').val();
+            if (score_a5 < 1) {
+                message('Please Enter minimum score.', '#FF0000', 'white', 'error', 'Error');
+                $('input[name="score_a5"]').focus();
+                return false;
+            }
+            var score_b1 = $('input[name="score_b1"]').val();
+            if (score_b1 < 1) {
+                message('Please Enter minimum score.', '#FF0000', 'white', 'error', 'Error');
+                $('input[name="score_b1"]').focus();
+                return false;
+            }
+
+            var score_b2 = $('input[name="score_b2"]').val();
+            if (score_b2 < 1) {
+                message('Please Enter minimum score.', '#FF0000', 'white', 'error', 'Error');
+                $('input[name="score_b2"]').focus();
+                return false;
+            }
+
+            var score_b3 = $('input[name="score_b3"]').val();
+            if (score_b3 < 1) {
+                message('Please Enter minimum score.', '#FF0000', 'white', 'error', 'Error');
+                $('input[name="score_b3"]').focus();
+                return false;
+            }
+
+            var score_c1 = $('input[name="score_c1"]').val();
+            if (score_c1 < 1) {
+                message('Please Enter minimum score.', '#FF0000', 'white', 'error', 'Error');
+                $('input[name="score_c1"]').focus();
+                return false;
+            }
+
+            var score_c2 = $('input[name="score_c2"]').val();
+            if (score_c2 < 1) {
+                message('Please Enter minimum score.', '#FF0000', 'white', 'error', 'Error');
+                $('input[name="score_c2"]').focus();
+                return false;
+            }
+
+            var score_c3 = $('input[name="score_c3"]').val();
+            if (score_c3 < 1) {
+                message('Please Enter minimum score.', '#FF0000', 'white', 'error', 'Error');
+                $('input[name="score_c3"]').focus();
+                return false;
+            }
+            var score_c4 = $('input[name="score_c4"]').val();
+            if (score_c4 < 1) {
+                message('Please Enter minimum score.', '#FF0000', 'white', 'error', 'Error');
+                $('input[name="score_c4"]').focus();
+                return false;
+            }
+
+
+            var score_d1 = $('input[name="score_d1"]').val();
+            if (score_d1 < 1) {
+                message('Please Enter minimum score.', '#FF0000', 'white', 'error', 'Error');
+                $('input[name="score_d1"]').focus();
+                return false;
+            }
+
+            var score_d2 = $('input[name="score_d2"]').val();
+            if (score_d2 < 1) {
+                message('Please Enter minimum score.', '#FF0000', 'white', 'error', 'Error');
+                $('input[name="score_d2"]').focus();
+                return false;
+            }
+
+            var score_d3 = $('input[name="score_d3"]').val();
+            if (score_d3 < 1) {
+                message('Please Enter minimum score.', '#FF0000', 'white', 'error', 'Error');
+                $('input[name="score_d3"]').focus();
+                return false;
+            }
+            var score_d4 = $('input[name="score_d4"]').val();
+            if (score_d4 < 1) {
+                message('Please Enter minimum score.', '#FF0000', 'white', 'error', 'Error');
+                $('input[name="score_d4"]').focus();
+                return false;
+            }
+            var score_d5 = $('input[name="score_d5"]').val();
+            if (score_d5 < 1) {
+                message('Please Enter minimum score.', '#FF0000', 'white', 'error', 'Error');
+                $('input[name="score_d5"]').focus();
+                return false;
+            }
+
 
             const count = '{{ $count }}';
             if (count > 0) {
