@@ -29,6 +29,7 @@ class KpiAssignController extends Controller
 
             $kpis = Kpi::with('kra', 'kra.department')->get();
         } else {
+            // dd('');
             $deptId                = Auth::user()->emp_detail->department_id;
             $users_in_charge_depts = Emp::where('line_manager', Auth::user()->emp_id)->pluck('department_id')->toArray();
 
@@ -268,13 +269,11 @@ class KpiAssignController extends Controller
                 'v_emp_info.full_name',
                 'v_emp_info.desig_name',
                 'v_emp_info.depart_name'
-            )
-            ->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id');
+            )->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id');
 
         if (Auth::user()->role_id == 1) {
             // Admin can see all KPI assignments
-            $data = $query->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name')
-                          ->get();
+            $data = $query->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name')->get();
         } else {
             $userId = Auth::user()->emp_id;
 
@@ -291,7 +290,6 @@ class KpiAssignController extends Controller
             ->get();
         }
 
-        // dd($data);
 
         return DataTables::of($data)
             ->addIndexColumn()
