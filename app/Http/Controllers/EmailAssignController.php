@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 use App\Models\Domain\Email;
 use App\Models\Domain\EmailAssign;
 use App\Models\emp\Emp;
+use App\Models\emp\emp_contact;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
@@ -34,7 +36,7 @@ class EmailAssignController extends Controller
 
     public function store(Request $request)
     {
-        // dd($request->assign_id);
+        // dd($request->all());
 
         $validator = validator($request->all(),
             ['email' => 'required'],
@@ -55,54 +57,77 @@ class EmailAssignController extends Controller
 
             // foreach ($request->employee_id as $eid) {
             //     $assEmail                    = new EmailAssign;
-                $assEmail->emp_mid           = $request->employee_id;
-                $assEmail->email             = $request->email;
-                $assEmail->display_name      = $request->display_name;
-                $assEmail->assign_date       = $request->assign_date;
-                $assEmail->email_assigned_by = $request->email_assigned_by;
+            $assEmail->emp_mid           = $request->employee_id;
+            $assEmail->email             = $request->email;
+            $assEmail->display_name      = $request->display_name;
+            $assEmail->assign_date       = $request->assign_date;
+            $assEmail->email_assigned_by = $request->email_assigned_by;
 
-                $assEmail->work_status = $request->work_status == 1 ? '1': '0';
-                $assEmail->mobile = $request->mobile == 1 ? '1': '0';
-                $assEmail->web = $request->web == 1 ? '1': '0';
-                $assEmail->subscribe_all = $request->subscribe_all == 1 ? '1': '0';
+            $assEmail->work_status   = $request->work_status == 1 ? '1' : '0';
+            $assEmail->mobile        = $request->mobile == 1 ? '1' : '0';
+            $assEmail->web           = $request->web == 1 ? '1' : '0';
+            $assEmail->subscribe_all = $request->subscribe_all == 1 ? '1' : '0';
 
-                $assEmail->save();
+            $assEmail->save();
             // }
+
+            $emaild = Email::where('id', $request->email)->first();
+            $user   = User::where('emp_id', $request->employee_id)->first();
+
+            $emp_cont = emp_contact::where('emp_mid', $request->employee_id)->first();
+            if ($user) {
+                $user->email = $emaild->email;
+                $user->save();
+            }
+            if ($emp_cont) {
+                $emp_cont->office_email = $emaild->email;
+                $emp_cont->save();
+            }
 
             return response()->json(['messege' => 'Eamil assign to employee(s) successfully.', 'types' => 's']);
         } else {
 
             // foreach ($request->employee_id as $eid) {
 
-                $assEmail                    = new EmailAssign;
-                $assEmail->emp_mid           = $request->employee_id;
-                $assEmail->email             = $request->email;
-                $assEmail->display_name      = $request->display_name;
-                $assEmail->assign_date       = $request->assign_date;
-                $assEmail->email_assigned_by = $request->email_assigned_by;
-                $assEmail->work_status = $request->work_status == 1 ? '1': '0';
-                $assEmail->mobile = $request->mobile == 1 ? '1': '0';
-                $assEmail->web = $request->web == 1 ? '1': '0';
-                $assEmail->subscribe_all = $request->subscribe_all == 1 ? '1': '0';
-                $assEmail->save();
+            $assEmail                    = new EmailAssign;
+            $assEmail->emp_mid           = $request->employee_id;
+            $assEmail->email             = $request->email;
+            $assEmail->display_name      = $request->display_name;
+            $assEmail->assign_date       = $request->assign_date;
+            $assEmail->email_assigned_by = $request->email_assigned_by;
+            $assEmail->work_status       = $request->work_status == 1 ? '1' : '0';
+            $assEmail->mobile            = $request->mobile == 1 ? '1' : '0';
+            $assEmail->web               = $request->web == 1 ? '1' : '0';
+            $assEmail->subscribe_all     = $request->subscribe_all == 1 ? '1' : '0';
+            $assEmail->save();
             // }
 
-            return response()->json(['messege' => 'Eamil assign to employee(s) successfully.', 'types' => 's','state' => 'new']);
+            $emaild = Email::where('id', $request->email)->first();
+            $user   = User::where('emp_id', $request->employee_id)->first();
+
+            $emp_cont = emp_contact::where('emp_mid', $request->employee_id)->first();
+            if ($user) {
+                $user->email = $emaild->email;
+                $user->save();
+            }
+            if ($emp_cont) {
+                $emp_cont->office_email = $emaild->email;
+                $emp_cont->save();
+            }
+
+            return response()->json(['messege' => 'Eamil assign to employee(s) successfully.', 'types' => 's', 'state' => 'new']);
         }
     }
 
-    public  function statusChange(Request $request)
+    public function statusChange(Request $request)
     {
-        $assEmail = EmailAssign::where('id',  $request->assign_email_id)->first();
+        $assEmail = EmailAssign::where('id', $request->assign_email_id)->first();
 
-        if($request->status == 'Assigned'){
+        if ($request->status == 'Assigned') {
             $assEmail->status = 'Assigned';
-        }
-        else if($request->status == 'Revoked'){
+        } else if ($request->status == 'Revoked') {
             $assEmail->status = 'Revoked';
-        }
-
-        else{
+        } else {
             $assEmail->status = 'Open';
         }
         $assEmail->save();
@@ -114,7 +139,7 @@ class EmailAssignController extends Controller
     {
         // dd($request->del_id);
         $assign_email_id = $request->del_id;
-        $assEmail = EmailAssign::find($assign_email_id);
+        $assEmail        = EmailAssign::find($assign_email_id);
         if ($assEmail) {
             $assEmail->delete();
             return response()->json(['messege' => 'Eamil assign deleted successfully.', 'types' => 's']);
