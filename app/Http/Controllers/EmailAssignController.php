@@ -158,5 +158,7 @@ class EmailAssignController extends Controller
         } else {
             return response()->json(['messege' => 'Eamil assign not found.', 'types' => 'e']);
         }
+
+
     }
 }
