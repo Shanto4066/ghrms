@@ -79,7 +79,13 @@ class EmailAssignController extends Controller
                 $user->email = $emaild->email;
                 $user->save();
             }
+
             if ($emp_cont) {
+                $emp_cont->office_email = $emaild->email;
+                $emp_cont->save();
+            }else{
+                $emp_cont = new emp_contact;
+                $emp_cont->emp_mid = $request->employee_id;
                 $emp_cont->office_email = $emaild->email;
                 $emp_cont->save();
             }
@@ -111,6 +117,12 @@ class EmailAssignController extends Controller
                 $user->save();
             }
             if ($emp_cont) {
+                $emp_cont->office_email = $emaild->email;
+                $emp_cont->save();
+            }
+            else{
+                $emp_cont = new emp_contact;
+                $emp_cont->emp_mid = $request->employee_id;
                 $emp_cont->office_email = $emaild->email;
                 $emp_cont->save();
             }
