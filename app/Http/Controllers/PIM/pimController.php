@@ -1449,10 +1449,17 @@ class pimController extends Controller
 
         $row = 2;
         foreach ($activeEmployees as $employee) {
-            $dob = Carbon::createFromFormat('Y-m-d', $employee->dob);
-            $now = Carbon::now();
-            $diff = $dob->diff($now);
-            $age = $diff->y . 'Y ' . $diff->m . 'M ' . $diff->d . 'D';
+            if($employee->dob){
+
+                $dob = Carbon::createFromFormat('Y-m-d', $employee->dob);
+                $now = Carbon::now();
+                $diff = $dob->diff($now);
+                $age = $diff->y . 'Y ' . $diff->m . 'M ' . $diff->d . 'D';
+                $dt = date_format($dob,"d-M-Y");
+            }else{
+                $age = '';
+                $dt = '';
+            }
 
             $sheet->setCellValue('A' . $row, $employee->id);
             $sheet->setCellValue('A' . $row, $employee->emp_code);
@@ -1465,7 +1472,7 @@ class pimController extends Controller
             $sheet->setCellValue('H' . $row, $employee->office_location);
             $sheet->setCellValue('I' . $row, $employee->machine_id);
             $sheet->setCellValue('J' . $row, $employee->doj);
-            $sheet->setCellValue('K' . $row, date_format($dob,"d-M-Y"));
+            $sheet->setCellValue('K' . $row, $dt);
             $sheet->setCellValue('L' . $row, $age);
             $sheet->setCellValue('M' . $row, $employee->emp_type);
             $sheet->setCellValue('N' . $row, $employee->gender);
