@@ -1418,13 +1418,14 @@ class pimController extends Controller
         //download excel file from v_emp_info table where emp_status = active with lm_name and hobu_name
 
         $activeEmployees = DB::table('v_emp_info')
-            ->select('id', 'full_name', 'lm_name', 'hobu_name')
+            ->select('id','emp_code','full_name', 'lm_name', 'hobu_name')
             ->where('emp_status', 'Active')
             ->get();
 
         $spreadsheet = new Spreadsheet();
         $sheet       = $spreadsheet->getActiveSheet();
         $sheet->setCellValue('A1', 'ID');
+        $sheet->setCellValue('A1', 'Emp Code');
         $sheet->setCellValue('B1', 'Name');
         $sheet->setCellValue('C1', 'LM Name');
         $sheet->setCellValue('D1', 'HoBU Name');
@@ -1432,6 +1433,7 @@ class pimController extends Controller
         $row = 2;
         foreach ($activeEmployees as $employee) {
             $sheet->setCellValue('A' . $row, $employee->id);
+            $sheet->setCellValue('A' . $row, $employee->emp_code);
             $sheet->setCellValue('B' . $row, $employee->full_name);
             $sheet->setCellValue('C' . $row, $employee->lm_name);
             $sheet->setCellValue('D' . $row, $employee->hobu_name);
