@@ -1419,7 +1419,7 @@ class pimController extends Controller
         //download excel file from v_emp_info table where emp_status = active with lm_name and hobu_name
 
         $activeEmployees = DB::table('v_emp_info as vem')
-            ->join('emps', 'emps.id', '=', 'vem.id')
+            ->leftjoin('emps', 'emps.id', '=', 'vem.id')
             ->leftjoin('emp_contacts as ec', 'emps.id', '=', 'ec.emp_mid')
             ->select('vem.id','vem.emp_code','vem.full_name', 'vem.lm_name', 'vem.hobu_name','vem.desig_name','vem.depart_name','vem.company','vem.office_location','vem.machine_id','vem.doj','emps.dob','vem.emp_type','vem.gender','vem.gross_salary','ec.office_email as email','vem.blood_group','ec.office_mobile')
             ->where('vem.emp_status', 'Active')
