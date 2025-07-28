@@ -116,7 +116,7 @@
     </div>
 
     <div class="box p-5">
-
+        <a href="{{ route('pimindexActive') }}" target="_blank"  class="btn btn-sm w3-amber mt-3 mb-3">Active User</a>
         <div class="table-responsive">
 
             <table id="EntryTable" width="100%"

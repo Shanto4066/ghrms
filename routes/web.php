@@ -253,6 +253,7 @@ Route::group(['middleware' => ['auth','web']], function () {
 
     //PIM
     Route::get('/pimIndex', [pimController::class, 'index'])->name('pimIndex');
+    Route::get('/pimindexActive', [pimController::class, 'downloadExcel'])->name('pimindexActive');
     Route::get('/pimindexNew/{emp?}', [pimController::class, 'indexNew'])->name('pimindexNew');
     Route::get('/pim-profile-view/{emp}', [pimController::class, 'pimProfileView'])->name('pimProfileView');
     Route::get('/getCompany', [pimController::class, 'getCompany'])->name('pimgetCompany');

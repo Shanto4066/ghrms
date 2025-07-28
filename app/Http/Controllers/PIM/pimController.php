@@ -1,59 +1,59 @@
 <?php
-
 namespace App\Http\Controllers\PIM;
 
-use ms;
-use Exception;
-use App\Models\User;
-use App\Models\emp\Emp;
-use App\Models\role\Role;
-use Illuminate\Http\Request;
-use App\Models\emp\emp_health;
-use App\Models\emp\emp_contact;
-use App\Models\emp\emp_language;
-use App\Models\emp\emp_training;
-use App\Models\emp_multiple_acl;
-use Yajra\DataTables\DataTables;
-use App\Models\emp\emp_education;
-use App\Models\emp\emp_reference;
-use App\Models\Salarys\salary_ds;
-use App\Models\Salarys\salary_ms;
-use App\Models\emp\emp_employment;
-use App\Models\emp\EmploymentType;
-use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
-use App\Models\payroll\Payroll_item;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Hash;
-use App\Models\payroll\Payroll_master;
+use App\Models\company\company_brand_levels;
 use App\Models\company\company_bu_levels;
 use App\Models\company\company_sbu_levels;
-use App\Models\company\company_brand_levels;
+use App\Models\emp\Emp;
+use App\Models\emp\EmploymentType;
+use App\Models\emp\emp_contact;
+use App\Models\emp\emp_education;
+use App\Models\emp\emp_employment;
+use App\Models\emp\emp_health;
+use App\Models\emp\emp_language;
+use App\Models\emp\emp_reference;
+use App\Models\emp\emp_training;
+use App\Models\emp_multiple_acl;
+use App\Models\payroll\Payroll_item;
+use App\Models\payroll\Payroll_master;
+use App\Models\role\Role;
+use App\Models\Salarys\salary_ds;
+use App\Models\Salarys\salary_ms;
+use App\Models\User;
+use Exception;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Hash;
+use Yajra\DataTables\DataTables;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class pimController extends Controller
 {
     public function indexNew(Request $request)
     {
 
-        $emp_types = EmploymentType::get();
-        $emp = Emp::where('id', $request->emp)->first();
-        $emp_edus = emp_education::where('emp_mid', $request->emp)->get();
-        $emp_trainings = emp_training::where('emp_mid', $request->emp)->get();
-        $emp_languages = emp_language::where('emp_mid', $request->emp)->get();
-        $emp_employments = emp_employment::where('emp_mid', $request->emp)->get();
-        $emp_references = emp_reference::where('emp_mid', $request->emp)->get();
-        $emp_contact = emp_contact::where('emp_mid', $request->emp)->first();
-        $emp_health = emp_health::where('emp_mid', $request->emp)->first();
+        $emp_types         = EmploymentType::get();
+        $emp               = Emp::where('id', $request->emp)->first();
+        $emp_edus          = emp_education::where('emp_mid', $request->emp)->get();
+        $emp_trainings     = emp_training::where('emp_mid', $request->emp)->get();
+        $emp_languages     = emp_language::where('emp_mid', $request->emp)->get();
+        $emp_employments   = emp_employment::where('emp_mid', $request->emp)->get();
+        $emp_references    = emp_reference::where('emp_mid', $request->emp)->get();
+        $emp_contact       = emp_contact::where('emp_mid', $request->emp)->first();
+        $emp_health        = emp_health::where('emp_mid', $request->emp)->first();
         $emp_service_multi = emp_multiple_acl::where('emp_mid', $request->emp)->get('emp_ids');
-        $roles = Role::where('status', 1)->get();
+        $roles             = Role::where('status', 1)->get();
 
         $user_info = User::where('emp_id', $request->emp)->first();
 
         $BUs = DB::table('company_bu_levels')->select('id', 'bu_name')->get();
 
         $SBUs = DB::table('company_sbu_levels')->select('id', 'bu_id', 'sbu_name')->get();
-        $BOs = DB::table('company_brand_levels')->select('id', 'sbu_id', 'brand_name')->get();
+        $BOs  = DB::table('company_brand_levels')->select('id', 'sbu_id', 'brand_name')->get();
 
         // dd($BUs, $SBUs, $BOs);
 
@@ -65,8 +65,8 @@ class pimController extends Controller
             $deductions_item = Payroll_item::where('type', 3)->where('status', 1)->get();
             $allowances_item = Payroll_item::where('type', 2)->where('status', 1)->get();
         } else {
-            $payRoll = [];
-            $counter = 0;
+            $payRoll         = [];
+            $counter         = 0;
             $deductions_item = [];
             $allowances_item = [];
         }
@@ -89,8 +89,6 @@ class pimController extends Controller
             ->where('emp_mid', $request->emp)
             ->orderBy('effective_from')
             ->get();
-
-
 
         return view('PIM.index', compact('emp_service_multi', 'salary_master', 'emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health', 'payRoll', 'counter', 'deductions_item', 'allowances_item', 'empSalaryIncrements', 'BUs', 'SBUs', 'BOs'));
     }
@@ -117,28 +115,27 @@ class pimController extends Controller
     {
 
         if ($request->SalaryId == 0) {
-            $salary_master = new salary_ms;
-            $salary_master->emp_mid = $request->emp_id;
+            $salary_master                 = new salary_ms;
+            $salary_master->emp_mid        = $request->emp_id;
             $salary_master->effective_from = $request->effective_from;
-            $salary_master->status = 1;
-            $salary_master->gross_salary = $request->gross_salary;
-            $salary_master->entry_type = $request->entry_type;
-            $salary_master->created_by = Auth::user()->id;
-            $salary_master->created_at = now();
+            $salary_master->status         = 1;
+            $salary_master->gross_salary   = $request->gross_salary;
+            $salary_master->entry_type     = $request->entry_type;
+            $salary_master->created_by     = Auth::user()->id;
+            $salary_master->created_at     = now();
             $salary_master->save();
 
             Emp::where('id', $request->emp_id)->update(['gross_salary' => $request->gross_salary]);
 
         } else {
-            $salary_master = salary_ms::find($request->SalaryId);
-            $salary_master->gross_salary = $request->gross_salary;
-            $salary_master->entry_type = $request->entry_type;
+            $salary_master                 = salary_ms::find($request->SalaryId);
+            $salary_master->gross_salary   = $request->gross_salary;
+            $salary_master->entry_type     = $request->entry_type;
             $salary_master->effective_from = $request->effective_from;
             $salary_master->save();
 
             Emp::where('id', $request->emp_id)->update(['gross_salary' => $request->gross_salary]);
         }
-
 
         //if salary_master is created then all salary status will be 0
         if ($salary_master) {
@@ -151,10 +148,10 @@ class pimController extends Controller
     public function PayrollDetails(Request $request)
     {
         $empId = $request->empId;
-        $emp = DB::table('v_emp_info')->where('id', $empId)->first();
+        $emp   = DB::table('v_emp_info')->where('id', $empId)->first();
 
         $latestSalaryMs = salary_ms::where('emp_mid', $empId)->orderBy('id', 'desc')->first();
-        $payRollpolicy = Payroll_master::where('company_type', $emp->company_type)->where('company_id', $emp->company_id)->first();
+        $payRollpolicy  = Payroll_master::where('company_type', $emp->company_type)->where('company_id', $emp->company_id)->first();
 
         if ($latestSalaryMs) {
 
@@ -165,7 +162,6 @@ class pimController extends Controller
             } else {
                 $salary_details = [];
             }
-
 
         } else {
             $salary_details = [];
@@ -200,7 +196,7 @@ class pimController extends Controller
     {
         // dd($request->all());
         $expiry_date = $request->passport_expiry;
-        $dob_date = $request->dob;
+        $dob_date    = $request->dob;
 
         if ($expiry_date == 'Invalid date') {
             $request->merge(['passport_expiry' => null]);
@@ -223,10 +219,10 @@ class pimController extends Controller
                 }
 
                 $request_image = $request->file('CropImage');
-                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+                $image_name    = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
 
                 $image_path = public_path('public/resources/images/userimages/');
-                if (!File::exists($image_path)) {
+                if (! File::exists($image_path)) {
                     File::makeDirectory($image_path, 0777, true);
                 }
 
@@ -234,33 +230,33 @@ class pimController extends Controller
 
                 Emp::where('id', $rowId)->update(
                     [
-                        'f_name' => $request->f_name,
-                        'm_name' => $request->m_name,
-                        'l_name' => $request->l_name,
-                        'full_name' => $request->full_name,
-                        'emp_category' => $request->emp_category,
-                        'gender' => $request->gender,
-                        'company_type' => $request->company_type,
-                        'company_id' => $request->company_id,
-                        'machine_id' => $request->machine_id,
-                        'emp_code' => $request->emp_code,
-                        'marital_status' => $request->marital_status,
-                        'blood_group' => $request->blood_group,
-                        'dob' => $request->dob,
-                        'birth_place' => $request->birth_place,
-                        'religion' => $request->religion,
-                        'nationality' => $request->nationality,
-                        'nid' => $request->nid,
-                        'tin' => $request->tin,
-                        'passrort_no' => $request->passrort_no,
-                        'passport_expiry' => $request->passport_expiry,
-                        'district' => $request->district,
-                        'division' => $request->division,
-                        'country' => $request->country,
-                        'shift_id' => $request->shift_id,
-                        'present_address' => $request->present_address,
+                        'f_name'            => $request->f_name,
+                        'm_name'            => $request->m_name,
+                        'l_name'            => $request->l_name,
+                        'full_name'         => $request->full_name,
+                        'emp_category'      => $request->emp_category,
+                        'gender'            => $request->gender,
+                        'company_type'      => $request->company_type,
+                        'company_id'        => $request->company_id,
+                        'machine_id'        => $request->machine_id,
+                        'emp_code'          => $request->emp_code,
+                        'marital_status'    => $request->marital_status,
+                        'blood_group'       => $request->blood_group,
+                        'dob'               => $request->dob,
+                        'birth_place'       => $request->birth_place,
+                        'religion'          => $request->religion,
+                        'nationality'       => $request->nationality,
+                        'nid'               => $request->nid,
+                        'tin'               => $request->tin,
+                        'passrort_no'       => $request->passrort_no,
+                        'passport_expiry'   => $request->passport_expiry,
+                        'district'          => $request->district,
+                        'division'          => $request->division,
+                        'country'           => $request->country,
+                        'shift_id'          => $request->shift_id,
+                        'present_address'   => $request->present_address,
                         'permanent_address' => $request->permanent_address,
-                        'image_path' => 'public/resources/images/userimages/' . $image_name,
+                        'image_path'        => 'public/resources/images/userimages/' . $image_name,
 
                     ]
                 );
@@ -268,15 +264,15 @@ class pimController extends Controller
                 $data = Emp::where('id', $rowId)->first();
                 if ($data) {
                     // dd($request->emp_code);
-                    $new_user = User::where('emp_id', $rowId)->first();
-                    $new_user->role_id = $request->role_id;
-                    $new_user->emp_id = $rowId;
+                    $new_user           = User::where('emp_id', $rowId)->first();
+                    $new_user->role_id  = $request->role_id;
+                    $new_user->emp_id   = $rowId;
                     $new_user->staff_id = $request->emp_code;
-                    $new_user->name = $request->full_name;
-                    $new_user->email = $new_user->email;
+                    $new_user->name     = $request->full_name;
+                    $new_user->email    = $new_user->email;
                     // $new_user->password = Hash::make("12345678");
-                    $new_user->active = 1;
-                    $new_user->user_type = 'internal';
+                    $new_user->active          = 1;
+                    $new_user->user_type       = 'internal';
                     $new_user->personal_mobile = $new_user->personal_mobile ?? null;
                     $new_user->official_mobile = $new_user->official_mobile ?? null;
                     $new_user->save();
@@ -287,32 +283,32 @@ class pimController extends Controller
 
                 Emp::where('id', $rowId)->update(
                     [
-                        'f_name' => $request->f_name,
-                        'm_name' => $request->m_name,
-                        'l_name' => $request->l_name,
-                        'full_name' => $request->full_name,
-                        'emp_category' => $request->emp_category,
-                        'gender' => $request->gender,
-                        'company_type' => $request->company_type,
-                        'company_id' => $request->company_id,
-                        'machine_id' => $request->machine_id,
-                        'emp_code' => $request->emp_code,
-                        'marital_status' => $request->marital_status,
-                        'blood_group' => $request->blood_group,
-                        'dob' => $request->dob,
-                        'birth_place' => $request->birth_place,
-                        'religion' => $request->religion,
-                        'nationality' => $request->nationality,
-                        'nid' => $request->nid,
-                        'tin' => $request->tin,
-                        'passrort_no' => $request->passrort_no,
-                        'passport_expiry' => $request->passport_expiry,
-                        'district' => $request->district,
-                        'division' => $request->division,
-                        'country' => $request->country,
-                        'present_address' => $request->present_address,
+                        'f_name'            => $request->f_name,
+                        'm_name'            => $request->m_name,
+                        'l_name'            => $request->l_name,
+                        'full_name'         => $request->full_name,
+                        'emp_category'      => $request->emp_category,
+                        'gender'            => $request->gender,
+                        'company_type'      => $request->company_type,
+                        'company_id'        => $request->company_id,
+                        'machine_id'        => $request->machine_id,
+                        'emp_code'          => $request->emp_code,
+                        'marital_status'    => $request->marital_status,
+                        'blood_group'       => $request->blood_group,
+                        'dob'               => $request->dob,
+                        'birth_place'       => $request->birth_place,
+                        'religion'          => $request->religion,
+                        'nationality'       => $request->nationality,
+                        'nid'               => $request->nid,
+                        'tin'               => $request->tin,
+                        'passrort_no'       => $request->passrort_no,
+                        'passport_expiry'   => $request->passport_expiry,
+                        'district'          => $request->district,
+                        'division'          => $request->division,
+                        'country'           => $request->country,
+                        'present_address'   => $request->present_address,
                         'permanent_address' => $request->permanent_address,
-                        'shift_id' => $request->shift_id,
+                        'shift_id'          => $request->shift_id,
                         // 'image_path' => '/resources/images/userimages/'.$image_name,
                     ]
                 );
@@ -323,15 +319,15 @@ class pimController extends Controller
                     $new_user = User::where('emp_id', $rowId)->first();
                     // dd($new_user);
 
-                    $new_user->role_id = $request->role_id;
-                    $new_user->emp_id = $rowId;
+                    $new_user->role_id  = $request->role_id;
+                    $new_user->emp_id   = $rowId;
                     $new_user->staff_id = $request->emp_code;
-                    $new_user->name = $data->full_name;
-                    $new_user->email = $new_user->email;
+                    $new_user->name     = $data->full_name;
+                    $new_user->email    = $new_user->email;
                     // $new_user->photo = $data->image_path;
                     // $new_user->password = Hash::make("12345678");
-                    $new_user->active = 1;
-                    $new_user->user_type = 'internal';
+                    $new_user->active          = 1;
+                    $new_user->user_type       = 'internal';
                     $new_user->personal_mobile = $new_user->personal_mobile ?? null;
                     $new_user->official_mobile = $new_user->official_mobile ?? null;
                     $new_user->save();
@@ -342,10 +338,10 @@ class pimController extends Controller
 
             if ($request->hasFile('CropImage')) {
                 $request_image = $request->file('CropImage');
-                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+                $image_name    = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
 
                 $image_path = public_path('public/resources/images/userimages/');
-                if (!File::exists($image_path)) {
+                if (! File::exists($image_path)) {
                     File::makeDirectory($image_path, 0777, true);
                 }
 
@@ -355,16 +351,16 @@ class pimController extends Controller
                 // dd($data);
                 if ($data) {
 
-                    $new_user = new User;
-                    $new_user->role_id = $request->role_id;
-                    $new_user->emp_id = $data->id;
-                    $new_user->staff_id = $request->emp_code;
-                    $new_user->name = $data->full_name;
-                    $new_user->email = null;
-                    $new_user->photo = $request->image_path;
-                    $new_user->password = Hash::make("12345678");
-                    $new_user->active = 1;
-                    $new_user->user_type = 'internal';
+                    $new_user                  = new User;
+                    $new_user->role_id         = $request->role_id;
+                    $new_user->emp_id          = $data->id;
+                    $new_user->staff_id        = $request->emp_code;
+                    $new_user->name            = $data->full_name;
+                    $new_user->email           = null;
+                    $new_user->photo           = $request->image_path;
+                    $new_user->password        = Hash::make("12345678");
+                    $new_user->active          = 1;
+                    $new_user->user_type       = 'internal';
                     $new_user->personal_mobile = null;
                     $new_user->official_mobile = null;
                     $new_user->save();
@@ -377,15 +373,15 @@ class pimController extends Controller
                 $data = Emp::create($request->all());
                 if ($data) {
 
-                    $new_user = new User;
-                    $new_user->role_id = $request->role_id;
-                    $new_user->emp_id = $data->id;
-                    $new_user->staff_id = $request->emp_code;
-                    $new_user->name = $data->full_name;
-                    $new_user->email = null;
-                    $new_user->password = Hash::make("12345678");
-                    $new_user->active = 1;
-                    $new_user->user_type = 'internal';
+                    $new_user                  = new User;
+                    $new_user->role_id         = $request->role_id;
+                    $new_user->emp_id          = $data->id;
+                    $new_user->staff_id        = $request->emp_code;
+                    $new_user->name            = $data->full_name;
+                    $new_user->email           = null;
+                    $new_user->password        = Hash::make("12345678");
+                    $new_user->active          = 1;
+                    $new_user->user_type       = 'internal';
                     $new_user->personal_mobile = null;
                     $new_user->official_mobile = null;
                     $new_user->save();
@@ -404,38 +400,37 @@ class pimController extends Controller
 
         $rowId = $request->id;
 
-        $emps = Emp::where(['id' => $rowId])->first();
-        $emps->designation_id = $request->designation;
-        $emps->department_id = $request->department;
-        $emps->gross_salary = $request->gross;
-        $emps->emp_type = $request->employee_status;
-        $emps->doj = $request->joining_date;
-        $emps->probation_month = $request->probation; // 6 month
-        // $emps->confirmation_due = $request->due_date;
-        $emps->confirmation_due = $new_date; // auto
-        // $emps->confirmation_date = $request->confirmation_due; // auto
+        $emps                  = Emp::where(['id' => $rowId])->first();
+        $emps->designation_id  = $request->designation;
+        $emps->department_id   = $request->department;
+        $emps->gross_salary    = $request->gross;
+        $emps->emp_type        = $request->employee_status;
+        $emps->doj             = $request->joining_date;
+        $emps->probation_month = $request->probation;                 // 6 month
+                                                                      // $emps->confirmation_due = $request->due_date;
+        $emps->confirmation_due = $new_date;                          // auto
+                                                                      // $emps->confirmation_date = $request->confirmation_due; // auto
         $emps->confirmation_date = $request->confirmation_date ?? ''; // auto
-        $emps->line_manager = $request->line_man;
-        $emps->hobu = $request->hobu;
-        $emps->has_cof = $request->has_cof ? 1 : 0;
-        $emps->cof = $request->cof ?? null;
-        $emps->office_location = $request->office_location;
+        $emps->line_manager      = $request->line_man;
+        $emps->hobu              = $request->hobu;
+        $emps->has_cof           = $request->has_cof ? 1 : 0;
+        $emps->cof               = $request->cof ?? null;
+        $emps->office_location   = $request->office_location;
         $emps->save();
 
         $salary_master = salary_ms::where('emp_mid', $rowId)->where('entry_type', 'Initial')->first();
 
-        if (!$salary_master) {
-            $salary_master = new salary_ms;
-            $salary_master->emp_mid = $rowId;
-            $salary_master->full_name = $emps->f_name;
+        if (! $salary_master) {
+            $salary_master                 = new salary_ms;
+            $salary_master->emp_mid        = $rowId;
+            $salary_master->full_name      = $emps->f_name;
             $salary_master->effective_from = date('Y-m-d'); //$emps->doj;
-            $salary_master->status = '1';
-            $salary_master->gross_salary = $request->gross;
-            $salary_master->entry_type = 'Initial';
-            $salary_master->created_by = Auth::user()->id;
+            $salary_master->status         = '1';
+            $salary_master->gross_salary   = $request->gross;
+            $salary_master->entry_type     = 'Initial';
+            $salary_master->created_by     = Auth::user()->id;
             $salary_master->save();
         }
-
 
         $acl1 = emp_multiple_acl::where('emp_mid', $request->id);
 
@@ -443,35 +438,34 @@ class pimController extends Controller
             $acl1->delete();
             if ($request->special_user) {
                 foreach ($request->special_user as $key => $value) {
-                    $acl = new emp_multiple_acl;
-                    $acl->emp_mid = $rowId;
+                    $acl            = new emp_multiple_acl;
+                    $acl->emp_mid   = $rowId;
                     $acl->auth_type = 'Attend';
-                    $acl->emp_ids = $value;
+                    $acl->emp_ids   = $value;
                     $acl->save();
                 }
             }
         } else {
 
             foreach ($request->special_user as $key => $value) {
-                $acl = new emp_multiple_acl;
-                $acl->emp_mid = 403;
+                $acl            = new emp_multiple_acl;
+                $acl->emp_mid   = 403;
                 $acl->auth_type = 'Attend';
-                $acl->emp_ids = $value;
+                $acl->emp_ids   = $value;
                 $acl->save();
             }
         }
-
 
         return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $rowId]);
     }
 
     public function salaryCreate($emp_id)
     {
-        $emp = Emp::where('id', $emp_id)->first();
-        $bus = DB::table('company_bu_levels')->select('id', 'bu_name')->get();
-        $sbus = DB::table('company_sbu_levels')->select('id', 'sbu_name', 'bu_id')->get();
+        $emp    = Emp::where('id', $emp_id)->first();
+        $bus    = DB::table('company_bu_levels')->select('id', 'bu_name')->get();
+        $sbus   = DB::table('company_sbu_levels')->select('id', 'sbu_name', 'bu_id')->get();
         $brands = DB::table('company_brand_levels')->select('id', 'brand_name', 'sbu_id')->get();
-        $emp = DB::table('v_emp_info')->where('id', $emp_id)->first();
+        $emp    = DB::table('v_emp_info')->where('id', $emp_id)->first();
 
         // First get the latest salary_ms record for this employee
         $latest_salary_master = DB::table('salary_ms as sm')
@@ -502,7 +496,7 @@ class pimController extends Controller
             ->where('pm.status', 1)
             ->get();
 
-        $Salary = [];
+        $Salary    = [];
         $Allowance = [];
         $Deduction = [];
 
@@ -522,10 +516,10 @@ class pimController extends Controller
             $salaryDs->transform(function ($item) use ($payrollMasterItems) {
                 if (isset($payrollMasterItems[$item->item])) {
                     $item->editable_item = $payrollMasterItems[$item->item]->editable_item;
-                    $item->amount_type = $payrollMasterItems[$item->item]->amount_type;
+                    $item->amount_type   = $payrollMasterItems[$item->item]->amount_type;
                 } else {
                     $item->editable_item = null; // Default value if not found
-                    $item->amount_type = null; // Default value if not found
+                    $item->amount_type   = null; // Default value if not found
                 }
                 return $item;
             });
@@ -605,8 +599,8 @@ class pimController extends Controller
             $deductions_item = Payroll_item::where('type', 3)->where('status', 1)->get();
             $allowances_item = Payroll_item::where('type', 2)->where('status', 1)->get();
         } else {
-            $payRoll = [];
-            $counter = 0;
+            $payRoll         = [];
+            $counter         = 0;
             $deductions_item = [];
             $allowances_item = [];
         }
@@ -621,22 +615,22 @@ class pimController extends Controller
     {
         // dd($request->all());
         $rowId = $request->emp_mid;
-        $data = Emp::where(['id' => $rowId])->first();
+        $data  = Emp::where(['id' => $rowId])->first();
 
         if ($request->updateCheck == 'update') {
             if ($request->hasFile('file')) {
 
                 $request_image = $request->file('file');
-                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+                $image_name    = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
 
                 $image_path = public_path('public/resources/files/certificates/');
 
-                if (!File::exists($image_path)) {
+                if (! File::exists($image_path)) {
                     File::makeDirectory($image_path, 0777, true);
                 }
 
                 $request->merge([
-                    'files' => 'public/resources/files/certificates/' . $image_name,
+                    'files'     => 'public/resources/files/certificates/' . $image_name,
                     'file_type' => $request_image->extension(),
                 ]);
 
@@ -654,16 +648,16 @@ class pimController extends Controller
         } else {
             if ($request->hasFile('file')) {
                 $request_image = $request->file('file');
-                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+                $image_name    = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
 
                 $image_path = public_path('public/resources/files/certificates/');
 
-                if (!File::exists($image_path)) {
+                if (! File::exists($image_path)) {
                     File::makeDirectory($image_path, 0777, true);
                 }
 
                 $request->merge([
-                    'files' => 'public/resources/files/certificates/' . $image_name,
+                    'files'     => 'public/resources/files/certificates/' . $image_name,
                     'file_type' => $request_image->extension(),
                 ]);
 
@@ -684,15 +678,15 @@ class pimController extends Controller
         // dd($request->all());
 
         $rowId = $request->emp_mid;
-        $data = Emp::where(['id' => $rowId])->first();
+        $data  = Emp::where(['id' => $rowId])->first();
         if ($request->updateCheck == 'update') {
             if ($request->hasFile('certificate')) {
 
                 $request_image = $request->file('certificate');
-                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+                $image_name    = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
 
                 $image_path = public_path('public/resources/files/training_certificates/');
-                if (!File::exists($image_path)) {
+                if (! File::exists($image_path)) {
                     File::makeDirectory($image_path, 0777, true);
                 }
 
@@ -708,10 +702,10 @@ class pimController extends Controller
             if ($request->hasFile('certificate')) {
 
                 $request_image = $request->file('certificate');
-                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+                $image_name    = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
 
                 $image_path = public_path('public/resources/files/training_certificates/');
-                if (!File::exists($image_path)) {
+                if (! File::exists($image_path)) {
                     File::makeDirectory($image_path, 0777, true);
                 }
 
@@ -729,7 +723,7 @@ class pimController extends Controller
     public function languageStore(Request $request)
     {
         $rowId = $request->emp_mid;
-        $data = Emp::where(['id' => $rowId])->first();
+        $data  = Emp::where(['id' => $rowId])->first();
         if ($request->updateCheck == 'update') {
             emp_language::where('id', $request->id)->update($request->except('_token', 'updateCheck'));
             return back();
@@ -744,22 +738,22 @@ class pimController extends Controller
     {
         // dd($request->all());
         $rowId = $request->emp_mid;
-        $data = Emp::where(['id' => $rowId])->first();
+        $data  = Emp::where(['id' => $rowId])->first();
 
         $from_date = $request->join_date;
-        $to_date = $request->left_date;
-        $diff = abs(strtotime($to_date) - strtotime($from_date));
-        $years = ($diff / (365 * 60 * 60 * 24));
+        $to_date   = $request->left_date;
+        $diff      = abs(strtotime($to_date) - strtotime($from_date));
+        $years     = ($diff / (365 * 60 * 60 * 24));
         $request->merge(['duration' => number_format($years, 1)]);
 
         if ($request->updateCheck == 'update') {
 
             if ($request->hasFile('attachment')) {
                 $request_image = $request->file('attachment');
-                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+                $image_name    = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
 
                 $image_path = public_path('public/resources/files/employment_attachment/');
-                if (!File::exists($image_path)) {
+                if (! File::exists($image_path)) {
                     File::makeDirectory($image_path);
                 }
 
@@ -773,10 +767,10 @@ class pimController extends Controller
         } else {
             if ($request->hasFile('attachment')) {
                 $request_image = $request->file('attachment');
-                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+                $image_name    = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
 
                 $image_path = public_path('public/resources/files/employment_attachment/');
-                if (!File::exists($image_path)) {
+                if (! File::exists($image_path)) {
                     File::makeDirectory($image_path);
                 }
 
@@ -795,7 +789,7 @@ class pimController extends Controller
     {
         //dd($request->all());
         $rowId = $request->emp_mid;
-        $data = Emp::where(['id' => $rowId])->first();
+        $data  = Emp::where(['id' => $rowId])->first();
 
         if ($request->updateCheck == 'update') {
             emp_reference::where('id', $request->id)->update($request->except('_token', 'updateCheck'));
@@ -810,29 +804,29 @@ class pimController extends Controller
     {
 
         $rowId = $request->emp_mid;
-        $data = Emp::where(['id' => $rowId])->first();
+        $data  = Emp::where(['id' => $rowId])->first();
         $check = emp_contact::where('emp_mid', $rowId)->first();
 
         if ($check) {
 
             emp_contact::where('emp_mid', $rowId)->update(
                 [
-                    'emp_mid' => $request->emp_mid,
-                    'office_mobile' => $request->office_mobile,
-                    'office_email' => $request->office_email,
-                    'office_extension' => $request->office_extension,
-                    'office_phone' => $request->office_phone,
-                    'personal_mobile' => $request->personal_mobile,
-                    'personal_email' => $request->personal_email,
-                    'home_phone' => $request->home_phone,
-                    'linkedin' => $request->linkedin,
-                    'facebook' => $request->facebook,
-                    'emergency_name' => $request->emergency_name,
+                    'emp_mid'            => $request->emp_mid,
+                    'office_mobile'      => $request->office_mobile,
+                    'office_email'       => $request->office_email,
+                    'office_extension'   => $request->office_extension,
+                    'office_phone'       => $request->office_phone,
+                    'personal_mobile'    => $request->personal_mobile,
+                    'personal_email'     => $request->personal_email,
+                    'home_phone'         => $request->home_phone,
+                    'linkedin'           => $request->linkedin,
+                    'facebook'           => $request->facebook,
+                    'emergency_name'     => $request->emergency_name,
                     'emergency_relation' => $request->emergency_relation,
-                    'emergency_mobile' => $request->emergency_mobile,
-                    'emergency_phone' => $request->emergency_phone,
-                    'emergency_email' => $request->emergency_email,
-                    'updated_by' => $request->user()->id,
+                    'emergency_mobile'   => $request->emergency_mobile,
+                    'emergency_phone'    => $request->emergency_phone,
+                    'emergency_email'    => $request->emergency_email,
+                    'updated_by'         => $request->user()->id,
 
                 ]
             );
@@ -849,7 +843,7 @@ class pimController extends Controller
     {
 
         $rowId = $request->emp_mid;
-        $data = Emp::where(['id' => $rowId])->first();
+        $data  = Emp::where(['id' => $rowId])->first();
         $check = emp_health::where('emp_mid', $rowId)->first();
         $request->merge(['last_illness_date' => $request->last_illness_date ?? null]);
 
@@ -858,27 +852,27 @@ class pimController extends Controller
             emp_health::where('emp_mid', $rowId)->update(
                 [
 
-                    'emp_mid' => $request->emp_mid,
-                    'long_sickleave' => $request->long_sickleave,
-                    'cm' => $request->cm,
-                    'feet' => $request->feet,
-                    'inchi' => $request->inchi,
-                    'physical_disability' => $request->physical_disability,
-                    'distinguish_mark' => $request->distinguish_mark,
-                    'skin_color' => $request->skin_color,
-                    'last_illness_date' => $request->last_illness_date ?? null,
-                    'major_illness_name' => $request->major_illness_name,
-                    'nature_of_illness' => $request->nature_of_illness,
+                    'emp_mid'              => $request->emp_mid,
+                    'long_sickleave'       => $request->long_sickleave,
+                    'cm'                   => $request->cm,
+                    'feet'                 => $request->feet,
+                    'inchi'                => $request->inchi,
+                    'physical_disability'  => $request->physical_disability,
+                    'distinguish_mark'     => $request->distinguish_mark,
+                    'skin_color'           => $request->skin_color,
+                    'last_illness_date'    => $request->last_illness_date ?? null,
+                    'major_illness_name'   => $request->major_illness_name,
+                    'nature_of_illness'    => $request->nature_of_illness,
                     'subjects_of_interest' => $request->subjects_of_interest,
-                    'play_games' => $request->play_games,
-                    'belong_to_club' => $request->belong_to_club,
-                    'course_of_study' => $request->course_of_study,
-                    'college_games' => $request->college_games,
-                    'own_home' => $request->own_home,
+                    'play_games'           => $request->play_games,
+                    'belong_to_club'       => $request->belong_to_club,
+                    'course_of_study'      => $request->course_of_study,
+                    'college_games'        => $request->college_games,
+                    'own_home'             => $request->own_home,
                     'colleage_reponsibily' => $request->colleage_reponsibily,
-                    'own_car' => $request->own_car,
-                    'licence_number' => $request->licence_number,
-                    'updated_by' => $request->user()->id,
+                    'own_car'              => $request->own_car,
+                    'licence_number'       => $request->licence_number,
+                    'updated_by'           => $request->user()->id,
 
                 ]
             );
@@ -973,17 +967,17 @@ class pimController extends Controller
 
     public function pimProfileView(Request $request)
     {
-        $emp_id = $request->emp;
-        $emp = Emp::where('id', $emp_id)->first();
-        $user_info = User::where('emp_id', $emp_id)->first();
-        $emp = Emp::where('id', $request->emp)->first();
-        $emp_edus = emp_education::where('emp_mid', $request->emp)->get();
-        $emp_trainings = emp_training::where('emp_mid', $request->emp)->get();
-        $emp_languages = emp_language::where('emp_mid', $request->emp)->get();
+        $emp_id          = $request->emp;
+        $emp             = Emp::where('id', $emp_id)->first();
+        $user_info       = User::where('emp_id', $emp_id)->first();
+        $emp             = Emp::where('id', $request->emp)->first();
+        $emp_edus        = emp_education::where('emp_mid', $request->emp)->get();
+        $emp_trainings   = emp_training::where('emp_mid', $request->emp)->get();
+        $emp_languages   = emp_language::where('emp_mid', $request->emp)->get();
         $emp_employments = emp_employment::where('emp_mid', $request->emp)->get();
-        $emp_references = emp_reference::where('emp_mid', $request->emp)->get();
-        $emp_contact = emp_contact::where('emp_mid', $request->emp)->first();
-        $emp_health = emp_health::where('emp_mid', $request->emp)->first();
+        $emp_references  = emp_reference::where('emp_mid', $request->emp)->get();
+        $emp_contact     = emp_contact::where('emp_mid', $request->emp)->first();
+        $emp_health      = emp_health::where('emp_mid', $request->emp)->first();
         // dd($emp);
         return view('PIM.profile_view', compact('user_info', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health'));
     }
@@ -1001,7 +995,7 @@ class pimController extends Controller
 
         if ($request->ajax()) {
 
-            return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'page' => $page,]);
+            return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'page' => $page]);
         }
     }
 
@@ -1023,10 +1017,10 @@ class pimController extends Controller
                 }
 
                 $request_image = $request->file('CropImage');
-                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
+                $image_name    = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->extension();
 
                 $image_path = public_path('public/resources/images/userimages/');
-                if (!File::exists($image_path)) {
+                if (! File::exists($image_path)) {
                     File::makeDirectory($image_path, 0777, true);
                 }
 
@@ -1052,7 +1046,7 @@ class pimController extends Controller
 
         //date of birth save;
         $dateofbirth = date_format(date_create($request->dob), "Y-m-d");
-        $emp->dob = $dateofbirth;
+        $emp->dob    = $dateofbirth;
 
         // religion save;
         $emp->religion = $request->religion;
@@ -1064,46 +1058,46 @@ class pimController extends Controller
         $emp->tin = $request->tin_no;
 
         //passport details save;
-        $emp->passrort_no = $request->passport_no;
-        $passport_expiry = date_format(date_create($request->passport_expiry), "Y-m-d");
+        $emp->passrort_no     = $request->passport_no;
+        $passport_expiry      = date_format(date_create($request->passport_expiry), "Y-m-d");
         $emp->passport_expiry = $passport_expiry;
 
         // blood_group save;
-        $emp->blood_group = $request->blood_group;
+        $emp->blood_group     = $request->blood_group;
         $emp->present_address = $request->present_address;
 
         $emp_cont = $emp->contact_info;
 
         if ($emp_cont) {
             $emp_cont->personal_mobile = $request->personal_mobile ? $request->personal_mobile : $emp_cont->personal_mobile;
-            $emp_cont->home_phone = $request->home_phone ?? $emp_cont->home_phone;
-            $emp_cont->personal_email = $request->personal_email ?? $emp_cont->personal_email;
-            $emp_cont->linkedin = $request->linkedin ?? $emp_cont->linkedin;
-            $emp_cont->facebook = $request->facebook ?? $emp_cont->facebook;
+            $emp_cont->home_phone      = $request->home_phone ?? $emp_cont->home_phone;
+            $emp_cont->personal_email  = $request->personal_email ?? $emp_cont->personal_email;
+            $emp_cont->linkedin        = $request->linkedin ?? $emp_cont->linkedin;
+            $emp_cont->facebook        = $request->facebook ?? $emp_cont->facebook;
 
-            $emp_cont->emergency_name = $request->emergency_name ?? $emp_cont->emergency_name;
+            $emp_cont->emergency_name     = $request->emergency_name ?? $emp_cont->emergency_name;
             $emp_cont->emergency_relation = $request->emergency_relation ?? $emp_cont->emergency_relation;
-            $emp_cont->emergency_mobile = $request->emergency_mobile ?? $emp_cont->emergency_mobile;
-            $emp_cont->emergency_phone = $request->emergency_phone ?? $emp_cont->emergency_phone;
-            $emp_cont->emergency_email = $request->emergency_email ?? $emp_cont->emergency_email;
+            $emp_cont->emergency_mobile   = $request->emergency_mobile ?? $emp_cont->emergency_mobile;
+            $emp_cont->emergency_phone    = $request->emergency_phone ?? $emp_cont->emergency_phone;
+            $emp_cont->emergency_email    = $request->emergency_email ?? $emp_cont->emergency_email;
 
             $emp_cont->save();
         } else {
-            $emp_cont = new emp_contact;
-            $emp_cont->emp_mid = $request->this_emp_id;
+            $emp_cont                  = new emp_contact;
+            $emp_cont->emp_mid         = $request->this_emp_id;
             $emp_cont->personal_mobile = $request->personal_mobile;
 
-            $emp_cont->home_phone = $request->home_phone;
+            $emp_cont->home_phone     = $request->home_phone;
             $emp_cont->personal_email = $request->personal_email;
 
             $emp_cont->linkedin = $request->linkedin;
             $emp_cont->facebook = $request->facebook;
 
-            $emp_cont->emergency_name = $request->emergency_name;
+            $emp_cont->emergency_name     = $request->emergency_name;
             $emp_cont->emergency_relation = $request->emergency_relation;
-            $emp_cont->emergency_mobile = $request->emergency_mobile;
-            $emp_cont->emergency_phone = $request->emergency_phone;
-            $emp_cont->emergency_email = $request->emergency_email;
+            $emp_cont->emergency_mobile   = $request->emergency_mobile;
+            $emp_cont->emergency_phone    = $request->emergency_phone;
+            $emp_cont->emergency_email    = $request->emergency_email;
 
             $emp_cont->save();
         }
@@ -1113,36 +1107,36 @@ class pimController extends Controller
             $lang = emp_language::where('id', $request->language_id)->where('emp_mid', $request->this_emp_id)->first();
 
             $lang->language_name = $request->language_name;
-            $lang->proficiency = $request->language_proficiency;
+            $lang->proficiency   = $request->language_proficiency;
             $lang->save();
         }
 
         $emp->save();
 
         return response()->json([
-            'mes' => 'Update Success.',
-            'types' => 's',
-            'dob' => date_format(date_create($emp->dob), "d-M-Y"),
-            'religion' => $emp->religion,
-            'marital_status' => $emp->marital_status,
-            'blood_group' => $emp->blood_group,
-            'tin_no' => $emp->tin,
-            'passport_no' => $emp->passrort_no,
-            'present_address' => $emp->present_address,
-            'passport_expiry' => date_format(date_create($emp->passport_expiry), "d-M-Y"),
-            'personal_mobile' => $emp_cont->personal_mobile,
-            'home_phone' => $emp_cont->home_phone,
-            'personal_email' => $emp_cont->personal_email,
+            'mes'                  => 'Update Success.',
+            'types'                => 's',
+            'dob'                  => date_format(date_create($emp->dob), "d-M-Y"),
+            'religion'             => $emp->religion,
+            'marital_status'       => $emp->marital_status,
+            'blood_group'          => $emp->blood_group,
+            'tin_no'               => $emp->tin,
+            'passport_no'          => $emp->passrort_no,
+            'present_address'      => $emp->present_address,
+            'passport_expiry'      => date_format(date_create($emp->passport_expiry), "d-M-Y"),
+            'personal_mobile'      => $emp_cont->personal_mobile,
+            'home_phone'           => $emp_cont->home_phone,
+            'personal_email'       => $emp_cont->personal_email,
 
-            'linkedin' => $emp_cont->linkedin,
-            'facebook' => $emp_cont->facebook,
+            'linkedin'             => $emp_cont->linkedin,
+            'facebook'             => $emp_cont->facebook,
 
-            'emergency_name' => $emp_cont->emergency_name,
-            'emergency_relation' => $emp_cont->emergency_relation,
-            'emergency_mobile' => $emp_cont->emergency_mobile,
-            'emergency_email' => $emp_cont->emergency_email ?? '',
-            'emergency_phone' => $emp_cont->emergency_phone ?? '',
-            'language_name' => $lang->language_name ?? '',
+            'emergency_name'       => $emp_cont->emergency_name,
+            'emergency_relation'   => $emp_cont->emergency_relation,
+            'emergency_mobile'     => $emp_cont->emergency_mobile,
+            'emergency_email'      => $emp_cont->emergency_email ?? '',
+            'emergency_phone'      => $emp_cont->emergency_phone ?? '',
+            'language_name'        => $lang->language_name ?? '',
             'language_proficiency' => $lang->proficiency ?? '',
         ]);
     }
@@ -1166,46 +1160,46 @@ class pimController extends Controller
     {
         // Validate input
         $request->validate([
-            'master.emp_mid' => 'required|integer',
-            'master.full_name' => 'required|string',
-            'master.gross_salary' => 'required|numeric',
+            'master.emp_mid'        => 'required|integer',
+            'master.full_name'      => 'required|string',
+            'master.gross_salary'   => 'required|numeric',
             'master.effective_from' => 'required|date',
-            'master.entry_type' => 'required|string',
-            'master.status' => 'required',
-            'master.created_by' => 'required',
+            'master.entry_type'     => 'required|string',
+            'master.status'         => 'required',
+            'master.created_by'     => 'required',
             // details is an array
-            'details' => 'required|array',
+            'details'               => 'required|array',
         ]);
 
         DB::beginTransaction();
         try {
             // Save master
-            $masterData = $request->input('master');
-            $salary_m = new salary_ms();
-            $salary_m->emp_mid = $masterData['emp_mid'];
-            $salary_m->full_name = $masterData['full_name'];
-            $salary_m->gross_salary = $masterData['gross_salary'];
+            $masterData               = $request->input('master');
+            $salary_m                 = new salary_ms();
+            $salary_m->emp_mid        = $masterData['emp_mid'];
+            $salary_m->full_name      = $masterData['full_name'];
+            $salary_m->gross_salary   = $masterData['gross_salary'];
             $salary_m->effective_from = date('Y-m-d', strtotime($masterData['effective_from']));
-            $salary_m->entry_type = $masterData['entry_type'];
-            $salary_m->status = $masterData['status'];
-            $salary_m->created_by = $masterData['created_by'];
-            $salary_m->updated_by = $masterData['updated_by'] ?? null;
+            $salary_m->entry_type     = $masterData['entry_type'];
+            $salary_m->status         = $masterData['status'];
+            $salary_m->created_by     = $masterData['created_by'];
+            $salary_m->updated_by     = $masterData['updated_by'] ?? null;
             $salary_m->save();
 
             $salary_mid = $salary_m->id;
 
             // Save details
             foreach ($request->input('details') as $detail) {
-                $salary_d = new salary_ds();
-                $salary_d->salary_mid = $salary_mid;
-                $salary_d->emp_mid = $masterData['emp_mid'];
-                $salary_d->category = $detail['category'];
-                $salary_d->item = $detail['item'];
+                $salary_d                 = new salary_ds();
+                $salary_d->salary_mid     = $salary_mid;
+                $salary_d->emp_mid        = $masterData['emp_mid'];
+                $salary_d->category       = $detail['category'];
+                $salary_d->item           = $detail['item'];
                 $salary_d->effective_from = date('Y-m-d', strtotime($detail['effective_from']));
-                $salary_d->status = $detail['status'];
-                $salary_d->amount = $detail['amount'];
-                $salary_d->created_by = $detail['created_by'];
-                $salary_d->updated_by = $detail['updated_by'] ?? null;
+                $salary_d->status         = $detail['status'];
+                $salary_d->amount         = $detail['amount'];
+                $salary_d->created_by     = $detail['created_by'];
+                $salary_d->updated_by     = $detail['updated_by'] ?? null;
                 $salary_d->save();
             }
 
@@ -1220,7 +1214,7 @@ class pimController extends Controller
     public function showExistingDistribution(Request $request)
     {
         // dd($request->all());
-        $emp_id = $request->emp_id;
+        $emp_id     = $request->emp_id;
         $salary_mid = $request->salary_mid;
 
         $distribution = DB::table('salary_ds')
@@ -1244,25 +1238,24 @@ class pimController extends Controller
     {
         // dd($request->all());
         $company_type = $request->company_type;
-        $company_id = $request->company_id;
-
+        $company_id   = $request->company_id;
 
         $PayrollItems = DB::table('payroll_items as pi')
-        ->select([
-            'pi.item_name',
-            'pi.id as payroll_item_id',
-            'pi.type',
-        ])
-        ->leftJoin('payroll_details as pd', 'pd.payroll_item_id', '=', 'pi.id')
-        ->leftJoin('payroll_masters as pm', function($join) use ($company_type, $company_id) {
-            $join->on('pm.id', '=', 'pd.payroll_master_id')
-                 ->where('pm.company_type', '=', $company_type)
-                 ->where('pm.company_id', '=', $company_id);
-        })
-        ->where('pi.status', 1)
-        ->where('pi.type', '<>', 1)
-        ->distinct()
-        ->get();
+            ->select([
+                'pi.item_name',
+                'pi.id as payroll_item_id',
+                'pi.type',
+            ])
+            ->leftJoin('payroll_details as pd', 'pd.payroll_item_id', '=', 'pi.id')
+            ->leftJoin('payroll_masters as pm', function ($join) use ($company_type, $company_id) {
+                $join->on('pm.id', '=', 'pd.payroll_master_id')
+                    ->where('pm.company_type', '=', $company_type)
+                    ->where('pm.company_id', '=', $company_id);
+            })
+            ->where('pi.status', 1)
+            ->where('pi.type', '<>', 1)
+            ->distinct()
+            ->get();
 
         $result = DB::table('payroll_masters as pm')
             ->join('payroll_details as pd', 'pm.id', '=', 'pd.payroll_master_id')
@@ -1280,7 +1273,6 @@ class pimController extends Controller
             ->where('pm.company_id', $company_id)
             ->get();
 
-
         return response()->json(['result' => $result, 'PayrollItems' => $PayrollItems]);
     }
 
@@ -1288,72 +1280,71 @@ class pimController extends Controller
     {
 
         $company_type = $request->company_type;
-        $company_id = $request->company_id;
+        $company_id   = $request->company_id;
 
         $PayrollItems = DB::table('payroll_items as pi')
-        ->select([
-            'pi.item_name',
-            'pi.id as payroll_item_id',
-            'pi.type',
-            DB::raw('nvl(pd.editable_item, 0) as editable_item')
-        ])
-        ->leftJoin('payroll_details as pd', 'pd.payroll_item_id', '=', 'pi.id')
-        ->leftJoin('payroll_masters as pm', function($join) use ($company_type, $company_id) {
-            $join->on('pm.id', '=', 'pd.payroll_master_id')
-                 ->where('pm.company_type', '=', $company_type)
-                 ->where('pm.company_id', '=', $company_id);
-        })
-        ->where('pi.status', 1)
-        ->where('pi.type', '<>', 1)
-        ->distinct()
-        ->get();
+            ->select([
+                'pi.item_name',
+                'pi.id as payroll_item_id',
+                'pi.type',
+                DB::raw('nvl(pd.editable_item, 0) as editable_item'),
+            ])
+            ->leftJoin('payroll_details as pd', 'pd.payroll_item_id', '=', 'pi.id')
+            ->leftJoin('payroll_masters as pm', function ($join) use ($company_type, $company_id) {
+                $join->on('pm.id', '=', 'pd.payroll_master_id')
+                    ->where('pm.company_type', '=', $company_type)
+                    ->where('pm.company_id', '=', $company_id);
+            })
+            ->where('pi.status', 1)
+            ->where('pi.type', '<>', 1)
+            ->distinct()
+            ->get();
 
         $salary_ds = DB::table('salary_ds as ds')
-        ->join('payroll_items as pi', 'ds.payroll_item_id', '=', 'pi.id')
-        ->join('payroll_details as pd', 'pd.payroll_item_id', '=', 'pi.id')
-        ->join('payroll_masters as pm', function ($join) use ($request) {
-            $join->on('pm.id', '=', 'pd.payroll_master_id')
-                ->where('pm.company_type', '=', $request->company_type)
-                ->where('pm.company_id', '=', $request->company_id);
-        })
-        ->select([
-            'ds.type',
-            'pi.item_name',
-            'ds.payroll_item_id',
-            'ds.effective_from',
-            'ds.amount',
-            DB::raw('IFNULL(pd.editable_item, 0) as editable_item'),
-            'ds.company_amount'
-        ])
-        ->where('ds.emp_mid', $request->emp_mid)
-        ->where('ds.salary_mid', $request->salary_mid)
-        ->where('ds.company_type', $request->company_type)
-        ->where('ds.company_id', $request->company_id)
-        ->get();
+            ->join('payroll_items as pi', 'ds.payroll_item_id', '=', 'pi.id')
+            ->join('payroll_details as pd', 'pd.payroll_item_id', '=', 'pi.id')
+            ->join('payroll_masters as pm', function ($join) use ($request) {
+                $join->on('pm.id', '=', 'pd.payroll_master_id')
+                    ->where('pm.company_type', '=', $request->company_type)
+                    ->where('pm.company_id', '=', $request->company_id);
+            })
+            ->select([
+                'ds.type',
+                'pi.item_name',
+                'ds.payroll_item_id',
+                'ds.effective_from',
+                'ds.amount',
+                DB::raw('IFNULL(pd.editable_item, 0) as editable_item'),
+                'ds.company_amount',
+            ])
+            ->where('ds.emp_mid', $request->emp_mid)
+            ->where('ds.salary_mid', $request->salary_mid)
+            ->where('ds.company_type', $request->company_type)
+            ->where('ds.company_id', $request->company_id)
+            ->get();
 
-
-        return response()->json(['salary_ds' =>  $salary_ds, 'PayrollItems' => $PayrollItems]);
+        return response()->json(['salary_ds' => $salary_ds, 'PayrollItems' => $PayrollItems]);
     }
 
     public function saveSalaryDistribution(Request $request)
     {
-        $data = $request->all();
+        $data         = $request->all();
         $distribution = $data;
         if (isset($data['allDistributionData'])) {
             $distribution = $data['allDistributionData'];
         }
-        if (!is_array($distribution) || count($distribution) == 0) {
+        if (! is_array($distribution) || count($distribution) == 0) {
             return response()->json(['success' => false, 'message' => 'No distribution data provided.'], 400);
         }
 
         // Use the first row to get the keys for deletion
-        $first = $distribution[0];
-        $salary_mid = $first['salary_mid'] ?? null;
-        $emp_mid = $first['emp_mid'] ?? null;
+        $first        = $distribution[0];
+        $salary_mid   = $first['salary_mid'] ?? null;
+        $emp_mid      = $first['emp_mid'] ?? null;
         $company_type = $first['company_type'] ?? null;
-        $company_id = $first['company_id'] ?? null;
+        $company_id   = $first['company_id'] ?? null;
 
-        if (!$salary_mid || !$emp_mid || !$company_type || !$company_id) {
+        if (! $salary_mid || ! $emp_mid || ! $company_type || ! $company_id) {
             return response()->json(['success' => false, 'message' => 'Missing required identifiers.'], 400);
         }
 
@@ -1368,22 +1359,22 @@ class pimController extends Controller
 
             // Insert new rows
             foreach ($distribution as $row) {
-                $salaryDs = new salary_ds();
-                $salaryDs->salary_mid = $row['salary_mid'] ?? null;
-                $salaryDs->emp_mid = $row['emp_mid'] ?? null;
-                $salaryDs->company_type = $row['company_type'] ?? null;
-                $salaryDs->company_id = $row['company_id'] ?? null;
-                $salaryDs->payment_type = $row['payment_type'] ?? null;
-                $salaryDs->bank_name = $row['bank_name'] ?? null;
-                $salaryDs->account_no = $row['account_no'] ?? null;
-                $salaryDs->type = $row['type'] ?? null;
+                $salaryDs                  = new salary_ds();
+                $salaryDs->salary_mid      = $row['salary_mid'] ?? null;
+                $salaryDs->emp_mid         = $row['emp_mid'] ?? null;
+                $salaryDs->company_type    = $row['company_type'] ?? null;
+                $salaryDs->company_id      = $row['company_id'] ?? null;
+                $salaryDs->payment_type    = $row['payment_type'] ?? null;
+                $salaryDs->bank_name       = $row['bank_name'] ?? null;
+                $salaryDs->account_no      = $row['account_no'] ?? null;
+                $salaryDs->type            = $row['type'] ?? null;
                 $salaryDs->payroll_item_id = $row['payroll_item_id'] ?? null;
-                $salaryDs->effective_from = isset($row['effective_from']) && !empty($row['effective_from'])
-                    ? \Carbon\Carbon::createFromFormat('d-M-Y', $row['effective_from'])->format('Y-m-d')
-                    : null;
-                $salaryDs->amount = $row['amount'] ?? ($row['this_company_amount'] ?? 0);
+                $salaryDs->effective_from  = isset($row['effective_from']) && ! empty($row['effective_from'])
+                ? \Carbon\Carbon::createFromFormat('d-M-Y', $row['effective_from'])->format('Y-m-d')
+                : null;
+                $salaryDs->amount         = $row['amount'] ?? ($row['this_company_amount'] ?? 0);
                 $salaryDs->company_amount = $row['company_amount'] ?? 0;
-                $salaryDs->created_by = Auth::user()->id;
+                $salaryDs->created_by     = Auth::user()->id;
                 $salaryDs->save();
             }
             DB::commit();
@@ -1397,9 +1388,9 @@ class pimController extends Controller
     public function deleteSalaryDistributionCompanyRow(Request $request)
     {
         $company_type = $request->company_type;
-        $company_id = $request->company_id;
-        $emp_mid = $request->emp_mid;
-        $salary_mid = $request->salary_mid;
+        $company_id   = $request->company_id;
+        $emp_mid      = $request->emp_mid;
+        $salary_mid   = $request->salary_mid;
 
         salary_ds::where('company_type', $company_type)
             ->where('company_id', $company_id)
@@ -1414,11 +1405,45 @@ class pimController extends Controller
         $bank_name = $request->bank_name;
 
         $account_no = DB::table('salary_ds')
-            ->select('bank_name','account_no')
+            ->select('bank_name', 'account_no')
             ->where('bank_name', $bank_name)
             ->distinct()
             ->get();
 
         return response()->json(['success' => true, 'account_no' => $account_no]);
+    }
+
+    public function downloadExcel()
+    {
+        //download excel file from v_emp_info table where emp_status = active with lm_name and hobu_name
+
+        $activeEmployees = DB::table('v_emp_info')
+            ->select('id', 'full_name', 'lm_name', 'hobu_name')
+            ->where('emp_status', 'Active')
+            ->get();
+
+        $spreadsheet = new Spreadsheet();
+        $sheet       = $spreadsheet->getActiveSheet();
+        $sheet->setCellValue('A1', 'ID');
+        $sheet->setCellValue('B1', 'Name');
+        $sheet->setCellValue('C1', 'LM Name');
+        $sheet->setCellValue('D1', 'HoBU Name');
+
+        $row = 2;
+        foreach ($activeEmployees as $employee) {
+            $sheet->setCellValue('A' . $row, $employee->id);
+            $sheet->setCellValue('B' . $row, $employee->full_name);
+            $sheet->setCellValue('C' . $row, $employee->lm_name);
+            $sheet->setCellValue('D' . $row, $employee->hobu_name);
+            $row++;
+        }
+
+        $writer   = new Xlsx($spreadsheet);
+        $filename = 'active_employees.xlsx';
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header("Content-Disposition: attachment; filename=\"$filename\"");
+        $writer->save('php://output');
+        exit;
+
     }
 }
