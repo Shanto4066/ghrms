@@ -268,7 +268,7 @@ class KpiAssignController extends Controller
                 DB::raw('count(kpi_assigns.id) as total_kpi'),
                 'v_emp_info.full_name',
                 'v_emp_info.desig_name',
-                'v_emp_info.depart_name'
+                'v_emp_info.depart_name','v_emp_info.lm_name','v_emp_info.hobu_name','v_emp_info.cof_name'
             )->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id');
 
         if (Auth::user()->role_id == 1) {

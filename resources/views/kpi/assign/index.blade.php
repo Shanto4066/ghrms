@@ -269,7 +269,9 @@
                                         <select class="form-select select2-multiple" id="employees" name="employees[]"
                                             multiple disabled>
                                             @foreach ($emps as $emp)
-                                                <option value="{{ $emp->id }}">{{ $emp->full_name }} - [{{ $emp->emp_code }} | {{ $emp->desig_name }} | {{ $emp->depart_name }}] </option>
+                                                <option value="{{ $emp->id }}">{{ $emp->full_name }} -
+                                                    [{{ $emp->emp_code }} | {{ $emp->desig_name }} |
+                                                    {{ $emp->depart_name }}] </option>
                                             @endforeach
                                         </select>
                                         <div class="invalid-feedback">Please select at least one employee.</div>
@@ -550,7 +552,7 @@
                                     const updatedValues = currentValues.filter(id =>
                                         id !== userId);
                                     $('#employees').val(updatedValues).trigger(
-                                    'change');
+                                        'change');
                                     message('KPI already assigned to this employee',
                                         '#ff0000', 'white', 'info', 'Info');
                                 } else {
@@ -564,7 +566,7 @@
                                 if (Object.keys(userTargets).length === selectedUsers
                                     .length) {
                                     const targetValue = parseFloat($('#weight')
-                                    .val()) || 0;
+                                        .val()) || 0;
                                     const hasExceeded = Object.values(userTargets).some(
                                         currentTarget =>
                                         Math.round(currentTarget + targetValue) >
@@ -844,6 +846,19 @@
                     width: '20%'
                 },
                 {
+                    title: 'Report Line',
+                    render: function(data, type, row) {
+                        html = '';
+                        html += '<span class="fw-bold">LM: </span>' + row.lm_name || '-';
+                        html += '<br><span class="fw-bold">HoBu: </span>' + row.hobu_name || '-';
+                        if (row.cof_name) {
+                            html += '<br><span class="fw-bold">CoF: </span>' + row.cof_name || '-';
+
+                        }
+                        return html;
+                    }
+                },
+                {
                     title: '<i class="fas fa-weight-hanging me-2 text-primary"></i>Total Weight/Total KPI',
                     render: function(data, type, row) {
                         const weight = parseFloat(row.total_weight) || 0;
@@ -1046,7 +1061,7 @@
 
             // Show loading state
             $('#kpiListContent').html(
-            '<div class="text-center"><i class="fas fa-spinner fa-spin fa-2x"></i></div>');
+                '<div class="text-center"><i class="fas fa-spinner fa-spin fa-2x"></i></div>');
 
             // Show modal
             $('#kpiListModal').modal('show');
