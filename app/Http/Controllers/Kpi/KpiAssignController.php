@@ -44,15 +44,15 @@ class KpiAssignController extends Controller
             // Get all employees based on user's position in hierarchy
             $emps = v_emp_info::where(function ($query) use ($userId) {
                 // Get all employees where user is their HOBU
-                $query->where('hobu_id', $userId)
+                $query->where('lm_id', $userId);
                     // OR get all employees where user is their LM
-                    ->orWhere('lm_id', $userId)
+                    // ->orWhere('lm_id', $userId);
                     // OR get all employees whose LM reports to this user's HOBU
-                    ->orWhereIn('lm_id', function ($subquery) use ($userId) {
-                        $subquery->select('id')
-                            ->from('v_emp_info')
-                            ->where('hobu_id', $userId);
-                    });
+                    // ->orWhereIn('lm_id', function ($subquery) use ($userId) {
+                    //     $subquery->select('id')
+                    //         ->from('v_emp_info')
+                    //         ->where('hobu_id', $userId);
+                    // });
                     // OR include the user themselves
                     // ->orWhere('id', $userId);
             })
