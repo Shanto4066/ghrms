@@ -677,7 +677,7 @@
 
                         // employe details
 
-                        $('.employee_name').text(data.employee.full_name + ' (' + data.emp_code + ')');
+                        $('.employee_name').text(data.employee.full_name + ' (' + data.employee.emp_code + ')');
                         $('.designation').text(data.employee.desig_name);
                         $('.department').text(data.employee.depart_name);
                         $('.employee_type').text(data.employee.status);
