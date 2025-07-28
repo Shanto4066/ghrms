@@ -713,7 +713,7 @@
                                                 <div class="col-md-2"></div>
                                                 <div style="margin-left: 19px" class="col-md-2 mt-2 form-check">
                                                     <input class="form-check-input" type="checkbox" id=""
-                                                        name="succession_planing_pool" value="0">
+                                                        name="succession_planing_pool" value="">
                                                     <label for="">Yes</label>
                                                 </div>
                                                 <div
@@ -733,7 +733,7 @@
                                                 <div
                                                     class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
                                                     <input class="form-check-input" type="checkbox" id=""
-                                                        name="hipo" value="0">
+                                                        name="hipo" value="">
                                                     <label for="">Yes</label>
                                                 </div>
                                                 {{-- <div
