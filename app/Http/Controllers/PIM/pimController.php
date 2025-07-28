@@ -1,35 +1,36 @@
 <?php
 namespace App\Http\Controllers\PIM;
 
-use App\Http\Controllers\Controller;
-use App\Models\company\company_brand_levels;
-use App\Models\company\company_bu_levels;
-use App\Models\company\company_sbu_levels;
+use Exception;
+use Carbon\Carbon;
+use App\Models\User;
 use App\Models\emp\Emp;
-use App\Models\emp\EmploymentType;
-use App\Models\emp\emp_contact;
-use App\Models\emp\emp_education;
-use App\Models\emp\emp_employment;
+use App\Models\role\Role;
+use Illuminate\Http\Request;
 use App\Models\emp\emp_health;
+use App\Models\emp\emp_contact;
 use App\Models\emp\emp_language;
-use App\Models\emp\emp_reference;
 use App\Models\emp\emp_training;
 use App\Models\emp_multiple_acl;
-use App\Models\payroll\Payroll_item;
-use App\Models\payroll\Payroll_master;
-use App\Models\role\Role;
+use Yajra\DataTables\DataTables;
+use App\Models\emp\emp_education;
+use App\Models\emp\emp_reference;
 use App\Models\Salarys\salary_ds;
 use App\Models\Salarys\salary_ms;
-use App\Models\User;
-use Exception;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Models\emp\emp_employment;
+use App\Models\emp\EmploymentType;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use App\Models\payroll\Payroll_item;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
-use Yajra\DataTables\DataTables;
+use App\Models\payroll\Payroll_master;
+use App\Models\company\company_bu_levels;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use App\Models\company\company_sbu_levels;
+use App\Models\company\company_brand_levels;
 
 class pimController extends Controller
 {
@@ -1439,15 +1440,22 @@ class pimController extends Controller
         $sheet->setCellValue('I1', 'EMP_ID');
         $sheet->setCellValue('J1', 'JD_FORMATED');
         $sheet->setCellValue('K1', 'DOB_FORMATED');
-        $sheet->setCellValue('L1', 'CONFIRMED_STATUS');
-        $sheet->setCellValue('M1', 'GENDER');
-        $sheet->setCellValue('N1', 'EMAIL');
-        $sheet->setCellValue('O1', 'BLOOD_GRP');
-        $sheet->setCellValue('P1', 'Cell Number');
-        $sheet->setCellValue('Q1', 'TOTAL_SALARY');
+        $sheet->setCellValue('L1', 'EMP_Age');
+
+        $sheet->setCellValue('M1', 'CONFIRMED_STATUS');
+        $sheet->setCellValue('N1', 'GENDER');
+        $sheet->setCellValue('O1', 'EMAIL');
+        $sheet->setCellValue('P1', 'BLOOD_GRP');
+        $sheet->setCellValue('Q1', 'Cell Number');
+        $sheet->setCellValue('R1', 'TOTAL_SALARY');
 
         $row = 2;
         foreach ($activeEmployees as $employee) {
+            $dob = Carbon::createFromFormat('Y-m-d', $employee->dob);
+            $now = Carbon::now();
+            $diff = $dob->diff($now);
+            $age = $diff->y . 'Y ' . $diff->m . 'M ' . $diff->d . 'D';
+
             $sheet->setCellValue('A' . $row, $employee->id);
             $sheet->setCellValue('A' . $row, $employee->emp_code);
             $sheet->setCellValue('B' . $row, $employee->full_name);
@@ -1461,13 +1469,15 @@ class pimController extends Controller
             $sheet->setCellValue('I' . $row, $employee->machine_id);
             $sheet->setCellValue('J' . $row, $employee->doj);
 
-            $sheet->setCellValue('K' . $row, $employee->dob);
-            $sheet->setCellValue('L' . $row, $employee->emp_type);
-            $sheet->setCellValue('M' . $row, $employee->gender);
-            $sheet->setCellValue('N' . $row, $employee->email);
-            $sheet->setCellValue('O' . $row, $employee->blood_group);
-            $sheet->setCellValue('P' . $row, $employee->office_mobile);
-            $sheet->setCellValue('Q' . $row, $employee->gross_salary);
+            $sheet->setCellValue('K' . $row, date_format($dob,"d-M-Y"));
+            $sheet->setCellValue('L' . $row, $age);
+
+            $sheet->setCellValue('M' . $row, $employee->emp_type);
+            $sheet->setCellValue('N' . $row, $employee->gender);
+            $sheet->setCellValue('O' . $row, $employee->email);
+            $sheet->setCellValue('P' . $row, $employee->blood_group);
+            $sheet->setCellValue('Q' . $row, $employee->office_mobile);
+            $sheet->setCellValue('R' . $row, $employee->gross_salary);
             $row++;
         }
 
