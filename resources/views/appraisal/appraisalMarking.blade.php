@@ -664,7 +664,7 @@
 
                                         <div class="col-md-4 form-check" style="padding: 19px;">
                                             <input class="form-check-input" type="checkbox" id="promotionCheckbox"
-                                                name="promotion" value="0">
+                                                name="promotion" value="1">
                                             <label class="form-check-label" for="promotionCheckbox">
                                                 <b>Promotion Recommendation</b>
                                             </label>
@@ -713,7 +713,7 @@
                                                 <div class="col-md-2"></div>
                                                 <div style="margin-left: 19px" class="col-md-2 mt-2 form-check">
                                                     <input class="form-check-input" type="checkbox" id=""
-                                                        name="succession_planing_pool" value="">
+                                                        name="succession_planing_pool" value="1">
                                                     <label for="">Yes</label>
                                                 </div>
                                                 <div
@@ -733,7 +733,7 @@
                                                 <div
                                                     class="col-md-2 mt-2 form-check d-flex align-items-center justify-content-center">
                                                     <input class="form-check-input" type="checkbox" id=""
-                                                        name="hipo" value="">
+                                                        name="hipo" value="1">
                                                     <label for="">Yes</label>
                                                 </div>
                                                 {{-- <div
@@ -756,7 +756,7 @@
                                         </div>
                                         <div class="col-md-3 mt-2 form-check" style="padding-left: 19px;">
                                             <input class="form-check-input" type="checkbox" id="training_recommended"
-                                                name="training_recommended" value="0" style="padding-top: 5px;">
+                                                name="training_recommended" value="1" style="padding-top: 5px;">
                                             <label for="">Yes</label>
                                         </div>
 

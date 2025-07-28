@@ -10,7 +10,7 @@ class EmpAppraisalScoreController extends Controller
 {
     public function save(Request $request)
     {
-        dd($request->all());
+        // dd($request->all());
         $validated = $request->validate([
             'emp_mid' => 'required|integer',
             'year' => 'required|string|max:10',
