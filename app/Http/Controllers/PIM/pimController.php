@@ -127,9 +127,7 @@ class pimController extends Controller
             $salary_master->created_at = now();
             $salary_master->save();
 
-            $empS = Emp::find($request->emp_id);
-            $empS->gross_salary = $request->gross_salary;
-            $empS->save();
+            Emp::where('id', $request->emp_id)->update(['gross_salary' => $request->gross_salary]);
 
         } else {
             $salary_master = salary_ms::find($request->SalaryId);
@@ -138,9 +136,7 @@ class pimController extends Controller
             $salary_master->effective_from = $request->effective_from;
             $salary_master->save();
 
-            $empS = Emp::find($request->emp_id);
-            $empS->gross_salary = $request->gross_salary;
-            $empS->save();
+            Emp::where('id', $request->emp_id)->update(['gross_salary' => $request->gross_salary]);
         }
 
 
