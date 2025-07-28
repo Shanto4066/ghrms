@@ -1428,25 +1428,23 @@ class pimController extends Controller
         $spreadsheet = new Spreadsheet();
         $sheet       = $spreadsheet->getActiveSheet();
         $sheet->setCellValue('A1', 'ID');
-        $sheet->setCellValue('A1', 'Emp Code');
-        $sheet->setCellValue('B1', 'Name');
-        $sheet->setCellValue('C1', 'Designation Name');
-        $sheet->setCellValue('D1', 'Department Name');
-        $sheet->setCellValue('E1', 'LM Name');
-        $sheet->setCellValue('F1', 'HoBU Name');
-        $sheet->setCellValue('G1', 'Company');
-
+        $sheet->setCellValue('A1', 'EMP_CODE');
+        $sheet->setCellValue('B1', 'NAME');
+        $sheet->setCellValue('C1', 'DESIGNATION');
+        $sheet->setCellValue('D1', 'DEPARTMENT');
+        $sheet->setCellValue('E1', 'LM_NAME');
+        $sheet->setCellValue('F1', 'HOBU_NAME');
+        $sheet->setCellValue('G1', 'COMPANY');
         $sheet->setCellValue('H1', 'OFFICE_LOCATION');
         $sheet->setCellValue('I1', 'EMP_ID');
         $sheet->setCellValue('J1', 'JD_FORMATED');
         $sheet->setCellValue('K1', 'DOB_FORMATED');
         $sheet->setCellValue('L1', 'EMP_Age');
-
         $sheet->setCellValue('M1', 'CONFIRMED_STATUS');
         $sheet->setCellValue('N1', 'GENDER');
         $sheet->setCellValue('O1', 'EMAIL');
         $sheet->setCellValue('P1', 'BLOOD_GRP');
-        $sheet->setCellValue('Q1', 'Cell Number');
+        $sheet->setCellValue('Q1', 'CELL_NO');
         $sheet->setCellValue('R1', 'TOTAL_SALARY');
 
         $row = 2;
@@ -1464,14 +1462,11 @@ class pimController extends Controller
             $sheet->setCellValue('E' . $row, $employee->lm_name);
             $sheet->setCellValue('F' . $row, $employee->hobu_name);
             $sheet->setCellValue('G' . $row, $employee->company);
-
             $sheet->setCellValue('H' . $row, $employee->office_location);
             $sheet->setCellValue('I' . $row, $employee->machine_id);
             $sheet->setCellValue('J' . $row, $employee->doj);
-
             $sheet->setCellValue('K' . $row, date_format($dob,"d-M-Y"));
             $sheet->setCellValue('L' . $row, $age);
-
             $sheet->setCellValue('M' . $row, $employee->emp_type);
             $sheet->setCellValue('N' . $row, $employee->gender);
             $sheet->setCellValue('O' . $row, $employee->email);
