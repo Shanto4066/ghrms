@@ -1417,9 +1417,11 @@ class pimController extends Controller
     {
         //download excel file from v_emp_info table where emp_status = active with lm_name and hobu_name
 
-        $activeEmployees = DB::table('v_emp_info')
-            ->select('id','emp_code','full_name', 'lm_name', 'hobu_name')
-            ->where('emp_status', 'Active')
+        $activeEmployees = DB::table('v_emp_info as vem')
+            ->join('emps', 'emps.id', '=', 'vem.id')
+            ->join('emp_contacts as ec', 'emps.id', '=', 'ec.emp_mid')
+            ->select('vem.id','vem.emp_code','vem.full_name', 'vem.lm_name', 'vem.hobu_name','vem.desig_name','vem.depart_name','vem.company','vem.office_location','vem.machine_id','vem.doj','emps.dob','vem.emp_type','vem.gender','vem.gross_salary','ec.office_email as email','vem.blood_group','ec.office_mobile')
+            ->where('vem.emp_status', 'Active')
             ->get();
 
         $spreadsheet = new Spreadsheet();
@@ -1427,16 +1429,45 @@ class pimController extends Controller
         $sheet->setCellValue('A1', 'ID');
         $sheet->setCellValue('A1', 'Emp Code');
         $sheet->setCellValue('B1', 'Name');
-        $sheet->setCellValue('C1', 'LM Name');
-        $sheet->setCellValue('D1', 'HoBU Name');
+        $sheet->setCellValue('C1', 'Designation Name');
+        $sheet->setCellValue('D1', 'Department Name');
+        $sheet->setCellValue('E1', 'LM Name');
+        $sheet->setCellValue('F1', 'HoBU Name');
+        $sheet->setCellValue('G1', 'Company');
+
+        $sheet->setCellValue('H1', 'OFFICE_LOCATION');
+        $sheet->setCellValue('I1', 'EMP_ID');
+        $sheet->setCellValue('J1', 'JD_FORMATED');
+        $sheet->setCellValue('K1', 'DOB_FORMATED');
+        $sheet->setCellValue('L1', 'CONFIRMED_STATUS');
+        $sheet->setCellValue('M1', 'GENDER');
+        $sheet->setCellValue('N1', 'EMAIL');
+        $sheet->setCellValue('O1', 'BLOOD_GRP');
+        $sheet->setCellValue('P1', 'Cell Number');
+        $sheet->setCellValue('Q1', 'TOTAL_SALARY');
 
         $row = 2;
         foreach ($activeEmployees as $employee) {
             $sheet->setCellValue('A' . $row, $employee->id);
             $sheet->setCellValue('A' . $row, $employee->emp_code);
             $sheet->setCellValue('B' . $row, $employee->full_name);
-            $sheet->setCellValue('C' . $row, $employee->lm_name);
-            $sheet->setCellValue('D' . $row, $employee->hobu_name);
+            $sheet->setCellValue('C' . $row, $employee->desig_name);
+            $sheet->setCellValue('D' . $row, $employee->depart_name);
+            $sheet->setCellValue('E' . $row, $employee->lm_name);
+            $sheet->setCellValue('F' . $row, $employee->hobu_name);
+            $sheet->setCellValue('G' . $row, $employee->company);
+
+            $sheet->setCellValue('H' . $row, $employee->office_location);
+            $sheet->setCellValue('I' . $row, $employee->machine_id);
+            $sheet->setCellValue('J' . $row, $employee->doj);
+
+            $sheet->setCellValue('K' . $row, $employee->dob);
+            $sheet->setCellValue('L' . $row, $employee->emp_type);
+            $sheet->setCellValue('M' . $row, $employee->gender);
+            $sheet->setCellValue('N' . $row, $employee->email);
+            $sheet->setCellValue('O' . $row, $employee->blood_group);
+            $sheet->setCellValue('P' . $row, $employee->office_mobile);
+            $sheet->setCellValue('Q' . $row, $employee->gross_salary);
             $row++;
         }
 
