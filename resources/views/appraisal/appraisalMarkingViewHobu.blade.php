@@ -450,37 +450,39 @@
                             <div class=" mt-2">
                                 <span class="fw-bold">Salary Recommendation [LM]</span>
                                 <br>
-                                <table class="table table-bordered table-sm mt-2">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th class="text-center">Current Salary</th>
-                                            <th class="text-center">Auto Increased Amount</th>
-                                            <th class="text-center">Discretionary Increment</th>
-                                            <th class="text-center">Recommended Salary</th>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-sm mt-2">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th class="text-center">Current Salary</th>
+                                                <th class="text-center">Auto Increased Amount</th>
+                                                <th class="text-center">Discretionary Increment</th>
+                                                <th class="text-center">Recommended Salary</th>
 
-                                            <th class="text-center">Comments & Remarks</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="text-center"> <span id="current_gross">
-                                                    {{ $kpi_assign[0]->gross_salary }} </span></td>
-                                            <td class="text-center">{{ $kpi_assign[0]->incremented_amount }}</td>
-                                            <td class="text-center">{{ $kpi_assign[0]->lm_salary_increment }}</td>
-                                            <td class="text-center">
-                                                {{ $kpi_assign[0]->gross_salary + $kpi_assign[0]->incremented_amount + $kpi_assign[0]->lm_salary_increment }}
-                                            </td>
+                                                <th class="text-center">Comments & Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-center"> <span id="current_gross">
+                                                        {{ $kpi_assign[0]->gross_salary }} </span></td>
+                                                <td class="text-center">{{ $kpi_assign[0]->incremented_amount }}</td>
+                                                <td class="text-center">{{ $kpi_assign[0]->lm_salary_increment }}</td>
+                                                <td class="text-center">
+                                                    {{ $kpi_assign[0]->gross_salary + $kpi_assign[0]->incremented_amount + $kpi_assign[0]->lm_salary_increment }}
+                                                </td>
 
-                                            <td class="text-start">
-                                                {{ substr($kpi_assign[0]->remarks, 0, 30) }}
-                                                @if (strlen($kpi_assign[0]->remarks) > 20)
-                                                    <br>
-                                                    {{ substr($kpi_assign[0]->remarks, 20) }}
-                                                @endif
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                                <td class="text-start">
+                                                    {{ substr($kpi_assign[0]->remarks, 0, 30) }}
+                                                    @if (strlen($kpi_assign[0]->remarks) > 20)
+                                                        <br>
+                                                        {{ substr($kpi_assign[0]->remarks, 20) }}
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
 
                             </div>
 
