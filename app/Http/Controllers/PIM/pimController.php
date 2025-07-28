@@ -126,12 +126,21 @@ class pimController extends Controller
             $salary_master->created_by = Auth::user()->id;
             $salary_master->created_at = now();
             $salary_master->save();
+
+            $empS = Emp::find($request->emp_id);
+            $empS->gross_salary = $request->gross_salary;
+            $empS->save();
+
         } else {
             $salary_master = salary_ms::find($request->SalaryId);
             $salary_master->gross_salary = $request->gross_salary;
             $salary_master->entry_type = $request->entry_type;
             $salary_master->effective_from = $request->effective_from;
             $salary_master->save();
+
+            $empS = Emp::find($request->emp_id);
+            $empS->gross_salary = $request->gross_salary;
+            $empS->save();
         }
 
 

@@ -4120,12 +4120,12 @@
                                     <div class="form-label-group in-border">
                                         <select class="form-control" id="entry_type" name="entry_type" required>
                                             <option value="" selected>=Select=</option>
-                                            @if ($salary_master->count() > 0)
+                                            {{-- @if ($salary_master->count() > 0) --}}
                                                 <option value="Increment">Increment</option>
                                                 <option value="Special Review">Special Review</option>
-                                            @else
+                                            {{-- @else --}}
                                                 <option value="Initial">Initial</option>
-                                            @endif
+                                            {{-- @endif --}}
                                         </select>
                                         <label for="entry_type">Entry Type</label>
                                     </div>
