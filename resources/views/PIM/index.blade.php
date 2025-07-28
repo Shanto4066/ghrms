@@ -1339,7 +1339,7 @@
                                     </div>
 
                                     <div class="col-md-4 mt-3">
-                                        <label for="has_cof"><b>Has any Chief of Finance(CoF)</b></label>
+                                        <label for="has_cof"><b>Has any Chief of Function(CoF)</b></label>
                                         &nbsp;&nbsp;
                                         <input class="form-check-input" type="checkbox" id="has_cof"
                                             {{ isset($emp) && $emp->has_cof == 1 ? 'checked' : '' }} name="has_cof"
