@@ -1075,8 +1075,9 @@
                 },
                 success: function(response) {
                     // console.log(response);
+                    $('#allAssignKpiBody').empty();
                     $.each(response, function(index, item) {
-                        console.log(item);
+                        // console.log(item);
 
                         $('#allAssignKpiBody').append(
                             `<tr>
