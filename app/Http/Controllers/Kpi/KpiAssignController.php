@@ -26,7 +26,7 @@ class KpiAssignController extends Controller
             // Admin can see all employees
             $emps = v_emp_info::where('emp_status', 'Active')
                 ->where('emp_type', 'Permanent')
-                // ->whereRaw('TIMESTAMPDIFF(YEAR, doj, CURDATE()) >= 1')
+                ->where('job_age', 'NOT LIKE', '%0Y%')
                 ->get();
 
             $kpis = Kpi::with('kra', 'kra.department')->get();
@@ -42,7 +42,6 @@ class KpiAssignController extends Controller
                 ->whereIn('department_id', $users_in_charge_depts)
                 ->where('created_by', Auth::user()->id)
                 ->get();
-
 
             // Get all employees based on user's position in hierarchy
             $emps = v_emp_info::where(function ($query) use ($userId) {
@@ -61,7 +60,7 @@ class KpiAssignController extends Controller
             })
                 ->where('emp_status', 'Active')
                 ->where('emp_type', 'Permanent')
-                // ->whereRaw('TIMESTAMPDIFF(YEAR, doj, CURDATE()) >= 1')
+                ->where('job_age', 'NOT LIKE', '%0Y%')
                 ->get();
         }
         // dd($emps);
