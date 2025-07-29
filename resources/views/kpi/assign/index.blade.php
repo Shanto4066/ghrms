@@ -1208,7 +1208,7 @@
                                     <div class="d-flex justify-content-between align-items-center">
                                             <span style='font-size:13px;' class="badge bg-success">Weight Achieved: ${kpi.achive_weight}/${kpi.weight}</span>
 
-                                             <span style='font-size:13px;' class="badge bg-info">Target ${kpi.target} Achieved: ${kpi.kpi_percent}%</span>
+                                             <span style='font-size:13px;' class="badge bg-info">Target ${kpi.target} Achieved ${kpi.kpi_percent}%</span>
                                         </div>
                                 </div>
                             `;
