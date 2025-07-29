@@ -1187,7 +1187,7 @@
 
 
                             html += `
-                                <div class="list-group-item">
+                                <div class="card shadow-sm my-2 list-group-item">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <div>
                                             <h6 class="mb-1 fw-bold">${kpi.kpi_name} <span class="text-muted" style="font-size: 10px;">| ${kpi.frequency}</span></h6>
@@ -1197,7 +1197,6 @@
                                         </div>
 
                                         <div class="text-end">
-                                            <span class="badge bg-primary">${kpi.weight}</span>
                                             <div class="mt-1">
                                                 <small class="text-muted">
                                                     <i class="fas fa-calendar me-1"></i>${kpi.period}
@@ -1205,11 +1204,11 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                            <span style='font-size:13px;' class="badge bg-success">Weight Achieved: ${kpi.achive_weight}/${kpi.weight}</span>
+                                    <div class="d-flex justify-content-between align-items-center my-1">
+                                        <span style='font-size:13px;' class="badge bg-success">Weight Achieved: ${kpi.achive_weight} of ${kpi.weight}</span>
 
-                                             <span style='font-size:13px;' class="badge bg-info">Target ${kpi.target} Achieved ${kpi.kpi_percent}%</span>
-                                        </div>
+                                            <span style='font-size:13px;' class="badge bg-info">Target ${kpi.target} Achieved ${kpi.kpi_percent}%</span>
+                                    </div>
                                 </div>
                             `;
                         });
