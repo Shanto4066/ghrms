@@ -1421,7 +1421,7 @@ class pimController extends Controller
         $activeEmployees = DB::table('v_emp_info as vem')
             ->leftjoin('emps', 'emps.id', '=', 'vem.id')
             ->leftjoin('emp_contacts as ec', 'emps.id', '=', 'ec.emp_mid')
-            ->select('vem.id','vem.emp_code','vem.full_name', 'vem.lm_name', 'vem.hobu_name','vem.desig_name','vem.depart_name','vem.company','vem.office_location','vem.machine_id','vem.doj','emps.dob','vem.emp_type','vem.gender','vem.gross_salary','ec.office_email as email','vem.blood_group','ec.office_mobile')
+            ->select('vem.id','vem.emp_code','vem.full_name', 'vem.lm_name', 'vem.hobu_name','vem.desig_name','vem.depart_name','vem.company','vem.office_location','vem.machine_id','vem.doj','emps.dob','vem.emp_type','vem.gender','vem.gross_salary','ec.office_email as email','vem.blood_group','ec.office_mobile','vem.cof_name')
             ->where('vem.emp_status', 'Active')
             ->get();
 
@@ -1434,18 +1434,20 @@ class pimController extends Controller
         $sheet->setCellValue('D1', 'DEPARTMENT');
         $sheet->setCellValue('E1', 'LM_NAME');
         $sheet->setCellValue('F1', 'HOBU_NAME');
-        $sheet->setCellValue('G1', 'COMPANY');
-        $sheet->setCellValue('H1', 'OFFICE_LOCATION');
-        $sheet->setCellValue('I1', 'EMP_ID');
-        $sheet->setCellValue('J1', 'JD_FORMATED');
-        $sheet->setCellValue('K1', 'DOB_FORMATED');
-        $sheet->setCellValue('L1', 'EMP_Age');
-        $sheet->setCellValue('M1', 'CONFIRMED_STATUS');
-        $sheet->setCellValue('N1', 'GENDER');
-        $sheet->setCellValue('O1', 'EMAIL');
-        $sheet->setCellValue('P1', 'BLOOD_GRP');
-        $sheet->setCellValue('Q1', 'CELL_NO');
-        $sheet->setCellValue('R1', 'TOTAL_SALARY');
+        $sheet->setCellValue('G1', 'COF_NAME');
+
+        $sheet->setCellValue('H1', 'COMPANY');
+        $sheet->setCellValue('I1', 'OFFICE_LOCATION');
+        $sheet->setCellValue('J1', 'EMP_ID');
+        $sheet->setCellValue('K1', 'JD_FORMATED');
+        $sheet->setCellValue('L1', 'DOB_FORMATED');
+        $sheet->setCellValue('M1', 'EMP_Age');
+        $sheet->setCellValue('N1', 'CONFIRMED_STATUS');
+        $sheet->setCellValue('O1', 'GENDER');
+        $sheet->setCellValue('P1', 'EMAIL');
+        $sheet->setCellValue('Q1', 'BLOOD_GRP');
+        $sheet->setCellValue('R1', 'CELL_NO');
+        $sheet->setCellValue('S1', 'TOTAL_SALARY');
 
         $row = 2;
         foreach ($activeEmployees as $employee) {
@@ -1468,18 +1470,20 @@ class pimController extends Controller
             $sheet->setCellValue('D' . $row, $employee->depart_name);
             $sheet->setCellValue('E' . $row, $employee->lm_name);
             $sheet->setCellValue('F' . $row, $employee->hobu_name);
-            $sheet->setCellValue('G' . $row, $employee->company);
-            $sheet->setCellValue('H' . $row, $employee->office_location);
-            $sheet->setCellValue('I' . $row, $employee->machine_id);
-            $sheet->setCellValue('J' . $row, $employee->doj);
-            $sheet->setCellValue('K' . $row, $dt);
-            $sheet->setCellValue('L' . $row, $age);
-            $sheet->setCellValue('M' . $row, $employee->emp_type);
-            $sheet->setCellValue('N' . $row, $employee->gender);
-            $sheet->setCellValue('O' . $row, $employee->email);
-            $sheet->setCellValue('P' . $row, $employee->blood_group);
-            $sheet->setCellValue('Q' . $row, $employee->office_mobile);
-            $sheet->setCellValue('R' . $row, $employee->gross_salary);
+            $sheet->setCellValue('G' . $row, $employee->cof_name);
+
+            $sheet->setCellValue('H' . $row, $employee->company);
+            $sheet->setCellValue('I' . $row, $employee->office_location);
+            $sheet->setCellValue('J' . $row, $employee->machine_id);
+            $sheet->setCellValue('K' . $row, $employee->doj);
+            $sheet->setCellValue('L' . $row, $dt);
+            $sheet->setCellValue('M' . $row, $age);
+            $sheet->setCellValue('N' . $row, $employee->emp_type);
+            $sheet->setCellValue('O' . $row, $employee->gender);
+            $sheet->setCellValue('P' . $row, $employee->email);
+            $sheet->setCellValue('Q' . $row, $employee->blood_group);
+            $sheet->setCellValue('R' . $row, $employee->office_mobile);
+            $sheet->setCellValue('S' . $row, $employee->gross_salary);
             $row++;
         }
 
