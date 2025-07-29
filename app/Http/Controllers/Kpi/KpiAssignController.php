@@ -91,6 +91,7 @@ class KpiAssignController extends Controller
                 'target'     => 'required|numeric|min:0',
             ]);
 
+
             // Get all the data from request
             $employees = $request->employees;
             $periodId  = $request->period_id;
@@ -260,6 +261,7 @@ class KpiAssignController extends Controller
 
     public function getList()
     {
+
         $query = KpiAssign::select(
             'kpi_assigns.id',
             'emp_id',
@@ -363,6 +365,11 @@ class KpiAssignController extends Controller
             DB::beginTransaction();
 
             $kpiAssign = KpiAssign::find($id);
+            $KpiPerformance = KpiPerformance::where('kpi_assign_id', $id)->first();
+            if($KpiPerformance) {
+                // If there are performances associated with this KPI assignment, delete them first
+                return response()->json(['success' => false, 'message' => 'KPI already Evaluated, Can\'t Delete.']);
+            }
             $kpiAssign->delete();
 
             DB::commit();
@@ -372,5 +379,13 @@ class KpiAssignController extends Controller
             DB::rollBack();
             return response()->json(['success' => false, 'message' => $e->getMessage()]);
         }
+    }
+
+    public function allKpiAssign($id)
+    {
+        $kpiAssigns = KpiAssign::with('kpi')->where('emp_id', $id)->get();
+
+        return response()->json($kpiAssigns);
+
     }
 }

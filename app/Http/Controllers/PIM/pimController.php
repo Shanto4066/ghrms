@@ -1435,7 +1435,6 @@ class pimController extends Controller
         $sheet->setCellValue('E1', 'LM_NAME');
         $sheet->setCellValue('F1', 'HOBU_NAME');
         $sheet->setCellValue('G1', 'COF_NAME');
-
         $sheet->setCellValue('H1', 'COMPANY');
         $sheet->setCellValue('I1', 'OFFICE_LOCATION');
         $sheet->setCellValue('J1', 'EMP_ID');
@@ -1471,7 +1470,6 @@ class pimController extends Controller
             $sheet->setCellValue('E' . $row, $employee->lm_name);
             $sheet->setCellValue('F' . $row, $employee->hobu_name);
             $sheet->setCellValue('G' . $row, $employee->cof_name);
-
             $sheet->setCellValue('H' . $row, $employee->company);
             $sheet->setCellValue('I' . $row, $employee->office_location);
             $sheet->setCellValue('J' . $row, $employee->machine_id);
