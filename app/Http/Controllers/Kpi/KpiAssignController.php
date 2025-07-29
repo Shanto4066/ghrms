@@ -91,7 +91,6 @@ class KpiAssignController extends Controller
                 'target'     => 'required|numeric|min:0',
             ]);
 
-
             // Get all the data from request
             $employees = $request->employees;
             $periodId  = $request->period_id;
@@ -246,8 +245,15 @@ class KpiAssignController extends Controller
             }
 
             // Calculate achieve_weight using the formula: (kpi_percent/100) * weight
-            $kpiAssign->achive_weight = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
+            // $kpiAssign->achive_weight = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
 
+            $achive_weight_calculation = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
+
+            if ($kpiAssign->weight < $achive_weight_calculation) {
+                $kpiAssign->achive_weight = $kpiAssign->weight;
+            } else {
+                $kpiAssign->achive_weight = $achive_weight_calculation;
+            }
             $kpiAssign->save();
 
             DB::commit();
@@ -364,9 +370,9 @@ class KpiAssignController extends Controller
         try {
             DB::beginTransaction();
 
-            $kpiAssign = KpiAssign::find($id);
+            $kpiAssign      = KpiAssign::find($id);
             $KpiPerformance = KpiPerformance::where('kpi_assign_id', $id)->first();
-            if($KpiPerformance) {
+            if ($KpiPerformance) {
                 // If there are performances associated with this KPI assignment, delete them first
                 return response()->json(['success' => false, 'message' => 'KPI already Evaluated, Can\'t Delete.']);
             }
