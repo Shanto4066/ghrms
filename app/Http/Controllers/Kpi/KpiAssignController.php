@@ -358,6 +358,9 @@ class KpiAssignController extends Controller
                     'frequency'  => $assign->frequency,
                     'target'     => $assign->target,
                     'measure_by' => $assign->measure_by,
+                    'achive_weight' => $assign->achive_weight,
+                    'target'=> $assign->target,
+                    'kpi_percent' => $assign->kpi_percent,
                 ];
             });
 

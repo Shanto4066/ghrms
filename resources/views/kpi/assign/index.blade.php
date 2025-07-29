@@ -764,7 +764,7 @@
                 message('Please select frequency.', '#A4193D', '#FFDFB9', 'info', 'Warning');
                 return false;
             }
-            if( weight == '') {
+            if (weight == '') {
                 message('Please enter weight.', '#A4193D', '#FFDFB9', 'info', 'Warning');
                 return false;
             }
@@ -1095,6 +1095,7 @@
                 }
             });
         }
+
         function deleteKpiAssign(id, target) {
             // if (target > 0) {
             //     message('KPI already Evaluated, Can\'t Delete.', '#A4193D', '#FFDFB9', 'info', 'Warning');
@@ -1183,6 +1184,8 @@
                     if (response.kpis && response.kpis.length > 0) {
                         html = '<div class="list-group">';
                         response.kpis.forEach(kpi => {
+
+
                             html += `
                                 <div class="list-group-item">
                                     <div class="d-flex justify-content-between align-items-center">
@@ -1192,6 +1195,7 @@
                                                 <i class="fas fa-sitemap me-1"></i>${kpi.department}
                                             </small>
                                         </div>
+
                                         <div class="text-end">
                                             <span class="badge bg-primary">${kpi.weight}</span>
                                             <div class="mt-1">
@@ -1201,6 +1205,11 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                            <span style='font-size:13px;' class="badge bg-success">Weight Achieved: ${kpi.achive_weight}/${kpi.weight}</span>
+
+                                             <span style='font-size:13px;' class="badge bg-info">Target Achieved: ${kpi.kpi_percent}/${kpi.target}</span>
+                                        </div>
                                 </div>
                             `;
                         });
