@@ -83,7 +83,8 @@
                             <div class="col-md-6">
                                 <div class="form-group mt-2">
                                     <div class="form-label-group in-border">
-                                        <input type="text" form="myform" class="form-control form-control-sm" id="number" name="number" required>
+                                        <input type="text" form="myform" class="form-control form-control-sm"
+                                            id="number" name="number" required>
                                         <label for="number">Number</label>
                                     </div>
                                 </div>
@@ -93,7 +94,8 @@
                             <div class="col-md-6">
                                 <div class="form-group mt-2">
                                     <div class="form-label-group in-border">
-                                        <input type="text" class="form-control form-control-sm" id="subscription_company" form="myform" name="subscription_company" required>
+                                        <input type="text" class="form-control form-control-sm" id="subscription_company"
+                                            form="myform" name="subscription_company" required>
                                         <label for="subscription_company">Subscription Company</label>
                                     </div>
                                 </div>
@@ -101,7 +103,8 @@
                             <div class="col-md-6">
                                 <div class="form-group mt-2">
                                     <div class="form-label-group in-border">
-                                        <input type="text" class="form-control form-control-sm" id="allocated_company" form="myform" name="allocated_company" required>
+                                        <input type="text" class="form-control form-control-sm" id="allocated_company"
+                                            form="myform" name="allocated_company" required>
                                         <label for="allocated_company">Allocated Company</label>
                                     </div>
                                 </div>
@@ -109,15 +112,27 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <div class="mb-3 form-check form-switch">
-                                    <input type="checkbox" form="myform" class="form-check-input" id="pabx" name="pabx">
-                                    <label for="pabx" class="form-check-label">Is it a PABX phone?</label>
+                                    {{-- <p class="text-bold" style="padding-left: 8px;"><b>Access &amp; Configure</b>
+                                    </p> --}}
+                                    <div class="row" style="padding-left: 8px;">
+                                        <div class="col-md-4 col-sm-4 col-lg-4">
+                                            <input name="work_status" form="myform" id="work_status"
+                                                class="form-check-input1" type="checkbox" value="1">
+                                            <label class="form-check-label" for="work_status">PABX</label>
+                                        </div>
+
+                                        <div class="col-md-4 col-sm-4 col-lg-4">
+                                            <input name="mobile" form="myform" id="mobile" class="form-check-input1"
+                                                type="checkbox" value="1">
+                                            <label class="form-check-label" for="mobile">Under PABX</label>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
                             <div class="col-md-6">
                                 <div class="form-group mt-2">
                                     <div class="form-label-group in-border">
-                                        <input type="text" class="form-control form-control-sm" id="under_pabx_details" form="myform" name="under_pabx_details" required>
+                                        <input type="text" class="form-control form-control-sm"
+                                            id="under_pabx_details" form="myform" name="under_pabx_details" required>
                                         <label for="under_pabx_details">Under PABX Details</label>
                                     </div>
                                 </div>
@@ -128,8 +143,8 @@
                             <div class="col-md-12">
                                 <div class="form-group mt-2">
                                     <div class="form-label-group in-border">
-                                        <select class="form-control form-control-sm select2" name="location" form="myform"
-                                            id="location">
+                                        <select class="form-control form-control-sm select2" name="location"
+                                            form="myform" id="location">
                                             <option value="" selected>Select One</option>
                                             @foreach ($branches as $loc)
                                                 <option value="{{ $loc->id }}">{{ $loc->branch_name }}</option>
