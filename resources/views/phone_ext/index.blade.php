@@ -112,21 +112,18 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                    {{-- <p class="text-bold" style="padding-left: 8px;"><b>Access &amp; Configure</b>
-                                    </p> --}}
-                                    <div class="row" style="padding-left: 8px;">
-                                        <div class="col-md-4 col-sm-4 col-lg-4">
-                                            <input name="work_status" form="myform" id="work_status"
-                                                class="form-check-input1" type="checkbox" value="1">
-                                            <label class="form-check-label" for="work_status">PABX</label>
-                                        </div>
+                                    <div class="d-flex flex-coloumn flex-sm-row mt-2">
 
-                                        <div class="col-md-4 col-sm-4 col-lg-4">
-                                            <input name="mobile" form="myform" id="mobile" class="form-check-input1"
-                                                type="checkbox" value="1">
-                                            <label class="form-check-label" for="mobile">Under PABX</label>
-                                        </div>
-                                    </div>
+                                                            <div class="form-check me-2">
+                                                                <input id="radio-switch-4" class="form-check-input" type="radio" form="form_health" name="physical_disability" value="Yes">
+                                                                <label class="form-check-label" for="radio-switch-4">PABX</label>
+                                                            </div>
+                                                            <div class="form-check me-2 mt-2 mt-sm-0">
+                                                                <input id="radio-switch-5" class="form-check-input" type="radio" form="form_health" name="physical_disability" value="No">
+                                                                <label class="form-check-label" for="radio-switch-5">Under PABX</label>
+                                                            </div>
+
+                                                        </div>
                                 </div>
                             <div class="col-md-6">
                                 <div class="form-group mt-2">
