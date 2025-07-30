@@ -22,7 +22,7 @@ class KpiAssignController extends Controller
         $periods = Kpi_period::select('id', DB::raw("CONCAT(DATE_FORMAT(start_date, '%d-%b-%Y'), ' to ', DATE_FORMAT(end_date, '%d-%b-%Y')) as period"))->get();
 
         // Get employees based on user role
-        if (Auth::user()->role_id == 1 || Auth::user()->role_id == 11) {
+        if (Auth::user()->role_id == 1) {
             // Admin can see all employees
             $emps = v_emp_info::where('emp_status', 'Active')
                 ->where('emp_type', 'Permanent')
@@ -30,6 +30,37 @@ class KpiAssignController extends Controller
                 ->get();
 
             $kpis = Kpi::with('kra', 'kra.department')->get();
+        } else if (Auth::user()->role_id == 11) {
+            $deptId                = Auth::user()->emp_detail->department_id;
+            $users_in_charge_depts = Emp::where('line_manager', Auth::user()->emp_id)->pluck('department_id')->toArray();
+
+            array_push($users_in_charge_depts, $deptId);
+            $userId = Auth::user()->emp_id;
+            $kpis   = Kpi::with('kra', 'kra.department')
+            // ->where('department_id', Auth::user()->emp_detail->department_id)
+                ->whereIn('department_id', $users_in_charge_depts)
+                ->where('created_by', Auth::user()->id)
+                ->get();
+
+            // Get all employees based on user's position in hierarchy
+            $emps = v_emp_info::where(function ($query) use ($userId) {
+                // Get all employees where user is their HOBU
+                $query->where('lm_id', $userId);
+                // OR get all employees where user is their LM
+                // ->orWhere('lm_id', $userId);
+                // OR get all employees whose LM reports to this user's HOBU
+                // ->orWhereIn('lm_id', function ($subquery) use ($userId) {
+                //     $subquery->select('id')
+                //         ->from('v_emp_info')
+                //         ->where('hobu_id', $userId);
+                // });
+                // OR include the user themselves
+                // ->orWhere('id', $userId);
+            })
+                ->where('emp_status', 'Active')
+                ->where('emp_type', 'Permanent')
+                ->where('job_age', 'NOT LIKE', '%0Y%')
+                ->get();
         } else {
             // dd('');
             $deptId                = Auth::user()->emp_detail->department_id;
@@ -287,7 +318,23 @@ class KpiAssignController extends Controller
         if (Auth::user()->role_id == 1) {
             // Admin can see all KPI assignments
             $data = $query->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name')->get();
-        } else {
+        }
+        else if(Auth::user()->role_id == 11) {
+            $userId = Auth::user()->emp_id;
+
+            // Apply the same hierarchical access logic
+            $data = $query->where(function ($query) use ($userId) {
+                $query->where('v_emp_info.hobu_id', $userId)
+                    ->orWhere('v_emp_info.lm_id', $userId);
+                    // ->orWhereIn('v_emp_info.lm_id', function ($subquery) use ($userId) {
+                    //     $subquery->select('id')->from('v_emp_info')->where('hobu_id', $userId);
+                    // })
+                    // ->orWhere('v_emp_info.id', $userId);
+            })
+                ->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name')
+                ->get();
+        }
+        else {
             $userId = Auth::user()->emp_id;
 
             // Apply the same hierarchical access logic
@@ -351,16 +398,16 @@ class KpiAssignController extends Controller
                 $endDate   = $assign->kpi_period->end_date ? date('Y', strtotime($assign->kpi_period->end_date)) : '';
 
                 return [
-                    'kpi_name'   => $assign->kpi->kra->kra_name,
-                    'department' => $assign->kpi->kra->department->depart_name,
-                    'weight'     => (int) $assign->weight,
-                    'period'     => $startDate && $endDate ? $startDate . ' - ' . $endDate : 'N/A',
-                    'frequency'  => $assign->frequency,
-                    'target'     => $assign->target,
-                    'measure_by' => $assign->measure_by,
+                    'kpi_name'      => $assign->kpi->kra->kra_name,
+                    'department'    => $assign->kpi->kra->department->depart_name,
+                    'weight'        => (int) $assign->weight,
+                    'period'        => $startDate && $endDate ? $startDate . ' - ' . $endDate : 'N/A',
+                    'frequency'     => $assign->frequency,
+                    'target'        => $assign->target,
+                    'measure_by'    => $assign->measure_by,
                     'achive_weight' => $assign->achive_weight,
-                    'target'=> $assign->target,
-                    'kpi_percent' => $assign->kpi_percent,
+                    'target'        => $assign->target,
+                    'kpi_percent'   => $assign->kpi_percent,
                 ];
             });
 
