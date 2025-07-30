@@ -1795,7 +1795,7 @@
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="office_email" class="form-control"
-                                                        form="form_contact" placeholder="Enter Email"
+                                                        form="form_contact" disabled placeholder="Enter Email"
                                                         name="office_email"
                                                         value="{{ $emp_contact->office_email ?? '' }}"
                                                         autocomplete="off">
@@ -4991,7 +4991,7 @@
         function contactFormCheck() {
 
             var btn = document.getElementById('cnt_form');
-            const x = ['office_mobile', 'office_email', 'contact_person_name'];
+            const x = ['office_mobile', 'contact_person_name'];
 
             if (EmptyValueFocus(x)) {
                 // btn.disabled = true;

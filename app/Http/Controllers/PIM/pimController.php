@@ -814,7 +814,7 @@ class pimController extends Controller
                 [
                     'emp_mid'            => $request->emp_mid,
                     'office_mobile'      => $request->office_mobile,
-                    'office_email'       => $request->office_email,
+                    // 'office_email'       => $request->office_email,
                     'office_extension'   => $request->office_extension,
                     'office_phone'       => $request->office_phone,
                     'personal_mobile'    => $request->personal_mobile,
