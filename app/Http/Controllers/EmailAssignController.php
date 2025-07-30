@@ -67,7 +67,7 @@ class EmailAssignController extends Controller
             $assEmail->mobile        = $request->mobile == 1 ? '1' : '0';
             $assEmail->web           = $request->web == 1 ? '1' : '0';
             $assEmail->subscribe_all = $request->subscribe_all == 1 ? '1' : '0';
-
+            $assEmail->use_as_office_email        = $request->use_as_office_email == 'on' ? '1' : 0;
             $assEmail->save();
             // }
 
@@ -76,18 +76,21 @@ class EmailAssignController extends Controller
 
             $emp_cont = emp_contact::where('emp_mid', $request->employee_id)->first();
             if ($user) {
-                $user->email = $emaild->email;
-                $user->save();
+                if($user->email == ''){
+                    $user->email = $emaild->email;
+                    $user->save();
+                }
             }
-
-            if ($emp_cont) {
-                $emp_cont->office_email = $emaild->email;
-                $emp_cont->save();
-            }else{
-                $emp_cont = new emp_contact;
-                $emp_cont->emp_mid = $request->employee_id;
-                $emp_cont->office_email = $emaild->email;
-                $emp_cont->save();
+            if ($request->use_as_office_email == 'on') {
+                if ($emp_cont) {
+                    $emp_cont->office_email = $emaild->email;
+                    $emp_cont->save();
+                } else {
+                    $emp_cont               = new emp_contact;
+                    $emp_cont->emp_mid      = $request->employee_id;
+                    $emp_cont->office_email = $emaild->email;
+                    $emp_cont->save();
+                }
             }
 
             return response()->json(['messege' => 'Eamil assign to employee(s) successfully.', 'types' => 's']);
@@ -105,6 +108,8 @@ class EmailAssignController extends Controller
             $assEmail->mobile            = $request->mobile == 1 ? '1' : '0';
             $assEmail->web               = $request->web == 1 ? '1' : '0';
             $assEmail->subscribe_all     = $request->subscribe_all == 1 ? '1' : '0';
+            $assEmail->use_as_office_email        = $request->use_as_office_email == 'on' ? '1' : 0;
+
             $assEmail->save();
             // }
 
@@ -113,18 +118,21 @@ class EmailAssignController extends Controller
 
             $emp_cont = emp_contact::where('emp_mid', $request->employee_id)->first();
             if ($user) {
-                $user->email = $emaild->email;
-                $user->save();
+                if($user->email == ''){
+                    $user->email = $emaild->email;
+                    $user->save();
+                }
             }
-            if ($emp_cont) {
-                $emp_cont->office_email = $emaild->email;
-                $emp_cont->save();
-            }
-            else{
-                $emp_cont = new emp_contact;
-                $emp_cont->emp_mid = $request->employee_id;
-                $emp_cont->office_email = $emaild->email;
-                $emp_cont->save();
+            if ($request->use_as_office_email == 'on') {
+                if ($emp_cont) {
+                    $emp_cont->office_email = $emaild->email;
+                    $emp_cont->save();
+                } else {
+                    $emp_cont               = new emp_contact;
+                    $emp_cont->emp_mid      = $request->employee_id;
+                    $emp_cont->office_email = $emaild->email;
+                    $emp_cont->save();
+                }
             }
 
             return response()->json(['messege' => 'Eamil assign to employee(s) successfully.', 'types' => 's', 'state' => 'new']);
@@ -158,7 +166,6 @@ class EmailAssignController extends Controller
         } else {
             return response()->json(['messege' => 'Eamil assign not found.', 'types' => 'e']);
         }
-
 
     }
 }

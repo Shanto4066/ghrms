@@ -199,6 +199,19 @@
                                                 </div>
                                             </div>
 
+                                            <div class="col-md-6 col-sm-6 col-lg-6 mt-2" style="padding-left: 8px;">
+                                                <p class="text-bold" style="padding-left: 8px;"><b>Use as Office Email</b></p>
+                                                <div class="row" style="padding-left: 8px;">
+                                                    <div class="col-md-12">
+                                                        <input id="use_as_office_email" form="myform"
+                                                            class="form-check-input1" type="checkbox"
+                                                            name="use_as_office_email" checked>
+                                                        <label class="form-check-label"
+                                                            for="use_as_office_email">Yes</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
                                         </div>
                                     </div>
                                 </div>
@@ -382,6 +395,8 @@
             $('#email').val(null).trigger('change');
             $('#display_name').val('');
             $('#assign_date').val();
+
+            $('#use_as_office_email').prop('checked', true);
         }
 
         function modalClose() {
@@ -711,7 +726,7 @@
                             var web = "'" + row.web + "'";
                             var mobile = "'" + row.mobile + "'";
                             var subscribe_all = "'" + row.subscribe_all + "'";
-
+                            var use_as_office_email = "'" + row.use_as_office_email + "'";
                             var html = '';
                             html += '<div class="row align-items-center">';
 
@@ -720,7 +735,7 @@
                                 idd + ',' + domain + ',' + email + ',' + status +
                                 ',' + created_at + ',' + assign_date + ',' + email_assigned_by +
                                 ',' + employee_id + ',' + display_name + ',' + work_status + ',' +
-                                web + ',' + mobile + ',' + subscribe_all + ');">';
+                                web + ',' + mobile + ',' + subscribe_all + ','+use_as_office_email+');">';
                             html += '<i class="fa fa-edit"></i> </button>';
                             if (row.status == 'Assigned') {
 
@@ -759,7 +774,7 @@
         });
 
         function edit(idd, domain, email, status, created_at, assign_date, email_assigned_by, employee_id, display_name,
-            work_status, web, mobile, subscribe_all) {
+            work_status, web, mobile, subscribe_all,use_as_office_email) {
 
             // console.log(status);
 
@@ -813,6 +828,11 @@
                 $('#subscribe_all').prop('checked', true);
             } else {
                 $('#subscribe_all').prop('checked', false);
+            }
+            if (use_as_office_email == 1) {
+                $('#use_as_office_email').prop('checked', true);
+            } else {
+                $('#use_as_office_email').prop('checked', false);
             }
 
 
