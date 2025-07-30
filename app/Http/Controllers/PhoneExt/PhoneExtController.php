@@ -19,7 +19,8 @@ class PhoneExtController extends Controller
      */
     public function index()
     {
-        return view('phone_ext.index'); // Assuming you have a view file at resources/views/phone_ext/index.blade.php
+        $branches = DB::table('branches')->select('id', 'branch_name')->get();
+        return view('phone_ext.index',compact('branches')); // Assuming you have a view file at resources/views/phone_ext/index.blade.php
     }
 
     /**

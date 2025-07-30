@@ -62,7 +62,7 @@
                 </div>
                 <div class="modal-body">
 
-                    <form id="newPhoneExtForm" method="POST" action="">
+                    <form id="newPhoneExtForm" action="">
                         @csrf
                         <div class="row">
                             <div class="col-md-6 col-sm-6 col-lg-6">
@@ -83,7 +83,7 @@
                             <div class="col-md-6">
                                 <div class="form-group mt-2">
                                     <div class="form-label-group in-border">
-                                        <input type="text" class="form-control form-control-sm" id="number" name="number" required>
+                                        <input type="text" form="myform" class="form-control form-control-sm" id="number" name="number" required>
                                         <label for="number">Number</label>
                                     </div>
                                 </div>
@@ -93,7 +93,7 @@
                             <div class="col-md-6">
                                 <div class="form-group mt-2">
                                     <div class="form-label-group in-border">
-                                        <input type="text" class="form-control form-control-sm" id="subscription_company" name="subscription_company" required>
+                                        <input type="text" class="form-control form-control-sm" id="subscription_company" form="myform" name="subscription_company" required>
                                         <label for="subscription_company">Subscription Company</label>
                                     </div>
                                 </div>
@@ -101,7 +101,7 @@
                             <div class="col-md-6">
                                 <div class="form-group mt-2">
                                     <div class="form-label-group in-border">
-                                        <input type="text" class="form-control form-control-sm" id="allocated_company" name="allocated_company" required>
+                                        <input type="text" class="form-control form-control-sm" id="allocated_company" form="myform" name="allocated_company" required>
                                         <label for="allocated_company">Allocated Company</label>
                                     </div>
                                 </div>
@@ -110,22 +110,38 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="mb-3 form-check form-switch">
-                                    <input type="checkbox" class="form-check-input" id="pabx" name="pabx">
+                                    <input type="checkbox" form="myform" class="form-check-input" id="pabx" name="pabx">
                                     <label for="pabx" class="form-check-label">Is it a PABX phone?</label>
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <div class="mb-3">
-                                    <label for="under_pabx_details" class="form-label">Under PABX Details</label>
-                                    <input type="text" class="form-control form-control-sm" id="under_pabx_details"
-                                        name="under_pabx_details">
+                                <div class="form-group mt-2">
+                                    <div class="form-label-group in-border">
+                                        <input type="text" class="form-control form-control-sm" id="under_pabx_details" form="myform" name="under_pabx_details" required>
+                                        <label for="under_pabx_details">Under PABX Details</label>
+                                    </div>
                                 </div>
+
                             </div>
                         </div>
-                        <div class="mb-3">
-                            <label for="location" class="form-label">Location</label>
-                            <input type="text" class="form-control" id="location" name="location" required>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group mt-2">
+                                    <div class="form-label-group in-border">
+                                        <select class="form-control form-control-sm select2" name="location" form="myform"
+                                            id="location">
+                                            <option value="" selected>Select One</option>
+                                            @foreach ($branches as $loc)
+                                                <option value="{{ $loc->id }}">{{ $loc->branch_name }}</option>
+                                            @endforeach
+                                        </select>
+                                        <label for="location">Location</label>
+                                    </div>
+                                </div>
+
+                            </div>
                         </div>
+
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"> Close</button>
                             <button type="submit" class="btn btn-primary">Save</button>
@@ -146,7 +162,7 @@
         $(document).ready(function() {
             $('.select2').select2();
 
-            $("#type").select2({
+            $("#type, #location").select2({
                 dropdownParent: $("#newPhoneExtModal")
             });
 
