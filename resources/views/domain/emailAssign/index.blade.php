@@ -82,7 +82,7 @@
                                             <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <select class="form-control employee_id select2" name="employee_id"
+                                                        <select class="form-control employee_id select2 " name="employee_id"
                                                             form="myform" id="employee_id">
                                                             <option value="">Select One</option>
                                                             @foreach ($emps as $emp)
@@ -200,7 +200,8 @@
                                             </div>
 
                                             <div class="col-md-6 col-sm-6 col-lg-6 mt-2" style="padding-left: 8px;">
-                                                <p class="text-bold" style="padding-left: 8px;"><b>Use as Office Email</b></p>
+                                                <p class="text-bold" style="padding-left: 8px;"><b>Use as Office Email</b>
+                                                </p>
                                                 <div class="row" style="padding-left: 8px;">
                                                     <div class="col-md-12">
                                                         <input id="use_as_office_email" form="myform"
@@ -397,6 +398,8 @@
             $('#assign_date').val();
 
             $('#use_as_office_email').prop('checked', true);
+
+            $('.employee_id').addClass('findUserAssignOrNor');
         }
 
         function modalClose() {
@@ -544,10 +547,9 @@
 
                             $('.select2').val(null).trigger('change');
                             if (res.state == 'new') {
-                                $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
-                                });
+                                $('#EntryTable').DataTable().ajax.reload(function(settings, json) {});
 
-                            }else{
+                            } else {
 
                                 $('#EntryTable').DataTable().reload(null, true);
                                 // window.location.href = "/email-assign-list/";
@@ -735,7 +737,8 @@
                                 idd + ',' + domain + ',' + email + ',' + status +
                                 ',' + created_at + ',' + assign_date + ',' + email_assigned_by +
                                 ',' + employee_id + ',' + display_name + ',' + work_status + ',' +
-                                web + ',' + mobile + ',' + subscribe_all + ','+use_as_office_email+');">';
+                                web + ',' + mobile + ',' + subscribe_all + ',' +
+                                use_as_office_email + ');">';
                             html += '<i class="fa fa-edit"></i> </button>';
                             if (row.status == 'Assigned') {
 
@@ -774,9 +777,10 @@
         });
 
         function edit(idd, domain, email, status, created_at, assign_date, email_assigned_by, employee_id, display_name,
-            work_status, web, mobile, subscribe_all,use_as_office_email) {
+            work_status, web, mobile, subscribe_all, use_as_office_email) {
 
-            // console.log(status);
+            $('.employee_id').removeClass('findUserAssignOrNor');
+
 
             if (status == 'Assigned') {
                 status = 'Assigned';
@@ -806,6 +810,8 @@
             }
 
             $('.employee_id').val(employee_id).change();
+            $('.employee_id').addClass('findUserAssignOrNor');
+
 
             $('.email_assigned_by').val(email_assigned_by).change();
 
@@ -883,5 +889,27 @@
                 }
             });
         }
+
+
+        $(document).on('change', '.findUserAssignOrNor', function() {
+            var eid = $(this).val();
+            $.ajax({
+                type: 'GET',
+                url: "{{ route('emailAssign.findUserAssignOrNor') }}",
+                data: {
+                    'eid': eid
+                },
+                success: function(res) {
+                    console.log(res);
+
+                    if (res.types == 'e') {
+                        message(res.messege, '#DC5F00', 'white', 'warning', 'warning');
+                    } else {
+                        $('#display_name').val(res.display_name);
+                        $('#email').val(res.email).change();
+                    }
+                }
+            });
+        });
     </script>
 @endsection

@@ -63,11 +63,11 @@ class EmailAssignController extends Controller
             $assEmail->assign_date       = $request->assign_date;
             $assEmail->email_assigned_by = $request->email_assigned_by;
 
-            $assEmail->work_status   = $request->work_status == 1 ? '1' : '0';
-            $assEmail->mobile        = $request->mobile == 1 ? '1' : '0';
-            $assEmail->web           = $request->web == 1 ? '1' : '0';
-            $assEmail->subscribe_all = $request->subscribe_all == 1 ? '1' : '0';
-            $assEmail->use_as_office_email        = $request->use_as_office_email == 'on' ? '1' : 0;
+            $assEmail->work_status         = $request->work_status == 1 ? '1' : '0';
+            $assEmail->mobile              = $request->mobile == 1 ? '1' : '0';
+            $assEmail->web                 = $request->web == 1 ? '1' : '0';
+            $assEmail->subscribe_all       = $request->subscribe_all == 1 ? '1' : '0';
+            $assEmail->use_as_office_email = $request->use_as_office_email == 'on' ? '1' : 0;
             $assEmail->save();
             // }
 
@@ -76,7 +76,7 @@ class EmailAssignController extends Controller
 
             $emp_cont = emp_contact::where('emp_mid', $request->employee_id)->first();
             if ($user) {
-                if($user->email == ''){
+                if ($user->email == '') {
                     $user->email = $emaild->email;
                     $user->save();
                 }
@@ -98,17 +98,17 @@ class EmailAssignController extends Controller
 
             // foreach ($request->employee_id as $eid) {
 
-            $assEmail                    = new EmailAssign;
-            $assEmail->emp_mid           = $request->employee_id;
-            $assEmail->email             = $request->email;
-            $assEmail->display_name      = $request->display_name;
-            $assEmail->assign_date       = $request->assign_date;
-            $assEmail->email_assigned_by = $request->email_assigned_by;
-            $assEmail->work_status       = $request->work_status == 1 ? '1' : '0';
-            $assEmail->mobile            = $request->mobile == 1 ? '1' : '0';
-            $assEmail->web               = $request->web == 1 ? '1' : '0';
-            $assEmail->subscribe_all     = $request->subscribe_all == 1 ? '1' : '0';
-            $assEmail->use_as_office_email        = $request->use_as_office_email == 'on' ? '1' : 0;
+            $assEmail                      = new EmailAssign;
+            $assEmail->emp_mid             = $request->employee_id;
+            $assEmail->email               = $request->email;
+            $assEmail->display_name        = $request->display_name;
+            $assEmail->assign_date         = $request->assign_date;
+            $assEmail->email_assigned_by   = $request->email_assigned_by;
+            $assEmail->work_status         = $request->work_status == 1 ? '1' : '0';
+            $assEmail->mobile              = $request->mobile == 1 ? '1' : '0';
+            $assEmail->web                 = $request->web == 1 ? '1' : '0';
+            $assEmail->subscribe_all       = $request->subscribe_all == 1 ? '1' : '0';
+            $assEmail->use_as_office_email = $request->use_as_office_email == 'on' ? '1' : 0;
 
             $assEmail->save();
             // }
@@ -118,7 +118,7 @@ class EmailAssignController extends Controller
 
             $emp_cont = emp_contact::where('emp_mid', $request->employee_id)->first();
             if ($user) {
-                if($user->email == ''){
+                if ($user->email == '') {
                     $user->email = $emaild->email;
                     $user->save();
                 }
@@ -165,6 +165,24 @@ class EmailAssignController extends Controller
             return response()->json(['messege' => 'Eamil assign deleted successfully.', 'types' => 's']);
         } else {
             return response()->json(['messege' => 'Eamil assign not found.', 'types' => 'e']);
+        }
+
+    }
+
+    public function findUserAssignOrNor(Request $request)
+    {
+
+        $assEmail = EmailAssign::where('emp_mid',$request->eid)->get();
+        $count    = 0;
+        foreach ($assEmail as $assEm) {
+            if($assEm->use_as_office_email){
+                $count++;
+            }
+        }
+        if ($count > 0) {
+            return response()->json(['count' => $count, 'types' => 'e','messege' => 'Employee has a office email already. If you want change then checked "Use as office email" option.']);
+        }else {
+            return response()->json(['count' => $count, 'types' => 's']);
         }
 
     }

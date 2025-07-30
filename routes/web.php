@@ -435,6 +435,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/email-assign-post', [EmailAssignController::class, 'store'])->name('emailAssign.store');
     Route::post('/email-assign-status-change', [EmailAssignController::class, 'statusChange'])->name('emailAssign.statusChange');
     Route::get('/destroy-assign-email', [EmailAssignController::class, 'delete'])->name('emailAssign.destroy-assign-email');
+    Route::get('/find-user-assign-or-nor', [EmailAssignController::class, 'findUserAssignOrNor'])->name('emailAssign.findUserAssignOrNor');
 
     // kpi period part
     Route::get('/kpi-period-list', [KpiPeriodController::class, 'index'])->name('kpi.index');
