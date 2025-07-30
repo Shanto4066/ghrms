@@ -35,6 +35,7 @@ use App\Http\Controllers\company\SbuLevelsController;
 use App\Http\Controllers\holidays\HolidaysController;
 use App\Http\Controllers\Kpi\KpiEvaluationController;
 use App\Http\Controllers\Leave\LeavePeriodController;
+use App\Http\Controllers\PhoneExt\PhoneExtController;
 use App\Http\Controllers\Appraisal\AppraisalController;
 use App\Http\Controllers\company\BrandLevelsController;
 use App\Http\Controllers\Leave\LeaveApprovalController;
@@ -436,6 +437,11 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/email-assign-status-change', [EmailAssignController::class, 'statusChange'])->name('emailAssign.statusChange');
     Route::get('/destroy-assign-email', [EmailAssignController::class, 'delete'])->name('emailAssign.destroy-assign-email');
     Route::get('/find-user-assign-or-nor', [EmailAssignController::class, 'findUserAssignOrNor'])->name('emailAssign.findUserAssignOrNor');
+
+    // phone & extension part
+    Route::get('/phone-extension-list', [PhoneExtController::class, 'index'])->name('phone.index');
+    Route::get('/get-phone-extension-data', [PhoneExtController::class, 'getDate'])->name('phone.get-phone-&-extension-data');
+
 
     // kpi period part
     Route::get('/kpi-period-list', [KpiPeriodController::class, 'index'])->name('kpi.index');
