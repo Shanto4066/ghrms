@@ -23,11 +23,13 @@ class KpiAssignController extends Controller
 
         // Get employees based on user role
         if (Auth::user()->role_id == 1) {
+
             // Admin can see all employees
             $emps = v_emp_info::where('emp_status', 'Active')
                 ->where('emp_type', 'Permanent')
-                ->where('doj', '<=', now()->subYears(1))
+                ->whereRaw("STR_TO_DATE(doj, '%d-%b-%Y') <= DATE_SUB(CURDATE(), INTERVAL 1 YEAR)")
                 ->get();
+
             $kpis = Kpi::with('kra', 'kra.department')->get();
         } else if (Auth::user()->role_id == 11) {
             $deptId                = Auth::user()->emp_detail->department_id;
@@ -58,7 +60,7 @@ class KpiAssignController extends Controller
             })
                 ->where('emp_status', 'Active')
                 ->where('emp_type', 'Permanent')
-                ->where('doj', '<=', now()->subYears(1))
+                ->whereRaw("STR_TO_DATE(doj, '%d-%b-%Y') <= DATE_SUB(CURDATE(), INTERVAL 1 YEAR)")
                 ->get();
         } else {
             // dd('');
@@ -90,7 +92,7 @@ class KpiAssignController extends Controller
             })
                 ->where('emp_status', 'Active')
                 ->where('emp_type', 'Permanent')
-                ->where('doj', '<=', now()->subYears(1)) // Assuming job_age is calculated from DOJ
+                ->whereRaw("STR_TO_DATE(doj, '%d-%b-%Y') <= DATE_SUB(CURDATE(), INTERVAL 1 YEAR)") // Assuming job_age is calculated from DOJ
                 ->get();
         }
         // dd($emps);
