@@ -130,7 +130,7 @@
                                     <div class="form-label-group in-border">
                                         <input type="text" class="form-control form-control-sm"
                                             id="under_pabx_details" form="myform" name="under_pabx_details" required>
-                                        <label for="under_pabx_details">Under PABX Details</label>
+                                        <label for="under_pabx_details">PABX Details</label>
                                     </div>
                                 </div>
 
