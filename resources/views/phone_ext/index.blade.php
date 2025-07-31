@@ -419,13 +419,15 @@
             var form = $('#myform');
             var formData = form.serialize();
             // Validate form
-            const requiredFields = ['type', 'number'];
+            const requiredFields = ['type', 'number','subsc_date'];
             const errors = [];
 
             requiredFields.forEach(field => {
+                console.log(field);
+
                 const value = $(`#${field}`).val();
                 if (!value) {
-                    errors.push({ field, messages: 'Please fill all required fields.' });
+                    errors.push({ field, messages: 'Please fill '+field+' fields.' });
                 }
             });
 
