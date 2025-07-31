@@ -23,10 +23,25 @@ class KpiController extends Controller
         // Fetch all KPIs from the database
         $periods = Kpi_period::where('status', 1)->get();
 
-        if (Auth::user()->role_id == 1 || Auth::user()->role_id == 11) {
+        if (Auth::user()->role_id == 1 ) {
             $kras        = Kra::where('status', 1)->get(['id', 'kra_name', 'department_id']);
             $departments = departments::where('depart_status', 1)->orderBy('id', 'DESC')->get();
-        } else {
+        }
+        else if(Auth::user()->role_id == 11) {
+            $deptId = Auth::user()->emp_detail->department_id;
+            $kras   = Kra::where('department_id', $deptId)->get(['id', 'kra_name', 'department_id']);
+            $users_in_charge_depts = Emp::where('line_manager', Auth::user()->emp_id)->pluck('department_id')->toArray();
+            array_push($users_in_charge_depts, $deptId);
+
+            $kras = DB::table('kra_configures as kc')
+                            ->join('kras', 'kc.kra_id', '=', 'kras.id')
+                            ->select('kras.id', 'kc.department_id', 'kras.kra_name')
+                            ->where('kc.department_id', $deptId)
+                            ->where('kc.emp_mid', Auth::user()->emp_id)
+                            ->get();
+            $departments = departments::whereIn('id', $users_in_charge_depts)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
+        }
+        else {
             $deptId = Auth::user()->emp_detail->department_id;
             // $kras    = KraConfigure::where('department_id', $deptId)->get(['id', 'kra_name','department_id']);
             $kras = DB::table('kra_configures as kc')
