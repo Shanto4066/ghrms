@@ -441,7 +441,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     // phone & extension part
     Route::get('/phone-extension-list', [PhoneExtController::class, 'index'])->name('phone.index');
     Route::get('/get-phone-extension-data', [PhoneExtController::class, 'getDate'])->name('phone.get-phone-&-extension-data');
-
+    Route::post('/store-phone-extension', [PhoneExtController::class, 'store'])->name('phone.store');
 
     // kpi period part
     Route::get('/kpi-period-list', [KpiPeriodController::class, 'index'])->name('kpi.index');

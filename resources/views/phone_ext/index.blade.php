@@ -63,8 +63,8 @@
                 <div class="modal-body">
                     <div class="card shadow ">
                         <div class="card-body">
-                            <form id="newPhoneExtForm" action="">
-                                @csrf
+                            <form id="myform">
+
                                 <div class="row">
                                     <div class="col-md-6 col-sm-6 col-lg-6">
                                         <div class="form-group mt-2">
@@ -142,7 +142,7 @@
                                             <div class="col-md-6">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <select name="subscription_company"
+                                                        <select name="subscription_company" form="myform"
                                                             class="form-control form-control-sm select2"
                                                             id="subscription_company">
                                                             <option value="" selected>Select One</option>
@@ -175,7 +175,7 @@
                                     <div class="col-md-6 my-3">
                                         <div class="form-group mt-2">
                                             <div class="form-label-group in-border">
-                                                <select name="allocated_company" id="allocated_company"
+                                                <select name="allocated_company" form="myform" id="allocated_company"
                                                     class="form-control form-control-sm select2">
                                                     <option value="">Select One</option>
                                                 </select>
@@ -258,7 +258,8 @@
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                                         Close</button>
-                                    <button type="submit" class="btn btn-primary">Save</button>
+                                    <button type="button" onclick="savePhoneExt()" form="myform"
+                                        class="btn btn-primary">Save</button>
                                 </div>
                             </form>
                         </div>
@@ -414,7 +415,50 @@
             });
         }
 
+        function savePhoneExt() {
+            var form = $('#myform');
+            var formData = form.serialize();
+            // Validate form
+            const requiredFields = ['type', 'number'];
+            const errors = [];
 
+            requiredFields.forEach(field => {
+                const value = $(`#${field}`).val();
+                if (!value) {
+                    errors.push({ field, messages: 'Please fill all required fields.' });
+                }
+            });
+
+            if (errors.length) {
+                const { field, messages } = errors[0];
+                message(messages, '#FF0000', 'white', 'error','Error');
+                $(`#${field}`).focus();
+                return;
+            }
+
+            $.ajax({
+                type: 'POST',
+                url: "{{ route('phone.store') }}",
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: formData,
+                success: function(response) {
+                    if (response.status == 'success') {
+                        toastr.success(response.message);
+                        $('#newPhoneExtModal').modal('hide');
+                        form[0].reset();
+                        // Reload DataTable
+                        // aTable.ajax.reload();
+                    } else {
+                        toastr.error(response.message);
+                    }
+                },
+                error: function(xhr) {
+                    toastr.error('An error occurred while saving the data.');
+                }
+            });
+        }
 
         //DataTable
         // aTable = $('#EntryTable').DataTable({
@@ -515,7 +559,7 @@
         // });
         function new_button() {
             $('#newPhoneExtModal').modal('show');
-            $('#newPhoneExtForm')[0].reset();
+            // $('#newPhoneExtForm')[0].reset();
         }
     </script>
 @endsection

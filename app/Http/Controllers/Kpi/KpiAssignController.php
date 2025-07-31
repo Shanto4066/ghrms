@@ -91,7 +91,7 @@ class KpiAssignController extends Controller
             })
                 ->where('emp_status', 'Active')
                 ->where('emp_type', 'Permanent')
-                ->where('job_age', 'NOT LIKE', '%0Y%')
+                // ->where('job_age', 'NOT LIKE', '%0Y%')
                 ->get();
         }
         // dd($emps);
