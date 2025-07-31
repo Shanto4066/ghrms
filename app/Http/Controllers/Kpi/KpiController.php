@@ -66,13 +66,29 @@ class KpiController extends Controller
     public function getList()
     {
 
-        if ((Auth::user()->role_id == 1) || (Auth::user()->role_id == 11)) {
+        if ((Auth::user()->role_id == 1) ) {
             $data = Kpi::with(['kra', 'department', 'createdBy', 'kra.kraConfigures', 'assignments' => function ($query) {
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])
                 ->get();
-        } else {
+        }
+        else if(Auth::user()->role_id == 11) {
+            $deptId                = Auth::user()->emp_detail->department_id;
+            $users_in_charge_depts = Emp::where('line_manager', Auth::user()->emp_id)->pluck('department_id')->toArray();
+            $departments           = departments::whereIn('id', $users_in_charge_depts)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
+
+            array_push($users_in_charge_depts, $deptId);
+
+            $data = Kpi::with(['kra', 'department', 'createdBy', 'kra.kraConfigures', 'assignments' => function ($query) {
+                $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
+                    ->groupBy('kpi_id');
+            }])
+                ->whereIn('kpis.department_id', $users_in_charge_depts)
+                ->where('kpis.created_by', Auth::user()->id)
+                ->get();
+        }
+        else {
             $deptId                = Auth::user()->emp_detail->department_id;
             $users_in_charge_depts = Emp::where('line_manager', Auth::user()->emp_id)->pluck('department_id')->toArray();
             $departments           = departments::whereIn('id', $users_in_charge_depts)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
