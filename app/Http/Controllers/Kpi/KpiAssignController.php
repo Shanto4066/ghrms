@@ -26,9 +26,8 @@ class KpiAssignController extends Controller
             // Admin can see all employees
             $emps = v_emp_info::where('emp_status', 'Active')
                 ->where('emp_type', 'Permanent')
-                ->where('job_age', 'NOT LIKE', '%0Y%')
+                ->where('doj', '<=', now()->subYears(1))
                 ->get();
-
             $kpis = Kpi::with('kra', 'kra.department')->get();
         } else if (Auth::user()->role_id == 11) {
             $deptId                = Auth::user()->emp_detail->department_id;
@@ -59,7 +58,7 @@ class KpiAssignController extends Controller
             })
                 ->where('emp_status', 'Active')
                 ->where('emp_type', 'Permanent')
-                ->where('job_age', 'NOT LIKE', '%0Y%')
+                ->where('doj', '<=', now()->subYears(1))
                 ->get();
         } else {
             // dd('');
@@ -91,7 +90,7 @@ class KpiAssignController extends Controller
             })
                 ->where('emp_status', 'Active')
                 ->where('emp_type', 'Permanent')
-                // ->where('job_age', 'NOT LIKE', '%0Y%')
+                ->where('doj', '<=', now()->subYears(1)) // Assuming job_age is calculated from DOJ
                 ->get();
         }
         // dd($emps);
@@ -318,23 +317,21 @@ class KpiAssignController extends Controller
         if (Auth::user()->role_id == 1) {
             // Admin can see all KPI assignments
             $data = $query->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name')->get();
-        }
-        else if(Auth::user()->role_id == 11) {
+        } else if (Auth::user()->role_id == 11) {
             $userId = Auth::user()->emp_id;
 
             // Apply the same hierarchical access logic
             $data = $query->where(function ($query) use ($userId) {
                 $query->where('v_emp_info.hobu_id', $userId)
                     ->orWhere('v_emp_info.lm_id', $userId);
-                    // ->orWhereIn('v_emp_info.lm_id', function ($subquery) use ($userId) {
-                    //     $subquery->select('id')->from('v_emp_info')->where('hobu_id', $userId);
-                    // })
-                    // ->orWhere('v_emp_info.id', $userId);
+                // ->orWhereIn('v_emp_info.lm_id', function ($subquery) use ($userId) {
+                //     $subquery->select('id')->from('v_emp_info')->where('hobu_id', $userId);
+                // })
+                // ->orWhere('v_emp_info.id', $userId);
             })
                 ->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name')
                 ->get();
-        }
-        else {
+        } else {
             $userId = Auth::user()->emp_id;
 
             // Apply the same hierarchical access logic
