@@ -1,11 +1,8 @@
 <?php
-
 namespace App\Http\Controllers\PhoneExt;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-
-use App\Models\PhoneExt;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
@@ -20,7 +17,18 @@ class PhoneExtController extends Controller
     public function index()
     {
         $branches = DB::table('branches')->select('id', 'branch_name')->get();
-        return view('phone_ext.index',compact('branches')); // Assuming you have a view file at resources/views/phone_ext/index.blade.php
+
+        $BU = DB::table('company_bu_levels as tbu')
+            ->select('tbu.id','tbu.bu_name as text','tbu.bu_code as cod')->get();
+
+        $SBU = DB::table('company_sbu_levels as tbu')
+            ->select('tbu.id','tbu.sbu_name as text','tbu.sbu_code as cod')->get();
+
+        $BRAND = DB::table('company_brand_levels as tbu')
+            ->select('tbu.id','tbu.brand_name as text','tbu.brand_code as cod')
+            ->get();
+
+        return view('phone_ext.index', compact('branches','BU','SBU','BRAND')); // Assuming you have a view file at resources/views/phone_ext/index.blade.php
     }
 
     /**
@@ -41,7 +49,7 @@ class PhoneExtController extends Controller
                 ->join('departments as d', 'k.department_id', '=', 'd.id')
                 ->join('users as u', 'k.created_by', '=', 'u.id')
                 ->select('k.*', 'd.depart_name', 'u.name as createdBy')
-                // ->where('k.department_id', Auth::user()->emp_detail->department_id)
+            // ->where('k.department_id', Auth::user()->emp_detail->department_id)
                 ->orderby('k.id', 'desc');
         }
 

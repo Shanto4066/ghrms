@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>Phone & PABX</title>
+    <title>Phone & Ext Inventory</title>
 
     <style>
         .select2 {
@@ -33,7 +33,7 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">Phone & PABX</h2>
+        <h2 class="fs-lg fw-medium me-auto">Phone & Ext Inventory</h2>
         <div class="w-sm-auto d-flex mb-3">
             <button href="javascript:;" onclick="new_button()" class="btn-hover-sm color-5 hvr-grow"><i data-feather="plus"
                     class="w-6 h-6"></i> New</button>
@@ -57,7 +57,7 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header bg-primary text-white">
-                    <h5 class="modal-title"> <i class="fa fa-phone-alt"></i> New Phone & PABX</h5>
+                    <h5 class="modal-title"> <i class="fa fa-phone-alt"></i> New Phone & Ext</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -71,10 +71,10 @@
                                         <select class="form-control form-control-sm select2" name="type" form="myform"
                                             id="type">
                                             <option value="" selected>Select One</option>
-                                            <option value="T&T Number">T&T Number</option>
+                                            <option value="Landline Phone Number">Landline Phone Number</option>
                                             <option value="Mobile Number">Mobile Number</option>
-                                            <option value="PABX Number">PABX Number</option>
-                                            <option value="PABX Extension"> Extension</option>
+                                            <option value="IP Telephone Number">IP Phone Number</option>
+                                            <option value="Extension Number"> Extension Number</option>
                                         </select>
                                         <label for="type">Type</label>
                                     </div>
@@ -91,20 +91,94 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-3 col-sm-3 col-lg-3 number_type">
+                                <div class="d-flex flex-coloumn flex-sm-row mt-2">
+
+                                    <div class="form-check me-2 mt-2 mt-sm-0">
+                                        <input id="radio-switch-5" class="form-check-input" type="radio" form="myform" checked
+                                            name="number_type" value="2">
+                                        <label class="form-check-label"  for="radio-switch-5">Company</label>
+                                    </div>
+
+                                    <div class="form-check me-2">
+                                        <input id="radio-switch-4" class="form-check-input" type="radio" form="myform"
+                                            name="number_type"  value="1">
+                                        <label class="form-check-label" for="radio-switch-4">Indivual</label>
+                                    </div>
+
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-9 subscription-section-individual d-none">
                                 <div class="form-group mt-2">
                                     <div class="form-label-group in-border">
-                                        <input type="text" class="form-control form-control-sm" id="subscription_company"
-                                            form="myform" name="subscription_company" required>
-                                        <label for="subscription_company">Subscription Company</label>
+                                        <input type="text" class="form-control form-control-sm" name="subscribe_by"
+                                            id="subscribe_by">
+                                        <label for="subscribe_by">Subscribe By</label>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 my-3 subscription-section-company">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group mt-2">
+                                            <div class="form-label-group in-border">
+                                                <select name="company_type" form="myform"
+                                                    class="form-control form-control-sm select2" id="company_type">
+                                                    <option value="" selected>Select One</option>
+                                                    <option value="BU">BU</option>
+                                                    <option value="SBU">SBU</option>
+                                                    <option value="BO">BO</option>
+                                                </select>
+                                                <label for="company_type">Company Type</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group mt-2">
+                                            <div class="form-label-group in-border">
+                                                <select name="subscription_company"
+                                                    class="form-control form-control-sm select2" id="subscription_company">
+                                                    <option value="" selected>Select One</option>
+                                                </select>
+                                                <label for="subscription_company">Subscription Company</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 my-3">
+                                <div class="form-group mt-2">
+                                    <div class="form-label-group in-border">
+                                        <select name="allocate_company_type" form="myform"
+                                            class="form-control form-control-sm select2" id="allocate_company_type">
+                                            <option value="" selected>Select One</option>
+                                            <option value="BU">BU</option>
+                                            <option value="SBU">SBU</option>
+                                            <option value="BO">BO</option>
+                                        </select>
+                                        <label for="allocate_company_type">Allocate Company Type</label>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
+
+                            <div class="col-md-6 my-3">
                                 <div class="form-group mt-2">
                                     <div class="form-label-group in-border">
-                                        <input type="text" class="form-control form-control-sm" id="allocated_company"
-                                            form="myform" name="allocated_company" required>
+                                        <select name="allocated_company" id="allocated_company"
+                                            class="form-control form-control-sm select2">
+                                            <option value="">Select One</option>
+                                        </select>
                                         <label for="allocated_company">Allocated Company</label>
                                     </div>
                                 </div>
@@ -112,32 +186,45 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                    <div class="d-flex flex-coloumn flex-sm-row mt-2">
+                                <div class="d-flex flex-coloumn flex-sm-row mt-2">
 
-                                                            <div class="form-check me-2">
-                                                                <input id="radio-switch-4" class="form-check-input" type="radio" form="form_health" name="physical_disability" value="Yes">
-                                                                <label class="form-check-label" for="radio-switch-4">PABX</label>
-                                                            </div>
-                                                            <div class="form-check me-2 mt-2 mt-sm-0">
-                                                                <input id="radio-switch-5" class="form-check-input" type="radio" form="form_health" name="physical_disability" value="No">
-                                                                <label class="form-check-label" for="radio-switch-5">Under PABX</label>
-                                                            </div>
+                                    <div class="form-check me-2">
+                                        <input id="radio-switch-4" class="form-check-input" type="radio"
+                                            form="myform" name="physical_disability" value="Yes">
+                                        <label class="form-check-label" for="radio-switch-4">Direct</label>
+                                    </div>
+                                    <div class="form-check me-2 mt-2 mt-sm-0">
+                                        <input id="radio-switch-5" class="form-check-input" type="radio"
+                                            form="myform" name="physical_disability" value="No">
+                                        <label class="form-check-label" for="radio-switch-5">Under PABX</label>
+                                    </div>
 
-                                                        </div>
                                 </div>
+                            </div>
                             <div class="col-md-6">
                                 <div class="form-group mt-2">
                                     <div class="form-label-group in-border">
-                                        <input type="text" class="form-control form-control-sm"
+                                        <input type="text" form="myform" form="myform"
+                                            class="form-control daterange subsc_date" name="subsc_date" id="subsc_date">
+                                        <label for="subscribed_date">Subscribed Date</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+
+                            <div class="col-md-6 ">
+                                <div class="form-group mt-2">
+                                    <div class="form-label-group in-border">
+                                        <input type="text" class="form-control form-control-sm pabx-details"
                                             id="under_pabx_details" form="myform" name="under_pabx_details" required>
                                         <label for="under_pabx_details">PABX Details</label>
                                     </div>
                                 </div>
 
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
+
+                            <div class="col-md-6">
                                 <div class="form-group mt-2">
                                     <div class="form-label-group in-border">
                                         <select class="form-control form-control-sm select2" name="location"
@@ -150,7 +237,18 @@
                                         <label for="location">Location</label>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
 
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <div class="form-label-group in-border">
+                                        <textarea name="note" form="myform" class="form-control form-control-sm" id="note" cols="3"
+                                            rows="3"></textarea>
+                                        <label for="note">Note</label>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -174,11 +272,141 @@
         $(document).ready(function() {
             $('.select2').select2();
 
-            $("#type, #location").select2({
+            $("#type, #location, #company_type, #allocate_company_type").select2({
+                dropdownParent: $("#newPhoneExtModal")
+            });
+
+            $('#subscription_company').select2({
+                placeholder: "=No Type Selected=",
                 dropdownParent: $("#newPhoneExtModal")
             });
 
         });
+
+        $('#subsc_date').daterangepicker({
+            autoApply: true,
+            singleDatePicker: true,
+            showDropdowns: true,
+            autoUpdateInput: false,
+            locale: {
+                format: "DD-MMM-YYYY",
+            },
+
+        });
+        $('input[name="subsc_date"]').on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD-MMM-Y'));
+        });
+
+        // on change of radio button
+        $('input[type=radio][name=physical_disability]').change(function() {
+            if (this.value == 'Yes') {
+                $('.pabx-details').addClass('d-none');
+            } else if (this.value == 'No') {
+                $('.pabx-details').removeClass('d-none');
+            }
+        });
+
+        $('input[type=radio][name=number_type]').change(function() {
+            if (this.value == 1) {
+                $('.subscription-section-individual').removeClass('d-none');
+                $('.subscription-section-company').addClass('d-none');
+            } else {
+
+                $('.subscription-section-company').removeClass('d-none');
+                $('.subscription-section-individual').addClass('d-none');
+
+            }
+        });
+
+        const BUs = @json($BU);
+        const SBUs = @json($SBU);
+        const BRANDs = @json($BRAND);
+
+        $('#company_type').change(function() {
+            var company_type = $(this).val();
+
+            if (company_type == 'BU') {
+                $('#subscription_company').empty();
+                $('#subscription_company').select2({
+                    placeholder: "=Select BU=",
+                    data: prefixCompanyIds(BUs, 'BU'),
+                    allowClear: true,
+                    dropdownParent: $("#newPhoneExtModal")
+
+                });
+                $('#subscription_company').val('').trigger('change');
+            } else if (company_type == 'SBU') {
+                $('#subscription_company').empty();
+                $('#subscription_company').select2({
+                    placeholder: "=Select SBU=",
+                    data: prefixCompanyIds(SBUs, 'SBU'),
+                    allowClear: true,
+                    dropdownParent: $("#newPhoneExtModal")
+                });
+                $('#subscription_company').val('').trigger('change');
+            } else if (company_type == 'BO') {
+                $('#subscription_company').empty();
+                $('#subscription_company').select2({
+                    placeholder: "=Select Brand=",
+                    data: prefixCompanyIds(BRANDs, 'BRAND'),
+                    allowClear: true,
+                    dropdownParent: $("#newPhoneExtModal")
+                });
+                $('#subscription_company').val('').trigger('change');
+            }
+
+        });
+
+        //allocate_company_type
+        $('#allocate_company_type').change(function() {
+            var allocate_company_type = $(this).val();
+
+            if (allocate_company_type == 'BU') {
+                $('#allocated_company').empty();
+                $('#allocated_company').select2({
+                    placeholder: "=Select BU=",
+                    data: prefixCompanyIds(BUs, 'BU'),
+                    allowClear: true,
+                    dropdownParent: $("#newPhoneExtModal")
+
+                });
+                $('#allocated_company').val('').trigger('change');
+            } else if (allocate_company_type == 'SBU') {
+                $('#allocated_company').empty();
+                $('#allocated_company').select2({
+                    placeholder: "=Select SBU=",
+                    data: prefixCompanyIds(SBUs, 'SBU'),
+                    allowClear: true,
+                    dropdownParent: $("#newPhoneExtModal")
+                });
+                $('#allocated_company').val('').trigger('change');
+            } else if (allocate_company_type == 'BO') {
+                $('#allocated_company').empty();
+                $('#allocated_company').select2({
+                    placeholder: "=Select Brand=",
+                    data: prefixCompanyIds(BRANDs, 'BRAND'),
+                    allowClear: true,
+                    dropdownParent: $("#newPhoneExtModal")
+                });
+                $('#allocated_company').val('').trigger('change');
+            }
+
+        });
+
+        function prefixCompanyIds(data, prefix) {
+            console.log(data);
+
+            return data.map(function(item) {
+                return {
+                    // id: prefix + '-' + item.id,
+                    id: item.id,
+                    text: item.text
+                };
+            });
+        }
+
+
+
         //DataTable
         // aTable = $('#EntryTable').DataTable({
         //     processing: false,

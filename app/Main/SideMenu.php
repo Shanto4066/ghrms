@@ -454,7 +454,7 @@ class SideMenu
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title'      => 'Phone',
+                        'title'      => 'Phone & Ext Inventory',
                     ]
                 ],
             ],
