@@ -540,18 +540,18 @@
 
                             document.getElementById('myform').reset();
                             // $('.select2').val(null).trigger('change');
-                            const kras = [
-                                @foreach ($kras as $kra)
-                                    {
-                                        id: {{ $kra->id }},
-                                        name: `{{ $kra->kra_name }} ({{ $kra->department->depart_name ?? '' }})`
+                            // const kras = [
+                            //     @foreach ($kras as $kra)
+                            //         {
+                            //             id: {{ $kra->id }},
+                            //             name: `{{ $kra->kra_name }} ({{ $kra->department->depart_name ?? '' }})`
 
-                                    },
-                                @endforeach
-                            ];
+                            //         },
+                            //     @endforeach
+                            // ];
 
 
-                            let selectedKras = kras.filter(kra => kraConfigs.includes(kra.id));
+                            // let selectedKras = kras.filter(kra => kraConfigs.includes(kra.id));
                             renderSelectedKraList();
                             renderKraList();
 
