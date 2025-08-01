@@ -281,9 +281,7 @@
             @foreach ($kras as $kra)
                 {
                     id: {{ $kra->id }},
-                    // name: `{{ $kra->kra_name }}`
-                    // department_id: `{{ $kra->department_id }}`
-                    name: `{{ $kra->department_id }}. {{ $kra->kra_name }}`
+                    name: `<span class='d-none'>{{ $kra->department_id }}. </span>{{ $kra->kra_name }}`
 
                 },
             @endforeach
