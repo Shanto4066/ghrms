@@ -149,11 +149,13 @@ class KpiController extends Controller
 
     public function kpiConfig()
     {
-        $kras    = Kra::where('status', 1)->get(['id', 'kra_name']);
+        $kras    = Kra::where('status', 1)->get(['id', 'kra_name','department_id']);
         $emp_mid = Auth::user()->emp_id;
 
         $emp_info = DB::table('v_emp_info')->where('id', $emp_mid)->first();
 
+        // all departments
+        $departments = departments::where('depart_status', 1)->get();
         // $kraConfigs = KraConfigure::where('department_id', $emp_info->department_id)->get();
         if (Auth::user()->role_id == 1) {
             # code...
@@ -166,7 +168,7 @@ class KpiController extends Controller
         // dd($kraConfigs);
 
         // Return the KPIs to the view
-        return view('kpi.kpi.kpiConfig', compact('kras', 'emp_info', 'kraConfigs'));
+        return view('kpi.kpi.kpiConfig', compact('kras', 'emp_info', 'kraConfigs','departments'));
     }
 
     public function SaveKraConfiguration(Request $request)

@@ -79,20 +79,36 @@
                 <div class="card">
                     <div class="card-title">
                         <h4 id="karaCount" class="text-center fw-bold mt-2">...</h4>
-                        <h4 class="fw-bold mt-3 ps-1"><span class="text-danger">NB</span> : Click on a KRA to add it to your team’s list. If want to delete click on trash icon (<span class="text-danger">red color</span>) show in right side.</h4>
+                        <h4 class="fw-bold mt-3 ps-1"><span class="text-danger">NB</span> : Click on a KRA to add it to your
+                            team’s list. If want to delete click on trash icon (<span class="text-danger">red color</span>)
+                            show in right side.</h4>
                     </div>
                     <div class="card-body border-top">
                         {{-- search kra --}}
-                            <div class="mb-3" style="position: relative; max-width: 350px;">
-                                <span class="search-icon">
-                                    <i class="fas fa-search"></i>
-                                </span>
-                                <input type="text" id="kra_search" class="custom-search-input" placeholder="Search KRA"
-                                    autocomplete="off">
-                                <span class="clear-icon" id="clearSearch" style="display:none;">
-                                    <i class="fas fa-times-circle"></i>
-                                </span>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3" style="position: relative; ">
+                                    <span class="search-icon">
+                                        <i class="fas fa-search"></i>
+                                    </span>
+                                    <input type="text" id="kra_search" class="custom-search-input"
+                                        placeholder="Search KRA" autocomplete="off">
+                                    <span class="clear-icon" id="clearSearch" style="display:none;">
+                                        <i class="fas fa-times-circle"></i>
+                                    </span>
+                                </div>
                             </div>
+
+                            <div class="col-md-4">
+                                <select name="dept_id" id="dept_id" class="form-select select2">
+                                    <option value="">Select Department</option>
+                                    @foreach ($departments as $department)
+                                        <option value="{{ $department->depart_name }}">
+                                            {{ $department->depart_name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
 
                         <div id="kra-list" class="row g-2"></div>
                     </div>
@@ -135,6 +151,14 @@
 
 @section('script')
     <script type="text/javascript">
+        // Initialize Select2 for department dropdown
+        $(document).ready(function() {
+            $('#dept_id').select2({
+                // placeholder: 'Select Department',
+                // allowClear: true,
+                width: '100%',
+            });
+        });
         const departmentId = {{ $emp_info->department_id ?? 'null' }};
 
         const kraConfigs = @json($kraConfigs ?? []);
@@ -142,10 +166,13 @@
             @foreach ($kras as $kra)
                 {
                     id: {{ $kra->id }},
-                    name: @json($kra->kra_name)
+                    name: `{{ $kra->kra_name }} ({{ $kra->department->depart_name ?? '' }})`
+
                 },
             @endforeach
         ];
+
+
         let selectedKras = kras.filter(kra => kraConfigs.includes(kra.id));
 
 
@@ -295,5 +322,11 @@
 .kra-box .fa-check-circle { font-size: 1.2em; }
 #selected-kra-list .fa-trash-alt:hover { color: #c00; }`;
         document.head.appendChild(style);
+
+        // Handle department change
+        $('#dept_id').on('change', function() {
+
+            renderKraList(this.value);
+        });
     </script>
 @endsection
