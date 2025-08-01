@@ -296,6 +296,7 @@
 
         // Render function for selected KRA list
         function renderSelectedKraList() {
+
             const selectedContainer = document.getElementById('selected-kra-list');
             selectedContainer.innerHTML = '';
             if (selectedKras.length === 0) {
@@ -397,7 +398,13 @@
                     }
                     renderSelectedKraList();
                     renderKraList(document.getElementById('kra_search').value);
-                    renderKraList(document.getElementById('dept_id').value);
+
+                    if (document.getElementById('kra_search').value != '') {
+                        renderKraList(document.getElementById('kra_search').value);
+                    } else if (document.getElementById('dept_id').value != '') {
+                        renderKraList(document.getElementById('dept_id').value);
+                    }
+                    // renderKraList(document.getElementById('kra_search').value);
                     // Add hover effect
                 };
                 container.appendChild(kraDiv);
