@@ -447,11 +447,11 @@
         //Call New Form
         function new_button() {
             //check role
-            // var role = "{{ Auth::user()->role_id }}";
-            // if (role != 1) {
-            //     message('You are not authorized to access this page!', '#FF0000', 'white', 'error', 'Error');
-            //     return false;
-            // }
+            var role = "{{ Auth::user()->role_id }}";
+            if (role != 1 && role != 2) {
+                message('You are not authorized to access this page!', '#FF0000', 'white', 'error', 'Error');
+                return false;
+            }
 
             document.getElementById('myform').reset();
             $('#dept_name').val(null).trigger('change');
