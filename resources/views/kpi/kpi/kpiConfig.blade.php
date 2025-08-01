@@ -106,7 +106,7 @@
                                 <select name="dept_id" id="dept_id" class="form-select select2">
                                     <option value="">Select Department</option>
                                     @foreach ($departments as $department)
-                                        <option value="{{ $department->depart_name }}">
+                                        <option value="{{ $department->id }}">
                                             {{ $department->depart_name }}</option>
                                     @endforeach
                                 </select>
@@ -281,7 +281,9 @@
             @foreach ($kras as $kra)
                 {
                     id: {{ $kra->id }},
-                    name: `{{ $kra->kra_name }} ({{ $kra->department->depart_name ?? '' }})`
+                    // name: `{{ $kra->kra_name }}`
+                    // department_id: `{{ $kra->department_id }}`
+                    name: `{{ $kra->department_id }}. {{ $kra->kra_name }}`
 
                 },
             @endforeach
