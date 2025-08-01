@@ -106,7 +106,7 @@
                                 <select name="dept_id" id="dept_id" class="form-select select2">
                                     <option value="">Select Department</option>
                                     @foreach ($departments as $department)
-                                        <option value="{{ $department->id }}">
+                                        <option value="{{ $department->depart_name }}">
                                             {{ $department->depart_name }}</option>
                                     @endforeach
                                 </select>
@@ -281,7 +281,7 @@
             @foreach ($kras as $kra)
                 {
                     id: {{ $kra->id }},
-                    name: `<span class='d-none'>{{ $kra->department_id }}. </span>{{ $kra->kra_name }}`
+                    name: `<span class='d-none'>{{ $kra->department->depart_name ?? '' }}. </span>{{ $kra->kra_name }}`
 
                 },
             @endforeach
@@ -373,6 +373,7 @@
 
         // Render function for KRA grid
         function renderKraList(filter = '') {
+
             const container = document.getElementById('kra-list');
             container.innerHTML = '';
             let filtered = kras.filter(kra => kra.name.toLowerCase().includes(filter.toLowerCase()));
@@ -396,6 +397,8 @@
                     }
                     renderSelectedKraList();
                     renderKraList(document.getElementById('kra_search').value);
+                    renderKraList(document.getElementById('dept_id').value);
+                    // Add hover effect
                 };
                 container.appendChild(kraDiv);
             });
@@ -442,6 +445,7 @@
         $('#dept_id').on('change', function() {
 
             renderKraList(this.value);
+
         });
 
         //Call New Form
