@@ -171,6 +171,37 @@ class KpiController extends Controller
         return view('kpi.kpi.kpiConfig', compact('kras', 'emp_info', 'kraConfigs','departments'));
     }
 
+    public function kraStore(Request $request)
+    {
+        // dd($request->all());
+        try {
+            DB::beginTransaction();
+            if ($request->kra_id == 0) {
+                $kra = Kra::create($request->all());
+                // data save in kar_configure table
+                KraConfigure::create([
+                    'kra_id'        => $kra->id,
+                    'department_id' => $request->department_id,
+                    'emp_mid'       => Auth::user()->emp_id ?? '1',
+                    'created_by'    => Auth::user()->emp_id ?? '1',
+                    'created_at'    => now(),
+                    'updated_by'    => Auth::user()->emp_id ?? '1',
+                ]);
+            } else {
+                $kra = Kra::find($request->kra_id);
+                $kra->update($request->all());
+            }
+            DB::commit();
+
+
+
+            return $request->kra_id == 0 ? response()->json(['messege' => 'KRA created successfully.', 'types' => 's', 'data' => $kra]) : response()->json(['messege' => 'KRA updated successfully.', 'types' => 's', 'data' => $kra]);
+        } catch (Exception $e) {
+            DB::rollback();
+            return response()->json(['messege' => $e->getMessage(), 'types' => 'e']);
+        }
+    }
+
     public function SaveKraConfiguration(Request $request)
     {
 

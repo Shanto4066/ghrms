@@ -465,6 +465,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/kpi-delete', [KpiController::class, 'delete'])->name('kpi.delete');
 
     Route::get('/kpi-config-list', [KpiController::class, 'kpiConfig'])->name('mkpi.kpiConfig');
+    Route::post('/kra-store/store', [KpiController::class, 'kraStore'])->name('mkpi.kpiConfig.kra.store');
 
 
     //own kpi
