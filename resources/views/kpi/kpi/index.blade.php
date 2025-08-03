@@ -124,10 +124,10 @@
                             <label for="name" class="form-label">
                                 <i class="fas fa-tag me-2"></i>KPI Name
                             </label>
-                            {{-- <textarea class="form-control" id="editor" name="name" required placeholder="Enter KPI name" cols="3"
-                                rows="3"></textarea> --}}
-                            <input type="text" class="form-control" id="name" name="name" required
-                                placeholder="Enter KPI name">
+                            <textarea class="form-control" id="name" name="name" required placeholder="Enter KPI name" cols="3"
+                                rows="3"></textarea>
+                            {{-- <input type="text" class="form-control" id="name" name="name" required
+                                placeholder="Enter KPI name"> --}}
                             <input type="hidden" class="form-control" value="0" id="rowId" name="rowId">
                         </div>
 
@@ -193,8 +193,9 @@
 @endsection
 
 @section('script')
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.6/purify.min.js"></script>
     <script type="text/javascript">
-        // CKEDITOR.replace('editor');
+        CKEDITOR.replace('name');
         // CKEDITOR.instances.editor.setData('{!! html_entity_decode(old('jd')) !!}');
 
         // Initialize Select2
@@ -230,6 +231,10 @@
         function storeKpi(button) {
             // Get the form data
             var formData = $('#kpi-form').serialize();
+
+            //get rich text from CKEditor
+            var editorData = CKEDITOR.instances.name.getData();
+
 
             $.ajax({
                 beforeSend: function() {
@@ -326,7 +331,8 @@
                 {
                     title: '<i class="fas fa-chart-line me-2"></i>KPI & Kra',
                     render: function(data, type, row) {
-                        var kpi = row.name || '';
+                        var kpi = $('<div>').html(row.name).text();
+
                         var kra = row.kra.kra_name || '';
                         return '<i class="fas fa-check-circle text-success me-2"></i>' + kpi +
                             '<br><small class="w3-text-blue"><i class="fas fa-list me-2"></i>' + kra +
@@ -385,7 +391,7 @@
             // Fill the form with the row data
 
             $('#rowId').val(row.id);
-            $('#name').val(row.name);
+            CKEDITOR.instances.name.setData(row.name);
             $('#kra_id').val(row.kra_id).trigger('change');
             $('#department_ids').val(row.department_id).trigger('change');
 
