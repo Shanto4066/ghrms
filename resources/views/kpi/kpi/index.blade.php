@@ -234,7 +234,7 @@
 
             //get rich text from CKEditor
             var editorData = CKEDITOR.instances.name.getData();
-
+            formData += "&name=" + encodeURIComponent(editorData);
 
             $.ajax({
                 beforeSend: function() {
