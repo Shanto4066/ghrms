@@ -12,7 +12,7 @@ require("laravel-mix-purgecss");
  |
  */
 
-mix.js("resources/js/app.js", "public/dist/js")
+mix.js("resources/js/side-menu.js", "public/dist/js")
     .js("resources/js/ckeditor-classic.js", "public/dist/js")
     .js("resources/js/ckeditor-inline.js", "public/dist/js")
     .js("resources/js/ckeditor-balloon.js", "public/dist/js")

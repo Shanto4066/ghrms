@@ -236,7 +236,15 @@ class KpiAssignController extends Controller
             }
 
             // Calculate achieve_weight using the formula: (kpi_percent/100) * weight
-            $kpiAssign->achive_weight = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
+            // $kpiAssign->achive_weight = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
+
+            $achive_weight_calculation=round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
+
+            if($kpiAssign->weight<$achive_weight_calculation){
+                $kpiAssign->achive_weight=$kpiAssign->weight;
+            }else{
+                $kpiAssign->achive_weight=$achive_weight_calculation;
+            }
 
             $kpiAssign->save();
 
@@ -258,7 +266,7 @@ class KpiAssignController extends Controller
                 DB::raw('SUM(target) as total_target'),
                 DB::raw('SUM(kpi_percent) as total_kpi_percent'),
                 DB::raw('SUM(achive_weight) as total_achive_weight'),
-                DB::raw('ROUND((SUM(kpi_percent)/SUM(target))*100, 0) as target_achive_percent'),
+                DB::raw('ROUND((SUM(kpi_percent)/count(kpi_assigns.id)), 0) as target_achive_percent'),
                 DB::raw('ROUND((SUM(achive_weight)/SUM(weight))*100, 0) as weight_achive_percent'),
                 DB::raw('count(kpi_assigns.id) as total_kpi'),
                 'v_emp_info.full_name',

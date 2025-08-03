@@ -7,7 +7,7 @@ use App\Main\SimpleMenu;
 use App\Main\TopMenu;
 use Illuminate\View\View;
 use App\Models\role\RolePermission;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 
 class MenuComposer
 {
@@ -18,7 +18,21 @@ class MenuComposer
      */
     public function compose(View $view)
     {
-        $pageName = app()->runningInConsole() ? null : request()->route()->getName();
+        // Null-safe: skip menu logic if no authenticated user (e.g., for broadcasting/auth)
+        $user = Auth::user();
+        if (!$user) {
+            $view->with('top_menu', []);
+            $view->with('side_menu', []);
+            $view->with('simple_menu', []);
+            $view->with('first_level_active_index', '');
+            $view->with('second_level_active_index', '');
+            $view->with('third_level_active_index', '');
+            $view->with('page_name', null);
+            $view->with('layout', 'side-menu');
+            return;
+        }
+        $route = request()->route();
+        $pageName = app()->runningInConsole() ? null : ($route ? $route->getName() : null);
         $layout = $this->layout($view);
         $activeMenu = $this->activeMenu($pageName, $layout);
 

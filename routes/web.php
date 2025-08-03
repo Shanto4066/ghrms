@@ -24,6 +24,7 @@ use App\Http\Controllers\Branch\BranchController;
 use App\Http\Controllers\Helpdesk\HelpController;
 use App\Http\Controllers\Kpi\KpiAssignController;
 use App\Http\Controllers\Kpi\KpiPeriodController;
+use App\Http\Controllers\WhistleblowerController;
 use App\Http\Controllers\grade\EmpGradeController;
 use App\Http\Controllers\Reports\ReportController;
 use App\Http\Controllers\Leave\LeaveTypeController;
@@ -98,6 +99,22 @@ Route::get('/migrate', function () {
 Route::get('/help-documents', [HelpController::class, 'documents'])->name('help.help-doctuments');
 
 Route::group(['middleware' => ['auth','web']], function () {
+
+
+    Route::get('/whistleblower/create', [WhistleblowerController::class, 'create'])->name('whistleblower.create');
+    Route::post('/whistleblower/store', [WhistleblowerController::class, 'store'])->name('whistleblower.store');
+    Route::get('/whistleblower/threads', [WhistleblowerController::class, 'threads'])->name('whistleblower.threads');
+    Route::get('/whistleblower/messenger', [WhistleblowerController::class, 'messenger'])->name('whistleblower.messenger');
+    Route::get('/whistleblower/chat/{threadId}', [WhistleblowerController::class, 'chat'])->name('whistleblower.chat');
+    Route::post('/whistleblower/send-message/{threadId}', [WhistleblowerController::class, 'sendMessage'])->name('whistleblower.sendMessage');
+    Route::post('/whistleblower/mark-seen/{threadId}', [WhistleblowerController::class, 'markAsSeen'])->name('whistleblower.markSeen');
+    Route::post('/whistleblower/typing/{threadId}', [WhistleblowerController::class, 'typing'])->name('whistleblower.typing');
+    Route::post('/whistleblower/typing-sender/{threadId}', [WhistleblowerController::class, 'typingSender'])->name('whistleblower.typingSender');
+    Route::get('/whistleblower/download-attachment/{messageId}', [WhistleblowerController::class, 'downloadAttachment'])->name('whistleblower.downloadAttachment');
+    Route::get('/whistleblower/threads/json', [WhistleblowerController::class, 'threadsJson'])->name('whistleblower.threadsJson');
+    Route::get('/whistleblower/messages/json/{threadId}', [WhistleblowerController::class, 'messagesJson'])->name('whistleblower.messagesJson');
+    Route::post('/whistleblower/validate-token', [WhistleblowerController::class, 'validateToken'])->name('whistleblower.validateToken');
+
 
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/email', [HomeController::class, 'mails'])->name('email');
@@ -308,6 +325,9 @@ Route::group(['middleware' => ['auth','web']], function () {
     // Route::get('/get-employee-payment-details/{employeeId}/{processDate}', [SalaryProcessDController::class, 'getEmployeesPaymentDetails'])->name('payroll.salary.getEmployeesPaymentDetails');
 
     Route::post('/salary-details/employee', [SalaryProcessDController::class, 'editPost'])->name('payroll.salary.process.editPost');
+
+    // Pay Bill Report
+    Route::get('/salary-pay-bill-report/{id}', [SalaryProcessDController::class, 'showPayBillReport'])->name('payroll.salary.paybill.report');
 
 
     // weekend Management

@@ -12,7 +12,10 @@
         @routes
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
         <script src="{{ asset('dist/js/app.js') }}"></script>
+        <script src="https://unpkg.com/feather-icons"></script>
+        <script src="{{ asset('dist/js/side-menu.js') }}"></script>
         <script src="{{ asset('resources/js/jquery.rotate.js') }}"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.js"></script>
@@ -66,9 +69,15 @@
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
         <script src="https://unpkg.com/@popperjs/core@2"></script>
         <script src="https://unpkg.com/tippy.js@6"></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                if (window.feather) {
+                    window.feather.replace();
+                }
+            });
+        </script>
 
-
-
+        @stack('scripts')
         @yield('script')
     </body>
     <script>
@@ -95,6 +104,5 @@
         // function routeAction(id, rt) {
         //     window.location.href = route('readSingle', [id,rt]);
         // }
-
     </script>
 @endsection

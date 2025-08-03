@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
         integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
-
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Custom css-->
     <link rel="stylesheet" href="{{ asset('resources/css/floating-labels.css') }}">
     <!-- BEGIN: CSS Assets-->
@@ -319,6 +319,9 @@
 
         .tippy-box[data-theme~='custom'][data-placement^='right']>.tippy-arrow::before {
             border-right-color: #07553B;
+        }
+        .cursor-pointer {
+            cursor: pointer !important;
         }
     </style>
     @stack('css')

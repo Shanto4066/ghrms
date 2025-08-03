@@ -101,7 +101,7 @@
 
                         var html = '';
                         html += '<div class="text-center">';
-                        html += '<button type="button" class="btn btn-sm btn-success m-1" onclick="edit(' +
+                        html += '<button type="button" class="btn btn-sm btn-success m-1" onclick="showdetailsview(' +
                             idd + ');">';
                         html += '<i class="fa-solid fa-binoculars"></i></button>';
                         html += '<button type="button" class="btn btn-sm btn-primary m-1" onclick="edit(' +
@@ -117,6 +117,12 @@
                 },
             ]
         });
+
+        function showdetailsview(id) {
+            // Open pay bill report in new tab
+            var url = "{{ route('payroll.salary.paybill.report', ['id' => ':id']) }}".replace(':id', id);
+            window.open(url, '_blank');
+        }
 
         function del(id, status) {
 

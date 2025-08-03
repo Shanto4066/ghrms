@@ -241,7 +241,7 @@ class SideMenu
                 'sub_menu' => [
                     'Dashboard' => [
                         'icon'       => 'clock',
-                        'route_name' => 'go_holidays',
+                        'route_name' => 'whistleblower.threads',
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
@@ -249,11 +249,19 @@ class SideMenu
                     ],
                     'Create'  => [
                         'icon'       => 'clock',
-                        'route_name' => 'weekend.index',
+                        'route_name' => 'whistleblower.create',
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
                         'title'      => 'Create',
+                    ],
+                    'Messenger'  => [
+                        'icon'       => 'clock',
+                        'route_name' => 'whistleblower.messenger',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Messenger',
                     ],
                 ],
             ],
