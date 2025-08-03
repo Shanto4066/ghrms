@@ -114,6 +114,7 @@ class KpiController extends Controller
 
     public function store(Request $request)
     {
+        dd($request->all());
 
         try {
             DB::beginTransaction();
@@ -156,7 +157,15 @@ class KpiController extends Controller
         $emp_info = DB::table('v_emp_info')->where('id', $emp_mid)->first();
 
         // all departments
-        $departments = departments::where('depart_status', 1)->get();
+        // $departments = departments::where('depart_status', 1)->get();
+        $departments = Kra::select('department_id')
+            ->where('status', 1)
+            ->distinct()
+            ->get()
+            ->map(function ($item) {
+                return departments::find($item->department_id);
+            });
+        // dd($departments);
         // $kraConfigs = KraConfigure::where('department_id', $emp_info->department_id)->get();
         if (Auth::user()->role_id == 1) {
             # code...
