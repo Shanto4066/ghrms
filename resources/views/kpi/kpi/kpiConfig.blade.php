@@ -224,9 +224,8 @@
                                             <div class=" col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <select class="form-control status select2" name="status"
+                                                        <select disabled class="form-control status select2" name="status"
                                                             form="myform" id="status">
-
                                                             <option value="1" selected>Active</option>
                                                             <option value="0">Deactive</option>
                                                         </select>
