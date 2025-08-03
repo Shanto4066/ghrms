@@ -247,9 +247,6 @@ class SalaryProcessDController extends Controller
                 $row->company_name = $companyName;
                 return $row;
             });
-
-        // dd($salarySummery);
-
         return DataTables::of($salarySummery)
         ->addIndexColumn()
         ->make(true);
@@ -298,7 +295,7 @@ class SalaryProcessDController extends Controller
             ->where('vei.id', $employeeId)
             ->select('vei.id', 'vei.full_name', 'vei.emp_code', 'vei.company', 'vei.emp_type', 'vei.depart_name', 'vei.desig_name', 'vei.emp_type as status', 'vei.confirmation_date as cod', 'vei.doj')
             ->first();
-
+        // dd($employee);
         // payment details
         $empPayD = DB::table('salary_process_d as vls')
             ->leftjoin('salary_process_m as spm', 'vls.salary_process_m_id', '=', 'spm.id')

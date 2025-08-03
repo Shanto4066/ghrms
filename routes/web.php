@@ -36,6 +36,7 @@ use App\Http\Controllers\company\SbuLevelsController;
 use App\Http\Controllers\holidays\HolidaysController;
 use App\Http\Controllers\Kpi\KpiEvaluationController;
 use App\Http\Controllers\Leave\LeavePeriodController;
+use App\Http\Controllers\PhoneExt\PhoneExtController;
 use App\Http\Controllers\Appraisal\AppraisalController;
 use App\Http\Controllers\company\BrandLevelsController;
 use App\Http\Controllers\Leave\LeaveApprovalController;
@@ -270,6 +271,7 @@ Route::group(['middleware' => ['auth','web']], function () {
 
     //PIM
     Route::get('/pimIndex', [pimController::class, 'index'])->name('pimIndex');
+    Route::get('/pimindexActive', [pimController::class, 'downloadExcel'])->name('pimindexActive');
     Route::get('/pimindexNew/{emp?}', [pimController::class, 'indexNew'])->name('pimindexNew');
     Route::get('/pim-profile-view/{emp}', [pimController::class, 'pimProfileView'])->name('pimProfileView');
     Route::get('/getCompany', [pimController::class, 'getCompany'])->name('pimgetCompany');
@@ -454,6 +456,12 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/email-assign-post', [EmailAssignController::class, 'store'])->name('emailAssign.store');
     Route::post('/email-assign-status-change', [EmailAssignController::class, 'statusChange'])->name('emailAssign.statusChange');
     Route::get('/destroy-assign-email', [EmailAssignController::class, 'delete'])->name('emailAssign.destroy-assign-email');
+    Route::get('/find-user-assign-or-nor', [EmailAssignController::class, 'findUserAssignOrNor'])->name('emailAssign.findUserAssignOrNor');
+
+    // phone & extension part
+    Route::get('/phone-extension-list', [PhoneExtController::class, 'index'])->name('phone.index');
+    Route::get('/get-phone-extension-data', [PhoneExtController::class, 'getDate'])->name('phone.get-phone-&-extension-data');
+    Route::post('/store-phone-extension', [PhoneExtController::class, 'store'])->name('phone.store');
 
     // kpi period part
     Route::get('/kpi-period-list', [KpiPeriodController::class, 'index'])->name('kpi.index');
@@ -477,6 +485,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/kpi-delete', [KpiController::class, 'delete'])->name('kpi.delete');
 
     Route::get('/kpi-config-list', [KpiController::class, 'kpiConfig'])->name('mkpi.kpiConfig');
+    Route::post('/kra-store/store', [KpiController::class, 'kraStore'])->name('mkpi.kpiConfig.kra.store');
 
 
     //own kpi
@@ -493,6 +502,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/kpi/assign/get-user-target', [KpiAssignController::class, 'getUserTarget'])->name('kpi.assign.getUserTarget');
     Route::get('/kpi/assign/getEmployeeKpis', [KpiAssignController::class, 'getEmployeeKpis'])->name('kpi.assign.getEmployeeKpis');
     Route::get('/kpi/assign/delete/{id}', [KpiAssignController::class, 'deleteKpiAssign'])->name('kpi.assign.delete');
+    Route::get('/kpi/all/assign/list/{id}', [KpiAssignController::class, 'allKpiAssign'])->name('kpi.all.assign.list');
 
     // kpi evaluation part
     Route::get('/kpi-evaluation-list', [KpiEvaluationController::class, 'index'])->name('kpiEvaluation.index');

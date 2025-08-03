@@ -598,7 +598,6 @@
 
                                         </div>
                                     </div>
-
                                     <input type="hidden" name="id" id="form_general_id"
                                         form="form_general"value="{{ $emp->id ?? '' }}">
                                     <div class="col-md-6 col-sm-6 col-lg-4">
@@ -1340,10 +1339,11 @@
                                     </div>
 
                                     <div class="col-md-4 mt-3">
-                                        <label for="has_cof"><b>Has any Chief of Finance(CoF)</b></label>
+                                        <label for="has_cof"><b>Has any Chief of Function(CoF)</b></label>
                                         &nbsp;&nbsp;
                                         <input class="form-check-input" type="checkbox" id="has_cof"
-                                            {{ isset($emp) && $emp->has_cof == 1 ? 'checked' : '' }} name="has_cof" value="1">
+                                            {{ isset($emp) && $emp->has_cof == 1 ? 'checked' : '' }} name="has_cof"
+                                            value="1">
                                     </div>
 
                                     <div
@@ -1795,7 +1795,7 @@
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
                                                     <input type="text" id="office_email" class="form-control"
-                                                        form="form_contact" placeholder="Enter Email"
+                                                        form="form_contact" disabled placeholder="Enter Email"
                                                         name="office_email"
                                                         value="{{ $emp_contact->office_email ?? '' }}"
                                                         autocomplete="off">
@@ -4120,12 +4120,12 @@
                                     <div class="form-label-group in-border">
                                         <select class="form-control" id="entry_type" name="entry_type" required>
                                             <option value="" selected>=Select=</option>
-                                            @if ($salary_master->count() > 0)
+                                            {{-- @if ($salary_master->count() > 0) --}}
                                                 <option value="Increment">Increment</option>
                                                 <option value="Special Review">Special Review</option>
-                                            @else
+                                            {{-- @else --}}
                                                 <option value="Initial">Initial</option>
-                                            @endif
+                                            {{-- @endif --}}
                                         </select>
                                         <label for="entry_type">Entry Type</label>
                                     </div>
@@ -4753,13 +4753,14 @@
 
         var emp_id = '<?php echo $emp->id ?? ''; ?>';
 
+
         if (emp_id && window.empData) {
             var company_type = empData.company_type || '';
             var company_id = empData.company_id || '';
 
             setTimeout(function() {
                 $("#company_id").val(company_id).trigger('change');
-            }, 1000);
+            }, 3000);
         }
 
         // name concatenation function
@@ -4781,6 +4782,7 @@
             }
 
             if (flag == 1) {
+
 
                 $.ajax({
                     beforeSend: function() {
@@ -4821,12 +4823,15 @@
                                     cod.replace('-', '') + "</option>";
 
                                 $("#company_id").append(option).trigger('change');
+
                             }
+
                         }
 
                     }
                 });
             } else {
+
 
                 $.ajax({
                     beforeSend: function() {
@@ -4847,6 +4852,7 @@
                         'pType': type
                     },
                     success: function(res) {
+                        console.log(res);
 
                         // $("#machine_id").val(res[0][0]['maid']);
                         var len = 0;
@@ -4867,7 +4873,13 @@
                                     cod.replace('-', '') + "</option>";
 
                                 $("#company_id").append(option).trigger('change');
+
                             }
+                        }
+
+                        var empComId = '<?php echo $emp->company_id ?? ''; ?>';
+                        if (empComId) {
+                            $("#company_id").val(empComId).trigger('change');
                         }
 
                     }
@@ -4979,7 +4991,7 @@
         function contactFormCheck() {
 
             var btn = document.getElementById('cnt_form');
-            const x = ['office_mobile', 'office_email', 'contact_person_name'];
+            const x = ['office_mobile', 'contact_person_name'];
 
             if (EmptyValueFocus(x)) {
                 // btn.disabled = true;

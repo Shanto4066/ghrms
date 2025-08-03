@@ -269,7 +269,9 @@
                                         <select class="form-select select2-multiple" id="employees" name="employees[]"
                                             multiple disabled>
                                             @foreach ($emps as $emp)
-                                                <option value="{{ $emp->id }}">{{ $emp->full_name }}</option>
+                                                <option value="{{ $emp->id }}">{{ $emp->full_name }} -
+                                                    [{{ $emp->emp_code }} | {{ $emp->desig_name }} |
+                                                    {{ $emp->depart_name }}] </option>
                                             @endforeach
                                         </select>
                                         <div class="invalid-feedback">Please select at least one employee.</div>
@@ -415,6 +417,37 @@
             </div>
         </div>
     </div>
+
+    {{-- kpis delete modal --}}
+    <div class="modal fade" id="allAssignkpi" tabindex="-1" aria-labelledby="allAssignkpiLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="allAssignkpiLabel">
+                        <i class="fas fa-list-check me-2"></i>All Assign KPI
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped" id="allAssignKpiList">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">#</th>
+                                    <th>KPI Name</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allAssignKpiBody">
+                                <!-- Dynamic content will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('script')
@@ -550,7 +583,7 @@
                                     const updatedValues = currentValues.filter(id =>
                                         id !== userId);
                                     $('#employees').val(updatedValues).trigger(
-                                    'change');
+                                        'change');
                                     message('KPI already assigned to this employee',
                                         '#ff0000', 'white', 'info', 'Info');
                                 } else {
@@ -564,7 +597,7 @@
                                 if (Object.keys(userTargets).length === selectedUsers
                                     .length) {
                                     const targetValue = parseFloat($('#weight')
-                                    .val()) || 0;
+                                        .val()) || 0;
                                     const hasExceeded = Object.values(userTargets).some(
                                         currentTarget =>
                                         Math.round(currentTarget + targetValue) >
@@ -723,6 +756,27 @@
             // Disable save button during submission
             $('#saveKpiAssign').prop('disabled', true);
 
+            var frequency = $('#frequency').val();
+            var measureBy = $('#measure_by').val();
+            var weight = $('#weight').val();
+            var target = $('#target').val();
+            if (frequency == '') {
+                message('Please select frequency.', '#A4193D', '#FFDFB9', 'info', 'Warning');
+                return false;
+            }
+            if (weight == '') {
+                message('Please enter weight.', '#A4193D', '#FFDFB9', 'info', 'Warning');
+                return false;
+            }
+            if (measureBy == '') {
+                message('Please select measure type.', '#A4193D', '#FFDFB9', 'info', 'Warning');
+                return false;
+            }
+
+            if (target == '') {
+                message('Please enter target.', '#A4193D', '#FFDFB9', 'info', 'Warning');
+                return false;
+            }
             // Get the form data
             var formData = $('#kpiAssignForm').serialize();
 
@@ -842,6 +896,19 @@
                             '</div>';
                     },
                     width: '20%'
+                },
+                {
+                    title: 'Report Line',
+                    render: function(data, type, row) {
+                        html = '';
+                        html += '<span class="fw-bold">LM: </span>' + row.lm_name || '-';
+                        html += '<br><span class="fw-bold">HoBu: </span>' + row.hobu_name || '-';
+                        if (row.cof_name) {
+                            html += '<br><span class="fw-bold">CoF: </span>' + row.cof_name || '-';
+
+                        }
+                        return html;
+                    }
                 },
                 {
                     title: '<i class="fas fa-weight-hanging me-2 text-primary"></i>Total Weight/Total KPI',
@@ -965,23 +1032,75 @@
                     title: '<i class="fas fa-tools me-2 text-primary"></i>Actions',
                     render: function(data, type, row) {
                         var target = parseInt(row.total_kpi_percent) || 0;
-
                         return '<div class="d-flex gap-2">' +
-                            '<button type="button" class="btn btn-sm btn-danger" onclick="deleteKpiAssign(' +
-                            row.id + ',' + target + ')">' +
-                            '<i class="fas fa-trash me-1"></i>Delete</button>' +
+                            '<button type="button" class="btn btn-sm btn-info" onclick="deleteKpis(' +
+                            row.emp_id + ')">' +
+                            '<i class="fas fa-eye me-1"></i>View</button>' +
                             '</div>';
+                        // return '<div class="d-flex gap-2">' +
+                        //     '<button type="button" class="btn btn-sm btn-danger" onclick="deleteKpiAssign(' +
+                        //     row.id + ',' + target + ')">' +
+                        //     '<i class="fas fa-trash me-1"></i>Delete</button>' +
+                        //     '</div>';
                     },
                     width: '13%'
                 }
             ]
         });
 
+        function deleteKpis(emp_id) {
+            // console.log(id);
+            // open modal allAssignkpi
+            $('#allAssignkpi').modal('show');
+            $.ajax({
+                url: "{{ route('kpi.all.assign.list', ['id' => ':id']) }}".replace(':id', emp_id),
+                type: "GET",
+                beforeSend: function() {
+                    $("#llogo").addClass("spinner");
+                },
+                error: function(res) {
+                    $("#llogo").removeClass("spinner");
+
+                    const ErrowArray = res.responseJSON['message'];
+                    const EE = res.responseJSON['exception'];
+                    const msgs = ErrowArray.split(':');
+                    if (EE == 'ErrorException') {
+                        message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                    } else {
+                        message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                    }
+                },
+                complete: function() {
+                    $("#llogo").removeClass("spinner");
+                },
+                success: function(response) {
+                    // console.log(response);
+                    $('#allAssignKpiBody').empty();
+                    $.each(response, function(index, item) {
+                        // console.log(item);
+
+                        $('#allAssignKpiBody').append(
+                            `<tr>
+                                <td class="text-center">${index + 1}</td>
+                                <td>${item.kpi.name}</td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm btn-danger" onclick="deleteKpiAssign(${item.id}, ${item.target})">
+                                        <i class="fas fa-trash me-1"></i>Delete
+                                    </button>
+                                </td>
+                            </tr>`
+                        );
+                    });
+
+                }
+            });
+        }
+
         function deleteKpiAssign(id, target) {
-            if (target > 0) {
-                message('KPI already Evaluated, Can\'t Delete.', '#A4193D', '#FFDFB9', 'info', 'Warning');
-                return;
-            }
+            // if (target > 0) {
+            //     message('KPI already Evaluated, Can\'t Delete.', '#A4193D', '#FFDFB9', 'info', 'Warning');
+            //     return;
+            // }
             $.ajax({
                 url: "{{ route('kpi.assign.delete', ['id' => ':id']) }}".replace(':id', id),
                 type: "GET",
@@ -1007,6 +1126,7 @@
                     if (response.success) {
                         message(response.message, '#29912b', 'white', 'success', 'Success');
                         aTable.ajax.reload();
+                        $('#allAssignkpi').modal('hide');
                     } else {
                         message(response.message, '#A4193D', '#FFDFB9', 'info', 'Warning');
                     }
@@ -1046,7 +1166,7 @@
 
             // Show loading state
             $('#kpiListContent').html(
-            '<div class="text-center"><i class="fas fa-spinner fa-spin fa-2x"></i></div>');
+                '<div class="text-center"><i class="fas fa-spinner fa-spin fa-2x"></i></div>');
 
             // Show modal
             $('#kpiListModal').modal('show');
@@ -1064,8 +1184,10 @@
                     if (response.kpis && response.kpis.length > 0) {
                         html = '<div class="list-group">';
                         response.kpis.forEach(kpi => {
+
+
                             html += `
-                                <div class="list-group-item">
+                                <div class="card shadow-sm my-2 list-group-item">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <div>
                                             <h6 class="mb-1 fw-bold">${kpi.kpi_name} <span class="text-muted" style="font-size: 10px;">| ${kpi.frequency}</span></h6>
@@ -1073,14 +1195,19 @@
                                                 <i class="fas fa-sitemap me-1"></i>${kpi.department}
                                             </small>
                                         </div>
+
                                         <div class="text-end">
-                                            <span class="badge bg-primary">${kpi.weight}</span>
                                             <div class="mt-1">
                                                 <small class="text-muted">
                                                     <i class="fas fa-calendar me-1"></i>${kpi.period}
                                                 </small>
                                             </div>
                                         </div>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center my-1">
+                                        <span style='font-size:13px;' class="badge bg-success">Weight Achieved: ${kpi.achive_weight} of ${kpi.weight}</span>
+
+                                            <span style='font-size:13px;' class="badge bg-info">Target ${kpi.target} Achieved ${kpi.kpi_percent}%</span>
                                     </div>
                                 </div>
                             `;

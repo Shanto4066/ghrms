@@ -16,4 +16,5 @@ class v_emp_info extends Model
     {
         return $this->office_email;
     }
+
 }

@@ -26,7 +26,8 @@ return new class extends Migration
             $table->boolean('web');
             $table->text('subscribe_all');
 
-            $table->string('status')->default('Active');
+            $table->string('status')->default('Assigned');
+            $table->string('use_as_office_email')->default('1');
             $table->string('created_by');
             $table->string('updated_by')->nullable();
             $table->timestamps();

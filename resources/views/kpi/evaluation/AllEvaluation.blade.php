@@ -425,7 +425,7 @@
             $('#kpi_target').html(row.target);
             $('#kpi_measere_by').html(row.measure_by);
 
-            $('#emp_image').attr('src', row.emp.image_path);
+            $('#emp_image').attr('src', '/public/'+row.emp.image_path);
             $('#emp_name').html(row.emp.full_name);
             $('#emp_code').html(row.emp.emp_code);
             $('#emp_designation').html(row.emp.desig_name);

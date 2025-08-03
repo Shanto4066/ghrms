@@ -451,6 +451,22 @@ class SideMenu
                 ],
             ],
 
+            'Phone&Ext'        => [
+                'icon'     => 'phone',
+                'title'    => 'Phone & Ext',
+                'sub_menu' => [
+
+                    'phone' => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'phone.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Phone & Ext Inventory',
+                    ]
+                ],
+            ],
+
             'KPI'           => [
                 'icon'     => 'server',
                 'title'    => 'KPI Management',
