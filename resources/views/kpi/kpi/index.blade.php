@@ -124,10 +124,10 @@
                             <label for="name" class="form-label">
                                 <i class="fas fa-tag me-2"></i>KPI Name
                             </label>
-                            <textarea class="form-control" id="editor" name="name" required placeholder="Enter KPI name" cols="3"
-                                rows="3"></textarea>
-                            {{-- <input type="text" class="form-control" id="name" name="name" required
-                                placeholder="Enter KPI name"> --}}
+                            {{-- <textarea class="form-control" id="editor" name="name" required placeholder="Enter KPI name" cols="3"
+                                rows="3"></textarea> --}}
+                            <input type="text" class="form-control" id="name" name="name" required
+                                placeholder="Enter KPI name">
                             <input type="hidden" class="form-control" value="0" id="rowId" name="rowId">
                         </div>
 
@@ -194,8 +194,8 @@
 
 @section('script')
     <script type="text/javascript">
-        CKEDITOR.replace('editor');
-        CKEDITOR.instances.editor.setData('{!! html_entity_decode(old('jd')) !!}');
+        // CKEDITOR.replace('editor');
+        // CKEDITOR.instances.editor.setData('{!! html_entity_decode(old('jd')) !!}');
 
         // Initialize Select2
         $(document).ready(function() {
