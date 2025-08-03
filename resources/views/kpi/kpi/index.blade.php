@@ -40,14 +40,16 @@
     </div>
 
     <div class="box p-5">
-        <table class="table table-hover table-striped" id="EntryTable" width="100%">
-            <thead>
-                <tr class="intro-y">
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-hover table-striped" id="EntryTable" width="100%">
+                <thead>
+                    <tr class="intro-y">
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <!-- KPI Modal -->
@@ -193,10 +195,8 @@
 @endsection
 
 @section('script')
-<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.6/purify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.6/purify.min.js"></script>
     <script type="text/javascript">
-
-
         // Initialize Select2
         $(document).ready(function() {
             // Initialize Select2 on the KRA dropdown
