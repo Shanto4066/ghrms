@@ -195,8 +195,7 @@
 @section('script')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.6/purify.min.js"></script>
     <script type="text/javascript">
-        CKEDITOR.replace('name');
-        // CKEDITOR.instances.editor.setData('{!! html_entity_decode(old('jd')) !!}');
+
 
         // Initialize Select2
         $(document).ready(function() {
@@ -233,8 +232,8 @@
             var formData = $('#kpi-form').serialize();
 
             //get rich text from CKEditor
-            var editorData = CKEDITOR.instances.name.getData();
-            formData += "&name=" + encodeURIComponent(editorData);
+            // var editorData = CKEDITOR.instances.name.getData();
+            // formData += "&name=" + encodeURIComponent(editorData);
 
             $.ajax({
                 beforeSend: function() {
@@ -331,7 +330,7 @@
                 {
                     title: '<i class="fas fa-chart-line me-2"></i>KPI & Kra',
                     render: function(data, type, row) {
-                        var kpi = $('<div>').html(row.name).text();
+                        var kpi = row.name || '';
 
                         var kra = row.kra.kra_name || '';
                         return '<i class="fas fa-check-circle text-success me-2"></i>' + kpi +
@@ -391,7 +390,9 @@
             // Fill the form with the row data
 
             $('#rowId').val(row.id);
-            CKEDITOR.instances.name.setData(row.name);
+
+            $('#name').val(row.name);
+            // CKEDITOR.instances.name.setData(row.name);
             $('#kra_id').val(row.kra_id).trigger('change');
             $('#department_ids').val(row.department_id).trigger('change');
 
