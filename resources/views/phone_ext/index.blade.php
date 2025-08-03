@@ -291,6 +291,12 @@
 
         });
 
+
+        function new_button() {
+            $('#newPhoneExtModal').modal('show');
+            // $('#newPhoneExtForm')[0].reset();
+        }
+
         $('#subsc_date').daterangepicker({
             autoApply: true,
             singleDatePicker: true,
@@ -447,7 +453,7 @@
                 data: formData,
                 success: function(response) {
                     if (response.status == 'success') {
-                        toastr.success(response.message);
+                        message(response.message, '#29912b', 'white', 'success','Success');
                         $('#newPhoneExtModal').modal('hide');
                         form[0].reset();
                         // Reload DataTable
@@ -457,111 +463,112 @@
                     }
                 },
                 error: function(xhr) {
-                    toastr.error('An error occurred while saving the data.');
+                    message('An error occurred while saving the phone extension.', '#FF0000', 'white', 'error','Error');
                 }
             });
         }
 
-        //DataTable
-        // aTable = $('#EntryTable').DataTable({
-        //     processing: false,
-        //         serverSide: false,
-        //         ordering: false,
-        //         responsive: true,
-        //         paging: true,
-        //         bDestroy: true,
-        //         pageLength: 10,
-        //     initComplete: function(settings, json) {
-        //         $.switcher();
+        DataTable
+        aTable = $('#EntryTable').DataTable({
+            processing: false,
+                serverSide: false,
+                ordering: false,
+                responsive: true,
+                paging: true,
+                bDestroy: true,
+                pageLength: 10,
+            initComplete: function(settings, json) {
+                $.switcher();
 
-        //         const element1 = document.querySelectorAll('#isactive');
-        //         if (element1.length !== 0) {
-        //             for (var i = 0; i < element1.length; i++) {
-        //                 element1[i].addEventListener('change', function() {
+                const element1 = document.querySelectorAll('#isactive');
+                if (element1.length !== 0) {
+                    for (var i = 0; i < element1.length; i++) {
+                        element1[i].addEventListener('change', function() {
 
-        //                 });
-        //             }
-        //         }
+                        });
+                    }
+                }
 
-        //     },
-        //     ajax: "{{ route('phone.get-phone-&-extension-data') }}",
-        //     columnDefs: [{
-        //         "defaultContent": "-",
-        //         "targets": "_all",
-        //     }],
-        //     columns: [{
-        //             title: 'SL#',
-        //             data: 'DT_RowIndex',
-        //             name: 'DT_RowIndex'
-        //         },
-        //         {
-        //             title: 'KRA Name',
-        //             render: function(data, type, row) {
-        //                 return row.kra_name;
-        //             }
-        //         },
-        //         {
-        //             title: 'Department Name',
-        //             render: function(data, type, row) {
-        //                 return row.depart_name;
-        //             }
-        //         },
-        //         {
-        //             title: "status",
-        //             render: function(data, type, row) {
-        //                 if (row.status == 1) {
-        //                     var idd = "'" + row.id + "'";
-        //                     var html = '<input type="checkbox" id="isactive"  onchange="aChange(' + idd +
-        //                         ',' + row.status + ')" checked/>';
-        //                     return html;
-        //                 } else {
-        //                     var idd = "'" + row.id + "'";
-        //                     var html = '<input type="checkbox" id="isactive"  onchange="aChange(' + idd +
-        //                         ',' + row.status + ')"/>';
-        //                     return html;
-        //                 }
-        //                 return data;
-        //             }
-        //         },
-        //         {
-        //             title: 'Created By',
-        //             render: function(data, type, row) {
-        //                 return row.createdBy;
-        //             }
-        //         },
-        //         {
-        //             title: 'Created At',
-        //             render: function(data, type, row) {
-        //                 return moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
-        //             }
-        //         },
-        //         {
-        //             title: 'Actions',
-        //             render: function(data, type, row) {
-        //                 var idd = "'" + row.id + "'";
-        //                 var kra_name = "'" + row.kra_name + "'";
-        //                 var department_id = "'" + row.department_id + "'";
+            },
+            ajax: "{{ route('phone.get-phone-&-extension-data') }}",
+            columnDefs: [{
+                "defaultContent": "-",
+                "targets": "_all",
+            }],
+            columns: [{
+                    title: 'SL#',
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex'
+                },
+                {
+                    title: 'Type',
+                    render: function(data, type, row) {
+                        return row.type;
+                    }
+                },
+                {
+                    title: 'Number',
+                    render: function(data, type, row) {
+                        return row.number;
+                    }
+                },
+                {
+                    title: "Number Type",
+                    render: function(data, type, row) {
+                        var number_type = row.number_type == 1 ? 'Individual' : 'Company';
+                        var subscription_company = row.subscription_company;
+                        console.log(row);
 
-        //                 var html = '';
-        //                 html += '<div class="row justify-content-center align-items-center">';
-        //                 html +=
-        //                     '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit(' +
-        //                     idd + ',' + kra_name + ',' + department_id + ',' + row.status + ');">';
-        //                 html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
+                        if (row.number_type == 1) {
+                            return number_type + '(' + row.individual_person_name + ')';
+                        } else {
+                            return number_type + ' (' + subscription_company + ')';
+                        }
+                        // return number_type;
 
-        //                 html +=
-        //                     '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
-        //                     idd + ');">';
-        //                 html += '<i class="ri-arrow-up-line"></i> | DEL</button>';
-        //                 html += '</div>';
-        //                 return html;
-        //             }
-        //         },
-        //     ]
-        // });
-        function new_button() {
-            $('#newPhoneExtModal').modal('show');
-            // $('#newPhoneExtForm')[0].reset();
-        }
+                    }
+                },
+                {
+                    title: 'Created By',
+                    render: function(data, type, row) {
+
+                        var created_by = row.created_by.name || 'Empty';
+
+                        var time = moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+
+                        var html = '';
+                        html += '<div class="d-flex flex-column">';
+                        html += '<span class="text-black">' + created_by + '</span>';
+                        html += '<span class="w3-text-blue">' + time + '</span>';
+                        html += '</div>';
+                        return html;
+
+                    }
+                },
+                {
+                    title: 'Actions',
+                    render: function(data, type, row) {
+                        var idd = "'" + row.id + "'";
+                        // var kra_name = "'" + row.kra_name + "'";
+                        // var department_id = "'" + row.department_id + "'";
+
+                        var html = '';
+                        html += '<div class="row justify-content-center align-items-center">';
+                        // html +=
+                        //     '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit(' +
+                        //     idd + ',' + kra_name + ',' + department_id + ',' + row.status + ');">';
+                        // html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
+
+                        html +=
+                            '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
+                            idd + ');">';
+                        html += '<i class="ri-arrow-up-line"></i> | DEL</button>';
+                        html += '</div>';
+                        return html;
+                    }
+                },
+            ]
+        });
+
     </script>
 @endsection

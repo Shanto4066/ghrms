@@ -1,10 +1,12 @@
 <?php
 namespace App\Http\Controllers\PhoneExt;
 
-use App\Http\Controllers\Controller;
+use App\Models\Kpi\Kpi;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Models\PhoneExt\PhoneExt;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 
 class PhoneExtController extends Controller
@@ -38,21 +40,28 @@ class PhoneExtController extends Controller
      */
     public function getDate(Request $request)
     {
-        // dd($request->all());
-        if ((Auth::user()->role_id == 1) || (Auth::user()->role_id == 11)) {
-            $data = DB::table('kras as k')
-                ->join('departments as d', 'k.department_id', '=', 'd.id')
-                ->join('users as u', 'k.created_by', '=', 'u.id')
-                ->select('k.*', 'd.depart_name', 'u.name as createdBy')->orderby('k.id', 'desc');
-        } else {
-            $data = DB::table('kras as k')
-                ->join('departments as d', 'k.department_id', '=', 'd.id')
-                ->join('users as u', 'k.created_by', '=', 'u.id')
-                ->select('k.*', 'd.depart_name', 'u.name as createdBy')
-            // ->where('k.department_id', Auth::user()->emp_detail->department_id)
-                ->orderby('k.id', 'desc');
-        }
 
+        // $data = PhoneExt::with('createdBy')->get();
+        $data = PhoneExt::with('createdBy')->select('phone_ext.*')
+            ->leftJoin('company_bu_levels as bu', function ($join) {
+                $join->on('phone_ext.subscription_company', '=', 'bu.id')
+                    ->where('phone_ext.company_type', '=', 'BU');
+            })
+            ->leftJoin('company_sbu_levels as sbu', function ($join) {
+                $join->on('phone_ext.subscription_company', '=', 'sbu.id')
+                    ->where('phone_ext.company_type', '=', 'SBU');
+            })
+            ->leftJoin('company_brand_levels as bo', function ($join) {
+                $join->on('phone_ext.subscription_company', '=', 'bo.id')
+                    ->where('phone_ext.company_type', '=', 'BO');
+            })
+            ->addSelect(DB::raw('CASE WHEN phone_ext.company_type = "BU" THEN bu.bu_name
+                WHEN phone_ext.company_type = "SBU" THEN sbu.sbu_name
+                WHEN phone_ext.company_type = "BO" THEN bo.brand_name
+                ELSE phone_ext.subscription_company
+                END AS company_name'))
+            ->get();
+            dd($data);
         return DataTables::of($data)->addIndexColumn()->make(true);
     }
 
@@ -64,7 +73,37 @@ class PhoneExtController extends Controller
      */
     public function store(Request $request)
     {
-        dd($request->all());
+        // dd($request->all());
+        // Validate the request data
+        $request->validate([
+            'number' => 'nullable|string|max:10',
+        ]);
+
+        // Create a new phone extension record
+        $phoneExt = new PhoneExt();
+
+        $phoneExt->type = $request->type;
+        $phoneExt->number = $request->number;
+        $phoneExt->number_type  = $request->number_type;
+        $phoneExt->company_type = $request->company_type;
+        $phoneExt->subscription_company = $request->subscription_company;
+        $phoneExt->individual_person_name   = $request->individual_person_name;
+        $phoneExt->allocation_company_type  = $request->allocation_company_type;
+        $phoneExt->allocation_company   = $request->allocation_company;
+        $phoneExt->allocated_company    = $request->allocated_company;
+        $phoneExt->under_pabx   = $request->under_pabx ? true : false;
+        $phoneExt->under_pabx_details   = $request->under_pabx_details;
+        $phoneExt->subscription_date    = $request->subscription_date;
+        $phoneExt->location = $request->location;
+        $phoneExt->note = $request->note;
+        $phoneExt->created_by = Auth::id();
+
+        $phoneExt->save();
+
+        return  response()->json([
+            'status' => 'success',
+            'message' => 'Phone extension created successfully.'
+        ]);
     }
 
     /**
