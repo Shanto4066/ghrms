@@ -40,7 +40,7 @@ class PhoneExtController extends Controller
      */
     public function getDate(Request $request)
     {
-        $data = PhoneExt::with(['createdBy','bu','sbu','bo'])->get();
+        $data = PhoneExt::with(['createdBy','bu','sbu','bo','al_bu','al_sbu','al_bo'])->get();
         // dd($data);
         return DataTables::of($data)->addIndexColumn()->make(true);
     }
@@ -59,6 +59,7 @@ class PhoneExtController extends Controller
             'number' => 'nullable|string|max:10',
         ]);
 
+
         // Create a new phone extension record
         $phoneExt = new PhoneExt();
 
@@ -67,13 +68,13 @@ class PhoneExtController extends Controller
         $phoneExt->number_type  = $request->number_type;
         $phoneExt->company_type = $request->company_type;
         $phoneExt->subscription_company = $request->subscription_company;
-        $phoneExt->individual_person_name   = $request->individual_person_name;
-        $phoneExt->allocation_company_type  = $request->allocation_company_type;
-        $phoneExt->allocation_company   = $request->allocation_company;
-        $phoneExt->allocated_company    = $request->allocated_company;
-        $phoneExt->under_pabx   = $request->under_pabx ? true : false;
+        $phoneExt->individual_person_name   = $request->subscribe_by;
+        $phoneExt->allocation_company_type  = $request->allocate_company_type;
+        $phoneExt->allocation_company   = $request->allocated_company;
+        // $phoneExt->allocated_company    = $request->allocated_company;
+        $phoneExt->under_pabx   = $request->under_pabx ? false : true;
         $phoneExt->under_pabx_details   = $request->under_pabx_details;
-        $phoneExt->subscription_date    = $request->subscription_date;
+        $phoneExt->subscription_date    = date('Y-m-d', strtotime($request->subsc_date));
         $phoneExt->location = $request->location;
         $phoneExt->note = $request->note;
         $phoneExt->created_by = Auth::id();
@@ -126,8 +127,20 @@ class PhoneExtController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Request $request)
     {
-        //
+        $phoneExt = PhoneExt::find($request->del_id);
+        if ($phoneExt) {
+            $phoneExt->delete();
+            return response()->json([
+                'types' => 's',
+                'message' => 'Phone extension deleted successfully.'
+            ]);
+        } else {
+            return response()->json([
+                'types' => 'e',
+                'message' => 'Phone extension not found.'
+            ], 404);
+        }
     }
 }

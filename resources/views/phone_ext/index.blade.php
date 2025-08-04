@@ -257,7 +257,8 @@
                                 </div>
 
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                    <button type="button" class="btn btn-secondary" onclick="closeModal()"
+                                        data-bs-dismiss="modal">
                                         Close</button>
                                     <button type="button" onclick="savePhoneExt()" form="myform"
                                         class="btn btn-primary">Save</button>
@@ -273,11 +274,8 @@
 @endsection
 
 @section('script')
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-Knob/1.2.13/jquery.knob.min.js"
-        integrity="sha512-NhRZzPdzMOMf005Xmd4JonwPftz4Pe99mRVcFeRDcdCtfjv46zPIi/7ZKScbpHD/V0HB1Eb+ZWigMqw94VUVaw=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
     <script>
+        // document ready
         $(document).ready(function() {
             $('.select2').select2();
 
@@ -290,12 +288,218 @@
                 dropdownParent: $("#newPhoneExtModal")
             });
 
+            var aTable = $('#EntryTable').DataTable({
+                processing: false,
+                serverSide: false,
+                ordering: false,
+                responsive: true,
+                paging: true,
+                bDestroy: true,
+                pageLength: 10,
+
+                ajax: "{{ route('phone.get-phone-&-extension-data') }}",
+                columnDefs: [{
+                    "defaultContent": "-",
+                    "targets": "_all",
+                }],
+                columns: [{
+                        title: 'SL#',
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex'
+                    },
+                    {
+                        title: 'Number',
+                        render: function(data, type, row) {
+                            return row.number;
+                        }
+                    },
+                    {
+                        title: 'Type',
+                        render: function(data, type, row) {
+                            return row.type;
+                        }
+                    },
+
+                    {
+                        title: "Number Type",
+                        render: function(data, type, row) {
+                            var number_type = row.number_type == 1 ? 'Individual' : 'Company';
+                            var subscription_company = row.subscription_company;
+
+                            if (row.number_type == 1) {
+                                html = '';
+                                html += '<span class="text-capitalize">' + row.individual_person_name +
+                                    '</span>';
+                                html += '<br>';
+                                html += '<span class="w3-text-blue">' + number_type + '</span>';
+                                return html;
+                                // return number_type + ' (' + row.individual_person_name + ')';
+
+                            } else {
+                                html = '';
+                                if (row.company_type == 'BO') {
+                                    html += '<span class="text-capitalize">' + row.bo
+                                        .brand_name +
+                                        '</span>';
+                                    html += '<br>';
+                                    html += '<span class="w3-text-blue">' + number_type +
+                                        '</span>';
+                                    return html;
+
+                                } else if (row.company_type == 'SBU') {
+
+
+                                    html += '<span class="text-capitalize">' + row.sbu
+                                        .sbu_name +
+                                        '</span>';
+                                    html += '<br>';
+                                    html += '<span class="w3-text-blue">' + number_type +
+                                        '</span>';
+                                    return html;
+                                } else if (row.company_type == 'BU') {
+
+
+                                    html += '<span class="text-capitalize">' + row.bu
+                                        .bu_name +
+                                        '</span>';
+                                    html += '<br>';
+                                    html += '<span class="w3-text-blue">' + number_type +
+                                        '</span>';
+                                    return html;
+                                }
+                            }
+
+
+                        }
+                    },
+                    {
+                        title: 'Allocated Company & Date',
+                        render: function(data, type, row) {
+
+                            var allocation_company_type = row.allocation_company_type;
+                            var subscription_date = row.subscription_date ? moment(row.subscription_date).format("DD-MMM-YYYY") : 'Empty';
+                            if(allocation_company_type == 'BO'){
+                                html = '';
+                                html += '<span class="text-capitalize">' + row.al_bo
+                                    .brand_name +
+                                    '</span>';
+                                html += '<br>';
+                                html += '<span class="w3-text-blue">' + subscription_date +
+                                    '</span>';
+                                return html;
+
+                            } else if(allocation_company_type == 'SBU'){
+                                html = '';
+                                html += '<span class="text-capitalize">' + row.al_sbu
+                                    .sbu_name +
+                                    '</span>';
+                                html += '<br>';
+                                html += '<span class="w3-text-blue">' + subscription_date +
+                                    '</span>';
+                                return html;
+                            } else if(allocation_company_type == 'BU'){
+                                html = '';
+                                html += '<span class="text-capitalize">' + row.al_bu
+                                    .bu_name +
+                                    '</span>';
+                                html += '<br>';
+                                html += '<span class="w3-text-blue">' + subscription_date +
+                                    '</span>';
+                                return html;
+                            }
+
+                            // var created_by = row.created_by.name || 'Empty';
+
+                            // var time = moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+
+                            // var html = '';
+                            // html += '<div class="d-flex flex-column">';
+                            // html += '<span class="text-black">' + created_by + '</span>';
+                            // html += '<span class="w3-text-blue">' + time + '</span>';
+                            // html += '</div>';
+                            // return html;
+
+                        }
+                    },
+                    // {
+                    //     title: 'Created By',
+                    //     render: function(data, type, row) {
+
+                    //         var created_by = row.created_by.name || 'Empty';
+
+                    //         var time = moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
+
+                    //         var html = '';
+                    //         html += '<div class="d-flex flex-column">';
+                    //         html += '<span class="text-black">' + created_by + '</span>';
+                    //         html += '<span class="w3-text-blue">' + time + '</span>';
+                    //         html += '</div>';
+                    //         return html;
+
+                    //     }
+                    // },
+                    {
+                        title: 'Actions',
+                        render: function(data, type, row) {
+                            var idd = "'" + row.id + "'";
+                            // var kra_name = "'" + row.kra_name + "'";
+                            // var department_id = "'" + row.department_id + "'";
+
+                            var html = '';
+                            html += '<div class="row justify-content-center align-items-center">';
+                            // html +=
+                            //     '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit(' +
+                            //     idd + ',' + kra_name + ',' + department_id + ',' + row.status + ');">';
+                            // html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
+
+                            html +=
+                                '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
+                                idd + ');">';
+                            html += '<i class="ri-arrow-up-line"></i> | DEL</button>';
+                            html += '</div>';
+                            return html;
+                        }
+                    },
+                ]
+            });
         });
 
 
         function new_button() {
             $('#newPhoneExtModal').modal('show');
-            // $('#newPhoneExtForm')[0].reset();
+        }
+
+        function closeModal() {
+            $('#newPhoneExtModal').modal('hide');
+            $('.subscription-section-individual').addClass('d-none');
+            $('.subscription-section-company').removeClass('d-none');
+            $('.pabx-details').removeAttr('disabled');
+
+            $('.pabx-details').val('');
+            $('#subscription_company').empty();
+            $('#allocated_company').empty();
+            $('#subscription_company').select2({
+                placeholder: "=No Type Selected=",
+                dropdownParent: $("#newPhoneExtModal")
+            });
+            $('#allocated_company').select2({
+                placeholder: "=No Type Selected=",
+                dropdownParent: $("#newPhoneExtModal")
+            });
+            $('#company_type').val('').trigger('change');
+            $('#allocate_company_type').val('').trigger('change');
+            $('#type').val('').trigger('change');
+            $('#location').val('').trigger('change');
+            $('#subsc_date').val('');
+            $('#subscribe_by').val('');
+            $('#under_pabx_details').val('');
+            $('#number').val('');
+            $('#note').val('');
+            $('input[type=radio][name=pabx_sts][value=No]').prop('checked', true);
+            $('input[type=radio][name=number_type][value=2]').prop('checked', true);
+            $('input[type=radio][name=number_type][value=1]').prop('checked', false);
+            $('input[type=radio][name=pabx_sts][value=Yes]').prop('checked', false);
+
         }
 
         $('#subsc_date').daterangepicker({
@@ -426,21 +630,27 @@
             var form = $('#myform');
             var formData = form.serialize();
             // Validate form
-            const requiredFields = ['type', 'number','subsc_date'];
+            const requiredFields = ['type', 'number', 'subsc_date'];
             const errors = [];
 
             requiredFields.forEach(field => {
-                console.log(field);
+
 
                 const value = $(`#${field}`).val();
                 if (!value) {
-                    errors.push({ field, messages: 'Please fill '+field+' fields.' });
+                    errors.push({
+                        field,
+                        messages: 'Please fill ' + field + ' fields.'
+                    });
                 }
             });
 
             if (errors.length) {
-                const { field, messages } = errors[0];
-                message(messages, '#FF0000', 'white', 'error','Error');
+                const {
+                    field,
+                    messages
+                } = errors[0];
+                message(messages, '#FF0000', 'white', 'error', 'Error');
                 $(`#${field}`).focus();
                 return;
             }
@@ -454,131 +664,42 @@
                 data: formData,
                 success: function(response) {
                     if (response.status == 'success') {
-                        message(response.message, '#29912b', 'white', 'success','Success');
+                        message(response.message, '#29912b', 'white', 'success', 'Success');
                         $('#newPhoneExtModal').modal('hide');
-                        form[0].reset();
+                        closeModal();
                         // Reload DataTable
-                        // aTable.ajax.reload();
+                        $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
+                            // $.switcher();
+                        });
                     } else {
                         toastr.error(response.message);
                     }
                 },
                 error: function(xhr) {
-                    message('An error occurred while saving the phone extension.', '#FF0000', 'white', 'error','Error');
+                    message('An error occurred while saving the phone extension.', '#FF0000', 'white', 'error',
+                        'Error');
                 }
             });
         }
 
-        DataTable
-        aTable = $('#EntryTable').DataTable({
-            processing: false,
-                serverSide: false,
-                ordering: false,
-                responsive: true,
-                paging: true,
-                bDestroy: true,
-                pageLength: 10,
-            initComplete: function(settings, json) {
-                $.switcher();
-
-                const element1 = document.querySelectorAll('#isactive');
-                if (element1.length !== 0) {
-                    for (var i = 0; i < element1.length; i++) {
-                        element1[i].addEventListener('change', function() {
-
+        function del(del_id) {
+            $.ajax({
+                type: 'GET',
+                url: "{{ route('phone.destroy') }}", // Route
+                data: {
+                    'del_id': del_id
+                },
+                success: function(res) {
+                    if (res.types == 'e') {
+                        message(res.message, '#FF0000', 'white', 'error', 'error');
+                    } else {
+                        message(res.message, '#29912b', 'white', 'error', 'Success');
+                        $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
+                            // $.switcher();
                         });
                     }
                 }
-
-            },
-            ajax: "{{ route('phone.get-phone-&-extension-data') }}",
-            columnDefs: [{
-                "defaultContent": "-",
-                "targets": "_all",
-            }],
-            columns: [{
-                    title: 'SL#',
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex'
-                },
-                {
-                    title: 'Type',
-                    render: function(data, type, row) {
-                        return row.type;
-                    }
-                },
-                {
-                    title: 'Number',
-                    render: function(data, type, row) {
-                        return row.number;
-                    }
-                },
-                {
-                    title: "Number Type",
-                    render: function(data, type, row) {
-                        var number_type = row.number_type == 1 ? 'Individual' : 'Company';
-                        var subscription_company = row.subscription_company;
-
-                        if (row.number_type == 1) {
-                            return number_type + '(' + row.individual_person_name + ')';
-
-                        } else {
-
-                            if(row.company_type == 'BO'){
-                               return subscription_company = number_type+' ('+ row.bo.brand_name+')';
-                            }
-                            else if(row.company_type == 'SBU'){
-                               return subscription_company = number_type+' ('+ row.sbu.sbu_name+')';
-                            }else if(row.company_type == 'BU'){
-                               return subscription_company = number_type+' ('+ row.bu.bu_name+')';
-                            }
-                            // return number_type + ' (' + subscription_company + ')';
-                        }
-                        // return number_type;
-
-                    }
-                },
-                {
-                    title: 'Created By',
-                    render: function(data, type, row) {
-
-                        var created_by = row.created_by.name || 'Empty';
-
-                        var time = moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
-
-                        var html = '';
-                        html += '<div class="d-flex flex-column">';
-                        html += '<span class="text-black">' + created_by + '</span>';
-                        html += '<span class="w3-text-blue">' + time + '</span>';
-                        html += '</div>';
-                        return html;
-
-                    }
-                },
-                {
-                    title: 'Actions',
-                    render: function(data, type, row) {
-                        var idd = "'" + row.id + "'";
-                        // var kra_name = "'" + row.kra_name + "'";
-                        // var department_id = "'" + row.department_id + "'";
-
-                        var html = '';
-                        html += '<div class="row justify-content-center align-items-center">';
-                        // html +=
-                        //     '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit(' +
-                        //     idd + ',' + kra_name + ',' + department_id + ',' + row.status + ');">';
-                        // html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
-
-                        html +=
-                            '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
-                            idd + ');">';
-                        html += '<i class="ri-arrow-up-line"></i> | DEL</button>';
-                        html += '</div>';
-                        return html;
-                    }
-                },
-            ]
-        });
-
+            });
+        }
     </script>
 @endsection

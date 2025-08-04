@@ -26,8 +26,24 @@ class PhoneExt extends Model
     {
         return $this->belongsTo(company_sbu_levels::class, 'subscription_company', 'id');
     }
+
     public function bo()
     {
         return $this->belongsTo(company_brand_levels::class, 'subscription_company', 'id');
+    }
+
+    public function al_bu()
+    {
+        return $this->belongsTo(company_bu_levels::class, 'allocation_company', 'id');
+    }
+
+    public function al_sbu()
+    {
+        return $this->belongsTo(company_sbu_levels::class, 'allocation_company', 'id');
+    }
+
+    public function al_bo()
+    {
+        return $this->belongsTo(company_brand_levels::class, 'allocation_company', 'id');
     }
 }
