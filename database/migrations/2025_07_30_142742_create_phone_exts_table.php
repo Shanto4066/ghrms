@@ -23,7 +23,6 @@ return new class extends Migration
             $table->string('individual_person_name')->nullable();
             $table->string('allocation_company_type')->nullable()->comment('BU, SBU, Brand');
             $table->string('allocation_company')->nullable();
-            // $table->string('allocated_company')->nullable();
             $table->boolean('under_pabx')->default(false)->comment('1= under PABX, 0= direct');
             $table->string('under_pabx_details')->nullable()->comment('If it is under a PABX, specify which one');
             $table->date('subscription_date')->nullable()->comment('Date of subscription');
