@@ -195,7 +195,6 @@
 @endsection
 
 @section('script')
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.6/purify.min.js"></script>
     <script type="text/javascript">
         // Initialize Select2
         $(document).ready(function() {

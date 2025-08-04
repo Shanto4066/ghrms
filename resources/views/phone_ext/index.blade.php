@@ -93,6 +93,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-md-3 col-sm-3 col-lg-3 number_type">
+
                                         <div class="d-flex flex-coloumn flex-sm-row mt-2">
 
                                             <div class="form-check me-2 mt-2 mt-sm-0">
