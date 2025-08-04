@@ -40,28 +40,8 @@ class PhoneExtController extends Controller
      */
     public function getDate(Request $request)
     {
-
-        // $data = PhoneExt::with('createdBy')->get();
-        $data = PhoneExt::with('createdBy')->select('phone_ext.*')
-            ->leftJoin('company_bu_levels as bu', function ($join) {
-                $join->on('phone_ext.subscription_company', '=', 'bu.id')
-                    ->where('phone_ext.company_type', '=', 'BU');
-            })
-            ->leftJoin('company_sbu_levels as sbu', function ($join) {
-                $join->on('phone_ext.subscription_company', '=', 'sbu.id')
-                    ->where('phone_ext.company_type', '=', 'SBU');
-            })
-            ->leftJoin('company_brand_levels as bo', function ($join) {
-                $join->on('phone_ext.subscription_company', '=', 'bo.id')
-                    ->where('phone_ext.company_type', '=', 'BO');
-            })
-            ->addSelect(DB::raw('CASE WHEN phone_ext.company_type = "BU" THEN bu.bu_name
-                WHEN phone_ext.company_type = "SBU" THEN sbu.sbu_name
-                WHEN phone_ext.company_type = "BO" THEN bo.brand_name
-                ELSE phone_ext.subscription_company
-                END AS company_name'))
-            ->get();
-            dd($data);
+        $data = PhoneExt::with(['createdBy','bu','sbu','bo'])->get();
+        // dd($data);
         return DataTables::of($data)->addIndexColumn()->make(true);
     }
 

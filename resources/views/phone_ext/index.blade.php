@@ -517,12 +517,21 @@
                     render: function(data, type, row) {
                         var number_type = row.number_type == 1 ? 'Individual' : 'Company';
                         var subscription_company = row.subscription_company;
-                        console.log(row);
 
                         if (row.number_type == 1) {
                             return number_type + '(' + row.individual_person_name + ')';
+
                         } else {
-                            return number_type + ' (' + subscription_company + ')';
+
+                            if(row.company_type == 'BO'){
+                               return subscription_company = number_type+' ('+ row.bo.brand_name+')';
+                            }
+                            else if(row.company_type == 'SBU'){
+                               return subscription_company = number_type+' ('+ row.sbu.sbu_name+')';
+                            }else if(row.company_type == 'BU'){
+                               return subscription_company = number_type+' ('+ row.bu.bu_name+')';
+                            }
+                            // return number_type + ' (' + subscription_company + ')';
                         }
                         // return number_type;
 
