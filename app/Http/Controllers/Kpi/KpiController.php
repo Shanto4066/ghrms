@@ -59,7 +59,6 @@ class KpiController extends Controller
             $departments = departments::whereIn('id', $users_in_charge_depts)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
             // dd($departments);
         }
-
         // Return the KPIs to the view
         return view('kpi.kpi.index', compact('periods', 'kras', 'departments'));
     }
@@ -151,6 +150,7 @@ class KpiController extends Controller
 
     public function kpiConfig()
     {
+
         $kras    = Kra::where('status', 1)->get(['id', 'kra_name','department_id']);
         $emp_mid = Auth::user()->emp_id;
 
@@ -238,10 +238,11 @@ class KpiController extends Controller
         // dd($data);
         $emp_info = DB::table('v_emp_info')->where('id', Auth::user()->emp_id)->first();
         $defaultDepartmentId = $emp_info->department_id ?? 1;
-
+        // dd($data);
         // Optional: Remove existing configs for this department before saving new ones
         if (!empty($data)) {
-            $departmentId = $data[0]['department_id'] ?? $defaultDepartmentId;
+            // dd($data[0]['department_id']);
+            $departmentId =  $defaultDepartmentId;
             KraConfigure::where('department_id', $departmentId)->delete();
         }
 
