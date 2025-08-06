@@ -348,12 +348,18 @@
                     {
                         title: 'Type',
                         render: function(data, type, row) {
-                            return row.type;
+                            var under_pabx = row.under_pabx == 1 ? 'Under PABX' : 'Direct';
+                            var type = row.type;
+                            var html = '';
+                            html += '<span class="text-capitalize">' + type + '</span>';
+                            html += '<br>';
+                            html += '<span class="w3-text-blue">' + under_pabx + '</span>';
+                            return html;
                         }
                     },
 
                     {
-                        title: "Number Type",
+                        title: "Subscription By",
                         render: function(data, type, row) {
                             var number_type = row.number_type == 1 ? 'Individual' : 'Company';
                             var subscription_company = row.subscription_company;
@@ -442,24 +448,20 @@
                                 return html;
                             }
 
-                            // var created_by = row.created_by.name || 'Empty';
-
-                            // var time = moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
-
-                            // var html = '';
-                            // html += '<div class="d-flex flex-column">';
-                            // html += '<span class="text-black">' + created_by + '</span>';
-                            // html += '<span class="w3-text-blue">' + time + '</span>';
-                            // html += '</div>';
-                            // return html;
-
                         }
                     },
                     {
                         title: 'Location',
                         render: function(data, type, row) {
                             var location = row.branch ? row.branch.branch_name : 'Empty';
-                            return '<span class="text-capitalize">' + location + '</span>';
+                            var under_pabx_details = row.under_pabx_details ?? '-'; // under_pabx_details
+
+                            var html = '';
+                            html += '<span class="text-capitalize">' + location + '</span>';
+                            html += '<br>';
+                            html += '<span class="w3-text-blue">' + under_pabx_details +
+                                '</span>';
+                            return html;
                         }
                     },
                     {
