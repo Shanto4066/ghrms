@@ -28,6 +28,7 @@ return new class extends Migration
             $table->date('subscription_date')->nullable()->comment('Date of subscription');
             $table->string('location')->comment('Location of the phone or extension');
             $table->string('note')->nullalbe();
+            $table->enum('status', ['Active', 'Surrender','Deactive'])->default('Active')->comment('Status of the phone extension');
             $table->unsignedInteger('created_by')->nullable();
             $table->unsignedInteger('updated_by')->nullable();
 

@@ -74,6 +74,7 @@ class PhoneExtController extends Controller
             $phoneExt->subscription_date  = date('Y-m-d', strtotime($request->subsc_date));
             $phoneExt->location           = $request->location;
             $phoneExt->note               = $request->note;
+            $phoneExt->status              = $phoneExt->status;
             $phoneExt->created_by         = Auth::id();
 
             $phoneExt->save();
@@ -99,6 +100,8 @@ class PhoneExtController extends Controller
             $phoneExt->subscription_date  = date('Y-m-d', strtotime($request->subsc_date));
             $phoneExt->location           = $request->location;
             $phoneExt->note               = $request->note;
+            $phoneExt->status              = 'Active'; // Default status
+
             $phoneExt->created_by         = Auth::id();
 
             $phoneExt->save();

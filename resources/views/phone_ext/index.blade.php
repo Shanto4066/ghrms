@@ -462,6 +462,25 @@
                         }
                     },
                     {
+                        title:'Status',
+                        render: function(data, type, row) {
+                            var status = row.status;
+                            var html = '';
+                            if (status == 'Active') {
+                                color = 'bg-success';
+                            } else if (status == 'Surrender') {
+                                color = 'bg-warning';
+                            } else if (status == 'Deactive') {
+                                color = 'bg-danger';
+                            } else {
+                                color = 'bg-secondary';
+                            }
+                            html += '<span class="badge ' + color + '">' + status + '</span>';
+
+                            return html;
+                        }
+                    },
+                    {
                         title: 'Actions',
                         render: function(data, type, row) {
                             var idd = "'" + row.id + "'";
