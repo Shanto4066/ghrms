@@ -693,7 +693,7 @@
 
             }
 
-            $('#under_pabx_details').val(data.under_pabx_details || '');
+
             $('#note').val(data.note || '');
             $('#id').val(data.id);
 
@@ -709,14 +709,19 @@
             if(data.under_pabx == 1){
                 $('input[type=radio][name=pabx_sts][value=No]').prop('checked', true);
                 $('.pabx-details').attr('disabled', false);
-            }else{
+                $('#under_pabx_details').val(data.under_pabx_details || '');
+            }else {
                 $('input[type=radio][name=pabx_sts][value=Yes]').prop('checked', true);
-                $('.pabx-details').removeAttr('disabled',true);
+                $('#under_pabx_details').attr('disabled',true);
+
             }
 
         }
 
         function del(del_id) {
+            if (!confirm('Are you sure you want to delete this phone extension?')) {
+                return;
+            }
             $.ajax({
                 type: 'GET',
                 url: "{{ route('phone.destroy') }}", // Route
