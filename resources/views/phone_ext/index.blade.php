@@ -243,11 +243,11 @@
                                                         Chattogram Panasonic-TDA100D-72Ext
                                                     </option>
                                                     <option value="Gulshan HQ SYNWAY-UC500-100Ext">
-                                                        Gulshan HQ SYNWAY-UC500-100Ext
+                                                        Gulshan HQ SYNWAY-UC500-1000Ext
                                                     </option>
 
                                                     <option value="Gulshan SV SYNWAY-UC500-100Ext">
-                                                        Gulshan SV SYNWAY-UC500-100Ext
+                                                        Gulshan SV SYNWAY-UC500-1000Ext
                                                     </option>
                                                 </select>
                                                 {{-- <input type="text" class="form-control form-control-sm pabx-details"
