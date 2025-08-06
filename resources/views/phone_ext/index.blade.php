@@ -676,7 +676,7 @@
             var form = $('#myform');
             var formData = form.serialize();
             // Validate form
-            const requiredFields = ['type', 'number', 'subsc_date'];
+            const requiredFields = ['type', 'number'];
             const errors = [];
 
             requiredFields.forEach(field => {
