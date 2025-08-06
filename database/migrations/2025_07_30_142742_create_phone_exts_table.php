@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('phone_exts', function (Blueprint $table) {
             $table->id();
             $table->string('type')->comment('T&T, IP Phone, Extension, etc.');
-            $table->integer('number');
+            $table->integer('number')->unique();
             $table->string('number_type')->nullable()->comment('company, individual');
             $table->string('company_type')->nullable()->comment('BU, SBU, Brand');
             $table->string('subscription_company')->nullable();

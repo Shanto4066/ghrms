@@ -54,7 +54,7 @@ class PhoneExtController extends Controller
     {
         // Validate the request data
         $request->validate([
-            'number' => 'nullable|string|max:10',
+            'number' => 'string|max:15|unique:phone_exts,number',
         ]);
 
 
