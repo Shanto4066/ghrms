@@ -679,7 +679,7 @@
             var form = $('#myform');
             var formData = form.serialize();
             // Validate form
-            const requiredFields = ['type', 'number'];
+            const requiredFields = ['type', 'number','allocated_company'];
             const errors = [];
 
             requiredFields.forEach(field => {
