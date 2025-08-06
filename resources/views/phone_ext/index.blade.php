@@ -225,16 +225,16 @@
                                                     <option value="Gulshan HQ Panasonic-KXTDA600-136Ext">
                                                         Gulshan HQ Panasonic-KXTDA600-136Ext
                                                     </option>
-                                                    <option value="Banani Pansonic-TDA100D-72Ext">
+                                                    {{-- <option value="Banani Pansonic-TDA100D-72Ext">
                                                         Banani Pansonic-TDA100D-72Ext
-                                                    </option>
+                                                    </option> --}}
                                                     <option value="Airport Cargo Panasonic-TA616-24Ext">
                                                         Airport Cargo Panasonic-TA616-24Ext
                                                     </option>
 
-                                                    <option value="Pan Pacific Sonargaon Panasonic-TDA100D-72Ext">
+                                                    {{-- <option value="Pan Pacific Sonargaon Panasonic-TDA100D-72Ext">
                                                         Pan Pacific Sonargaon Panasonic-TDA100D-72Ext
-                                                    </option>
+                                                    </option> --}}
 
                                                     <option value="Sylhet Panasonic-TA616-24Ext">
                                                         Sylhet Panasonic-TA616-24Ext
