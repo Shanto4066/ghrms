@@ -53,6 +53,7 @@ class PhoneExtController extends Controller
      */
     public function store(Request $request)
     {
+
         // dd($request->all());
         // Validate the request data
         $request->validate([
@@ -72,7 +73,7 @@ class PhoneExtController extends Controller
         $phoneExt->allocation_company_type  = $request->allocate_company_type;
         $phoneExt->allocation_company   = $request->allocated_company;
         // $phoneExt->allocated_company    = $request->allocated_company;
-        $phoneExt->under_pabx   = $request->under_pabx ? false : true;
+        $phoneExt->under_pabx   = $request->pabx_sts=='No' ? 1 : 0;
         $phoneExt->under_pabx_details   = $request->under_pabx_details;
         $phoneExt->subscription_date    = date('Y-m-d', strtotime($request->subsc_date));
         $phoneExt->location = $request->location;

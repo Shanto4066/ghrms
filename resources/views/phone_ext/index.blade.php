@@ -64,7 +64,7 @@
                     <div class="card shadow ">
                         <div class="card-body">
                             <form id="myform">
-
+                                <input type="hidden" name="id" id="id">
                                 <div class="row">
                                     <div class="col-md-6 col-sm-6 col-lg-6">
                                         <div class="form-group mt-2">
@@ -97,14 +97,13 @@
                                         <div class="d-flex flex-coloumn flex-sm-row mt-2">
 
                                             <div class="form-check me-2 mt-2 mt-sm-0">
-                                                <input id="radio-switch-5" class="form-check-input" type="radio"
+                                                <input id="radio-switch-5" class="form-check-input" type="radio" id="company"
                                                     form="myform" checked name="number_type" value="2">
                                                 <label class="form-check-label" for="radio-switch-5">Company</label>
                                             </div>
 
                                             <div class="form-check me-2">
-                                                <input id="radio-switch-4" class="form-check-input" type="radio"
-                                                    form="myform" name="number_type" value="1">
+                                                <input id="radio-switch-4" class="form-check-input" type="radio" form="myform" id="individual" name="number_type" value="1">
                                                 <label class="form-check-label" for="radio-switch-4">Indivual</label>
                                             </div>
 
@@ -428,36 +427,20 @@
                             return '<span class="text-capitalize">' + location + '</span>';
                         }
                     },
-                    // {
-                    //     title: 'Created By',
-                    //     render: function(data, type, row) {
-
-                    //         var created_by = row.created_by.name || 'Empty';
-
-                    //         var time = moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
-
-                    //         var html = '';
-                    //         html += '<div class="d-flex flex-column">';
-                    //         html += '<span class="text-black">' + created_by + '</span>';
-                    //         html += '<span class="w3-text-blue">' + time + '</span>';
-                    //         html += '</div>';
-                    //         return html;
-
-                    //     }
-                    // },
                     {
                         title: 'Actions',
                         render: function(data, type, row) {
                             var idd = "'" + row.id + "'";
-                            // var kra_name = "'" + row.kra_name + "'";
-                            // var department_id = "'" + row.department_id + "'";
+                            var type = row.type;
+                            var number = row.number;
+
 
                             var html = '';
                             html += '<div class="row justify-content-center align-items-center">';
-                            // html +=
-                            //     '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit(' +
-                            //     idd + ',' + kra_name + ',' + department_id + ',' + row.status + ');">';
-                            // html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
+                            html +=
+                                '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit(' +
+                            JSON.stringify(row).replace(/"/g, '&quot;') +');">';
+                            html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
 
                             html +=
                                 '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
@@ -687,6 +670,47 @@
                         'Error');
                 }
             });
+        }
+
+        function edit(data) {
+            $('#newPhoneExtModal').modal('show');
+            $('#type').val(data.type).trigger('change');
+            $('#number').val(data.number);
+            $('#subsc_date').val(data.subscription_date ? moment(data.subscription_date).format("DD-MMM-YYYY") : '');
+
+            if(data.number_type == 1){
+                $('input[type=radio][name=number_type][value=1]').prop('checked', true);
+                $('.subscription-section-individual').removeClass('d-none');
+                $('.subscription-section-company').addClass('d-none');
+                $('#subscribe_by').val(data.individual_person_name || '');
+            }else{
+
+                $('input[type=radio][name=number_type][value=2]').prop('checked', true);
+                $('.subscription-section-individual').addClass('d-none');
+
+            }
+
+            $('#under_pabx_details').val(data.under_pabx_details || '');
+            $('#note').val(data.note || '');
+            $('#id').val(data.id);
+
+            $('#company_type').val(data.company_type).trigger('change');
+            $('#subscription_company').val(data.subscription_company).trigger('change');
+
+            $('#allocate_company_type').val(data.allocation_company_type).trigger('change');
+            $('#allocated_company').val(data.allocation_company).trigger('change');
+
+            $('#location').val(data.location).trigger('change');
+
+
+            if(data.under_pabx == 1){
+                $('input[type=radio][name=pabx_sts][value=No]').prop('checked', true);
+                $('.pabx-details').attr('disabled', false);
+            }else{
+                $('input[type=radio][name=pabx_sts][value=Yes]').prop('checked', true);
+                $('.pabx-details').removeAttr('disabled',true);
+            }
+
         }
 
         function del(del_id) {

@@ -463,6 +463,14 @@ class SideMenu
                             'layout' => 'side-menu',
                         ],
                         'title'      => 'Phone & Ext Inventory',
+                    ],
+                    'assign_phone_ext' => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'phone.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Assign Phone & Ext',
                     ]
                 ],
             ],
