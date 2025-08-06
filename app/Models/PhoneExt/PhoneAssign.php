@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Models\PhoneExt;
+
+use App\Models\User;
+use App\Models\emp\Emp;
+use App\Models\PhoneExt\PhoneExt;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+class PhoneAssign extends Model
+{
+    use HasFactory;
+
+    public function createdBy()
+    {
+        return $this->belongsTo(User::class, 'created_by', 'id');
+    }
+
+    public function emp()
+    {
+        return $this->belongsTo(Emp::class, 'emp_id', 'id');
+    }
+
+    public function phoneExt()
+    {
+        return $this->belongsTo(PhoneExt::class, 'phone_exts_id', 'id');
+    }
+}

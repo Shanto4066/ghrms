@@ -466,7 +466,7 @@ class SideMenu
                     ],
                     'assign_phone_ext' => [
                         'icon'       => 'airplay',
-                        'route_name' => 'phone.index',
+                        'route_name' => 'phoneAssign.index',
                         'params'     => [
                             'layout' => 'side-menu',
                         ],

@@ -334,11 +334,12 @@
                     "defaultContent": "-",
                     "targets": "_all",
                 }],
-                columns: [{
-                        title: 'SL#',
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex'
-                    },
+                columns: [
+                    // {
+                    //     title: 'SL#',
+                    //     data: 'DT_RowIndex',
+                    //     name: 'DT_RowIndex'
+                    // },
                     {
                         title: 'Number',
                         render: function(data, type, row) {
