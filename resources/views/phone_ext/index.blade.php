@@ -58,7 +58,8 @@
             <div class="modal-content">
                 <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title"> <i class="fa fa-phone-alt"></i> New Phone & Ext</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" onclick="closeModal()" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" onclick="closeModal()"
+                        aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <div class="card shadow ">
@@ -97,13 +98,14 @@
                                         <div class="d-flex flex-coloumn flex-sm-row mt-2">
 
                                             <div class="form-check me-2 mt-2 mt-sm-0">
-                                                <input id="radio-switch-5" class="form-check-input" type="radio" id="company"
-                                                    form="myform" checked name="number_type" value="2">
+                                                <input id="radio-switch-5" class="form-check-input" type="radio"
+                                                    id="company" form="myform" checked name="number_type" value="2">
                                                 <label class="form-check-label" for="radio-switch-5">Company</label>
                                             </div>
 
                                             <div class="form-check me-2">
-                                                <input id="radio-switch-4" class="form-check-input" type="radio" form="myform" id="individual" name="number_type" value="1">
+                                                <input id="radio-switch-4" class="form-check-input" type="radio"
+                                                    form="myform" id="individual" name="number_type" value="1">
                                                 <label class="form-check-label" for="radio-switch-4">Indivual</label>
                                             </div>
 
@@ -327,7 +329,8 @@
 
                             if (row.number_type == 1) {
                                 html = '';
-                                html += '<span class="text-capitalize">' + row.individual_person_name +
+                                html += '<span class="text-capitalize">' + row
+                                    .individual_person_name +
                                     '</span>';
                                 html += '<br>';
                                 html += '<span class="w3-text-blue">' + number_type + '</span>';
@@ -376,8 +379,9 @@
                         render: function(data, type, row) {
 
                             var allocation_company_type = row.allocation_company_type;
-                            var subscription_date = row.subscription_date ? moment(row.subscription_date).format("DD-MMM-YYYY") : 'Empty';
-                            if(allocation_company_type == 'BO'){
+                            var subscription_date = row.subscription_date ? moment(row
+                                .subscription_date).format("DD-MMM-YYYY") : 'Empty';
+                            if (allocation_company_type == 'BO') {
                                 html = '';
                                 html += '<span class="text-capitalize">' + row.al_bo
                                     .brand_name +
@@ -387,7 +391,7 @@
                                     '</span>';
                                 return html;
 
-                            } else if(allocation_company_type == 'SBU'){
+                            } else if (allocation_company_type == 'SBU') {
                                 html = '';
                                 html += '<span class="text-capitalize">' + row.al_sbu
                                     .sbu_name +
@@ -396,7 +400,7 @@
                                 html += '<span class="w3-text-blue">' + subscription_date +
                                     '</span>';
                                 return html;
-                            } else if(allocation_company_type == 'BU'){
+                            } else if (allocation_company_type == 'BU') {
                                 html = '';
                                 html += '<span class="text-capitalize">' + row.al_bu
                                     .bu_name +
@@ -439,7 +443,7 @@
                             html += '<div class="row justify-content-center align-items-center">';
                             html +=
                                 '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit(' +
-                            JSON.stringify(row).replace(/"/g, '&quot;') +');">';
+                                JSON.stringify(row).replace(/"/g, '&quot;') + ');">';
                             html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
 
                             html +=
@@ -681,12 +685,12 @@
             $('#number').val(data.number);
             $('#subsc_date').val(data.subscription_date ? moment(data.subscription_date).format("DD-MMM-YYYY") : '');
 
-            if(data.number_type == 1){
+            if (data.number_type == 1) {
                 $('input[type=radio][name=number_type][value=1]').prop('checked', true);
                 $('.subscription-section-individual').removeClass('d-none');
                 $('.subscription-section-company').addClass('d-none');
                 $('#subscribe_by').val(data.individual_person_name || '');
-            }else{
+            } else {
 
                 $('input[type=radio][name=number_type][value=2]').prop('checked', true);
                 $('.subscription-section-individual').addClass('d-none');
@@ -704,22 +708,52 @@
 
             $('#location').val(data.location).trigger('change');
 
-
-            if(data.under_pabx == 1){
+            if (data.under_pabx == 1) {
                 $('input[type=radio][name=pabx_sts][value=No]').prop('checked', true);
                 $('.pabx-details').attr('disabled', false);
                 $('#under_pabx_details').val(data.under_pabx_details || '');
-            }else {
+            } else {
                 $('input[type=radio][name=pabx_sts][value=Yes]').prop('checked', true);
-                $('#under_pabx_details').attr('disabled',true);
+                $('#under_pabx_details').attr('disabled', true);
             }
 
         }
 
         function del(del_id) {
-            if (!confirm('Are you sure you want to delete this phone extension?')) {
-                return;
-            }
+            iziToast.info({
+                timeout: 20000,
+                overlay: true,
+                displayMode: 'once',
+                id: 'inputs',
+                zindex: 999,
+                title: 'Are you sure want to delete this?',
+                message: '',
+                position: 'center',
+                drag: false,
+                buttons: [
+                    ['<button><b>YES</b></button>', function(instance, toast) {
+                        deleted(del_id);
+                        instance.hide({
+                            transitionOut: 'fadeOut'
+                        }, toast, 'button');
+
+                    }, true],
+                    ['<button>NO</button>', function(instance, toast) {
+
+                        instance.hide({
+                            transitionOut: 'fadeOut'
+                        }, toast, 'button');
+
+                    }],
+                ],
+
+
+            });
+
+
+        }
+
+        function deleted(del_id) {
             $.ajax({
                 type: 'GET',
                 url: "{{ route('phone.destroy') }}", // Route
