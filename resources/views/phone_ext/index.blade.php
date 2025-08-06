@@ -696,7 +696,6 @@
 
             $('#note').val(data.note || '');
             $('#id').val(data.id);
-
             $('#company_type').val(data.company_type).trigger('change');
             $('#subscription_company').val(data.subscription_company).trigger('change');
 
@@ -713,7 +712,6 @@
             }else {
                 $('input[type=radio][name=pabx_sts][value=Yes]').prop('checked', true);
                 $('#under_pabx_details').attr('disabled',true);
-
             }
 
         }
