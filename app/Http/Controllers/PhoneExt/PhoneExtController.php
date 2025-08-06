@@ -71,7 +71,7 @@ class PhoneExtController extends Controller
             $phoneExt->allocation_company      = $request->allocated_company;
             $phoneExt->under_pabx         = $request->pabx_sts == 'No' ? 1 : 0;
             $phoneExt->under_pabx_details = $request->under_pabx_details;
-            $phoneExt->subscription_date  = date('Y-m-d', strtotime($request->subsc_date));
+            $phoneExt->subscription_date  =  $request->subsc_date ? date('Y-m-d', strtotime($request->subsc_date)) : '';
             $phoneExt->location           = $request->location;
             $phoneExt->note               = $request->note;
             $phoneExt->status              = $phoneExt->status;
@@ -97,7 +97,7 @@ class PhoneExtController extends Controller
             $phoneExt->allocation_company      = $request->allocated_company;
             $phoneExt->under_pabx         = $request->pabx_sts == 'No' ? 1 : 0;
             $phoneExt->under_pabx_details = $request->under_pabx_details;
-            $phoneExt->subscription_date  = date('Y-m-d', strtotime($request->subsc_date));
+            $phoneExt->subscription_date  =  $request->subsc_date ? date('Y-m-d', strtotime($request->subsc_date)) : '';
             $phoneExt->location           = $request->location;
             $phoneExt->note               = $request->note;
             $phoneExt->status              = 'Active'; // Default status

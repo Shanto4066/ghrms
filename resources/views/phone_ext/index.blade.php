@@ -219,7 +219,8 @@
                                     <div class="col-md-6 ">
                                         <div class="form-group mt-2">
                                             <div class="form-label-group in-border">
-                                                <select name="under_pabx_details" form="myform" id="under_pabx_details" class="form-control form-control-sm pabx-details select2">
+                                                <select name="under_pabx_details" form="myform" id="under_pabx_details"
+                                                    class="form-control form-control-sm pabx-details select2">
                                                     <option value="" selected>Select One</option>
                                                     <option value="Gulshan HQ Panasonic-KXTDA600-136Ext">
                                                         Gulshan HQ Panasonic-KXTDA600-136Ext
@@ -409,8 +410,8 @@
                         render: function(data, type, row) {
 
                             var allocation_company_type = row.allocation_company_type;
-                            var subscription_date = row.subscription_date ? moment(row
-                                .subscription_date).format("DD-MMM-YYYY") : 'Empty';
+                            var subscription_date = row.subscription_date !='0000-00-00' ? moment(row
+                                .subscription_date).format("DD-MMM-YYYY") : '-';
                             if (allocation_company_type == 'BO') {
                                 html = '';
                                 html += '<span class="text-capitalize">' + row.al_bo
@@ -462,7 +463,7 @@
                         }
                     },
                     {
-                        title:'Status',
+                        title: 'Status',
                         render: function(data, type, row) {
                             var status = row.status;
                             var html = '';
@@ -732,7 +733,8 @@
             $('#newPhoneExtModal').modal('show');
             $('#type').val(data.type).trigger('change');
             $('#number').val(data.number);
-            $('#subsc_date').val(data.subscription_date ? moment(data.subscription_date).format("DD-MMM-YYYY") : '');
+
+            $('#subsc_date').val(data.subscription_date != '0000-00-00' ? moment(data.subscription_date).format("DD-MMM-YYYY") : '');
 
             if (data.number_type == 1) {
                 $('input[type=radio][name=number_type][value=1]').prop('checked', true);
