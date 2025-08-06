@@ -57,6 +57,18 @@ class PhoneExtController extends Controller
             'number' => 'string|max:15|unique:phone_exts,number',
         ]);
 
+        // check validated or not
+        if ($request->validated()) {
+            dd(1);
+        } else {
+            dd(2);
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Validation failed.',
+            ], 422);
+        }
+
+
 
         if ($request->id) {
             $phoneExt = PhoneExt::find($request->id);
