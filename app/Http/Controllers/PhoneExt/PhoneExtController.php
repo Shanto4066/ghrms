@@ -40,7 +40,7 @@ class PhoneExtController extends Controller
      */
     public function getDate(Request $request)
     {
-        $data = PhoneExt::with(['createdBy','bu','sbu','bo','al_bu','al_sbu','al_bo'])->get();
+        $data = PhoneExt::with(['createdBy','bu','sbu','bo','al_bu','al_sbu','al_bo','branch'])->get();
         // dd($data);
         return DataTables::of($data)->addIndexColumn()->make(true);
     }

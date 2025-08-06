@@ -421,6 +421,13 @@
 
                         }
                     },
+                    {
+                        title: 'Location',
+                        render: function(data, type, row) {
+                            var location = row.branch ? row.branch.branch_name : 'Empty';
+                            return '<span class="text-capitalize">' + location + '</span>';
+                        }
+                    },
                     // {
                     //     title: 'Created By',
                     //     render: function(data, type, row) {
