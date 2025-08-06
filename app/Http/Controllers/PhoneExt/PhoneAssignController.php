@@ -43,7 +43,7 @@ class PhoneAssignController extends Controller
     public function getDate(Request $request)
     {
         $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt'])->get();
-        dd($data);
+        // dd($data);
         return DataTables::of($data)->addIndexColumn()->make(true);
     }
 

@@ -178,129 +178,20 @@
                         name: 'DT_RowIndex'
                     },
                     {
-                        title: 'Number',
+                        title: 'Employee',
                         render: function(data, type, row) {
-                            return row.number;
+                            return row.emp.f_name;
                         }
                     },
                     {
-                        title: 'Type',
+                        title: 'Assign Number',
                         render: function(data, type, row) {
-                            var under_pabx = row.under_pabx == 1 ? 'Under PABX' : 'Direct';
-                            var type = row.type;
+
+                            var number = row.phone_ext.number ? row.phone_ext.number : 'N/A';
                             var html = '';
-                            html += '<span class="text-capitalize">' + type + '</span>';
-                            html += '<br>';
-                            html += '<span class="w3-text-blue">' + under_pabx + '</span>';
-                            return html;
-                        }
-                    },
-
-                    {
-                        title: "Subscription By",
-                        render: function(data, type, row) {
-                            var number_type = row.number_type == 1 ? 'Individual' : 'Company';
-                            var subscription_company = row.subscription_company;
-
-                            if (row.number_type == 1) {
-                                html = '';
-                                html += '<span class="text-capitalize">' + row
-                                    .individual_person_name +
-                                    '</span>';
-                                html += '<br>';
-                                html += '<span class="w3-text-blue">' + number_type + '</span>';
-                                return html;
-                                // return number_type + ' (' + row.individual_person_name + ')';
-
-                            } else {
-                                html = '';
-                                if (row.company_type == 'BO') {
-                                    html += '<span class="text-capitalize">' + row.bo
-                                        .brand_name +
-                                        '</span>';
-                                    html += '<br>';
-                                    html += '<span class="w3-text-blue">' + number_type +
-                                        '</span>';
-                                    return html;
-
-                                } else if (row.company_type == 'SBU') {
-
-
-                                    html += '<span class="text-capitalize">' + row.sbu
-                                        .sbu_name +
-                                        '</span>';
-                                    html += '<br>';
-                                    html += '<span class="w3-text-blue">' + number_type +
-                                        '</span>';
-                                    return html;
-                                } else if (row.company_type == 'BU') {
-
-
-                                    html += '<span class="text-capitalize">' + row.bu
-                                        .bu_name +
-                                        '</span>';
-                                    html += '<br>';
-                                    html += '<span class="w3-text-blue">' + number_type +
-                                        '</span>';
-                                    return html;
-                                }
-                            }
-
-
-                        }
-                    },
-                    {
-                        title: 'Allocated Company & Date',
-                        render: function(data, type, row) {
-
-                            var allocation_company_type = row.allocation_company_type;
-                            var subscription_date = row.subscription_date != '0000-00-00' ? moment(
-                                row
-                                .subscription_date).format("DD-MMM-YYYY") : '-';
-                            if (allocation_company_type == 'BO') {
-                                html = '';
-                                html += '<span class="text-capitalize">' + row.al_bo
-                                    .brand_name +
-                                    '</span>';
-                                html += '<br>';
-                                html += '<span class="w3-text-blue">' + subscription_date +
-                                    '</span>';
-                                return html;
-
-                            } else if (allocation_company_type == 'SBU') {
-                                html = '';
-                                html += '<span class="text-capitalize">' + row.al_sbu
-                                    .sbu_name +
-                                    '</span>';
-                                html += '<br>';
-                                html += '<span class="w3-text-blue">' + subscription_date +
-                                    '</span>';
-                                return html;
-                            } else if (allocation_company_type == 'BU') {
-                                html = '';
-                                html += '<span class="text-capitalize">' + row.al_bu
-                                    .bu_name +
-                                    '</span>';
-                                html += '<br>';
-                                html += '<span class="w3-text-blue">' + subscription_date +
-                                    '</span>';
-                                return html;
-                            }
-
-                        }
-                    },
-                    {
-                        title: 'Location',
-                        render: function(data, type, row) {
-                            var location = row.branch ? row.branch.branch_name : 'Empty';
-                            var under_pabx_details = row.under_pabx_details ??
-                                '-'; // under_pabx_details
-
-                            var html = '';
-                            html += '<span class="text-capitalize">' + location + '</span>';
-                            html += '<br>';
-                            html += '<span class="w3-text-blue">' + under_pabx_details +
-                                '</span>';
+                            html += '<span class="text-capitalize">' + number + '</span>';
+                            // html += '<br>';
+                            // html += '<span class="w3-text-blue">' + under_pabx + '</span>';
                             return html;
                         }
                     },
@@ -309,7 +200,7 @@
                         render: function(data, type, row) {
                             var status = row.status;
                             var html = '';
-                            if (status == 'Active') {
+                            if (status == 'Assigned') {
                                 color = 'bg-success';
                             } else if (status == 'Surrender') {
                                 color = 'bg-warning';
@@ -323,29 +214,29 @@
                             return html;
                         }
                     },
-                    {
-                        title: 'Actions',
-                        render: function(data, type, row) {
-                            var idd = "'" + row.id + "'";
-                            var type = row.type;
-                            var number = row.number;
+                    // {
+                    //     title: 'Actions',
+                    //     render: function(data, type, row) {
+                    //         var idd = "'" + row.id + "'";
+                    //         var type = row.type;
+                    //         var number = row.number;
 
 
-                            var html = '';
-                            html += '<div class="row justify-content-center align-items-center">';
-                            html +=
-                                '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit(' +
-                                JSON.stringify(row).replace(/"/g, '&quot;') + ');">';
-                            html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
+                    //         var html = '';
+                    //         html += '<div class="row justify-content-center align-items-center">';
+                    //         html +=
+                    //             '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit(' +
+                    //             JSON.stringify(row).replace(/"/g, '&quot;') + ');">';
+                    //         html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
 
-                            html +=
-                                '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
-                                idd + ');">';
-                            html += '<i class="ri-arrow-up-line"></i> | DEL</button>';
-                            html += '</div>';
-                            return html;
-                        }
-                    },
+                    //         html +=
+                    //             '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
+                    //             idd + ');">';
+                    //         html += '<i class="ri-arrow-up-line"></i> | DEL</button>';
+                    //         html += '</div>';
+                    //         return html;
+                    //     }
+                    // },
                 ]
             });
         });
