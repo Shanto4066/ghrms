@@ -725,8 +725,7 @@
                     }
                 },
                 error: function(xhr) {
-                    message('An error occurred while saving the phone extension.', '#FF0000', 'white', 'error',
-                        'Error');
+                    message(xhr.responseJSON.message, '#FF0000', 'white', 'error','Error');
                 }
             });
         }

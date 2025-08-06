@@ -52,23 +52,6 @@ class PhoneExtController extends Controller
      */
     public function store(Request $request)
     {
-        // Validate the request data
-        $request->validate([
-            'number' => 'string|max:15|unique:phone_exts,number',
-        ]);
-
-        // check validated or not
-        if ($request->validated()) {
-            dd(1);
-        } else {
-            dd(2);
-            return response()->json([
-                'status'  => 'error',
-                'message' => 'Validation failed.',
-            ], 422);
-        }
-
-
 
         if ($request->id) {
             $phoneExt = PhoneExt::find($request->id);
@@ -81,13 +64,13 @@ class PhoneExtController extends Controller
             $phoneExt->individual_person_name  = $request->subscribe_by;
             $phoneExt->allocation_company_type = $request->allocate_company_type;
             $phoneExt->allocation_company      = $request->allocated_company;
-            $phoneExt->under_pabx         = $request->pabx_sts == 'No' ? 1 : 0;
-            $phoneExt->under_pabx_details = $request->under_pabx_details;
-            $phoneExt->subscription_date  =  $request->subsc_date ? date('Y-m-d', strtotime($request->subsc_date)) : '';
-            $phoneExt->location           = $request->location;
-            $phoneExt->note               = $request->note;
-            $phoneExt->status              = $phoneExt->status;
-            $phoneExt->created_by         = Auth::id();
+            $phoneExt->under_pabx              = $request->pabx_sts == 'No' ? 1 : 0;
+            $phoneExt->under_pabx_details      = $request->under_pabx_details;
+            $phoneExt->subscription_date       = $request->subsc_date ? date('Y-m-d', strtotime($request->subsc_date)) : '';
+            $phoneExt->location                = $request->location;
+            $phoneExt->note                    = $request->note;
+            $phoneExt->status                  = $phoneExt->status;
+            $phoneExt->created_by              = Auth::id();
 
             $phoneExt->save();
 
@@ -96,6 +79,10 @@ class PhoneExtController extends Controller
                 'message' => 'Phone extension updated successfully.',
             ]);
         } else {
+            // Validate the request data
+            $test = $request->validate([
+                'number' => 'string|max:15|unique:phone_exts,number',
+            ]);
             // Create a new phone extension record
             $phoneExt = new PhoneExt();
 
@@ -107,14 +94,14 @@ class PhoneExtController extends Controller
             $phoneExt->individual_person_name  = $request->subscribe_by;
             $phoneExt->allocation_company_type = $request->allocate_company_type;
             $phoneExt->allocation_company      = $request->allocated_company;
-            $phoneExt->under_pabx         = $request->pabx_sts == 'No' ? 1 : 0;
-            $phoneExt->under_pabx_details = $request->under_pabx_details;
-            $phoneExt->subscription_date  =  $request->subsc_date ? date('Y-m-d', strtotime($request->subsc_date)) : '';
-            $phoneExt->location           = $request->location;
-            $phoneExt->note               = $request->note;
-            $phoneExt->status              = 'Active'; // Default status
+            $phoneExt->under_pabx              = $request->pabx_sts == 'No' ? 1 : 0;
+            $phoneExt->under_pabx_details      = $request->under_pabx_details;
+            $phoneExt->subscription_date       = $request->subsc_date ? date('Y-m-d', strtotime($request->subsc_date)) : '';
+            $phoneExt->location                = $request->location;
+            $phoneExt->note                    = $request->note;
+            $phoneExt->status                  = 'Active'; // Default status
 
-            $phoneExt->created_by         = Auth::id();
+            $phoneExt->created_by = Auth::id();
 
             $phoneExt->save();
 
