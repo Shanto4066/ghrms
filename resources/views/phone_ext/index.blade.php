@@ -219,9 +219,39 @@
                                     <div class="col-md-6 ">
                                         <div class="form-group mt-2">
                                             <div class="form-label-group in-border">
-                                                <input type="text" class="form-control form-control-sm pabx-details"
+                                                <select name="under_pabx_details" form="myform" id="under_pabx_details" class="form-control form-control-sm pabx-details select2">
+                                                    <option value="" selected>Select One</option>
+                                                    <option value="Gulshan HQ Panasonic-KXTDA600-136Ext">
+                                                        Gulshan HQ Panasonic-KXTDA600-136Ext
+                                                    </option>
+                                                    <option value="Banani Pansonic-TDA100D-72Ext">
+                                                        Banani Pansonic-TDA100D-72Ext
+                                                    </option>
+                                                    <option value="Airport Cargo Panasonic-TA616-24Ext">
+                                                        Airport Cargo Panasonic-TA616-24Ext
+                                                    </option>
+
+                                                    <option value="Pan Pacific Sonargaon Panasonic-TDA100D-72Ext">
+                                                        Pan Pacific Sonargaon Panasonic-TDA100D-72Ext
+                                                    </option>
+
+                                                    <option value="Sylhet Panasonic-TA616-24Ext">
+                                                        Sylhet Panasonic-TA616-24Ext
+                                                    </option>
+                                                    <option value="Chattogram Panasonic-TDA100D-72Ext">
+                                                        Chattogram Panasonic-TDA100D-72Ext
+                                                    </option>
+                                                    <option value="Gulshan HQ SYNWAY-UC500-100Ext">
+                                                        Gulshan HQ SYNWAY-UC500-100Ext
+                                                    </option>
+
+                                                    <option value="Gulshan SV SYNWAY-UC500-100Ext">
+                                                        Gulshan SV SYNWAY-UC500-100Ext
+                                                    </option>
+                                                </select>
+                                                {{-- <input type="text" class="form-control form-control-sm pabx-details"
                                                     id="under_pabx_details" form="myform" name="under_pabx_details"
-                                                    required>
+                                                    required> --}}
                                                 <label for="under_pabx_details">PABX Details</label>
                                             </div>
                                         </div>
@@ -280,7 +310,7 @@
         $(document).ready(function() {
             $('.select2').select2();
 
-            $("#type, #location, #company_type, #allocate_company_type").select2({
+            $("#type, #location, #company_type, #allocate_company_type, #under_pabx_details").select2({
                 dropdownParent: $("#newPhoneExtModal")
             });
 
@@ -489,7 +519,7 @@
             $('#location').val('').trigger('change');
             $('#subsc_date').val('');
             $('#subscribe_by').val('');
-            $('#under_pabx_details').val('');
+            $('#under_pabx_details').val('').trigger('change');
             $('#number').val('');
             $('#note').val('');
             $('input[type=radio][name=pabx_sts][value=No]').prop('checked', true);
@@ -711,7 +741,9 @@
             if (data.under_pabx == 1) {
                 $('input[type=radio][name=pabx_sts][value=No]').prop('checked', true);
                 $('.pabx-details').attr('disabled', false);
-                $('#under_pabx_details').val(data.under_pabx_details || '');
+                $('#under_pabx_details').val(data.under_pabx_details).trigger('change');
+
+                // $('#under_pabx_details').val(data.under_pabx_details || '');
             } else {
                 $('input[type=radio][name=pabx_sts][value=Yes]').prop('checked', true);
                 $('#under_pabx_details').attr('disabled', true);
