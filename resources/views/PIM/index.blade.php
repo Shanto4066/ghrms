@@ -1808,7 +1808,7 @@
                                         <div class="col-md-6 col-sm-6 col-lg-6">
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
-                                                    <input type="text" id="office_ext_no" class="form-control"
+                                                    <input type="text" id="office_ext_no" disabled class="form-control"
                                                         placeholder="Enter Ext. Number" name="office_extension"
                                                         value="{{ $emp_contact->office_extension ?? '' }}"
                                                         form="form_contact" autocomplete="off">
@@ -1821,7 +1821,7 @@
                                         <div class="col-md-6 col-sm-6 col-lg-6">
                                             <div class="form-group mt-3">
                                                 <div class="form-label-group in-border">
-                                                    <input type="text" id="office_phone" class="form-control"
+                                                    <input type="text" disabled id="office_phone" class="form-control"
                                                         form="form_contact" placeholder="Enter Phone"
                                                         name="office_phone"
                                                         value="{{ $emp_contact->office_phone ?? '' }}"

@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\PhoneExt;
 
 use App\Http\Controllers\Controller;
+use App\Models\emp\emp_contact as EmpContact;
 use App\Models\PhoneExt\PhoneAssign;
 use App\Models\PhoneExt\PhoneExt;
 use DB;
@@ -48,7 +49,7 @@ class PhoneAssignController extends Controller
 
     public function getDate(Request $request)
     {
-        $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt','assignby'])->get();
+        $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby'])->get();
 
         return DataTables::of($data)->addIndexColumn()->make(true);
     }
@@ -83,6 +84,7 @@ class PhoneAssignController extends Controller
             ]);
 
         } else {
+            // dd($request->type);
             $request->validate([
                 // 'emp_id'      => 'required',
                 'number'      => 'required',
@@ -98,14 +100,47 @@ class PhoneAssignController extends Controller
             $phoneAssign->phone_exts_id        = $request->number;
             $phoneAssign->assign_date          = $request->assign_date ? date('Y-m-d', strtotime($request->assign_date)) : '';
             $phoneAssign->status               = 'Assigned';
-            $phoneAssign->phone_assigned_by            = $request->assign_by;
+            $phoneAssign->phone_assigned_by    = $request->assign_by;
             $phoneAssign->use_as_office_number = $request->use_as_office_number == 'on' ? '1' : '0';
             $phoneAssign->created_by           = Auth::user()->id;
             $phoneAssign->save();
 
-            // if($request->use_as_office_number == 'on'){
+            $number     = PhoneExt::find($request->number);
+            $empcontact = EmpContact::where('emp_mid', $request->emp_id)->first();
+            // dd($empcontact);
+            if ($request->use_as_office_number == 'on') {
+                if ($request->emp_id) {
+                    $empcontact = EmpContact::where('emp_mid', $request->emp_id)->first();
+                    if ($empcontact) {
+                        if ($request->type == 'Landline Phone Number' || $request->type == 'IP Telephone Number') {
+                            $empcontact->office_phone = $number->number;
+                            $empcontact->save();
+                        } else if ($request->type == 'Extension Number') {
+                            $empcontact->office_extension = $number->number;
+                            $empcontact->save();
+                        } else if ($request->type == 'Mobile Number') {
+                            $empcontact->office_mobile = $number->number;
+                            $empcontact->save();
+                        }
+                    } else {
 
-            // }
+                        $empcontact          = new EmpContact();
+                        $empcontact->emp_mid = $request->emp_id;
+                        if ($request->type == 'Landline Phone Number' || $request->type == 'IP Telephone Number') {
+
+                            $empcontact->office_phone = $number->number;
+                            $empcontact->save();
+                        } else if ($request->type == 'Extension Number') {
+                            $empcontact->office_extension = $number->number;
+                            $empcontact->save();
+                        } else if ($request->type == 'Mobile Number') {
+                            $empcontact->office_mobile = $number->number;
+                            $empcontact->save();
+                        }
+                    }
+
+                }
+            }
 
             return response()->json([
                 'status'  => 'success',

@@ -239,6 +239,7 @@
                 if (assignType == '1') {
                     $('.employee_list').show();
                     $('.others').hide();
+                    $('#use_as_office_number').prop('checked', true);
                 } else {
                     $('.employee_list').hide();
                     $('.others').show();
