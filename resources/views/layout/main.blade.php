@@ -86,8 +86,14 @@
 
                 });
                 $('.menu').on('click', function() {
-                    $('.menu').addClass('menu--active');
-                    $('ul').addClass('menu__sub-open');
+                    if ($('.menu').hasClass('menu--active')) {
+                        $('.menu').removeClass('menu--active');
+                        $('ul').removeClass('menu__sub-open');
+                    }else{
+                        $('.menu').addClass('menu--active');
+                        $('ul').addClass('menu__sub-open');
+
+                    }
                 });
 
             });
