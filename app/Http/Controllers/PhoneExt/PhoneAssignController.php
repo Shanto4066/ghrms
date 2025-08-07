@@ -34,6 +34,7 @@ class PhoneAssignController extends Controller
             ->where('status', 'Active')
             ->whereIn('department_id', ['11', '16'])
             ->get();
+
         return view('phone_ext.assign', compact('employees', 'phoneNExts', 'assignBy')); // Assuming you have a view file at resources/views/phone_ext/assign.blade.php
     }
 
