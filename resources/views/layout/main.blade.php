@@ -75,6 +75,18 @@
                     window.feather.replace();
                 }
             });
+            $(document).ready(function() {
+                $('#mobile-menu-toggler').on('click', function() {
+                    // if have class mobile-menu-wrapper
+                    if ($('.hideandseek').hasClass('mobile-menu-wrapper')) {
+                        $('.hideandseek').removeClass('mobile-menu-wrapper');
+                    }else{
+
+                        $('.hideandseek').addClass('mobile-menu-wrapper');
+                    }
+
+                });
+            });
         </script>
 
         @stack('scripts')

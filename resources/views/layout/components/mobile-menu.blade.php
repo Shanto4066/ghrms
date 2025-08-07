@@ -14,7 +14,7 @@
             ->pluck('menu_name')
             ->toArray();
     @endphp
-    <ul class="mobile-menu-wrapper border-top border-theme-29 dark-border-dark-3 py-5">
+    <ul class="mobile-menu-wrapper border-top border-theme-29 dark-border-dark-3 py-5 hideandseek">
         @foreach ($side_menu as $menuKey => $menu)
             @if ($menu == 'devider')
                 <li class="menu__devider my-6"></li>
