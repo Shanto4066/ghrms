@@ -15,10 +15,16 @@ return new class extends Migration
     {
         Schema::create('phone_assigns', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('emp_id');
+            $table->string('assign_type')->comment('Employee,others');
+            $table->string('name')->nullable();
+            $table->unsignedBigInteger('emp_id')->nullable();
+            $table->string('type')->comment('T&T, IP Phone, Extension, etc.');
             $table->unsignedBigInteger('phone_exts_id');
             $table->date('assign_date')->nullable();
+            $table->integer('phone_assigned_by');
             $table->string('status')->default('Assigned');
+            $table->string('use_as_office_number')->default('1');
+
             $table->unsignedInteger('created_by')->nullable();
             $table->unsignedInteger('updated_by')->nullable();
 

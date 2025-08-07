@@ -27,7 +27,13 @@ class PhoneAssignController extends Controller
         $phoneNExts = PhoneExt::where('status', 'active')
             ->with(['branch'])
             ->get();
-        return view('phone_ext.assign', compact('employees', 'phoneNExts')); // Assuming you have a view file at resources/views/phone_ext/assign.blade.php
+
+        $assignBy = DB::table('emps')
+            ->select('id', 'f_name', 'emp_code')
+            ->where('status', 'Active')
+            ->whereIn('department_id', ['11', '16'])
+            ->get();
+        return view('phone_ext.assign', compact('employees', 'phoneNExts', 'assignBy')); // Assuming you have a view file at resources/views/phone_ext/assign.blade.php
     }
 
     /**
@@ -42,8 +48,8 @@ class PhoneAssignController extends Controller
 
     public function getDate(Request $request)
     {
-        $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt'])->get();
-        // dd($data);
+        $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt','assignby'])->get();
+
         return DataTables::of($data)->addIndexColumn()->make(true);
     }
 
@@ -59,12 +65,16 @@ class PhoneAssignController extends Controller
         if ($request->id) {
             $phoneAssign = PhoneAssign::find($request->id);
 
-            $phoneAssign->emp_id        = $request->emp_id;
-            $phoneAssign->phone_exts_id = $request->number;
-            $phoneAssign->assign_date   = $request->assign_date ? date('Y-m-d', strtotime($request->assign_date)) : '';
-
-            $phoneAssign->status     = 'Assigned';
-            $phoneAssign->updated_by = Auth::user()->id;
+            $phoneAssign->assign_type          = $request->assign_type;
+            $phoneAssign->name                 = $request->others_name ?? '';
+            $phoneAssign->type                 = $request->type;
+            $phoneAssign->emp_id               = $request->emp_id;
+            $phoneAssign->phone_exts_id        = $request->number;
+            $phoneAssign->assign_date          = $request->assign_date ? date('Y-m-d', strtotime($request->assign_date)) : '';
+            $phoneAssign->status               = 'Assigned';
+            $phoneAssign->phone_assigned_by    = $request->assign_by;
+            $phoneAssign->use_as_office_number = $request->use_as_office_number == 'on' ? '1' : '0';
+            $phoneAssign->created_by           = Auth::user()->id;
             $phoneAssign->save();
 
             return response()->json([
@@ -74,19 +84,28 @@ class PhoneAssignController extends Controller
 
         } else {
             $request->validate([
-                'emp_id'      => 'required',
+                // 'emp_id'      => 'required',
                 'number'      => 'required',
                 'assign_date' => 'nullable|date',
             ]);
 
-            $phoneAssign                = new PhoneAssign();
-            $phoneAssign->emp_id        = $request->emp_id;
-            $phoneAssign->phone_exts_id = $request->number;
-            $phoneAssign->assign_date   = $request->assign_date ? date('Y-m-d', strtotime($request->assign_date)) : '';
-            $phoneAssign->status        = 'Assigned';
-            $phoneAssign->created_by    = Auth::user()->id;
-            $phoneAssign->updated_by    = Auth::user()->id;
+            $phoneAssign = new PhoneAssign();
+
+            $phoneAssign->assign_type          = $request->assign_type;
+            $phoneAssign->name                 = $request->others_name ?? '';
+            $phoneAssign->type                 = $request->type;
+            $phoneAssign->emp_id               = $request->emp_id;
+            $phoneAssign->phone_exts_id        = $request->number;
+            $phoneAssign->assign_date          = $request->assign_date ? date('Y-m-d', strtotime($request->assign_date)) : '';
+            $phoneAssign->status               = 'Assigned';
+            $phoneAssign->phone_assigned_by            = $request->assign_by;
+            $phoneAssign->use_as_office_number = $request->use_as_office_number == 'on' ? '1' : '0';
+            $phoneAssign->created_by           = Auth::user()->id;
             $phoneAssign->save();
+
+            // if($request->use_as_office_number == 'on'){
+
+            // }
 
             return response()->json([
                 'status'  => 'success',

@@ -57,7 +57,7 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header bg-primary text-white">
-                    <h5 class="modal-title"> <i class="fa fa-phone-alt"></i> New Phone & Ext</h5>
+                    <h5 class="modal-title"> <i class="fa fa-phone-alt"></i> Assign Phone & Ext</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" onclick="closeModal()"
                         aria-label="Close"></button>
                 </div>
@@ -67,6 +67,26 @@
                             <div class="card-body">
                                 <input type="hidden" name="id" id="id">
                                 <div class="row">
+                                    <div class="col-md-3 col-sm-3 col-lg-3">
+
+                                        <div class="d-flex flex-coloumn flex-sm-row mt-2">
+
+                                            <div class="form-check me-2 mt-2 mt-sm-0">
+                                                <input id="radio-switch-5" class="form-check-input" type="radio"
+                                                    form="myform" checked="" name="assign_type" value="1">
+                                                <label class="form-check-label" for="radio-switch-5">Employee</label>
+                                            </div>
+
+                                            <div class="form-check me-2">
+                                                <input id="radio-switch-4" class="form-check-input" type="radio"
+                                                    form="myform" name="assign_type" value="2">
+                                                <label class="form-check-label" for="radio-switch-4">Others</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mt-3 employee_list">
                                     <div class="col-md-12 col-sm-12 col-lg-12">
                                         <div class="form-group mt-2">
                                             <div class="form-label-group in-border">
@@ -76,7 +96,8 @@
                                                     @foreach ($employees as $employee)
                                                         <option value="{{ $employee->id }}">
                                                             {{ $employee->full_name }}
-                                                            [{{ $employee->emp_code }}-{{ $employee->desig_name }}-{{ $employee->depart_name }}-{{ $employee->company }}]
+                                                            [{{ $employee->emp_code }} | {{ $employee->desig_name }} |
+                                                            {{ $employee->depart_name }} | {{ $employee->company }}]
                                                         </option>
                                                     @endforeach
                                                 </select>
@@ -86,24 +107,50 @@
                                     </div>
                                 </div>
 
+                                <div class="row mt-3 others" style="display: none;">
+                                    <div class="col-md-12">
+                                        <div class="form-group mt-2">
+                                            <div class="form-label-group in-border">
+                                                <input type="text" form="myform" class="form-control form-control-sm"
+                                                    name="others_name" id="others_name" placeholder="Enter Name">
+                                                <label for="others_name">Name</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <div class="row">
+                                    <div class="col-md-6 col-sm-6 col-lg-6">
+                                        <div class="form-group mt-2">
+                                            <div class="form-label-group in-border">
+                                                <select class="form-control form-control-sm select2" name="type"
+                                                    form="myform" id="type">
+                                                    <option value="" selected>Select One</option>
+                                                    <option value="Landline Phone Number">Landline Phone Number</option>
+                                                    <option value="Mobile Number">Mobile Number</option>
+                                                    <option value="IP Telephone Number">IP Phone Number</option>
+                                                    <option value="Extension Number"> Extension Number</option>
+                                                </select>
+                                                <label for="type">Type</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <div class="col-md-6 col-sm-6 col-lg-6">
                                         <div class="form-group mt-2">
                                             <div class="form-label-group in-border">
                                                 <select name="number" form="myform" id="number"
                                                     class="form-control select2">
-                                                    <option value="">Select Number</option>
-                                                    @foreach ($phoneNExts as $number)
-                                                        <option value="{{ $number->id }}">
-                                                            {{ $number->number }}
-                                                            [{{ $number->branch->branch_name ?? 'N/A' }}]
-                                                        </option>
-                                                    @endforeach
+                                                    <option value="">Select Type</option>
+
                                                 </select>
                                                 <label for="number" class="form-label">Number</label>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
+
+                                <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group mt-2">
                                             <div class="form-label-group in-border">
@@ -114,23 +161,51 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group mt-2">
+                                            <div class="form-label-group in-border">
+                                                <select name="assign_by" class="form-control select2" form="myform"
+                                                    id="assign_by">
+                                                    <option value="">Select Assign By</option>
+                                                    @foreach ($assignBy as $employee)
+                                                        <option value="{{ $employee->id }}">
+                                                            {{ $employee->f_name }} [{{ $employee->emp_code }}]
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                                <label for="assign_date">Subscribed Date</label>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
 
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" onclick="closeModal()"
-                                    data-bs-dismiss="modal">
-                                    Close</button>
-                                <button type="button" onclick="savePhoneExt()" form="myform"
-                                    class="btn btn-primary">Save</button>
+                                <div class="row employee_list">
+                                    <div class="col-md-6 col-sm-6 col-lg-6 mt-2" style="padding-left: 8px;">
+                                        <p class="text-bold" style="padding-left: 8px;"><b>Use as Office Number</b>
+                                        </p>
+                                        <div class="row" style="padding-left: 8px;">
+                                            <div class="col-md-12">
+                                                <input id="use_as_office_number" form="myform" class="form-check-input1"
+                                                    type="checkbox" name="use_as_office_number" checked="">
+                                                <label class="form-check-label" for="use_as_office_number">Yes</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" onclick="closeModal()"
+                                data-bs-dismiss="modal">
+                                Close</button>
+                            <button type="button" onclick="savePhoneExt()" form="myform"
+                                class="btn btn-primary">Save</button>
+                        </div>
                     </div>
-
                 </form>
             </div>
         </div>
+    </div>
     </div>
 @endsection
 
@@ -140,7 +215,7 @@
         $(document).ready(function() {
             $('.select2').select2();
 
-            $("#emp_id, #number").select2({
+            $("#emp_id, #number,#type, #assign_by").select2({
                 dropdownParent: $("#newPhoneExtModal")
             });
 
@@ -158,6 +233,18 @@
                 $(this).val(picker.startDate.format('DD-MMM-Y'));
             });
 
+            //    assign_type
+            $('input[name="assign_type"]').on('change', function() {
+                var assignType = $(this).val();
+                if (assignType == '1') {
+                    $('.employee_list').show();
+                    $('.others').hide();
+                } else {
+                    $('.employee_list').hide();
+                    $('.others').show();
+                    $('#use_as_office_number').prop('checked', false);
+                }
+            });
             var aTable = $('#EntryTable').DataTable({
                 processing: false,
                 serverSide: false,
@@ -172,26 +259,72 @@
                     "defaultContent": "-",
                     "targets": "_all",
                 }],
-                columns: [{
-                        title: 'SL#',
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex'
-                    },
+                columns: [
+                    // {
+                    //     title: 'SL#',
+                    //     data: 'DT_RowIndex',
+                    //     name: 'DT_RowIndex'
+                    // },
                     {
-                        title: 'Employee',
-                        render: function(data, type, row) {
-                            return row.emp.f_name;
-                        }
-                    },
-                    {
-                        title: 'Assign Number',
+                        title: 'Number',
                         render: function(data, type, row) {
 
                             var number = row.phone_ext.number ? row.phone_ext.number : 'N/A';
+                            // console.log(row.phone_ext.location);
+
+                            var branch = row.phone_ext.branch ? row.phone_ext.branch.branch_name :
+                                'N/A';
                             var html = '';
                             html += '<span class="text-capitalize">' + number + '</span>';
                             // html += '<br>';
-                            // html += '<span class="w3-text-blue">' + under_pabx + '</span>';
+                            // html += '<span class="w3-text-blue">' + branch + '</span>';
+
+                            return html;
+                        }
+                    },
+                    {
+                        title: 'Type',
+                        render: function(data, type, row) {
+                            var type = row.type;
+                            var html = '';
+                            html += '<span class="text-capitalize">' + type + '</span>';
+                            return html;
+                        }
+                    },
+                    {
+                        title: 'Details',
+                        render: function(data, type, row) {
+                            if (row.assign_type == 1) {
+                                var html = '';
+                                console.log(row.emp);
+
+                                html += '<span class="text-capitalize">' + row.emp.full_name +
+                                    '</span>';
+                                html += '<br>';
+                                //  + row.emp.emp_code + ' | '
+                                html += '<span class="w3-text-black">'+row.emp.desig_name + ' | '+ row.emp.depart_name +'</span>';
+                                html += '<br>';
+                                html += '<span class="w3-text-blue">' + row.emp.company + '</span>';
+                                return html;
+                            } else {
+                                var html = '';
+                                html += '<span class="text-capitalize">' + row.name + '</span>';
+                                // html += '<br>';
+                                // html += '<span class="w3-text-blue">' + row.type + '</span>';
+                                return html;
+                            }
+                        }
+                    },
+
+                    {
+                        title: ' Assign By & Date',
+                        render: function(data, type, row) {
+                            var assign_date = moment(row.assign_date).format('DD-MMM-YYYY');
+                            var html = '';
+                            html += '<span class="text-capitalize">' + row.assignby.f_name +
+                                '</span>';
+                            html += '<br>';
+                            html += '<span class="w3-text-blue">' + assign_date + '</span>';
                             return html;
                         }
                     },
@@ -282,5 +415,20 @@
                 }
             });
         }
+
+        const phoneNExts = @json($phoneNExts);
+        $('#type').change(function() {
+            var type = $(this).val();
+            var options = '<option value="">Select Number</option>';
+            if (type) {
+                phoneNExts.forEach(function(phone) {
+                    if (phone.type === type) {
+                        options +=
+                            `<option value="${phone.id}">${phone.number} [${phone.branch.branch_name ?? 'N/A'}]</option>`;
+                    }
+                });
+            }
+            $('#number').html(options);
+        });
     </script>
 @endsection
