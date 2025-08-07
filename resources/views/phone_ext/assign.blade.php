@@ -157,7 +157,7 @@
                                                 <input type="text" form="myform" form="myform"
                                                     class="form-control form-control-sm daterange assign_date"
                                                     name="assign_date" id="assign_date">
-                                                <label for="assign_date">Subscribed Date</label>
+                                                <label for="assign_date">Assign Date</label>
                                             </div>
                                         </div>
                                     </div>
@@ -173,7 +173,7 @@
                                                         </option>
                                                     @endforeach
                                                 </select>
-                                                <label for="assign_date">Subscribed Date</label>
+                                                <label for="assign_date">Assign By</label>
                                             </div>
                                         </div>
                                     </div>
