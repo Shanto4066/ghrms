@@ -80,12 +80,16 @@
                     // if have class mobile-menu-wrapper
                     if ($('.hideandseek').hasClass('mobile-menu-wrapper')) {
                         $('.hideandseek').removeClass('mobile-menu-wrapper');
-                    }else{
-
+                    } else {
                         $('.hideandseek').addClass('mobile-menu-wrapper');
                     }
 
                 });
+                $('.menu').on('click', function() {
+                    $('.menu').addClass('menu--active');
+                    $('ul').addClass('menu__sub-open');
+                });
+
             });
         </script>
 
