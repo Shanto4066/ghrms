@@ -85,16 +85,20 @@
                     }
 
                 });
-                $('.menu').on('click', function() {
-                    if ($('.menu').hasClass('menu--active')) {
-                        $('.menu').removeClass('menu--active');
-                        $('ul').removeClass('menu__sub-open');
-                    }else{
-                        $('.menu').addClass('menu--active');
-                        $('ul').addClass('menu__sub-open');
+                // @foreach ($side_menu as $menuKey => $menu)
 
-                    }
-                });
+
+                    $(".menu").on('click', function() {
+                        if ($('.menu').hasClass('menu--active')) {
+                            $('.menu').removeClass('menu--active');
+                            $('ul').removeClass('menu__sub-open');
+                        } else {
+                            $('.menu').addClass('menu--active');
+                            $('ul').addClass('menu__sub-open');
+
+                        }
+                    });
+                // @endforeach
 
             });
         </script>
