@@ -382,6 +382,8 @@
             $('#number').val('').trigger('change');
             $('#id').val('');
             $('#assign_date').val('');
+            $('#type').val('').trigger('change');
+            $('#assign_by').val('').trigger('change');
         }
 
         function closeModal() {
@@ -390,6 +392,8 @@
             $('#number').val('').trigger('change');
             $('#id').val('');
             $('#assign_date').val('');
+            $('#type').val('').trigger('change');
+            $('#assign_by').val('').trigger('change');
         }
 
         function savePhoneExt() {
