@@ -16,6 +16,7 @@
         <script src="{{ asset('dist/js/app.js') }}"></script>
         <script src="https://unpkg.com/feather-icons"></script>
         <script src="{{ asset('dist/js/side-menu.js') }}"></script>
+        <script src="{{ asset('dist/js/mobile-menu.js') }}"></script>
         <script src="{{ asset('resources/js/jquery.rotate.js') }}"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.js"></script>

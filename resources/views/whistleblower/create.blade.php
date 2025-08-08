@@ -39,6 +39,22 @@
                 transform: rotate(1turn)
             }
         }
+
+        .select2-container--default .select2-selection--single {
+            height:40px !important;
+            line-height: 1.5 !important;
+            padding: 0.5rem 0.75rem !important;
+            font-size: 1rem !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 1.5 !important;
+            padding-left: 0 !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 40px !important;
+        }
     </style>
     <div class="container mt-4">
         <div class="d-flex justify-content-between align-items-center">
@@ -50,13 +66,14 @@
         <div class="border border-primary p-3 rounded">
             <form id="saveThreadForm" enctype="multipart/form-data">
                 @csrf
-                <div class="d-flex align-items-right">
-                    <span class="text-danger small">[
-                        Keep in safe, it will need for continue conversion if you loss you can't see replying
-                        messages ]</span>
-                    <div class="col-md-3">
+                <div class="d-flex mb-3">
+                    <div class="me-auto p-2">
+                    </div>
+                    <div class="p-2 border-start border-primary">
                         <div class="position-relative">
-                            <label for="sender_token" class="form-label">Security Token</label>
+                            <label for="sender_token" class="form-label"><span class="text-danger small">[Keep in safe, it
+                                    will need for continue conversion if you loss you can't see replying messages
+                                    ]</span></label>
                             <input type="text" readonly class="form-control form-control-lg border-danger"
                                 id="sender_token" name="sender_token" required>
                             <span id="sender_tokenCount"
@@ -67,59 +84,70 @@
                         </div>
                     </div>
                 </div>
+
+
+
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="category" class="form-label">Category</label>
-                            <select class="form-control select2" id="category" name="category" required>
-                                <option value="">Select Category</option>
-                                @foreach ($categories as $category)
-                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
-                                @endforeach
-                            </select>
+                        <div class="row mb-1">
+                            <label for="staticEmail" class="col-sm-2 col-form-label">Category</label>
+                            <div class="col-sm-10">
+                                <select class="form-control select2" id="category" name="category" required>
+                                    <option value="">Select Category</option>
+                                    @foreach ($categories as $category)
+                                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mb-1">
+                            <label for="inputPassword" class="col-sm-2 col-form-label">To</label>
+                            <div class="col-sm-10">
+                                <select class="form-control select2" id="recipient_id" name="recipient_id" required>
+                                    <option value="">Select Recipient</option>
+                                    @foreach ($users as $user)
+                                        @if ($user->email)
+                                            <option value="{{ $user->id }}">{{ $user->name }}
+                                                ({{ $user->email }})
+                                            </option>
+                                        @else
+                                            <option value="{{ $user->id }}">{{ $user->name }}
+                                                ({{ $user->staff_id }})
+                                            </option>
+                                        @endif
+                                    @endforeach
+                                </select>
+                            </div>
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="recipient_id" class="form-label">To</label>
-                            <select class="form-control select2" id="recipient_id" name="recipient_id" required>
-                                <option value="">Select Recipient</option>
-                                @foreach ($users as $user)
-                                    @if ($user->email)
-                                        <option value="{{ $user->id }}">{{ $user->name }}
-                                            ({{ $user->email }})
-                                        </option>
-                                    @else
-                                        <option value="{{ $user->id }}">{{ $user->name }}
-                                            ({{ $user->staff_id }})
-                                        </option>
-                                    @endif
-                                @endforeach
-                            </select>
-                        </div>
+
                     </div>
                 </div>
-                <div class="row">
 
-                    <div class="col-md-9">
-                        <div class="mb-3">
-                            <label for="subject" class="form-label">Subject</label>
-                            <input type="text" class="form-control form-control-lg" id="subject" name="subject"
-                                required>
+                <div class="row mt-1">
+                    <div class="col-md-6 mb-3">
+                        <div class="row">
+                            <label for="staticEmail" class="col-sm-2 col-form-label">Subject</label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control form-control-lg bg-white" id="subject" name="subject"
+                                    required autocomplete="off">
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="mb-3">
                     <label for="message" class="form-label">Message</label>
-                    <textarea class="form-control" id="message" name="message" rows="10" required></textarea>
+                    <textarea class="form-control bg-white" id="message" name="message" rows="10" required></textarea>
                 </div>
                 <div class="mb-3">
                     <label for="attachment" class="form-label">Attachment (optional)</label>
-                    <input type="file" class="form-control" id="attachment" name="attachment">
+                    <input type="file" class="form-control bg-white" id="attachment" name="attachment">
                 </div>
                 <div class="text-end">
-                    <button type="button" class="btn btn-primary" onclick="storeThread()"><i class="far fa-paper-plane me-1"></i> Send</button>
+                    <button type="button" class="btn btn-primary" onclick="storeThread()"><i
+                            class="far fa-paper-plane me-1"></i> Send</button>
                 </div>
             </form>
         </div>

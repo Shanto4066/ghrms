@@ -57,7 +57,7 @@
                     render: function(data, type, row) {
                         var process_type = row.process_type;
                         var bonus_type = row.bonus_type ?? '';
-                        var process_date = moment(row.process_date).format('d-MMM-YYYY');
+                        var process_date = moment(row.process_date).format('DD-MMM-YYYY');
                         var icon = process_type === 'Salary' ?
                             '<i class="fa fa-money-bill-wave text-success"></i>' :
                             '<i class="fa fa-gift text-warning"></i>';

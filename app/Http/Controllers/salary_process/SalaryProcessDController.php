@@ -247,6 +247,9 @@ class SalaryProcessDController extends Controller
                 $row->company_name = $companyName;
                 return $row;
             });
+
+        // dd($salarySummery);
+
         return DataTables::of($salarySummery)
         ->addIndexColumn()
         ->make(true);

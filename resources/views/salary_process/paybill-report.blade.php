@@ -336,9 +336,9 @@
                             <small>({{ $employee['designation'] }})</small>
                         </td>
                         <td class="employee-details">
-                            {{ $employee['doj'] ? \Carbon\Carbon::parse($employee['doj'])->format('d.m.y') : '' }}</td>
+                            {{ $employee['doj'] ? \Carbon\Carbon::parse($employee['doj'])->format('d-M-y') : '' }}</td>
                         <td class="employee-details">
-                            {{ $employee['confirmation_date'] ? \Carbon\Carbon::parse($employee['confirmation_date'])->format('d.m.y') : '' }}
+                            {{ $employee['confirmation_date'] ? \Carbon\Carbon::parse($employee['confirmation_date'])->format('d-M-y') : '' }}
                         </td>
                         <td class="employee-details">{{ $employee['payment_type'] ?? 'BANK' }}</td>
 
