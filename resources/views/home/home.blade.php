@@ -432,60 +432,60 @@
 
         Chart.register(ChartDataLabels);
 
-        var chart = new Chart('myChart', {
-            type: 'pie',
-            data: {
-                labels: title,
-                datasets: [{
-                    backgroundColor: ["#02166a", "#ffb300", "#01809e"],
-                    data: ctn
-                }]
-            },
-            options: {
-                onClick: function(evt, activeels, x) {
-                    var lvl = chart.data.labels[activeels[0].index];
-                    var val = chart.data.datasets[0].data[activeels[0].index];
-                },
-                responsive: true,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: "right",
-                        labels: {
-                            color: '#607D8B',
-                            padding: 2,
-                            font: {
-                                size: 12,
-                                family: 'Montserrat',
-                            }
-                        }
-                    },
-                    datalabels: {
-                        color: 'white',
-                        textAlign: 'center',
-                        labels: {
-                            title: {
-                                font: {
-                                    size: 18,
-                                    family: 'Montserrat',
-                                }
-                            }
-                        },
-                        formatter: function(value, ctx) {
-                            var index = ctx.dataIndex;
-                            var label = ctx.chart.data.labels[index];
-                            // return label + '\n' + value;
-                            return value;
-                        }
-                    }
+        // var chart = new Chart('myChart', {
+        //     type: 'pie',
+        //     data: {
+        //         labels: title,
+        //         datasets: [{
+        //             backgroundColor: ["#02166a", "#ffb300", "#01809e"],
+        //             data: ctn
+        //         }]
+        //     },
+        //     options: {
+        //         onClick: function(evt, activeels, x) {
+        //             var lvl = chart.data.labels[activeels[0].index];
+        //             var val = chart.data.datasets[0].data[activeels[0].index];
+        //         },
+        //         responsive: true,
+        //         plugins: {
+        //             legend: {
+        //                 display: true,
+        //                 position: "right",
+        //                 labels: {
+        //                     color: '#607D8B',
+        //                     padding: 2,
+        //                     font: {
+        //                         size: 12,
+        //                         family: 'Montserrat',
+        //                     }
+        //                 }
+        //             },
+        //             datalabels: {
+        //                 color: 'white',
+        //                 textAlign: 'center',
+        //                 labels: {
+        //                     title: {
+        //                         font: {
+        //                             size: 18,
+        //                             family: 'Montserrat',
+        //                         }
+        //                     }
+        //                 },
+        //                 formatter: function(value, ctx) {
+        //                     var index = ctx.dataIndex;
+        //                     var label = ctx.chart.data.labels[index];
+        //                     // return label + '\n' + value;
+        //                     return value;
+        //                 }
+        //             }
 
-                }
-            }
+        //         }
+        //     }
 
-        });
+        // });
     </script>
 
-    <script>
+    {{-- <script>
         var retina = window.devicePixelRatio,
             // Math shorthands
             PI = Math.PI,
@@ -974,5 +974,5 @@
                 confetti.resize();
             });
         });
-    </script>
+    </script> --}}
 @endsection

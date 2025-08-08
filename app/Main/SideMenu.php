@@ -358,7 +358,7 @@ class SideMenu
                 ],
             ],
 
-            'In Lieu'       => [
+            'In_Lieu'       => [
                 'icon'     => 'clipboard',
                 'title'    => 'In Lieu',
                 'sub_menu' => [
@@ -384,7 +384,7 @@ class SideMenu
                 ],
             ],
 
-            'Duty Travel'   => [
+            'Duty_Travel'   => [
                 'icon'     => 'flag',
                 'title'    => 'Duty Travel',
                 'sub_menu' => [
@@ -451,7 +451,7 @@ class SideMenu
                 ],
             ],
 
-            'Phone&Ext'        => [
+            'Phone_Ext'        => [
                 'icon'     => 'phone',
                 'title'    => 'Phone & Ext',
                 'sub_menu' => [
@@ -463,6 +463,14 @@ class SideMenu
                             'layout' => 'side-menu',
                         ],
                         'title'      => 'Phone & Ext Inventory',
+                    ],
+                    'assign_phone_ext' => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'phoneAssign.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Assign Phone & Ext',
                     ]
                 ],
             ],

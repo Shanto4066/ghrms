@@ -43,6 +43,7 @@ use App\Http\Controllers\Leave\LeaveApprovalController;
 use App\Http\Controllers\payroll\PayrollItemController;
 use App\Http\Controllers\add_shifts\AddShiftsController;
 use App\Http\Controllers\Leave\InlieuApprovalController;
+use App\Http\Controllers\PhoneExt\PhoneAssignController;
 use App\Http\Controllers\Attendance\AttendanceController;
 use App\Http\Controllers\payroll\PayrollMasterController;
 use App\Http\Controllers\role\AssingPermissionController;
@@ -462,6 +463,12 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/phone-extension-list', [PhoneExtController::class, 'index'])->name('phone.index');
     Route::get('/get-phone-extension-data', [PhoneExtController::class, 'getDate'])->name('phone.get-phone-&-extension-data');
     Route::post('/store-phone-extension', [PhoneExtController::class, 'store'])->name('phone.store');
+    Route::get('/delete-phone-extension', [PhoneExtController::class, 'destroy'])->name('phone.destroy');
+
+    // phone assign part
+    Route::get('/phone-assign-list', [PhoneAssignController::class, 'index'])->name('phoneAssign.index');
+    Route::get('/get-phone-assign-data', [PhoneAssignController::class, 'getDate'])->name('phoneAssign.get-phone-assign-data');
+    Route::post('/storeassign-phone-extension', [PhoneAssignController::class, 'store'])->name('phoneAssign.store');
 
     // kpi period part
     Route::get('/kpi-period-list', [KpiPeriodController::class, 'index'])->name('kpi.index');

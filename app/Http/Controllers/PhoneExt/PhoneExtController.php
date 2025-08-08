@@ -1,12 +1,11 @@
 <?php
 namespace App\Http\Controllers\PhoneExt;
 
-use App\Models\Kpi\Kpi;
-use Illuminate\Http\Request;
-use App\Models\PhoneExt\PhoneExt;
-use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use App\Models\PhoneExt\PhoneExt;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 
 class PhoneExtController extends Controller
@@ -21,16 +20,16 @@ class PhoneExtController extends Controller
         $branches = DB::table('branches')->select('id', 'branch_name')->get();
 
         $BU = DB::table('company_bu_levels as tbu')
-            ->select('tbu.id','tbu.bu_name as text','tbu.bu_code as cod')->get();
+            ->select('tbu.id', 'tbu.bu_name as text', 'tbu.bu_code as cod')->get();
 
         $SBU = DB::table('company_sbu_levels as tbu')
-            ->select('tbu.id','tbu.sbu_name as text','tbu.sbu_code as cod')->get();
+            ->select('tbu.id', 'tbu.sbu_name as text', 'tbu.sbu_code as cod')->get();
 
         $BRAND = DB::table('company_brand_levels as tbu')
-            ->select('tbu.id','tbu.brand_name as text','tbu.brand_code as cod')
+            ->select('tbu.id', 'tbu.brand_name as text', 'tbu.brand_code as cod')
             ->get();
 
-        return view('phone_ext.index', compact('branches','BU','SBU','BRAND')); // Assuming you have a view file at resources/views/phone_ext/index.blade.php
+        return view('phone_ext.index', compact('branches', 'BU', 'SBU', 'BRAND')); // Assuming you have a view file at resources/views/phone_ext/index.blade.php
     }
 
     /**
@@ -40,28 +39,8 @@ class PhoneExtController extends Controller
      */
     public function getDate(Request $request)
     {
-
-        // $data = PhoneExt::with('createdBy')->get();
-        $data = PhoneExt::with('createdBy')->select('phone_ext.*')
-            ->leftJoin('company_bu_levels as bu', function ($join) {
-                $join->on('phone_ext.subscription_company', '=', 'bu.id')
-                    ->where('phone_ext.company_type', '=', 'BU');
-            })
-            ->leftJoin('company_sbu_levels as sbu', function ($join) {
-                $join->on('phone_ext.subscription_company', '=', 'sbu.id')
-                    ->where('phone_ext.company_type', '=', 'SBU');
-            })
-            ->leftJoin('company_brand_levels as bo', function ($join) {
-                $join->on('phone_ext.subscription_company', '=', 'bo.id')
-                    ->where('phone_ext.company_type', '=', 'BO');
-            })
-            ->addSelect(DB::raw('CASE WHEN phone_ext.company_type = "BU" THEN bu.bu_name
-                WHEN phone_ext.company_type = "SBU" THEN sbu.sbu_name
-                WHEN phone_ext.company_type = "BO" THEN bo.brand_name
-                ELSE phone_ext.subscription_company
-                END AS company_name'))
-            ->get();
-            dd($data);
+        $data = PhoneExt::with(['createdBy', 'bu', 'sbu', 'bo', 'al_bu', 'al_sbu', 'al_bo', 'branch'])->get();
+        // dd($data);
         return DataTables::of($data)->addIndexColumn()->make(true);
     }
 
@@ -73,37 +52,64 @@ class PhoneExtController extends Controller
      */
     public function store(Request $request)
     {
-        // dd($request->all());
-        // Validate the request data
-        $request->validate([
-            'number' => 'nullable|string|max:10',
-        ]);
 
-        // Create a new phone extension record
-        $phoneExt = new PhoneExt();
+        if ($request->id) {
+            $phoneExt = PhoneExt::find($request->id);
 
-        $phoneExt->type = $request->type;
-        $phoneExt->number = $request->number;
-        $phoneExt->number_type  = $request->number_type;
-        $phoneExt->company_type = $request->company_type;
-        $phoneExt->subscription_company = $request->subscription_company;
-        $phoneExt->individual_person_name   = $request->individual_person_name;
-        $phoneExt->allocation_company_type  = $request->allocation_company_type;
-        $phoneExt->allocation_company   = $request->allocation_company;
-        $phoneExt->allocated_company    = $request->allocated_company;
-        $phoneExt->under_pabx   = $request->under_pabx ? true : false;
-        $phoneExt->under_pabx_details   = $request->under_pabx_details;
-        $phoneExt->subscription_date    = $request->subscription_date;
-        $phoneExt->location = $request->location;
-        $phoneExt->note = $request->note;
-        $phoneExt->created_by = Auth::id();
+            $phoneExt->type                    = $request->type;
+            $phoneExt->number                  = $request->number;
+            $phoneExt->number_type             = $request->number_type;
+            $phoneExt->company_type            = $request->company_type;
+            $phoneExt->subscription_company    = $request->subscription_company;
+            $phoneExt->individual_person_name  = $request->subscribe_by;
+            $phoneExt->allocation_company_type = $request->allocate_company_type;
+            $phoneExt->allocation_company      = $request->allocated_company;
+            $phoneExt->under_pabx              = $request->pabx_sts == 'No' ? 1 : 0;
+            $phoneExt->under_pabx_details      = $request->under_pabx_details;
+            $phoneExt->subscription_date       = $request->subsc_date ? date('Y-m-d', strtotime($request->subsc_date)) : '';
+            $phoneExt->location                = $request->location;
+            $phoneExt->note                    = $request->note;
+            $phoneExt->status                  = $phoneExt->status;
+            $phoneExt->created_by              = Auth::id();
 
-        $phoneExt->save();
+            $phoneExt->save();
 
-        return  response()->json([
-            'status' => 'success',
-            'message' => 'Phone extension created successfully.'
-        ]);
+            return response()->json([
+                'status'  => 'success',
+                'message' => 'Phone extension updated successfully.',
+            ]);
+        } else {
+            // Validate the request data
+            $test = $request->validate([
+                'number' => 'string|max:18|unique:phone_exts,number',
+            ]);
+            // Create a new phone extension record
+            $phoneExt = new PhoneExt();
+
+            $phoneExt->type                    = $request->type;
+            $phoneExt->number                  = $request->number;
+            $phoneExt->number_type             = $request->number_type;
+            $phoneExt->company_type            = $request->company_type;
+            $phoneExt->subscription_company    = $request->subscription_company;
+            $phoneExt->individual_person_name  = $request->subscribe_by;
+            $phoneExt->allocation_company_type = $request->allocate_company_type;
+            $phoneExt->allocation_company      = $request->allocated_company;
+            $phoneExt->under_pabx              = $request->pabx_sts == 'No' ? 1 : 0;
+            $phoneExt->under_pabx_details      = $request->under_pabx_details;
+            $phoneExt->subscription_date       = $request->subsc_date ? date('Y-m-d', strtotime($request->subsc_date)) : '';
+            $phoneExt->location                = $request->location;
+            $phoneExt->note                    = $request->note;
+            $phoneExt->status                  = 'Active'; // Default status
+
+            $phoneExt->created_by = Auth::id();
+
+            $phoneExt->save();
+
+            return response()->json([
+                'status'  => 'success',
+                'message' => 'Phone extension created successfully.',
+            ]);
+        }
     }
 
     /**
@@ -146,8 +152,20 @@ class PhoneExtController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Request $request)
     {
-        //
+        $phoneExt = PhoneExt::find($request->del_id);
+        if ($phoneExt) {
+            $phoneExt->delete();
+            return response()->json([
+                'types'   => 's',
+                'message' => 'Phone extension deleted successfully.',
+            ]);
+        } else {
+            return response()->json([
+                'types'   => 'e',
+                'message' => 'Phone extension not found.',
+            ], 404);
+        }
     }
 }

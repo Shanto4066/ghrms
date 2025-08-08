@@ -59,7 +59,6 @@ class KpiController extends Controller
             $departments = departments::whereIn('id', $users_in_charge_depts)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
             // dd($departments);
         }
-
         // Return the KPIs to the view
         return view('kpi.kpi.index', compact('periods', 'kras', 'departments'));
     }
@@ -114,6 +113,7 @@ class KpiController extends Controller
 
     public function store(Request $request)
     {
+        // dd($request->all());
 
         try {
             DB::beginTransaction();
@@ -150,13 +150,22 @@ class KpiController extends Controller
 
     public function kpiConfig()
     {
+
         $kras    = Kra::where('status', 1)->get(['id', 'kra_name','department_id']);
         $emp_mid = Auth::user()->emp_id;
 
         $emp_info = DB::table('v_emp_info')->where('id', $emp_mid)->first();
 
         // all departments
-        $departments = departments::where('depart_status', 1)->get();
+        // $departments = departments::where('depart_status', 1)->get();
+        $departments = Kra::select('department_id')
+            ->where('status', 1)
+            ->distinct()
+            ->get()
+            ->map(function ($item) {
+                return departments::find($item->department_id);
+            });
+        // dd($departments);
         // $kraConfigs = KraConfigure::where('department_id', $emp_info->department_id)->get();
         if (Auth::user()->role_id == 1) {
             # code...
@@ -221,32 +230,34 @@ class KpiController extends Controller
 
     public function SaveKraConfiguration(Request $request)
     {
-        // dd($request->all());
         // Debug: Log received data
 
         $data = $request->input('selectedData'); // expects array of {kra_id, department_id}
 
         // Get user's department as fallback
+        // dd($data);
         $emp_info = DB::table('v_emp_info')->where('id', Auth::user()->emp_id)->first();
         $defaultDepartmentId = $emp_info->department_id ?? 1;
-
+        // dd($data);
         // Optional: Remove existing configs for this department before saving new ones
-        if (! empty($data)) {
-            $departmentId = $data[0]['department_id'] ?? $defaultDepartmentId;
+        if (!empty($data)) {
+            // dd($data[0]['department_id']);
+            $departmentId =  $defaultDepartmentId;
             KraConfigure::where('department_id', $departmentId)->delete();
         }
 
+        // dd($data);
         foreach ($data as $item) {
             // Ensure department_id is not null
-            $departmentId = $item['department_id'] ?? $defaultDepartmentId;
-
+            $departmentId =  $defaultDepartmentId;
+            // dd($departmentId);
             KraConfigure::create([
                 'kra_id'        => $item['kra_id'],
                 'department_id' => $departmentId,
-                'emp_mid'       => Auth::user()->emp_id,
-                'created_by'    => Auth::user()->emp_id,
+                'emp_mid'       => Auth::user()->emp_id ?? '1',
+                'created_by'    => Auth::user()->emp_id ?? '1',
                 'created_at'    => now(),
-                'updated_by'    => Auth::user()->emp_id,
+                'updated_by'    => Auth::user()->emp_id ?? '1',
             ]);
         }
 
