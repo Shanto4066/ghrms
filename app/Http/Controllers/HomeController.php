@@ -72,7 +72,8 @@ class HomeController extends Controller
 
         $weekends_in_year = [];
         $date = new \DateTime();
-        $date->setISODate($date->format('Y'), 2);
+
+        $date->setISODate($date->format('Y'),1,5); //(year, week, 5=friday)
 
         while ($date->format('Y') === $today->format('Y')) {
             if (in_array($date->format('l'), $dataweek)) {

@@ -2,12 +2,12 @@
 @push('css')
     <style>
         /* h1,
-                                    h2 {
+                                                h2 {
 
-                                        text-align: center;
-                                        margin: 0;
-                                        font-family: 'Sen', sans-serif;
-                                    } */
+                                                    text-align: center;
+                                                    margin: 0;
+                                                    font-family: 'Sen', sans-serif;
+                                                } */
 
         #confetti {
             left: 300;
@@ -424,7 +424,7 @@
 
 
 @section('script')
-<script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.4.0/fullcalendar.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.4.0/fullcalendar.min.js"></script>
     <script>
         $('.select2').select2();
 
@@ -505,26 +505,23 @@
 
 
         $('#calendar').fullCalendar({
-                header: {
-                    left: 'prev, next today',
-                    center: 'title',
-                    // right: 'month, agendaWeek, agendaDay',
-                },
-                events: holiday,
-                selectable: true,
-                // selectHelper: true,
+            header: {
+                left: 'prev, next today',
+                center: 'title',
+            },
+            aspectRatio: 2,
+            events: holiday,
+            selectable: false,
+            editable: true,
 
-                editable: true,
-
-
-                selectAllow: function(event)
-                {
-                    return moment(event.start).utcOffset(false).isSame(moment(event.end).subtract(1, 'second').utcOffset(false), 'day');
-                },
+            selectAllow: function(event) {
+                return moment(event.start).utcOffset(false).isSame(moment(event.end).subtract(1, 'second')
+                    .utcOffset(false), 'day');
+            },
 
 
 
-            });
+        });
     </script>
 
     <script>
