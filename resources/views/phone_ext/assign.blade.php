@@ -243,7 +243,7 @@
         $(document).ready(function() {
             $('.select2').select2();
 
-            $("#emp_id, #number,#type, #assign_by,#location").select2({
+            $("#emp_id,#number,#type,#assign_by,#location").select2({
                 dropdownParent: $("#newPhoneExtModal")
             });
 
