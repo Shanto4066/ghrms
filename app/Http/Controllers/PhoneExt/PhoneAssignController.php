@@ -52,7 +52,7 @@ class PhoneAssignController extends Controller
 
     public function getDate(Request $request)
     {
-        $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby'])->get();
+        $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby','branch'])->get();
 
         return DataTables::of($data)->addIndexColumn()->make(true);
     }

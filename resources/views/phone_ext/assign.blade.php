@@ -261,7 +261,6 @@
                 $(this).val(picker.startDate.format('DD-MMM-Y'));
             });
 
-            //    assign_type
             $('input[name="assign_type"]').on('change', function() {
                 var assignType = $(this).val();
                 if (assignType == '1') {
@@ -274,6 +273,8 @@
                     $('#use_as_office_number').prop('checked', false);
                 }
             });
+
+            // data table
             var aTable = $('#EntryTable').DataTable({
                 processing: false,
                 serverSide: false,
@@ -342,6 +343,18 @@
                                 // html += '<span class="w3-text-blue">' + row.type + '</span>';
                                 return html;
                             }
+                        }
+                    },
+                    {
+                        title:'Location',
+                        render: function(data, type, row) {
+                            var location = row.branch ? row.branch.branch_name : 'Empty';
+                            var site_details = row.site_details ? row.site_details : '';
+                            var html = '';
+                            html += '<span class="text-capitalize">' + location + '</span>';
+                            html += '<br>';
+                            html += '<span class="w3-text-blue">' + site_details + '</span>';
+                            return html;
                         }
                     },
 
@@ -457,6 +470,7 @@
         }
 
         const phoneNExts = @json($phoneNExts);
+
         $('#type').change(function() {
             var type = $(this).val();
             var options = '<option value="">Select Number</option>';
