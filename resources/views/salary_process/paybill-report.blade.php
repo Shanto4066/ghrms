@@ -17,16 +17,34 @@
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            font-size: 11px;
-            line-height: 1.5;
+            font-size: 10px;
+            line-height: 1.2;
             color: #1a1a1a;
             font-weight: 400;
         }
 
+        /* A4 Landscape Settings */
+        @page {
+            size: A4 landscape;
+            margin: 15mm 10mm 15mm 10mm;
+        }
+
+        .page {
+            width: 100%;
+            min-height: 100vh;
+            page-break-after: always;
+            padding: 35px 10px 5px 30px;
+            position: relative;
+        }
+
+        .page:last-child {
+            page-break-after: avoid;
+        }
+
         .container {
-            max-width: 1200px;
+            max-width: 100%;
             margin: 0 auto;
-            padding: 20px;
+            padding: 10px;
         }
 
         .header {
@@ -68,7 +86,7 @@
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 20px;
-            font-size: 10px;
+            font-size: 9px;
         }
 
         .salary-table th,
@@ -78,8 +96,30 @@
             text-align: center;
             vertical-align: middle;
             font-family: inherit;
-            font-size: 11px;
+            font-size: 9px;
             font-weight: 400;
+        }
+
+        /* Name column left alignment */
+        .salary-table th:nth-child(2),
+        .salary-table td:nth-child(2) {
+            text-align: left;
+        }
+
+        /* JD, CD, PM columns (3rd, 4th, 5th columns) center alignment */
+        .salary-table th:nth-child(3),
+        .salary-table td:nth-child(3),
+        .salary-table th:nth-child(4),
+        .salary-table td:nth-child(4),
+        .salary-table th:nth-child(5),
+        .salary-table td:nth-child(5) {
+            text-align: center;
+        }
+
+        /* All columns from 6th column onwards (payroll items) right alignment */
+        .salary-table th:nth-child(n+6),
+        .salary-table td:nth-child(n+6) {
+            text-align: right;
         }
 
         .salary-table th {
@@ -91,6 +131,7 @@
 
         .employee-details {
             text-align: left;
+            margin-left: 5px !important;
             font-size: 11px;
             font-family: inherit;
             font-weight: 400;
@@ -112,10 +153,26 @@
             border-top: 2px solid #dee2e6;
         }
 
+        .page-summary {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            border-top: 2px solid #dee2e6;
+        }
+
+        .grand-total-row {
+            background-color: #e3f2fd;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
         .footer {
-            margin-top: 70px;
+            margin-top: 20px;
             display: flex;
             justify-content: space-between;
+            position: absolute;
+            bottom: 20px;
+            left: 40px;
+            right: 10px;
         }
 
         .approval-line {
@@ -123,10 +180,18 @@
             padding-top: 8px;
             font-size: 11px;
             text-align: center;
-            width: 150px;
+            width: 120px;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             font-weight: 500;
             color: #1a1a1a;
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 10px;
+            color: #666;
         }
 
         .no-print {
@@ -143,7 +208,7 @@
             }
 
             .container {
-                padding: 10px;
+                padding: 5px;
             }
 
             .salary-table {
@@ -153,6 +218,10 @@
             .salary-table th,
             .salary-table td {
                 padding: 2px 1px;
+            }
+
+            .page {
+                page-break-after: always;
             }
         }
 
@@ -184,6 +253,7 @@
                 display: none;
             }
         }
+
         .address-row {
             display: flex;
             justify-content: space-between;
@@ -191,15 +261,18 @@
             margin-bottom: 8px;
             gap: 10px;
         }
+
         .company-address {
             flex: 1;
             text-align: left;
         }
+
         .print-info {
             flex-shrink: 0;
             text-align: right;
             min-width: 220px;
         }
+
         .print-info-table {
             text-align: right;
             font-size: 10px;
@@ -208,6 +281,7 @@
             margin-top: 8px;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
+
         .abbreviations {
             font-size: 9px;
             color: #999;
@@ -215,12 +289,14 @@
             margin-top: 2px;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
+
         .abbreviations h4 {
             font-size: 10px;
             font-weight: 600;
             margin-bottom: 2px;
             color: #393232;
         }
+
         .abbreviations p {
             font-size: 9px;
             color: #535151;
@@ -234,167 +310,222 @@
         <i class="fa fa-print"></i> Print Report
     </button>
 
-    <div class="container">
-        <!-- Header -->
-        <div class="header">
-            <div class="company-name">
-                {{ $companyInfo ? $companyInfo->bu_name ?? ($companyInfo->sbu_name ?? $companyInfo->brand_name) : 'Company Name' }}
-            </div>
-            <div class="document-title">
-                Pay Bill - {{ \Carbon\Carbon::parse($salaryProcessM->process_date)->format('M-Y') }}
-            </div>
-            <div class="address-row">
-                <div class="company-address">
-                    {{ $companyInfo ? Str::title($companyInfo->bu_full_address ?? ($companyInfo->sbu_full_address ?? $companyInfo->brand_full_address)) : 'Company Address' }}
+    @php
+        $itemsPerPage = 17;
+        $totalEmployees = count($employees);
+        $totalPages = ceil($totalEmployees / $itemsPerPage);
+        $grandTotalReceivable = 0;
+        $grandTotalDeduction = 0;
+        $grandTotalNetPay = 0;
+        $columnTotals = [];
+
+        // Initialize column totals
+        foreach ($payrollItems as $payrollItem) {
+            $columnTotals[$payrollItem->id] = 0;
+        }
+
+        // Calculate grand totals
+        foreach ($employees as $employee) {
+            $employeeTotalReceivable = 0;
+            $employeeTotalDeduction = 0;
+
+            foreach ($employee['payroll_items'] as $payrollItemId => $payrollItem) {
+                if ($payrollItem['item_type'] == 1 || $payrollItem['item_type'] == 2) {
+                    $employeeTotalReceivable += $payrollItem['amount'];
+                } elseif ($payrollItem['item_type'] == 3) {
+                    $employeeTotalDeduction += $payrollItem['amount'];
+                }
+                $columnTotals[$payrollItemId] += $payrollItem['amount'];
+            }
+
+            $grandTotalReceivable += $employeeTotalReceivable;
+            $grandTotalDeduction += $employeeTotalDeduction;
+            $grandTotalNetPay += $employeeTotalReceivable - $employeeTotalDeduction;
+        }
+    @endphp
+
+    @for ($page = 1; $page <= $totalPages; $page++)
+        <div class="page">
+            <div class="container">
+                <!-- Header -->
+                <div class="header">
+                    <div class="company-name">
+                        {{ $companyInfo ? $companyInfo->bu_name ?? ($companyInfo->sbu_name ?? $companyInfo->brand_name) : 'Company Name' }}
+                    </div>
+                    <div class="document-title">
+                        Pay Bill - {{ \Carbon\Carbon::parse($salaryProcessM->process_date)->format('M-Y') }}
+                    </div>
+                    <div class="address-row">
+                        <div class="company-address">
+                            {{ $companyInfo ? Str::title($companyInfo->bu_full_address ?? ($companyInfo->sbu_full_address ?? $companyInfo->brand_full_address)) : 'Company Address' }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Abbreviations -->
+                <div class="abbreviations">
+                    <h4>Abbreviations:</h4>
+                    <p>
+                        @foreach ($allAbbreviations as $abbr)
+                            <strong>{{ $abbr['abbr'] }}</strong>=<span>{{ $abbr['full_name'] }}</span>
+                            @if (!$loop->last)
+                                |
+                            @endif
+                        @endforeach
+                    </p>
+                    {{-- {{ dd($allAbbreviations) }} --}}
+                </div>
+
+                <div class="print-info-table">
+                    Print Date: {{ \Carbon\Carbon::now()->format('l F d Y g:i A') }}
+                </div>
+
+                <!-- Salary Table -->
+                <table class="salary-table">
+                    <thead>
+                        <tr>
+                            @foreach ($allAbbreviations as $abbr)
+                                <th>{{ $abbr['abbr'] }}</th>
+                            @endforeach
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @php
+                            $pageTotalReceivable = 0;
+                            $pageTotalDeduction = 0;
+                            $pageTotalNetPay = 0;
+                            $pageColumnTotals = [];
+
+                            // Initialize page column totals
+                            foreach ($payrollItems as $payrollItem) {
+                                $pageColumnTotals[$payrollItem->id] = 0;
+                            }
+
+                            $startIndex = ($page - 1) * $itemsPerPage;
+                            $endIndex = min($startIndex + $itemsPerPage, $totalEmployees);
+                            $pageEmployees = $employees->slice($startIndex, $itemsPerPage);
+                        @endphp
+
+                        @foreach ($pageEmployees as $employee)
+                            @php
+                                $employeeTotalReceivable = 0;
+                                $employeeTotalDeduction = 0;
+
+                                // Calculate employee totals
+                                foreach ($employee['payroll_items'] as $payrollItemId => $payrollItem) {
+                                    if ($payrollItem['item_type'] == 1 || $payrollItem['item_type'] == 2) {
+                                        $employeeTotalReceivable += $payrollItem['amount'];
+                                    } elseif ($payrollItem['item_type'] == 3) {
+                                        $employeeTotalDeduction += $payrollItem['amount'];
+                                    }
+
+                                    // Add to page column totals
+                                    $pageColumnTotals[$payrollItemId] += $payrollItem['amount'];
+                                }
+
+                                $employeeNetPay = $employeeTotalReceivable - $employeeTotalDeduction;
+                                $pageTotalReceivable += $employeeTotalReceivable;
+                                $pageTotalDeduction += $employeeTotalDeduction;
+                                $pageTotalNetPay += $employeeNetPay;
+                            @endphp
+                            <tr>
+                                <td class="employee-details">{{ $employee['emp_id'] }}</td>
+                                <td class="employee-details">
+                                    {{ $employee['emp_name'] }}<br>
+                                    <small>({{ $employee['designation'] }})</small>
+                                </td>
+                                <td class="employee-details">
+                                    {{ $employee['doj'] ? \Carbon\Carbon::parse($employee['doj'])->format('d-M-y') : '' }}
+                                </td>
+                                <td class="employee-details">
+                                    {{ $employee['confirmation_date'] ? \Carbon\Carbon::parse($employee['confirmation_date'])->format('d-M-y') : '' }}
+                                </td>
+                                <td class="employee-details">{{ $employee['payment_type'] ?? 'BANK' }}</td>
+
+                                <!-- Dynamic Payroll Items -->
+                                @foreach ($payrollItems as $payrollItem)
+                                    <td class="amount-cell">
+                                        {{ number_format($employee['payroll_items'][$payrollItem->id]['amount'], 0) }}
+                                    </td>
+                                @endforeach
+
+                                <!-- Totals -->
+                                <td class="amount-cell">{{ number_format($employeeTotalReceivable, 0) }}</td>
+                                <td class="amount-cell">{{ number_format($employeeTotalDeduction, 0) }}</td>
+                                <td class="amount-cell">{{ number_format($employeeNetPay, 0) }}</td>
+                            </tr>
+                        @endforeach
+
+                        <!-- Page Summary Row -->
+                        <tr class="page-summary">
+                            <td colspan="5"><strong>PAGE {{ $page }} TOTAL ({{ count($pageEmployees) }}
+                                    employees)</strong></td>
+
+                            <!-- Dynamic Column Totals -->
+                            @foreach ($payrollItems as $payrollItem)
+                                <td class="amount-cell">
+                                    <strong>{{ number_format($pageColumnTotals[$payrollItem->id], 0) }}</strong>
+                                </td>
+                            @endforeach
+
+                            <!-- Page Totals -->
+                            <td class="amount-cell"><strong>{{ number_format($pageTotalReceivable, 0) }}</strong></td>
+                            <td class="amount-cell"><strong>{{ number_format($pageTotalDeduction, 0) }}</strong></td>
+                            <td class="amount-cell"><strong>{{ number_format($pageTotalNetPay, 0) }}</strong></td>
+                        </tr>
+
+                        <!-- Grand Total Row (only on last page) -->
+                        @if ($page == $totalPages)
+                            <tr class="grand-total-row">
+                                <td colspan="5"><strong>GRAND TOTAL ({{ $totalEmployees }} employees)</strong></td>
+
+                                <!-- Dynamic Column Totals -->
+                                @foreach ($payrollItems as $payrollItem)
+                                    <td class="amount-cell">
+                                        <strong>{{ number_format($columnTotals[$payrollItem->id], 0) }}</strong>
+                                    </td>
+                                @endforeach
+
+                                <!-- Grand Totals -->
+                                <td class="amount-cell"><strong>{{ number_format($grandTotalReceivable, 0) }}</strong>
+                                </td>
+                                <td class="amount-cell"><strong>{{ number_format($grandTotalDeduction, 0) }}</strong>
+                                </td>
+                                <td class="amount-cell"><strong>{{ number_format($grandTotalNetPay, 0) }}</strong></td>
+                            </tr>
+                        @endif
+                    </tbody>
+                </table>
+
+                <!-- Footer -->
+                <div class="footer">
+                    <div class="approval-line">
+                        Prepared by
+                    </div>
+                    <div class="approval-line">
+                        Checked by (HR)
+                    </div>
+                    <div class="approval-line">
+                        Endorsed by Accounts
+                    </div>
+                    <div class="approval-line">
+                        Verified by (F&A)
+                    </div>
+                    <div class="approval-line">
+                        Approved by Managing Director
+                    </div>
+                    <div class="approval-line">
+                        Approved by Chairmen
+                    </div>
+                </div>
+
+                <!-- Page Number -->
+                <div class="page-number">
+                    {{-- Page {{ $page }} of {{ $totalPages }} --}}
                 </div>
             </div>
         </div>
-
-        <!-- Abbreviations -->
-        <div class="abbreviations">
-            <h4>Abbreviations:</h4>
-            <p>
-                @foreach($allAbbreviations as $abbr)
-                    <strong>{{ $abbr['abbr'] }}</strong>=<span>{{ $abbr['full_name'] }}</span>@if(!$loop->last) | @endif
-                @endforeach
-            </p>
-        </div>
-
-
-        <div class="print-info-table">
-            Print Date: {{ \Carbon\Carbon::now()->format('l F d Y g:i A') }}
-        </div>
-
-        <!-- Salary Table -->
-        <table class="salary-table">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Emp Name</th>
-                    <th>JD</th>
-                    <th>CD</th>
-                    <th>PM</th>
-                    @foreach($payrollItems as $payrollItem)
-                        @php
-                            $name = $payrollItem->item_name;
-                            $words = preg_split('/\s+/', $name);
-                            if (count($words) === 1) {
-                                $abbr = ucfirst(substr($words[0], 0, 4));
-                            } else {
-                                $abbr = '';
-                                foreach ($words as $w) {
-                                    $abbr .= strtoupper($w[0]);
-                                }
-                            }
-                        @endphp
-                        <th>{{ $abbr }}</th>
-                    @endforeach
-                    <th>Total Rec.</th>
-                    <th>Total Ded.</th>
-                    <th>Net Pay</th>
-                </tr>
-            </thead>
-            <tbody>
-                @php
-                    $grandTotalReceivable = 0;
-                    $grandTotalDeduction = 0;
-                    $grandTotalNetPay = 0;
-                    $columnTotals = [];
-
-                    // Initialize column totals
-                    foreach ($payrollItems as $payrollItem) {
-                        $columnTotals[$payrollItem->id] = 0;
-                    }
-                @endphp
-
-                @foreach ($employees as $employee)
-                    @php
-                        $employeeTotalReceivable = 0;
-                        $employeeTotalDeduction = 0;
-
-                        // Calculate employee totals
-                        foreach ($employee['payroll_items'] as $payrollItemId => $payrollItem) {
-                            if ($payrollItem['item_type'] == 1 || $payrollItem['item_type'] == 2) {
-                                $employeeTotalReceivable += $payrollItem['amount'];
-                            } elseif ($payrollItem['item_type'] == 3) {
-                                $employeeTotalDeduction += $payrollItem['amount'];
-                            }
-
-                            // Add to column totals
-                            $columnTotals[$payrollItemId] += $payrollItem['amount'];
-                        }
-
-                        $employeeNetPay = $employeeTotalReceivable - $employeeTotalDeduction;
-                        $grandTotalReceivable += $employeeTotalReceivable;
-                        $grandTotalDeduction += $employeeTotalDeduction;
-                        $grandTotalNetPay += $employeeNetPay;
-                    @endphp
-                    <tr>
-                        <td class="employee-details">{{ $employee['emp_id'] }}</td>
-                        <td class="employee-details">
-                            {{ $employee['emp_name'] }}<br>
-                            <small>({{ $employee['designation'] }})</small>
-                        </td>
-                        <td class="employee-details">
-                            {{ $employee['doj'] ? \Carbon\Carbon::parse($employee['doj'])->format('d-M-y') : '' }}</td>
-                        <td class="employee-details">
-                            {{ $employee['confirmation_date'] ? \Carbon\Carbon::parse($employee['confirmation_date'])->format('d-M-y') : '' }}
-                        </td>
-                        <td class="employee-details">{{ $employee['payment_type'] ?? 'BANK' }}</td>
-
-                        <!-- Dynamic Payroll Items -->
-                        @foreach ($payrollItems as $payrollItem)
-                            <td class="amount-cell">
-                                {{ number_format($employee['payroll_items'][$payrollItem->id]['amount'], 0) }}</td>
-                        @endforeach
-
-                        <!-- Totals -->
-                        <td class="amount-cell">{{ number_format($employeeTotalReceivable, 0) }}</td>
-                        <td class="amount-cell">{{ number_format($employeeTotalDeduction, 0) }}</td>
-                        <td class="amount-cell">{{ number_format($employeeNetPay, 0) }}</td>
-                    </tr>
-                @endforeach
-
-                <!-- Grand Total Row -->
-                <tr class="total-row">
-                    <td colspan="5"><strong>GRAND TOTAL</strong></td>
-
-                    <!-- Dynamic Column Totals -->
-                    @foreach ($payrollItems as $payrollItem)
-                        <td class="amount-cell">
-                            <strong>{{ number_format($columnTotals[$payrollItem->id], 0) }}</strong></td>
-                    @endforeach
-
-                    <!-- Grand Totals -->
-                    <td class="amount-cell"><strong>{{ number_format($grandTotalReceivable, 0) }}</strong></td>
-                    <td class="amount-cell"><strong>{{ number_format($grandTotalDeduction, 0) }}</strong></td>
-                    <td class="amount-cell"><strong>{{ number_format($grandTotalNetPay, 0) }}</strong></td>
-                </tr>
-            </tbody>
-        </table>
-
-        <!-- Footer -->
-        <div class="footer">
-            <div class="approval-line">
-                Prepared by
-            </div>
-            <div class="approval-line">
-                Checked by (HR)
-            </div>
-            <div class="approval-line">
-                Endorsed by Accounts
-            </div>
-            <div class="approval-line">
-                Verified by (F&A)
-            </div>
-            <div class="approval-line">
-                Approved by Managing Director
-            </div>
-            <div class="approval-line">
-                Approved by Chairmen
-            </div>
-        </div>
-    </div>
+    @endfor
 
     <script>
         // Auto-print functionality (optional)

@@ -440,8 +440,9 @@ class SalaryProcessDController extends Controller
         $customAbbrMap = [
             'Provident Fund' => 'PF',
             'House Rent' => 'HR',
-            'Medical' => 'Med',
-            'Conveyance' => 'Conv',
+            'Medical' => 'MA',
+            'Conveyance' => 'CA',
+            'Mobile' => 'Mobile',
             'Night Shift Premium' => 'NSP',
             'Sales Conveyance' => 'SC',
             'Drop & Pick' => 'DP',
@@ -660,7 +661,7 @@ class SalaryProcessDController extends Controller
         ];
 
         $allAbbreviations = array_merge(
-            [ ['abbr' => 'ID', 'full_name' => 'ID'], ['abbr' => 'Emp Name', 'full_name' => 'Emp Name'] ],
+            [ ['abbr' => 'ID', 'full_name' => 'ID'], ['abbr' => 'Employee Name', 'full_name' => 'Employee Name'] ],
             $staticColumns,
             $payrollAbbreviations,
             $totalsColumns
