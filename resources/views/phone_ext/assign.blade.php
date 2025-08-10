@@ -348,7 +348,7 @@
                     {
                         title: 'Location',
                         render: function(data, type, row) {
-                            var location = row.branch ? row.branch.branch_name : 'Empty';
+                            var location = row.branch ? row.branch.branch_name : '-';
                             var site_details = row.site_details ? row.site_details : '';
                             var html = '';
                             html += '<span class="text-capitalize">' + location + '</span>';
