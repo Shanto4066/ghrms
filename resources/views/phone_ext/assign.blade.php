@@ -363,8 +363,7 @@
                         render: function(data, type, row) {
                             var assign_date = moment(row.assign_date).format('DD-MMM-YYYY');
                             var html = '';
-                            html += '<span class="text-capitalize">' + row.assignby.f_name +
-                                '</span>';
+                            html += '<span class="text-capitalize">' + row.assignby.f_name + '</span>';
                             html += '<br>';
                             html += '<span class="w3-text-blue">' + assign_date + '</span>';
                             return html;
