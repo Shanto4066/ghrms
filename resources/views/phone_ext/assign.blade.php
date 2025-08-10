@@ -332,7 +332,8 @@
                                     '</span>';
                                 html += '<br>';
                                 //  + row.emp.emp_code + ' | '
-                                html += '<span class="w3-text-black">'+row.emp.desig_name + ' | '+ row.emp.depart_name +'</span>';
+                                html += '<span class="w3-text-black">' + row.emp.desig_name +
+                                    ' | ' + row.emp.depart_name + '</span>';
                                 html += '<br>';
                                 html += '<span class="w3-text-blue">' + row.emp.company + '</span>';
                                 return html;
@@ -346,7 +347,7 @@
                         }
                     },
                     {
-                        title:'Location',
+                        title: 'Location',
                         render: function(data, type, row) {
                             var location = row.branch ? row.branch.branch_name : 'Empty';
                             var site_details = row.site_details ? row.site_details : '';
@@ -389,29 +390,29 @@
                             return html;
                         }
                     },
-                    // {
-                    //     title: 'Actions',
-                    //     render: function(data, type, row) {
-                    //         var idd = "'" + row.id + "'";
-                    //         var type = row.type;
-                    //         var number = row.number;
+                    {
+                        title: 'Actions',
+                        render: function(data, type, row) {
+                            var idd = "'" + row.id + "'";
+                            var type = row.type;
+                            var number = row.number;
 
 
-                    //         var html = '';
-                    //         html += '<div class="row justify-content-center align-items-center">';
-                    //         html +=
-                    //             '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit(' +
-                    //             JSON.stringify(row).replace(/"/g, '&quot;') + ');">';
-                    //         html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
+                            var html = '';
+                            html += '<div class="row justify-content-center align-items-center">';
+                            // html +=
+                            //     '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit(' +
+                            //     JSON.stringify(row).replace(/"/g, '&quot;') + ');">';
+                            // html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
 
-                    //         html +=
-                    //             '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
-                    //             idd + ');">';
-                    //         html += '<i class="ri-arrow-up-line"></i> | DEL</button>';
-                    //         html += '</div>';
-                    //         return html;
-                    //     }
-                    // },
+                            html +=
+                                '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
+                                idd + ');">';
+                            html += '<i class="ri-arrow-up-line"></i> | DEL</button>';
+                            html += '</div>';
+                            return html;
+                        }
+                    },
                 ]
             });
         });
@@ -466,6 +467,58 @@
                 error: function(xhr) {
 
                 }
+            });
+        }
+
+        function del(id) {
+            iziToast.question({
+                timeout: 20000,
+                overlay: true,
+                displayMode: 'once',
+                id: 'inputs',
+                zindex: 999,
+                title: 'Are you sure want to delete this?',
+                message: '',
+                position: 'center',
+                drag: false,
+                buttons: [
+                    ['<button><b>YES</b></button>', function(instance, toast) {
+                        deleted(id);
+                        instance.hide({
+                            transitionOut: 'fadeOut'
+                        }, toast, 'button');
+
+                    }, true],
+                    ['<button>NO</button>', function(instance, toast) {
+
+                        instance.hide({
+                            transitionOut: 'fadeOut'
+                        }, toast, 'button');
+
+                    }],
+                ]
+            });
+        }
+
+        function deleted(id) {
+            $.ajax({
+                type: 'POST',
+                url: "{{ route('phoneAssign.delete') }}",
+                data: {
+                    id: id
+                },
+                // csrf token
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    if (response.status == 'success') {
+                        message(response.message, '#29912b', 'white', 'success', 'Success');
+                        $('#EntryTable').DataTable().ajax.reload();
+                    } else {
+
+                    }
+                },
             });
         }
 
