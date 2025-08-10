@@ -3,8 +3,9 @@
 namespace App\Models\PhoneExt;
 
 use App\Models\User;
-use App\Models\emp\v_emp_info;
 use App\Models\emp\Emp;
+use App\Models\Branch\Branch;
+use App\Models\emp\v_emp_info;
 use App\Models\PhoneExt\PhoneExt;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -30,5 +31,10 @@ class PhoneAssign extends Model
     public function phoneExt()
     {
         return $this->belongsTo(PhoneExt::class, 'phone_exts_id', 'id');
+    }
+
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class, 'location', 'id');
     }
 }

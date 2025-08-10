@@ -469,6 +469,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/phone-assign-list', [PhoneAssignController::class, 'index'])->name('phoneAssign.index');
     Route::get('/get-phone-assign-data', [PhoneAssignController::class, 'getDate'])->name('phoneAssign.get-phone-assign-data');
     Route::post('/storeassign-phone-extension', [PhoneAssignController::class, 'store'])->name('phoneAssign.store');
+    Route::post('/delete-assign-phone-extension', [PhoneAssignController::class, 'destroy'])->name('phoneAssign.delete');
 
     // kpi period part
     Route::get('/kpi-period-list', [KpiPeriodController::class, 'index'])->name('kpi.index');

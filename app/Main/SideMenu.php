@@ -470,7 +470,7 @@ class SideMenu
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title'      => 'Assign Phone & Ext',
+                        'title'      => 'Employee Phone & Ext',
                     ]
                 ],
             ],

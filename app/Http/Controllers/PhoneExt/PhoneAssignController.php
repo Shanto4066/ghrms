@@ -35,7 +35,9 @@ class PhoneAssignController extends Controller
             ->whereIn('department_id', ['11', '16'])
             ->get();
 
-        return view('phone_ext.assign', compact('employees', 'phoneNExts', 'assignBy')); // Assuming you have a view file at resources/views/phone_ext/assign.blade.php
+        $branches = DB::table('branches')->select('id', 'branch_name')->get();
+
+        return view('phone_ext.assign', compact('employees', 'phoneNExts', 'assignBy', 'branches')); // Assuming you have a view file at resources/views/phone_ext/assign.blade.php
     }
 
     /**
@@ -50,7 +52,7 @@ class PhoneAssignController extends Controller
 
     public function getDate(Request $request)
     {
-        $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby'])->get();
+        $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby', 'branch'])->get();
 
         return DataTables::of($data)->addIndexColumn()->make(true);
     }
@@ -76,6 +78,8 @@ class PhoneAssignController extends Controller
             $phoneAssign->status               = 'Assigned';
             $phoneAssign->phone_assigned_by    = $request->assign_by;
             $phoneAssign->use_as_office_number = $request->use_as_office_number == 'on' ? '1' : '0';
+            $phoneAssign->site_details         = $request->site_details;
+            $phoneAssign->location             = $request->location;
             $phoneAssign->created_by           = Auth::user()->id;
             $phoneAssign->save();
 
@@ -103,6 +107,8 @@ class PhoneAssignController extends Controller
             $phoneAssign->status               = 'Assigned';
             $phoneAssign->phone_assigned_by    = $request->assign_by;
             $phoneAssign->use_as_office_number = $request->use_as_office_number == 'on' ? '1' : '0';
+            $phoneAssign->site_details         = $request->site_details;
+            $phoneAssign->location             = $request->location;
             $phoneAssign->created_by           = Auth::user()->id;
             $phoneAssign->save();
 
@@ -190,8 +196,16 @@ class PhoneAssignController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Request $request)
     {
-        //
+
+        $phoneAssign = PhoneAssign::find($request->id);
+        $phoneAssign->delete();
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Phone extension deleted successfully.',
+        ]);
+
     }
 }

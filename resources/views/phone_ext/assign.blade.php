@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>Phone & Ext Inventory</title>
+    <title>Employee Phone & Ext</title>
 
     <style>
         .select2 {
@@ -33,7 +33,7 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">Phone & Ext Inventory</h2>
+        <h2 class="fs-lg fw-medium me-auto">Employee Phone & Ext</h2>
         <div class="w-sm-auto d-flex mb-3">
             <button href="javascript:;" onclick="new_button()" class="btn-hover-sm color-5 hvr-grow"><i data-feather="plus"
                     class="w-6 h-6"></i> New</button>
@@ -179,6 +179,34 @@
                                     </div>
                                 </div>
 
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group mt-2">
+                                            <div class="form-label-group in-border">
+                                                <select name="location" class="form-control select2" form="myform"
+                                                    id="location">
+                                                    <option value="">Select Location</option>
+                                                    @foreach ($branches as $branch)
+                                                        <option value="{{ $branch->id }}">
+                                                            {{ $branch->branch_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                                <label for="location">Location</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group mt-2">
+                                            <div class="form-label-group in-border">
+                                                <input type="text" form="myform" class="form-control form-control-sm"
+                                                    name="site_details" id="site_details" placeholder="Enter Details">
+                                                <label for="site_details">Site Details</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <div class="row employee_list">
                                     <div class="col-md-6 col-sm-6 col-lg-6 mt-2" style="padding-left: 8px;">
                                         <p class="text-bold" style="padding-left: 8px;"><b>Use as Office Number</b>
@@ -215,7 +243,7 @@
         $(document).ready(function() {
             $('.select2').select2();
 
-            $("#emp_id, #number,#type, #assign_by").select2({
+            $("#emp_id,#number,#type,#assign_by,#location").select2({
                 dropdownParent: $("#newPhoneExtModal")
             });
 
@@ -233,7 +261,6 @@
                 $(this).val(picker.startDate.format('DD-MMM-Y'));
             });
 
-            //    assign_type
             $('input[name="assign_type"]').on('change', function() {
                 var assignType = $(this).val();
                 if (assignType == '1') {
@@ -246,6 +273,8 @@
                     $('#use_as_office_number').prop('checked', false);
                 }
             });
+
+            // data table
             var aTable = $('#EntryTable').DataTable({
                 processing: false,
                 serverSide: false,
@@ -271,7 +300,7 @@
                         render: function(data, type, row) {
 
                             var number = row.phone_ext.number ? row.phone_ext.number : 'N/A';
-                            // console.log(row.phone_ext.location);
+                            console.log(row.branch);
 
                             var branch = row.phone_ext.branch ? row.phone_ext.branch.branch_name :
                                 'N/A';
@@ -297,13 +326,13 @@
                         render: function(data, type, row) {
                             if (row.assign_type == 1) {
                                 var html = '';
-                                console.log(row.emp);
 
                                 html += '<span class="text-capitalize">' + row.emp.full_name +
                                     '</span>';
                                 html += '<br>';
                                 //  + row.emp.emp_code + ' | '
-                                html += '<span class="w3-text-black">'+row.emp.desig_name + ' | '+ row.emp.depart_name +'</span>';
+                                html += '<span class="w3-text-black">' + row.emp.desig_name +
+                                    ' | ' + row.emp.depart_name + '</span>';
                                 html += '<br>';
                                 html += '<span class="w3-text-blue">' + row.emp.company + '</span>';
                                 return html;
@@ -316,14 +345,25 @@
                             }
                         }
                     },
+                    {
+                        title: 'Location',
+                        render: function(data, type, row) {
+                            var location = row.branch ? row.branch.branch_name : '-';
+                            var site_details = row.site_details ? row.site_details : '';
+                            var html = '';
+                            html += '<span class="text-capitalize">' + location + '</span>';
+                            html += '<br>';
+                            html += '<span class="w3-text-blue">' + site_details + '</span>';
+                            return html;
+                        }
+                    },
 
                     {
                         title: ' Assign By & Date',
                         render: function(data, type, row) {
                             var assign_date = moment(row.assign_date).format('DD-MMM-YYYY');
                             var html = '';
-                            html += '<span class="text-capitalize">' + row.assignby.f_name +
-                                '</span>';
+                            html += '<span class="text-capitalize">' + row.assignby.f_name + '</span>';
                             html += '<br>';
                             html += '<span class="w3-text-blue">' + assign_date + '</span>';
                             return html;
@@ -348,29 +388,29 @@
                             return html;
                         }
                     },
-                    // {
-                    //     title: 'Actions',
-                    //     render: function(data, type, row) {
-                    //         var idd = "'" + row.id + "'";
-                    //         var type = row.type;
-                    //         var number = row.number;
+                    {
+                        title: 'Actions',
+                        render: function(data, type, row) {
+                            var idd = "'" + row.id + "'";
+                            var type = row.type;
+                            var number = row.number;
 
 
-                    //         var html = '';
-                    //         html += '<div class="row justify-content-center align-items-center">';
-                    //         html +=
-                    //             '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit(' +
-                    //             JSON.stringify(row).replace(/"/g, '&quot;') + ');">';
-                    //         html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
+                            var html = '';
+                            html += '<div class="row justify-content-center align-items-center">';
+                            html +=
+                                '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit(' +
+                                JSON.stringify(row).replace(/"/g, '&quot;') + ');">';
+                            html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
 
-                    //         html +=
-                    //             '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
-                    //             idd + ');">';
-                    //         html += '<i class="ri-arrow-up-line"></i> | DEL</button>';
-                    //         html += '</div>';
-                    //         return html;
-                    //     }
-                    // },
+                            html +=
+                                '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
+                                idd + ');">';
+                            html += '<i class="ri-arrow-up-line"></i> | DEL</button>';
+                            html += '</div>';
+                            return html;
+                        }
+                    },
                 ]
             });
         });
@@ -384,6 +424,9 @@
             $('#assign_date').val('');
             $('#type').val('').trigger('change');
             $('#assign_by').val('').trigger('change');
+            $('#location').val('').trigger('change');
+            $('#site_details').val('');
+
         }
 
         function closeModal() {
@@ -394,6 +437,10 @@
             $('#assign_date').val('');
             $('#type').val('').trigger('change');
             $('#assign_by').val('').trigger('change');
+            $('#location').val('').trigger('change');
+            // site_details
+            $('#site_details').val('');
+
         }
 
         function savePhoneExt() {
@@ -421,7 +468,94 @@
             });
         }
 
+        function del(id) {
+            iziToast.question({
+                timeout: 20000,
+                overlay: true,
+                displayMode: 'once',
+                id: 'inputs',
+                zindex: 999,
+                title: 'Are you sure want to delete this?',
+                message: '',
+                position: 'center',
+                drag: false,
+                buttons: [
+                    ['<button><b>YES</b></button>', function(instance, toast) {
+                        deleted(id);
+                        instance.hide({
+                            transitionOut: 'fadeOut'
+                        }, toast, 'button');
+
+                    }, true],
+                    ['<button>NO</button>', function(instance, toast) {
+
+                        instance.hide({
+                            transitionOut: 'fadeOut'
+                        }, toast, 'button');
+
+                    }],
+                ]
+            });
+        }
+
+        function deleted(id) {
+            $.ajax({
+                type: 'POST',
+                url: "{{ route('phoneAssign.delete') }}",
+                data: {
+                    id: id
+                },
+                // csrf token
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    if (response.status == 'success') {
+                        message(response.message, '#29912b', 'white', 'success', 'Success');
+                        $('#EntryTable').DataTable().ajax.reload();
+                    } else {
+
+                    }
+                },
+            });
+        }
+
+        function edit(data) {
+
+            $('#newPhoneExtModal').modal('show');
+
+            if(data.assign_type == 1){
+                $('input[type=radio][name=assign_type][value=1]').prop('checked', true);
+                $('.employee_list').show();
+                $('.others').hide();
+                if(data.use_as_office_number == 1){
+                    $('#use_as_office_number').prop('checked', true);
+
+                }else{
+                    $('#use_as_office_number').prop('checked', false);
+                }
+            }else{
+                $('input[type=radio][name=assign_type][value=2]').prop('checked', true);
+                $('.employee_list').hide();
+                $('.others').show();
+                $('#others_name').val(data.name);
+                $('#use_as_office_number').prop('checked', false);
+            }
+            // $('#assign_type').val(data.assign_type).trigger('change');
+            $('#emp_id').val(data.emp_id).trigger('change');
+
+            $('#id').val(data.id);
+            $('#assign_date').val(moment(data.assign_date).format("DD-MMM-YYYY"));
+            $('#type').val(data.type).trigger('change');
+            $('#assign_by').val(data.phone_assigned_by).trigger('change');
+            $('#location').val(data.location).trigger('change');
+            $('#site_details').val(data.site_details);
+            $('#number').val(data.phone_exts_id).trigger('change');
+
+        }
+
         const phoneNExts = @json($phoneNExts);
+
         $('#type').change(function() {
             var type = $(this).val();
             var options = '<option value="">Select Number</option>';
