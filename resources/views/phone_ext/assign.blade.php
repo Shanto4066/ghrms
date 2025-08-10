@@ -179,6 +179,34 @@
                                     </div>
                                 </div>
 
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group mt-2">
+                                            <div class="form-label-group in-border">
+                                                <select name="location" class="form-control select2" form="myform"
+                                                    id="location">
+                                                    <option value="">Select Location</option>
+                                                    @foreach ($branches as $branch)
+                                                        <option value="{{ $branch->id }}">
+                                                            {{ $branch->branch_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                                <label for="location">Location</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group mt-2">
+                                            <div class="form-label-group in-border">
+                                                <input type="text" form="myform" class="form-control form-control-sm"
+                                                    name="site_details" id="site_details" placeholder="Enter Details">
+                                                <label for="site_details">Site Details</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <div class="row employee_list">
                                     <div class="col-md-6 col-sm-6 col-lg-6 mt-2" style="padding-left: 8px;">
                                         <p class="text-bold" style="padding-left: 8px;"><b>Use as Office Number</b>
@@ -215,7 +243,7 @@
         $(document).ready(function() {
             $('.select2').select2();
 
-            $("#emp_id, #number,#type, #assign_by").select2({
+            $("#emp_id, #number,#type, #assign_by,#location").select2({
                 dropdownParent: $("#newPhoneExtModal")
             });
 
@@ -384,6 +412,9 @@
             $('#assign_date').val('');
             $('#type').val('').trigger('change');
             $('#assign_by').val('').trigger('change');
+            $('#location').val('').trigger('change');
+            $('#site_details').val('');
+
         }
 
         function closeModal() {
@@ -394,6 +425,10 @@
             $('#assign_date').val('');
             $('#type').val('').trigger('change');
             $('#assign_by').val('').trigger('change');
+            $('#location').val('').trigger('change');
+            // site_details
+            $('#site_details').val('');
+
         }
 
         function savePhoneExt() {

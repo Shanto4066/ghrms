@@ -25,6 +25,9 @@ return new class extends Migration
             $table->string('status')->default('Assigned');
             $table->string('use_as_office_number')->default('1');
 
+            $table->string('location')->comment('Location of the phone or extension');
+            $table->string('site_details')->nullalbe();
+
             $table->unsignedInteger('created_by')->nullable();
             $table->unsignedInteger('updated_by')->nullable();
 
