@@ -326,7 +326,6 @@
                         render: function(data, type, row) {
                             if (row.assign_type == 1) {
                                 var html = '';
-                                console.log(row.emp);
 
                                 html += '<span class="text-capitalize">' + row.emp.full_name +
                                     '</span>';
@@ -400,10 +399,10 @@
 
                             var html = '';
                             html += '<div class="row justify-content-center align-items-center">';
-                            // html +=
-                            //     '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit(' +
-                            //     JSON.stringify(row).replace(/"/g, '&quot;') + ');">';
-                            // html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
+                            html +=
+                                '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit(' +
+                                JSON.stringify(row).replace(/"/g, '&quot;') + ');">';
+                            html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
 
                             html +=
                                 '<button type="button" class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px" onclick="del(' +
@@ -520,6 +519,40 @@
                     }
                 },
             });
+        }
+
+        function edit(data) {
+
+            $('#newPhoneExtModal').modal('show');
+
+            if(data.assign_type == 1){
+                $('input[type=radio][name=assign_type][value=1]').prop('checked', true);
+                $('.employee_list').show();
+                $('.others').hide();
+                if(data.use_as_office_number == 1){
+                    $('#use_as_office_number').prop('checked', true);
+
+                }else{
+                    $('#use_as_office_number').prop('checked', false);
+                }
+            }else{
+                $('input[type=radio][name=assign_type][value=2]').prop('checked', true);
+                $('.employee_list').hide();
+                $('.others').show();
+                $('#others_name').val(data.name);
+                $('#use_as_office_number').prop('checked', false);
+            }
+            // $('#assign_type').val(data.assign_type).trigger('change');
+            $('#emp_id').val(data.emp_id).trigger('change');
+
+            $('#id').val(data.id);
+            $('#assign_date').val(moment(data.assign_date).format("DD-MMM-YYYY"));
+            $('#type').val(data.type).trigger('change');
+            $('#assign_by').val(data.phone_assigned_by).trigger('change');
+            $('#location').val(data.location).trigger('change');
+            $('#site_details').val(data.site_details);
+            $('#number').val(data.phone_exts_id).trigger('change');
+
         }
 
         const phoneNExts = @json($phoneNExts);
