@@ -441,8 +441,6 @@
 
         });
 
-
-
         $("#llogo").addClass("rotateIn");
         setTimeout(function() {
             $("#llogo").removeClass("rotateIn");
@@ -501,9 +499,8 @@
         //     }
 
         // });
+
         var holiday = @json($events);
-
-
         $('#calendar').fullCalendar({
             header: {
                 left: 'prev, next today',
@@ -513,7 +510,6 @@
             events: holiday,
             selectable: false,
             editable: true,
-
             selectAllow: function(event) {
                 return moment(event.start).utcOffset(false).isSame(moment(event.end).subtract(1, 'second')
                     .utcOffset(false), 'day');
