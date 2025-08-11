@@ -59,49 +59,45 @@ class HomeController extends Controller
             ->first();
 
         // holidays and weekends show in calendar
-        $events   = [];
+        $events = [];
         $holidays = holidays::all();
 
-        $weekends = Weekend::where('status', 1)->where('company_type', Auth::user()->emp_detail->company_type)->where('company_id', Auth::user()->emp_detail->company_id)->pluck('weekend_name');
+        if ($userDetail = Auth::user()->emp_detail) {
+            $weekends = Weekend::where('status', 1)
+                ->where('company_type', $userDetail->company_type)
+                ->where('company_id', $userDetail->company_id)
+                ->pluck('weekend_name')
+                ->toArray();
 
-        $dataweek=[];
-        foreach($weekends as $weekend){
+            $weekends_in_year = [];
+            $date = new \DateTime();
+            $date->setISODate($date->format('Y'), 1, 5);
 
-            $dataweek[] = $weekend;
-        }
-
-        $weekends_in_year = [];
-        $date = new \DateTime();
-
-        $date->setISODate($date->format('Y'),1,5); //(year, week, 5=friday)
-
-        while ($date->format('Y') === $today->format('Y')) {
-            if (in_array($date->format('l'), $dataweek)) {
-                $weekends_in_year[] = $date->format('Y-m-d');
+            while ($date->format('Y') === $today->format('Y')) {
+                if (in_array($date->format('l'), $weekends)) {
+                    $weekends_in_year[] = $date->format('Y-m-d');
+                }
+                $date->modify('+1 day');
             }
-            $date->modify('+1 day');
-        }
 
-        foreach ($weekends_in_year as $weekend) {
-            $color = '#e43232ff';
-            $events[] = [
-                'id'    => $weekend,
-                'title' => 'Weekend',
-                'start' => $weekend,
-                'end'   => $weekend,
-                'color' => $color,
-            ];
+            foreach ($weekends_in_year as $weekend) {
+                $events[] = [
+                    'id'    => $weekend,
+                    'title' => 'Weekend',
+                    'start' => $weekend,
+                    'end'   => $weekend,
+                    'color' => '#e43232ff',
+                ];
+            }
         }
 
         foreach ($holidays as $holiday) {
-            $color = '#a425afff';
-
             $events[] = [
                 'id'    => $holiday->id,
                 'title' => $holiday->name,
                 'start' => $holiday->date,
                 'end'   => $holiday->date,
-                'color' => $color,
+                'color' => '#a425afff',
             ];
         }
 
