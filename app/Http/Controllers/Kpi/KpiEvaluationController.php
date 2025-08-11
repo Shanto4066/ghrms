@@ -104,8 +104,8 @@ class KpiEvaluationController extends Controller
                             $subquery->select('id')
                                 ->from('v_emp_info')
                                 ->where('hobu_id', $userId);
-                        })
-                        ->orWhere('id', $userId);
+                        });
+                        // ->orWhere('id', $userId);
                 });
             })->get();
         }
