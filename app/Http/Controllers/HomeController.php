@@ -97,7 +97,7 @@ class HomeController extends Controller
                 'title' => $holiday->name,
                 'start' => $holiday->date,
                 'end'   => $holiday->date,
-                'color' => '#a425afff',
+                'color' => '#ccad07',
             ];
         }
 
