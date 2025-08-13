@@ -471,7 +471,15 @@ class SideMenu
                             'layout' => 'side-menu',
                         ],
                         'title'      => 'Employee Phone & Ext',
-                    ]
+                    ],
+                    'employee_assets' => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'employeeAssets.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Employee Assets',
+                    ],
                 ],
             ],
 
