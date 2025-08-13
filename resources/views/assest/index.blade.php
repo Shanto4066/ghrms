@@ -201,7 +201,7 @@
                             } else if (key == 'phone') {
                                 data = '';
                                 $.each(value, function(k, v) {
-                                    total_sl = total_sl + 1 ;
+                                    total_sl = total_sl + 1;
 
                                     data += '<tr>';
                                     data += '<td>' + total_sl + '</td>';
