@@ -28,7 +28,7 @@ class EmployeeAssetController extends Controller
         $email = DB::table('email_assigns as ea')
             ->leftjoin('emails as e', 'ea.email', '=', 'e.id') // here is the domain
             ->where('ea.emp_mid', $emp_id)
-            ->select('ea.*', 'e.email')
+            ->select('ea.*', 'e.email','ea.assign_date','ea.assign_date as p_assign_date')
             ->get();
 
         $phone_assigns = DB::table('phone_assigns as pa')

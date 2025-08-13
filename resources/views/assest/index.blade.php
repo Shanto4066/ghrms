@@ -134,7 +134,9 @@
                                             <th>Issue Date</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="assets">
+                                    <tbody id="emails">
+                                    </tbody>
+                                    <tbody id="phones">
                                     </tbody>
                                 </table>
                             </div>
@@ -176,60 +178,42 @@
                         $('.emp_dept').html(response.employee.depart_name);
                         $('.emp_company').html(response.employee.company);
 
-                        // emails section
-
-                        // email empty
-                        $('#email').empty();
-                        var html = ''; // html
-                        if (response.email.length == 0) {
-                            html = '<tr><td colspan="2" class="text-center">No Data Found</td></tr>';
-                            $('#email').html(html);
-                        }
-                        $.each(response.email, function(key, value) {
-                            var sl = key + 1;
-                            html += '<tr>';
-                            html += '<td>' + sl + '</td>';
-                            html += '<td>' + value.email + '</td>';
-                            html += '</tr>';
-                            $('#email').html(html);
-
-                        });
-
-                        // phone and extention
-                        $('#phone_ext').empty();
-                        if (response.phone.length == 0) {
-                            html = '<tr><td colspan="3" class="text-center">No Data Found</td></tr>';
-                            $('#phone_ext').html(html);
-                        }
-
-                        var data = '';
-                        $.each(response.phone, function(key, value) {
-                            var sl = key + 1;
-                            data += '<tr>';
-                            data += '<td>' + sl + '</td>';
-                            data += '<td>' + value.phone_num_type + '</td>';
-                            data += '<td>' + value.number + '</td>';
-                            data += '</tr>';
-                            $('#phone_ext').html(data);
-                        });
-
                         var assets = '';
+                        var total_sl = 0;
+                        $.each(response, function(key, value) {
 
-                        // assets
-                        $('#assets').empty();
-                        if (response.length == 0) {
-                            html = '<tr><td colspan="4" class="text-center">No Data Found</td></tr>';
-                            $('#assets').html(html);
-                        }
-                        $.each(response.assets, function(key, value) {
-                            // var sl = key + 1;
-                            // assets += '<tr>';
-                            // assets += '<td>' + sl + '</td>';
-                            // assets += '<td>' + value.asset_type + '</td>';
-                            // assets += '<td>' + value.asset_name + '</td>';
-                            // assets += '<td>' + value.issue_date + '</td>';
-                            // assets += '</tr>';
-                            // $('#assets').html(assets);
+
+                            if (key == 'email') {
+                                html = '';
+                                total_sl = value.length;
+                                var sl = 0;
+                                $.each(value, function(k, v) {
+                                    sl = k + 1;
+                                    html += '<tr>';
+                                    html += '<td>' + sl + '</td>';
+                                    html += '<td>Email</td>';
+                                    html += '<td>' + v.email + '</td>';
+                                    html += '<td>' + moment(v.assign_date).format(
+                                        'DD-MMM-YYYY') + '</td>';
+                                    html += '</tr>';
+
+                                });
+                                $('#emails').html(html);
+                            } else if (key == 'phone') {
+                                data = '';
+                                $.each(value, function(k, v) {
+                                    total_sl = total_sl + 1 ;
+                                    // sl = k + 1;
+                                    data += '<tr>';
+                                    data += '<td>' + total_sl + '</td>';
+                                    data += '<td>' + v.phone_num_type + '</td>';
+                                    data += '<td>' + v.number + '</td>';
+                                    data += '<td>' + moment(v.p_assign_date).format(
+                                        'DD-MMM-YYYY') + '</td>';
+                                    data += '</tr>';
+                                });
+                                $('#phones').html(data);
+                            }
                         });
 
                     }
