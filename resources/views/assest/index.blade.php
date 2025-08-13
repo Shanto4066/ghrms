@@ -56,7 +56,8 @@
 
 
     <div class="box p-5">
-        <div class="row">
+        <p class="text-center fs-2 text-danger heading-show">Search Data By Select Employee</p>
+        <div class="row result-show d-none">
             <div class="col-md-3">
                 <div class="card">
                     <div class="card-header">
@@ -139,7 +140,8 @@
                     },
                     dataType: "json",
                     success: function(response) {
-
+                        $('.heading-show').addClass('d-none');
+                        $('.result-show').removeClass('d-none');
                         // employee details
                         $('.image_path').attr('src', response.employee.image_path);
                         $('.emp_name').html(response.employee.full_name);
