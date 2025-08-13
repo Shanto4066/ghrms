@@ -182,7 +182,6 @@
                         var total_sl = 0;
                         $.each(response, function(key, value) {
 
-
                             if (key == 'email') {
                                 html = '';
                                 total_sl = value.length;
@@ -203,9 +202,7 @@
                                 data = '';
                                 $.each(value, function(k, v) {
                                     total_sl = total_sl + 1 ;
-                                    // console.log(v.p_assign_date);
 
-                                    // sl = k + 1;
                                     data += '<tr>';
                                     data += '<td>' + total_sl + '</td>';
                                     data += '<td>' + v.phone_num_type + '</td>';
