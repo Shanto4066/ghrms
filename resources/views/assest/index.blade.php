@@ -130,7 +130,7 @@
                                         <tr>
                                             <th>#SL</th>
                                             <th>Type</th>
-                                            <th>Asset</th>
+                                            <th>Details</th>
                                             <th>Issue Date</th>
                                         </tr>
                                     </thead>
