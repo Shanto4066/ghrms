@@ -83,8 +83,8 @@
             </div>
 
             <div class="col-md-3">
-                <div class="card w3-blue">
-                    <div class="card-header">Email</div>
+                <div class="card ">
+                    <div class="card-header w3-blue">Email</div>
                     <div class="card-body">
                         <table class="table table-sm table-bordered small mb-2">
                             <thead>
@@ -101,8 +101,8 @@
             </div>
 
             <div class="col-md-4">
-                <div class="card w3-green">
-                    <div class="card-header">Phone & Ext.</div>
+                <div class="card ">
+                    <div class="card-header w3-green">Phone & Ext.</div>
                     <div class="card-body">
                         <table class="table table-sm table-bordered small mb-2">
                             <thead>
