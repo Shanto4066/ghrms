@@ -65,12 +65,12 @@
                     </div>
                     <div class="card-body">
                         <div class="row">
-                            <div class="col-md-3">
+                            <div class="col-md-4">
                                 <img class="img-fluid h-100 w-100 image_path"
                                     src="{{ asset('resources/images/appimages/man.png') }}" alt="">
                             </div>
 
-                            <div class="col-md-9 w3-border-left">
+                            <div class="col-md-8 w3-border-left">
                                 <p class="emp_name"></p>
                                 <p> <span class="emp_code"></span> | <span class="emp_desig"></span> </p>
                                 <p class="emp_doj"></p>
@@ -82,39 +82,63 @@
                 </div>
             </div>
 
-            <div class="col-md-3">
-                <div class="card ">
+            {{-- <div class="col-md-9">
+                <div class="card">
                     <div class="card-header w3-blue">Email</div>
                     <div class="card-body">
-                        <table class="table table-sm table-bordered small mb-2">
-                            <thead>
-                                <tr>
-                                    <th>#SL</th>
-                                    <th>Email</th>
-                                </tr>
-                            </thead>
-                            <tbody id="email">
-                            </tbody>
-                        </table>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <table class="table table-sm table-bordered small mb-2">
+                                    <thead>
+                                        <tr>
+                                            <th>#SL</th>
+                                            <th>Email</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="email">
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <table class="table table-sm table-bordered small mb-2">
+                                        <thead>
+                                            <tr>
+                                                <th>#SL</th>
+                                                <th>Type</th>
+                                                <th>Number</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="phone_ext">
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </div> --}}
 
-            <div class="col-md-4">
-                <div class="card ">
-                    <div class="card-header w3-green">Phone & Ext.</div>
+            <div class="col-md-9">
+                <div class="card">
+                    <div class="card-header w3-blue">Assets</div>
                     <div class="card-body">
-                        <table class="table table-sm table-bordered small mb-2">
-                            <thead>
-                                <tr>
-                                    <th>#SL</th>
-                                    <th>Type</th>
-                                    <th>Number</th>
-                                </tr>
-                            </thead>
-                            <tbody id="phone_ext">
-                            </tbody>
-                        </table>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <table class="table table-sm table-bordered small mb-2">
+                                    <thead>
+                                        <tr>
+                                            <th>#SL</th>
+                                            <th>Type</th>
+                                            <th>Asset</th>
+                                            <th>Issue Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="assets">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -144,7 +168,7 @@
                         $('.result-show').removeClass('d-none');
 
                         // employee details
-                        $('.image_path').attr('src', 'public/'+response.employee.image_path);
+                        $('.image_path').attr('src', 'public/' + response.employee.image_path);
                         $('.emp_name').html(response.employee.full_name);
                         $('.emp_code').html(response.employee.emp_code);
                         $('.emp_desig').html(response.employee.desig_name);
@@ -153,6 +177,7 @@
                         $('.emp_company').html(response.employee.company);
 
                         // emails section
+
                         // email empty
                         $('#email').empty();
                         var html = ''; // html
@@ -186,6 +211,25 @@
                             data += '<td>' + value.number + '</td>';
                             data += '</tr>';
                             $('#phone_ext').html(data);
+                        });
+
+                        var assets = '';
+
+                        // assets
+                        $('#assets').empty();
+                        if (response.length == 0) {
+                            html = '<tr><td colspan="4" class="text-center">No Data Found</td></tr>';
+                            $('#assets').html(html);
+                        }
+                        $.each(response.assets, function(key, value) {
+                            // var sl = key + 1;
+                            // assets += '<tr>';
+                            // assets += '<td>' + sl + '</td>';
+                            // assets += '<td>' + value.asset_type + '</td>';
+                            // assets += '<td>' + value.asset_name + '</td>';
+                            // assets += '<td>' + value.issue_date + '</td>';
+                            // assets += '</tr>';
+                            // $('#assets').html(assets);
                         });
 
                     }
