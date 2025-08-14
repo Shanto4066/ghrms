@@ -38,7 +38,7 @@
     <div class="intro-y box mb-2">
         <div class="card">
             <div class="card-body">
-                <div class="row">
+                <div class="row" style="min-height: 170px;">
                     <div class="col-md-6">
                         <label for=""><b>Employee</b></label>
                         <select name="employee" class="form-control form-control-sm select2 mt-1" id="employee">
@@ -49,6 +49,30 @@
                             @endforeach
                         </select>
                     </div>
+                    <div class="col-md-2"></div>
+                    <div class="col-md-4 result-show d-none">
+                        <div class="card">
+                            <div class="card-header w3-teal">
+                                Employee Details
+                            </div>
+                            <div class="card-body mb-5">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <img class="rounded-circle border border-info p-1 image_path h-35 w-100"
+                                            src="{{ asset('resources/images/appimages/man.png') }}" alt="">
+                                            <p class="emp_code text-center mt-1 "></p>
+                                    </div>
+
+                                    <div class="col-md-8 w3-border-left">
+                                        <p class="emp_name"></p>
+                                        <p><span class="emp_desig"></span> | <span class="emp_dept"></span> </p>
+                                        <p class="emp_company"></p>
+                                        <p class="emp_doj"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -58,68 +82,8 @@
     <div class="box p-5">
         <p class="text-center fs-2 text-danger heading-show">Search Data By Select Employee</p>
         <div class="row result-show d-none">
-            <div class="col-md-3">
-                <div class="card">
-                    <div class="card-header w3-teal">
-                        Employee Details
-                    </div>
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-4">
-                                <img class="img-fluid h-100 w-100 image_path"
-                                    src="{{ asset('resources/images/appimages/man.png') }}" alt="">
-                            </div>
 
-                            <div class="col-md-8 w3-border-left">
-                                <p class="emp_name"></p>
-                                <p> <span class="emp_code"></span> | <span class="emp_desig"></span> </p>
-                                <p class="emp_doj"></p>
-                                <p class="emp_dept"></p>
-                                <p class="emp_company"></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {{-- <div class="col-md-9">
-                <div class="card">
-                    <div class="card-header w3-blue">Email</div>
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-12">
-                                <table class="table table-sm table-bordered small mb-2">
-                                    <thead>
-                                        <tr>
-                                            <th>#SL</th>
-                                            <th>Email</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="email">
-                                    </tbody>
-                                </table>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <table class="table table-sm table-bordered small mb-2">
-                                        <thead>
-                                            <tr>
-                                                <th>#SL</th>
-                                                <th>Type</th>
-                                                <th>Number</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="phone_ext">
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div> --}}
-
-            <div class="col-md-9">
+            <div class="col-md-12">
                 <div class="card">
                     <div class="card-header w3-blue">Assets</div>
                     <div class="card-body">
