@@ -136,7 +136,7 @@
                         // employee details
                         if(response.employee.image_path == null){
 
-                            if(response.employee.gender == 'Male'){
+                            if((response.employee.gender == 'Male') || (response.employee.gender == 'MALE') || (response.employee.gender == 'male')){
                                 response.employee.image_path = 'resources/images/appimages/man.png';
 
                             }else{
