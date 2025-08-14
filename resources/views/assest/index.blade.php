@@ -135,7 +135,12 @@
                         $('.result-show').removeClass('d-none');
 
                         // employee details
-                        $('.image_path').attr('src', 'public/' + response.employee.image_path);
+                        if(response.employee.image_path == null){
+                            response.employee.image_path = 'resources/images/appimages/man.png';
+                        }else{
+                            $('.image_path').attr('src', 'public/' + response.employee.image_path);
+
+                        }
                         $('.emp_name').html(response.employee.full_name);
                         $('.emp_code').html(response.employee.emp_code);
                         $('.emp_desig').html(response.employee.desig_name);
