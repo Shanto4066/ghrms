@@ -135,6 +135,7 @@
                         $('.result-show').removeClass('d-none');
                         // employee details
                         if(response.employee.image_path == null){
+                            console.log(response.employee.gender);
 
                             if(response.employee.gender == 'MALE'){
                                 response.employee.image_path = 'resources/images/appimages/man.png';
