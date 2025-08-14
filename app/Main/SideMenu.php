@@ -455,7 +455,6 @@ class SideMenu
                 'icon'     => 'phone',
                 'title'    => 'Phone & Ext',
                 'sub_menu' => [
-
                     'phone' => [
                         'icon'       => 'airplay',
                         'route_name' => 'phone.index',
@@ -471,6 +470,14 @@ class SideMenu
                             'layout' => 'side-menu',
                         ],
                         'title'      => 'Employee Phone & Ext',
+                    ],
+                    'phone_ext_report' => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'phoneAssign.Report',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Phone & Ext Report',
                     ],
                     'employee_assets' => [
                         'icon'       => 'airplay',

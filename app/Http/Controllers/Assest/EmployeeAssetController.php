@@ -36,7 +36,7 @@ class EmployeeAssetController extends Controller
             ->where('pa.emp_id', $emp_id)
             ->select('pa.*', 'pe.number', 'pe.type as phone_num_type','pa.assign_date as p_assign_date')
             ->get();
-        // dd($phone_assigns);
+
         $data = ['employee'=> $empdetails, 'email'=> $email,'phone'=> $phone_assigns];
 
         return response()->json($data);

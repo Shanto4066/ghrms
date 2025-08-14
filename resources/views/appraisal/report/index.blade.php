@@ -93,8 +93,14 @@
                                 <small>Auto Inc.: {{ number_format($eas->incremented_amount, 0) }}</small>
                             </td>
                             <td>
+                                @if ($eas->hobu_salary_increment > 0)
+
                                 <b>BDT {{ number_format($eas->hobu_salary_increment, 0) }}</b>
                                 <b>({{ number_format(($eas->hobu_salary_increment * 100) / ($eas->gross_salary + $eas->hobu_salary_increment), 2) }}%)</b>
+                                @else
+                                <b>BDT {{ number_format($eas->incremented_amount + $eas->lm_salary_increment, 0) }}</b>
+                                <b>({{ number_format((($eas->incremented_amount + $eas->lm_salary_increment) * 100) / ($eas->gross_salary + $eas->incremented_amount + $eas->lm_salary_increment), 2) }}%)</b>
+                                @endif
                             </td>
 
 
