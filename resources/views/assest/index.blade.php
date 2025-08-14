@@ -134,12 +134,9 @@
                         $('.heading-show').addClass('d-none');
                         $('.result-show').removeClass('d-none');
                         // employee details
-                        console.log(response.employee.image_path);
                         if(response.employee.image_path == null){
 
-                            console.log(response.employee.gender);
-
-                            if(response.employee.gender == 'MALE'){
+                            if(response.employee.gender == 'Male'){
                                 response.employee.image_path = 'resources/images/appimages/man.png';
 
                             }else{
