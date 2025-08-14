@@ -137,7 +137,12 @@
                         $('.image_path').attr('src', 'resources/images/appimages/man.png');
                         // employee details
                         if(response.employee.image_path == null){
-                            response.employee.image_path = 'resources/images/appimages/man.png';
+                            if(response.employee.gender == 'MALE'){
+                                response.employee.image_path = 'resources/images/appimages/man.png';
+
+                            }else{
+                                response.employee.image_path = 'resources/images/appimages/female.svg';
+                            }
                         }else{
                             $('.image_path').attr('src', 'public/' + response.employee.image_path);
 

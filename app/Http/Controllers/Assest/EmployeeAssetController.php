@@ -22,7 +22,7 @@ class EmployeeAssetController extends Controller
 
         $empdetails = DB::table('v_emp_info as v')
             ->where('v.id', $emp_id)
-            ->select('v.full_name', 'v.desig_name', 'v.depart_name', 'v.company','v.image_path','v.emp_code','v.doj')
+            ->select('v.full_name', 'v.desig_name', 'v.depart_name', 'v.company','v.image_path','v.emp_code','v.doj','v.gender')
             ->first();
 
         $email = DB::table('email_assigns as ea')
