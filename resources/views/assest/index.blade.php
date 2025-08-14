@@ -137,10 +137,11 @@
                         if(response.employee.image_path == null){
 
                             if((response.employee.gender == 'Male') || (response.employee.gender == 'MALE') || (response.employee.gender == 'male')){
-                                response.employee.image_path = 'resources/images/appimages/man.png';
+
+                                $('.image_path').attr('src', 'resources/images/appimages/man.png');
 
                             }else{
-                                response.employee.image_path = 'resources/images/appimages/female.svg';
+                                $('.image_path').attr('src', 'resources/images/appimages/female.svg');
                             }
                         }else{
                             $('.image_path').attr('src', 'public/' + response.employee.image_path);
