@@ -133,7 +133,8 @@
                     success: function(response) {
                         $('.heading-show').addClass('d-none');
                         $('.result-show').removeClass('d-none');
-
+                        // image_path empty
+                        $('.image_path').attr('src', 'resources/images/appimages/man.png');
                         // employee details
                         if(response.employee.image_path == null){
                             response.employee.image_path = 'resources/images/appimages/man.png';
