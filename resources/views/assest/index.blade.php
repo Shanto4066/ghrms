@@ -132,6 +132,7 @@
                                             <th>Type</th>
                                             <th>Details</th>
                                             <th>Issue Date</th>
+                                            <th>Status</th>
                                         </tr>
                                     </thead>
                                     <tbody id="emails">
@@ -194,6 +195,7 @@
                                     html += '<td>' + v.email + '</td>';
                                     html += '<td>' + moment(v.assign_date).format(
                                         'DD-MMM-YYYY') + '</td>';
+                                    html += '<td>' + v.ea_status + '</td>';
                                     html += '</tr>';
 
                                 });
@@ -209,6 +211,7 @@
                                     data += '<td>' + v.number + '</td>';
                                     data += '<td>' + moment(v.p_assign_date).format(
                                         'DD-MMM-YYYY') + '</td>';
+                                    data += '<td>' + v.p_status + '</td>';
                                     data += '</tr>';
                                 });
                                 $('#phones').html(data);

@@ -2,14 +2,13 @@
 namespace App\Http\Controllers\PhoneExt;
 
 use App\Http\Controllers\Controller;
+use App\Models\company\company_brand_levels;
+use App\Models\company\company_bu_levels;
+use App\Models\company\company_sbu_levels;
 use App\Models\emp\emp_contact as EmpContact;
 use App\Models\PhoneExt\PhoneAssign;
 use App\Models\PhoneExt\PhoneExt;
 use DB;
-use App\Models\company\company_bu_levels;
-use App\Models\company\company_sbu_levels;
-use App\Models\company\company_brand_levels;
-
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
@@ -215,13 +214,16 @@ class PhoneAssignController extends Controller
 
     public function report(Request $request)
     {
-        // dd($request->all());
 
-        $BU = company_bu_levels::select('id', 'bu_name as text', 'bu_code as cod')->get();
-        $SBU = company_sbu_levels::select('id', 'sbu_name as text', 'sbu_code as cod')->get();
-        $BRAND = company_brand_levels::select('id', 'brand_name as text', 'brand_code as cod')->get();
+        return view('phone_ext.report');
 
-        return view('phone_ext.report',compact('BU', 'SBU', 'BRAND'));
+    }
+
+    public function datareport(Request $request)
+    {
+        $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby', 'branch'])->get();
+
+        return DataTables::of($data)->addIndexColumn()->make(true);
 
     }
 }
