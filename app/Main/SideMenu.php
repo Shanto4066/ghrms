@@ -628,7 +628,7 @@ class SideMenu
             ],
 
             'Reports'       => [
-                'icon'       => 'file-text',
+                'icon'       => 'clipboard',
                 'route_name' => 'system.reports.index',
                 'params'     => [
                     'layout' => 'side-menu',
