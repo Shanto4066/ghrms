@@ -359,7 +359,8 @@
                     <div class="card-body p-1">
                         <div class="d-flex justify-content-between p-1">
                             <div class="float-left">
-                                <b>Hello, {{ $pInfo[0]->f_name ?? 'No Name' }}..</b> <br>
+                                {{-- <b>Hello, {{ $pInfo[0]->f_name ?? 'No Name' }}..</b> <br> --}}
+                                <b>Hello, {{ Auth::user()->emp_detail->f_name ?? 'No Name' }}..</b> <br>
                                 <p>{{ $pInfo[0]->greetings ?? '' }}</p>
                             </div>
                             <div class="float-right">
