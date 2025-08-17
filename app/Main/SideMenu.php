@@ -235,7 +235,7 @@ class SideMenu
                 ],
                 'title'      => 'PIM',
             ],
-            'whistleblower'      => [
+            'whistleblower' => [
                 'icon'     => 'clock',
                 'title'    => 'Whistleblower',
                 'sub_menu' => [
@@ -247,7 +247,7 @@ class SideMenu
                         ],
                         'title'      => 'Dashboard',
                     ],
-                    'Create'  => [
+                    'Create'    => [
                         'icon'       => 'clock',
                         'route_name' => 'whistleblower.create',
                         'params'     => [
@@ -255,7 +255,7 @@ class SideMenu
                         ],
                         'title'      => 'Create',
                     ],
-                    'Messenger'  => [
+                    'Messenger' => [
                         'icon'       => 'clock',
                         'route_name' => 'whistleblower.messenger',
                         'params'     => [
@@ -265,7 +265,6 @@ class SideMenu
                     ],
                 ],
             ],
-
 
             'Attendance'    => [
                 'icon'     => 'clock',
@@ -410,15 +409,6 @@ class SideMenu
                 ],
             ],
 
-            'Reports'       => [
-                'icon'       => 'file-text',
-                'route_name' => 'system.reports.index',
-                'params'     => [
-                    'layout' => 'side-menu',
-                ],
-                'title'      => 'Reports',
-            ],
-
             'Domain'        => [
                 'icon'     => 'server',
                 'title'    => 'Domain & Email',
@@ -451,11 +441,11 @@ class SideMenu
                 ],
             ],
 
-            'Phone_Ext'        => [
+            'Phone_Ext'     => [
                 'icon'     => 'phone',
                 'title'    => 'Phone & Ext',
                 'sub_menu' => [
-                    'phone' => [
+                    'phone'            => [
                         'icon'       => 'airplay',
                         'route_name' => 'phone.index',
                         'params'     => [
@@ -471,22 +461,22 @@ class SideMenu
                         ],
                         'title'      => 'Employee Phone & Ext',
                     ],
-                    'phone_ext_report' => [
-                        'icon'       => 'airplay',
-                        'route_name' => 'phoneAssign.Report',
-                        'params'     => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title'      => 'Phone & Ext Report',
-                    ],
-                    'employee_assets' => [
-                        'icon'       => 'airplay',
-                        'route_name' => 'employeeAssets.index',
-                        'params'     => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title'      => 'Employee Assets',
-                    ],
+                    // 'phone_ext_report' => [
+                    //     'icon'       => 'airplay',
+                    //     'route_name' => 'phoneAssign.Report',
+                    //     'params'     => [
+                    //         'layout' => 'side-menu',
+                    //     ],
+                    //     'title'      => 'Phone & Ext Report',
+                    // ],
+                    // 'employee_assets'  => [
+                    //     'icon'       => 'airplay',
+                    //     'route_name' => 'employeeAssets.index',
+                    //     'params'     => [
+                    //         'layout' => 'side-menu',
+                    //     ],
+                    //     'title'      => 'Employee Assets',
+                    // ],
                 ],
             ],
 
@@ -503,7 +493,7 @@ class SideMenu
                         ],
                         'title'      => 'KRA',
                     ],
-                    'kpi_config'            => [
+                    'kpi_config'         => [
                         'icon'       => 'airplay',
                         'route_name' => 'mkpi.kpiConfig',
                         'params'     => [
@@ -562,7 +552,7 @@ class SideMenu
                 'title'    => 'Appraisal',
                 'sub_menu' => [
 
-                    'emp_appraisal' => [
+                    'emp_appraisal'   => [
                         'icon'       => 'airplay',
                         'route_name' => 'appraisal.index',
                         'params'     => [
@@ -581,7 +571,7 @@ class SideMenu
                 ],
             ],
 
-            'Payroll'     => [
+            'Payroll'       => [
                 'icon'     => 'file-text',
                 'title'    => 'Payroll',
                 'sub_menu' => [
@@ -594,7 +584,7 @@ class SideMenu
                         ],
                         'title'      => 'Payroll Process',
                     ],
-                    'salary_edit' => [
+                    'salary_edit'    => [
                         'icon'       => 'airplay',
                         'route_name' => 'payroll.salary.process.edit',
                         'params'     => [
@@ -602,7 +592,7 @@ class SideMenu
                         ],
                         'title'      => 'Payroll Edit',
                     ],
-                    'npb_upload' => [
+                    'npb_upload'     => [
                         'icon'       => 'airplay',
                         'route_name' => 'payroll.salary.npbUpload',
                         'params'     => [
@@ -626,7 +616,7 @@ class SideMenu
                         ],
                         'title'      => 'Salary Reports',
                     ],
-                    'bonus_reports' => [
+                    'bonus_reports'  => [
                         'icon'       => 'airplay',
                         'route_name' => 'payroll.salary.index',
                         'params'     => [
@@ -635,6 +625,15 @@ class SideMenu
                         'title'      => 'Bonus Reports',
                     ],
                 ],
+            ],
+
+            'Reports'       => [
+                'icon'       => 'file-text',
+                'route_name' => 'system.reports.index',
+                'params'     => [
+                    'layout' => 'side-menu',
+                ],
+                'title'      => 'Reports',
             ],
 
             'log_out'       => [

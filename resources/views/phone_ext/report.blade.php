@@ -46,6 +46,12 @@
                             <option value="">Select One</option>
                         </select>
                     </div>
+                    <div class="col-md-6">
+                        <label for=""><b>Type</b></label>
+                        <select name="type" class="form-control form-control-sm select2 mt-1" id="type">
+                            <option value="">Select One</option>
+                        </select>
+                    </div>
                 </div>
             </div>
         </div>
@@ -102,8 +108,11 @@
                         var rowstot = info.recordsTotal;
 
                         // Select2 status defult value set and search
-                        api.column(7).data().unique().sort().each(function(d, j) {
+                        api.column(6).data().unique().sort().each(function(d, j) {
                             $("#company_id").append(new Option(d, d));
+                        });
+                        api.column(4).data().unique().sort().each(function(d, j) {
+                            $("#type").append(new Option(d, d));
                         });
 
                         var info = aTable.page.info();
@@ -159,7 +168,7 @@
                             render: function(data, type, row) {
 
                                 var number = row.phone_ext.number ? row.phone_ext.number : 'N/A';
-                                console.log(row.branch);
+                                // console.log(row.branch);
 
                                 var branch = row.phone_ext.branch ? row.phone_ext.branch.branch_name :
                                     'N/A';
@@ -171,26 +180,27 @@
                         },
                         {
                             title: 'Type',
-                            render: function(data, type, row) {
-                                var type = row.type;
-                                var html = '';
-                                html += '<span class="text-capitalize">' + type + '</span>';
-                                return html;
-                            }
+                            data: 'type',
+                            // render: function(data, type, row) {
+                            //     var type = row.type;
+                            //     var html = '';
+                            //     html += '<span class="text-capitalize">' + type + '</span>';
+                            //     return html;
+                            // }
                         },
 
-                        {
-                            title: ' Assign By & Date',
-                            render: function(data, type, row) {
-                                var assign_date = moment(row.assign_date).format('DD-MMM-YYYY');
-                                var html = '';
-                                html += '<span class="text-capitalize">' + row.assignby.f_name +
-                                    '</span>';
-                                html += '<br>';
-                                html += '<span class="w3-text-blue">' + assign_date + '</span>';
-                                return html;
-                            }
-                        },
+                        // {
+                        //     title: ' Assign By & Date',
+                        //     render: function(data, type, row) {
+                        //         var assign_date = moment(row.assign_date).format('DD-MMM-YYYY');
+                        //         var html = '';
+                        //         html += '<span class="text-capitalize">' + row.assignby.f_name +
+                        //             '</span>';
+                        //         html += '<br>';
+                        //         html += '<span class="w3-text-blue">' + assign_date + '</span>';
+                        //         return html;
+                        //     }
+                        // },
 
                         {
                             title: 'Location',
@@ -213,10 +223,18 @@
 
                 $('#company_id').on('change', function() {
                     if (this.value == '') {
-                        aTable.columns(7).search('', true, false, false).draw(false);
+                        aTable.columns(6).search('', true, false, false).draw(false);
                     } else {
                         regExSearch = '^' + this.value + '$';
-                        aTable.columns(7).search(regExSearch, true, false).draw();
+                        aTable.columns(6).search(regExSearch, true, false).draw();
+                    }
+                });
+                $('#type').on('change', function() {
+                    if (this.value == '') {
+                        aTable.columns(4).search('', true, false, false).draw(false);
+                    } else {
+                        regExSearch = '^' + this.value + '$';
+                        aTable.columns(4).search(regExSearch, true, false).draw();
                     }
                 });
             });

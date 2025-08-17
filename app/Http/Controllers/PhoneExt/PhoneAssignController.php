@@ -223,7 +223,7 @@ class PhoneAssignController extends Controller
     {
         $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby', 'branch'])
                 ->leftJoin('v_emp_info as v', 'phone_assigns.emp_id', '=', 'v.id')
-                ->select('phone_assigns.*', 'v.company as company')
+                ->select('phone_assigns.*', 'v.company as company','phone_assigns.type as type')
                 ->get();
 
         return DataTables::of($data)->addIndexColumn()->make(true);

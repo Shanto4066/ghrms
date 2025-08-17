@@ -564,6 +564,7 @@ Route::group(['middleware' => ['auth','web']], function () {
 
 
 
+
 });
 Route::middleware('auth')->group(function () {
     Route::get('logout1', [AuthController::class, 'logout'])->name('logout1');
