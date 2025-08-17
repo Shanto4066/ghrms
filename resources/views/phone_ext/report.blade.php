@@ -55,9 +55,9 @@
                 </div>
             </div>
         </div>
+    </div>
 
-
-        <div class="box p-5">
+    <div class="box p-5">
             <table class="table table-hover table-striped" id="EntryTable" width="100%">
                 <thead>
 
