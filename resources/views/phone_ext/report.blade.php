@@ -104,7 +104,6 @@
                         if (company_name == 'Select One') {
                             return 'phone_and_extention_details';
                         } else {
-
                             return 'phone_and_extention_details_of_' + company_name;
                         }
                     }
@@ -176,7 +175,6 @@
                         render: function(data, type, row) {
 
                             var number = row.phone_ext.number ? row.phone_ext.number : 'N/A';
-                            // console.log(row.branch);
 
                             var branch = row.phone_ext.branch ? row.phone_ext.branch.branch_name :
                                 'N/A';
@@ -188,13 +186,7 @@
                     },
                     {
                         title: 'Type',
-                        data: 'type',
-                        // render: function(data, type, row) {
-                        //     var type = row.type;
-                        //     var html = '';
-                        //     html += '<span class="text-capitalize">' + type + '</span>';
-                        //     return html;
-                        // }
+                        data: 'type'
                     },
 
                     // {
