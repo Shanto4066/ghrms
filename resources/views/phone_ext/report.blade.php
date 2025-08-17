@@ -80,11 +80,17 @@
                     buttons: [
                         {
                             extend: 'csv',
-                            className: 'btn btn-sm btn-outline-primary '
+                            className: 'btn btn-sm btn-outline-primary ',
+                            exportOptions: {
+                                columns: ':visible'
+                            }
                         },
                         {
                             extend: 'excel',
-                            className: 'btn btn-sm btn-outline-primary'
+                            className: 'btn btn-sm btn-outline-primary',
+                            exportOptions: {
+                                columns: ':visible'
+                            }
                         }
                     ],
                     initComplete: function(row, data) {
