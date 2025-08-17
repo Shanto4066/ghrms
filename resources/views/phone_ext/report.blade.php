@@ -96,13 +96,7 @@
                         "defaultContent": "-",
                         "targets": "_all",
                     }],
-                    columns: [{
-                            className: 'never',
-                            visible: false,
-                            render: function(data, type, row) {
-                                return row.emp.company;
-                            }
-                        }, {
+                    columns: [ {
                             title: 'SL#',
                             data: 'DT_RowIndex',
                             name: 'DT_RowIndex'
