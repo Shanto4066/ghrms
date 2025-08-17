@@ -83,14 +83,16 @@
                             className: 'btn btn-sm btn-outline-primary ',
                             exportOptions: {
                                 columns: ':visible'
-                            }
+                            },
+                            filename: 'phone_and_extention_details'
                         },
                         {
                             extend: 'excel',
                             className: 'btn btn-sm btn-outline-primary',
                             exportOptions: {
                                 columns: ':visible'
-                            }
+                            },
+                            filename: 'phone_and_extention_details'
                         }
                     ],
                     initComplete: function(row, data) {
