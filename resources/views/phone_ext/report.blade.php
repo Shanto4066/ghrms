@@ -89,7 +89,7 @@
                     messageTop: function() {
                         var company_name = $('#company_id option:selected').text();
                         if (company_name == 'Select One') {
-                            return '-';
+                            return '';
                         } else {
                             return company_name;
                         }
@@ -105,7 +105,7 @@
                             return 'phone_and_extention_details';
                         } else {
 
-                            return 'phone_and_extention_details_' + company_name;
+                            return 'phone_and_extention_details_of_' + company_name;
                         }
                     }
                 }],
