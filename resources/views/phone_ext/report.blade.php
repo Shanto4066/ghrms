@@ -96,7 +96,7 @@
                         "defaultContent": "-",
                         "targets": "_all",
                     }],
-                    columns: [ {
+                    columns: [{
                             title: 'SL#',
                             data: 'DT_RowIndex',
                             name: 'DT_RowIndex'
@@ -185,8 +185,9 @@
                             }
                         },
                         {
-                            title:'Company',
+                            title: 'Company',
                             data: 'company',
+                            visible:false
                         }
                     ]
 
