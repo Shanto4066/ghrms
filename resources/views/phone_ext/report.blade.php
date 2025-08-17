@@ -58,185 +58,193 @@
     </div>
 
     <div class="box p-5">
-            <table class="table table-hover table-striped" id="EntryTable" width="100%">
-                <thead>
+        <table class="table table-hover table-striped" id="EntryTable" width="100%">
+            <thead>
 
-                </thead>
-                <tbody>
+            </thead>
+            <tbody>
 
-                </tbody>
-            </table>
-        </div>
-    @endsection
+            </tbody>
+        </table>
+    </div>
+@endsection
 
-    @section('script')
-        <script>
-            $(document).ready(function() {
-                $('.select2').select2();
+@section('script')
+    <script>
+        $(document).ready(function() {
+            $('.select2').select2();
 
-                var aTable = $('#EntryTable').DataTable({
-                    processing: false,
-                    serverSide: false,
-                    ordering: false,
-                    responsive: true,
-                    paging: true,
-                    bDestroy: true,
-                    pageLength: 10,
-                    dom: 'Bfrtip',
-                    buttons: [
-                        {
-                            extend: 'csv',
-                            className: 'btn btn-sm btn-outline-primary ',
-                            exportOptions: {
-                                columns: ':visible'
-                            },
-                            filename: 'phone_and_extention_details'
-                        },
-                        {
-                            extend: 'excel',
-                            className: 'btn btn-sm btn-outline-primary',
-                            exportOptions: {
-                                columns: ':visible'
-                            },
-                            filename: 'phone_and_extention_details'
+            var aTable = $('#EntryTable').DataTable({
+                processing: false,
+                serverSide: false,
+                ordering: false,
+                responsive: true,
+                paging: true,
+                bDestroy: true,
+                pageLength: 10,
+                dom: 'Bfrtip',
+                buttons: [{
+                    extend: 'excel',
+
+                    messageTop: function() {
+                        var company_name = $('#company_id option:selected').text();
+                        if (company_name == 'Select One') {
+                            return '-';
+                        } else {
+                            return company_name;
                         }
-                    ],
-                    initComplete: function(row, data) {
-                        var api = this.api();
-                        var sk = api.column(0).data().unique().count();
-                        var info = api.page.info();
-                        var rowstot = info.recordsTotal;
-
-                        // Select2 status defult value set and search
-                        api.column(6).data().unique().sort().each(function(d, j) {
-                            $("#company_id").append(new Option(d, d));
-                        });
-                        api.column(4).data().unique().sort().each(function(d, j) {
-                            $("#type").append(new Option(d, d));
-                        });
-
-                        var info = aTable.page.info();
+                    },
+                    className: 'btn btn-sm btn-outline-primary',
+                    exportOptions: {
+                        columns: ':visible'
                     },
 
-                    ajax: "{{ route('phoneAssign.datareport') }}",
-                    columnDefs: [{
-                        "defaultContent": "-",
-                        "targets": "_all",
-                    }],
-                    columns: [{
-                            title: 'SL#',
-                            data: 'DT_RowIndex',
-                            name: 'DT_RowIndex'
-                        },
-                        {
-                            title: 'User Name',
-                            render: function(data, type, row) {
-                                if (row.assign_type == 1) {
-                                    var html = '';
+                    filename: function() {
+                        var company_name = $('#company_id option:selected').text();
+                        if (company_name == 'Select One') {
+                            return 'phone_and_extention_details';
+                        } else {
 
-                                    html += '<span class="text-capitalize">' + row.emp.full_name +
-                                        '</span>';
-                                    return html;
-                                } else {
-                                    var html = '';
-                                    html += '<span class="text-capitalize">' + row.name + '</span>';
-
-                                    return html;
-                                }
-                            }
-                        },
-                        {
-                            title: 'Department',
-                            render: function(data, type, row) {
-                                if (row.assign_type == 1) {
-                                    var html = '';
-
-                                    html += '<span class="text-capitalize">' + row.emp.depart_name +
-                                        '</span>';
-                                    html += '<br>';
-
-                                    return html;
-                                } else {
-                                    var html = '';
-                                    html += '-'
-                                    return html;
-                                }
-                            }
-                        },
-                        {
-                            title: 'Number',
-                            render: function(data, type, row) {
-
-                                var number = row.phone_ext.number ? row.phone_ext.number : 'N/A';
-                                // console.log(row.branch);
-
-                                var branch = row.phone_ext.branch ? row.phone_ext.branch.branch_name :
-                                    'N/A';
-                                var html = '';
-                                html += '<span class="text-capitalize">' + number + '</span>';
-
-                                return html;
-                            }
-                        },
-                        {
-                            title: 'Type',
-                            data: 'type',
-                            // render: function(data, type, row) {
-                            //     var type = row.type;
-                            //     var html = '';
-                            //     html += '<span class="text-capitalize">' + type + '</span>';
-                            //     return html;
-                            // }
-                        },
-
-                        // {
-                        //     title: ' Assign By & Date',
-                        //     render: function(data, type, row) {
-                        //         var assign_date = moment(row.assign_date).format('DD-MMM-YYYY');
-                        //         var html = '';
-                        //         html += '<span class="text-capitalize">' + row.assignby.f_name +
-                        //             '</span>';
-                        //         html += '<br>';
-                        //         html += '<span class="w3-text-blue">' + assign_date + '</span>';
-                        //         return html;
-                        //     }
-                        // },
-
-                        {
-                            title: 'Location',
-                            render: function(data, type, row) {
-                                var location = row.branch ? row.branch.branch_name : '-';
-                                var site_details = row.site_details ? row.site_details : '';
-                                var html = '';
-                                html += '<span class="text-capitalize">' + location + '</span>';
-                                return html;
-                            }
-                        },
-                        {
-                            title: 'Company',
-                            data: 'company',
-                            visible: false
+                            return 'phone_and_extention_details_' + company_name;
                         }
-                    ]
-
-                });
-
-                $('#company_id').on('change', function() {
-                    if (this.value == '') {
-                        aTable.columns(6).search('', true, false, false).draw(false);
-                    } else {
-                        regExSearch = '^' + this.value + '$';
-                        aTable.columns(6).search(regExSearch, true, false).draw();
                     }
-                });
-                $('#type').on('change', function() {
-                    if (this.value == '') {
-                        aTable.columns(4).search('', true, false, false).draw(false);
-                    } else {
-                        regExSearch = '^' + this.value + '$';
-                        aTable.columns(4).search(regExSearch, true, false).draw();
+                }],
+                initComplete: function(row, data) {
+                    var api = this.api();
+                    var sk = api.column(0).data().unique().count();
+                    var info = api.page.info();
+                    var rowstot = info.recordsTotal;
+
+                    // Select2 status defult value set and search
+                    api.column(6).data().unique().sort().each(function(d, j) {
+                        $("#company_id").append(new Option(d, d));
+                    });
+                    api.column(4).data().unique().sort().each(function(d, j) {
+                        $("#type").append(new Option(d, d));
+                    });
+
+                    var info = aTable.page.info();
+                },
+
+                ajax: "{{ route('phoneAssign.datareport') }}",
+                columnDefs: [{
+                    "defaultContent": "-",
+                    "targets": "_all",
+                }],
+                columns: [{
+                        title: 'SL#',
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex'
+                    },
+                    {
+                        title: 'User Name',
+                        render: function(data, type, row) {
+                            if (row.assign_type == 1) {
+                                var html = '';
+
+                                html += '<span class="text-capitalize">' + row.emp.full_name +
+                                    '</span>';
+                                return html;
+                            } else {
+                                var html = '';
+                                html += '<span class="text-capitalize">' + row.name + '</span>';
+
+                                return html;
+                            }
+                        }
+                    },
+                    {
+                        title: 'Department',
+                        render: function(data, type, row) {
+                            if (row.assign_type == 1) {
+                                var html = '';
+
+                                html += '<span class="text-capitalize">' + row.emp.depart_name +
+                                    '</span>';
+                                html += '<br>';
+
+                                return html;
+                            } else {
+                                var html = '';
+                                html += '-'
+                                return html;
+                            }
+                        }
+                    },
+                    {
+                        title: 'Number',
+                        render: function(data, type, row) {
+
+                            var number = row.phone_ext.number ? row.phone_ext.number : 'N/A';
+                            // console.log(row.branch);
+
+                            var branch = row.phone_ext.branch ? row.phone_ext.branch.branch_name :
+                                'N/A';
+                            var html = '';
+                            html += '<span class="text-capitalize">' + number + '</span>';
+
+                            return html;
+                        }
+                    },
+                    {
+                        title: 'Type',
+                        data: 'type',
+                        // render: function(data, type, row) {
+                        //     var type = row.type;
+                        //     var html = '';
+                        //     html += '<span class="text-capitalize">' + type + '</span>';
+                        //     return html;
+                        // }
+                    },
+
+                    // {
+                    //     title: ' Assign By & Date',
+                    //     render: function(data, type, row) {
+                    //         var assign_date = moment(row.assign_date).format('DD-MMM-YYYY');
+                    //         var html = '';
+                    //         html += '<span class="text-capitalize">' + row.assignby.f_name +
+                    //             '</span>';
+                    //         html += '<br>';
+                    //         html += '<span class="w3-text-blue">' + assign_date + '</span>';
+                    //         return html;
+                    //     }
+                    // },
+
+                    {
+                        title: 'Location',
+                        render: function(data, type, row) {
+                            var location = row.branch ? row.branch.branch_name : '-';
+                            var site_details = row.site_details ? row.site_details : '';
+                            var html = '';
+                            html += '<span class="text-capitalize">' + location + '</span>';
+                            return html;
+                        }
+                    },
+                    {
+                        title: 'Company',
+                        data: 'company',
+                        visible: false
                     }
-                });
+                ]
+
             });
-        </script>
-    @endsection
+
+            $('#company_id').on('change', function() {
+                if (this.value == '') {
+                    aTable.columns(6).search('', true, false, false).draw(false);
+                } else {
+                    regExSearch = '^' + this.value + '$';
+                    aTable.columns(6).search(regExSearch, true, false).draw();
+                }
+            });
+            $('#type').on('change', function() {
+                if (this.value == '') {
+                    aTable.columns(4).search('', true, false, false).draw(false);
+                } else {
+                    regExSearch = '^' + this.value + '$';
+                    aTable.columns(4).search(regExSearch, true, false).draw();
+                }
+            });
+        });
+    </script>
+@endsection
