@@ -84,7 +84,7 @@
                         var rowstot = info.recordsTotal;
 
                         // Select2 status defult value set and search
-                        api.column(0).data().unique().sort().each(function(d, j) {
+                        api.column(7).data().unique().sort().each(function(d, j) {
                             $("#company_id").append(new Option(d, d));
                         });
 
@@ -183,6 +183,10 @@
                                 html += '<span class="text-capitalize">' + location + '</span>';
                                 return html;
                             }
+                        },
+                        {
+                            title:'Company',
+                            data: 'company',
                         }
                     ]
 
@@ -190,10 +194,10 @@
 
                 $('#company_id').on('change', function() {
                     if (this.value == '') {
-                        aTable.columns(0).search('', true, false, false).draw(false);
+                        aTable.columns(7).search('', true, false, false).draw(false);
                     } else {
                         regExSearch = '^' + this.value + '$';
-                        aTable.columns(0).search(regExSearch, true, false).draw();
+                        aTable.columns(7).search(regExSearch, true, false).draw();
                     }
                     // var info = aTable.page.info();
                 });
