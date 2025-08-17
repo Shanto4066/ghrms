@@ -76,6 +76,10 @@
                     paging: true,
                     bDestroy: true,
                     pageLength: 10,
+                    dom: 'Bfrtip',
+                    buttons: [
+                        'excel'
+                    ],
 
                     initComplete: function(row, data) {
                         var api = this.api();
@@ -91,7 +95,7 @@
                         var info = aTable.page.info();
                     },
 
-                    ajax: "{{ route('phoneAssign.get-phone-assign-data') }}",
+                    ajax: "{{ route('phoneAssign.datareport') }}",
                     columnDefs: [{
                         "defaultContent": "-",
                         "targets": "_all",
@@ -187,7 +191,7 @@
                         {
                             title: 'Company',
                             data: 'company',
-                            visible:false
+                            visible: false
                         }
                     ]
 
@@ -200,7 +204,6 @@
                         regExSearch = '^' + this.value + '$';
                         aTable.columns(7).search(regExSearch, true, false).draw();
                     }
-                    // var info = aTable.page.info();
                 });
             });
         </script>

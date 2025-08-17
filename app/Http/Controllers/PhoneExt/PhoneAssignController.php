@@ -55,10 +55,7 @@ class PhoneAssignController extends Controller
 
     public function getDate(Request $request)
     {
-        $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby', 'branch'])
-                ->leftJoin('v_emp_info as v', 'phone_assigns.emp_id', '=', 'v.id')
-                ->select('phone_assigns.*', 'v.company as company')
-                ->get();
+        $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby', 'branch'])->get();
 
         return DataTables::of($data)->addIndexColumn()->make(true);
     }
@@ -224,7 +221,10 @@ class PhoneAssignController extends Controller
 
     public function datareport(Request $request)
     {
-        $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby', 'branch'])->get();
+        $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby', 'branch'])
+                ->leftJoin('v_emp_info as v', 'phone_assigns.emp_id', '=', 'v.id')
+                ->select('phone_assigns.*', 'v.company as company')
+                ->get();
 
         return DataTables::of($data)->addIndexColumn()->make(true);
 
