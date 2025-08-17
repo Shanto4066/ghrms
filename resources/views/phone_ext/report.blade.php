@@ -78,9 +78,15 @@
                     pageLength: 10,
                     dom: 'Bfrtip',
                     buttons: [
-                        'excel'
+                        {
+                            extend: 'csv',
+                            className: 'btn btn-sm btn-outline-primary '
+                        },
+                        {
+                            extend: 'excel',
+                            className: 'btn btn-sm btn-outline-primary'
+                        }
                     ],
-
                     initComplete: function(row, data) {
                         var api = this.api();
                         var sk = api.column(0).data().unique().count();
