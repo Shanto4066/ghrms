@@ -461,22 +461,6 @@ class SideMenu
                         ],
                         'title'      => 'Employee Phone & Ext',
                     ],
-                    // 'phone_ext_report' => [
-                    //     'icon'       => 'airplay',
-                    //     'route_name' => 'phoneAssign.Report',
-                    //     'params'     => [
-                    //         'layout' => 'side-menu',
-                    //     ],
-                    //     'title'      => 'Phone & Ext Report',
-                    // ],
-                    // 'employee_assets'  => [
-                    //     'icon'       => 'airplay',
-                    //     'route_name' => 'employeeAssets.index',
-                    //     'params'     => [
-                    //         'layout' => 'side-menu',
-                    //     ],
-                    //     'title'      => 'Employee Assets',
-                    // ],
                 ],
             ],
 

@@ -475,6 +475,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     // extension report part
     Route::get('/extension-report-list', [PhoneAssignController::class, 'report'])->name('phoneAssign.Report');
     Route::get('/extension-company-report-data', [PhoneAssignController::class, 'datareport'])->name('phoneAssign.datareport');
+    Route::get('/extension-company-report-pdf', [PhoneAssignController::class, 'pdfReport'])->name('phoneAssign.pdfReport');
     // employee asset part
     Route::get('/employee-asset-list', [EmployeeAssetController::class, 'index'])->name('employeeAssets.index');
     Route::get('/get-employee-asset-list', [EmployeeAssetController::class, 'search'])->name('employeeAssets.search');

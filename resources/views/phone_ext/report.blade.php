@@ -38,21 +38,42 @@
     <div class="intro-y box mb-2">
         <div class="card">
             <div class="card-body">
-                <div class="row">
+                <form action="{{ route('phoneAssign.pdfReport') }}" method="get">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label for=""><b>Company Type</b></label>
+                            <select name="company_type" class="form-control form-control-sm select2 mt-1" id="company_type">
+                                <option value="">Select one</option>
+                                <option value="BU">BU</option>
+                                <option value="SBU">SBU</option>
+                                <option value="BO">BO</option>
+                            </select>
+                        </div>
 
-                    <div class="col-md-6">
-                        <label for=""><b>Company Type</b></label>
-                        <select name="company_id" class="form-control form-control-sm select2 mt-1" id="company_id">
-                            <option value="">Select One</option>
-                        </select>
+                        <div class="col-md-3">
+                            <label for=""><b>Company</b></label>
+                            <select name="company_id" class="form-control form-control-sm select2 mt-1" id="company_id">
+                                <option value="">Select company type</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for=""><b>Type</b></label>
+                            <select name="type" class="form-control form-control-sm select2 mt-1" id="type">
+                                <option value="">Select one</option>
+                                <option value="Landline Phone Number">Landline Phone Number</option>
+                                <option value="Mobile Number">Mobile Number</option>
+                                <option value="IP Telephone Number">IP Phone Number</option>
+                                <option value="Extension Number"> Extension Number</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 py-5">
+                            <button type="submit" class="btn btn-primary" id="pdf"><i class="fa fa-file-pdf"></i>
+                                &nbsp;
+                                PDF</button>
+                        </div>
+
                     </div>
-                    <div class="col-md-6">
-                        <label for=""><b>Type</b></label>
-                        <select name="type" class="form-control form-control-sm select2 mt-1" id="type">
-                            <option value="">Select One</option>
-                        </select>
-                    </div>
-                </div>
+                </form>
             </div>
         </div>
     </div>
@@ -71,6 +92,50 @@
 
 @section('script')
     <script>
+        const BUs = @json($BU);
+        const SBUs = @json($SBU);
+        const BRANDs = @json($BRAND);
+
+        // change company type
+        $('#company_type').on('change', function() {
+            var company_type = $(this).val();
+            if (company_type == 'BU') {
+                $('#company_id').empty();
+                $('#company_id').select2({
+                    placeholder: "=Select BU=",
+                    data: prefixCompanyIds(BUs, 'BU'),
+                    allowClear: true,
+                });
+                $('#company_id').val('').trigger('change');
+            } else if (company_type == 'SBU') {
+                $('#company_id').empty();
+                $('#company_id').select2({
+                    placeholder: "=Select SBU=",
+                    data: prefixCompanyIds(SBUs, 'SBU'),
+                    allowClear: true,
+                });
+                $('#company_id').val('').trigger('change');
+            } else if (company_type == 'BO') {
+                $('#company_id').empty();
+                $('#company_id').select2({
+                    placeholder: "=Select BO=",
+                    data: prefixCompanyIds(BRANDs, 'BO'),
+                    allowClear: true,
+                });
+                $('#company_id').val('').trigger('change');
+            }
+        });
+
+        function prefixCompanyIds(data, prefix) {
+            return data.map(function(item) {
+                return {
+                    // id: prefix + '-' + item.id,
+                    id: item.id,
+                    text: item.text
+                };
+            });
+        }
+
         $(document).ready(function() {
             $('.select2').select2();
 
@@ -84,7 +149,7 @@
                 pageLength: 10,
                 dom: 'Bfrtip',
                 buttons: [{
-                    extend: 'excel',
+                    extend: ['excel'],
 
                     messageTop: function() {
                         var company_name = $('#company_id option:selected').text();
@@ -94,6 +159,7 @@
                             return company_name;
                         }
                     },
+
                     className: 'btn btn-sm btn-outline-primary',
                     exportOptions: {
                         columns: ':visible'
@@ -221,21 +287,43 @@
 
             });
 
-            $('#company_id').on('change', function() {
-                if (this.value == '') {
-                    aTable.columns(6).search('', true, false, false).draw(false);
-                } else {
-                    regExSearch = '^' + this.value + '$';
-                    aTable.columns(6).search(regExSearch, true, false).draw();
-                }
-            });
-            $('#type').on('change', function() {
-                if (this.value == '') {
-                    aTable.columns(4).search('', true, false, false).draw(false);
-                } else {
-                    regExSearch = '^' + this.value + '$';
-                    aTable.columns(4).search(regExSearch, true, false).draw();
-                }
+            // $('#company_id').on('change', function() {
+            //     if (this.value == '') {
+            //         aTable.columns(6).search('', true, false, false).draw(false);
+            //     } else {
+            //         regExSearch = '^' + this.value + '$';
+            //         aTable.columns(6).search(regExSearch, true, false).draw();
+            //     }
+            // });
+
+            // $('#type').on('change', function() {
+            //     if (this.value == '') {
+            //         aTable.columns(4).search('', true, false, false).draw(false);
+            //     } else {
+            //         regExSearch = '^' + this.value + '$';
+            //         aTable.columns(4).search(regExSearch, true, false).draw();
+            //     }
+            // });
+
+            $("#pdf").click(function() {
+                var company_type = $('#company_type').val();
+                var company_id = $('#company_id').val();
+                var type = $('#type').val();
+
+                // ajax call
+                $.ajax({
+                    // url: "{{ route('phoneAssign.pdfReport') }}",
+                    url: "{{ route('phoneAssign.pdfReport') }}",
+                    type: "get",
+                    data: {
+                        company_type: company_type,
+                        company_id: company_id,
+                        type: type,
+                    },
+                    success: function(data) {
+
+                    }
+                })
             });
         });
     </script>
