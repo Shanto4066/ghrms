@@ -414,6 +414,7 @@ class LeaveController extends Controller
 
         if ($request->leave_id == 0) {
 
+            // checking is there any prevoius leave pending or not
             $me = Auth::user()->emp_id;
             $thisYear = date('Y');
 
@@ -425,6 +426,8 @@ class LeaveController extends Controller
             if($previousLeaveStatus){
                 return response()->json(['messege' => 'Pending for approval of your earlier leave application, thats why you can not apply new leave.Please Contact with your approver.', 'types' => 'e']);
             }
+
+            // end of checking
 
             $type = $request->type;
 
