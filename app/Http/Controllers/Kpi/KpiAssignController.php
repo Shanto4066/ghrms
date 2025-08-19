@@ -119,7 +119,7 @@ class KpiAssignController extends Controller
                 'kpi_id'     => 'required|exists:kpis,id',
                 'frequency'  => 'required|in:Yearly,Quarterly,Monthly,Weekly',
                 'weight'     => 'required|numeric|min:0|max:100',
-                'measure_by' => 'required|in:Percent,Number,Time',
+                'measure_by' => 'required',
                 'target'     => 'required|numeric|min:0',
             ]);
 
