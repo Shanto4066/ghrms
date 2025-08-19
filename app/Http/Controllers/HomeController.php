@@ -1,9 +1,10 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\emp\Emp;
+use App\Models\holidays\holidays;
 use App\Models\User;
+use App\Models\Weekend\Weekend;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -31,7 +32,7 @@ class HomeController extends Controller
         (SELECT COUNT(id) Permanent from emps e WHERE e.emp_type =8) Permanent from dual');
 
         $query_result = DB::select('select status,count(*) ctn FROM t_att_status_log tasl WHERE DATE(tasl.att_date)=DATE(NOW()) group by status');
-        $pieRes = json_encode($query_result);
+        $pieRes       = json_encode($query_result);
 
         $pInfo = DB::select('select e.f_name,image_path,emp_designation(e.designation_id) desig,
         CASE
@@ -47,18 +48,60 @@ class HomeController extends Controller
 
         $users = User::all();
 
-
-        $today = now();
-        $current_usr = Auth::user();
+        $today        = now();
+        $current_usr  = Auth::user();
         $allBirthdays = Emp::whereMonth('dob', $today->month)
-        ->whereDay('dob', $today->day)
-        ->get();
+            ->whereDay('dob', $today->day)
+            ->get();
 
         $birthday_notifi = Emp::whereMonth('dob', $today->month)
             ->whereDay('dob', $today->day)->where('id', $current_usr->emp_id)
             ->first();
 
-        return view('home.home', compact('topData', 'pieRes', 'pInfo', 'users', 'birthday_notifi'));
+        // holidays and weekends show in calendar
+        $events = [];
+        $holidays = holidays::all();
+
+        if ($userDetail = Auth::user()->emp_detail) {
+            $weekends = Weekend::where('status', 1)
+                ->where('company_type', $userDetail->company_type)
+                ->where('company_id', $userDetail->company_id)
+                ->pluck('weekend_name')
+                ->toArray();
+
+            $weekends_in_year = [];
+            $date = new \DateTime();
+            $date->setISODate($date->format('Y'), 1, 5);
+
+            while ($date->format('Y') === $today->format('Y')) {
+                if (in_array($date->format('l'), $weekends)) {
+                    $weekends_in_year[] = $date->format('Y-m-d');
+                }
+                $date->modify('+1 day');
+            }
+
+            foreach ($weekends_in_year as $weekend) {
+                $events[] = [
+                    'id'    => $weekend,
+                    'title' => 'Weekend',
+                    'start' => $weekend,
+                    'end'   => $weekend,
+                    'color' => '#e43232ff',
+                ];
+            }
+        }
+
+        foreach ($holidays as $holiday) {
+            $events[] = [
+                'id'    => $holiday->id,
+                'title' => $holiday->name,
+                'start' => $holiday->date,
+                'end'   => $holiday->date,
+                'color' => '#ccad07',
+            ];
+        }
+
+        return view('home.home', compact('topData', 'pieRes', 'pInfo', 'users', 'birthday_notifi', 'events'));
     }
     public function mails()
     {

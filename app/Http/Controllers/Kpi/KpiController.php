@@ -1,20 +1,21 @@
 <?php
 namespace App\Http\Controllers\Kpi;
 
-use App\Http\Controllers\Controller;
-use App\Models\departments;
+use Exception;
 use App\Models\emp\Emp;
 use App\Models\Kpi\Kpi;
+use App\Models\Kpi\Kra;
+use App\Models\departments;
+use Illuminate\Http\Request;
 use App\Models\Kpi\KpiAssign;
 use App\Models\Kpi\Kpi_period;
-use App\Models\Kpi\Kra;
 use App\Models\Kpi\KraConfigure;
-use Exception;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Yajra\DataTables\DataTables;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Kpi\KraCongActivityLog;
 
 class KpiController extends Controller
 {
@@ -24,25 +25,23 @@ class KpiController extends Controller
         // Fetch all KPIs from the database
         $periods = Kpi_period::where('status', 1)->get();
 
-        if (Auth::user()->role_id == 1 ) {
+        if (Auth::user()->role_id == 1) {
             $kras        = Kra::where('status', 1)->get(['id', 'kra_name', 'department_id']);
             $departments = departments::where('depart_status', 1)->orderBy('id', 'DESC')->get();
-        }
-        else if(Auth::user()->role_id == 11) {
-            $deptId = Auth::user()->emp_detail->department_id;
-            $kras   = Kra::where('department_id', $deptId)->get(['id', 'kra_name', 'department_id']);
+        } else if (Auth::user()->role_id == 11) {
+            $deptId                = Auth::user()->emp_detail->department_id;
+            $kras                  = Kra::where('department_id', $deptId)->get(['id', 'kra_name', 'department_id']);
             $users_in_charge_depts = Emp::where('line_manager', Auth::user()->emp_id)->pluck('department_id')->toArray();
             array_push($users_in_charge_depts, $deptId);
 
             $kras = DB::table('kra_configures as kc')
-                            ->join('kras', 'kc.kra_id', '=', 'kras.id')
-                            ->select('kras.id', 'kc.department_id', 'kras.kra_name')
-                            ->where('kc.department_id', $deptId)
-                            ->where('kc.emp_mid', Auth::user()->emp_id)
-                            ->get();
+                ->join('kras', 'kc.kra_id', '=', 'kras.id')
+                ->select('kras.id', 'kc.department_id', 'kras.kra_name')
+                ->where('kc.department_id', $deptId)
+                ->where('kc.emp_mid', Auth::user()->emp_id)
+                ->get();
             $departments = departments::whereIn('id', $users_in_charge_depts)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
-        }
-        else {
+        } else {
             $deptId = Auth::user()->emp_detail->department_id;
             // $kras    = KraConfigure::where('department_id', $deptId)->get(['id', 'kra_name','department_id']);
             $kras = DB::table('kra_configures as kc')
@@ -66,14 +65,13 @@ class KpiController extends Controller
     public function getList()
     {
 
-        if ((Auth::user()->role_id == 1) ) {
+        if ((Auth::user()->role_id == 1)) {
             $data = Kpi::with(['kra', 'department', 'createdBy', 'kra.kraConfigures', 'assignments' => function ($query) {
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])
                 ->get();
-        }
-        else if(Auth::user()->role_id == 11) {
+        } else if (Auth::user()->role_id == 11) {
             $deptId                = Auth::user()->emp_detail->department_id;
             $users_in_charge_depts = Emp::where('line_manager', Auth::user()->emp_id)->pluck('department_id')->toArray();
             $departments           = departments::whereIn('id', $users_in_charge_depts)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
@@ -87,8 +85,7 @@ class KpiController extends Controller
                 ->whereIn('kpis.department_id', $users_in_charge_depts)
                 ->where('kpis.created_by', Auth::user()->id)
                 ->get();
-        }
-        else {
+        } else {
             $deptId                = Auth::user()->emp_detail->department_id;
             $users_in_charge_depts = Emp::where('line_manager', Auth::user()->emp_id)->pluck('department_id')->toArray();
             $departments           = departments::whereIn('id', $users_in_charge_depts)->where('depart_status', 1)->orderBy('id', 'DESC')->get();
@@ -151,7 +148,7 @@ class KpiController extends Controller
     public function kpiConfig()
     {
 
-        $kras    = Kra::where('status', 1)->get(['id', 'kra_name','department_id']);
+        $kras    = Kra::where('status', 1)->get(['id', 'kra_name', 'department_id']);
         $emp_mid = Auth::user()->emp_id;
 
         $emp_info = DB::table('v_emp_info')->where('id', $emp_mid)->first();
@@ -173,12 +170,12 @@ class KpiController extends Controller
         } else {
 
             $kraConfigs = KraConfigure::where('department_id', $emp_info->department_id)
-            ->where('created_by', Auth::user()->emp_id)->pluck('kra_id')->toArray();
+                ->where('created_by', Auth::user()->emp_id)->pluck('kra_id')->toArray();
         }
         // dd($kraConfigs);
 
         // Return the KPIs to the view
-        return view('kpi.kpi.kpiConfig', compact('kras', 'emp_info', 'kraConfigs','departments'));
+        return view('kpi.kpi.kpiConfig', compact('kras', 'emp_info', 'kraConfigs', 'departments'));
     }
 
     public function kraStore(Request $request)
@@ -191,15 +188,15 @@ class KpiController extends Controller
 
             // Ensure department_id is set
             $departmentId = $request->department_id;
-            if (!$departmentId) {
+            if (! $departmentId) {
                 // Get user's department as fallback
-                $emp_info = DB::table('v_emp_info')->where('id', Auth::user()->emp_id)->first();
+                $emp_info     = DB::table('v_emp_info')->where('id', Auth::user()->emp_id)->first();
                 $departmentId = $emp_info->department_id ?? 1;
             }
 
             if ($request->kra_id == 0) {
                 // Create KRA with department_id
-                $kraData = $request->all();
+                $kraData                  = $request->all();
                 $kraData['department_id'] = $departmentId;
 
                 $kra = Kra::create($kraData);
@@ -214,8 +211,8 @@ class KpiController extends Controller
                     'updated_by'    => Auth::user()->emp_id ?? '1',
                 ]);
             } else {
-                $kra = Kra::find($request->kra_id);
-                $kraData = $request->all();
+                $kra                      = Kra::find($request->kra_id);
+                $kraData                  = $request->all();
                 $kraData['department_id'] = $departmentId;
                 $kra->update($kraData);
             }
@@ -230,27 +227,47 @@ class KpiController extends Controller
 
     public function SaveKraConfiguration(Request $request)
     {
-        // Debug: Log received data
 
         $data = $request->input('selectedData'); // expects array of {kra_id, department_id}
 
         // Get user's department as fallback
-        // dd($data);
-        $emp_info = DB::table('v_emp_info')->where('id', Auth::user()->emp_id)->first();
+
+        $emp_info            = DB::table('v_emp_info')->where('id', Auth::user()->emp_id)->first();
         $defaultDepartmentId = $emp_info->department_id ?? 1;
-        // dd($data);
         // Optional: Remove existing configs for this department before saving new ones
-        if (!empty($data)) {
+
+        if (! empty($data)) {
+
             // dd($data[0]['department_id']);
-            $departmentId =  $defaultDepartmentId;
+            $departmentId = $defaultDepartmentId;
+
+            $preData = KraConfigure::where('department_id', $departmentId)->count();
+
+            if ($preData > count($data)) {
+                // make a activity log
+                $activityLog          = new KraCongActivityLog();
+                $activityLog->emp_id  = Auth::user()->emp_id;
+                $activityLog->user_id = Auth::user()->id;
+                $activityLog->action  = 'KRA Deleted';
+                $activityLog->save();
+
+            }else{
+
+                $activityLog          = new KraCongActivityLog();
+                $activityLog->emp_id  = Auth::user()->emp_id;
+                $activityLog->user_id = Auth::user()->id;
+                $activityLog->action  = 'KRA Added';
+                $activityLog->save();
+            }
             KraConfigure::where('department_id', $departmentId)->delete();
+
         }
 
         // dd($data);
         foreach ($data as $item) {
             // Ensure department_id is not null
-            $departmentId =  $defaultDepartmentId;
-            // dd($departmentId);
+            $departmentId = $defaultDepartmentId;
+
             KraConfigure::create([
                 'kra_id'        => $item['kra_id'],
                 'department_id' => $departmentId,

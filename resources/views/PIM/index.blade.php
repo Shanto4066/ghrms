@@ -243,28 +243,7 @@
         <div class="intro-y g-col-12 g-col-lg-4 g-col-xl-3">
             <div class="box mt-5 bg-theme-1 dark-bg-dark-4 p-2">
 
-                <div id="imageModel" class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
-                    aria-hidden="true">
-                    <div class="modal-dialog">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title" id="exampleModalLabel">Select Face by drag and zoom</h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                    aria-label="Close"></button>
-                            </div>
-                            <div class="modal-body">
-                                <div class="d-block justify-content-center align-items-center m-2">
-                                    <div class="w-100 h-100 p-2" id="image_demo">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                <button type="button" class="btn btn-primary crop_image">Crop</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+
 
                 <div class="d-flex flex-1 px-5 align-items-center justify-content-center justify-content-lg-center">
                     <center>
@@ -3490,6 +3469,29 @@
     </div>
 
     {{-- modal section --}}
+
+    <div id="imageModel" class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                    aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalLabel">Select Face by drag and zoom</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="d-block justify-content-center align-items-center m-2">
+                                    <div class="w-100 h-100 p-2" id="image_demo">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-primary crop_image">Crop</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
     <!-- BEGIN: education Modal -->
     <div id="new-order-modal" class="modal fade w3-animate-zoom" tabindex="-1" aria-hidden="true">

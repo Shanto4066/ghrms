@@ -42,6 +42,7 @@ use App\Http\Controllers\company\BrandLevelsController;
 use App\Http\Controllers\Leave\LeaveApprovalController;
 use App\Http\Controllers\payroll\PayrollItemController;
 use App\Http\Controllers\add_shifts\AddShiftsController;
+use App\Http\Controllers\Assest\EmployeeAssetController;
 use App\Http\Controllers\Leave\InlieuApprovalController;
 use App\Http\Controllers\PhoneExt\PhoneAssignController;
 use App\Http\Controllers\Attendance\AttendanceController;
@@ -471,6 +472,14 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/storeassign-phone-extension', [PhoneAssignController::class, 'store'])->name('phoneAssign.store');
     Route::post('/delete-assign-phone-extension', [PhoneAssignController::class, 'destroy'])->name('phoneAssign.delete');
 
+    // extension report part
+    Route::get('/extension-report-list', [PhoneAssignController::class, 'report'])->name('phoneAssign.Report');
+    Route::get('/extension-company-report-data', [PhoneAssignController::class, 'datareport'])->name('phoneAssign.datareport');
+    Route::get('/extension-company-report-pdf', [PhoneAssignController::class, 'pdfReport'])->name('phoneAssign.pdfReport');
+    // employee asset part
+    Route::get('/employee-asset-list', [EmployeeAssetController::class, 'index'])->name('employeeAssets.index');
+    Route::get('/get-employee-asset-list', [EmployeeAssetController::class, 'search'])->name('employeeAssets.search');
+
     // kpi period part
     Route::get('/kpi-period-list', [KpiPeriodController::class, 'index'])->name('kpi.index');
     Route::get('/get-kpiPeriod-data', [KpiPeriodController::class, 'getDate'])->name('get-kpiPeriod-data');
@@ -553,6 +562,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/appraisal-report', [EmpAppraisalReportController::class, 'index'])->name('appraisal.report.index');
     Route::get('/appraisal-report-filter', [EmpAppraisalReportController::class, 'filter'])->name('appraisal.report.filter');
     Route::get('/appraisal-report-export', [EmpAppraisalReportController::class, 'exportExcel'])->name('appraisal.report.export');
+
 
 
 

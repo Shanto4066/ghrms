@@ -12,18 +12,47 @@
 
     <div class="box p-5" style="min-height: 550px;">
         <div class="row">
-            <div class="col-md-3" style="padding: 10px; min-height: 400px; margin-right: 15px;">
-                <h3 style="font-size: 18px;" class="mb-3">Attendance Report </h3>
-                <ul>
-                    <li>
-                        <a href="" style="font-size: 14px;">- Custom Attendance Report</a>
-                    </li>
-                    <li>
-                        <a href="" style="font-size: 14px;">- Others Report</a>
-                    </li>
-                </ul>
-            </div>
 
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="card">
+                            <div class="card-header w3-teal">Phone & Ext Report</div>
+                            <div class="card-body">
+
+                                <ul>
+                                    <li class="">
+                                        <a href="{{ route('phoneAssign.Report') }}" style="font-size: 15px;">- Company wise Report</a>
+                                    </li>
+                                    <li class="pt-2">
+                                        <a href="{{ route('employeeAssets.index') }}" style="font-size: 15px;">-
+                                            Employees Report</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card">
+                            <div class="card-header w3-orange">Attendance Report</div>
+                            <div class="card-body">
+
+                                <ul>
+                                    <li class="">
+                                        <a href="{{ route('namewise_attendance') }}" style="font-size: 15px;">- All
+                                            Attendance Report</a>
+                                    </li>
+                                    <li class="pt-2">
+                                        <a href="{{ route('namewise_attendance') }}" style="font-size: 15px;">- All
+                                           Team Attendance Report</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 @endsection

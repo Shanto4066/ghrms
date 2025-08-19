@@ -2,12 +2,12 @@
 @push('css')
     <style>
         /* h1,
-                h2 {
+                                                h2 {
 
-                    text-align: center;
-                    margin: 0;
-                    font-family: 'Sen', sans-serif;
-                } */
+                                                    text-align: center;
+                                                    margin: 0;
+                                                    font-family: 'Sen', sans-serif;
+                                                } */
 
         #confetti {
             left: 300;
@@ -93,6 +93,7 @@
 @endpush
 @section('subhead')
     <title>Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.4.0/fullcalendar.css" />
 @endsection
 
 @if (Auth::user()->role_id == 1)
@@ -328,21 +329,38 @@
 
             <div class="col-md-9">
                 <!--Birthday greetings\-->
-                @isset($birthday_notifi)
-                    <h2 style="position: absolute;margin-left: 28rem;margin-top: 120px;font-size: 40px;text-align: center;">
-                        Happy Birthday</h2>
-                    <h1
-                        style="position: absolute; margin-left: 420px; margin-top: 187px; font-size: 40px; text-align: center;">
-                        {{ $pInfo[0]->f_name ?? 'No Name' }}</h1>
-                    <canvas id="confetti"></canvas>
-                @endisset
+                <div class="row">
+                    @isset($birthday_notifi)
+                        <div class="col-md-12">
+
+                            <h2
+                                style="position: absolute;margin-left: 28rem;margin-top: 120px;font-size: 40px;text-align: center;">
+                                Happy Birthday</h2>
+                            <h1
+                                style="position: absolute; margin-left: 420px; margin-top: 187px; font-size: 40px; text-align: center;">
+                                {{ $pInfo[0]->f_name ?? 'No Name' }}</h1>
+                            <canvas id="confetti"></canvas>
+                        </div>
+                    @endisset
+
+                    <div class="col-md-12">
+                        <div class="g-col-12 g-col-xl-8 g-col-xxl-9">
+                            <div class="box p-5">
+                                <div id="calendar">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="col-md-3">
                 <div class="card shadow-lg rounded-3 dark-bg-dark-2">
                     <div class="card-body p-1">
                         <div class="d-flex justify-content-between p-1">
                             <div class="float-left">
-                                <b>Hello, {{ $pInfo[0]->f_name ?? 'No Name' }}..</b> <br>
+                                {{-- <b>Hello, {{ $pInfo[0]->f_name ?? 'No Name' }}..</b> <br> --}}
+                                <b>Hello, {{ Auth::user()->emp_detail->f_name ?? 'No Name' }}..</b> <br>
                                 <p>{{ $pInfo[0]->greetings ?? '' }}</p>
                             </div>
                             <div class="float-right">
@@ -407,6 +425,7 @@
 
 
 @section('script')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.4.0/fullcalendar.min.js"></script>
     <script>
         $('.select2').select2();
 
@@ -422,8 +441,6 @@
             }
 
         });
-
-
 
         $("#llogo").addClass("rotateIn");
         setTimeout(function() {
@@ -483,9 +500,28 @@
         //     }
 
         // });
+
+        var holiday = @json($events);
+        $('#calendar').fullCalendar({
+            header: {
+                left: 'prev, next today',
+                center: 'title',
+            },
+            aspectRatio: 2,
+            events: holiday,
+            selectable: false,
+            editable: true,
+            selectAllow: function(event) {
+                return moment(event.start).utcOffset(false).isSame(moment(event.end).subtract(1, 'second')
+                    .utcOffset(false), 'day');
+            },
+
+
+
+        });
     </script>
 
-    {{-- <script>
+    <script>
         var retina = window.devicePixelRatio,
             // Math shorthands
             PI = Math.PI,
@@ -974,5 +1010,5 @@
                 confetti.resize();
             });
         });
-    </script> --}}
+    </script>
 @endsection
