@@ -155,6 +155,9 @@
                 var company_id = $('#company_id').val();
                 var com_name = $('#company_id option:selected').text();
 
+                var todays = new Date();                 // from todays take only date
+                var today = moment(todays).format('DD-MM-YYYY');
+
                 var type = $('#type').val();
 
                 if (company_id == '') {
@@ -185,7 +188,7 @@
                     "<'row'<'col-sm-12'tr>>" +
                     "<'row'<'col-sm-5'i><'col-sm-7'p>>",
                     initComplete: function() {
-                        $('div.toolbar').html(type + ' Report ' + com_name );
+                        $('div.toolbar').html(type + ' Report ' + com_name +'<br> Date: '+today );
                         $('div.toolbar').addClass('text-center text-capitalize fs-4 fw-bolder');
                     },
                     buttons: [{
@@ -287,23 +290,6 @@
                                 return html;
                             }
                         },
-                        // {
-                        //     title: 'Type',
-                        //     data: 'type'
-                        // },
-
-                        // {
-                        //     title: ' Assign By & Date',
-                        //     render: function(data, type, row) {
-                        //         var assign_date = moment(row.assign_date).format('DD-MMM-YYYY');
-                        //         var html = '';
-                        //         html += '<span class="text-capitalize">' + row.assignby.f_name +
-                        //             '</span>';
-                        //         html += '<br>';
-                        //         html += '<span class="w3-text-blue">' + assign_date + '</span>';
-                        //         return html;
-                        //     }
-                        // },
 
                         {
                             title: 'Location',
@@ -324,20 +310,6 @@
                     ]
 
                 });
-                // ajax call
-                // $.ajax({
-                //     url: "{{ route('phoneAssign.datareport') }}",
-                //     type: "get",
-                //     data: {
-                //         company_type: company_type,
-                //         company_id: company_id,
-                //         type: type,
-                //     },
-                //     success: function(data) {
-
-
-                //     }
-                // })
             })
 
             $("#pdf").click(function() {
