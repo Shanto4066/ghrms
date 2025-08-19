@@ -179,7 +179,7 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
         App\Providers\ViewServiceProvider::class,
-        // Barryvdh\DomPDF\ServiceProvider::class,
+        Barryvdh\DomPDF\ServiceProvider::class,
     ],
 
     /*
@@ -236,7 +236,7 @@ return [
         'Purifier'     => Mews\Purifier\Facades\Purifier::class,
         'DataTables'   => Yajra\DataTables\Facades\DataTables::class,
         'Excel'        => Maatwebsite\Excel\Facades\Excel::class,
-        // 'PDF'          => Barryvdh\DomPDF\Facade::class,
+        'PDF'          => Barryvdh\DomPDF\Facade::class,
     ],
 
 ];
