@@ -76,7 +76,7 @@ class AttendanceDashboardController extends Controller
 
         $data = DB::table('t_att_status_log as lg')
             ->join('v_emp_info as vi', 'lg.emp_mid', 'vi.id')
-            ->where('vei.emp_status', 'Active')
+            ->where('vi.emp_status', 'Active')
             ->selectRaw('lg.id as ids,lg.late_reason,lg.emp_mid,vi.full_name,vi.depart_name,vi.desig_name,att_date,intime,outtime,working_hour,status')
             ->where('lg.emp_mid', $request->emp_id)
             ->orderByDesc('att_date')

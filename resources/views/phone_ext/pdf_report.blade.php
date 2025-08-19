@@ -62,7 +62,7 @@
                     <td>{{ $value->emp->full_name ?? '' }}</td>
                     <td>{{ $value->emp->depart_name ?? '' }}</td>
                     <td>{{ $value->phoneExt->number ?? '' }}</td>
-                    <td>{{ $value->phoneExt->type ?? '' }}</td>
+                    {{-- <td>{{ $value->phoneExt->type ?? '' }}</td> --}}
                     <td>{{ $value->branch->branch_name ?? '' }}</td>
                 </tr>
             @endforeach
