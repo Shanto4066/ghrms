@@ -228,9 +228,21 @@ class PhoneAssignController extends Controller
 
     public function datareport(Request $request)
     {
+        $com_type   = $request->company_type;
+        $company_id = $request->company_id;
+        $type       = $request->type;
 
         $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby', 'branch'])
             ->leftJoin('v_emp_info as v', 'phone_assigns.emp_id', '=', 'v.id')
+            ->leftJoin('phone_exts as pe', 'phone_assigns.phone_exts_id', '=', 'pe.id')
+            ->where(function ($query) use ($com_type, $company_id, $type) {
+                if ($company_id) {
+                    $query->where('pe.company_type', $com_type)->where('pe.subscription_company', $company_id);
+                }
+                if ($type) {
+                    $query->where('phone_assigns.type', $type);
+                }
+            })
             ->select('phone_assigns.*', 'v.company as company', 'phone_assigns.type as type', 'v.company_type as company_type')
             ->get();
 
@@ -240,11 +252,11 @@ class PhoneAssignController extends Controller
 
     public function pdfReport(Request $request)
     {
-        // dd($request->all());
+
         $com_type   = $request->company_type;
         $company_id = $request->company_id;
         $type       = $request->type;
-
+        $com_name   = $request->com_name;
         // pdf report generate
         $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby', 'branch'])
             ->leftJoin('v_emp_info as v', 'phone_assigns.emp_id', '=', 'v.id')
@@ -260,9 +272,7 @@ class PhoneAssignController extends Controller
             ->select('phone_assigns.*', 'v.company as company', 'phone_assigns.type as type')
             ->get();
 
-        // dd($data);
-
-        $pdf = PDF::loadView('phone_ext.pdf_report', compact('data'));
+        $pdf = PDF::loadView('phone_ext.pdf_report', compact('data','com_name','type'));
         return $pdf->download('phone-extension-report.pdf');
 
     }

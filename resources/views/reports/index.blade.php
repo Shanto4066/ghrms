@@ -22,8 +22,7 @@
 
                                 <ul>
                                     <li class="">
-                                        <a href="{{ route('phoneAssign.Report') }}" style="font-size: 15px;">- All Phone
-                                            & Ext Report</a>
+                                        <a href="{{ route('phoneAssign.Report') }}" style="font-size: 15px;">- Company wise Report</a>
                                     </li>
                                     <li class="pt-2">
                                         <a href="{{ route('employeeAssets.index') }}" style="font-size: 15px;">-

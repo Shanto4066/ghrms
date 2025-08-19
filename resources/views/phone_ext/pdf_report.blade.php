@@ -45,13 +45,14 @@
     }
 </style>
 <div>
+    <h4>{{ $type }} Report {{ $com_name }}</h4>
     <table class="modern-table">
         <thead>
             <th>SL</th>
-            <th>Username</th>
+            <th>Employee</th>
             <th>Department</th>
             <th>Number</th>
-            <th>Type</th>
+            {{-- <th>Type</th> --}}
             <th>Location</th>
         </thead>
         <tbody>

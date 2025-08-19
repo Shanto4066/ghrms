@@ -414,6 +414,15 @@ class LeaveController extends Controller
 
         if ($request->leave_id == 0) {
 
+            $me = Auth::user()->emp_id;
+            $previousLeaveStatus = Leave::where('emp_mid', $me)
+                          ->whereNotIn('status', [4, 5, 6])
+                          ->first();
+
+            if($previousLeaveStatus){
+                return response()->json(['messege' => 'Pending for approval of your earlier leave application, thats why you can not apply new leave.Please Contact with your approver.', 'types' => 'e']);
+            }
+
             $type = $request->type;
 
             $from_date = $request->from_date;
