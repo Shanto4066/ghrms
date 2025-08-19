@@ -57,6 +57,7 @@ class TeamAttendanceController extends Controller
         $data1 = DB::table('v_team_att1')
             ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
             ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
+            ->where('v_emp_info.emp_status', 'Active')
             ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",sum(In_Lieu) In_Lieu,sum(Roster) roster,sum(Duty_Travel) Duty_Travel,emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')->whereBetween('v_team_att1.att_date', [$from_date, $to_date])
             ->groupBy('v_team_att1.full_name')
             ->where('emps.line_manager', $me);
