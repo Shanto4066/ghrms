@@ -36,6 +36,7 @@ class AttendanceDashboardController extends Controller
 
             $data = DB::table('v_team_att1 as vta')
                 ->join('v_emp_info as vei', 'vei.id', 'vta.emp_mid')
+                ->where('vei.status', 'Active')
                 ->selectRaw('vta.full_name,vta.emp_mid,sum(Present) Present,sum(Absent) absnt,sum(Late) Late,sum(Late_Applied) Late_Applied,
                 sum(Late_Approved) Late_Approved,sum(Leaves) leav,sum(In_Lieu) In_Lieu,sum(Roster) roster,sum(Duty_Travel) Duty_Travel,sum(Weekend) Weekend,sum(Holiday) Holiday,sum(Late_rejected) LR
                 ,vei.company  as emp_company_name, vei.desig_name emp_desg,emp_code ')->whereBetween('vta.att_date', [$from_date, $to_date])->groupBy('vta.emp_mid');
