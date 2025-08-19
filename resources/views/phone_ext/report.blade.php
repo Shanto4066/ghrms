@@ -151,6 +151,7 @@
                 var company_id = $('#company_id').val();
                 var com_name = $('#company_id option:selected').text();
 
+
                 var todays = new Date();                 // from todays take only date
                 var today = moment(todays).format('DD-MM-YYYY');
 
@@ -312,9 +313,10 @@
 
                 var company_type = $('#company_type').val();
                 var company_id = $('#company_id').val();
+                var type = $('#type').val();
                 var com_name = $('#company_id option:selected').text();
 
-                var type = $('#type').val();
+
 
                 if (company_id == '') {
                     message('Please select company type', '#FF0000', 'white', 'error', 'Error');

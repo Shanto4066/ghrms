@@ -252,11 +252,27 @@ class PhoneAssignController extends Controller
 
     public function pdfReport(Request $request)
     {
-
+        // dd($request->all());
         $com_type   = $request->company_type;
         $company_id = $request->company_id;
         $type       = $request->type;
-        $com_name   = $request->com_name;
+        // $com_name   = $request->com_name;
+
+        if($com_type == 'BU'){
+            $com_name = DB::table('company_bu_levels as tbu')->where('tbu.id', $company_id)
+            ->select('tbu.id', 'tbu.bu_name as text', 'tbu.bu_code as cod')->first();
+
+
+        }else if($com_type == 'SBU'){
+             $com_name = DB::table('company_sbu_levels as tbu')->where('tbu.id', $company_id)
+            ->select('tbu.id', 'tbu.sbu_name as text', 'tbu.sbu_code as cod')->first();
+
+
+        }else if($com_type == 'BRAND'){
+            $com_name = DB::table('company_brand_levels as tbu')->where('tbu.id', $company_id)
+            ->select('tbu.id', 'tbu.brand_name as text', 'tbu.brand_code as cod')
+            ->first();
+        }
         // pdf report generate
         $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby', 'branch'])
             ->leftJoin('v_emp_info as v', 'phone_assigns.emp_id', '=', 'v.id')
@@ -271,8 +287,9 @@ class PhoneAssignController extends Controller
             })
             ->select('phone_assigns.*', 'v.company as company', 'phone_assigns.type as type')
             ->get();
+        $date = date('d-m-Y');
 
-        $pdf = PDF::loadView('phone_ext.pdf_report', compact('data','com_name','type'));
+        $pdf = PDF::loadView('phone_ext.pdf_report', compact('data','com_name','type','date'));
         return $pdf->download('phone-extension-report.pdf');
 
     }
