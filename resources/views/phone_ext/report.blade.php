@@ -145,10 +145,6 @@
         $(document).ready(function() {
             $('.select2').select2();
 
-
-
-
-
             // on click search
             $('#search').on('click', function() {
                 var company_type = $('#company_type').val();
@@ -188,7 +184,7 @@
                     "<'row'<'col-sm-12'tr>>" +
                     "<'row'<'col-sm-5'i><'col-sm-7'p>>",
                     initComplete: function() {
-                        $('div.toolbar').html(type + ' Report ' + com_name +'<br> Date: '+today );
+                        $('div.toolbar').html(type + ' Report <br>' + com_name +'<br> Date: '+today );
                         $('div.toolbar').addClass('text-center text-capitalize fs-4 fw-bolder');
                     },
                     buttons: [{
