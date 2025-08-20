@@ -10,7 +10,9 @@
         overflow: hidden;
     }
 
-    .modern-table , th, td {
+    .modern-table,
+    th,
+    td {
         border: 1px solid black;
         border-collapse: collapse;
         text-align: left;
@@ -62,7 +64,13 @@
             @foreach ($data as $key => $value)
                 <tr>
                     <td>{{ $key + 1 }}</td>
-                    <td>{{ $value->emp->full_name ?? '' }}</td>
+                    <td>
+                        @if ($value->phoneExt->number_type == 2)
+                            {{ $value->emp->full_name ?? '' }}
+                        @else
+                            {{ $value->name }}
+                        @endif
+                    </td>
                     <td>{{ $value->emp->depart_name ?? '' }}</td>
                     <td>{{ $value->phoneExt->number ?? '' }}</td>
                     {{-- <td>{{ $value->phoneExt->type ?? '' }}</td> --}}

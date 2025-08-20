@@ -287,6 +287,7 @@ class PhoneAssignController extends Controller
             ->select('phone_assigns.*', 'v.company as company', 'phone_assigns.type as type')
             ->orderBy('v.department_id', 'asc')
             ->get();
+        // dd($data);
         $date = date('d-m-Y');
 
         $pdf = PDF::loadView('phone_ext.pdf_report', compact('data','com_name','type','date'));
