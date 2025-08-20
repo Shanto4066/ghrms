@@ -579,6 +579,7 @@
             if (this.value == 1) {
                 $('.subscription-section-individual').removeClass('d-none');
                 $('.subscription-section-company').addClass('d-none');
+
             } else {
 
                 $('.subscription-section-company').removeClass('d-none');
@@ -677,31 +678,62 @@
         function savePhoneExt() {
             var form = $('#myform');
             var formData = form.serialize();
-            // Validate form
-            const requiredFields = ['type', 'number','allocated_company'];
-            const errors = [];
 
-            requiredFields.forEach(field => {
+            var num_type = $('input[type=radio][name=number_type]:checked').val();
 
+            if (num_type == 2) {
+                const requiredFields = ['type', 'number','company_type','subscription_company','allocate_company_type','allocated_company'];
+                const errors = [];
 
-                const value = $(`#${field}`).val();
-                if (!value) {
-                    errors.push({
+                requiredFields.forEach(field => {
+                    const value = $(`#${field}`).val();
+                    if (!value) {
+                        errors.push({
+                            field,
+                            messages: 'Please fill ' + field + ' fields.'
+                        });
+                    }
+                });
+
+                if (errors.length) {
+                    const {
                         field,
-                        messages: 'Please fill ' + field + ' fields.'
-                    });
+                        messages
+                    } = errors[0];
+                    message(messages, '#FF0000', 'white', 'error', 'Error');
+                    $(`#${field}`).focus();
+                    return;
                 }
-            });
-
-            if (errors.length) {
-                const {
-                    field,
-                    messages
-                } = errors[0];
-                message(messages, '#FF0000', 'white', 'error', 'Error');
-                $(`#${field}`).focus();
-                return;
             }
+            else{
+
+                // Validate form
+                const requiredFields = ['type', 'number','subscribe_by','allocate_company_type','allocated_company'];
+                const errors = [];
+
+                requiredFields.forEach(field => {
+
+
+                    const value = $(`#${field}`).val();
+                    if (!value) {
+                        errors.push({
+                            field,
+                            messages: 'Please fill ' + field + ' fields.'
+                        });
+                    }
+                });
+
+                if (errors.length) {
+                    const {
+                        field,
+                        messages
+                    } = errors[0];
+                    message(messages, '#FF0000', 'white', 'error', 'Error');
+                    $(`#${field}`).focus();
+                    return;
+                }
+            }
+
 
             $.ajax({
                 type: 'POST',
