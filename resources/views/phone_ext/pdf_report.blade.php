@@ -14,7 +14,7 @@
   .modern-table thead tr {
     background-color: #009879;
     color: #ffffff;
-    text-align: left;
+    text-align: center;
   }
 
   .modern-table th,
