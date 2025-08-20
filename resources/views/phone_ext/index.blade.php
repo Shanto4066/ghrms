@@ -378,8 +378,8 @@
                             } else {
                                 html = '';
                                 if (row.company_type == 'BO') {
-                                    html += '<span class="text-capitalize">' + row.bo
-                                        .brand_name +
+                                    var bo =row.bo.brand_name ?? '-';
+                                    html += '<span class="text-capitalize">' + bo +
                                         '</span>';
                                     html += '<br>';
                                     html += '<span class="w3-text-blue">' + number_type +
@@ -388,9 +388,8 @@
 
                                 } else if (row.company_type == 'SBU') {
 
-
-                                    html += '<span class="text-capitalize">' + row.sbu
-                                        .sbu_name +
+                                    var sbu =row.sbu.sbu_name ?? '-';
+                                    html += '<span class="text-capitalize">' + sbu +
                                         '</span>';
                                     html += '<br>';
                                     html += '<span class="w3-text-blue">' + number_type +
@@ -398,9 +397,8 @@
                                     return html;
                                 } else if (row.company_type == 'BU') {
 
-
-                                    html += '<span class="text-capitalize">' + row.bu
-                                        .bu_name +
+                                    var bu = row.bu.bu_name ?? '-';
+                                    html += '<span class="text-capitalize">' + bu +
                                         '</span>';
                                     html += '<br>';
                                     html += '<span class="w3-text-blue">' + number_type +
