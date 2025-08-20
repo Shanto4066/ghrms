@@ -66,7 +66,7 @@
                     <td>{{ $key + 1 }}</td>
                     <td>
                         @if ($value->phoneExt->number_type == 2)
-                            {{ $value->emp->full_name ?? '' }}
+                            {{ $value->emp->full_name ?? $value->name }}
                         @else
                             {{ $value->name ?? '' }}
                         @endif
