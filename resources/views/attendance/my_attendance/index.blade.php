@@ -91,6 +91,61 @@
             overflow: hidden;
         }
 
+        .annual_leave_badge {
+            background-color: #7955484d;
+            color: #795548;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .8rem;
+            width: 80px;
+            font-weight: 500;
+            overflow: hidden;
+        }
+
+        .casual_leave_badge {
+            background-color: #ff98005c;
+            color: #FF9800;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .8rem;
+            width: 80px;
+            font-weight: 500;
+            overflow: hidden;
+        }
+
+        .sick_leave_badge {
+            background-color: #00968863;
+            color: #009688;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .8rem;
+            width: 80px;
+            font-weight: 500;
+            overflow: hidden;
+        }
+
+        .maternity_leave_badge {
+            background-color: #e91e635e;
+            color: #E91E63;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .8rem;
+            width: 80px;
+            font-weight: 500;
+            overflow: hidden;
+        }
+
+        .paternity_leave_badge {
+            background-color: #3f51b55e;
+            color: #3F51B5;
+            text-align: center;
+            border-radius: 4px;
+            font-size: .8rem;
+            width: 80px;
+            font-weight: 500;
+            overflow: hidden;
+        }
+
         .form-control:focus {
             border-color: #34328F;
             box-shadow: 0 0 0 0rem rgba(40, 167, 69, 0.25);
@@ -1101,11 +1156,29 @@
 
                                 html += ' </span>';
 
-                            } else if (status == "Leave") {
-                                html +=
-                                    '<span class="badge yell_badge">';
+                            } else if (status == "Annual Leave") {
+                                html += '<span class="badge annual_leave_badge">';
                                 html += row.status;
-
+                                html += ' </span>';
+                            } else if (status == "Casual Leave") {
+                                html += '<span class="badge casual_leave_badge">';
+                                html += row.status;
+                                html += ' </span>';
+                            } else if (status == "Sick Leave") {
+                                html += '<span class="badge sick_leave_badge">';
+                                html += row.status;
+                                html += ' </span>';
+                            } else if (status == "Maternity Leave") {
+                                html += '<span class="badge maternity_leave_badge">';
+                                html += row.status;
+                                html += ' </span>';
+                            } else if (status == "Paternity Leave") {
+                                html += '<span class="badge paternity_leave_badge">';
+                                html += row.status;
+                                html += ' </span>';
+                            } else if (status == "Leave") {
+                                html += '<span class="badge yell_badge">';
+                                html += row.status;
                                 html += ' </span>';
 
                             } else if (status == 'Weekend') {
