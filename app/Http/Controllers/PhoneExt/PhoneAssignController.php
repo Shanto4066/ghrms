@@ -285,7 +285,7 @@ class PhoneAssignController extends Controller
                 }
             })
             ->select('phone_assigns.*', 'v.company as company', 'phone_assigns.type as type')
-            ->orderBy('v.department_id', 'asc')
+            ->orderBy('v.department_id', 'desc')
             ->get();
         // dd($data);
         $date = date('d-m-Y');

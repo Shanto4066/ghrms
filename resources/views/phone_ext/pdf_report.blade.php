@@ -68,7 +68,7 @@
                         @if ($value->phoneExt->number_type == 2)
                             {{ $value->emp->full_name ?? '' }}
                         @else
-                            {{ $value->name }}
+                            {{ $value->name ?? '' }}
                         @endif
                     </td>
                     <td>{{ $value->emp->depart_name ?? '' }}</td>
