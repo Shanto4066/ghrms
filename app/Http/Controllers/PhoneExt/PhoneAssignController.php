@@ -244,7 +244,7 @@ class PhoneAssignController extends Controller
                 }
             })
             ->select('phone_assigns.*', 'v.company as company', 'phone_assigns.type as type', 'v.company_type as company_type')
-            ->orderBy('v.department_id', 'asc')
+            ->orderBy('v.department_id', 'desc')
             ->get();
 
         return DataTables::of($data)->addIndexColumn()->make(true);
