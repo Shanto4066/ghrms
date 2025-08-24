@@ -453,17 +453,22 @@
                 {
                     title: '<i class="fas fa-cogs text-secondary me-2"></i>Actions',
                     render: function(data, type, row) {
+                        // console.log(row.lm_assessment);
+                        if(row.lm_assessment == 0){
 
-                        var html = '';
-                        html += '<div class="row justify-content-center align-items-center">';
-                        html +=
-                            '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="achiveKpi(' +
-                            JSON.stringify(row).replace(/"/g, '&quot;') + ')">';
-                        html += '<i class="fas fa-trophy text-warning"></i>';
-                        html += '</button>';
+                            var html = '';
+                            html += '<div class="row justify-content-center align-items-center">';
+                            html +=
+                                '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 30px" onclick="achiveKpi(' +
+                                JSON.stringify(row).replace(/"/g, '&quot;') + ')">';
+                            html += '<i class="fas fa-trophy text-warning"></i>';
+                            html += '</button>';
 
-                        html += '</div>';
-                        return html;
+                            html += '</div>';
+                            return html;
+                        }else{
+                            return '-';
+                        }
                     }
                 }
             ]
@@ -472,7 +477,7 @@
         // Edit KPI Function
         function achiveKpi(row) {
             // Fill the form with the row data
-            console.log(row);
+            // console.log(row);
 
             $('#kpi_assign_id').val(row.id);
             $('#kpi_name').html(row.kpi.name);
@@ -563,7 +568,7 @@
             const progressBar = $('#progress_bar');
 
             progressBar.css('width', progressPercentage + '%');
-            console.log(progressPercentage);
+            // console.log(progressPercentage);
 
             // Set progress bar color based on achievement
             if (progressPercentage >= 100) {
