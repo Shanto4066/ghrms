@@ -68,8 +68,7 @@ class KpiEvaluationController extends Controller
         if (Auth::user()->role_id == 1) {
             // Admin can see all KPI evaluations
             $data = $query->get();
-        }
-        else if(Auth::user()->role_id == 11) {
+        } else if (Auth::user()->role_id == 11) {
             // ceo can see KPI evaluations
             $userId = Auth::user()->emp_id;
             // dd($userId);
@@ -80,16 +79,15 @@ class KpiEvaluationController extends Controller
                         ->where('kpi_assigns.frequency_measurement', '>', 0)
                         ->where('kpi_performances.own_assessment', '>', 0)
                         ->where('kpi_performances.lm_assessment', '=', 0);
-                        // ->orWhereIn('lm_id', function ($subquery) use ($userId) {
-                        //     $subquery->select('id')
-                        //         ->from('v_emp_info')
-                        //         ->where('hobu_id', $userId);
-                        // })
-                        // ->orWhere('id', $userId);
+                    // ->orWhereIn('lm_id', function ($subquery) use ($userId) {
+                    //     $subquery->select('id')
+                    //         ->from('v_emp_info')
+                    //         ->where('hobu_id', $userId);
+                    // })
+                    // ->orWhere('id', $userId);
                 });
             })->get();
-        }
-        else {
+        } else {
             $userId = Auth::user()->emp_id;
 
             // Apply the same hierarchical access logic
@@ -105,7 +103,7 @@ class KpiEvaluationController extends Controller
                                 ->from('v_emp_info')
                                 ->where('hobu_id', $userId);
                         });
-                        // ->orWhere('id', $userId);
+                    // ->orWhere('id', $userId);
                 });
             })->get();
         }
@@ -187,32 +185,55 @@ class KpiEvaluationController extends Controller
 
     public function store(Request $request)
     {
-        // dd($request->all());
 
         // find the kpi performance by id
         $kpiPerformance = KpiPerformance::where('id', $request->kpi_assign_id)->first();
 
         if ($kpiPerformance) {
             $kpiPerformance->lm_assessment = $request->lm_assessment ?? $kpiPerformance->own_assessment;
-            $kpiPerformance->lm_comment = $request->lm_comment;
+            $kpiPerformance->lm_comment    = $request->lm_comment;
             $kpiPerformance->save();
 
             $kpiAssignId = $kpiPerformance->kpi_assign_id;
-            $kpiAssign = KpiAssign::findOrFail($kpiAssignId);
+            $kpiAssign   = KpiAssign::findOrFail($kpiAssignId);
+            if ($kpiAssign->measure_by == 'Time to Resolve') {
 
-            $performances = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->get();
+                $performances = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->get();
 
-            $totalAssessment = $performances->sum(function ($performance) {
-                return $performance->lm_assessment > 0 ? $performance->lm_assessment : $performance->own_assessment;
-            });
+                $totalAssessment = $performances->sum(function ($performance) {
+                    return $performance->lm_assessment > 0 ? $performance->lm_assessment : $performance->own_assessment;
+                });
 
-            if ($kpiAssign->frequency_measurement > 0 && $kpiAssign->target > 0) {
-                $kpiAssign->kpi_percent = round(($totalAssessment / ($kpiAssign->frequency_measurement * $kpiAssign->target)) * 100, 0);
+                if ($kpiAssign->frequency_measurement > 0 && $kpiAssign->target > 0) {
+                    $kpiAssign->kpi_percent = round((($kpiAssign->frequency_measurement * $kpiAssign->target)/$totalAssessment) * 100, 0);
+                } else {
+                    $kpiAssign->kpi_percent = 0;
+                }
+
+                $kpiAssign->achive_weight = round(($kpiAssign->weight / 100) * $kpiAssign->kpi_percent, 0);
+                if($kpiAssign->weight < $kpiAssign->achive_weight){
+                    $kpiAssign->achive_weight = $kpiAssign->weight;
+                }else{
+                    $kpiAssign->achive_weight = $kpiAssign->achive_weight;
+                }
+
             } else {
-                $kpiAssign->kpi_percent = 0;
+                $performances = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->get();
+
+                $totalAssessment = $performances->sum(function ($performance) {
+                    return $performance->lm_assessment > 0 ? $performance->lm_assessment : $performance->own_assessment;
+                });
+
+                if ($kpiAssign->frequency_measurement > 0 && $kpiAssign->target > 0) {
+                    $kpiAssign->kpi_percent = round(($totalAssessment / ($kpiAssign->frequency_measurement * $kpiAssign->target)) * 100, 0);
+                } else {
+                    $kpiAssign->kpi_percent = 0;
+                }
+
+                $kpiAssign->achive_weight = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
+
             }
 
-            $kpiAssign->achive_weight = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
             $kpiAssign->save();
 
             return response()->json(['success' => true, 'message' => 'KPI Performance updated successfully']);

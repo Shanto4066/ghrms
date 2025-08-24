@@ -246,8 +246,7 @@
                                                             <div class="input-group">
                                                                 <input type="number" class="form-control"
                                                                     id="lm_assessment" name="lm_assessment"
-                                                                    min="0" max="100" step="2"
-                                                                    oninput="validateEvaluation(this)">
+                                                                    min="0" max="100" step="2">
                                                                 <span class="input-group-text"><i
                                                                         class="fa-solid fa-handshake-angle"></i></span>
                                                             </div>
@@ -440,9 +439,9 @@
             // Add event listener for achievement input
             $('#lm_assessment').on('input', function() {
                 const newValue = $(this).val();
-                if (validateEvaluation(this)) {
-                    // updateProgressBar(row.target, newValue);
-                }
+                // if (validateEvaluation(this)) {
+                //     // updateProgressBar(row.target, newValue);
+                // }
             });
 
             // Show the modal
@@ -481,21 +480,21 @@
             $('#kpi_assign_id').val('0');
         });
 
-        function validateEvaluation(input) {
-            const value = parseFloat(input.value);
-            const target = parseFloat($('#kpi_target').text());
+        // function validateEvaluation(input) {
+        //     const value = parseFloat(input.value);
+        //     const target = parseFloat($('#kpi_target').text());
 
-            const errorElement = $('#evaluation_error');
+        //     const errorElement = $('#evaluation_error');
 
-            if (value > target) {
-                errorElement.css('display', 'block');
-                input.value = target;
-                return false;
-            } else {
-                errorElement.css('display', 'none');
-                return true;
-            }
-        }
+        //     if (value > target) {
+        //         errorElement.css('display', 'block');
+        //         input.value = target;
+        //         return false;
+        //     } else {
+        //         errorElement.css('display', 'none');
+        //         return true;
+        //     }
+        // }
 
 
 

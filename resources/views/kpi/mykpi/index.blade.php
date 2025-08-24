@@ -453,8 +453,8 @@
                 {
                     title: '<i class="fas fa-cogs text-secondary me-2"></i>Actions',
                     render: function(data, type, row) {
-                        // console.log(row.lm_assessment);
-                        if(row.lm_assessment == 0){
+
+                        if ((row.lm_assessment == 0) || (row.lm_assessment == null)) {
 
                             var html = '';
                             html += '<div class="row justify-content-center align-items-center">';
@@ -466,7 +466,7 @@
 
                             html += '</div>';
                             return html;
-                        }else{
+                        } else {
                             return '-';
                         }
                     }
@@ -477,7 +477,7 @@
         // Edit KPI Function
         function achiveKpi(row) {
             // Fill the form with the row data
-            // console.log(row);
+            var meby = row.measure_by;
 
             $('#kpi_assign_id').val(row.id);
             $('#kpi_name').html(row.kpi.name);
@@ -504,7 +504,7 @@
                 // console.log(newValue);
 
                 // if (validateEvaluation(this)) {
-                updateProgressBar(row.target, newValue);
+                updateProgressBar(row.target, newValue, meby);
                 // }
             });
 
@@ -563,23 +563,41 @@
             // }
         }
 
-        function updateProgressBar(target, achieved) {
-            const progressPercentage = (achieved / target) * 100;
-            const progressBar = $('#progress_bar');
+        function updateProgressBar(target, achieved, meby) {
 
-            progressBar.css('width', progressPercentage + '%');
-            // console.log(progressPercentage);
+            if (meby == 'Time to Resolve') {
+                const progressPercentage = ( target/achieved) * 100;
+                const progressBar = $('#progress_bar');
+                progressBar.css('width', progressPercentage + '%');
 
-            // Set progress bar color based on achievement
-            if (progressPercentage >= 100) {
-                console.log('tes');
+                // Set progress bar color based on achievement
+                if (progressPercentage >= 100) {
 
-                progressBar.removeClass('bg-warning bg-danger').addClass('bg-success');
-            } else if (progressPercentage >= 80) {
-                progressBar.removeClass('bg-success bg-danger').addClass('bg-warning');
+                    progressBar.removeClass('bg-warning bg-danger').addClass('bg-success');
+                } else if (progressPercentage <= 80) {
+                    progressBar.removeClass('bg-success bg-danger').addClass('bg-warning');
+                } else {
+                    progressBar.removeClass('bg-success bg-warning').addClass('bg-danger');
+                }
+
             } else {
-                progressBar.removeClass('bg-success bg-warning').addClass('bg-danger');
+
+                const progressPercentage = (achieved / target) * 100;
+                const progressBar = $('#progress_bar');
+
+                progressBar.css('width', progressPercentage + '%');
+
+                // Set progress bar color based on achievement
+                if (progressPercentage >= 100) {
+
+                    progressBar.removeClass('bg-warning bg-danger').addClass('bg-success');
+                } else if (progressPercentage >= 80) {
+                    progressBar.removeClass('bg-success bg-danger').addClass('bg-warning');
+                } else {
+                    progressBar.removeClass('bg-success bg-warning').addClass('bg-danger');
+                }
             }
+
         }
 
 
