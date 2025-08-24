@@ -340,12 +340,7 @@
                     //     data: 'DT_RowIndex',
                     //     name: 'DT_RowIndex'
                     // },
-                    {
-                        title: 'Number',
-                        render: function(data, type, row) {
-                            return row.number;
-                        }
-                    },
+
                     {
                         title: 'Type',
                         render: function(data, type, row) {
@@ -356,6 +351,13 @@
                             html += '<br>';
                             html += '<span class="w3-text-blue">' + under_pabx + '</span>';
                             return html;
+                        }
+                    },
+
+                    {
+                        title: 'Number',
+                        render: function(data, type, row) {
+                            return row.number;
                         }
                     },
 
