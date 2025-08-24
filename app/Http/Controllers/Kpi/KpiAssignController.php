@@ -227,7 +227,6 @@ class KpiAssignController extends Controller
             if ($kpiAssign->measure_by == 'Time to Resolve') {
 
                  $kpiPerformance = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->where('frequency_value', $frequencyValue)->first();
-                // dd($kpiPerformance);
 
 
                 if ($kpiPerformance) {
