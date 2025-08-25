@@ -511,15 +511,17 @@
 
         function submitAssessment(type) {
 
-            var comment = $('#lm_comment').val();
-            if (comment == '') {
-                // focus lm_assessment input
-                $('#lm_comment').focus();
-                message('Please provide a comment.', '#FF0000', 'white', 'Error', 'Error');
-                return;
-            }
+
             // if type is agree then agree button disabled
             if (type == 'agree') {
+
+                var comment = $('#lm_comment').val();
+                if (comment == '') {
+                    // focus lm_assessment input
+                    $('#lm_comment').focus();
+                    message('Please provide a comment.', '#FF0000', 'white', 'Error', 'Error');
+                    return;
+                }
                 var formData = $('#kpi-details-form').serialize();
 
                 $.ajax({
@@ -558,16 +560,31 @@
 
                 // if type is disagree then disagree button disabled
             } else if (type == 'disagree') {
+                console.log(1);
 
                 $('#agree').hide();
                 $('.disagree_title').text('Submit');
                 $('#disagree').prop('disabled', false);
-
-                // focus lm_assessment input
-                $('#lm_assessment').focus();
-
                 // change button function parameter to agree
                 $('#disagree').attr('onclick', 'submitAssessment("agree")');
+
+                var marks = $('#lm_assessment').val();
+                if (marks == '') {
+                    // focus lm_assessment input
+                    $('#lm_assessment').focus();
+                    message('Please provide a evaluation.', '#FF0000', 'white', 'Error', 'Error');
+                    return;
+                }
+
+                var comment = $('#lm_comment').val();
+                if (comment == '') {
+                    // focus lm_assessment input
+                    $('#lm_comment').focus();
+                    message('Please provide a comment.', '#FF0000', 'white', 'Error', 'Error');
+                    return;
+                }
+
+
 
             }
 
