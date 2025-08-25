@@ -425,6 +425,7 @@
 
             // show agree button if it remove
             $('#agree').show();
+            $('.disagree_title').text('Disagree');
 
             $('#kpi_assign_id').val(row.id);
             $('#kpi_name').html(row.kpi.name);
