@@ -224,7 +224,7 @@ class KpiAssignController extends Controller
 
             $kpiAssign = KpiAssign::findOrFail($kpiAssignId);
 
-            if ($kpiAssign->measure_by == 'Time to Resolve') {
+            if (($kpiAssign->measure_by == 'Time to Resolve') || ($kpiAssign->measure_by == 'Hours Log') || ($kpiAssign->measure_by == 'Days') || ($kpiAssign->measure_by == 'Weeks') || ($kpiAssign->measure_by == 'Months') || ($kpiAssign->measure_by =='Deadline')) {
 
                  $kpiPerformance = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->where('frequency_value', $frequencyValue)->first();
 

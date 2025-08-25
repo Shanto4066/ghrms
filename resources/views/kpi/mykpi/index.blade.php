@@ -565,7 +565,7 @@
 
         function updateProgressBar(target, achieved, meby) {
 
-            if (meby == 'Time to Resolve') {
+            if ((meby == 'Time to Resolve') || (meby == 'Hours Log') || (meby == 'Days') || (meby == 'Weeks') || (meby == 'Months') || (meby =='Deadline')) {
                 const progressPercentage = ( target/achieved) * 100;
                 const progressBar = $('#progress_bar');
                 progressBar.css('width', progressPercentage + '%');
