@@ -172,18 +172,44 @@ class EmailAssignController extends Controller
     public function findUserAssignOrNor(Request $request)
     {
 
-        $assEmail = EmailAssign::where('emp_mid',$request->eid)->get();
+        $assEmail = EmailAssign::where('emp_mid', $request->eid)->get();
         $count    = 0;
         foreach ($assEmail as $assEm) {
-            if($assEm->use_as_office_email){
+            if ($assEm->use_as_office_email) {
                 $count++;
             }
         }
         if ($count > 0) {
-            return response()->json(['count' => $count, 'types' => 'e','messege' => 'Employee has a office email already. If you want change then checked "Use as office email" option.']);
-        }else {
+            return response()->json(['count' => $count, 'types' => 'e', 'messege' => 'Employee has a office email already. If you want change then checked "Use as office email" option.']);
+        } else {
             return response()->json(['count' => $count, 'types' => 's']);
         }
 
+    }
+
+    public function report()
+    {
+        $BU = DB::table('company_bu_levels as tbu')
+            ->select('tbu.id', 'tbu.bu_name as text', 'tbu.bu_code as cod')->get();
+
+        $SBU = DB::table('company_sbu_levels as tbu')
+            ->select('tbu.id', 'tbu.sbu_name as text', 'tbu.sbu_code as cod')->get();
+
+        $BRAND = DB::table('company_brand_levels as tbu')
+            ->select('tbu.id', 'tbu.brand_name as text', 'tbu.brand_code as cod')
+            ->get();
+
+        return view('domain.email.report', compact('BU', 'SBU', 'BRAND'));
+    }
+
+    public function getreport(Request $request)
+    {
+
+        $email = DB::table('emails as email')
+            ->join('email_assigns as assign', 'email.id', '=', 'assign.email')
+            ->join('v_emp_info as info', 'assign.emp_mid', '=', 'info.id')
+            ->select( 'email.*', 'assign.*'
+            )->get();
+            dd($email);
     }
 }

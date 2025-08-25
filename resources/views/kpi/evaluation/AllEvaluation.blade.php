@@ -351,9 +351,10 @@
                                 row.emp.depart_name || '') + '</small>' +
                             '</div>';
                     },
-                    width: '20%'
+                    width: '10%'
                 },
                 {
+                    className: 'text-wrap',
                     title: 'KPI & Kra',
                     render: function(data, type, row) {
                         var kpi = row.kpi.name || '';
@@ -361,7 +362,8 @@
                         return '<i class="fas fa-check-circle text-success me-2"></i>' + kpi +
                             '<br><small class="text-primary"><i class="fas fa-list me-2"></i>' + kra +
                             '</small>';
-                    }
+                    },
+                    width: '20%'
                 },
                 {
                     title: 'Period & Frequency',
@@ -372,7 +374,8 @@
                         return '<i class="fas fa-calendar text-info me-2"></i>' + period +
                             '<br><small class="text-primary"><i class="fas fa-sitemap me-2"></i>' +
                             frequency + '</small>';
-                    }
+                    },
+                    width: '20%'
                 },
                 {
                     title: 'Target & Weight',
@@ -383,7 +386,8 @@
                         return '<i class="fa-solid fa-bullseye text-primary me-2"></i>' + target +
                             '<br><small class="text-success">' + measure_by + '</small>' +
                             '<br><i class="fas fa-balance-scale text-danger me-2"></i>' + weight;
-                    }
+                    },
+                    width: '20%'
                 },
                 {
                     title: 'Own Achive & Frequency Value',
@@ -393,7 +397,8 @@
                         // var weight = row.weight || '';
                         return '<i class="fa-solid fa-trophy text-primary me-2"></i>' + own_assessment +
                             '<br><span class="text-info">' + frequency_value + '</span>' + '';
-                    }
+                    },
+                    width: '20%'
                 },
                 {
                     title: '<i class="fas fa-cogs text-secondary me-2"></i>Actions',
@@ -408,7 +413,8 @@
 
                         html += '</div>';
                         return html;
-                    }
+                    },
+                    width: '10%'
                 }
             ]
         });

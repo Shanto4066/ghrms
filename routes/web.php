@@ -460,6 +460,10 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/destroy-assign-email', [EmailAssignController::class, 'delete'])->name('emailAssign.destroy-assign-email');
     Route::get('/find-user-assign-or-nor', [EmailAssignController::class, 'findUserAssignOrNor'])->name('emailAssign.findUserAssignOrNor');
 
+    //email report
+    Route::get('/email-report', [EmailAssignController::class, 'report'])->name('emailAssign.report');
+    Route::get('/get-email-report', [EmailAssignController::class, 'getreport'])->name('emailAssign.get-report');
+
     // phone & extension part
     Route::get('/phone-extension-list', [PhoneExtController::class, 'index'])->name('phone.index');
     Route::get('/get-phone-extension-data', [PhoneExtController::class, 'getDate'])->name('phone.get-phone-&-extension-data');
