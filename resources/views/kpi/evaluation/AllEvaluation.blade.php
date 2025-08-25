@@ -560,7 +560,6 @@
 
                 // if type is disagree then disagree button disabled
             } else if (type == 'disagree') {
-                console.log(1);
 
                 $('#agree').hide();
                 $('.disagree_title').text('Submit');
