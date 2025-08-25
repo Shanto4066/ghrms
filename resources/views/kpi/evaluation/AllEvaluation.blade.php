@@ -297,7 +297,8 @@
 
                         <button type="button" id="disagree" onclick="submitAssessment('disagree')"
                             class="btn btn-sm btn-danger hvr-grow">
-                            <i class="fas fa-check-circle me-1"></i>Disagree
+                            <i class="fas fa-check-circle me-1"></i>
+                            <span class="disagree_title">Disagree</span>
                         </button>
 
                         <button type="button" id="agree" onclick="submitAssessment('agree')"
@@ -422,6 +423,9 @@
         // Edit KPI Function
         function lm_input_index(row) {
 
+            // show agree button if it remove
+            $('#agree').show();
+
             $('#kpi_assign_id').val(row.id);
             $('#kpi_name').html(row.kpi.name);
             $('#kra_name').html(row.kpi.kra.kra_name);
@@ -430,7 +434,7 @@
             $('#kpi_target').html(row.target);
             $('#kpi_measere_by').html(row.measure_by);
 
-            $('#emp_image').attr('src', '/public/'+row.emp.image_path);
+            $('#emp_image').attr('src', '/public/' + row.emp.image_path);
             $('#emp_name').html(row.emp.full_name);
             $('#emp_code').html(row.emp.emp_code);
             $('#emp_designation').html(row.emp.desig_name);
@@ -554,7 +558,8 @@
                 // if type is disagree then disagree button disabled
             } else if (type == 'disagree') {
 
-                $('#agree').remove();
+                $('#agree').hide();
+                $('.disagree_title').text('Submit');
                 $('#disagree').prop('disabled', false);
 
                 // focus lm_assessment input
