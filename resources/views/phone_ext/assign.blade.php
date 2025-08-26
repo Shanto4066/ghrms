@@ -295,34 +295,9 @@
                     //     data: 'DT_RowIndex',
                     //     name: 'DT_RowIndex'
                     // },
-                    {
-                        title: 'Number',
-                        render: function(data, type, row) {
 
-                            var number = row.phone_ext.number ? row.phone_ext.number : 'N/A';
-                            console.log(row.branch);
-
-                            var branch = row.phone_ext.branch ? row.phone_ext.branch.branch_name :
-                                'N/A';
-                            var html = '';
-                            html += '<span class="text-capitalize">' + number + '</span>';
-                            // html += '<br>';
-                            // html += '<span class="w3-text-blue">' + branch + '</span>';
-
-                            return html;
-                        }
-                    },
                     {
-                        title: 'Type',
-                        render: function(data, type, row) {
-                            var type = row.type;
-                            var html = '';
-                            html += '<span class="text-capitalize">' + type + '</span>';
-                            return html;
-                        }
-                    },
-                    {
-                        title: 'Details',
+                        title: 'Employee Details',
                         render: function(data, type, row) {
                             if (row.assign_type == 1) {
                                 var html = '';
@@ -345,6 +320,33 @@
                             }
                         }
                     },
+                    {
+                        title: 'Type',
+                        render: function(data, type, row) {
+                            var type = row.type;
+                            var html = '';
+                            html += '<span class="text-capitalize">' + type + '</span>';
+                            return html;
+                        }
+                    },
+                    {
+                        title: 'Number',
+                        render: function(data, type, row) {
+
+                            var number = row.phone_ext.number ? row.phone_ext.number : 'N/A';
+                            console.log(row.branch);
+
+                            var branch = row.phone_ext.branch ? row.phone_ext.branch.branch_name :
+                                'N/A';
+                            var html = '';
+                            html += '<span class="text-capitalize">' + number + '</span>';
+                            // html += '<br>';
+                            // html += '<span class="w3-text-blue">' + branch + '</span>';
+
+                            return html;
+                        }
+                    },
+
                     {
                         title: 'Location',
                         render: function(data, type, row) {

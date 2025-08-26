@@ -331,9 +331,9 @@
                 <thead>
                     <tr class="intro-y-">
                         <th>SL#</th>
-                        <th>Email</th>
-                        <th>Display Name</th>
                         <th>Employee Details</th>
+                        <th>Display Name</th>
+                        <th>Email</th>
                         <th>Access & Configure</th>
                         <th>Assigned By</th>
                         <th>Status</th>
@@ -579,29 +579,7 @@
                         name: 'DT_RowIndex',
                         width: '5%',
                     },
-                    {
-                        width: '10%',
-                        data: 'email',
-                        render: function(data, type, row) {
-                            var html = '';
-                            html += row.email_name;
-                            return html;
-                        }
 
-                    },
-                    {
-                        width: '25%',
-
-                        data: 'display_name',
-                        // name: 'display_name',
-                        render: function(data, type, row) {
-                            var html = '';
-                            html += '<span class="" style="white-space: normal;">' + row
-                                .display_name + '</span>';
-
-                            return html;
-                        }
-                    },
                     {
                         width: '25%',
                         data: 'full_name',
@@ -620,6 +598,30 @@
                             return html;
                         }
                     },
+                    {
+                        width: '25%',
+
+                        data: 'display_name',
+                        // name: 'display_name',
+                        render: function(data, type, row) {
+                            var html = '';
+                            html += '<span class="" style="white-space: normal;">' + row
+                                .display_name + '</span>';
+
+                            return html;
+                        }
+                    },
+                    {
+                        width: '10%',
+                        data: 'email',
+                        render: function(data, type, row) {
+                            var html = '';
+                            html += row.email_name;
+                            return html;
+                        }
+
+                    },
+
                     {
                         width: '10%',
                         data: 'web',

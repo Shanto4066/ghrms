@@ -246,8 +246,7 @@
                                                             <div class="input-group">
                                                                 <input type="number" class="form-control"
                                                                     id="lm_assessment" name="lm_assessment"
-                                                                    min="0" max="100" step="2"
-                                                                    oninput="validateEvaluation(this)">
+                                                                    min="0" max="100" step="2">
                                                                 <span class="input-group-text"><i
                                                                         class="fa-solid fa-handshake-angle"></i></span>
                                                             </div>
@@ -298,7 +297,8 @@
 
                         <button type="button" id="disagree" onclick="submitAssessment('disagree')"
                             class="btn btn-sm btn-danger hvr-grow">
-                            <i class="fas fa-check-circle me-1"></i>Disagree
+                            <i class="fas fa-check-circle me-1"></i>
+                            <span class="disagree_title">Disagree</span>
                         </button>
 
                         <button type="button" id="agree" onclick="submitAssessment('agree')"
@@ -352,9 +352,10 @@
                                 row.emp.depart_name || '') + '</small>' +
                             '</div>';
                     },
-                    width: '20%'
+                    width: '10%'
                 },
                 {
+                    className: 'text-wrap',
                     title: 'KPI & Kra',
                     render: function(data, type, row) {
                         var kpi = row.kpi.name || '';
@@ -362,7 +363,8 @@
                         return '<i class="fas fa-check-circle text-success me-2"></i>' + kpi +
                             '<br><small class="text-primary"><i class="fas fa-list me-2"></i>' + kra +
                             '</small>';
-                    }
+                    },
+                    width: '20%'
                 },
                 {
                     title: 'Period & Frequency',
@@ -373,7 +375,8 @@
                         return '<i class="fas fa-calendar text-info me-2"></i>' + period +
                             '<br><small class="text-primary"><i class="fas fa-sitemap me-2"></i>' +
                             frequency + '</small>';
-                    }
+                    },
+                    width: '20%'
                 },
                 {
                     title: 'Target & Weight',
@@ -384,7 +387,8 @@
                         return '<i class="fa-solid fa-bullseye text-primary me-2"></i>' + target +
                             '<br><small class="text-success">' + measure_by + '</small>' +
                             '<br><i class="fas fa-balance-scale text-danger me-2"></i>' + weight;
-                    }
+                    },
+                    width: '20%'
                 },
                 {
                     title: 'Own Achive & Frequency Value',
@@ -394,7 +398,8 @@
                         // var weight = row.weight || '';
                         return '<i class="fa-solid fa-trophy text-primary me-2"></i>' + own_assessment +
                             '<br><span class="text-info">' + frequency_value + '</span>' + '';
-                    }
+                    },
+                    width: '20%'
                 },
                 {
                     title: '<i class="fas fa-cogs text-secondary me-2"></i>Actions',
@@ -409,13 +414,18 @@
 
                         html += '</div>';
                         return html;
-                    }
+                    },
+                    width: '10%'
                 }
             ]
         });
 
         // Edit KPI Function
         function lm_input_index(row) {
+
+            // show agree button if it remove
+            $('#agree').show();
+            $('.disagree_title').text('Disagree');
 
             $('#kpi_assign_id').val(row.id);
             $('#kpi_name').html(row.kpi.name);
@@ -425,7 +435,7 @@
             $('#kpi_target').html(row.target);
             $('#kpi_measere_by').html(row.measure_by);
 
-            $('#emp_image').attr('src', '/public/'+row.emp.image_path);
+            $('#emp_image').attr('src', '/public/' + row.emp.image_path);
             $('#emp_name').html(row.emp.full_name);
             $('#emp_code').html(row.emp.emp_code);
             $('#emp_designation').html(row.emp.desig_name);
@@ -440,9 +450,9 @@
             // Add event listener for achievement input
             $('#lm_assessment').on('input', function() {
                 const newValue = $(this).val();
-                if (validateEvaluation(this)) {
-                    // updateProgressBar(row.target, newValue);
-                }
+                // if (validateEvaluation(this)) {
+                //     // updateProgressBar(row.target, newValue);
+                // }
             });
 
             // Show the modal
@@ -481,35 +491,37 @@
             $('#kpi_assign_id').val('0');
         });
 
-        function validateEvaluation(input) {
-            const value = parseFloat(input.value);
-            const target = parseFloat($('#kpi_target').text());
+        // function validateEvaluation(input) {
+        //     const value = parseFloat(input.value);
+        //     const target = parseFloat($('#kpi_target').text());
 
-            const errorElement = $('#evaluation_error');
+        //     const errorElement = $('#evaluation_error');
 
-            if (value > target) {
-                errorElement.css('display', 'block');
-                input.value = target;
-                return false;
-            } else {
-                errorElement.css('display', 'none');
-                return true;
-            }
-        }
+        //     if (value > target) {
+        //         errorElement.css('display', 'block');
+        //         input.value = target;
+        //         return false;
+        //     } else {
+        //         errorElement.css('display', 'none');
+        //         return true;
+        //     }
+        // }
 
 
 
         function submitAssessment(type) {
 
-            var comment = $('#lm_comment').val();
-            if (comment == '') {
-                // focus lm_assessment input
-                $('#lm_comment').focus();
-                message('Please provide a comment.', '#FF0000', 'white', 'Error', 'Error');
-                return;
-            }
+
             // if type is agree then agree button disabled
             if (type == 'agree') {
+
+                var comment = $('#lm_comment').val();
+                if (comment == '') {
+                    // focus lm_assessment input
+                    $('#lm_comment').focus();
+                    message('Please provide a comment.', '#FF0000', 'white', 'Error', 'Error');
+                    return;
+                }
                 var formData = $('#kpi-details-form').serialize();
 
                 $.ajax({
@@ -549,14 +561,29 @@
                 // if type is disagree then disagree button disabled
             } else if (type == 'disagree') {
 
-                $('#agree').remove();
+                $('#agree').hide();
+                $('.disagree_title').text('Submit');
                 $('#disagree').prop('disabled', false);
-
-                // focus lm_assessment input
-                $('#lm_assessment').focus();
-
                 // change button function parameter to agree
                 $('#disagree').attr('onclick', 'submitAssessment("agree")');
+
+                var marks = $('#lm_assessment').val();
+                if (marks == '') {
+                    // focus lm_assessment input
+                    $('#lm_assessment').focus();
+                    message('Please provide a evaluation.', '#FF0000', 'white', 'Error', 'Error');
+                    return;
+                }
+
+                var comment = $('#lm_comment').val();
+                if (comment == '') {
+                    // focus lm_assessment input
+                    $('#lm_comment').focus();
+                    message('Please provide a comment.', '#FF0000', 'white', 'Error', 'Error');
+                    return;
+                }
+
+
 
             }
 

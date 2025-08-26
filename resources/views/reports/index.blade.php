@@ -17,6 +17,19 @@
                 <div class="row">
                     <div class="col-md-3">
                         <div class="card">
+                            <div class="card-header w3-deep-orange">Email Report</div>
+                            <div class="card-body">
+
+                                <ul>
+                                    <li class="">
+                                        <a href="{{ route('emailAssign.report') }}" style="font-size: 15px;">- Company wise Report</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card">
                             <div class="card-header w3-teal">Phone & Ext Report</div>
                             <div class="card-body">
 
@@ -24,9 +37,21 @@
                                     <li class="">
                                         <a href="{{ route('phoneAssign.Report') }}" style="font-size: 15px;">- Company wise Report</a>
                                     </li>
-                                    <li class="pt-2">
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card">
+                            <div class="card-header w3-blue">Assets Report</div>
+                            <div class="card-body">
+
+                                <ul>
+
+                                    <li class="">
                                         <a href="{{ route('employeeAssets.index') }}" style="font-size: 15px;">-
-                                            Employees Report</a>
+                                            Employees Assets</a>
                                     </li>
                                 </ul>
                             </div>

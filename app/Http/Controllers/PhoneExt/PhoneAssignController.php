@@ -244,6 +244,7 @@ class PhoneAssignController extends Controller
                 }
             })
             ->select('phone_assigns.*', 'v.company as company', 'phone_assigns.type as type', 'v.company_type as company_type')
+            ->orderBy('v.department_id', 'desc')
             ->get();
 
         return DataTables::of($data)->addIndexColumn()->make(true);
@@ -252,11 +253,9 @@ class PhoneAssignController extends Controller
 
     public function pdfReport(Request $request)
     {
-        // dd($request->all());
         $com_type   = $request->company_type;
         $company_id = $request->company_id;
         $type       = $request->type;
-        // $com_name   = $request->com_name;
 
         if($com_type == 'BU'){
             $com_name = DB::table('company_bu_levels as tbu')->where('tbu.id', $company_id)
@@ -286,7 +285,9 @@ class PhoneAssignController extends Controller
                 }
             })
             ->select('phone_assigns.*', 'v.company as company', 'phone_assigns.type as type')
+            ->orderBy('v.department_id', 'desc')
             ->get();
+        // dd($data);
         $date = date('d-m-Y');
 
         $pdf = PDF::loadView('phone_ext.pdf_report', compact('data','com_name','type','date'));

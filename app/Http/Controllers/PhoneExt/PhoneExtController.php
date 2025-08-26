@@ -81,7 +81,7 @@ class PhoneExtController extends Controller
         } else {
             // Validate the request data
             $test = $request->validate([
-                'number' => 'string|max:18|unique:phone_exts,number',
+                'number' => 'string|max:18',
             ]);
             // Create a new phone extension record
             $phoneExt = new PhoneExt();

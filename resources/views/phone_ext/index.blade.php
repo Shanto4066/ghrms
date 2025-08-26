@@ -340,12 +340,7 @@
                     //     data: 'DT_RowIndex',
                     //     name: 'DT_RowIndex'
                     // },
-                    {
-                        title: 'Number',
-                        render: function(data, type, row) {
-                            return row.number;
-                        }
-                    },
+
                     {
                         title: 'Type',
                         render: function(data, type, row) {
@@ -356,6 +351,13 @@
                             html += '<br>';
                             html += '<span class="w3-text-blue">' + under_pabx + '</span>';
                             return html;
+                        }
+                    },
+
+                    {
+                        title: 'Number',
+                        render: function(data, type, row) {
+                            return row.number;
                         }
                     },
 
@@ -378,8 +380,8 @@
                             } else {
                                 html = '';
                                 if (row.company_type == 'BO') {
-                                    html += '<span class="text-capitalize">' + row.bo
-                                        .brand_name +
+                                    var bo =row.bo.brand_name ?? '-';
+                                    html += '<span class="text-capitalize">' + bo +
                                         '</span>';
                                     html += '<br>';
                                     html += '<span class="w3-text-blue">' + number_type +
@@ -388,9 +390,8 @@
 
                                 } else if (row.company_type == 'SBU') {
 
-
-                                    html += '<span class="text-capitalize">' + row.sbu
-                                        .sbu_name +
+                                    var sbu =row.sbu.sbu_name ?? '-';
+                                    html += '<span class="text-capitalize">' + sbu +
                                         '</span>';
                                     html += '<br>';
                                     html += '<span class="w3-text-blue">' + number_type +
@@ -398,9 +399,8 @@
                                     return html;
                                 } else if (row.company_type == 'BU') {
 
-
-                                    html += '<span class="text-capitalize">' + row.bu
-                                        .bu_name +
+                                    var bu = row.bu.bu_name ?? '-';
+                                    html += '<span class="text-capitalize">' + bu +
                                         '</span>';
                                     html += '<br>';
                                     html += '<span class="w3-text-blue">' + number_type +
@@ -581,6 +581,7 @@
             if (this.value == 1) {
                 $('.subscription-section-individual').removeClass('d-none');
                 $('.subscription-section-company').addClass('d-none');
+
             } else {
 
                 $('.subscription-section-company').removeClass('d-none');
@@ -679,31 +680,62 @@
         function savePhoneExt() {
             var form = $('#myform');
             var formData = form.serialize();
-            // Validate form
-            const requiredFields = ['type', 'number','allocated_company'];
-            const errors = [];
 
-            requiredFields.forEach(field => {
+            var num_type = $('input[type=radio][name=number_type]:checked').val();
 
+            if (num_type == 2) {
+                const requiredFields = ['type', 'number','company_type','subscription_company','allocate_company_type','allocated_company'];
+                const errors = [];
 
-                const value = $(`#${field}`).val();
-                if (!value) {
-                    errors.push({
+                requiredFields.forEach(field => {
+                    const value = $(`#${field}`).val();
+                    if (!value) {
+                        errors.push({
+                            field,
+                            messages: 'Please fill ' + field + ' fields.'
+                        });
+                    }
+                });
+
+                if (errors.length) {
+                    const {
                         field,
-                        messages: 'Please fill ' + field + ' fields.'
-                    });
+                        messages
+                    } = errors[0];
+                    message(messages, '#FF0000', 'white', 'error', 'Error');
+                    $(`#${field}`).focus();
+                    return;
                 }
-            });
-
-            if (errors.length) {
-                const {
-                    field,
-                    messages
-                } = errors[0];
-                message(messages, '#FF0000', 'white', 'error', 'Error');
-                $(`#${field}`).focus();
-                return;
             }
+            else{
+
+                // Validate form
+                const requiredFields = ['type', 'number','subscribe_by','allocate_company_type','allocated_company'];
+                const errors = [];
+
+                requiredFields.forEach(field => {
+
+
+                    const value = $(`#${field}`).val();
+                    if (!value) {
+                        errors.push({
+                            field,
+                            messages: 'Please fill ' + field + ' fields.'
+                        });
+                    }
+                });
+
+                if (errors.length) {
+                    const {
+                        field,
+                        messages
+                    } = errors[0];
+                    message(messages, '#FF0000', 'white', 'error', 'Error');
+                    $(`#${field}`).focus();
+                    return;
+                }
+            }
+
 
             $.ajax({
                 type: 'POST',

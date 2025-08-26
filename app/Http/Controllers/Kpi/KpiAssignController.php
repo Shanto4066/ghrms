@@ -222,78 +222,157 @@ class KpiAssignController extends Controller
             $frequencyValue = $request->frequency_value;
             $ownAssessment  = $request->own_assessment;
 
-            $kpiAssign      = KpiAssign::findOrFail($kpiAssignId);
-            $kpiPerformance = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->where('frequency_value', $frequencyValue)->first();
-            // dd($kpiPerformance);
-            if ($kpiPerformance) {
-                //update
-                $kpiPerformance->own_assessment = $ownAssessment;
-                $kpiPerformance->own_comment    = $request->own_comment; // own comment
-                                                                         // $kpiPerformance->next_goal = $request->next_goal; // next goal
-                $kpiPerformance->updated_by = Auth::id();
-                $kpiPerformance->save();
+            $kpiAssign = KpiAssign::findOrFail($kpiAssignId);
+
+            if (($kpiAssign->measure_by == 'Time to Resolve') || ($kpiAssign->measure_by == 'Hours Log') || ($kpiAssign->measure_by == 'Days') || ($kpiAssign->measure_by == 'Weeks') || ($kpiAssign->measure_by == 'Months') || ($kpiAssign->measure_by =='Deadline')) {
+
+                 $kpiPerformance = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->where('frequency_value', $frequencyValue)->first();
+
+
+                if ($kpiPerformance) {
+                    //update
+                    $kpiPerformance->own_assessment = $ownAssessment;
+                    $kpiPerformance->own_comment    = $request->own_comment; // own comment
+                                                                             // $kpiPerformance->next_goal = $request->next_goal; // next goal
+                    $kpiPerformance->updated_by = Auth::id();
+                    $kpiPerformance->save();
+                } else {
+                    //create
+                    $kpiPerformance                  = new KpiPerformance;
+                    $kpiPerformance->kpi_assign_id   = $kpiAssignId;
+                    $kpiPerformance->frequency_value = $frequencyValue;
+                    $kpiPerformance->own_assessment  = $ownAssessment;
+                    $kpiPerformance->own_comment     = $request->own_comment; // own comment
+                                                                              // $kpiPerformance->next_goal = $request->next_goal; // next goal
+                    $kpiPerformance->created_by = Auth::id();
+                    $kpiPerformance->save();
+                }
+                // Update frequency_measurement based on frequency and existing performances
+                $performances = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->get();
+                $uniqueValues = $performances->pluck('frequency_value')->unique()->count();
+
+                // Set frequency_measurement based on frequency type
+                switch ($kpiAssign->frequency) {
+                    case 'Yearly':
+                        $kpiAssign->frequency_measurement = 1;
+                        break;
+                    case 'Quarterly':
+                        $kpiAssign->frequency_measurement = $uniqueValues;
+                        break;
+                    case 'Monthly':
+                        $kpiAssign->frequency_measurement = $uniqueValues;
+                        break;
+                    case 'Weekly':
+                        $kpiAssign->frequency_measurement = $uniqueValues;
+                        break;
+                }
+
+                // Calculate total assessment using lm_assessment if available, otherwise use own_assessment
+                $totalAssessment = $performances->sum(function ($performance) {
+                    return $performance->lm_assessment > 0 ? $performance->lm_assessment : $performance->own_assessment;
+                });
+
+                // Calculate kpi_percent using the formula: (sum of assessment) / (frequency_measurement * target)
+                if ($kpiAssign->frequency_measurement > 0 && $kpiAssign->target > 0) {
+                    $kpiAssign->kpi_percent = round((($kpiAssign->frequency_measurement * $kpiAssign->target) / $totalAssessment) * 100, 0);
+                } else {
+                    $kpiAssign->kpi_percent = 0;
+                }
+
+                // Calculate achieve_weight using the formula: (kpi_percent/100) * weight
+                // $kpiAssign->achive_weight = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
+
+                $achive_weight_calculation = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
+
+                if ($kpiAssign->weight < $achive_weight_calculation) {
+                    $kpiAssign->achive_weight = $kpiAssign->weight;
+                } else {
+                    $kpiAssign->achive_weight = $achive_weight_calculation;
+                }
+
+                $achive_weight_calculation = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
+
+                if ($kpiAssign->weight < $achive_weight_calculation) {
+                    $kpiAssign->achive_weight = $kpiAssign->weight;
+                } else {
+                    $kpiAssign->achive_weight = $achive_weight_calculation;
+                }
+
+
             } else {
-                //create
-                $kpiPerformance                  = new KpiPerformance;
-                $kpiPerformance->kpi_assign_id   = $kpiAssignId;
-                $kpiPerformance->frequency_value = $frequencyValue;
-                $kpiPerformance->own_assessment  = $ownAssessment;
-                $kpiPerformance->own_comment     = $request->own_comment; // own comment
-                                                                          // $kpiPerformance->next_goal = $request->next_goal; // next goal
-                $kpiPerformance->created_by = Auth::id();
-                $kpiPerformance->save();
+
+                $kpiPerformance = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->where('frequency_value', $frequencyValue)->first();
+                // dd($kpiPerformance);
+                if ($kpiPerformance) {
+                    //update
+                    $kpiPerformance->own_assessment = $ownAssessment;
+                    $kpiPerformance->own_comment    = $request->own_comment; // own comment
+                                                                             // $kpiPerformance->next_goal = $request->next_goal; // next goal
+                    $kpiPerformance->updated_by = Auth::id();
+                    $kpiPerformance->save();
+                } else {
+                    //create
+                    $kpiPerformance                  = new KpiPerformance;
+                    $kpiPerformance->kpi_assign_id   = $kpiAssignId;
+                    $kpiPerformance->frequency_value = $frequencyValue;
+                    $kpiPerformance->own_assessment  = $ownAssessment;
+                    $kpiPerformance->own_comment     = $request->own_comment; // own comment
+                                                                              // $kpiPerformance->next_goal = $request->next_goal; // next goal
+                    $kpiPerformance->created_by = Auth::id();
+                    $kpiPerformance->save();
+                }
+                // Update frequency_measurement based on frequency and existing performances
+                $performances = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->get();
+                $uniqueValues = $performances->pluck('frequency_value')->unique()->count();
+
+                // Set frequency_measurement based on frequency type
+                switch ($kpiAssign->frequency) {
+                    case 'Yearly':
+                        $kpiAssign->frequency_measurement = 1;
+                        break;
+                    case 'Quarterly':
+                        $kpiAssign->frequency_measurement = $uniqueValues;
+                        break;
+                    case 'Monthly':
+                        $kpiAssign->frequency_measurement = $uniqueValues;
+                        break;
+                    case 'Weekly':
+                        $kpiAssign->frequency_measurement = $uniqueValues;
+                        break;
+                }
+
+                // Calculate total assessment using lm_assessment if available, otherwise use own_assessment
+                $totalAssessment = $performances->sum(function ($performance) {
+                    return $performance->lm_assessment > 0 ? $performance->lm_assessment : $performance->own_assessment;
+                });
+
+                // Calculate kpi_percent using the formula: (sum of assessment) / (frequency_measurement * target)
+                if ($kpiAssign->frequency_measurement > 0 && $kpiAssign->target > 0) {
+                    $kpiAssign->kpi_percent = round(($totalAssessment / ($kpiAssign->frequency_measurement * $kpiAssign->target)) * 100, 0);
+                } else {
+                    $kpiAssign->kpi_percent = 0;
+                }
+
+                // Calculate achieve_weight using the formula: (kpi_percent/100) * weight
+                // $kpiAssign->achive_weight = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
+
+                $achive_weight_calculation = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
+
+                if ($kpiAssign->weight < $achive_weight_calculation) {
+                    $kpiAssign->achive_weight = $kpiAssign->weight;
+                } else {
+                    $kpiAssign->achive_weight = $achive_weight_calculation;
+                }
+
+                $achive_weight_calculation = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
+
+                if ($kpiAssign->weight < $achive_weight_calculation) {
+                    $kpiAssign->achive_weight = $kpiAssign->weight;
+                } else {
+                    $kpiAssign->achive_weight = $achive_weight_calculation;
+                }
             }
 
-            // Update frequency_measurement based on frequency and existing performances
-            $performances = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->get();
-            $uniqueValues = $performances->pluck('frequency_value')->unique()->count();
-
-            // Set frequency_measurement based on frequency type
-            switch ($kpiAssign->frequency) {
-                case 'Yearly':
-                    $kpiAssign->frequency_measurement = 1;
-                    break;
-                case 'Quarterly':
-                    $kpiAssign->frequency_measurement = $uniqueValues;
-                    break;
-                case 'Monthly':
-                    $kpiAssign->frequency_measurement = $uniqueValues;
-                    break;
-                case 'Weekly':
-                    $kpiAssign->frequency_measurement = $uniqueValues;
-                    break;
-            }
-
-            // Calculate total assessment using lm_assessment if available, otherwise use own_assessment
-            $totalAssessment = $performances->sum(function ($performance) {
-                return $performance->lm_assessment > 0 ? $performance->lm_assessment : $performance->own_assessment;
-            });
-
-            // Calculate kpi_percent using the formula: (sum of assessment) / (frequency_measurement * target)
-            if ($kpiAssign->frequency_measurement > 0 && $kpiAssign->target > 0) {
-                $kpiAssign->kpi_percent = round(($totalAssessment / ($kpiAssign->frequency_measurement * $kpiAssign->target)) * 100, 0);
-            } else {
-                $kpiAssign->kpi_percent = 0;
-            }
-
-            // Calculate achieve_weight using the formula: (kpi_percent/100) * weight
-            // $kpiAssign->achive_weight = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
-
-            $achive_weight_calculation=round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
-
-            if($kpiAssign->weight<$achive_weight_calculation){
-                $kpiAssign->achive_weight=$kpiAssign->weight;
-            }else{
-                $kpiAssign->achive_weight=$achive_weight_calculation;
-            }
-
-            $achive_weight_calculation = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
-
-            if ($kpiAssign->weight < $achive_weight_calculation) {
-                $kpiAssign->achive_weight = $kpiAssign->weight;
-            } else {
-                $kpiAssign->achive_weight = $achive_weight_calculation;
-            }
             $kpiAssign->save();
 
             DB::commit();
