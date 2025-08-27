@@ -237,7 +237,6 @@ class KpiEvaluationController extends Controller
                 }else{
                     $kpiAssign->achive_weight = $kpiAssign->achive_weight;
                 }
-                // dd($kpiAssign->weight);
             }
 
             $kpiAssign->save();
