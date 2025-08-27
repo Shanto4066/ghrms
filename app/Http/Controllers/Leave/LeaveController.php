@@ -379,28 +379,6 @@ class LeaveController extends Controller
 
     public function store(Request $request)
     {
-        // only for IT department
-        $lstatus = 1;
-        if($request->leave_type != 1){
-
-            if (Auth::user()->emp_detail->department_id ==11) {
-                $to_sdate  = date("Y-m-d");
-                $from_date = $request->from_date;
-
-                if ($from_date > $to_sdate) {
-                    $lstatus = 4;
-                } elseif ($from_date < $to_sdate) {
-                    // $from_date is a previous date (past)
-                    $lstatus = 1;
-                }
-            }else{
-                $lstatus = 1;
-            }
-        }else{
-            $lstatus = 1;
-        }
-
-        //
 
         $validator = validator($request->all(),
             ['approver' => 'required'],
@@ -433,6 +411,29 @@ class LeaveController extends Controller
         if ($validator->fails()) {
             return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
         }
+
+        // only for IT department
+        $lstatus = 1;
+        if ($request->leave_type != 1) {
+
+            if (Auth::user()->emp_detail->department_id == 11) {
+                $to_sdate  = date("Y-m-d");
+                $from_date = $request->from_date;
+
+                if ($from_date > $to_sdate) {
+                    $lstatus = 4;
+                } elseif ($from_date < $to_sdate) {
+                    // $from_date is a previous date (past)
+                    $lstatus = 1;
+                }
+            } else {
+                $lstatus = 1;
+            }
+        } else {
+            $lstatus = 1;
+        }
+
+        //end
 
         if ($request->leave_id == 0) {
 
