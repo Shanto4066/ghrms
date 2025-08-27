@@ -486,12 +486,13 @@
                                                     {{ number_format($kpi_assign[0]->gross_salary + $kpi_assign[0]->incremented_amount + $kpi_assign[0]->lm_salary_increment, 0) }}
                                                 </td>
 
-                                                <td class="text-start" width="40">
-                                                    {{ substr($kpi_assign[0]->remarks, 0, 30) }}
+                                                <td class="text-start text-wrap" width="40">
+                                                    {{ $kpi_assign[0]->remarks }}
+                                                    {{-- {{ substr($kpi_assign[0]->remarks, 0, 30) }}
                                                     @if (strlen($kpi_assign[0]->remarks) > 30)
                                                         <br>
                                                         {{ substr($kpi_assign[0]->remarks, 30) }}
-                                                    @endif
+                                                    @endif --}}
 
                                                 </td>
                                             </tr>

@@ -520,12 +520,13 @@
                                                 {{ $kpi_assign[0]->gross_salary + $kpi_assign[0]->incremented_amount + $kpi_assign[0]->lm_salary_increment }}
                                             </td>
 
-                                            <td class="text-start">
-                                                {{ substr($kpi_assign[0]->remarks, 0, 30) }}
+                                            <td class="text-start text-wrap">
+                                                {{ $kpi_assign[0]->remarks }}
+                                                {{-- {{ substr($kpi_assign[0]->remarks, 0, 30) }}
                                                 @if (strlen($kpi_assign[0]->remarks) > 20)
                                                     <br>
                                                     {{ substr($kpi_assign[0]->remarks, 20) }}
-                                                @endif
+                                                @endif --}}
                                             </td>
                                         </tr>
                                     </tbody>
@@ -556,12 +557,13 @@
                                                 {{ $kpi_assign[0]->gross_salary + $kpi_assign[0]->hobu_salary_increment }}
                                             </td>
 
-                                            <td class="text-start">
-                                                {{ substr($kpi_assign[0]->hobu_recommendation, 0, 30) }}
+                                            <td class="text-start text-wrap">
+                                                {{ $kpi_assign[0]->hobu_recommendation }}
+                                                {{-- {{ substr($kpi_assign[0]->hobu_recommendation, 0, 30) }}
                                                 @if (strlen($kpi_assign[0]->hobu_recommendation) > 20)
                                                     <br>
                                                     {{ substr($kpi_assign[0]->hobu_recommendation, 20) }}
-                                                @endif
+                                                @endif --}}
                                             </td>
                                         </tr>
                                     </tbody>
@@ -591,12 +593,13 @@
                                                     {{ $kpi_assign[0]->gross_salary + $kpi_assign[0]->cof_salary_increment }}
                                                 </td>
 
-                                                <td class="text-start" width="40">
-                                                    {{ substr($kpi_assign[0]->cof_recommendation, 0, 30) }}
+                                                <td class="text-start text-wrap" width="40">
+                                                    {{ $kpi_assign[0]->cof_recommendation }}
+                                                    {{-- {{ substr($kpi_assign[0]->cof_recommendation, 0, 30) }}
                                                     @if (strlen($kpi_assign[0]->cof_recommendation) > 20)
                                                         <br>
                                                         {{ substr($kpi_assign[0]->cof_recommendation, 20) }}
-                                                    @endif
+                                                    @endif --}}
                                                 </td>
                                             </tr>
                                         </tbody>
