@@ -379,7 +379,7 @@ class LeaveController extends Controller
 
     public function store(Request $request)
     {
-        // testing
+        // only for IT department
         $lstatus = 1;
         if($request->leave_type != 1){
 
