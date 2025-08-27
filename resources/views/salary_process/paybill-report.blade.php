@@ -85,7 +85,7 @@
         .salary-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 20px;
+            margin-bottom: 80px;
             font-size: 9px;
         }
 
@@ -101,18 +101,31 @@
         }
 
         /* Name column left alignment */
-        .salary-table th:nth-child(2),
+
+        .salary-table th:nth-child(2) {
+            text-align: center;
+        }
+
         .salary-table td:nth-child(2) {
             text-align: left;
         }
 
+        .salary-table th:nth-child(1) {
+            border: 1px solid #e0e0e0;
+            border-right: none;
+            background: transparent;
+        }
+
         /* JD, CD, PM columns (3rd, 4th, 5th columns) center alignment */
-        .salary-table th:nth-child(3),
         .salary-table td:nth-child(3),
-        .salary-table th:nth-child(4),
         .salary-table td:nth-child(4),
-        .salary-table th:nth-child(5),
         .salary-table td:nth-child(5) {
+            text-align: center;
+        }
+
+        .salary-table th:nth-child(3),
+        .salary-table th:nth-child(4),
+        .salary-table th:nth-child(5) {
             text-align: center;
         }
 
@@ -123,10 +136,9 @@
         }
 
         .salary-table th {
-            background-color: #f8f9fa;
             font-weight: 600;
             color: #1a1a1a;
-            border-bottom: 2px solid #dee2e6;
+            /* border-bottom: 2px solid #dee2e6; */
         }
 
         .employee-details {
@@ -147,6 +159,11 @@
             color: #1a1a1a;
         }
 
+        .total-receivable-cell,
+        .total-deduction-cell {
+            font-weight: 700 !important;
+        }
+
         .total-row {
             background-color: #f1f8ff;
             font-weight: 600;
@@ -156,7 +173,7 @@
         .page-summary {
             background-color: #f8f9fa;
             font-weight: 600;
-            border-top: 2px solid #dee2e6;
+            border: 1px solid #dee2e6;
         }
 
         .grand-total-row {
@@ -302,6 +319,34 @@
             color: #535151;
             margin: 0;
         }
+
+        /* New styles for merged sections */
+        .section-header {
+            background-color: #e8f5e9;
+            /* Light green background */
+            font-weight: 600;
+            color: #1a1a1a;
+            border: 1px solid #4caf50 !important;
+            /* Green border */
+        }
+
+        .allowance-header {
+            background-color: #e8f5e9;
+            /* Light green background */
+            font-weight: 600;
+            color: #1a1a1a;
+            border: 1px solid #4caf50 !important;
+            /* Green border */
+        }
+
+        .deduction-header {
+            background-color: #ffebee;
+            /* Light red background */
+            font-weight: 600;
+            color: #1a1a1a;
+            border: 1px solid #ef5350 !important;
+            /* Red border */
+        }
     </style>
 </head>
 
@@ -383,10 +428,58 @@
                 <!-- Salary Table -->
                 <table class="salary-table">
                     <thead>
+                        <!-- Section Headers Row -->
                         <tr>
-                            @foreach ($allAbbreviations as $abbr)
-                                <th>{{ $abbr['abbr'] }}</th>
+                            <!-- Static columns with colspan -->
+                            <th colspan="5"></th>
+
+                            <!-- Combined Salary + Allowance section header -->
+                            @php
+                                $salaryColspan = $payrollItems->where('item_type', 1)->count();
+                                $allowanceColspan = $payrollItems->where('item_type', 2)->count();
+                                $totalColspan = $salaryColspan + $allowanceColspan + 1; // +1 for Total Rec
+                            @endphp
+                            <th class="allowance-header" colspan="{{ $totalColspan }}">ALLOWANCE</th>
+
+                            <!-- Deduction section header spanning from after Total Rec to Net Pay -->
+                            <th class="deduction-header"
+                                colspan="{{ $payrollItems->where('item_type', 3)->count() + 1 }}">DEDUCTION</th>
+
+                            <th></th>
+                        </tr>
+
+                        <!-- Column Headers Row -->
+                        <tr>
+                            <!-- Static columns -->
+                            <th>ID</th>
+                            <th>Employee Name</th>
+                            <th>JD</th>
+                            <th>CD</th>
+                            <th>PM</th>
+
+                            <!-- Salary item columns -->
+                            @foreach ($payrollItems->where('item_type', 1) as $item)
+                                <th>{{ $item->item_name }}</th>
                             @endforeach
+
+                            <!-- Allowance item columns -->
+                            @foreach ($payrollItems->where('item_type', 2) as $item)
+                                <th>{{ $item->item_name }}</th>
+                            @endforeach
+
+                            <!-- Total Receivable -->
+                            <th>Total Rec.</th>
+
+                            <!-- Deduction item columns -->
+                            @foreach ($payrollItems->where('item_type', 3) as $item)
+                                <th>{{ $item->item_name }}</th>
+                            @endforeach
+
+                            <!-- Total Deduction -->
+                            <th>Total Ded.</th>
+
+                            <!-- Net Pay -->
+                            <th>Net Pay</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -442,16 +535,34 @@
                                 </td>
                                 <td class="employee-details">{{ $employee['payment_type'] ?? 'BANK' }}</td>
 
-                                <!-- Dynamic Payroll Items -->
-                                @foreach ($payrollItems as $payrollItem)
+                                <!-- Salary Items -->
+                                @foreach ($payrollItems->where('item_type', 1) as $payrollItem)
                                     <td class="amount-cell">
                                         {{ number_format($employee['payroll_items'][$payrollItem->id]['amount'], 0) }}
                                     </td>
                                 @endforeach
 
-                                <!-- Totals -->
-                                <td class="amount-cell">{{ number_format($employeeTotalReceivable, 0) }}</td>
-                                <td class="amount-cell">{{ number_format($employeeTotalDeduction, 0) }}</td>
+                                <!-- Allowance Items -->
+                                @foreach ($payrollItems->where('item_type', 2) as $payrollItem)
+                                    <td class="amount-cell">
+                                        {{ number_format($employee['payroll_items'][$payrollItem->id]['amount'], 0) }}
+                                    </td>
+                                @endforeach
+
+                                <!-- Total Receivable -->
+                                <td class="amount-cell total-receivable-cell">{{ number_format($employeeTotalReceivable, 0) }}</td>
+
+                                <!-- Deduction Items -->
+                                @foreach ($payrollItems->where('item_type', 3) as $payrollItem)
+                                    <td class="amount-cell">
+                                        {{ number_format($employee['payroll_items'][$payrollItem->id]['amount'], 0) }}
+                                    </td>
+                                @endforeach
+
+                                <!-- Total Deduction -->
+                                <td class="amount-cell total-deduction-cell">{{ number_format($employeeTotalDeduction, 0) }}</td>
+
+                                <!-- Net Pay -->
                                 <td class="amount-cell">{{ number_format($employeeNetPay, 0) }}</td>
                             </tr>
                         @endforeach
@@ -461,16 +572,34 @@
                             <td colspan="5"><strong>PAGE {{ $page }} TOTAL ({{ count($pageEmployees) }}
                                     employees)</strong></td>
 
-                            <!-- Dynamic Column Totals -->
-                            @foreach ($payrollItems as $payrollItem)
+                            <!-- Salary Column Totals -->
+                            @foreach ($payrollItems->where('item_type', 1) as $payrollItem)
                                 <td class="amount-cell">
                                     <strong>{{ number_format($pageColumnTotals[$payrollItem->id], 0) }}</strong>
                                 </td>
                             @endforeach
 
-                            <!-- Page Totals -->
+                            <!-- Allowance Column Totals -->
+                            @foreach ($payrollItems->where('item_type', 2) as $payrollItem)
+                                <td class="amount-cell">
+                                    <strong>{{ number_format($pageColumnTotals[$payrollItem->id], 0) }}</strong>
+                                </td>
+                            @endforeach
+
+                            <!-- Page Total Receivable -->
                             <td class="amount-cell"><strong>{{ number_format($pageTotalReceivable, 0) }}</strong></td>
+
+                            <!-- Deduction Column Totals -->
+                            @foreach ($payrollItems->where('item_type', 3) as $payrollItem)
+                                <td class="amount-cell">
+                                    <strong>{{ number_format($pageColumnTotals[$payrollItem->id], 0) }}</strong>
+                                </td>
+                            @endforeach
+
+                            <!-- Page Total Deduction -->
                             <td class="amount-cell"><strong>{{ number_format($pageTotalDeduction, 0) }}</strong></td>
+
+                            <!-- Page Net Pay -->
                             <td class="amount-cell"><strong>{{ number_format($pageTotalNetPay, 0) }}</strong></td>
                         </tr>
 
@@ -479,18 +608,36 @@
                             <tr class="grand-total-row">
                                 <td colspan="5"><strong>GRAND TOTAL ({{ $totalEmployees }} employees)</strong></td>
 
-                                <!-- Dynamic Column Totals -->
-                                @foreach ($payrollItems as $payrollItem)
+                                <!-- Salary Column Totals -->
+                                @foreach ($payrollItems->where('item_type', 1) as $payrollItem)
                                     <td class="amount-cell">
                                         <strong>{{ number_format($columnTotals[$payrollItem->id], 0) }}</strong>
                                     </td>
                                 @endforeach
 
-                                <!-- Grand Totals -->
+                                <!-- Allowance Column Totals -->
+                                @foreach ($payrollItems->where('item_type', 2) as $payrollItem)
+                                    <td class="amount-cell">
+                                        <strong>{{ number_format($columnTotals[$payrollItem->id], 0) }}</strong>
+                                    </td>
+                                @endforeach
+
+                                <!-- Grand Total Receivable -->
                                 <td class="amount-cell"><strong>{{ number_format($grandTotalReceivable, 0) }}</strong>
                                 </td>
+
+                                <!-- Deduction Column Totals -->
+                                @foreach ($payrollItems->where('item_type', 3) as $payrollItem)
+                                    <td class="amount-cell">
+                                        <strong>{{ number_format($columnTotals[$payrollItem->id], 0) }}</strong>
+                                    </td>
+                                @endforeach
+
+                                <!-- Grand Total Deduction -->
                                 <td class="amount-cell"><strong>{{ number_format($grandTotalDeduction, 0) }}</strong>
                                 </td>
+
+                                <!-- Grand Net Pay -->
                                 <td class="amount-cell"><strong>{{ number_format($grandTotalNetPay, 0) }}</strong></td>
                             </tr>
                         @endif
