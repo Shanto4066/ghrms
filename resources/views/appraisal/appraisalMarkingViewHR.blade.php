@@ -398,12 +398,8 @@
                                                 {{ $kpi_assign[0]->gross_salary + $kpi_assign[0]->hr_salary_increment }}
                                             </td>
 
-                                            <td class="text-start" width="40">
-                                                {{ substr($kpi_assign[0]->hr_recommendation, 0, 30) }}
-                                                @if (strlen($kpi_assign[0]->hr_recommendation) > 20)
-                                                    <br>
-                                                    {{ substr($kpi_assign[0]->hr_recommendation, 20) }}
-                                                @endif
+                                            <td class="text-start text-wrap" width="40">
+                                                {{ $kpi_assign[0]->hr_recommendation }}
                                                 {{--
                                                 {{ substr($kpi_assign[0]->hr_recommendation, 0, 10) }}
                                                 @if (strlen($kpi_assign[0]->hr_recommendation) > 20)
