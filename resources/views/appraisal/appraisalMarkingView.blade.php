@@ -453,7 +453,7 @@
                                                 </td>
 
                                                 <td class="text-start">
-                                                    {{ substr($kpi_assign[0]->remarks, 0, 30) }}
+                                                    {{-- {{ substr($kpi_assign[0]->remarks, 0, 30) }} --}}
                                                     @if (strlen($kpi_assign[0]->remarks) > 20)
                                                         <br>
                                                         {{ substr($kpi_assign[0]->remarks, 20) }}
