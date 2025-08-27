@@ -218,6 +218,7 @@ class KpiEvaluationController extends Controller
                 }
 
             } else {
+
                 $performances = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->get();
 
                 $totalAssessment = $performances->sum(function ($performance) {
@@ -231,7 +232,12 @@ class KpiEvaluationController extends Controller
                 }
 
                 $kpiAssign->achive_weight = round(($kpiAssign->kpi_percent / 100) * $kpiAssign->weight, 0);
-
+                if($kpiAssign->weight < $kpiAssign->achive_weight){
+                    $kpiAssign->achive_weight = $kpiAssign->weight;
+                }else{
+                    $kpiAssign->achive_weight = $kpiAssign->achive_weight;
+                }
+                // dd($kpiAssign->weight);
             }
 
             $kpiAssign->save();
