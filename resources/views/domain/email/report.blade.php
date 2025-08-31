@@ -57,12 +57,10 @@
                             </select>
                         </div>
 
-                        <div class="col-md-1 py-5">
-                            <button type="button" class="btn btn-primary" id="search"><i class="fa fa-search"></i>
-                                &nbsp;
-                                Search</button>
+                        <div class="col-md-1 py-4">
+                            <button type="button" class="btn btn-primary" id="search"><i class="fa fa-search"></i> &nbsp; Search</button>
                         </div>
-                        <div class="col-md-1 py-5">
+                        <div class="col-md-1 py-4">
                             <button type="submit" class="btn btn-primary" id="pdf"><i class="fa fa-file-pdf"></i>&nbsp;PDF</button>
                         </div>
 
