@@ -23,7 +23,7 @@ class EmpAppraisalReportController extends Controller
             ->get();
 
         $EmpAppraisalScores = DB::table('emp_appraisal_scores as eas')
-            ->where('hobu_salary_increment', '<>', null)
+            // ->where('hobu_salary_increment', '<>', null)
             ->leftJoin('v_emp_info as ei', 'ei.id', '=', 'eas.emp_mid')
             ->leftJoin('kpi_assigns as ka', 'ka.emp_id', '=', 'eas.emp_mid')
             ->select('eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age','eas.hr_recommendation','eas.approved_increment','eas.final_note','eas.hr_salary_increment','ei.gross_salary','eas.lm_succession_planing_pool','eas.lm_hipo','eas.hobu_succession_planing_pool','eas.hobu_hipo','ei.doj','eas.promotionCheckbox',
