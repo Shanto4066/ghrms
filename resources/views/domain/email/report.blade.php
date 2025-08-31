@@ -284,19 +284,19 @@
                 }
 
                 // ajax call
-                $.ajax({
-                    url: "{{ route('phoneAssign.pdfReport') }}",
-                    type: "get",
-                    data: {
-                        company_type: company_type,
-                        company_id: company_id,
-                        type: type,
-                        com_name: com_name
-                    },
-                    success: function(data) {
+                // $.ajax({
+                //     url: "{{ route('phoneAssign.pdfReport') }}",
+                //     type: "get",
+                //     data: {
+                //         company_type: company_type,
+                //         company_id: company_id,
+                //         type: type,
+                //         com_name: com_name
+                //     },
+                //     success: function(data) {
 
-                    }
-                })
+                //     }
+                // })
             });
         });
     </script>
