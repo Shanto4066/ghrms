@@ -211,8 +211,9 @@ class EmailAssignController extends Controller
             ->join('v_emp_info as info', 'assign.emp_mid', '=', 'info.id')
             ->where('info.company_type', $request->company_type)
             ->where('info.company_id', $request->company_id)
-            ->select( 'email.*', 'assign.*','info.*')->get();
+            ->select( 'email.email as eemail', 'assign.*','info.company','info.full_name')->get();
+        dd($email);
+        return DataTables::of($email)->addIndexColumn()->make(true);
 
-        return response()->json($email);
     }
 }

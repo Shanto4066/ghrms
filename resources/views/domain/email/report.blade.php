@@ -142,7 +142,7 @@
                 var com_name = $('#company_id option:selected').text();
 
 
-                var todays = new Date();                 // from todays take only date
+                var todays = new Date(); // from todays take only date
                 var today = moment(todays).format('DD-MM-YYYY');
 
                 // var type = $('#type').val();
@@ -171,39 +171,40 @@
                     paging: true,
                     bDestroy: true,
                     pageLength: 10,
-                    dom: "<'row'<'col-sm-4'l><'col-sm-4'<'toolbar'>><'col-sm-4'f>>" +
-                    "<'row'<'col-sm-12'tr>>" +
-                    "<'row'<'col-sm-5'i><'col-sm-7'p>>",
-                    initComplete: function() {
-                        $('div.toolbar').html(type + ' Report <br>' + com_name +'<br> Date: '+today );
-                        $('div.toolbar').addClass('text-center text-capitalize fs-4 fw-bolder');
-                    },
-                    buttons: [{
-                        extend: ['excel'],
+                    // dom: "<'row'<'col-sm-4'l><'col-sm-4'<'toolbar'>><'col-sm-4'f>>" +
+                    //     "<'row'<'col-sm-12'tr>>" +
+                    //     "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+                    // initComplete: function() {
+                    //     $('div.toolbar').html(type + ' Report <br>' + com_name + '<br> Date: ' +
+                    //         today);
+                    //     $('div.toolbar').addClass('text-center text-capitalize fs-4 fw-bolder');
+                    // },
+                    // buttons: [{
+                    //     extend: ['excel'],
 
-                        messageTop: function() {
-                            var company_name = $('#company_id option:selected').text();
-                            if (company_name == 'Select One') {
-                                return '';
-                            } else {
-                                return company_name;
-                            }
-                        },
+                    //     messageTop: function() {
+                    //         var company_name = $('#company_id option:selected').text();
+                    //         if (company_name == 'Select One') {
+                    //             return '';
+                    //         } else {
+                    //             return company_name;
+                    //         }
+                    //     },
 
-                        className: 'btn btn-sm btn-outline-primary',
-                        exportOptions: {
-                            columns: ':visible'
-                        },
+                    //     className: 'btn btn-sm btn-outline-primary',
+                    //     exportOptions: {
+                    //         columns: ':visible'
+                    //     },
 
-                        filename: function() {
-                            var company_name = $('#company_id option:selected').text();
-                            if (company_name == 'Select One') {
-                                return 'phone_and_extention_details';
-                            } else {
-                                return 'phone_and_extention_details_of_' + company_name;
-                            }
-                        }
-                    }],
+                    //     filename: function() {
+                    //         var company_name = $('#company_id option:selected').text();
+                    //         if (company_name == 'Select One') {
+                    //             return 'phone_and_extention_details';
+                    //         } else {
+                    //             return 'phone_and_extention_details_of_' + company_name;
+                    //         }
+                    //     }
+                    // }],
                     ajax: {
                         url: "{{ route('emailAssign.get-report') }}",
                         type: 'get',
@@ -225,75 +226,37 @@
                         {
                             title: 'Employee',
                             render: function(data, type, row) {
-                                if (row.assign_type == 1) {
-                                    var html = '';
 
-                                    html += '<span class="text-capitalize">' + row.emp
-                                        .full_name +
-                                        '</span>';
-                                    return html;
-                                } else {
-                                    var html = '';
-                                    html += '<span class="text-capitalize">' + row.name +
-                                        '</span>';
-
-                                    return html;
-                                }
-                            }
-                        },
-                        {
-                            title: 'Department',
-                            render: function(data, type, row) {
-                                if (row.assign_type == 1) {
-                                    var html = '';
-
-                                    html += '<span class="text-capitalize">' + row.emp
-                                        .depart_name +
-                                        '</span>';
-                                    html += '<br>';
-
-                                    return html;
-                                } else {
-                                    var html = '';
-                                    html += '-'
-                                    return html;
-                                }
-                            }
-                        },
-                        {
-                            title: 'Number',
-                            render: function(data, type, row) {
-
-                                var number = row.phone_ext.number ? row.phone_ext.number :
-                                    'N/A';
-
-                                var branch = row.phone_ext.branch ? row.phone_ext.branch
-                                    .branch_name :
-                                    'N/A';
                                 var html = '';
-                                html += '<span class="text-capitalize">' + number +
+                                html += '<span class="text-capitalize">' + row.full_name +
                                     '</span>';
 
                                 return html;
                             }
                         },
-
                         {
-                            title: 'Location',
+                            title: 'Email',
                             render: function(data, type, row) {
-                                var location = row.branch ? row.branch.branch_name : '-';
-                                var site_details = row.site_details ? row.site_details : '';
+                                console.log(row);
+
                                 var html = '';
-                                html += '<span class="text-capitalize">' + location +
+                                html += '<span class="">' + row.eemail +
                                     '</span>';
+
                                 return html;
                             }
                         },
                         {
                             title: 'Company',
-                            data: 'company',
-                            visible: false
-                        }
+                            render: function(data, type, row) {
+
+                                var html = '';
+                                html += '<span class="">' + row.company +
+                                    '</span>';
+
+                                return html;
+                            }
+                        },
                     ]
 
                 });
@@ -318,7 +281,7 @@
                     $('#company_id').focus();
                     return false;
                 }
-                if(type == '') {
+                if (type == '') {
                     message('Please select type', '#FF0000', 'white', 'error', 'Error');
                     $('#type').focus();
                     return false;
