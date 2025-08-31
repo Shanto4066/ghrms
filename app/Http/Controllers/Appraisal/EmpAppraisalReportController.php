@@ -48,7 +48,7 @@ class EmpAppraisalReportController extends Controller
 
         // Fetch filtered appraisal scores
         $EmpAppraisalScores = DB::table('emp_appraisal_scores as eas')
-            ->where('hobu_salary_increment', '<>', null)
+            // ->where('hobu_salary_increment', '<>', null)
             // ->where('eas.kpi_period_id', $period)
             ->leftJoin('v_emp_info as ei', 'ei.id', '=', 'eas.emp_mid')
             ->leftJoin('kpi_assigns as ka', 'ka.emp_id', '=', 'eas.emp_mid')
@@ -78,7 +78,7 @@ class EmpAppraisalReportController extends Controller
         $period_id = $request->period_id;
 
         $EmpAppraisalScores = DB::table('emp_appraisal_scores as eas')
-            ->where('hobu_salary_increment', '<>', null)
+            // ->where('hobu_salary_increment', '<>', null)
             ->leftJoin('v_emp_info as ei', 'ei.id', '=', 'eas.emp_mid')
             ->leftJoin('kpi_assigns as ka', 'ka.emp_id', '=', 'eas.emp_mid')
             ->when($company, function ($query, $company) {
