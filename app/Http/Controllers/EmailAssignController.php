@@ -210,7 +210,7 @@ class EmailAssignController extends Controller
             ->where('info.company_type', $request->company_type)
             ->where('info.company_id', $request->company_id)
             ->select( 'email.email as eemail', 'assign.*','info.company','info.full_name')->get();
-        dd($email);
+        // dd($email);
         return DataTables::of($email)->addIndexColumn()->make(true);
 
     }
