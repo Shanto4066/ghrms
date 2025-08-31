@@ -57,7 +57,7 @@
                             </select>
                         </div>
 
-                        <div class="col-md-2 py-4">
+                        <div class="col-md-1 py-4">
                             <button type="button" class="btn btn-primary" id="search"><i class="fa fa-search"></i> &nbsp; Search</button>
                         </div>
                         <div class="col-md-1 py-4">
