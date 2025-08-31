@@ -63,9 +63,7 @@
                                 Search</button>
                         </div>
                         <div class="col-md-1 py-5">
-                            <button type="submit" class="btn btn-primary" id="pdf"><i class="fa fa-file-pdf"></i>
-                                &nbsp;
-                                PDF</button>
+                            <button type="submit" class="btn btn-primary" id="pdf"><i class="fa fa-file-pdf"></i>&nbsp;PDF</button>
                         </div>
 
                     </div>
