@@ -204,15 +204,13 @@ class EmailAssignController extends Controller
 
     public function getreport(Request $request)
     {
-        // dd($request->all());
-
         $email = DB::table('emails as email')
             ->join('email_assigns as assign', 'email.id', '=', 'assign.email')
             ->join('v_emp_info as info', 'assign.emp_mid', '=', 'info.id')
             ->where('info.company_type', $request->company_type)
             ->where('info.company_id', $request->company_id)
             ->select( 'email.email as eemail', 'assign.*','info.company','info.full_name')->get();
-        dd($email);
+
         return DataTables::of($email)->addIndexColumn()->make(true);
 
     }
