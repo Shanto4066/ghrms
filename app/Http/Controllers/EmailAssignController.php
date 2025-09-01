@@ -1,14 +1,15 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Models\Domain\Email;
-use App\Models\Domain\EmailAssign;
-use App\Models\emp\Emp;
-use App\Models\emp\emp_contact;
 use App\Models\User;
+use App\Models\emp\Emp;
+use App\Models\Domain\Email;
 use Illuminate\Http\Request;
+use App\Models\emp\emp_contact;
+use App\Models\Domain\EmailAssign;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
+use \PDF;
 
 class EmailAssignController extends Controller
 {
@@ -213,5 +214,39 @@ class EmailAssignController extends Controller
         // dd($email);
         return DataTables::of($email)->addIndexColumn()->make(true);
 
+    }
+
+    public function pdfReports(Request $request)
+    {
+        // dd($request->all());
+        $date = date('d-m-Y');
+        $com_type = $request->company_type;
+        $company_id = $request->company_id;
+        if($com_type == 'BU'){
+            $com_name = DB::table('company_bu_levels as tbu')->where('tbu.id', $company_id)
+            ->select('tbu.id', 'tbu.bu_name as text', 'tbu.bu_code as cod')->first();
+
+
+        }else if($com_type == 'SBU'){
+             $com_name = DB::table('company_sbu_levels as tbu')->where('tbu.id', $company_id)
+            ->select('tbu.id', 'tbu.sbu_name as text', 'tbu.sbu_code as cod')->first();
+
+
+        }else if($com_type == 'BRAND'){
+            $com_name = DB::table('company_brand_levels as tbu')->where('tbu.id', $company_id)
+            ->select('tbu.id', 'tbu.brand_name as text', 'tbu.brand_code as cod')
+            ->first();
+        }
+
+        $email = DB::table('emails as email')
+            ->join('email_assigns as assign', 'email.id', '=', 'assign.email')
+            ->join('v_emp_info as info', 'assign.emp_mid', '=', 'info.id')
+            ->where('info.company_type', $request->company_type)
+            ->where('info.company_id', $request->company_id)
+            ->select( 'email.email as eemail', 'assign.*','info.company','info.full_name')->get();
+
+
+        $pdf = PDF::loadView('domain.email.pdfReport', compact('email','com_name','date'));
+        return $pdf->download('email-asign.pdf');
     }
 }

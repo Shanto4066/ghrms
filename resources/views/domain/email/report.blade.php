@@ -38,7 +38,7 @@
     <div class="intro-y box mb-2">
         <div class="card">
             <div class="card-body">
-                <form action="{{ route('phoneAssign.pdfReport') }}" method="get">
+                <form>
                     <div class="row">
                         <div class="col-md-3">
                             <label for=""><b>Company Type</b></label>
@@ -61,7 +61,7 @@
                             <button type="button" class="btn btn-primary" id="search"><i class="fa fa-search"></i> &nbsp; Search</button>
                         </div>
                         <div class="col-md-1 py-4">
-                            <button type="submit" class="btn btn-primary" id="pdf"><i class="fa fa-file-pdf"></i>&nbsp;PDF</button>
+                            <button type="button" class="btn btn-primary" id="pdfs"><i class="fa fa-file-pdf"></i>&nbsp;PDF</button>
                         </div>
 
                     </div>
@@ -258,11 +258,11 @@
                 });
             })
 
-            $("#pdf").click(function() {
+            $("#pdfs").click(function() {
 
                 var company_type = $('#company_type').val();
                 var company_id = $('#company_id').val();
-                var type = $('#type').val();
+                // var type = $('#type').val();
                 var com_name = $('#company_id option:selected').text();
 
 
@@ -277,26 +277,22 @@
                     $('#company_id').focus();
                     return false;
                 }
-                if (type == '') {
-                    message('Please select type', '#FF0000', 'white', 'error', 'Error');
-                    $('#type').focus();
-                    return false;
-                }
 
-                // ajax call
-                // $.ajax({
-                //     url: "{{ route('phoneAssign.pdfReport') }}",
-                //     type: "get",
-                //     data: {
-                //         company_type: company_type,
-                //         company_id: company_id,
-                //         type: type,
-                //         com_name: com_name
-                //     },
-                //     success: function(data) {
 
-                //     }
-                // })
+                $.ajax({
+                    url: "{{ route('emailAssign.pdfReport') }}",
+                    type: "get",
+                    data: {
+                        company_type: company_type,
+                        company_id: company_id,
+                        // type: type,
+                        com_name: com_name
+                    },
+                    success: function(data) {
+
+                    }
+                })
+
             });
         });
     </script>
