@@ -243,7 +243,9 @@ class EmailAssignController extends Controller
             ->join('v_emp_info as info', 'assign.emp_mid', '=', 'info.id')
             ->where('info.company_type', $request->company_type)
             ->where('info.company_id', $request->company_id)
-            ->select('email.email as eemail', 'assign.*', 'info.company', 'info.full_name')->get();
+            ->select('email.email as eemail', 'assign.*', 'info.company', 'info.full_name', 'info.depart_name')
+            ->orderBy('info.department_id', 'asc')
+            ->get();
 
         $pdf = Pdf::loadView('domain.email.pdfReport', compact('email', 'com_name', 'date'));
         // dd($pdf);
