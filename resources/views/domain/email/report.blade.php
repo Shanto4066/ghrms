@@ -58,10 +58,12 @@
                         </div>
 
                         <div class="col-md-1 py-4">
-                            <button type="button" class="btn btn-primary" id="search"><i class="fa fa-search"></i> &nbsp; Search</button>
+                            <button type="button" class="btn btn-primary" id="search"><i class="fa fa-search"></i>
+                                &nbsp; Search</button>
                         </div>
                         <div class="col-md-1 py-4">
-                            <button type="button" class="btn btn-primary" id="pdfs"><i class="fa fa-file-pdf"></i>&nbsp;PDF</button>
+                            <button type="button" class="btn btn-primary" id="pdfs"><i
+                                    class="fa fa-file-pdf"></i>&nbsp;PDF</button>
                         </div>
 
                     </div>
@@ -231,16 +233,9 @@
                             }
                         },
                         {
-                            title: 'Email',
-                            render: function(data, type, row) {
-                                console.log(row);
-
-                                var html = '';
-                                html += '<span class="">' + row.eemail +
-                                    '</span>';
-
-                                return html;
-                            }
+                            title: 'Department',
+                            data: 'depart_name',
+                            name: 'depart_name'
                         },
                         {
                             title: 'Company',
@@ -253,6 +248,20 @@
                                 return html;
                             }
                         },
+                        {
+                            title: 'Email',
+                            render: function(data, type, row) {
+                                console.log(row);
+
+                                var html = '';
+                                html += '<span class="">' + row.eemail +
+                                    '</span>';
+
+                                return html;
+                            }
+                        },
+
+
                     ]
 
                 });
