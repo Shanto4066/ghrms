@@ -119,10 +119,10 @@
                         </div>
                     </div>
                     <div class = "col-md-6">
-                        <div class = "card">
-                            <div class = "card-body">
-                                <h5 class = "card-title fw-bold">Confidential and Secure submition</h5>
-                                <p class = "card-text ">
+                    <div class = "card">
+                    <div class = "card-body">
+                    <h5  class = "card-title fw-bold">Confidential and Secure Submission</h5>
+                    <p   class = "card-text ">
                                     <em>"By submitting your concern through this portal, you confirm that you
                                         are sending your report
                                         anonymously. Your identity will remain completely encrypted, and no recipient,
