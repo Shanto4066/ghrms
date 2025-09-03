@@ -249,7 +249,7 @@ class EmailAssignController extends Controller
             ->select('email.email as eemail', 'assign.*', 'info.company', 'info.full_name', 'info.depart_name')
             ->orderBy('info.department_id', 'asc')
             ->get();
-        $type = 'Email Assign Report';
+        $type = 'Company Wise Email Report';
         $com_name = $com_name->text;
 
         $pdf = PDF::loadView('domain.email.pdfReport', compact('data', 'com_name','type','date'));
