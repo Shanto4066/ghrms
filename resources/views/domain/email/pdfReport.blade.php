@@ -1,3 +1,6 @@
+
+
+
 <style>
     .modern-table {
         width: 100%;
@@ -47,7 +50,7 @@
     }
 </style>
 <div>
-    <h4 style="text-align: center">Email Assign Report <br> {{ $com_name->text }} <br> Date: {{ $date }}
+    {{-- <h4 style="text-align: center">{{ $type }} Report <br> {{ $com_name }} <br> Date: {{ $date }} --}}
     </h4>
     <table class="modern-table">
         <thead>
@@ -56,15 +59,21 @@
                 <th>Employee</th>
                 <th>Department</th>
                 <th>Number</th>
-                {{-- <th>Type</th> --}}
                 <th>Location</th>
             </tr>
         </thead>
-
+        <tbody>
+            @foreach ($data as $key => $value)
+                <tr>
+                    <td>{{ $key + 1 }}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            @endforeach
+        </tbody>
     </table>
 </div>
-{{-- <h1>Page 1</h1>
 
-<div class="page-break"></div>
-<h1>Page 2</h1> --}}
 

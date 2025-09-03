@@ -936,7 +936,7 @@
                 },
                 initComplete: function(settings, json) {
                     // moment(testDate).format('MM/DD/YYYY');
-                    $('div.toolbar').html('Some Actions Might Take 15 Minutes For Process..');
+                    $('div.toolbar').html('Some actions might take 15 minutes or more to process.');
                     $('div.toolbar').addClass('text-center text-capitalize fs-2 fw-bolder');
                     $('.title-of-represent').html('<b>Attendance from ' + moment(from_date).format(
                         'DD-MMM-YYYY') + ' To ' + moment(to_date).format('DD-MMM-YYYY') + '</b>');

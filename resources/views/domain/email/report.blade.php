@@ -62,7 +62,7 @@
                                 &nbsp; Search</button>
                         </div>
                         <div class="col-md-1 py-4">
-                            <button type="button" class="btn btn-primary" id="pdfs"><i
+                            <button type="button" class="btn btn-primary pdfs" id="pdfs"><i
                                     class="fa fa-file-pdf"></i>&nbsp;PDF</button>
                         </div>
 
@@ -155,11 +155,6 @@
                     $('#company_id').focus();
                     return false;
                 }
-                // if(type == '') {
-                //     message('Please select type', '#FF0000', 'white', 'error', 'Error');
-                //     $('#type').focus();
-                //     return false;
-                // }
 
                 var aTable = $('#EntryTable').DataTable({
                     processing: false,
@@ -251,8 +246,6 @@
                         {
                             title: 'Email',
                             render: function(data, type, row) {
-                                console.log(row);
-
                                 var html = '';
                                 html += '<span class="">' + row.eemail +
                                     '</span>';
@@ -267,14 +260,11 @@
                 });
             })
 
-            $("#pdfs").click(function() {
+            $(".pdfs").click(function() {
 
                 var company_type = $('#company_type').val();
                 var company_id = $('#company_id').val();
-                // var type = $('#type').val();
                 var com_name = $('#company_id option:selected').text();
-
-
 
                 if (company_id == '') {
                     message('Please select company type', '#FF0000', 'white', 'error', 'Error');
@@ -294,7 +284,6 @@
                     data: {
                         company_type: company_type,
                         company_id: company_id,
-                        // type: type,
                         com_name: com_name
                     },
                     success: function(data) {
