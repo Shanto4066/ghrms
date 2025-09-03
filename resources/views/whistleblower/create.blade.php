@@ -69,20 +69,7 @@
                 <div class="d-flex mb-3">
                     <div class="me-auto p-2">
                     </div>
-                    <div class="p-2 border-start border-primary">
-                        <div class="position-relative">
-                            <label for="sender_token" class="form-label"><span class="text-danger small">[Keep in safe, it
-                                    will need for continue conversion if you loss you can't see replying messages
-                                    ]</span></label>
-                            <input type="text" readonly class="form-control form-control-lg border-danger"
-                                id="sender_token" name="sender_token" required>
-                            <span id="sender_tokenCount"
-                                class="me-2 cursor-pointer position-absolute end-0 top-50 translate-middle-y"><button
-                                    type="button" onclick="copyToClipboard($('#sender_token').val())"
-                                    class="btn btn-sm btn-info rounded-pill px-2"
-                                    style="color: #045974;margin-top: 25px;">Copy</button></span>
-                        </div>
-                    </div>
+
                 </div>
 
                 <div class="row">
@@ -117,12 +104,20 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="row">
+                            <label for="staticEmail" class="col-sm-2 col-form-label">Subject</label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control form-control-lg bg-white" id="subject"
+                                    name="subject" required autocomplete="off">
+                            </div>
+                        </div>
                     </div>
                     <div class = "col-md-6">
-                    <div class = "card">
-                    <div class = "card-body">
-                    <h5  class = "card-title fw-bold">Confidential and Secure Submission</h5>
-                    <p   class = "card-text ">
+                        <div class = "card">
+                            <div class = "card-body">
+                                <h5 class = "card-title fw-bold"><i class="fa-regular text-success fa-gem p-1"></i>
+                                    Confidential and Secure Submission</h5>
+                                <p class = "card-text ">
                                     <em>"By submitting your concern through this portal, you confirm that you
                                         are sending your report
                                         anonymously. Your identity will remain completely encrypted, and no recipient,
@@ -131,9 +126,11 @@
                                         full
                                         protection of your personal information."</em>
                                 </p>
-                                <div   class = "form-check mt-3">
-                                <input class = "form-check-input w3-blue" type = "checkbox" id = "anonymousConfirmation"  name = "anonymous_confirmation" required>
-                                <label class = "form-check-label w3-text-blue" for  = "anonymousConfirmation">
+                                <hr>
+                                <div class = "form-check mt-3">
+                                    <input class = "form-check-input" type = "checkbox"
+                                        id = "anonymousConfirmation" name = "anonymous_confirmation" required>
+                                    <label class = "form-check-label w3-text-blue" for  = "anonymousConfirmation">
                                         I understand and confirm my submission is anonymous.
                                     </label>
                                 </div>
@@ -144,13 +141,7 @@
 
                 <div class="row mt-1">
                     <div class="col-md-6 mb-3">
-                        <div class="row">
-                            <label for="staticEmail" class="col-sm-2 col-form-label">Subject</label>
-                            <div class="col-sm-10">
-                                <input type="text" class="form-control form-control-lg bg-white" id="subject"
-                                    name="subject" required autocomplete="off">
-                            </div>
-                        </div>
+
                     </div>
                 </div>
 
@@ -158,9 +149,31 @@
                     <label for="message" class="form-label">Message</label>
                     <textarea class="form-control bg-white" id="message" name="message" rows="10" required></textarea>
                 </div>
-                <div class="mb-3">
-                    <label for="attachment" class="form-label">Attachment (optional)</label>
-                    <input type="file" class="form-control bg-white" id="attachment" name="attachment">
+                <div class = "mb-3">
+                    <div class = "row">
+                        <div class = "col-md-6">
+                            <label for   = "attachment" class = "form-label">Attachment (optional)</label>
+                            <input type  = "file" class       = "form-control bg-white" id = "attachment"
+                                name = "attachment">
+                        </div>
+                        <div class = "col-md-5">
+                            <div class="p-2 border-start border-primary">
+                                <div class="position-relative">
+                                    <label for="sender_token" class="form-label"><span class="text-danger small">[Keep in
+                                            safe, it
+                                            will need for continue conversion if you loss you can't see replying messages
+                                            ]</span></label>
+                                    <input type="text" readonly class="form-control fs-2 form-control-lg border-danger"
+                                        id="sender_token" name="sender_token" required>
+                                    <span id="sender_tokenCount"
+                                        class="me-2 cursor-pointer position-absolute end-0 top-50 translate-middle-y"><button
+                                            type="button" onclick="copyToClipboard($('#sender_token').val())"
+                                            class="btn btn-sm btn-info rounded-pill px-2"
+                                            style="color: #045974;margin-top: 25px;">Copy</button></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="text-end">
                     <button type="button" class="btn btn-primary" onclick="storeThread()"><i
@@ -180,13 +193,13 @@
                 return;
             }
 
-            if ($('#recipient_id').val() == '') {
-                message('Please select recipient', '#FF0000', 'white', 'error', 'Error');
+            if ($('#category').val() == '') {
+                message('Please select category', '#FF0000', 'white', 'error', 'Error');
                 return;
             }
 
-            if ($('#category').val() == '') {
-                message('Please select category', '#FF0000', 'white', 'error', 'Error');
+            if ($('#recipient_id').val() == '') {
+                message('Please select recipient', '#FF0000', 'white', 'error', 'Error');
                 return;
             }
 
@@ -200,8 +213,44 @@
                 return;
             }
 
+            //check if anonymous confirmation is checked
+            if ($('#anonymousConfirmation').prop('checked') == false) {
+                message('Please check Confidential and Secure Submission confirmation', '#FF0000', 'white', 'error',
+                    'Error');
+                return;
+            }
 
+            // Show iziToast question asking if user wants to copy token
+            iziToast.question({
+                timeout: false,
+                close: false,
+                overlay: true,
+                displayMode: 'once',
+                id: 'question',
+                title: 'Copy Security Token',
+                message: 'Do you want to copy your security token before sending? This token is required to continue the conversation.',
+                position: 'center',
+                buttons: [
+                    ['<button><b>Copy Token & Save</b></button>', function (instance, toast) {
+                        copyToClipboard($('#sender_token').val());
+                        instance.hide({ transitionOut: 'fadeOut' }, toast, 'button');
+                        proceedWithSubmission();
+                    }, true],
+                    ['<button>Skip</button>', function (instance, toast) {
+                        instance.hide({ transitionOut: 'fadeOut' }, toast, 'button');
+                        proceedWithSubmission();
+                    }]
+                ],
+                onClosing: function(instance, toast, closedBy){
+                    console.info('Closing | closedBy: ' + closedBy);
+                },
+                onClosed: function(instance, toast, closedBy){
+                    console.info('Closed | closedBy: ' + closedBy);
+                }
+            });
+        }
 
+        function proceedWithSubmission() {
             var formData = new FormData($('#saveThreadForm')[0]);
 
             $.ajax({
