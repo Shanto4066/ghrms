@@ -23,7 +23,7 @@ class WhistleblowerController extends Controller
     // Show the thread creation form
     public function create()
     {
-        $users = User::where('id', '!=', Auth::id())->whereIn('emp_id', [1685, 428, 55, 438])->get();
+        $users = User::where('id', '!=', Auth::id())->whereIn('emp_id', [1685, 428, 55, 543])->get();
         $categories = ThreadCategory::select('id', 'name')->get();
         return view('whistleblower.create', compact('users', 'categories'));
     }
@@ -32,7 +32,7 @@ class WhistleblowerController extends Controller
     {
 
         $users = User::where('id', '!=', Auth::id())
-            ->whereIn('emp_id', [1685, 428, 55, 438])
+            ->whereIn('emp_id', [1685, 428, 55, 543])
             ->select('id', 'name', 'staff_id')
             ->get();
         $categories = ThreadCategory::select('id', 'name')->get();

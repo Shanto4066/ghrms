@@ -41,7 +41,7 @@
         }
 
         .select2-container--default .select2-selection--single {
-            height:40px !important;
+            height: 40px !important;
             line-height: 1.5 !important;
             padding: 0.5rem 0.75rem !important;
             font-size: 1rem !important;
@@ -58,7 +58,7 @@
     </style>
     <div class="container mt-4">
         <div class="d-flex justify-content-between align-items-center">
-            <h1 class="my-4 fw-bold fs-5 text-primary">Create Whistleblower Thread</h1>
+            <h1 class="my-4 fw-bold fs-5 text-primary">Report a concern</h1>
             <div id="messengerLoader" class="loader d-none"></div>
             <a href="{{ route('whistleblower.messenger') }}" class="btn btn-primary"><i class="fas fa-stroopwafel me-1"></i>
                 Messenger</a>
@@ -84,8 +84,6 @@
                         </div>
                     </div>
                 </div>
-
-
 
                 <div class="row">
                     <div class="col-md-6">
@@ -120,8 +118,27 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6">
-
+                    <div class = "col-md-6">
+                    <div class = "card">
+                    <div class = "card-body">
+                    <h5  class = "card-title fw-bold">Confidential and Secure Submission</h5>
+                    <p   class = "card-text ">
+                                    <em>"By submitting your concern through this portal, you confirm that you
+                                        are sending your report
+                                        anonymously. Your identity will remain completely encrypted, and no recipient,
+                                        administrator,
+                                        or third party will be able to see who submitted this report. This software ensures
+                                        full
+                                        protection of your personal information."</em>
+                                </p>
+                                <div   class = "form-check mt-3">
+                                <input class = "form-check-input w3-blue" type = "checkbox" id = "anonymousConfirmation"  name = "anonymous_confirmation" required>
+                                <label class = "form-check-label w3-text-blue" for  = "anonymousConfirmation">
+                                        I understand and confirm my submission is anonymous.
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -130,8 +147,8 @@
                         <div class="row">
                             <label for="staticEmail" class="col-sm-2 col-form-label">Subject</label>
                             <div class="col-sm-10">
-                                <input type="text" class="form-control form-control-lg bg-white" id="subject" name="subject"
-                                    required autocomplete="off">
+                                <input type="text" class="form-control form-control-lg bg-white" id="subject"
+                                    name="subject" required autocomplete="off">
                             </div>
                         </div>
                     </div>
@@ -248,8 +265,6 @@
 
         $('.select2').select2({
             width: '100%',
-            placeholder: 'Select Recipient',
-            allowClear: true
         });
 
         function generateSecureToken() {
