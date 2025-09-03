@@ -6,9 +6,9 @@ use App\Models\Kpi\Kpi_period;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Border;
-use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class EmpAppraisalReportController extends Controller
 {
@@ -23,18 +23,18 @@ class EmpAppraisalReportController extends Controller
             ->get();
 
         $EmpAppraisalScores = DB::table('emp_appraisal_scores as eas')
-            ->where('hobu_salary_increment', '<>', null)
+            // ->where('hobu_salary_increment', '<>', null)
             ->leftJoin('v_emp_info as ei', 'ei.id', '=', 'eas.emp_mid')
             ->leftJoin('kpi_assigns as ka', 'ka.emp_id', '=', 'eas.emp_mid')
-            ->select('eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
-                'eas.HR_promotionCheckbox',
-                'eas.HoBupromotionCheckbox',
-                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id')
+            ->select('eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age','eas.hr_recommendation','eas.approved_increment','eas.final_note','eas.hr_salary_increment','ei.gross_salary','eas.lm_succession_planing_pool','eas.lm_hipo','eas.hobu_succession_planing_pool','eas.hobu_hipo','ei.doj','eas.promotionCheckbox',
+            'eas.HR_promotionCheckbox',
+            'eas.HoBupromotionCheckbox',
+            'eas.approved_designation','eas.lm_recomended_designation','eas.hobu_recomended_designation','eas.hr_recomended_designation','ei.machine_id')
 
-            ->groupBy('eas.id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
-                'eas.HR_promotionCheckbox',
-                'eas.HoBupromotionCheckbox',
-                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id')
+            ->groupBy('eas.id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age','eas.hr_recommendation','eas.approved_increment','eas.final_note','eas.hr_salary_increment','ei.gross_salary','eas.lm_succession_planing_pool','eas.lm_hipo','eas.hobu_succession_planing_pool','eas.hobu_hipo','ei.doj','eas.promotionCheckbox',
+            'eas.HR_promotionCheckbox',
+            'eas.HoBupromotionCheckbox',
+            'eas.approved_designation','eas.lm_recomended_designation','eas.hobu_recomended_designation','eas.hr_recomended_designation','ei.machine_id')
             ->get();
 
         return view('appraisal.report.index', compact('periods', 'EmpAppraisalScores', 'companies'));
@@ -43,13 +43,13 @@ class EmpAppraisalReportController extends Controller
     public function filter(Request $request)
     {
 
-        $company   = $request->comp_name;
+        $company = $request->comp_name;
         $period_id = $request->period_id;
 
         // Fetch filtered appraisal scores
         $EmpAppraisalScores = DB::table('emp_appraisal_scores as eas')
-            ->where('hobu_salary_increment', '<>', null)
-        // ->where('eas.kpi_period_id', $period)
+            // ->where('hobu_salary_increment', '<>', null)
+            // ->where('eas.kpi_period_id', $period)
             ->leftJoin('v_emp_info as ei', 'ei.id', '=', 'eas.emp_mid')
             ->leftJoin('kpi_assigns as ka', 'ka.emp_id', '=', 'eas.emp_mid')
             ->when($company, function ($query, $company) {
@@ -58,14 +58,14 @@ class EmpAppraisalReportController extends Controller
             ->when($period_id, function ($query, $period_id) {
                 return $query->where('ka.period_id', $period_id);
             })
-            ->select('eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
-                'eas.HR_promotionCheckbox',
-                'eas.HoBupromotionCheckbox',
-                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id')
-            ->groupBy('eas.id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
-                'eas.HR_promotionCheckbox',
-                'eas.HoBupromotionCheckbox',
-                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id')
+            ->select('eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age','eas.hr_recommendation','eas.approved_increment','eas.final_note','eas.hr_salary_increment','ei.gross_salary','eas.lm_succession_planing_pool','eas.lm_hipo','eas.hobu_succession_planing_pool','eas.hobu_hipo','ei.doj','eas.promotionCheckbox',
+            'eas.HR_promotionCheckbox',
+            'eas.HoBupromotionCheckbox',
+            'eas.approved_designation','eas.lm_recomended_designation','eas.hobu_recomended_designation','eas.hr_recomended_designation','ei.machine_id')
+            ->groupBy('eas.id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age','eas.hr_recommendation','eas.approved_increment','eas.final_note','eas.hr_salary_increment','ei.gross_salary','eas.lm_succession_planing_pool','eas.lm_hipo','eas.hobu_succession_planing_pool','eas.hobu_hipo','ei.doj','eas.promotionCheckbox',
+            'eas.HR_promotionCheckbox',
+            'eas.HoBupromotionCheckbox',
+            'eas.approved_designation','eas.lm_recomended_designation','eas.hobu_recomended_designation','eas.hr_recomended_designation','ei.machine_id')
             ->get();
 
         return $EmpAppraisalScores;
@@ -74,10 +74,11 @@ class EmpAppraisalReportController extends Controller
 
     public function exportExcel(Request $request)
     {
-        $company   = $request->comp_name;
+        $company = $request->comp_name;
         $period_id = $request->period_id;
 
         $EmpAppraisalScores = DB::table('emp_appraisal_scores as eas')
+            // ->where('hobu_salary_increment', '<>', null)
             ->leftJoin('v_emp_info as ei', 'ei.id', '=', 'eas.emp_mid')
             ->leftJoin('kpi_assigns as ka', 'ka.emp_id', '=', 'eas.emp_mid')
             ->when($company, function ($query, $company) {
@@ -86,24 +87,18 @@ class EmpAppraisalReportController extends Controller
             ->when($period_id, function ($query, $period_id) {
                 return $query->where('ka.period_id', $period_id);
             })
-            ->select('eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment'
-                , DB::raw('CASE
-    WHEN hobu_salary_increment IS NULL OR hobu_salary_increment = 0
-    THEN (COALESCE(eas.lm_salary_increment, 0) + COALESCE(eas.incremented_amount, 0))
-    ELSE hobu_salary_increment
-END as hobu_salary_increment')
-                , 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
-                'eas.HR_promotionCheckbox',
-                'eas.HoBupromotionCheckbox',
-                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id')
-            ->groupBy('eas.id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
-                'eas.HR_promotionCheckbox',
-                'eas.HoBupromotionCheckbox',
-                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id')
+            ->select('eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age','eas.hr_recommendation','eas.approved_increment','eas.final_note','eas.hr_salary_increment','ei.gross_salary','eas.lm_succession_planing_pool','eas.lm_hipo','eas.hobu_succession_planing_pool','eas.hobu_hipo','ei.doj','eas.promotionCheckbox',
+            'eas.HR_promotionCheckbox',
+            'eas.HoBupromotionCheckbox',
+            'eas.approved_designation','eas.lm_recomended_designation','eas.hobu_recomended_designation','eas.hr_recomended_designation','ei.machine_id')
+            ->groupBy('eas.id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age','eas.hr_recommendation','eas.approved_increment','eas.final_note','eas.hr_salary_increment','ei.gross_salary','eas.lm_succession_planing_pool','eas.lm_hipo','eas.hobu_succession_planing_pool','eas.hobu_hipo','ei.doj','eas.promotionCheckbox',
+            'eas.HR_promotionCheckbox',
+            'eas.HoBupromotionCheckbox',
+            'eas.approved_designation','eas.lm_recomended_designation','eas.hobu_recomended_designation','eas.hr_recomended_designation','ei.machine_id')
             ->get();
 
         $spreadsheet = new Spreadsheet();
-        $sheet       = $spreadsheet->getActiveSheet();
+        $sheet = $spreadsheet->getActiveSheet();
 
         // Fetch company name (fallback to 'All Company')
         $companyName = $company ?: 'All Company';
@@ -155,7 +150,6 @@ END as hobu_salary_increment')
         $row = 4;
         foreach ($EmpAppraisalScores as $score) {
             // Employee Details
-            // dd($score);
             $empDetails = $score->full_name . "\n" . $score->desig_name . "\n" . $score->company;
             // ID & Job Age
             $idJobAge = $score->emp_code . ' | ' . $score->machine_id . "\n" . $score->doj . ' | ' . $score->job_age;
@@ -164,17 +158,17 @@ END as hobu_salary_increment')
             // Gross Salary
             $grossSalary = 'BDT ' . number_format($score->gross_salary, 0);
             // LM Recommendation
-            $lmAmount  = $score->incremented_amount + $score->lm_salary_increment;
+            $lmAmount = $score->incremented_amount + $score->lm_salary_increment;
             $lmPercent = ($score->gross_salary + $lmAmount) > 0 ? ($lmAmount * 100) / ($score->gross_salary + $lmAmount) : 0;
-            $lmRec     = 'BDT ' . number_format($lmAmount, 0) . ' (' . number_format($lmPercent, 2) . '%)';
+            $lmRec = 'BDT ' . number_format($lmAmount, 0) . ' (' . number_format($lmPercent, 2) . '%)';
             $lmRec .= "\nMarket adj.: " . number_format($score->lm_salary_increment, 0);
             $lmRec .= "\nAuto Inc.: " . number_format($score->incremented_amount, 0);
             // HOBU Recommendation
             $hobuPercent = ($score->gross_salary + $score->hobu_salary_increment) > 0 ? ($score->hobu_salary_increment * 100) / ($score->gross_salary + $score->hobu_salary_increment) : 0;
-            $hobuRec     = 'BDT ' . number_format($score->hobu_salary_increment, 0) . ' (' . number_format($hobuPercent, 2) . '%)';
+            $hobuRec = 'BDT ' . number_format($score->hobu_salary_increment, 0) . ' (' . number_format($hobuPercent, 2) . '%)';
             // HR Recommendation
             $hrPercent = ($score->gross_salary + $score->hr_salary_increment) > 0 ? ($score->hr_salary_increment * 100) / ($score->gross_salary + $score->hr_salary_increment) : 0;
-            $hrRec     = 'BDT ' . number_format($score->hr_salary_increment, 0) . ' (' . number_format($hrPercent, 2) . '%)';
+            $hrRec = 'BDT ' . number_format($score->hr_salary_increment, 0) . ' (' . number_format($hrPercent, 2) . '%)';
             // Promotions
             $promos = '';
             $promos .= 'LM: ' . ($score->promotionCheckbox == 1 ? 'Yes (' . $score->lm_recomended_designation . ')' : 'No');
@@ -205,7 +199,7 @@ END as hobu_salary_increment')
         foreach (range('A', 'L') as $col) {
             $sheet->getColumnDimension($col)->setAutoSize(true);
         }
-        $writer   = new Xlsx($spreadsheet);
+        $writer = new Xlsx($spreadsheet);
         $filename = 'appraisal_report_' . date('Y-m-d_H-i-s') . '.xlsx';
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment;filename="' . $filename . '"');

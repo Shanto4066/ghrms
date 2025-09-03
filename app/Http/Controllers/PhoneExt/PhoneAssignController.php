@@ -85,6 +85,43 @@ class PhoneAssignController extends Controller
             $phoneAssign->created_by           = Auth::user()->id;
             $phoneAssign->save();
 
+            $number     = PhoneExt::find($request->number);
+            $empcontact = EmpContact::where('emp_mid', $request->emp_id)->first();
+            // dd($empcontact);
+            if ($request->use_as_office_number == 'on') {
+                if ($request->emp_id) {
+                    $empcontact = EmpContact::where('emp_mid', $request->emp_id)->first();
+                    if ($empcontact) {
+                        if ($request->type == 'Landline Phone Number' || $request->type == 'IP Telephone Number') {
+                            $empcontact->office_phone = $number->number;
+                            $empcontact->save();
+                        } else if ($request->type == 'Extension Number') {
+                            $empcontact->office_extension = $number->number;
+                            $empcontact->save();
+                        } else if ($request->type == 'Mobile Number') {
+                            $empcontact->office_mobile = $number->number;
+                            $empcontact->save();
+                        }
+                    } else {
+
+                        $empcontact          = new EmpContact();
+                        $empcontact->emp_mid = $request->emp_id;
+                        if ($request->type == 'Landline Phone Number' || $request->type == 'IP Telephone Number') {
+
+                            $empcontact->office_phone = $number->number;
+                            $empcontact->save();
+                        } else if ($request->type == 'Extension Number') {
+                            $empcontact->office_extension = $number->number;
+                            $empcontact->save();
+                        } else if ($request->type == 'Mobile Number') {
+                            $empcontact->office_mobile = $number->number;
+                            $empcontact->save();
+                        }
+                    }
+
+                }
+            }
+
             return response()->json([
                 'status'  => 'success',
                 'message' => 'Phone extension assigned updated successfully.',

@@ -1190,19 +1190,19 @@
                                 <div class="card shadow-sm my-2 list-group-item">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <div>
-                                            <h6 class="mb-1 fw-bold">${kpi.kpi_name} <span class="text-muted" style="font-size: 10px;">| ${kpi.frequency}</span></h6>
+                                            <div><h6 class="mb-1 fw-bold">${kpi.kpi_name} </h6></div>
+                                            <div><span class="text-muted" style="font-size: 10px;"> ${kpi.frequency}</span>
                                             <small class="text-muted">
                                                 <i class="fas fa-sitemap me-1"></i>${kpi.department}
                                             </small>
-                                        </div>
-
-                                        <div class="text-end">
-                                            <div class="mt-1">
-                                                <small class="text-muted">
+                                            <small class="text-muted">
                                                     <i class="fas fa-calendar me-1"></i>${kpi.period}
                                                 </small>
                                             </div>
+
                                         </div>
+
+
                                     </div>
                                     <div class="d-flex justify-content-between align-items-center my-1">
                                         <span style='font-size:13px;' class="badge bg-success">Weight Achieved: ${kpi.achive_weight} of ${kpi.weight}</span>

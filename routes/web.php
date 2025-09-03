@@ -463,6 +463,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     //email report
     Route::get('/email-report', [EmailAssignController::class, 'report'])->name('emailAssign.report');
     Route::get('/get-email-report', [EmailAssignController::class, 'getreport'])->name('emailAssign.get-report');
+    Route::post('/get-email-report-pdfs', [EmailAssignController::class, 'pdfReports'])->name('emailAssign.pdfReport');
 
     // phone & extension part
     Route::get('/phone-extension-list', [PhoneExtController::class, 'index'])->name('phone.index');

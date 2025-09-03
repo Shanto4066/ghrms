@@ -482,9 +482,10 @@ class KpiAssignController extends Controller
             ->map(function ($assign) {
                 $startDate = $assign->kpi_period->start_date ? date('Y', strtotime($assign->kpi_period->start_date)) : '';
                 $endDate   = $assign->kpi_period->end_date ? date('Y', strtotime($assign->kpi_period->end_date)) : '';
-
+                // dd();
                 return [
-                    'kpi_name'      => $assign->kpi->kra->kra_name,
+                    // 'kpi_name'      => $assign->kpi->kra->kra_name,
+                    'kpi_name'      => $assign->kpi->name,
                     'department'    => $assign->kpi->kra->department->depart_name,
                     'weight'        => (int) $assign->weight,
                     'period'        => $startDate && $endDate ? $startDate . ' - ' . $endDate : 'N/A',

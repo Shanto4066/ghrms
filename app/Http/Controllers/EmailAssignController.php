@@ -6,9 +6,12 @@ use App\Models\Domain\EmailAssign;
 use App\Models\emp\Emp;
 use App\Models\emp\emp_contact;
 use App\Models\User;
+// use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
+use \PDF;
 
 class EmailAssignController extends Controller
 {
@@ -204,12 +207,53 @@ class EmailAssignController extends Controller
 
     public function getreport(Request $request)
     {
-
         $email = DB::table('emails as email')
             ->join('email_assigns as assign', 'email.id', '=', 'assign.email')
             ->join('v_emp_info as info', 'assign.emp_mid', '=', 'info.id')
-            ->select( 'email.*', 'assign.*'
-            )->get();
-            dd($email);
+            ->where('info.company_type', $request->company_type)
+            ->where('info.company_id', $request->company_id)
+            ->select('email.email as eemail', 'assign.*', 'info.company', 'info.full_name', 'info.depart_name')
+            ->orderBy('info.department_id', 'asc')
+            ->get();
+        // dd($email);
+        return DataTables::of($email)->addIndexColumn()->make(true);
+
+    }
+
+    public function pdfReports(Request $request)
+    {
+        // dd($request->company_type);
+        $date       = date('d-m-Y');
+        $com_type   = $request->company_type;
+        $company_id = $request->company_id;
+        // dd($com_type);
+        if ($com_type == 'BU') {
+            $com_name = DB::table('company_bu_levels as tbu')->where('tbu.id', $company_id)
+                ->select('tbu.id', 'tbu.bu_name as text', 'tbu.bu_code as cod')->first();
+
+        } else if ($com_type == 'SBU') {
+            $com_name = DB::table('company_sbu_levels as tbu')->where('tbu.id', $company_id)
+                ->select('tbu.id', 'tbu.sbu_name as text', 'tbu.sbu_code as cod')->first();
+
+        } else if ($com_type == 'BRAND') {
+            $com_name = DB::table('company_brand_levels as tbu')->where('tbu.id', $company_id)
+                ->select('tbu.id', 'tbu.brand_name as text', 'tbu.brand_code as cod')
+                ->first();
+        }
+
+        $data = DB::table('emails as email')
+            ->join('email_assigns as assign', 'email.id', '=', 'assign.email')
+            ->join('v_emp_info as info', 'assign.emp_mid', '=', 'info.id')
+            ->where('info.company_type', $request->company_type)
+            ->where('info.company_id', $request->company_id)
+            ->select('email.email as eemail', 'assign.*', 'info.company', 'info.full_name', 'info.depart_name')
+            ->orderBy('info.department_id', 'asc')
+            ->get();
+        $type = 'Email Assign Report';
+        $com_name = $com_name->text;
+
+        $pdf = PDF::loadView('domain.email.pdfReport', compact('data', 'com_name','type','date'));
+        return $pdf->download('email-assign-report-' . $date . '.pdf');
+
     }
 }

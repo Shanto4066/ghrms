@@ -412,18 +412,41 @@ class LeaveController extends Controller
             return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
         }
 
+        // only for IT department
+        $lstatus = 1;
+        if ($request->leave_type != 1) {
+
+            if (Auth::user()->emp_detail->department_id == 11) {
+                $to_sdate  = date("Y-m-d");
+                $from_date = $request->from_date;
+
+                if ($from_date > $to_sdate) {
+                    $lstatus = 4;
+                } elseif ($from_date < $to_sdate) {
+                    // $from_date is a previous date (past)
+                    $lstatus = 1;
+                }
+            } else {
+                $lstatus = 1;
+            }
+        } else {
+            $lstatus = 1;
+        }
+
+        //end
+
         if ($request->leave_id == 0) {
 
             // checking is there any prevoius leave pending or not
-            $me = Auth::user()->emp_id;
+            $me       = Auth::user()->emp_id;
             $thisYear = date('Y');
 
             $previousLeaveStatus = Leave::where('emp_mid', $me)
-                          ->whereNotIn('status', [4, 5, 6])
-                          ->whereBetween('from_date', [$thisYear.'-01-01', $thisYear.'-12-31'])
-                          ->first();
+                ->whereNotIn('status', [4, 5, 6])
+                ->whereBetween('from_date', [$thisYear . '-01-01', $thisYear . '-12-31'])
+                ->first();
 
-            if($previousLeaveStatus){
+            if ($previousLeaveStatus) {
                 return response()->json(['messege' => 'Pending for approval of your earlier leave application, thats why you can not apply new leave.Please Contact with your approver.', 'types' => 'e']);
             }
 
@@ -470,7 +493,7 @@ class LeaveController extends Controller
             $leave->reason                    = $reason;
             $leave->leave_address             = $leave_address;
             $leave->remarks                   = $remarks;
-            $leave->status                    = 1;
+            $leave->status                    = $lstatus; // prevous_status 1
             $leave->backup_person             = $backup_person;
             $leave->is_backup_person_accepted = 'No';
             $leave->approver                  = $approver;
