@@ -253,7 +253,7 @@ class EmailAssignController extends Controller
         $com_name = $com_name->text;
 
         $pdf = PDF::loadView('domain.email.pdfReport', compact('data', 'com_name','type','date'));
-        return $pdf->download('email-assign-report.pdf');
+        return $pdf->download('email-assign-report-' . $date . '.pdf');
 
     }
 }
