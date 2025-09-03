@@ -1,6 +1,3 @@
-
-
-
 <style>
     .modern-table {
         width: 100%;
@@ -50,8 +47,11 @@
     }
 </style>
 <div>
-    <h4 style="text-align: center">{{ $type }} <br> {{ $com_name }} <br> Date: {{ $date }}
-    </h4>
+    <h4 style="text-align: center">{{ $type }} </h4>
+    <div>
+        <div style="float: left;"> Company: {{ $com_name }}</div>
+        <div style="float: right;">Date: {{ $date }}</div>
+    </div>
     <table class="modern-table">
         <thead>
             <tr>
@@ -75,5 +75,3 @@
         </tbody>
     </table>
 </div>
-
-
