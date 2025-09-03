@@ -910,10 +910,10 @@
             $('#messengerMessageInput').on('input', function() {
                 var threadId = $('#messengerSendMessageForm').data('thread-id');
                 if (threadId) {
-                    var isRecipient = {{ $isRecipient ? 'true' : 'false' }};
+                    var isRecipient   = {{ $isRecipient ? 'true' : 'false' }};
                     var isTokenAccess = {{ isset($prefillToken) ? 'true' : 'false' }};
-                    var isSender = isTokenAccess;
-                    var typingUrl = isSender ? '/whistleblower/typing-sender/' + threadId : '/whistleblower/typing/' + threadId;
+                    var isSender      = isTokenAccess;
+                    var typingUrl     = isSender ? '/whistleblower/typing-sender/' + threadId : '/whistleblower/typing/' + threadId;
                     $.post(typingUrl, {
                         _token: $('input[name=_token]').val()
                     });
@@ -938,11 +938,11 @@
                 }
                 var formData = new FormData(this);
                 // Optimistically append
-                var now = moment().format('YYYY-MM-DD HH:mm:ss');
-                var optimisticId = 'temp-' + Date.now();
+                var now              = moment().format('YYYY-MM-DD HH:mm:ss');
+                var optimisticId     = 'temp-' + Date.now();
                 var existingMessages = $('#messengerChatMessages .messenger-message-row');
-                var messageOrder = existingMessages.length;
-                var optimisticMsg = {
+                var messageOrder     = existingMessages.length;
+                var optimisticMsg    = {
                     id: optimisticId,
                     message: message || (file ? '[Attachment]' : ''),
                     sent_at: now,
