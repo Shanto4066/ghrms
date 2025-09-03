@@ -50,7 +50,7 @@
     }
 </style>
 <div>
-    <h4 style="text-align: center">{{ $type }} Report <br> {{ $com_name }} <br> Date: {{ $date }}
+    <h4 style="text-align: center">{{ $type }} <br> {{ $com_name }} <br> Date: {{ $date }}
     </h4>
     <table class="modern-table">
         <thead>

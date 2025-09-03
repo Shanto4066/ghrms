@@ -228,7 +228,6 @@ class EmailAssignController extends Controller
         $company_id = $request->company_id;
         // dd($com_type);
         if ($com_type == 'BU') {
-            // dd(1);
             $com_name = DB::table('company_bu_levels as tbu')->where('tbu.id', $company_id)
                 ->select('tbu.id', 'tbu.bu_name as text', 'tbu.bu_code as cod')->first();
 
