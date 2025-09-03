@@ -226,21 +226,21 @@ class EmailAssignController extends Controller
         $date       = date('d-m-Y');
         $com_type   = $request->company_type;
         $company_id = $request->company_id;
-        // // dd($com_type);
-        // if ($com_type == 'BU') {
-        //     // dd(1);
-        //     $com_name = DB::table('company_bu_levels as tbu')->where('tbu.id', $company_id)
-        //         ->select('tbu.id', 'tbu.bu_name as text', 'tbu.bu_code as cod')->first();
+        // dd($com_type);
+        if ($com_type == 'BU') {
+            // dd(1);
+            $com_name = DB::table('company_bu_levels as tbu')->where('tbu.id', $company_id)
+                ->select('tbu.id', 'tbu.bu_name as text', 'tbu.bu_code as cod')->first();
 
-        // } else if ($com_type == 'SBU') {
-        //     $com_name = DB::table('company_sbu_levels as tbu')->where('tbu.id', $company_id)
-        //         ->select('tbu.id', 'tbu.sbu_name as text', 'tbu.sbu_code as cod')->first();
+        } else if ($com_type == 'SBU') {
+            $com_name = DB::table('company_sbu_levels as tbu')->where('tbu.id', $company_id)
+                ->select('tbu.id', 'tbu.sbu_name as text', 'tbu.sbu_code as cod')->first();
 
-        // } else if ($com_type == 'BRAND') {
-        //     $com_name = DB::table('company_brand_levels as tbu')->where('tbu.id', $company_id)
-        //         ->select('tbu.id', 'tbu.brand_name as text', 'tbu.brand_code as cod')
-        //         ->first();
-        // }
+        } else if ($com_type == 'BRAND') {
+            $com_name = DB::table('company_brand_levels as tbu')->where('tbu.id', $company_id)
+                ->select('tbu.id', 'tbu.brand_name as text', 'tbu.brand_code as cod')
+                ->first();
+        }
 
         $data = DB::table('emails as email')
             ->join('email_assigns as assign', 'email.id', '=', 'assign.email')
@@ -251,9 +251,9 @@ class EmailAssignController extends Controller
             ->orderBy('info.department_id', 'asc')
             ->get();
         $type = 'Email Assign Report';
-        // $com_name = $com_name->text;
+        $com_name = $com_name->text;
 
-        $pdf = PDF::loadView('domain.email.pdfReport', compact('data'));
+        $pdf = PDF::loadView('domain.email.pdfReport', compact('data', 'com_name','type','date'));
         return $pdf->download('email-assign-report.pdf');
 
     }

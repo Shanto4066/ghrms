@@ -50,7 +50,7 @@
     }
 </style>
 <div>
-    {{-- <h4 style="text-align: center">{{ $type }} Report <br> {{ $com_name }} <br> Date: {{ $date }} --}}
+    <h4 style="text-align: center">{{ $type }} Report <br> {{ $com_name }} <br> Date: {{ $date }}
     </h4>
     <table class="modern-table">
         <thead>
@@ -58,18 +58,18 @@
                 <th>SL</th>
                 <th>Employee</th>
                 <th>Department</th>
-                <th>Number</th>
-                <th>Location</th>
+                <th>Company</th>
+                <th>Email</th>
             </tr>
         </thead>
         <tbody>
             @foreach ($data as $key => $value)
                 <tr>
                     <td>{{ $key + 1 }}</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
+                    <td>{{ $value->full_name }}</td>
+                    <td>{{ $value->depart_name }}</td>
+                    <td>{{ $value->company }}</td>
+                    <td>{{ $value->eemail }}</td>
                 </tr>
             @endforeach
         </tbody>

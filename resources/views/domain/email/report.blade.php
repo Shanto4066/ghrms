@@ -38,7 +38,8 @@
     <div class="intro-y box mb-2">
         <div class="card">
             <div class="card-body">
-                <form>
+                <form action="{{ route('emailAssign.pdfReport') }}" method="post" id="">
+                    @csrf
                     <div class="row">
                         <div class="col-md-3">
                             <label for=""><b>Company Type</b></label>
@@ -62,7 +63,7 @@
                                 &nbsp; Search</button>
                         </div>
                         <div class="col-md-1 py-4">
-                            <button type="button" class="btn btn-primary pdfs" id="pdfs"><i
+                            <button type="submit" class="btn btn-primary pdfs" id="pdfs"><i
                                     class="fa fa-file-pdf"></i>&nbsp;PDF</button>
                         </div>
 
