@@ -6,7 +6,6 @@
 
 @section('subcontent')
 <div class="container mt-4">
-    <h3>My Whistleblower Threads</h3>
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
