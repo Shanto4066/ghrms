@@ -319,8 +319,7 @@ class PhoneAssignController extends Controller
             //     }
             // })
             ->where(function ($query) use ($com_type, $company_id) {
-                $query->where('v.company_type', $com_type)
-                    ->where('v.company_id', $company_id);
+                $query->where('v.company_type', $com_type)->where('v.company_id', $company_id);
             })
             ->select('phone_assigns.*', 'v.company as company', 'phone_assigns.type as type')
             ->orderBy('v.department_id', 'desc')
