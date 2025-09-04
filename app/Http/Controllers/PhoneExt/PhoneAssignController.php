@@ -274,10 +274,6 @@ class PhoneAssignController extends Controller
             ->leftJoin('phone_exts as pe', 'phone_assigns.phone_exts_id', '=', 'pe.id')
             ->leftJoin('v_emp_info as v', 'phone_assigns.emp_id', '=', 'v.id')
             ->where('phone_assigns.type', $type)
-            // ->where(function ($query) use ($com_type, $company_id) {
-            //     $query->where('pe.company_type', $com_type)
-            //         ->where('pe.subscription_company', $company_id);
-            // })
             ->where(function ($query) use ($com_type, $company_id) {
                 $query->where('v.company_type', $com_type)
                     ->where('v.company_id', $company_id);
@@ -313,13 +309,18 @@ class PhoneAssignController extends Controller
         $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby', 'branch'])
             ->leftJoin('v_emp_info as v', 'phone_assigns.emp_id', '=', 'v.id')
             ->leftJoin('phone_exts as pe', 'phone_assigns.phone_exts_id', '=', 'pe.id')
-            ->where(function ($query) use ($com_type, $company_id, $type) {
-                if ($company_id) {
-                    $query->where('pe.company_type', $com_type)->where('pe.subscription_company', $company_id);
-                }
-                if ($type) {
-                    $query->where('phone_assigns.type', $type);
-                }
+            ->where('phone_assigns.type', $type)
+            // ->where(function ($query) use ($com_type, $company_id, $type) {
+            //     if ($company_id) {
+            //         $query->where('pe.company_type', $com_type)->where('pe.subscription_company', $company_id);
+            //     }
+            //     if ($type) {
+            //         $query->where('phone_assigns.type', $type);
+            //     }
+            // })
+            ->where(function ($query) use ($com_type, $company_id) {
+                $query->where('v.company_type', $com_type)
+                    ->where('v.company_id', $company_id);
             })
             ->select('phone_assigns.*', 'v.company as company', 'phone_assigns.type as type')
             ->orderBy('v.department_id', 'desc')
