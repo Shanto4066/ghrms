@@ -61,7 +61,6 @@
                 <th>Employee</th>
                 <th>Department</th>
                 <th>Number</th>
-                {{-- <th>Type</th> --}}
                 <th>Location</th>
             </tr>
         </thead>

@@ -268,17 +268,15 @@ class PhoneAssignController extends Controller
         $com_type   = $request->company_type;
         $company_id = $request->company_id;
         $type       = $request->type;
+        // dd( $type );
 
         $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby', 'branch'])
-            ->leftJoin('v_emp_info as v', 'phone_assigns.emp_id', '=', 'v.id')
             ->leftJoin('phone_exts as pe', 'phone_assigns.phone_exts_id', '=', 'pe.id')
-            ->where(function ($query) use ($com_type, $company_id, $type) {
-                if ($company_id) {
-                    $query->where('pe.company_type', $com_type)->where('pe.subscription_company', $company_id);
-                }
-                if ($type) {
-                    $query->where('phone_assigns.type', $type);
-                }
+            ->leftJoin('v_emp_info as v', 'phone_assigns.emp_id', '=', 'v.id')
+            ->where('phone_assigns.type', $type)
+            ->where(function ($query) use ($com_type, $company_id) {
+                $query->where('pe.company_type', $com_type)
+                    ->where('pe.subscription_company', $company_id);
             })
             ->select('phone_assigns.*', 'v.company as company', 'phone_assigns.type as type', 'v.company_type as company_type')
             ->orderBy('v.department_id', 'desc')
@@ -294,20 +292,18 @@ class PhoneAssignController extends Controller
         $company_id = $request->company_id;
         $type       = $request->type;
 
-        if($com_type == 'BU'){
+        if ($com_type == 'BU') {
             $com_name = DB::table('company_bu_levels as tbu')->where('tbu.id', $company_id)
-            ->select('tbu.id', 'tbu.bu_name as text', 'tbu.bu_code as cod')->first();
+                ->select('tbu.id', 'tbu.bu_name as text', 'tbu.bu_code as cod')->first();
 
+        } else if ($com_type == 'SBU') {
+            $com_name = DB::table('company_sbu_levels as tbu')->where('tbu.id', $company_id)
+                ->select('tbu.id', 'tbu.sbu_name as text', 'tbu.sbu_code as cod')->first();
 
-        }else if($com_type == 'SBU'){
-             $com_name = DB::table('company_sbu_levels as tbu')->where('tbu.id', $company_id)
-            ->select('tbu.id', 'tbu.sbu_name as text', 'tbu.sbu_code as cod')->first();
-
-
-        }else if($com_type == 'BRAND'){
+        } else if ($com_type == 'BRAND') {
             $com_name = DB::table('company_brand_levels as tbu')->where('tbu.id', $company_id)
-            ->select('tbu.id', 'tbu.brand_name as text', 'tbu.brand_code as cod')
-            ->first();
+                ->select('tbu.id', 'tbu.brand_name as text', 'tbu.brand_code as cod')
+                ->first();
         }
         // pdf report generate
         $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby', 'branch'])
@@ -327,7 +323,7 @@ class PhoneAssignController extends Controller
         // dd($data);
         $date = date('d-m-Y');
 
-        $pdf = PDF::loadView('phone_ext.pdf_report', compact('data','com_name','type','date'));
+        $pdf = PDF::loadView('phone_ext.pdf_report', compact('data', 'com_name', 'type', 'date'));
         return $pdf->download('phone-extension-report.pdf');
 
     }
