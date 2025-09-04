@@ -233,10 +233,6 @@
                             name: 'DT_RowIndex'
                         },
                         {
-                            title: 'Type',
-                            data: 'type'
-                        },
-                        {
                             title: 'Employee',
                             render: function(data, type, row) {
                                 if (row.assign_type == 1) {
