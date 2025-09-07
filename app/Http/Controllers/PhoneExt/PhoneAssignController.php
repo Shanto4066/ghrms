@@ -69,12 +69,20 @@ class PhoneAssignController extends Controller
     {
         // dd($request->all());
         if ($request->id) {
+            // dd($request->assign_type);
             $phoneAssign = PhoneAssign::find($request->id);
 
             $phoneAssign->assign_type          = $request->assign_type;
-            $phoneAssign->name                 = $request->others_name ?? '';
+
             $phoneAssign->type                 = $request->type;
-            $phoneAssign->emp_id               = $request->emp_id;
+            if($request->assign_type ==2){
+
+                $phoneAssign->emp_id               = null;
+                $phoneAssign->name                 = $request->others_name ?? '';
+            }else{
+                $phoneAssign->emp_id               = $request->emp_id;
+                $phoneAssign->name                 = null;
+            }
             $phoneAssign->phone_exts_id        = $request->number;
             $phoneAssign->assign_date          = $request->assign_date ? date('Y-m-d', strtotime($request->assign_date)) : '';
             $phoneAssign->status               = 'Assigned';
