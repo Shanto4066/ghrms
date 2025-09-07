@@ -54,7 +54,15 @@ class PhoneAssignController extends Controller
 
     public function getDate(Request $request)
     {
-        $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby', 'branch'])->get();
+        if (Auth::user()->role_id == 7 || Auth::user()->role_id == 6) {
+
+            $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby', 'branch'])
+                ->where('type', 'Mobile Number')
+                ->get();
+        } else {
+            $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby', 'branch'])->get();
+
+        }
 
         return DataTables::of($data)->addIndexColumn()->make(true);
     }
@@ -72,16 +80,16 @@ class PhoneAssignController extends Controller
             // dd($request->assign_type);
             $phoneAssign = PhoneAssign::find($request->id);
 
-            $phoneAssign->assign_type          = $request->assign_type;
+            $phoneAssign->assign_type = $request->assign_type;
 
-            $phoneAssign->type                 = $request->type;
-            if($request->assign_type ==2){
+            $phoneAssign->type = $request->type;
+            if ($request->assign_type == 2) {
 
-                $phoneAssign->emp_id               = null;
-                $phoneAssign->name                 = $request->others_name ?? '';
-            }else{
-                $phoneAssign->emp_id               = $request->emp_id;
-                $phoneAssign->name                 = null;
+                $phoneAssign->emp_id = null;
+                $phoneAssign->name   = $request->others_name ?? '';
+            } else {
+                $phoneAssign->emp_id = $request->emp_id;
+                $phoneAssign->name   = null;
             }
             $phoneAssign->phone_exts_id        = $request->number;
             $phoneAssign->assign_date          = $request->assign_date ? date('Y-m-d', strtotime($request->assign_date)) : '';
@@ -318,14 +326,14 @@ class PhoneAssignController extends Controller
             ->leftJoin('v_emp_info as v', 'phone_assigns.emp_id', '=', 'v.id')
             ->leftJoin('phone_exts as pe', 'phone_assigns.phone_exts_id', '=', 'pe.id')
             ->where('phone_assigns.type', $type)
-            // ->where(function ($query) use ($com_type, $company_id, $type) {
-            //     if ($company_id) {
-            //         $query->where('pe.company_type', $com_type)->where('pe.subscription_company', $company_id);
-            //     }
-            //     if ($type) {
-            //         $query->where('phone_assigns.type', $type);
-            //     }
-            // })
+        // ->where(function ($query) use ($com_type, $company_id, $type) {
+        //     if ($company_id) {
+        //         $query->where('pe.company_type', $com_type)->where('pe.subscription_company', $company_id);
+        //     }
+        //     if ($type) {
+        //         $query->where('phone_assigns.type', $type);
+        //     }
+        // })
             ->where(function ($query) use ($com_type, $company_id) {
                 $query->where('v.company_type', $com_type)->where('v.company_id', $company_id);
             })
