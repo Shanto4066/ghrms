@@ -73,10 +73,15 @@
                                                 <select class="form-control form-control-sm select2" name="type"
                                                     form="myform" id="type">
                                                     <option value="" selected>Select One</option>
+                                                    @if (Auth::user()->role_id == 7 || Auth::user()->role_id == 6)
+                                                        <option value="Mobile Number">Mobile Number</option>
+                                                    @else
+
                                                     <option value="Landline Phone Number">Landline Phone Number</option>
                                                     <option value="Mobile Number">Mobile Number</option>
                                                     <option value="IP Telephone Number">IP Phone Number</option>
                                                     <option value="Extension Number"> Extension Number</option>
+                                                    @endif
                                                 </select>
                                                 <label for="type">Type</label>
                                             </div>

@@ -39,8 +39,15 @@ class PhoneExtController extends Controller
      */
     public function getDate(Request $request)
     {
-        $data = PhoneExt::with(['createdBy', 'bu', 'sbu', 'bo', 'al_bu', 'al_sbu', 'al_bo', 'branch'])->get();
-        // dd($data);
+        if (Auth::user()->role_id == 7 || Auth::user()->role_id == 6) {
+            # code...
+            $data = PhoneExt::with(['createdBy', 'bu', 'sbu', 'bo', 'al_bu', 'al_sbu', 'al_bo', 'branch'])
+                ->where('type', 'Mobile Number')
+            ->get();
+        }else{
+            $data = PhoneExt::with(['createdBy', 'bu', 'sbu', 'bo', 'al_bu', 'al_sbu', 'al_bo', 'branch'])->get();
+        }
+
         return DataTables::of($data)->addIndexColumn()->make(true);
     }
 
