@@ -748,14 +748,14 @@
             var checkmark = msg.seen_status ?
                 '<span class="messenger-checkmark"><i class="fa-solid fa-check-double text-success" style="font-size:11px;"></i></span>' :
                 '';
-            var optimisticAttr = msg.optimistic ? ' data-optimistic="1"' : '';
+            var optimisticAttr = msg.optimistic ? ' data-optimistic="1" data-optimistic-message="' + msg.message + '"' : '';
             var attachmentHtml = '';
             if (msg.attachment_path && msg.attachment_path !== 'temp-attachment') {
                 var fileName = msg.attachment_path.split('/').pop();
                 attachmentHtml =
                     `<div style='margin-top:4px;'><a href='/whistleblower/download-attachment/${msg.id}' target='_blank' style='color:#2563eb;text-decoration:underline;'><i class='fa fa-paperclip'></i> ${fileName}</a></div>`;
             }
-            return `<div class="messenger-message-row ${rowClass}" data-message-id="${msg.id}"${optimisticAttr}>
+            return `<div class="messenger-message-row ${rowClass}" data-message-id="${msg.id}" data-message-order="${msg.message_order}"${optimisticAttr}>
                     <div class="messenger-avatar">${avatar}</div>
                     <div><div class="messenger-message-bubble">
                         <div class="messenger-message-text">${msg.message.replace(/\n/g, '<br>')}</div>
@@ -784,26 +784,130 @@
                 window.Echo.channel(channelName)
                     .listen('NewWhistleblowerMessage', (e) => {
                         console.log('Echo message received:', e); // Debug log
-                        // Remove optimistic message if present
-                        $("#messengerChatMessages .messenger-message-row[data-optimistic='1']").each(
-                            function() {
-                                var $row = $(this);
-                                var text = $row.find('.messenger-message-text').text().trim();
-                                var hasAttachment = $row.find('.fa-paperclip').length > 0;
-                                var echoHasAttachment = e.attachment_path && e.attachment_path !== 'temp-attachment';
 
-                                // Match by message text and attachment status
-                                if (text === e.message && hasAttachment === echoHasAttachment) {
-                                    $row.remove();
+                        // Check if this message is from the current user
+                        var isRecipient = {{ $isRecipient ? 'true' : 'false' }};
+                        var isTokenAccess = {{ isset($prefillToken) ? 'true' : 'false' }};
+                        var isSender = isTokenAccess;
+
+                        // Determine if this message is from the current user based on message_order
+                        var isMessageFromCurrentUser = false;
+
+                        // If message_order is undefined, we need to determine ownership differently
+                        if (e.message_order === undefined || e.message_order === null) {
+                            // Fallback: Try to match with optimistic messages to determine if this is from current user
+                            var hasMatchingOptimistic = false;
+                            $("#messengerChatMessages .messenger-message-row[data-optimistic='1']").each(function() {
+                                var $row = $(this);
+                                var optimisticMessage = $row.data('optimistic-message');
+                                var text = $row.find('.messenger-message-text').text().trim();
+
+                                if (text === e.message || optimisticMessage === e.message) {
+                                    hasMatchingOptimistic = true;
+                                    return false; // Break out of loop
                                 }
                             });
-                        // Only append if not already present
-                        if ($(`#messengerChatMessages .messenger-message-row[data-message-id='${e.id}']`)
-                            .length === 0) {
-                            // Calculate message order based on existing messages
-                            var existingMessages = $('#messengerChatMessages .messenger-message-row');
-                            var messageOrder = existingMessages.length;
 
+                            isMessageFromCurrentUser = hasMatchingOptimistic;
+                            console.log('message_order is undefined, using optimistic message matching:', isMessageFromCurrentUser);
+                        } else {
+                            if (isRecipient) {
+                                // For recipient: odd message orders are from recipient (current user)
+                                isMessageFromCurrentUser = (e.message_order % 2 === 1);
+                            } else {
+                                // For sender: even message orders are from sender (current user)
+                                isMessageFromCurrentUser = (e.message_order % 2 === 0);
+                            }
+                        }
+
+                        console.log('isSender:', isSender, 'e.message_order:', e.message_order, 'isMessageFromCurrentUser:', isMessageFromCurrentUser);
+
+                        // If this is a message from the current user, try to replace optimistic message
+                        if (isMessageFromCurrentUser) {
+                            console.log('Message from current user, looking for optimistic message to replace');
+                            var optimisticReplaced = false;
+
+                            $("#messengerChatMessages .messenger-message-row[data-optimistic='1']").each(
+                                function() {
+                                    var $row = $(this);
+                                    var optimisticMessage = $row.data('optimistic-message');
+                                    var text = $row.find('.messenger-message-text').text().trim();
+                                    var hasAttachment = $row.find('.fa-paperclip').length > 0;
+                                    var echoHasAttachment = e.attachment_path && e.attachment_path !== 'temp-attachment';
+
+                                    console.log('Checking optimistic message:', optimisticMessage, 'vs echo message:', e.message);
+                                    console.log('Attachment check:', {
+                                        hasAttachment: hasAttachment,
+                                        echoHasAttachment: echoHasAttachment,
+                                        attachmentMatch: hasAttachment === echoHasAttachment
+                                    });
+
+                                    // Match by message text and attachment status
+                                    // For now, let's focus on text matching and ignore attachment matching to fix the core issue
+                                    if (text === e.message || optimisticMessage === e.message) {
+                                        console.log('Found matching optimistic message, replacing with real message');
+
+                                        // Create the real message with proper data
+                                        // Use the same message order as the optimistic message to maintain ownership
+                                        var optimisticMessageOrder = $row.data('message-order');
+                                        var messageOrder = e.message_order !== undefined ? e.message_order : optimisticMessageOrder;
+
+                                        var msg = {
+                                            id: e.id,
+                                            message: e.message,
+                                            sent_at: e.sent_at,
+                                            seen_status: e.seen_status,
+                                            message_order: messageOrder,
+                                            attachment_path: e.attachment_path
+                                        };
+
+                                        console.log('Replacing optimistic message with order:', messageOrder, 'optimistic order:', optimisticMessageOrder);
+
+                                        // Replace the optimistic message with the real one
+                                        $row.replaceWith(renderMessage(msg));
+                                        optimisticReplaced = true;
+                                        return false; // Break out of the loop
+                                    } else {
+                                        console.log('Optimistic message does not match:', {
+                                            text: text,
+                                            optimisticMessage: optimisticMessage,
+                                            echoMessage: e.message,
+                                            textMatch: text === e.message,
+                                            optimisticMatch: optimisticMessage === e.message,
+                                            hasAttachment: hasAttachment,
+                                            echoHasAttachment: echoHasAttachment
+                                        });
+                                    }
+                                });
+
+                            // If we replaced an optimistic message, don't add another one
+                            if (optimisticReplaced) {
+                                console.log('Optimistic message replaced, skipping duplicate addition');
+                                return; // Exit early to prevent adding duplicate
+                            }
+                        }
+
+                        // Only append if not already present and not from current user
+                        if ($(`#messengerChatMessages .messenger-message-row[data-message-id='${e.id}']`)
+                            .length === 0 && !isMessageFromCurrentUser) {
+                            console.log('Appending message from other user:', e.message);
+                            // Use the actual message_order from the server response, with fallback
+                            var messageOrder = e.message_order !== undefined ? e.message_order : $('#messengerChatMessages .messenger-message-row').length;
+                            var msg = {
+                                id: e.id,
+                                message: e.message,
+                                sent_at: e.sent_at,
+                                seen_status: e.seen_status,
+                                message_order: messageOrder,
+                                attachment_path: e.attachment_path
+                            };
+                            $('#messengerChatMessages').append(renderMessage(msg));
+                            var chatMessages = $('#messengerChatMessages');
+                            chatMessages.scrollTop(chatMessages[0].scrollHeight);
+                        } else if (isMessageFromCurrentUser) {
+                            console.log('Message from current user but no optimistic message found to replace, adding as new message');
+                            // If we couldn't find an optimistic message to replace, add the real message
+                            var messageOrder = e.message_order !== undefined ? e.message_order : $('#messengerChatMessages .messenger-message-row').length;
                             var msg = {
                                 id: e.id,
                                 message: e.message,
@@ -816,6 +920,7 @@
                             var chatMessages = $('#messengerChatMessages');
                             chatMessages.scrollTop(chatMessages[0].scrollHeight);
                         }
+
                         // Mark as seen immediately if recipient is viewing and update badge
                         markAsSeenAndReload(threadId);
                         updateUnreadBadge(threadId, 0);
@@ -926,11 +1031,11 @@
             // Send message (optimistic UI)
             $('#messengerSendMessageForm').on('submit', function(e) {
                 e.preventDefault();
-                var $form = $(this);
-                var message = $('#messengerMessageInput').val().trim();
-                var threadId = $form.data('thread-id');
+                var $form     = $(this);
+                var message   = $('#messengerMessageInput').val().trim();
+                var threadId  = $form.data('thread-id');
                 var fileInput = $('#messengerAttachmentInput')[0];
-                var file = fileInput.files[0];
+                var file      = fileInput.files[0];
                 if (!message && !file) return;
                 if (file && file.size > 10 * 1024 * 1024) {
                     alert('Attachment must be less than 10MB.');
@@ -951,6 +1056,7 @@
                     message_order: messageOrder,
                     attachment_path: file ? 'temp-attachment' : null
                 };
+                console.log('Creating optimistic message:', optimisticMsg);
                 $('#messengerChatMessages').append(renderMessage(optimisticMsg));
                 $('#messengerMessageInput').val('');
                 $('#messengerAttachmentInput').val('');
@@ -958,13 +1064,13 @@
                 chatMessages.scrollTop(chatMessages[0].scrollHeight);
                 // Send to server
                 $.ajax({
-                    url: '/whistleblower/send-message/' + threadId,
-                    type: 'POST',
-                    data: formData,
+                    url        : '/whistleblower/send-message/' + threadId,
+                    type       : 'POST',
+                    data       : formData,
                     processData: false,
                     contentType: false,
-                    success: function(response) {
-                        // Message will appear via Echo
+                    success    : function(response) {
+                          // Message will appear via Echo
                     },
                     error: function(xhr) {
                         // Remove optimistic message on error
