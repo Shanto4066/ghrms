@@ -622,6 +622,8 @@
         function loadThreadsAndMessages(activeThreadId, overrideThreads) {
             $('#messengerLoader').removeClass('d-none');
             function renderAndBind(threads) {
+                console.log(threads);
+
                 var threadListHtml = '';
                 var sl             = 0;
                 threads.forEach(function(thread, index) {
