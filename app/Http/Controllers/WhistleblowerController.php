@@ -255,8 +255,8 @@ class WhistleblowerController extends Controller
             abort(404);
         }
         $fullPath = public_path('resources/' . $path);
-        // dd($fullPath);
-        // return response()->download($fullPath);
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    // dd($fullPath);
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    // return response()->download($fullPath);
         return response()->file($fullPath);
     }
 
