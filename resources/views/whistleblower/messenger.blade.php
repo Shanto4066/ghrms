@@ -427,8 +427,6 @@
 
             <div class="d-flex justify-content-between border-bottom p-2">
                 <div class="messenger-sidebar-header">Chat</div>
-                <button class="btn btn-sm btn-outline-primary mt-4" style="height: 25px;" type="button"
-                    onclick="openModal()">New</button>
             </div>
             <div class="messenger-thread-list" id="messengerThreadList">
                 <!-- Threads will be loaded here by JS -->
