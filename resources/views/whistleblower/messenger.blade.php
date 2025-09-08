@@ -623,7 +623,7 @@
             $('#messengerLoader').removeClass('d-none');
             function renderAndBind(threads) {
                 var threadListHtml = '';
-                var sl             = 1;
+                var sl             = 0;
                 threads.forEach(function(thread, index) {
                     sl++;
                     threadListHtml += renderThread(sl, thread, activeThreadId);
