@@ -133,7 +133,7 @@ class EmpAppraisalReportController extends Controller
             'E3' => 'LM Recommendation',
             'F3' => 'HOBU Recommendation',
             'G3' => 'HR Recommendation',
-            'H3' => 'HR Percent',
+            'H3' => 'HR Recommendation Percent',
             'I3' => 'Promotions',
             'J3' => 'LM Remarks',
             'K3' => 'HoBu Remarks',
