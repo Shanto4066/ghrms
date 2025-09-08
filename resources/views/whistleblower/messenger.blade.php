@@ -622,7 +622,7 @@
         function loadThreadsAndMessages(activeThreadId, overrideThreads) {
             $('#messengerLoader').removeClass('d-none');
             function renderAndBind(threads) {
-                console.log(threads);
+                console.log('threads', threads);
 
                 var threadListHtml = '';
                 var sl             = 0;
@@ -650,6 +650,7 @@
                 renderAndBind(overrideThreads);
             } else {
                 $.getJSON('/whistleblower/threads/json', function(threads) {
+                    console.log('threadsbellow', threads);
                     renderAndBind(threads);
                 });
             }
