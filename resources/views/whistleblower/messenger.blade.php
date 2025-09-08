@@ -623,8 +623,10 @@
             $('#messengerLoader').removeClass('d-none');
             function renderAndBind(threads) {
                 var threadListHtml = '';
-                threads.forEach(function(thread) {
-                    threadListHtml += renderThread(thread, activeThreadId);
+                var sl             = 1;
+                threads.forEach(function(thread, index) {
+                    sl++;
+                    threadListHtml += renderThread(sl, thread, activeThreadId);
                 });
                 $('#messengerThreadList').html(threadListHtml);
                 // Attach click handler
@@ -661,7 +663,7 @@
             });
         }
         // Helper: Render a thread item
-        function renderThread(thread, activeThreadId) {
+        function renderThread(sl, thread, activeThreadId) {
             // Determine if current user is sender (token-based) or recipient (authenticated)
             var isRecipient = {{ $isRecipient ? 'true' : 'false' }};
             var isTokenAccess = {{ isset($prefillToken) ? 'true' : 'false' }};
@@ -669,7 +671,7 @@
             // If token access, user is sender. If authenticated recipient, user is recipient
             var isSender = isTokenAccess;
             // FIXED: Recipient should see 'Anonymous', Sender should see recipient name
-            var displayName = isRecipient ? 'Anonymous' : (thread.recipient ? thread.recipient.name : 'Recipient');
+            var displayName = isRecipient ? 'Anonymous-' + sl : (thread.recipient ? thread.recipient.name : 'Recipient');
             var lastMsg = thread.messages && thread.messages.length > 0 ? thread.messages[0] : null;
 
             var activeClass = thread.id == activeThreadId ? 'active' : '';
