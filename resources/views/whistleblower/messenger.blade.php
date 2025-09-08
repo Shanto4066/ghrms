@@ -650,7 +650,7 @@
                 renderAndBind(overrideThreads);
             } else {
                 $.getJSON('/whistleblower/threads/json', function(threads) {
-                    console.log('threadsbellow', threads.messages.thread_id);
+                    console.log('threadsbellow', threads.id);
                     renderAndBind(threads);
                 });
             }
