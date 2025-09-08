@@ -236,7 +236,7 @@ class SideMenu
                 'title'      => 'PIM',
             ],
             'whistleblower' => [
-                'icon'     => 'clock',
+                'icon'     => 'volume-2',
                 'title'    => 'Whistleblower',
                 'sub_menu' => [
                     'Dashboard' => [

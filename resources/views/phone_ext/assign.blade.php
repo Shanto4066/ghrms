@@ -126,10 +126,15 @@
                                                 <select class="form-control form-control-sm select2" name="type"
                                                     form="myform" id="type">
                                                     <option value="" selected>Select One</option>
-                                                    <option value="Landline Phone Number">Landline Phone Number</option>
-                                                    <option value="Mobile Number">Mobile Number</option>
-                                                    <option value="IP Telephone Number">IP Phone Number</option>
-                                                    <option value="Extension Number"> Extension Number</option>
+                                                    @if (Auth::user()->role_id == 7 || Auth::user()->role_id == 6)
+                                                        <option value="Mobile Number">Mobile Number</option>
+                                                    @else
+                                                        <option value="Landline Phone Number">Landline Phone Number</option>
+                                                        <option value="Mobile Number">Mobile Number</option>
+                                                        <option value="IP Telephone Number">IP Phone Number</option>
+                                                        <option value="Extension Number"> Extension Number</option>
+                                                    @endif
+
                                                 </select>
                                                 <label for="type">Type</label>
                                             </div>
@@ -365,7 +370,8 @@
                         render: function(data, type, row) {
                             var assign_date = moment(row.assign_date).format('DD-MMM-YYYY');
                             var html = '';
-                            html += '<span class="text-capitalize">' + row.assignby.f_name + '</span>';
+                            html += '<span class="text-capitalize">' + row.assignby.f_name +
+                                '</span>';
                             html += '<br>';
                             html += '<span class="w3-text-blue">' + assign_date + '</span>';
                             return html;
@@ -526,17 +532,17 @@
 
             $('#newPhoneExtModal').modal('show');
 
-            if(data.assign_type == 1){
+            if (data.assign_type == 1) {
                 $('input[type=radio][name=assign_type][value=1]').prop('checked', true);
                 $('.employee_list').show();
                 $('.others').hide();
-                if(data.use_as_office_number == 1){
+                if (data.use_as_office_number == 1) {
                     $('#use_as_office_number').prop('checked', true);
 
-                }else{
+                } else {
                     $('#use_as_office_number').prop('checked', false);
                 }
-            }else{
+            } else {
                 $('input[type=radio][name=assign_type][value=2]').prop('checked', true);
                 $('.employee_list').hide();
                 $('.others').show();
