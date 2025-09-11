@@ -52,7 +52,7 @@
                     <tr class="intro-y">
                         <th>Employee Details</th>
                         <th>ID & Job Age</th>
-                        <th>Own Percent</th>
+                        <th>Own</th>
                         <th>Score</th>
                         <th>Gross Salary</th>
                         <th>LM Recommendation</th>
@@ -80,7 +80,9 @@
                                 <br>
                                 <small class="w3-text-black">{{ $eas->doj }} | {{ $eas->job_age }}</small>
                             </td>
-                            <td>{{ round(($eas->avg_own_percent/100)*60,2) }}% <br>{{ round(($eas->avg_lm_percent/100)*60,2) }}%</td>
+                            <td>
+                                Own KPI: {{ number_format($eas->avg_own_percent*60 /100,2) }}
+                            </td>
                             <td>KPI: <b>{{ $eas->kpi_score }}</b>
                                 <br>
                                 Core: <b>{{ $eas->core_score }}</b>
