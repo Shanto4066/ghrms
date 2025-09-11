@@ -52,7 +52,7 @@
                     <tr class="intro-y">
                         <th>Employee Details</th>
                         <th>ID & Job Age</th>
-                        <th>Own</th>
+                        <th>Self </th>
                         <th>Score</th>
                         <th>Gross Salary</th>
                         <th>LM Recommendation</th>
