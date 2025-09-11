@@ -89,7 +89,7 @@
                                         $retVal = $retVal;
                                     }
                                 @endphp
-                                Own KPI: {{ $retVal }}
+                                Own KPI: <b>{{ $retVal }}</b>
                             </td>
                             <td>KPI: <b>{{ $eas->kpi_score }}</b>
                                 <br>
