@@ -133,11 +133,12 @@ class EmpAppraisalReportController extends Controller
             'E3' => 'LM Recommendation',
             'F3' => 'HOBU Recommendation',
             'G3' => 'HR Recommendation',
-            'H3' => 'Promotions',
-            'I3' => 'LM Remarks',
-            'J3' => 'HoBu Remarks',
-            'K3' => 'HR Remarks',
-            'L3' => "MD's Approval",
+            'H3' => 'HR Recommendation Percent',
+            'I3' => 'Promotions',
+            'J3' => 'LM Remarks',
+            'K3' => 'HoBu Remarks',
+            'L3' => 'HR Remarks',
+            'M3' => "MD's Approval",
         ];
         foreach ($headers as $cell => $value) {
             $sheet->setCellValue($cell, $value);
@@ -168,7 +169,8 @@ class EmpAppraisalReportController extends Controller
             $hobuRec = 'BDT ' . number_format($score->hobu_salary_increment, 0) . ' (' . number_format($hobuPercent, 2) . '%)';
             // HR Recommendation
             $hrPercent = ($score->gross_salary + $score->hr_salary_increment) > 0 ? ($score->hr_salary_increment * 100) / ($score->gross_salary + $score->hr_salary_increment) : 0;
-            $hrRec = 'BDT ' . number_format($score->hr_salary_increment, 0) . ' (' . number_format($hrPercent, 2) . '%)';
+            $hrRec = 'BDT ' . number_format($score->hr_salary_increment, 0);
+            $hrPer = number_format($hrPercent, 2) . '%';
             // Promotions
             $promos = '';
             $promos .= 'LM: ' . ($score->promotionCheckbox == 1 ? 'Yes (' . $score->lm_recomended_designation . ')' : 'No');
@@ -182,13 +184,14 @@ class EmpAppraisalReportController extends Controller
             $sheet->setCellValue('E' . $row, $lmRec);
             $sheet->setCellValue('F' . $row, $hobuRec);
             $sheet->setCellValue('G' . $row, $hrRec);
-            $sheet->setCellValue('H' . $row, $promos);
-            $sheet->setCellValue('I' . $row, $score->remarks);
-            $sheet->setCellValue('J' . $row, $score->hobu_recommendation);
-            $sheet->setCellValue('K' . $row, $score->hr_recommendation);
-            $sheet->setCellValue('L' . $row, ''); // Blank for MD's Approval
+            $sheet->setCellValue('H' . $row, $hrPer);
+            $sheet->setCellValue('I' . $row, $promos);
+            $sheet->setCellValue('J' . $row, $score->remarks);
+            $sheet->setCellValue('K' . $row, $score->hobu_recommendation);
+            $sheet->setCellValue('L' . $row, $score->hr_recommendation);
+            $sheet->setCellValue('M' . $row, ''); // Blank for MD's Approval
 
-            foreach (range('A', 'L') as $col) {
+            foreach (range('A', 'M') as $col) {
                 $sheet->getStyle($col . $row)->getAlignment()->setWrapText(true);
                 $sheet->getStyle($col . $row)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
                 $sheet->getStyle($col . $row)->getAlignment()->setVertical(Alignment::VERTICAL_CENTER);
