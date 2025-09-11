@@ -81,7 +81,15 @@
                                 <small class="w3-text-black">{{ $eas->doj }} | {{ $eas->job_age }}</small>
                             </td>
                             <td>
-                                Own KPI: {{ number_format($eas->avg_own_percent*60 /100,2) }}
+                                @php
+                                    $retVal =number_format($eas->avg_own_percent*60 /100,2);
+                                    if($retVal > 60){
+                                        $retVal = 60;
+                                    }else{
+                                        $retVal = $retVal;
+                                    }
+                                @endphp
+                                Own KPI: {{ $retVal }}
                             </td>
                             <td>KPI: <b>{{ $eas->kpi_score }}</b>
                                 <br>
