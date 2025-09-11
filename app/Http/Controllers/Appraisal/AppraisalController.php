@@ -182,10 +182,10 @@ class AppraisalController extends Controller
     {
         $kpi_assign = KpiAssign::where('emp_id', $id)
             ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
-            ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
+            ->leftjoin('kpi_performances', 'kpi_assigns.id', '=', 'kpi_performances.kpi_assign_id')
             ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->get();
-
+        // dd($kpi_assign);
         return view('appraisal.appraisalMarkingHobu', compact('kpi_assign'));
     }
 

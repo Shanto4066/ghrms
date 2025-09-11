@@ -63,6 +63,7 @@
                                         <th>KRA</th>
                                         <th>KPIs</th>
                                         <th>Weight</th>
+                                        <th>Own Assessment</th>
                                         <th>Weighted Achivement</th>
                                         <th>Target</th>
                                         <th>Achivement</th>
@@ -75,6 +76,7 @@
                                             <td class="text-center">{{ $kpi_a->kpi->kra->kra_name ?? '' }}</td>
                                             <td class="text-center">{{ $kpi_a->kpi->name ?? '' }}</td>
                                             <td class="text-center">{{ $kpi_a->weight }}</td>
+                                            <td class="text-center">{{ $kpi_a->own_assessment??0 }}</td>
                                             <td class="text-center">{{ $kpi_a->achive_weight }}</td>
                                             <td class="text-center">{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
                                                     {{ $kpi_a->measure_by }}) </small>
@@ -122,6 +124,7 @@
                                         <td class="text-center">
                                             <b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b>
                                         </td>
+                                        <td></td>
                                         <td class="text-center"><b><span
                                                     class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
                                         </td>

@@ -61,8 +61,13 @@ class KpiAssign extends Model
     {
         // dd($this);
         $data = KpiPerformance::where('kpi_assign_id', $this->id)->get()->count();
+
         return $data;
         // return $this->hasMany(KpiPerformance::class, 'kpi_assign_id', 'id');
+    }
+    public function performancesall()
+    {
+        return $this->hasMany(KpiPerformance::class, 'kpi_assign_id', 'id');
     }
 
 }
