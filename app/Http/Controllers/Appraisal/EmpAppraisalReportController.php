@@ -160,15 +160,18 @@ class EmpAppraisalReportController extends Controller
             $grossSalary = 'BDT ' . number_format($score->gross_salary, 0);
             // LM Recommendation
             $lmAmount = $score->incremented_amount + $score->lm_salary_increment;
-            $lmPercent = ($score->gross_salary + $lmAmount) > 0 ? ($lmAmount * 100) / ($score->gross_salary + $lmAmount) : 0;
+
+            $lmPercent = (($score->incremented_amount + $score->lm_salary_increment) / $score->gross_salary) * 100;
             $lmRec = 'BDT ' . number_format($lmAmount, 0) . ' (' . number_format($lmPercent, 2) . '%)';
             $lmRec .= "\nMarket adj.: " . number_format($score->lm_salary_increment, 0);
             $lmRec .= "\nAuto Inc.: " . number_format($score->incremented_amount, 0);
             // HOBU Recommendation
-            $hobuPercent = ($score->gross_salary + $score->hobu_salary_increment) > 0 ? ($score->hobu_salary_increment * 100) / ($score->gross_salary + $score->hobu_salary_increment) : 0;
+            $hobuPercent = $score->hobu_salary_increment ? ($score->hobu_salary_increment / $score->gross_salary) * 100 : 0;
             $hobuRec = 'BDT ' . number_format($score->hobu_salary_increment, 0) . ' (' . number_format($hobuPercent, 2) . '%)';
+
             // HR Recommendation
-            $hrPercent = ($score->gross_salary + $score->hr_salary_increment) > 0 ? ($score->hr_salary_increment * 100) / ($score->gross_salary + $score->hr_salary_increment) : 0;
+
+            $hrPercent = $score->hr_salary_increment > 0 ? ($score->hr_salary_increment / $score->gross_salary) * 100 : 0;
             $hrRec = 'BDT ' . number_format($score->hr_salary_increment, 0);
             $hrPer = number_format($hrPercent, 2) . '%';
             // Promotions

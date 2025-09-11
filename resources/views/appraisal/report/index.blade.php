@@ -86,7 +86,8 @@
                             <td><b>BDT {{ number_format($eas->gross_salary, 0) }}</b></td>
 
                             <td><b>BDT {{ number_format($eas->incremented_amount + $eas->lm_salary_increment, 0) }}</b>
-                                <b>({{ number_format((($eas->incremented_amount + $eas->lm_salary_increment) * 100) / ($eas->gross_salary + $eas->incremented_amount + $eas->lm_salary_increment), 2) }}%)</b>
+
+                                <b>({{ number_format(((($eas->incremented_amount + $eas->lm_salary_increment)/$eas->gross_salary) *100),2) }}%)</b>
                                 <br>
                                 <small>Market adj.: {{ number_format($eas->lm_salary_increment, 0) }}</small>
                                 <br>
@@ -94,14 +95,16 @@
                             </td>
                             <td>
                                 <b>BDT {{ number_format($eas->hobu_salary_increment, 0) }}</b>
-                                <b>({{ number_format(($eas->hobu_salary_increment * 100) / ($eas->gross_salary + $eas->hobu_salary_increment), 2) }}%)</b>
+                                <b>({{ number_format((($eas->hobu_salary_increment / $eas->gross_salary) * 100),2) }}%)</b>
                             </td>
 
 
                             <td>
                                 <b>BDT {{ number_format($eas->hr_salary_increment, 0) }}</b>
                                 <b>
-                                    ({{ number_format(($eas->hr_salary_increment * 100) / ($eas->gross_salary + $eas->hr_salary_increment), 2) }}%)</b>
+                                    ({{ number_format((($eas->hr_salary_increment / $eas->gross_salary) * 100),2) }}%)
+                                </b>
+
                             </td>
 
                             <td>
