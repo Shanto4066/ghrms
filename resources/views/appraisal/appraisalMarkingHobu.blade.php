@@ -101,10 +101,10 @@
                                                         if ($total > $kpi_a->weight) {
                                                             $total = $kpi_a->weight;
                                                         } else {
-                                                            $total = $total;
+                                                            $total = number_format($total, 2);
 
                                                         }
-                                                        $value += $total;
+                                                        $value += number_format($total, 2);
                                                     @endphp
                                                     {{  $total }}
                                                 @else
@@ -119,9 +119,9 @@
                                                         if ($total > $kpi_a->weight) {
                                                             $total = $kpi_a->weight;
                                                         } else {
-                                                            $total = $total;
+                                                            $total = number_format($total, 2);
                                                         }
-                                                        $value += $total;
+                                                        $value += number_format($total, 2);
                                                     @endphp
                                                     {{  $total }}
                                                 @endif
@@ -175,7 +175,7 @@
                                             <b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b>
                                         </td>
                                         <td></td>
-                                        <td class="text-center"><b>{{ $value }} ({{ number_format($value*60/100,2) }} out of 60)</b></td>
+                                        <td class="text-center"><b>{{ number_format($value,2) }} ({{ number_format($value*60/100,2) }} out of 60)</b></td>
                                         <td class="text-center"></td>
                                         <td class="text-center"><b><span
                                                     class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
