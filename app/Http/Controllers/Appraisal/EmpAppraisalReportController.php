@@ -136,18 +136,19 @@ class EmpAppraisalReportController extends Controller
         $headers = [
             'A3' => 'Employee Details',
             'B3' => 'ID & Job Age',
-            'C3' => 'Self Score',
-            'D3' => 'Score',
-            'E3' => 'Gross Salary',
-            'F3' => 'LM Recommendation',
-            'G3' => 'HOBU Recommendation',
-            'H3' => 'HR Recommendation',
-            'I3' => 'HR Recommendation Percent',
-            'J3' => 'Promotions',
-            'K3' => 'LM Remarks',
-            'L3' => 'HoBu Remarks',
-            'M3' => 'HR Remarks',
-            'N3' => "MD's Approval",
+            'C3' => 'Company',
+            'D3' => 'Self Score',
+            'E3' => 'Score',
+            'F3' => 'Gross Salary',
+            'G3' => 'LM Recommendation',
+            'H3' => 'HOBU Recommendation',
+            'I3' => 'HR Recommendation',
+            'J3' => 'HR Recommendation Percent',
+            'K3' => 'Promotions',
+            'L3' => 'LM Remarks',
+            'M3' => 'HoBu Remarks',
+            'N3' => 'HR Remarks',
+            'O3' => "MD's Approval",
         ];
         foreach ($headers as $cell => $value) {
             $sheet->setCellValue($cell, $value);
@@ -160,7 +161,8 @@ class EmpAppraisalReportController extends Controller
         $row = 4;
         foreach ($EmpAppraisalScores as $score) {
             // Employee Details
-            $empDetails = $score->full_name . "\n" . $score->desig_name . "\n" . $score->company;
+            $empDetails = $score->full_name . "\n" . $score->desig_name ;
+            $company = $score->company;
             // ID & Job Age
             $idJobAge = $score->emp_code . ' | ' . $score->machine_id . "\n" . $score->doj . ' | ' . $score->job_age;
             $retVal =number_format($score->avg_own_percent*60 /100,2);
@@ -199,20 +201,21 @@ class EmpAppraisalReportController extends Controller
 
             $sheet->setCellValue('A' . $row, $empDetails);
             $sheet->setCellValue('B' . $row, $idJobAge);
-            $sheet->setCellValue('C' . $row, $self);
-            $sheet->setCellValue('D' . $row, $scoreText);
-            $sheet->setCellValue('E' . $row, $grossSalary);
-            $sheet->setCellValue('F' . $row, $lmRec);
-            $sheet->setCellValue('G' . $row, $hobuRec);
-            $sheet->setCellValue('H' . $row, $hrRec);
-            $sheet->setCellValue('I' . $row, $hrPer);
-            $sheet->setCellValue('J' . $row, $promos);
-            $sheet->setCellValue('K' . $row, $score->remarks);
-            $sheet->setCellValue('L' . $row, $score->hobu_recommendation);
-            $sheet->setCellValue('M' . $row, $score->hr_recommendation);
-            $sheet->setCellValue('N' . $row, ''); // Blank for MD's Approval
+            $sheet->setCellValue('C' . $row, $company);
+            $sheet->setCellValue('D' . $row, $self);
+            $sheet->setCellValue('E' . $row, $scoreText);
+            $sheet->setCellValue('F' . $row, $grossSalary);
+            $sheet->setCellValue('G' . $row, $lmRec);
+            $sheet->setCellValue('H' . $row, $hobuRec);
+            $sheet->setCellValue('I' . $row, $hrRec);
+            $sheet->setCellValue('J' . $row, $hrPer);
+            $sheet->setCellValue('K' . $row, $promos);
+            $sheet->setCellValue('L' . $row, $score->remarks);
+            $sheet->setCellValue('M' . $row, $score->hobu_recommendation);
+            $sheet->setCellValue('N' . $row, $score->hr_recommendation);
+            $sheet->setCellValue('O' . $row, ''); // Blank for MD's Approval
 
-            foreach (range('A', 'N') as $col) {
+            foreach (range('A', 'O') as $col) {
                 $sheet->getStyle($col . $row)->getAlignment()->setWrapText(true);
                 $sheet->getStyle($col . $row)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
                 $sheet->getStyle($col . $row)->getAlignment()->setVertical(Alignment::VERTICAL_CENTER);
@@ -220,7 +223,7 @@ class EmpAppraisalReportController extends Controller
             }
             $row++;
         }
-        foreach (range('A', 'L') as $col) {
+        foreach (range('A', 'O') as $col) {
             $sheet->getColumnDimension($col)->setAutoSize(true);
         }
         $writer   = new Xlsx($spreadsheet);
