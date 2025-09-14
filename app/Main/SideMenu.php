@@ -23,6 +23,37 @@ class SideMenu
                 'title'      => 'Home',
             ],
 
+            'whistleblower' => [
+                'icon'     => 'volume-2',
+                'title'    => 'Whistleblower',
+                'sub_menu' => [
+                    'Dashboard' => [
+                        'icon'       => 'clock',
+                        'route_name' => 'whistleblower.threads',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Dashboard',
+                    ],
+                    'Create'    => [
+                        'icon'       => 'clock',
+                        'route_name' => 'whistleblower.create',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Create',
+                    ],
+                    'Messenger' => [
+                        'icon'       => 'clock',
+                        'route_name' => 'whistleblower.messenger',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Messenger',
+                    ],
+                ],
+            ],
+
             'Settings'      => [
                 'icon'     => 'settings',
                 'title'    => 'Settings',
@@ -235,36 +266,7 @@ class SideMenu
                 ],
                 'title'      => 'PIM',
             ],
-            'whistleblower' => [
-                'icon'     => 'volume-2',
-                'title'    => 'Whistleblower',
-                'sub_menu' => [
-                    'Dashboard' => [
-                        'icon'       => 'clock',
-                        'route_name' => 'whistleblower.threads',
-                        'params'     => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title'      => 'Dashboard',
-                    ],
-                    'Create'    => [
-                        'icon'       => 'clock',
-                        'route_name' => 'whistleblower.create',
-                        'params'     => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title'      => 'Create',
-                    ],
-                    'Messenger' => [
-                        'icon'       => 'clock',
-                        'route_name' => 'whistleblower.messenger',
-                        'params'     => [
-                            'layout' => 'side-menu',
-                        ],
-                        'title'      => 'Messenger',
-                    ],
-                ],
-            ],
+            
 
             'Attendance'    => [
                 'icon'     => 'clock',
