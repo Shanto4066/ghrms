@@ -121,12 +121,12 @@ class EmpAppraisalReportController extends Controller
         }
 
         // Insert company and period at the top
-        $sheet->mergeCells('A1:N1');
+        $sheet->mergeCells('A1:H1');
         $sheet->setCellValue('A1', $companyName);
         $sheet->getStyle('A1')->getFont()->setBold(true)->setSize(14);
         $sheet->getStyle('A1')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
         $sheet->getStyle('A1')->getAlignment()->setVertical(Alignment::VERTICAL_CENTER);
-        $sheet->mergeCells('A2:N2');
+        $sheet->mergeCells('A2:H2');
         $sheet->setCellValue('A2', $periodString);
         $sheet->getStyle('A2')->getFont()->setBold(true)->setSize(12);
         $sheet->getStyle('A2')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
