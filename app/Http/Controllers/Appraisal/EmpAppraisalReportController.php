@@ -85,6 +85,10 @@ class EmpAppraisalReportController extends Controller
         // ->where('hobu_salary_increment', '<>', null)
             ->leftJoin('v_emp_info as ei', 'ei.id', '=', 'eas.emp_mid')
             ->leftJoin('kpi_assigns as ka', 'ka.emp_id', '=', 'eas.emp_mid')
+            ->leftJoin('v_kpi_avg_percent as vkp', function ($join) {
+                $join->on('ka.emp_id', '=', 'vkp.emp_id')
+                    ->on('vkp.period_id', '=', 'ka.period_id');
+            })
             ->when($company, function ($query, $company) {
                 return $query->where('ei.company', $company);
             })
@@ -94,11 +98,11 @@ class EmpAppraisalReportController extends Controller
             ->select('eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
                 'eas.HR_promotionCheckbox',
                 'eas.HoBupromotionCheckbox',
-                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id')
+                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id','vkp.avg_own_percent')
             ->groupBy('eas.id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
                 'eas.HR_promotionCheckbox',
                 'eas.HoBupromotionCheckbox',
-                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id')
+                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id','vkp.avg_own_percent')
             ->get();
 
         $spreadsheet = new Spreadsheet();
@@ -132,17 +136,18 @@ class EmpAppraisalReportController extends Controller
         $headers = [
             'A3' => 'Employee Details',
             'B3' => 'ID & Job Age',
-            'C3' => 'Score',
-            'D3' => 'Gross Salary',
-            'E3' => 'LM Recommendation',
-            'F3' => 'HOBU Recommendation',
-            'G3' => 'HR Recommendation',
-            'H3' => 'HR Recommendation Percent',
-            'I3' => 'Promotions',
-            'J3' => 'LM Remarks',
-            'K3' => 'HoBu Remarks',
-            'L3' => 'HR Remarks',
-            'M3' => "MD's Approval",
+            'C3' => 'Self Score',
+            'D3' => 'Score',
+            'E3' => 'Gross Salary',
+            'F3' => 'LM Recommendation',
+            'G3' => 'HOBU Recommendation',
+            'H3' => 'HR Recommendation',
+            'I3' => 'HR Recommendation Percent',
+            'J3' => 'Promotions',
+            'K3' => 'LM Remarks',
+            'L3' => 'HoBu Remarks',
+            'M3' => 'HR Remarks',
+            'N3' => "MD's Approval",
         ];
         foreach ($headers as $cell => $value) {
             $sheet->setCellValue($cell, $value);
@@ -158,6 +163,14 @@ class EmpAppraisalReportController extends Controller
             $empDetails = $score->full_name . "\n" . $score->desig_name . "\n" . $score->company;
             // ID & Job Age
             $idJobAge = $score->emp_code . ' | ' . $score->machine_id . "\n" . $score->doj . ' | ' . $score->job_age;
+            $retVal =number_format($score->avg_own_percent*60 /100,2);
+            if($retVal > 60){
+                $retVal = 60;
+            }else{
+                $retVal = $retVal;
+            }
+            $self = 'Self Kpi: ' . $retVal;
+
             // Score
             $scoreText = 'KPI: ' . number_format($score->kpi_score, 2) . "\nCore: " . number_format($score->core_score, 2);
             // Gross Salary
@@ -186,19 +199,20 @@ class EmpAppraisalReportController extends Controller
 
             $sheet->setCellValue('A' . $row, $empDetails);
             $sheet->setCellValue('B' . $row, $idJobAge);
-            $sheet->setCellValue('C' . $row, $scoreText);
-            $sheet->setCellValue('D' . $row, $grossSalary);
-            $sheet->setCellValue('E' . $row, $lmRec);
-            $sheet->setCellValue('F' . $row, $hobuRec);
-            $sheet->setCellValue('G' . $row, $hrRec);
-            $sheet->setCellValue('H' . $row, $hrPer);
-            $sheet->setCellValue('I' . $row, $promos);
-            $sheet->setCellValue('J' . $row, $score->remarks);
-            $sheet->setCellValue('K' . $row, $score->hobu_recommendation);
-            $sheet->setCellValue('L' . $row, $score->hr_recommendation);
-            $sheet->setCellValue('M' . $row, ''); // Blank for MD's Approval
+            $sheet->setCellValue('C' . $row, $self);
+            $sheet->setCellValue('D' . $row, $scoreText);
+            $sheet->setCellValue('E' . $row, $grossSalary);
+            $sheet->setCellValue('F' . $row, $lmRec);
+            $sheet->setCellValue('G' . $row, $hobuRec);
+            $sheet->setCellValue('H' . $row, $hrRec);
+            $sheet->setCellValue('I' . $row, $hrPer);
+            $sheet->setCellValue('J' . $row, $promos);
+            $sheet->setCellValue('K' . $row, $score->remarks);
+            $sheet->setCellValue('L' . $row, $score->hobu_recommendation);
+            $sheet->setCellValue('M' . $row, $score->hr_recommendation);
+            $sheet->setCellValue('N' . $row, ''); // Blank for MD's Approval
 
-            foreach (range('A', 'M') as $col) {
+            foreach (range('A', 'N') as $col) {
                 $sheet->getStyle($col . $row)->getAlignment()->setWrapText(true);
                 $sheet->getStyle($col . $row)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
                 $sheet->getStyle($col . $row)->getAlignment()->setVertical(Alignment::VERTICAL_CENTER);
