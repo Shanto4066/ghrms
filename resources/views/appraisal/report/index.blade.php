@@ -57,6 +57,7 @@
                         <th>Self</th>
                         <th>Score</th>
                         <th>Gross Salary</th>
+                        <th>Salary History</th>
                         <th>LM Recommendation</th>
                         <th>HOBU Recommendation</th>
                         <th>HR Recommendation</th>
@@ -77,7 +78,6 @@
                                 {{ $eas->depart_name }}
                                 <br>
                                 <small class="w3-text-black">{{ $eas->company }}</small>
-
                             </td>
                             <td>{{ $eas->company }}</td>
                             <td>{{ $eas->office_location }}</td>
@@ -102,6 +102,15 @@
                                 Core: <b>{{ $eas->core_score }}</b>
                             </td>
                             <td><b>BDT {{ number_format($eas->gross_salary, 0) }}</b></td>
+                            <td>
+                                @php
+                                    $datas = App\Models\Salarys\salary_ms::where('emp_mid', $eas->emp_mid)->get();
+                                @endphp
+                                @foreach ($datas as $item)
+                                    {{ \Carbon\Carbon::parse($item->effective_from)->format('d-M-Y') }}:  <b>BDT {{$item->gross_salary }}</b>
+                                    <br>
+                                @endforeach
+                            </td>
 
                             <td><b>BDT {{ number_format($eas->incremented_amount + $eas->lm_salary_increment, 0) }}</b>
 

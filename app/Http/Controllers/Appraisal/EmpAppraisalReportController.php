@@ -1,15 +1,16 @@
 <?php
 namespace App\Http\Controllers\Appraisal;
 
-use App\Http\Controllers\Controller;
-use App\Models\Kpi\Kpi_period;
+use ms;
 use Illuminate\Http\Request;
+use App\Models\Kpi\Kpi_period;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
-use PhpOffice\PhpSpreadsheet\Style\Alignment;
-use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
-
+use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Style\Alignment;
+use App\Models\Salarys\salary_ms;
 class EmpAppraisalReportController extends Controller
 {
     public function index()
@@ -33,7 +34,7 @@ class EmpAppraisalReportController extends Controller
             ->select('eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
                 'eas.HR_promotionCheckbox',
                 'eas.HoBupromotionCheckbox',
-                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id','vkp.avg_own_percent','ei.office_location')
+                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id','vkp.avg_own_percent','ei.office_location','eas.emp_mid as emp_mid')
 
             ->groupBy('eas.id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
                 'eas.HR_promotionCheckbox',
@@ -98,7 +99,7 @@ class EmpAppraisalReportController extends Controller
             ->select('eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
                 'eas.HR_promotionCheckbox',
                 'eas.HoBupromotionCheckbox',
-                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id','vkp.avg_own_percent','ei.office_location')
+                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id','vkp.avg_own_percent','ei.office_location','eas.emp_mid as emp_mid')
             ->groupBy('eas.id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
                 'eas.HR_promotionCheckbox',
                 'eas.HoBupromotionCheckbox',
@@ -162,6 +163,15 @@ class EmpAppraisalReportController extends Controller
 
         $row = 4;
         foreach ($EmpAppraisalScores as $score) {
+            $sal_hists = salary_ms::where('emp_mid', $score->emp_mid)->get();
+            $all_salaries = [];
+            foreach ($sal_hists as $sal_hist) {
+                $sal_hist->gross_salary;
+                $ef = date_format(date_create_from_format('Y-m-d', $sal_hist->effective_from), 'd-M-Y');
+                array_push($all_salaries, $ef . ': ' . $sal_hist->gross_salary);
+            }
+            $shodata = implode(", \n", $all_salaries);
+
             // Employee Details
             $empDetails = $score->full_name . "\n" . $score->desig_name ;
             $emp_dept  = $score->depart_name;
@@ -181,7 +191,7 @@ class EmpAppraisalReportController extends Controller
             // Score
             $scoreText = 'KPI: ' . number_format($score->kpi_score, 2) . "\nCore: " . number_format($score->core_score, 2);
             // Gross Salary
-            $grossSalary = number_format($score->gross_salary, 0);
+            $grossSalary = number_format($score->gross_salary, 0) ."\n". ' (' . $shodata . ')';
             // LM Recommendation
             $lmAmount = $score->incremented_amount + $score->lm_salary_increment;
 
