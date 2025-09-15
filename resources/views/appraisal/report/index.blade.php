@@ -56,8 +56,8 @@
                         <th>ID & Job Age</th>
                         <th>Self</th>
                         <th>Score</th>
+                        <th>Previous Salary</th>
                         <th>Gross Salary</th>
-                        <th>Salary History</th>
                         <th>LM Recommendation</th>
                         <th>HOBU Recommendation</th>
                         <th>HR Recommendation</th>
@@ -101,7 +101,6 @@
                                 <br>
                                 Core: <b>{{ $eas->core_score }}</b>
                             </td>
-                            <td><b>BDT {{ number_format($eas->gross_salary, 0) }}</b></td>
                             <td>
                                 @php
                                     $datas = App\Models\Salarys\salary_ms::where('emp_mid', $eas->emp_mid)->get();
@@ -111,6 +110,7 @@
                                     <br>
                                 @endforeach
                             </td>
+                            <td><b>BDT {{ number_format($eas->gross_salary, 0) }}</b></td>
 
                             <td><b>BDT {{ number_format($eas->incremented_amount + $eas->lm_salary_increment, 0) }}</b>
 

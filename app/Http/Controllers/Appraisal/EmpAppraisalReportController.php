@@ -142,16 +142,17 @@ class EmpAppraisalReportController extends Controller
             'E3' => 'ID & Job Age',
             'F3' => 'Self Score',
             'G3' => 'Score',
-            'H3' => 'Gross Salary',
-            'I3' => 'LM Recommendation',
-            'J3' => 'HOBU Recommendation',
-            'K3' => 'HR Recommendation',
-            'L3' => 'HR Recommendation Percent',
-            'M3' => 'Promotions',
-            'N3' => 'LM Remarks',
-            'O3' => 'HoBu Remarks',
-            'P3' => 'HR Remarks',
-            'Q3' => "MD's Approval",
+            'H3' => 'Previous Salary',
+            'I3' => 'Gross Salary',
+            'J3' => 'LM Recommendation',
+            'K3' => 'HOBU Recommendation',
+            'L3' => 'HR Recommendation',
+            'M3' => 'HR Recommendation Percent',
+            'N3' => 'Promotions',
+            'O3' => 'LM Remarks',
+            'P3' => 'HoBu Remarks',
+            'Q3' => 'HR Remarks',
+            'R3' => "MD's Approval",
         ];
         foreach ($headers as $cell => $value) {
             $sheet->setCellValue($cell, $value);
@@ -170,7 +171,7 @@ class EmpAppraisalReportController extends Controller
                 $ef = date_format(date_create_from_format('Y-m-d', $sal_hist->effective_from), 'd-M-Y');
                 array_push($all_salaries, $ef . ': ' . $sal_hist->gross_salary);
             }
-            $shodata = implode(", \n", $all_salaries);
+            $pre_salary = implode(", \n", $all_salaries);
 
             // Employee Details
             $empDetails = $score->full_name . "\n" . $score->desig_name ;
@@ -191,7 +192,7 @@ class EmpAppraisalReportController extends Controller
             // Score
             $scoreText = 'KPI: ' . number_format($score->kpi_score, 2) . "\nCore: " . number_format($score->core_score, 2);
             // Gross Salary
-            $grossSalary = number_format($score->gross_salary, 0) ."\n". ' (' . $shodata . ')';
+            $grossSalary = number_format($score->gross_salary, 0);
             // LM Recommendation
             $lmAmount = $score->incremented_amount + $score->lm_salary_increment;
 
@@ -221,18 +222,19 @@ class EmpAppraisalReportController extends Controller
             $sheet->setCellValue('E' . $row, $idJobAge);
             $sheet->setCellValue('F' . $row, $self);
             $sheet->setCellValue('G' . $row, $scoreText);
-            $sheet->setCellValue('H' . $row, $grossSalary);
-            $sheet->setCellValue('I' . $row, $lmRec);
-            $sheet->setCellValue('J' . $row, $hobuRec);
-            $sheet->setCellValue('K' . $row, $hrRec);
-            $sheet->setCellValue('L' . $row, $hrPer);
-            $sheet->setCellValue('M' . $row, $promos);
-            $sheet->setCellValue('N' . $row, $score->remarks);
-            $sheet->setCellValue('O' . $row, $score->hobu_recommendation);
-            $sheet->setCellValue('P' . $row, $score->hr_recommendation);
-            $sheet->setCellValue('Q' . $row, ''); // Blank for MD's Approval
+            $sheet->setCellValue('H' . $row, $pre_salary);
+            $sheet->setCellValue('I' . $row, $grossSalary);
+            $sheet->setCellValue('J' . $row, $lmRec);
+            $sheet->setCellValue('K' . $row, $hobuRec);
+            $sheet->setCellValue('L' . $row, $hrRec);
+            $sheet->setCellValue('M' . $row, $hrPer);
+            $sheet->setCellValue('N' . $row, $promos);
+            $sheet->setCellValue('O' . $row, $score->remarks);
+            $sheet->setCellValue('P' . $row, $score->hobu_recommendation);
+            $sheet->setCellValue('Q' . $row, $score->hr_recommendation);
+            $sheet->setCellValue('R' . $row, ''); // Blank for MD's Approval
 
-            foreach (range('A', 'Q') as $col) {
+            foreach (range('A', 'R') as $col) {
                 $sheet->getStyle($col . $row)->getAlignment()->setWrapText(true);
                 $sheet->getStyle($col . $row)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
                 $sheet->getStyle($col . $row)->getAlignment()->setVertical(Alignment::VERTICAL_CENTER);
@@ -240,7 +242,7 @@ class EmpAppraisalReportController extends Controller
             }
             $row++;
         }
-        foreach (range('A', 'Q') as $col) {
+        foreach (range('A', 'R') as $col) {
             $sheet->getColumnDimension($col)->setAutoSize(true);
         }
         $writer   = new Xlsx($spreadsheet);
