@@ -54,7 +54,7 @@
                         <th>Company</th>
                         <th>Office</th>
                         <th>ID & Job Age</th>
-                        <th>Self </th>
+                        <th>Self</th>
                         <th>Score</th>
                         <th>Gross Salary</th>
                         <th>LM Recommendation</th>
