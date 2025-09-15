@@ -51,6 +51,8 @@
                 <thead>
                     <tr class="intro-y">
                         <th>Employee Details</th>
+                        <th>Company</th>
+                        <th>Office</th>
                         <th>ID & Job Age</th>
                         <th>Self </th>
                         <th>Score</th>
@@ -77,6 +79,8 @@
                                 <small class="w3-text-black">{{ $eas->company }}</small>
 
                             </td>
+                            <td>{{ $eas->company }}</td>
+                            <td>{{ $eas->office_location }}</td>
                             <td>
                                 <span class="">{{ $eas->emp_code }} | {{ $eas->machine_id }}</span>
                                 <br>
