@@ -137,14 +137,14 @@
                                                                 <table class="table table-sm table-bordered mt-2 mb-2">
                                                                     <tbody>
                                                                         <tr>
-                                                                            {{-- <td class="table-primary">
+                                                                            <td class="table-primary">
                                                                                 <input type="checkbox" name="permisssions[]"
-                                                                                    value="{{ $lastSubMenu['title'] }}-Create"
-                                                                                    id=""
+                                                                                    {{-- value="{{ $lastSubMenu['title'] }}-Create"
+                                                                                    id="" --}}
                                                                                     @isset($role_permissions)
-                                                                                    @if (in_array($lastSubMenu['title'] . '-Create', $role_permissions))
+                                                                                    {{-- @if (in_array($lastSubMenu['title'] . '-Create', $role_permissions))
                                                                                         checked
-                                                                                    @endif
+                                                                                    @endif --}}
                                                                                 @endisset>
                                                                                 &nbsp;Create
                                                                             </td>
@@ -154,7 +154,7 @@
                                                                                     id=""
                                                                                     @if (in_array($subMenu['title'] . '-Update', $role_permissions)) checked @endif>
                                                                                 &nbsp;Update
-                                                                            </td> --}}
+                                                                            </td>
                                                                             <td class="table-success">
                                                                                 <input type="checkbox" name="permisssions[]"
                                                                                     value="{{ $subMenu['title'] }}-View"
