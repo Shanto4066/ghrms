@@ -72,6 +72,8 @@
                                 <br>
                                 {{ $eas->desig_name }}
                                 <br>
+                                {{ $eas->depart_name }}
+                                <br>
                                 <small class="w3-text-black">{{ $eas->company }}</small>
 
                             </td>
