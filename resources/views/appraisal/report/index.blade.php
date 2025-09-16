@@ -103,7 +103,7 @@
                             </td>
                             <td>
                                 @php
-                                    $datas = App\Models\Salarys\salary_ms::where('emp_mid', $eas->emp_mid)->get();
+                                    $datas = App\Models\Salarys\salary_ms::where('emp_mid', $eas->emp_mid)->orderBy('salary_ms.effective_from','desc')->limit(2)->get();
                                 @endphp
                                 @foreach ($datas as $item)
                                     {{ \Carbon\Carbon::parse($item->effective_from)->format('d-M-Y') }}:  <b>BDT {{$item->gross_salary }}</b>
