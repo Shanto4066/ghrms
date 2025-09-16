@@ -203,7 +203,7 @@ class EmpAppraisalReportController extends Controller
             }else{
                 $retVal = $retVal;
             }
-            $self = 'Self Kpi: ' . $retVal;
+            $self = 'Kpi: ' . $retVal;
 
             // Score
             $scoreText = 'KPI: ' . number_format($score->kpi_score, 2) . "\nCore: " . number_format($score->core_score, 2);
