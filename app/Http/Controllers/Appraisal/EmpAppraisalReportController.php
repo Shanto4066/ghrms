@@ -164,12 +164,26 @@ class EmpAppraisalReportController extends Controller
 
         $row = 4;
         foreach ($EmpAppraisalScores as $score) {
-            $sal_hists = salary_ms::where('emp_mid', $score->emp_mid)->get();
+            // $sal_hists = salary_ms::where('emp_mid', $score->emp_mid)->orderBy('salary_ms.effective_from','desc')->limit(2)->get();
+            $sal_hists = DB::table('salary_ms')
+            ->selectRaw('id,emp_mid,entry_type,
+                gross_salary,
+                status,
+                effective_from,
+                gross_salary - COALESCE(
+                    LAG(gross_salary) OVER (PARTITION BY emp_mid ORDER BY effective_from),
+                    gross_salary
+                ) AS changed_salary,f_month_to_year(TIMESTAMPDIFF(MONTH,LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),effective_from)) AS diff_months')
+            ->where('emp_mid', $score->emp_mid)
+            ->orderBy('effective_from','desc')
+            ->limit(2)->get();
+
             $all_salaries = [];
+
             foreach ($sal_hists as $sal_hist) {
                 $sal_hist->gross_salary;
                 $ef = date_format(date_create_from_format('Y-m-d', $sal_hist->effective_from), 'd-M-Y');
-                array_push($all_salaries, $ef . ': ' . $sal_hist->gross_salary);
+                array_push($all_salaries, $ef . ': ' . $sal_hist->gross_salary .' (Increment:'. $sal_hist->changed_salary .')');
             }
             $pre_salary = implode(", \n", $all_salaries);
 

@@ -103,10 +103,25 @@
                             </td>
                             <td>
                                 @php
-                                    $datas = App\Models\Salarys\salary_ms::where('emp_mid', $eas->emp_mid)->orderBy('salary_ms.effective_from','desc')->limit(2)->get();
+
+                                    $datas = DB::table('salary_ms')
+                                    ->selectRaw('id,emp_mid,entry_type,
+                                        gross_salary,
+                                        status,
+                                        effective_from,
+                                        gross_salary - COALESCE(
+                                            LAG(gross_salary) OVER (PARTITION BY emp_mid ORDER BY effective_from),
+                                            gross_salary
+                                        ) AS changed_salary,f_month_to_year(TIMESTAMPDIFF(MONTH,LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),effective_from)) AS diff_months')
+                                    ->where('emp_mid', $eas->emp_mid)
+                                    ->orderBy('effective_from','desc')
+                                    ->limit(2)->get();
                                 @endphp
                                 @foreach ($datas as $item)
-                                    {{ \Carbon\Carbon::parse($item->effective_from)->format('d-M-Y') }}:  <b>BDT {{$item->gross_salary }}</b>
+                                    {{ \Carbon\Carbon::parse($item->effective_from)->format('d-M-Y') }}:  <b>BDT {{$item->gross_salary }} </b>
+                                        @if ($item->changed_salary != 0)
+                                            (Increment: {{ $item->changed_salary }})
+                                        @endif
                                     <br>
                                 @endforeach
                             </td>
