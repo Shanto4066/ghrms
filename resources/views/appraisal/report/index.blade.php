@@ -9,7 +9,7 @@
     <div class="box p-5">
         <div class="intro-y d-flex flex-row-reverse mt-5">
             <div class="text-right">
-                <button class="btn btn-primary w-20 mr-2" onclick="exportExcel()" ><i data-feather="file-text"
+                <button class="btn btn-primary w-20 mr-2" onclick="exportExcel()"><i data-feather="file-text"
                         class="w-4 h-4 mr-2"></i> Excel</button>
             </div>
         </div>
@@ -56,8 +56,8 @@
                         <th>ID & Job Age</th>
                         <th>Self</th>
                         <th>Score</th>
-                        <th>Previous Salary</th>
                         <th>Gross Salary</th>
+                        <th>Previous Incremented Amount</th>
                         <th>LM Recommendation</th>
                         <th>HOBU Recommendation</th>
                         <th>HR Recommendation</th>
@@ -88,10 +88,10 @@
                             </td>
                             <td>
                                 @php
-                                    $retVal =number_format($eas->avg_own_percent*60 /100,2);
-                                    if($retVal > 60){
+                                    $retVal = number_format(($eas->avg_own_percent * 60) / 100, 2);
+                                    if ($retVal > 60) {
                                         $retVal = 60;
-                                    }else{
+                                    } else {
                                         $retVal = $retVal;
                                     }
                                 @endphp
@@ -101,35 +101,40 @@
                                 <br>
                                 Core: <b>{{ $eas->core_score }}</b>
                             </td>
+
+                            <td><b>BDT {{ number_format($eas->gross_salary, 0) }}</b></td>
                             <td>
                                 @php
 
                                     $datas = DB::table('salary_ms')
-                                    ->selectRaw('id,emp_mid,entry_type,
+                                        ->selectRaw(
+                                            'id,emp_mid,entry_type,
                                         gross_salary,
                                         status,
                                         effective_from,
                                         gross_salary - COALESCE(
                                             LAG(gross_salary) OVER (PARTITION BY emp_mid ORDER BY effective_from),
                                             gross_salary
-                                        ) AS changed_salary,f_month_to_year(TIMESTAMPDIFF(MONTH,LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),effective_from)) AS diff_months')
-                                    ->where('emp_mid', $eas->emp_mid)
-                                    ->orderBy('effective_from','desc')
-                                    ->limit(2)->get();
+                                        ) AS changed_salary,f_month_to_year(TIMESTAMPDIFF(MONTH,LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),effective_from)) AS diff_months',
+                                        )
+                                        ->where('emp_mid', $eas->emp_mid)
+                                        ->orderBy('effective_from', 'desc')
+                                        ->limit(3)
+                                        ->get();
                                 @endphp
                                 @foreach ($datas as $item)
-                                    {{ \Carbon\Carbon::parse($item->effective_from)->format('d-M-Y') }}:  <b>BDT {{$item->gross_salary }} </b>
-                                        @if ($item->changed_salary != 0)
-                                            (Increment: {{ $item->changed_salary }})
-                                        @endif
+                                    {{ \Carbon\Carbon::parse($item->effective_from)->format('Y') }}:
+                                    @if ($item->changed_salary != 0)
+                                        <b>BDT {{ $item->changed_salary }}</b>
+                                    @else
+                                        <b>0</b>
+                                    @endif
                                     <br>
                                 @endforeach
                             </td>
-                            <td><b>BDT {{ number_format($eas->gross_salary, 0) }}</b></td>
-
                             <td><b>BDT {{ number_format($eas->incremented_amount + $eas->lm_salary_increment, 0) }}</b>
 
-                                <b>({{ number_format(((($eas->incremented_amount + $eas->lm_salary_increment)/$eas->gross_salary) *100),2) }}%)</b>
+                                <b>({{ number_format((($eas->incremented_amount + $eas->lm_salary_increment) / $eas->gross_salary) * 100, 2) }}%)</b>
                                 <br>
                                 <small>Market adj.: {{ number_format($eas->lm_salary_increment, 0) }}</small>
                                 <br>
@@ -137,14 +142,14 @@
                             </td>
                             <td>
                                 <b>BDT {{ number_format($eas->hobu_salary_increment, 0) }}</b>
-                                <b>({{ number_format((($eas->hobu_salary_increment / $eas->gross_salary) * 100),2) }}%)</b>
+                                <b>({{ number_format(($eas->hobu_salary_increment / $eas->gross_salary) * 100, 2) }}%)</b>
                             </td>
 
 
                             <td>
                                 <b>BDT {{ number_format($eas->hr_salary_increment, 0) }}</b>
                                 <b>
-                                    ({{ number_format((($eas->hr_salary_increment / $eas->gross_salary) * 100),2) }}%)
+                                    ({{ number_format(($eas->hr_salary_increment / $eas->gross_salary) * 100, 2) }}%)
                                 </b>
 
                             </td>

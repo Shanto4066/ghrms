@@ -142,17 +142,19 @@ class EmpAppraisalReportController extends Controller
             'E3' => 'ID & Job Age',
             'F3' => 'Self Score',
             'G3' => 'Score',
-            'H3' => 'Previous Salary',
-            'I3' => 'Gross Salary',
-            'J3' => 'LM Recommendation',
-            'K3' => 'HOBU Recommendation',
-            'L3' => 'HR Recommendation',
-            'M3' => 'HR Recommendation Percent',
-            'N3' => 'Promotions',
-            'O3' => 'LM Remarks',
-            'P3' => 'HoBu Remarks',
-            'Q3' => 'HR Remarks',
-            'R3' => "MD's Approval",
+            'H3' => 'Gross Salary',
+            'I3' => 'Previous Incremented Amount',
+            'J3' => 'LM Incremented Amount',
+            'K3' => 'LM Recommendation (%)',
+            'L3' => 'HOBU Incremented Amount',
+            'M3' => 'HOBU Recommendation (%)',
+            'N3' => 'HR Recommendation',
+            'O3' => 'HR Recommendation (%)',
+            'P3' => 'Promotions',
+            'Q3' => 'LM Remarks',
+            'R3' => 'HoBu Remarks',
+            'S3' => 'HR Remarks',
+            'T3' => "MD's Approval",
         ];
         foreach ($headers as $cell => $value) {
             $sheet->setCellValue($cell, $value);
@@ -182,8 +184,8 @@ class EmpAppraisalReportController extends Controller
 
             foreach ($sal_hists as $sal_hist) {
                 $sal_hist->gross_salary;
-                $ef = date_format(date_create_from_format('Y-m-d', $sal_hist->effective_from), 'd-M-Y');
-                array_push($all_salaries, $ef . ': ' . $sal_hist->gross_salary .' (Increment:'. $sal_hist->changed_salary .')');
+                $ef = date_format(date_create_from_format('Y-m-d', $sal_hist->effective_from), 'Y');
+                array_push($all_salaries, $ef . ': BDT' . number_format($sal_hist->changed_salary));
             }
             $pre_salary = implode(", \n", $all_salaries);
 
@@ -211,12 +213,14 @@ class EmpAppraisalReportController extends Controller
             $lmAmount = $score->incremented_amount + $score->lm_salary_increment;
 
             $lmPercent = (($score->incremented_amount + $score->lm_salary_increment) / $score->gross_salary) * 100;
-            $lmRec     =number_format($lmAmount, 0) . ' (' . number_format($lmPercent, 2) . '%)';
-            $lmRec .= "\nMarket adj.: " . number_format($score->lm_salary_increment, 0);
-            $lmRec .= "\nAuto Inc.: " . number_format($score->incremented_amount, 0);
+            $lmRec     =number_format($lmAmount, 0);
+            $lmRecOthers =  number_format($lmPercent, 2) . '%';
+            $lmRecOthers .= "\nMarket adj.: " . number_format($score->lm_salary_increment, 0);
+            $lmRecOthers .= "\nAuto Inc.: " . number_format($score->incremented_amount, 0);
             // HOBU Recommendation
             $hobuPercent = $score->hobu_salary_increment ? ($score->hobu_salary_increment / $score->gross_salary) * 100 : 0;
-            $hobuRec     = number_format($score->hobu_salary_increment, 0) . ' (' . number_format($hobuPercent, 2) . '%)';
+            $hobuRec     = number_format($score->hobu_salary_increment, 0);
+            $hobuRecOthers =  number_format($hobuPercent, 2) . '%';
 
             // HR Recommendation
 
@@ -236,19 +240,22 @@ class EmpAppraisalReportController extends Controller
             $sheet->setCellValue('E' . $row, $idJobAge);
             $sheet->setCellValue('F' . $row, $self);
             $sheet->setCellValue('G' . $row, $scoreText);
-            $sheet->setCellValue('H' . $row, $pre_salary);
-            $sheet->setCellValue('I' . $row, $grossSalary);
+            $sheet->setCellValue('H' . $row, $grossSalary);
+            $sheet->setCellValue('I' . $row, $pre_salary);
             $sheet->setCellValue('J' . $row, $lmRec);
-            $sheet->setCellValue('K' . $row, $hobuRec);
-            $sheet->setCellValue('L' . $row, $hrRec);
-            $sheet->setCellValue('M' . $row, $hrPer);
-            $sheet->setCellValue('N' . $row, $promos);
-            $sheet->setCellValue('O' . $row, $score->remarks);
-            $sheet->setCellValue('P' . $row, $score->hobu_recommendation);
-            $sheet->setCellValue('Q' . $row, $score->hr_recommendation);
-            $sheet->setCellValue('R' . $row, ''); // Blank for MD's Approval
+            $sheet->setCellValue('K' . $row, $lmRecOthers);
 
-            foreach (range('A', 'R') as $col) {
+            $sheet->setCellValue('L' . $row, $hobuRec);
+            $sheet->setCellValue('M' . $row, $hobuRecOthers);
+            $sheet->setCellValue('N' . $row, $hrRec);
+            $sheet->setCellValue('O' . $row, $hrPer);
+            $sheet->setCellValue('P' . $row, $promos);
+            $sheet->setCellValue('Q' . $row, $score->remarks);
+            $sheet->setCellValue('R' . $row, $score->hobu_recommendation);
+            $sheet->setCellValue('S' . $row, $score->hr_recommendation);
+            $sheet->setCellValue('T' . $row, ''); // Blank for MD's Approval
+
+            foreach (range('A', 'S') as $col) {
                 $sheet->getStyle($col . $row)->getAlignment()->setWrapText(true);
                 $sheet->getStyle($col . $row)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
                 $sheet->getStyle($col . $row)->getAlignment()->setVertical(Alignment::VERTICAL_CENTER);
