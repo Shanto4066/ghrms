@@ -14,6 +14,7 @@ class Kernel extends ConsoleKernel
      */
     protected $commands = [
         \App\Console\Commands\ProcessAttendance::class,
+        \App\Console\Commands\UpdateLateStatus::class,
     ];
 
     /**
@@ -26,6 +27,8 @@ class Kernel extends ConsoleKernel
         // $schedule->command('inspire')->hourly();
         // Run birthday wishes check daily at 06:30 PM
         $schedule->command('birthday:wishes')->dailyAt('01:00');
+        // Run late status update daily at 11:00 PM
+        $schedule->command('attendance:update-late-status')->dailyAt('23:00');
     }
 
     /**
