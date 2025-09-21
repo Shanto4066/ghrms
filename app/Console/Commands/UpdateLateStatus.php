@@ -81,6 +81,11 @@ class UpdateLateStatus extends Command
 
         } catch (Exception $e) {
             $this->error("Error updating late status: " . $e->getMessage());
+            Log::error("Late status update failed", [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+                'executed_at' => now()
+            ]);
             return 1;
         }
     }
