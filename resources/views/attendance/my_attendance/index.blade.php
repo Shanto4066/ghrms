@@ -150,8 +150,6 @@
             border-color: #34328F;
             box-shadow: 0 0 0 0rem rgba(40, 167, 69, 0.25);
         }
-
-
     </style>
 @endsection
 
@@ -169,32 +167,33 @@
                     <div class="col-md-4 m-0 p-0">
                         <div class="card-body" style="min-height: 200px;">
                             <form id="attendance-search">
-                                    <div>
+                                <div>
 
-                                        <div class="masterdiv">
-                                            <i class="fa fa-calendar lefticon text-primary"></i>
-                                            <input class="input-field" name="date" form="attendance-search" value="" type="text" id="date_form1">
-                                            <i class="fa fa-caret-down righticon"></i>
-                                        </div>
+                                    <div class="masterdiv">
+                                        <i class="fa fa-calendar lefticon text-primary"></i>
+                                        <input class="input-field" name="date" form="attendance-search" value=""
+                                            type="text" id="date_form1">
+                                        <i class="fa fa-caret-down righticon"></i>
+                                    </div>
 
+                                </div>
+                                <div>
+                                    <div class="form-label-group in-border mt-3">
+                                        <select class="form-control select2 att_status" style="height: 36px;" id="status"
+                                            name="status" form="attendance-search">
+                                            <option value="">Choose...</option>
+                                            <option value="Present">Present</option>
+                                            <option value="Absent">Absent</option>
+                                            <option value="Late">Late</option>
+                                            <option value="Late Absent">Late Absent</option>
+                                            <option value="Late Approved">Late Approved</option>
+                                            <option value="Leave">Leave</option>
+                                            <option value="Weekend">Weekend</option>
+                                            <option value="Holiday">Holiday</option>
+                                        </select>
+                                        <label for="status">Status</label>
                                     </div>
-                                    <div>
-                                        <div class="form-label-group in-border mt-3">
-                                            <select class="form-control select2 att_status" style="height: 36px;"
-                                                id="status" name="status" form="attendance-search">
-                                                <option value="">Choose...</option>
-                                                <option value="Present">Present</option>
-                                                <option value="Absent">Absent</option>
-                                                <option value="Late">Late</option>
-                                                <option value="Late Absent">Late Absent</option>
-                                                <option value="Late Approved">Late Approved</option>
-                                                <option value="Leave">Leave</option>
-                                                <option value="Weekend">Weekend</option>
-                                                <option value="Holiday">Holiday</option>
-                                            </select>
-                                            <label for="status">Status</label>
-                                        </div>
-                                    </div>
+                                </div>
                             </form>
                         </div>
                     </div>
@@ -302,25 +301,24 @@
             </div>
         </div>
         @isset($myLineManager)
+            <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable"
+                width="100%">
+                <thead>
+                    <tr class="intro-y-">
+                        <th>SL#</th>
+                        <th>Date</th>
+                        <th>Day Name</th>
+                        <th>In Time</th>
+                        <th>Out Time</th>
+                        <th>Working Hours</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
 
-        <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable"
-            width="100%">
-            <thead>
-                <tr class="intro-y-">
-                    <th>SL#</th>
-                    <th>Date</th>
-                    <th>Day Name</th>
-                    <th>In Time</th>
-                    <th>Out Time</th>
-                    <th>Working Hours</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-
-            </tbody>
-        </table>
+                </tbody>
+            </table>
         @endisset
     </div>
 
@@ -686,9 +684,10 @@
                                             <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
-                                                        <textarea type="text" form="my_late_form" onpaste="message('Paste Not Allowed !', '#DC5F00', 'white', 'warning', 'Warning'); return false" onkeydown="checkLength(this)"
-                                                        oncontextmenu="return false;" maxlength = "50" class="form-control" name="reason" id="late_reason"
-                                                            placeholder="Reason" ></textarea>
+                                                        <textarea type="text" form="my_late_form"
+                                                            onpaste="message('Paste Not Allowed !', '#DC5F00', 'white', 'warning', 'Warning'); return false"
+                                                            onkeydown="checkLength(this)" oncontextmenu="return false;" maxlength = "50" class="form-control"
+                                                            name="reason" id="late_reason" placeholder="Reason"></textarea>
                                                         <label for="reason">Short Late Reason</label>
                                                     </div>
 
