@@ -64,19 +64,69 @@
                                         <th>KPIs</th>
                                         <th>Weight</th>
                                         <th>Own Assessment</th>
+                                        <th>Own Achivement Weight</th>
+                                        <th>LM Assessment</th>
                                         <th>Weighted Achivement</th>
                                         <th>Target</th>
                                         <th>Achivement</th>
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    @php
+                                        $value = 0;
+                                    @endphp
                                     @foreach ($kpi_assign as $kpi_a)
                                         <tr>
                                             <td class="text-center">{{ $loop->iteration }}</td>
                                             <td class="text-center">{{ $kpi_a->kpi->kra->kra_name ?? '' }}</td>
                                             <td class="text-center">{{ $kpi_a->kpi->name ?? '' }}</td>
                                             <td class="text-center">{{ $kpi_a->weight }}</td>
-                                            <td class="text-center">{{ $kpi_a->own_assessment??0 }}</td>
+                                            <td class="text-center">{{ $kpi_a->own_assessment }}</td>
+                                            <td class="text-center">
+                                                @if (
+                                                    $kpi_a->measure_by == 'Time to Resolve' ||
+                                                        $kpi_a->measure_by == 'Hours Log' ||
+                                                        $kpi_a->measure_by == 'Deadline-Based' ||
+                                                        $kpi_a->measure_by == 'Months' ||
+                                                        $kpi_a->measure_by == 'Weeks' ||
+                                                        $kpi_a->measure_by == 'Days')
+                                                    @php
+                                                        $total =
+                                                            ($kpi_a->weight *
+                                                                number_format(
+                                                                    ($kpi_a->target / $kpi_a->own_assessment) * 100,
+                                                                    2,
+                                                                )) /
+                                                            100;
+                                                        if ($total > $kpi_a->weight) {
+                                                            $total = $kpi_a->weight;
+                                                        } else {
+                                                            $total = number_format($total, 2);
+
+                                                        }
+                                                        $value += number_format($total, 2);
+                                                    @endphp
+                                                    {{  $total }}
+                                                @else
+                                                    @php
+                                                        $total =
+                                                            ($kpi_a->weight *
+                                                                number_format(
+                                                                    ($kpi_a->own_assessment / $kpi_a->target) * 100,
+                                                                    2,
+                                                                )) /
+                                                            100;
+                                                        if ($total > $kpi_a->weight) {
+                                                            $total = $kpi_a->weight;
+                                                        } else {
+                                                            $total = number_format($total, 2);
+                                                        }
+                                                        $value += number_format($total, 2);
+                                                    @endphp
+                                                    {{  $total }}
+                                                @endif
+                                            </td>
+                                            <td class="text-center">{{ $kpi_a->lm_assessment }}</td>
                                             <td class="text-center">{{ $kpi_a->achive_weight }}</td>
                                             <td class="text-center">{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
                                                     {{ $kpi_a->measure_by }}) </small>
@@ -125,11 +175,13 @@
                                             <b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b>
                                         </td>
                                         <td></td>
+                                        <td class="text-center"><b>{{ number_format($value,2) }} ({{ number_format($value*60/100,2) }} out of 60)</b></td>
+                                        <td class="text-center"></td>
                                         <td class="text-center"><b><span
                                                     class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
                                         </td>
                                         <td class="text-center">
-                                            {{-- {{ array_sum(array_column($kpi_assign->toArray(), 'target')) }} --}}
+
                                         </td>
                                         <td class="text-center">
                                             {{-- <b>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'target')) : 0, 2) }}%</b> --}}
@@ -603,7 +655,8 @@
                             <div class="mb-3 mt-4">
 
                                 <label class="form-label fw-bold">Comments & Remarks</label>
-                                <textarea class="form-control" id="remarkss" name="remarks" rows="3" placeholder="Enter your remarks here..."></textarea>
+                                <textarea class="form-control" id="remarkss" name="remarks" rows="3"
+                                    placeholder="Enter your remarks here..."></textarea>
                             </div>
                             <div class="text-end">
                                 <button type="button" class="btn btn-primary" onclick="submitAppraisal()">Submit

@@ -9,7 +9,7 @@
     <div class="box p-5">
         <div class="intro-y d-flex flex-row-reverse mt-5">
             <div class="text-right">
-                <button class="btn btn-primary w-20 mr-2" onclick="exportExcel()" ><i data-feather="file-text"
+                <button class="btn btn-primary w-20 mr-2" onclick="exportExcel()"><i data-feather="file-text"
                         class="w-4 h-4 mr-2"></i> Excel</button>
             </div>
         </div>
@@ -51,9 +51,13 @@
                 <thead>
                     <tr class="intro-y">
                         <th>Employee Details</th>
+                        <th>Company</th>
+                        <th>Office</th>
                         <th>ID & Job Age</th>
+                        <th>Self</th>
                         <th>Score</th>
                         <th>Gross Salary</th>
+                        <th>Previous Incremented Amount</th>
                         <th>LM Recommendation</th>
                         <th>HOBU Recommendation</th>
                         <th>HR Recommendation</th>
@@ -71,22 +75,66 @@
                                 <br>
                                 {{ $eas->desig_name }}
                                 <br>
+                                {{ $eas->depart_name }}
+                                <br>
                                 <small class="w3-text-black">{{ $eas->company }}</small>
-
                             </td>
+                            <td>{{ $eas->company }}</td>
+                            <td>{{ $eas->office_location }}</td>
                             <td>
                                 <span class="">{{ $eas->emp_code }} | {{ $eas->machine_id }}</span>
                                 <br>
                                 <small class="w3-text-black">{{ $eas->doj }} | {{ $eas->job_age }}</small>
                             </td>
+                            <td>
+                                @php
+                                    $retVal = number_format(($eas->avg_own_percent * 60) / 100, 2);
+                                    if ($retVal > 60) {
+                                        $retVal = 60;
+                                    } else {
+                                        $retVal = $retVal;
+                                    }
+                                @endphp
+                                Self KPI: <b>{{ $retVal }}</b>
+                            </td>
                             <td>KPI: <b>{{ $eas->kpi_score }}</b>
                                 <br>
                                 Core: <b>{{ $eas->core_score }}</b>
                             </td>
-                            <td><b>BDT {{ number_format($eas->gross_salary, 0) }}</b></td>
 
+                            <td><b>BDT {{ number_format($eas->gross_salary, 0) }}</b></td>
+                            <td>
+                                @php
+
+                                    $datas = DB::table('salary_ms')
+                                        ->selectRaw(
+                                            'id,emp_mid,entry_type,
+                                        gross_salary,
+                                        status,
+                                        effective_from,
+                                        gross_salary - COALESCE(
+                                            LAG(gross_salary) OVER (PARTITION BY emp_mid ORDER BY effective_from),
+                                            gross_salary
+                                        ) AS changed_salary,f_month_to_year(TIMESTAMPDIFF(MONTH,LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),effective_from)) AS diff_months',
+                                        )
+                                        ->where('emp_mid', $eas->emp_mid)
+                                        ->orderBy('effective_from', 'desc')
+                                        ->limit(3)
+                                        ->get();
+                                @endphp
+                                @foreach ($datas as $item)
+                                    {{ \Carbon\Carbon::parse($item->effective_from)->format('Y') }}:
+                                    @if ($item->changed_salary != 0)
+                                        <b>BDT {{ $item->changed_salary }}</b>
+                                    @else
+                                        <b>0</b>
+                                    @endif
+                                    <br>
+                                @endforeach
+                            </td>
                             <td><b>BDT {{ number_format($eas->incremented_amount + $eas->lm_salary_increment, 0) }}</b>
-                                <b>({{ number_format((($eas->incremented_amount + $eas->lm_salary_increment) * 100) / ($eas->gross_salary + $eas->incremented_amount + $eas->lm_salary_increment), 2) }}%)</b>
+
+                                <b>({{ number_format((($eas->incremented_amount + $eas->lm_salary_increment) / $eas->gross_salary) * 100, 2) }}%)</b>
                                 <br>
                                 <small>Market adj.: {{ number_format($eas->lm_salary_increment, 0) }}</small>
                                 <br>
@@ -94,14 +142,16 @@
                             </td>
                             <td>
                                 <b>BDT {{ number_format($eas->hobu_salary_increment, 0) }}</b>
-                                <b>({{ number_format(($eas->hobu_salary_increment * 100) / ($eas->gross_salary + $eas->hobu_salary_increment), 2) }}%)</b>
+                                <b>({{ number_format(($eas->hobu_salary_increment / $eas->gross_salary) * 100, 2) }}%)</b>
                             </td>
 
 
                             <td>
                                 <b>BDT {{ number_format($eas->hr_salary_increment, 0) }}</b>
                                 <b>
-                                    ({{ number_format(($eas->hr_salary_increment * 100) / ($eas->gross_salary + $eas->hr_salary_increment), 2) }}%)</b>
+                                    ({{ number_format(($eas->hr_salary_increment / $eas->gross_salary) * 100, 2) }}%)
+                                </b>
+
                             </td>
 
                             <td>
