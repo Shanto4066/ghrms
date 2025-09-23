@@ -24,7 +24,6 @@ class EmpAppraisalReportController extends Controller
 
         $pEndDate = DB::table('kpi_periods')->where('status', 1)->pluck('end_date')->first();
 
-        // Fetch all appraisal scores
         $EmpAppraisalScores = DB::table('v_emp_info as ei')
             ->leftJoin('emp_appraisal_scores as eas', 'ei.id', '=', 'eas.emp_mid')
             ->leftJoin('kpi_assigns as ka', 'ka.emp_id', '=', 'eas.emp_mid')
@@ -34,14 +33,8 @@ class EmpAppraisalReportController extends Controller
             })
             ->where('ei.emp_status', 'Active')
             ->where('ei.emp_type', 'Permanent')
-            ->whereRaw("STR_TO_DATE(ei.doj, '%d-%b-%Y') <= DATE_SUB($pEndDate, INTERVAL 1 YEAR)")
+            ->whereRaw("STR_TO_DATE(ei.doj, '%d-%b-%Y') <= DATE_SUB(STR_TO_DATE('$pEndDate', '%Y-%m-%d'), INTERVAL 1 YEAR)")
             ->whereRaw("ei.company_id != 12")
-        // ->where(function ($query) {
-        //     $query->where('ei.company_type', 'SBU')
-        //         ->where(function ($query) {
-        //             $query->where('ei.company_id', '!=', 12);
-        //         });
-        // })
             ->select('eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
                 'eas.HR_promotionCheckbox',
                 'eas.HoBupromotionCheckbox',
@@ -325,7 +318,7 @@ class EmpAppraisalReportController extends Controller
             })
             ->where('ei.emp_status', 'Active')
             ->where('ei.emp_type', 'Permanent')
-            ->whereRaw("STR_TO_DATE(ei.doj, '%d-%b-%Y') <= DATE_SUB($pEndDate, INTERVAL 1 YEAR)")
+            ->whereRaw("STR_TO_DATE(ei.doj, '%d-%b-%Y') <= DATE_SUB(STR_TO_DATE('$pEndDate', '%Y-%m-%d'), INTERVAL 1 YEAR)")
             ->whereRaw("ei.company_id != 12")
             ->when($company, function ($query, $company) {
                 return $query->where('ei.company', $company);
