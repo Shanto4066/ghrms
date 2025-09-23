@@ -460,8 +460,8 @@ class EmpAppraisalReportController extends Controller
             $hrPer     = number_format($hrPercent, 2) . '%';
             // Promotions
             $promos = '';
-            $promos .= 'LM: ' . ($score->promotionCheckbox == 1 ? 'Yes (' . $score->lm_recomended_designation . ')' : 'No');
-            $promos .= "\nHobu: " . ($score->HoBupromotionCheckbox == 1 ? 'Yes (' . $score->hobu_recomended_designation . ')' : 'No');
+            $promos .= 'LM: ' . ($score->promotionCheckbox == 1 ? 'Yes (' . $score->lm_recomended_designation . ')' : '-');
+            $promos .= "\nHobu: " . ($score->HoBupromotionCheckbox == 1 ? 'Yes (' . $score->hobu_recomended_designation . ')' : '-');
             $promos .= "\nHR: " . ($score->HR_promotionCheckbox == 1 ? 'Yes (' . $score->hr_recomended_designation . ')' : '-');
 
             $sheet->setCellValue('A' . $row, $empDetails);
