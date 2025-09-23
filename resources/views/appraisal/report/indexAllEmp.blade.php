@@ -17,7 +17,7 @@
         <div class="row">
             <div class="table-responsive">
                 <div class="row pt-0 mt-1 mb-1">
-                    <div class="col-md-6">
+                    {{-- <div class="col-md-6">
                         <div class="form-label-group in-border mt-3">
                             <select class="custom-select w-100 form-control select2 department_list" id="comp_name"
                                 name="comp_name" form="attendance-search">
@@ -38,7 +38,7 @@
                                 @endforeach
                             </select>
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
             </div>
 
