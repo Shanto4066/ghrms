@@ -462,7 +462,7 @@ class EmpAppraisalReportController extends Controller
             $promos = '';
             $promos .= 'LM: ' . ($score->promotionCheckbox == 1 ? 'Yes (' . $score->lm_recomended_designation . ')' : 'No');
             $promos .= "\nHobu: " . ($score->HoBupromotionCheckbox == 1 ? 'Yes (' . $score->hobu_recomended_designation . ')' : 'No');
-            $promos .= "\nHR: " . ($score->HR_promotionCheckbox == 1 ? 'Yes (' . $score->hr_recomended_designation . ')' : 'No');
+            $promos .= "\nHR: " . ($score->HR_promotionCheckbox == 1 ? 'Yes (' . $score->hr_recomended_designation . ')' : '-');
 
             $sheet->setCellValue('A' . $row, $empDetails);
             $sheet->setCellValue('B' . $row, $emp_dept);
