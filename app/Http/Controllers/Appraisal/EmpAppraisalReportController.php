@@ -1,16 +1,15 @@
 <?php
 namespace App\Http\Controllers\Appraisal;
 
-use ms;
-use Illuminate\Http\Request;
-use App\Models\Kpi\Kpi_period;
-use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use App\Models\Kpi\Kpi_period;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
-use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
-use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
-use App\Models\Salarys\salary_ms;
+use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+
 class EmpAppraisalReportController extends Controller
 {
     public function index()
@@ -34,19 +33,24 @@ class EmpAppraisalReportController extends Controller
             ->where('ei.emp_status', 'Active')
             ->where('ei.emp_type', 'Permanent')
             ->whereRaw("STR_TO_DATE(ei.doj, '%d-%b-%Y') <= DATE_SUB(CURDATE(), INTERVAL 1 YEAR)")
+            ->where(function ($query) {
+                $query->where('ei.company_type', 'SBU')
+                    ->where(function ($query) {
+                        $query->where('ei.company_id', '!=', 12);
+                    });
+            })
             ->select('eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
                 'eas.HR_promotionCheckbox',
                 'eas.HoBupromotionCheckbox',
-                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id','vkp.avg_own_percent','ei.office_location','eas.emp_mid as emp_mid')
+                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id', 'vkp.avg_own_percent', 'ei.office_location', 'eas.emp_mid as emp_mid')
 
             ->groupBy('eas.id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
                 'eas.HR_promotionCheckbox',
                 'eas.HoBupromotionCheckbox',
-                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id','vkp.avg_own_percent','ei.office_location')
+                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id', 'vkp.avg_own_percent', 'ei.office_location')
             ->get();
 
         return view('appraisal.report.indexAllEmp', compact('periods', 'EmpAppraisalScores', 'companies'));
-
 
         // previous code
         // $EmpAppraisalScores = DB::table('emp_appraisal_scores as eas')
@@ -315,7 +319,12 @@ class EmpAppraisalReportController extends Controller
             ->where('ei.emp_status', 'Active')
             ->where('ei.emp_type', 'Permanent')
             ->whereRaw("STR_TO_DATE(ei.doj, '%d-%b-%Y') <= DATE_SUB(CURDATE(), INTERVAL 1 YEAR)")
-
+            ->where(function ($query) {
+                $query->where('ei.company_type', 'SBU')
+                    ->where(function ($query) {
+                        $query->where('ei.company_id', '!=', 12);
+                    });
+            })
             ->when($company, function ($query, $company) {
                 return $query->where('ei.company', $company);
             })
@@ -325,11 +334,11 @@ class EmpAppraisalReportController extends Controller
             ->select('eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
                 'eas.HR_promotionCheckbox',
                 'eas.HoBupromotionCheckbox',
-                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id','vkp.avg_own_percent','ei.office_location','eas.emp_mid as emp_mid')
+                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id', 'vkp.avg_own_percent', 'ei.office_location', 'eas.emp_mid as emp_mid')
             ->groupBy('eas.id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
                 'eas.HR_promotionCheckbox',
                 'eas.HoBupromotionCheckbox',
-                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id','vkp.avg_own_percent','ei.office_location')
+                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id', 'vkp.avg_own_percent', 'ei.office_location')
             ->get();
 
         $spreadsheet = new Spreadsheet();
@@ -394,7 +403,7 @@ class EmpAppraisalReportController extends Controller
         foreach ($EmpAppraisalScores as $score) {
             // $sal_hists = salary_ms::where('emp_mid', $score->emp_mid)->orderBy('salary_ms.effective_from','desc')->limit(2)->get();
             $sal_hists = DB::table('salary_ms')
-            ->selectRaw('id,emp_mid,entry_type,
+                ->selectRaw('id,emp_mid,entry_type,
                 gross_salary,
                 status,
                 effective_from,
@@ -402,9 +411,9 @@ class EmpAppraisalReportController extends Controller
                     LAG(gross_salary) OVER (PARTITION BY emp_mid ORDER BY effective_from),
                     gross_salary
                 ) AS changed_salary,f_month_to_year(TIMESTAMPDIFF(MONTH,LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),effective_from)) AS diff_months')
-            ->where('emp_mid', $score->emp_mid)
-            ->orderBy('effective_from','desc')
-            ->limit(2)->get();
+                ->where('emp_mid', $score->emp_mid)
+                ->orderBy('effective_from', 'desc')
+                ->limit(2)->get();
 
             $all_salaries = [];
 
@@ -416,17 +425,17 @@ class EmpAppraisalReportController extends Controller
             $pre_salary = implode(", \n", $all_salaries);
 
             // Employee Details
-            $empDetails = $score->full_name . "\n" . $score->desig_name ;
-            $emp_dept  = $score->depart_name;
+            $empDetails = $score->full_name . "\n" . $score->desig_name;
+            $emp_dept   = $score->depart_name;
             // dd($emp_dept);
-            $company = $score->company;
+            $company  = $score->company;
             $location = $score->office_location;
             // ID & Job Age
             $idJobAge = $score->emp_code . ' | ' . $score->machine_id . "\n" . $score->doj . ' | ' . $score->job_age;
-            $retVal =number_format($score->avg_own_percent*60 /100,2);
-            if($retVal > 60){
+            $retVal   = number_format($score->avg_own_percent * 60 / 100, 2);
+            if ($retVal > 60) {
                 $retVal = 60;
-            }else{
+            } else {
                 $retVal = $retVal;
             }
             $self = 'Kpi: ' . $retVal;
@@ -440,19 +449,19 @@ class EmpAppraisalReportController extends Controller
 
             $lmPercent = $score->incremented_amount ? (($score->incremented_amount + $score->lm_salary_increment) / $score->gross_salary) * 100 : 0;
 
-            $lmRec     =number_format($lmAmount, 0);
-            $lmRecOthers =  number_format($lmPercent, 2) . '%';
+            $lmRec       = number_format($lmAmount, 0);
+            $lmRecOthers = number_format($lmPercent, 2) . '%';
             $lmRecOthers .= "\nMarket adj.: " . number_format($score->lm_salary_increment, 0);
             $lmRecOthers .= "\nAuto Inc.: " . number_format($score->incremented_amount, 0);
             // HOBU Recommendation
-            $hobuPercent = $score->hobu_salary_increment ? ($score->hobu_salary_increment / $score->gross_salary) * 100 : 0;
-            $hobuRec     = number_format($score->hobu_salary_increment, 0);
-            $hobuRecOthers =  number_format($hobuPercent, 2) . '%';
+            $hobuPercent   = $score->hobu_salary_increment ? ($score->hobu_salary_increment / $score->gross_salary) * 100 : 0;
+            $hobuRec       = number_format($score->hobu_salary_increment, 0);
+            $hobuRecOthers = number_format($hobuPercent, 2) . '%';
 
             // HR Recommendation
 
             $hrPercent = $score->hr_salary_increment > 0 ? ($score->hr_salary_increment / $score->gross_salary) * 100 : 0;
-            $hrRec     =  number_format($score->hr_salary_increment, 0);
+            $hrRec     = number_format($score->hr_salary_increment, 0);
             $hrPer     = number_format($hrPercent, 2) . '%';
             // Promotions
             $promos = '';
