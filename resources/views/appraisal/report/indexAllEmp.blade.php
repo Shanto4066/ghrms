@@ -174,21 +174,21 @@
                                     LM: <span class="w3-text-black">Yes</span>
                                     (<b>{{ $eas->lm_recomended_designation }}</b>)
                                 @else
-                                    LM:<span class="badge-danger">No</span>
+                                    LM:<span class="badge-danger">-</span>
                                 @endif
                                 <br>
                                 @if ($eas->HoBupromotionCheckbox == 1)
                                     Hobu: <span class="w3-text-black">Yes
                                         (<b>{{ $eas->hobu_recomended_designation }}</b>)</span>
                                 @else
-                                    Hobu: <span class="badge-danger">No</span>
+                                    Hobu: <span class="badge-danger">-</span>
                                 @endif
                                 <br>
                                 @if ($eas->HR_promotionCheckbox == 1)
                                     HR: <span class="w3-text-black">Yes
                                         (<b>{{ $eas->hr_recomended_designation }}</b>)</span>
                                 @else
-                                    HR: <span class="badge-danger">No</span>
+                                    HR: <span class="badge-danger">-</span>
                                 @endif
 
 
