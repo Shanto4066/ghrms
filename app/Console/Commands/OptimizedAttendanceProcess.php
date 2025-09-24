@@ -173,7 +173,8 @@ class OptimizedAttendanceProcess extends Command
                 'e.company_type',
                 'e.company_id',
                 'e.shift_id',
-                's.in_time_grace_period'
+                's.in_time_grace_period',
+                's.in_Time as shift_in_time'
             ])
             ->offset($offset)
             ->limit($chunkSize)
@@ -305,8 +306,8 @@ class OptimizedAttendanceProcess extends Command
         $actualOuttime = $inout && $inout->outtime ? substr((string) $inout->outtime, 0, 5) : null;
         $src = $inout->src ?? null;
 
-        // Calculate grace time threshold
-        $graceThreshold = $this->calculateGraceThreshold($emp->in_time_grace_period);
+        // Calculate grace time threshold using shift data (like stored procedure)
+        $graceThreshold = $this->calculateGraceThreshold($emp->in_time_grace_period, $emp->shift_in_time);
 
         // Determine status using the same logic as MySQL function
         $status = $this->getAttendanceStatus(
@@ -412,14 +413,50 @@ class OptimizedAttendanceProcess extends Command
         return 'Late';
     }
 
-    private function calculateGraceThreshold(int $graceMinutes): ?string
+    private function calculateGraceThreshold($gracePeriod, $shiftInTime = null): ?string
     {
+        if (!$gracePeriod) {
+            return null;
+        }
+
+        // If gracePeriod is a time string (e.g., '10:15:00'), use it directly
+        if (is_string($gracePeriod) && strpos($gracePeriod, ':') !== false) {
+            try {
+                $graceTime = Carbon::createFromFormat('H:i:s', $gracePeriod);
+                return $graceTime->format('H:i');
+            } catch (\Throwable $e) {
+                try {
+                    $graceTime = Carbon::createFromFormat('H:i', $gracePeriod);
+                    return $graceTime->format('H:i');
+                } catch (\Throwable $e2) {
+                    return null;
+                }
+            }
+        }
+
+        // If gracePeriod is minutes (integer), calculate from shift time
+        $graceMinutes = (int) $gracePeriod;
         if ($graceMinutes <= 0) {
             return null;
         }
 
-        // Assuming standard 9:00 AM start time - you may need to adjust this
-        $baseTime = Carbon::createFromTime(9, 0, 0);
+        // Use shift time as base (like stored procedure does)
+        if ($shiftInTime) {
+            try {
+                $baseTime = Carbon::createFromFormat('H:i:s', $shiftInTime);
+            } catch (\Throwable $e) {
+                try {
+                    $baseTime = Carbon::createFromFormat('H:i', $shiftInTime);
+                } catch (\Throwable $e2) {
+                    // If shift time is invalid, return null (no grace period)
+                    return null;
+                }
+            }
+        } else {
+            // If no shift time, return null (no grace period)
+            return null;
+        }
+
         $threshold = $baseTime->copy()->addMinutes($graceMinutes);
         return $threshold->format('H:i');
     }
