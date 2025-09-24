@@ -13,7 +13,6 @@ class Kernel extends ConsoleKernel
      * @var array
      */
     protected $commands = [
-        \App\Console\Commands\ProcessAttendance::class,
         \App\Console\Commands\OptimizedAttendanceProcess::class,
         \App\Console\Commands\UpdateLateStatus::class,
         \App\Console\Commands\CleanupLogs::class,
