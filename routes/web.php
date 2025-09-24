@@ -452,6 +452,9 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/get-emails', [EmailController::class, 'getDate'])->name('email.get-emails');
     Route::get('/delete-item-emails', [EmailController::class, 'delete'])->name('email.delete-emails-item');
 
+    Route::get('/email-creation-request-form', [EmailController::class, 'creationRequestForm'])->name('email.creationRequestForm');
+
+
     //email assign part
     Route::get('/email-assign-list', [EmailAssignController::class, 'index'])->name('emailAssign.dashboard');
     Route::get('/get-email-assign', [EmailAssignController::class, 'getDate'])->name('emailAssign.get-email-assign');

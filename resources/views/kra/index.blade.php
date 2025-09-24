@@ -189,7 +189,7 @@
         function new_button() {
             //check role
             var role = "{{ Auth::user()->role_id }}";
-            if (role != 1) {
+            if ((role != 1) && (role != 12)) {
                 message('You are not authorized to access this page!', '#FF0000', 'white', 'error', 'Error');
                 return false;
             }

@@ -92,4 +92,10 @@ class EmailController extends Controller
         }
     }
 
+    public function creationRequestForm()
+    {
+        return view('domain.email.requestForm');
+
+    }
+
 }
