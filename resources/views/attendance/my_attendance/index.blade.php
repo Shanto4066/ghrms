@@ -13,6 +13,16 @@
             width: 80px;
             overflow: hidden;
         }
+        .golden_badge {
+            background-color: #c7cc4497;
+            color: #487149;
+            text-align: center;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: .8rem;
+            width: 80px;
+            overflow: hidden;
+        }
 
         .red_badge {
             background-color: #ff416d59;
@@ -1053,6 +1063,7 @@
                             var dayName = moment(row.att_date).format("ddd");
                             var rIntime = row.intime;
                             var rStatus = row.status;
+                            console.log(rIntime);
 
                             if (dayName == 'Fri' || dayName == 'Sat') {
                                 if (rIntime != null) {
@@ -1121,13 +1132,22 @@
                         className: 'text-center',
                         render: function(data, type, row) {
                             var status = row.status;
+                            var dayName = moment(row.att_date).format("ddd");
+
                             var html = '';
                             if (status == 'Present') {
+                                if (dayName == 'Fri' || dayName == 'Sat') {
+                                    html +=
+                                        '<span class="badge golden_badge "> ';
+                                    html += row.status;
+                                    html += ' </span>';
+                                }else{
 
-                                html +=
-                                    '<span class="badge green_badge "> ';
-                                html += row.status;
-                                html += ' </span>';
+                                    html +=
+                                        '<span class="badge green_badge "> ';
+                                    html += row.status;
+                                    html += ' </span>';
+                                }
                             } else if (status == 'Absent') {
 
                                 html +=
