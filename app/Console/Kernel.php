@@ -14,7 +14,9 @@ class Kernel extends ConsoleKernel
      */
     protected $commands = [
         \App\Console\Commands\ProcessAttendance::class,
+        \App\Console\Commands\OptimizedAttendanceProcess::class,
         \App\Console\Commands\UpdateLateStatus::class,
+        \App\Console\Commands\CleanupLogs::class,
     ];
 
     /**
@@ -25,10 +27,23 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
-        // Run birthday wishes check daily at 06:30 PM
+
+        // Run birthday wishes check daily at 01:00 AM
         $schedule->command('birthday:wishes')->dailyAt('01:00');
+
+        // Run optimized attendance processing every 5 minutes
+        // This replaces the old ProcessAttendance command
+        $schedule->command('attendance:optimized --days=15')
+            ->everyFiveMinutes()
+            ->withoutOverlapping()
+            ->runInBackground()
+            ->appendOutputTo(storage_path('logs/attendance-processing.log'));
+
         // Run late status update daily at 11:00 PM
         $schedule->command('attendance:update-late-status')->dailyAt('23:00');
+
+        // Optional: Run a cleanup command to remove old log files
+        $schedule->command('logs:cleanup --days=30')->dailyAt('02:00');
     }
 
     /**
