@@ -133,7 +133,8 @@
                                                 @foreach ($empsws as $emp)
                                                     <option value="{{ $emp->id }}"
                                                         {{ $emp->id == $emp_mid ? 'selected' : '' }}>
-                                                        {{ Str::ucfirst($emp->full_name) }} [{{ $emp->designation->desig_name ?? '' }},
+                                                        {{ Str::ucfirst($emp->full_name) }}
+                                                        [{{ $emp->designation->desig_name ?? '' }},
                                                         @if ($emp->company_type == 'SBU')
                                                             {{ $emp->sbuCompany->sbu_name ?? '' }}
                                                         @elseif ($emp->company_type == 'BU')
@@ -141,7 +142,8 @@
                                                         @elseif ($emp->company_type == 'BO')
                                                             {{ $emp->brandCompany->brand_name ?? '' }}
                                                         @endif
-                                                        ,{{ $emp->emp_code ?? '' }},{{ $emp->machine_id ?? '' }}]</option>
+                                                        ,{{ $emp->emp_code ?? '' }},{{ $emp->machine_id ?? '' }}]
+                                                    </option>
                                                 @endforeach
                                             </select>
                                             <label for="status">Employee</label>
@@ -252,7 +254,8 @@
                 </div>
             </div>
         </div>
-        <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable" width="100%">
+        <table class="table table-responsive border table-bordered table-striped table-hover" id="EntryTable"
+            width="100%">
             <thead>
                 <tr class="intro-y-">
                     <th>SL#</th>
@@ -625,12 +628,27 @@
                             var rIntime = row.intime;
                             var rStatus = row.status;
 
-                            if (rStatus=='Weekend' && rIntime!=null || rStatus=='Holiday' && rIntime!=null) {
-                                var html = '';
-                                html += '<div class="d-block">';
-                                html += '<div class="titles" >' + dayName + ' <i class="fa-solid fa-crown" style="color:#0066ff"></i></div>';
-                                html += '</div>';
-                                return html;
+                            // if (rStatus=='Weekend' && rIntime!=null || rStatus=='Holiday' && rIntime!=null) {
+                            //     var html = '';
+                            //     html += '<div class="d-block">';
+                            //     html += '<div class="titles" >' + dayName + ' <i class="fa-solid fa-crown" style="color:#0066ff"></i></div>';
+                            //     html += '</div>';
+                            //     return html;
+                            if (dayName == 'Fri' || dayName == 'Sat') {
+                                if (rIntime != null) {
+                                    var html = '';
+                                    html += '<div class="d-block">';
+                                    html += '<div class="titles" >' + dayName +
+                                        ' <i class="fa-solid fa-crown" style="color:#0066ff"></i></div>';
+                                    html += '</div>';
+                                    return html;
+                                } else {
+                                    var html = '';
+                                    html += '<div class="d-block">';
+                                    html += '<div class="titles" >' + dayName + '</div>';
+                                    html += '</div>';
+                                    return html;
+                                }
                             } else {
                                 var html = '';
                                 html += '<div class="d-block">';
