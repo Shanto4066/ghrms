@@ -13,6 +13,7 @@ class Kernel extends ConsoleKernel
      * @var array
      */
     protected $commands = [
+        \App\Console\Commands\ConsolidateAttendanceData::class,
         \App\Console\Commands\OptimizedAttendanceProcess::class,
         \App\Console\Commands\UpdateLateStatus::class,
         \App\Console\Commands\CleanupLogs::class,
@@ -30,8 +31,14 @@ class Kernel extends ConsoleKernel
         // Run birthday wishes check daily at 01:00 AM
         $schedule->command('birthday:wishes')->dailyAt('01:00');
 
-        // Run optimized attendance processing every 5 minutes
-        // This replaces the old ProcessAttendance command
+        // Consolidate raw attendance data every 5 minutes (runs first)
+        $schedule->command('attendance:consolidate --days=15')
+            ->everyFiveMinutes()
+            ->withoutOverlapping()
+            ->runInBackground()
+            ->appendOutputTo(storage_path('logs/attendance-consolidation.log'));
+
+        // Run optimized attendance processing every 5 minutes (runs after consolidation)
         $schedule->command('attendance:optimized --days=15')
             ->everyFiveMinutes()
             ->withoutOverlapping()
