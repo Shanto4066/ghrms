@@ -138,9 +138,7 @@ class ConsolidateAttendanceData extends Command
                     'att_date' => $attDate,
                     'intime' => $intime,
                     'outtime' => $outtime,
-                    'src' => $src,
-                    'created_at' => now(),
-                    'updated_at' => now()
+                    'src' => $src
                 ]);
             }
 
@@ -160,8 +158,7 @@ class ConsolidateAttendanceData extends Command
                         ->update([
                             'intime' => $intime,
                             'outtime' => $outtime,
-                            'src' => $src,
-                            'updated_at' => now()
+                            'src' => $src
                         ]);
                 }
 
