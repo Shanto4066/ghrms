@@ -333,9 +333,10 @@ class OptimizedAttendanceProcess extends Command
         // Get existing status
         $existing = $existingStatus[$emp->machine_id] ?? null;
         $oldStatus = $existing->status ?? null;
+        $attLogId = $existing->id ?? null;
 
         // Apply status transition logic
-        $finalStatus = $this->applyStatusTransitionLogic($status, $oldStatus, $actualIntime, $actualOuttime, $workingHour, $src);
+        $finalStatus = $this->applyStatusTransitionLogic($status, $oldStatus, $actualIntime, $actualOuttime, $workingHour, $src, $attLogId);
 
         // Prepare data for upsert
         $upsertData = [
@@ -487,7 +488,8 @@ class OptimizedAttendanceProcess extends Command
         ?string $intime,
         ?string $outtime,
         ?string $workingHour,
-        ?string $src
+        ?string $src,
+        ?int $attLogId = null
     ): string {
         // Apply the same logic as the stored procedure
         if ($newStatus === 'Holiday') {
@@ -503,6 +505,11 @@ class OptimizedAttendanceProcess extends Command
         }
 
         if ($newStatus === 'Late' && in_array($oldStatus, ['Late','Late Applied', 'Late Approved'], true)) {
+            // If already has approval status, check for higher priority
+            if ($attLogId && in_array($oldStatus, ['Late Applied', 'Late Approved'], true)) {
+                $correctStatus = $this->getCorrectLateStatus($attLogId);
+                return $correctStatus;
+            }
             return $oldStatus;
         }
 
@@ -535,6 +542,26 @@ class OptimizedAttendanceProcess extends Command
 
         // If none of the above conditions match, return Processing..
         return 'Processing..';
+    }
+
+    private function getCorrectLateStatus(int $attLogId): string
+    {
+        // Get all approval statuses for this attendance log
+        $approvalStatuses = DB::table('late_approval_logs')
+            ->where('att_log_mid', $attLogId)
+            ->pluck('status')
+            ->toArray();
+
+        // Priority order: Late Approved > Late Applied > Late
+        if (in_array('Late Approved', $approvalStatuses)) {
+            return 'Late Approved';
+        }
+
+        if (in_array('Late Applied', $approvalStatuses)) {
+            return 'Late Applied';
+        }
+
+        return 'Late';
     }
 
     private function handleExistingRecord(array $upsertData, $existing, string $newStatus, ?string $oldStatus): array
