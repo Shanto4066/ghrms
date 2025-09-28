@@ -502,8 +502,8 @@ class OptimizedAttendanceProcess extends Command
             return 'Present';
         }
 
-        if ($newStatus === 'Late' && in_array($oldStatus, ['Late Applied', 'Late Approved'], true)) {
-            return 'Late';
+        if ($newStatus === 'Late' && in_array($oldStatus, ['Late','Late Applied', 'Late Approved'], true)) {
+            return $oldStatus;
         }
 
         if ($oldStatus === 'Weekend' && in_array($newStatus, ['Present', 'Late', 'Absent'], true)) {
