@@ -120,7 +120,7 @@
                                             <div class="col-md-12 mb-3 ">
                                                 <div class="form-label-group in-border mt-3">
                                                     <select class="custom-select w-100 form-control select2"
-                                                        id="leave_entitlement_id" onchange="leaveType()"
+                                                        id="leave_entitlement_id"
                                                         name="leave_entitlement_id" form="myform">
                                                         <option value="" selected>Choose...</option>
 
