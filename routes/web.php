@@ -364,6 +364,13 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/employee-entitlement-details/{emp_id}/{leave_type}/{policy_type}/{prodata_type}/{leave_period?}', [LeaveEntitlementController::class, 'employeeDetails'])->name('leave-entitlement.empDetails');
     Route::get('/company-employee-entitlement-details/{company_type}/{com_id}/{leave_type}/{policy_type}/{prodata_type}', [LeaveEntitlementController::class, 'companyEmployee'])->name('leave-entitlement.companyEmployee');
 
+    // leave_deduction
+    Route::get('/leave-deduction', [LeaveEntitlementController::class, 'leaveDeduction'])->name('leave_deduction');
+    Route::get('/get-leave-type-by-date', [LeaveEntitlementController::class, 'getLeavesType'])->name('get.leaveType');
+    Route::get('/get-all-deducted-leave', [LeaveEntitlementController::class, 'getalldeductedLeave'])->name('get.all-deducted-leave');
+    Route::post('/leave-deduction/{id}', [LeaveEntitlementController::class, 'deleteDeduction'])->name('get.deleteDeduction');
+    Route::post('/store-leave-deduaction', [LeaveEntitlementController::class, 'storeLeaveDeducation'])->name('store.storeLeaveDeducation');
+
     // Leave Management
     Route::get('/leave-application', [LeaveController::class, 'index'])->name('leave_application');
     Route::get('/all-leave-list', [LeaveController::class, 'allLeaveApplicationList'])->name('all_leave_application_list');//HR Admin role

@@ -186,6 +186,15 @@ class SideMenu
                                 'title'      => 'Entitlements',
                             ],
 
+                            'leave_deduction' => [
+                                'icon'       => 'airplay',
+                                'route_name' => 'leave_deduction',
+                                'params'     => [
+                                    'layout' => 'side-menu',
+                                ],
+                                'title'      => 'Leave Deduction',
+                            ],
+
                         ],
                     ],
 
@@ -266,7 +275,7 @@ class SideMenu
                 ],
                 'title'      => 'PIM',
             ],
-            
+
 
             'Attendance'    => [
                 'icon'     => 'clock',
