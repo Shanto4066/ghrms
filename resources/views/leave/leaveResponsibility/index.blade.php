@@ -471,7 +471,16 @@
                     "defaultContent": "-",
                     "targets": "_all",
                     // "orderable": false,
-                }],
+                },
+                {
+                    targets: 1,
+                    responsivePriority: 1
+                },
+                {
+                    targets: 6,
+                    responsivePriority: 2
+                }
+            ],
                 columns: [{
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex'
