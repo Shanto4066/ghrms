@@ -102,7 +102,6 @@
                                                             id="from_date_multi" autocomplete="off">
                                                         <label for="from_date_multi">From Date</label>
                                                     </div>
-
                                                 </div>
                                             </div>
 
@@ -123,8 +122,6 @@
                                                         id="leave_entitlement_id"
                                                         name="leave_entitlement_id" form="myform">
                                                         <option value="" selected>Choose...</option>
-
-
                                                     </select>
                                                     <label for="leave_entitlement_id">Leave Type</label>
                                                 </div>
@@ -141,14 +138,13 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-6 col-sm-6 col-lg-6 " id="space-increase-for-note">
+                                            <div class="col-md-6 col-sm-6 col-lg-6" id="space-increase-for-note">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
                                                         <textarea type="text" form="myform" class="form-control" name="note" id="note" placeholder="note"
                                                             cols="1" rows="1"></textarea>
                                                         <label for="note">Note</label>
                                                     </div>
-
                                                 </div>
                                             </div>
 
@@ -156,8 +152,6 @@
                                                 id="type" value="1">
                                             <input type="hidden" class="leave_ded_id" form="myform"
                                                 name="leave_ded_id" id="leave_ded_id" value="0">
-
-
                                         </div>
                                     </div>
                                 </div>
