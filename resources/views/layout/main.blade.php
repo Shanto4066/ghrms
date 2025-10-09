@@ -108,28 +108,28 @@
         @yield('script')
     </body>
     <script>
-        // var source = new EventSource("{{ URL('/sse-updates') }}");
+        var source = new EventSource("{{ URL('/sse-updates') }}");
 
-        // source.onmessage = function(event) {
-        //     let ac = JSON.parse(event.data);
-        //     $('.notificationCount').addClass('bg-danger')
-        //     $('.notificationCount').html(ac.cnt)
-        //     $("#notification_details").html('');
-        //     $.each(ac.senderInfo, function(key, value) {
-        //         var rt = "'" + value.route_type + "'";
-        //         if (value.is_read == 0) {
-        //             $("#notification_details").append('<div onclick="routeAction('+value.id+','+rt+')" class="cursor-pointer position-relative d-flex align-items-center mt-5 border rounded w3-light-grey p-1"><div class="ms-2 overflow-hidden"><div class="d-flex justify-content-between"><a class="fw-bolder fs-1 truncate me-5 dark-text-gray-300">'+value.message+'</a><div class="fs-xs text-gray-500 text-nowrap">'+value.time+'</div></div><div class="w-full truncate text-gray-600 mt-0.5">Action By : '+value.name+' </div></div></div>')
-        //         } else {
-        //             $("#notification_details").append(
-        //                 '<div onclick="routeAction('+value.id+','+rt+')" class="cursor-pointer position-relative d-flex align-items-center mt-5 border rounded p-1"><div class="ms-2 overflow-hidden"><div class="d-flex justify-content-between"><a class="fw-bolder fs-1 truncate me-5 dark-text-gray-300">'+value.message+'</a><div class="fs-xs text-gray-500 text-nowrap">'+value.time+'</div></div><div class="w-full truncate text-gray-600 mt-0.5">Action By : '+value.name+' </div></div></div>')
-        //         }
+        source.onmessage = function(event) {
+            let ac = JSON.parse(event.data);
+            $('.notificationCount').addClass('bg-danger')
+            $('.notificationCount').html(ac.cnt)
+            $("#notification_details").html('');
+            $.each(ac.senderInfo, function(key, value) {
+                var rt = "'" + value.route_type + "'";
+                if (value.is_read == 0) {
+                    $("#notification_details").append('<div onclick="routeAction('+value.id+','+rt+')" class="cursor-pointer position-relative d-flex align-items-center mt-5 border rounded w3-light-grey p-1"><div class="ms-2 overflow-hidden"><div class="d-flex justify-content-between"><a class="fw-bolder fs-1 truncate me-5 dark-text-gray-300">'+value.message+'</a><div class="fs-xs text-gray-500 text-nowrap">'+value.time+'</div></div><div class="w-full truncate text-gray-600 mt-0.5">Action By : '+value.name+' </div></div></div>')
+                } else {
+                    $("#notification_details").append(
+                        '<div onclick="routeAction('+value.id+','+rt+')" class="cursor-pointer position-relative d-flex align-items-center mt-5 border rounded p-1"><div class="ms-2 overflow-hidden"><div class="d-flex justify-content-between"><a class="fw-bolder fs-1 truncate me-5 dark-text-gray-300">'+value.message+'</a><div class="fs-xs text-gray-500 text-nowrap">'+value.time+'</div></div><div class="w-full truncate text-gray-600 mt-0.5">Action By : '+value.name+' </div></div></div>')
+                }
 
-        //     });
+            });
 
-        // }
+        }
 
-        // function routeAction(id, rt) {
-        //     window.location.href = route('readSingle', [id,rt]);
-        // }
+        function routeAction(id, rt) {
+            window.location.href = route('readSingle', [id,rt]);
+        }
     </script>
 @endsection
