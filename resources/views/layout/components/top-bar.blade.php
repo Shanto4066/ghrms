@@ -47,11 +47,11 @@
                 <div id="notification_details" style="height: 300px;overflow: hidden;overflow-y: scroll">
                     @foreach ($notifications_details->where('to_user', Auth::user()->emp_id)->get() as $noti)
                         @if ($noti->is_read == 0)
-                            <div onclick="routeAction({{ $noti->id }},'{{ $noti->route_type }}')" class="cursor-pointer position-relative d-flex align-items-center mt-2 border rounded w3-light-grey p-1">
+                            <div onclick="routeAction({{ $noti->id }},'{{ $noti->route_type }}')" class="cursor-pointer position-relative mt-2 border rounded w3-light-grey p-1">
                                 <div class="ms-2 overflow-hidden">
                                     <div class="d-flex justify-content-between">
                                         <a class="fw-medium truncate me-5 dark-text-gray-300">{{ $noti->message }}</a>
-                                        <div class="fs-xs text-gray-500 text-nowrap-">{{ $noti->time }}</div>
+                                        <div class="fs-xs text-gray-500 text-nowrap">{{ $noti->time }}</div>
                                     </div>
                                     <div class="w-full truncate text-gray-600 mt-0.5">Action By : {{ $noti->name }}
                                     </div>
@@ -59,11 +59,11 @@
                             </div>
                         @else
                             <div onclick="routeAction({{ $noti->id }},'{{ $noti->route_type }}')"
-                                class="cursor-pointer position-relative d-flex align-items-center mt-2 border rounded p-1">
+                                class="cursor-pointer position-relative  mt-2 border rounded p-1">
                                 <div class="ms-2 overflow-hidden">
-                                    <div class="d-flex align-items-center">
+                                    <div class="d-flex justify-content-between align-items-center">
                                         <a class="fw-medium truncate me-5 dark-text-gray-300">{{ $noti->message }}</a>
-                                        <div class="fs-xs text-gray-500 ms-auto text-nowrap">{{ $noti->time }}</div>
+                                        <div class="fs-xs text-gray-500 text-nowrap">{{ $noti->time }}</div>
                                     </div>
                                     <div class="w-full truncate text-gray-600 mt-0.5">Action By : {{ $noti->name }}
                                     </div>
