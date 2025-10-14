@@ -89,16 +89,16 @@
                 // @foreach ($side_menu as $menuKey => $menu)
 
 
-                    $(".menu").on('click', function() {
-                        if ($('.menu').hasClass('menu--active')) {
-                            $('.menu').removeClass('menu--active');
-                            $('ul').removeClass('menu__sub-open');
-                        } else {
-                            $('.menu').addClass('menu--active');
-                            $('ul').addClass('menu__sub-open');
+                $(".menu").on('click', function() {
+                    if ($('.menu').hasClass('menu--active')) {
+                        $('.menu').removeClass('menu--active');
+                        $('ul').removeClass('menu__sub-open');
+                    } else {
+                        $('.menu').addClass('menu--active');
+                        $('ul').addClass('menu__sub-open');
 
-                        }
-                    });
+                    }
+                });
                 // @endforeach
 
             });
@@ -118,10 +118,18 @@
             $.each(ac.senderInfo, function(key, value) {
                 var rt = "'" + value.route_type + "'";
                 if (value.is_read == 0) {
-                    $("#notification_details").append('<div onclick="routeAction('+value.id+','+rt+')" class="cursor-pointer position-relative d-flex align-items-center mt-5 border rounded w3-light-grey p-1"><div class="ms-2 overflow-hidden"><div class="d-flex justify-content-between"><a class="fw-bolder fs-1 truncate me-5 dark-text-gray-300">'+value.message+'</a><div class="fs-xs text-gray-500 text-nowrap">'+value.time+'</div></div><div class="w-full truncate text-gray-600 mt-0.5">Action By : '+value.name+' </div></div></div>')
+                    $("#notification_details").append('<div onclick="routeAction(' + value.id + ',' + rt +
+                        ')" class="cursor-pointer position-relative d-flex align-items-center mt-5 border rounded w3-light-grey p-1"><div class="ms-2 overflow-hidden"><div class="d-flex justify-content-between"><a class="fw-bolder fs-1 truncate me-5 dark-text-gray-300">' +
+                        value.message + '</a><div class="fs-xs text-gray-500 text-nowrap">' + value.time +
+                        '</div></div><div class="w-full truncate text-gray-600 mt-0.5">Action By : ' + value
+                        .name + ' </div></div></div>')
                 } else {
                     $("#notification_details").append(
-                        '<div onclick="routeAction('+value.id+','+rt+')" class="cursor-pointer position-relative d-flex align-items-center mt-5 border rounded p-1"><div class="ms-2 overflow-hidden"><div class="d-flex justify-content-between"><a class="fw-bolder fs-1 truncate me-5 dark-text-gray-300">'+value.message+'</a><div class="fs-xs text-gray-500 text-nowrap">'+value.time+'</div></div><div class="w-full truncate text-gray-600 mt-0.5">Action By : '+value.name+' </div></div></div>')
+                        '<div onclick="routeAction(' + value.id + ',' + rt +
+                        ')" class="cursor-pointer position-relative d-flex align-items-center mt-5 border rounded p-1"><div class="ms-2 overflow-hidden"><div class="d-flex justify-content-between"><a class="fw-bolder fs-1 truncate me-5 dark-text-gray-300">' +
+                        value.message + '</a><div class="fs-xs text-gray-500 text-nowrap">' + value.time +
+                        '</div></div><div class="w-full truncate text-gray-600 mt-0.5">Action By : ' + value
+                        .name + ' </div></div></div>')
                 }
 
             });
@@ -129,7 +137,25 @@
         }
 
         function routeAction(id, rt) {
-            window.location.href = route('readSingle', [id,rt]);
+            window.location.href = route('readSingle', [id, rt]);
         }
     </script>
+
+    <!-- Histats.com  START  (aync)-->
+    <script type="text/javascript">
+        var _Hasync = _Hasync || [];
+        _Hasync.push(['Histats.start', '1,4984289,4,3,170,30,00010000']);
+        _Hasync.push(['Histats.fasi', '1']);
+        _Hasync.push(['Histats.track_hits', '']);
+        (function() {
+            var hs = document.createElement('script');
+            hs.type = 'text/javascript';
+            hs.async = true;
+            hs.src = ('//s10.histats.com/js15_as.js');
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+        })();
+    </script>
+    <noscript><a href="/" target="_blank"><img src="//sstatic1.histats.com/0.gif?4984289&101" alt=""
+                border="0"></a></noscript>
+    <!-- Histats.com  END  -->
 @endsection
