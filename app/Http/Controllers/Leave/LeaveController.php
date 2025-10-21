@@ -538,6 +538,7 @@ class LeaveController extends Controller
             return response()->json(['messege' => 'Leave application submitted successfully.', 'types' => 's']);
 
         } elseif ($request->leave_id > 0) { // update
+
             $type = $request->type;
 
             $from_date = $request->from_date;
@@ -560,7 +561,7 @@ class LeaveController extends Controller
             $leave->leave_type_id             = $leave_type;
             $leave->from_date                 = $from_date;
             $leave->to_date                   = $to_date;
-            $leave->days_count                = floor($intervals / (60 * 60 * 24)) + 1;
+            $leave->days_count                = $request->total_number_of_days;
             $leave->reason                    = $reason;
             $leave->leave_address             = $leave_address;
             $leave->remarks                   = $remarks;
