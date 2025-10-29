@@ -747,7 +747,7 @@
                         if(res.balance == 0){
                             message('You have no balance leave days', '#FF0000', 'white', 'error', 'error');
                             //reset select2
-                            $('#leave_type').select2('destroy');
+                            $('#leave_type').val('').trigger('change');
                             return;
                         }
                         if (res.max_days_apply > 0) {
