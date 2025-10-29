@@ -744,6 +744,10 @@
 
                         $(".leave_of_application_type").html(res.leave_name);
                         $(".number_of_days_available").html(res.balance);
+                        if(res.balance == 0){
+                            message('You have no balance leave days', '#FF0000', 'white', 'error', 'error');
+                            return;
+                        }
                         if (res.max_days_apply > 0) {
 
                             $(".policy_max_days_apply").html(res.max_days_apply);
