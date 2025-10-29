@@ -352,7 +352,7 @@
                             Cancel</button>
 
 
-                        <button type="button" onclick="FromsCheck();" form="myform"
+                        <button type="button" onclick="FromsCheck();" id="saveButton" form="myform"
                             class="btn-hover-sm color-5 hvr-grow"><i data-feather="save" class="w-5 h-5"></i>
                             Save</button>
                     </div>
@@ -746,6 +746,8 @@
                         $(".number_of_days_available").html(res.balance);
                         if(res.balance == 0){
                             message('You have no balance leave days', '#FF0000', 'white', 'error', 'error');
+                            //reset select2
+                            $('#leave_type').select2('destroy');
                             return;
                         }
                         if (res.max_days_apply > 0) {
