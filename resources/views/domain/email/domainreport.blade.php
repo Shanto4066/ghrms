@@ -112,7 +112,13 @@
                                 '<td>' + value.email + '</td>' +
                                 '<td>' +
                                 $.map(value.email_assign, function(ea) {
-                                    return ea.emp.f_name;
+                                    if(ea.emp){
+
+                                        return ea.emp.f_name;
+                                    }else{
+
+                                        return 'N/A';
+                                    }
                                 }).join('<br>') +
                                 '</td>' +
                                 '<td>' + value.status +'-' +
