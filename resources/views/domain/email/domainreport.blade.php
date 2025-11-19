@@ -115,7 +115,7 @@
                                     return ea.emp.f_name;
                                 }).join('<br>') +
                                 '</td>' +
-                                '<td>' + value.status +'-' +value.email_assign[0].status +
+                                '<td>' + value.status +'-' +
                                 '</td>' +
                                 '</tr>'
                             );
