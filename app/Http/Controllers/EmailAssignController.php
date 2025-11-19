@@ -1,17 +1,18 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Models\Domain\Email;
-use App\Models\Domain\EmailAssign;
-use App\Models\emp\Emp;
-use App\Models\emp\emp_contact;
-use App\Models\User;
-// use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\DB;
-use Yajra\DataTables\Facades\DataTables;
 use \PDF;
+use App\Models\User;
+use App\Models\emp\Emp;
+use App\Models\Domain\Email;
+use Illuminate\Http\Request;
+// use Barryvdh\DomPDF\Facade\Pdf;
+use App\Models\Domain\Domain;
+use App\Models\emp\emp_contact;
+use App\Models\Domain\EmailAssign;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\App;
+use Yajra\DataTables\Facades\DataTables;
 
 class EmailAssignController extends Controller
 {
@@ -249,11 +250,28 @@ class EmailAssignController extends Controller
             ->select('email.email as eemail', 'assign.*', 'info.company', 'info.full_name', 'info.depart_name')
             ->orderBy('info.department_id', 'asc')
             ->get();
-        $type = 'Company Wise Email Report';
+        $type     = 'Company Wise Email Report';
         $com_name = $com_name->text;
 
-        $pdf = PDF::loadView('domain.email.pdfReport', compact('data', 'com_name','type','date'));
+        $pdf = PDF::loadView('domain.email.pdfReport', compact('data', 'com_name', 'type', 'date'));
         return $pdf->download('email-assign-report-' . $date . '.pdf');
 
+    }
+
+    public function domainreport()
+    {
+        $domains = Domain::where('status', 'Active')->get();
+        return view('domain.email.domainreport', compact('domains'));
+    }
+
+    public function domainAssign(Request $request)
+    {
+        // dd($request->all());
+
+        $domain = $request->domain_name;
+
+        $emails = Email::with('emailAssign', 'emailAssign.emp')->where('doamin', $domain)->get();
+
+        return response()->json(['emails' => $emails]);
     }
 }

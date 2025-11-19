@@ -30,6 +30,19 @@
                     </div>
                     <div class="col-md-3">
                         <div class="card">
+                            <div class="card-header w3-purple">Domain Report</div>
+                            <div class="card-body">
+
+                                <ul>
+                                    <li class="">
+                                        <a href="{{ route('domainAssign.report') }}" style="font-size: 15px;">- Domain wise Report</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card">
                             <div class="card-header w3-teal">Phone & Ext Report</div>
                             <div class="card-body">
 
@@ -58,7 +71,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-3">
+                    <div class="col-md-3 mt-2">
                         <div class="card">
                             <div class="card-header w3-orange">Attendance Report</div>
                             <div class="card-body">
