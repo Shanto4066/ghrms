@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>Email Report</title>
+    <title>Domain wise Email Report</title>
 
     <style>
         .select2 {
@@ -33,7 +33,7 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">Email Report</h2>
+        <h2 class="fs-lg fw-medium me-auto">Domain wise Email Report</h2>
     </div>
     <div class="intro-y box mb-2">
         <div class="card">
