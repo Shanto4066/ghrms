@@ -266,16 +266,21 @@ class EmailAssignController extends Controller
 
     public function domainAssign(Request $request)
     {
-        // dd($request->all());
-
         $domain = $request->domain_name;
 
-        $emails   = Email::with('emailAssign', 'emailAssign.emp')->where('doamin', $domain)->get();
-        $type     = 'Domain Wise Email Report';
-        $dom_name = Domain::where('id', $domain)->first();
+        if($domain == 'all') {
+            $emails   = Email::with('emailAssign', 'emailAssign.emp')->get();
+            $dom_name = 'All';
 
-        $dom_name = $dom_name->domain_name;
+        }else{
+            $emails   = Email::with('emailAssign', 'emailAssign.emp')->where('doamin', $domain)->get();
+            $dom_name = Domain::where('id', $domain)->first();
+            $dom_name = $dom_name->domain_name;
+        }
+        $type     = 'Domain Wise Email Report';
+
         $date     = date('d-m-Y');
+
         return response()->json(['emails' => $emails, 'type' => $type, 'dom_name' => $dom_name, 'date' => $date]);
     }
 
@@ -283,11 +288,16 @@ class EmailAssignController extends Controller
     {
         $domain = $request->domain_name;
 
-        $data     = Email::with('emailAssign', 'emailAssign.emp')->where('doamin', $domain)->get();
-        $type     = 'Domain Wise Email Report';
-        $dom_name = Domain::where('id', $domain)->first();
+        if($domain == 'all') {
+            $data   = Email::with('emailAssign', 'emailAssign.emp')->get();
+            $dom_name = 'All';
+        }else{
+            $data   = Email::with('emailAssign', 'emailAssign.emp')->where('doamin', $domain)->get();
+            $dom_name = Domain::where('id', $domain)->first();
+            $dom_name = $dom_name->domain_name;
+        }
 
-        $dom_name = $dom_name->domain_name;
+        $type     = 'Domain Wise Email Report';
         $date     = date('d-m-Y');
 
         $pdf = PDF::loadView('domain.email.domainEmailAsignReport', compact('data', 'dom_name', 'type', 'date'));

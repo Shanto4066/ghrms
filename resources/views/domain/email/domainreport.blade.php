@@ -45,6 +45,7 @@
                             <label for=""><b>Company Type</b></label>
                             <select name="domain_name" class="form-control form-control-sm select2 mt-1" id="domain_name">
                                 <option value="">Select one</option>
+                                <option value="all">All Domain</option>
                                 @foreach ($domains as $domain)
                                     <option value="{{ $domain->id }}">{{ $domain->domain_name }}</option>
                                 @endforeach
@@ -109,7 +110,7 @@
                     success: function(response) {
 
                         $('#EntryTable').empty();
-                        console.log(response);
+
                         $('.type_date').html('<b>'+response.type + '<br> Date: ' + response.date+'</b>');
                         $('.domain_name').html('<b>'+response.dom_name+'</b>');
                         $('.numnber_email').html('<b>'+response.emails.length+'</b>');
