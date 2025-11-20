@@ -1,18 +1,18 @@
 <?php
 namespace App\Http\Controllers;
 
-use \PDF;
-use App\Models\User;
-use App\Models\emp\Emp;
-use App\Models\Domain\Email;
-use Illuminate\Http\Request;
-// use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\Domain\Domain;
-use App\Models\emp\emp_contact;
+use App\Models\Domain\Email;
 use App\Models\Domain\EmailAssign;
-use Illuminate\Support\Facades\DB;
+use App\Models\emp\Emp;
+use App\Models\emp\emp_contact;
+// use Barryvdh\DomPDF\Facade\Pdf;
+use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
+use \PDF;
 
 class EmailAssignController extends Controller
 {
@@ -270,16 +270,20 @@ class EmailAssignController extends Controller
 
         $domain = $request->domain_name;
 
-        $emails = Email::with('emailAssign', 'emailAssign.emp')->where('doamin', $domain)->get();
+        $emails   = Email::with('emailAssign', 'emailAssign.emp')->where('doamin', $domain)->get();
+        $type     = 'Domain Wise Email Report';
+        $dom_name = Domain::where('id', $domain)->first();
 
-        return response()->json(['emails' => $emails]);
+        $dom_name = $dom_name->domain_name;
+        $date     = date('d-m-Y');
+        return response()->json(['emails' => $emails, 'type' => $type, 'dom_name' => $dom_name, 'date' => $date]);
     }
 
     public function doaminEmailAssign(Request $request)
     {
         $domain = $request->domain_name;
 
-        $data = Email::with('emailAssign', 'emailAssign.emp')->where('doamin', $domain)->get();
+        $data     = Email::with('emailAssign', 'emailAssign.emp')->where('doamin', $domain)->get();
         $type     = 'Domain Wise Email Report';
         $dom_name = Domain::where('id', $domain)->first();
 

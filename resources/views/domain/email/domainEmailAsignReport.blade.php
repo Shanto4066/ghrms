@@ -47,7 +47,7 @@
     }
 </style>
 <div>
-    <h4 style="text-align: center">{{ $type }} </h4>
+    <h4 style="text-align: center">{{ $type }} <br> Date: {{ $date }}</h4>
     <div>
         <div style="float: left;"> Domain: {{ $dom_name }}</div>
         <div style="float: right;">Number of Email: {{ $data->count() }}</div>

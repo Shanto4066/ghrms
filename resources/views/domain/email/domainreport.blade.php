@@ -62,10 +62,16 @@
     </div>
 
     <div class="box p-5">
+        <h4 style="text-align: center; font-size: 20px;">
+            <span class="type_date"></span>
+        </h4>
+        <div>
+            <div style="float: left; font-size: 14px;"> <b>Domain: <span class="domain_name"></span></b></div>
+            <div style="float: right; font-size: 14px;"><b>Number of Email: <span class="numnber_email"></b></span></div>
+        </div>
         <table class="table table-hover table-striped" width="100%">
             <thead>
                 <th>SL#</th>
-                {{-- <th>Domain</th> --}}
                 <th>Email</th>
                 <th>Assigned</th>
                 <th>Status</th>
@@ -103,6 +109,10 @@
                     success: function(response) {
 
                         $('#EntryTable').empty();
+                        console.log(response);
+                        $('.type_date').html('<b>'+response.type + '<br> Date: ' + response.date+'</b>');
+                        $('.domain_name').html('<b>'+response.dom_name+'</b>');
+                        $('.numnber_email').html('<b>'+response.emails.length+'</b>');
                         $.each(response.emails, function(index, value) {
 
 
