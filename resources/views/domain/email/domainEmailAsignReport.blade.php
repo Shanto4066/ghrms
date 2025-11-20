@@ -75,6 +75,8 @@
                     <td>{{ $value->status }}-
                         @if ($value->emailAssign->count() > 0)
                             {{ $value->emailAssign->first()->status }}
+                        @else
+                        Open
                         @endif
                     </td>
                 </tr>
