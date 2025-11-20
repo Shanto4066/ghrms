@@ -72,7 +72,11 @@
                         <br>
                         @endforeach
                     </td>
-                    <td>{{ $value->status }}</td>
+                    <td>{{ $value->status }}-
+                        @if ($value->emailAssign->count() > 0)
+                            {{ $value->emailAssign->first()->status }}
+                        @endif
+                    </td>
                 </tr>
             @endforeach
         </tbody>
