@@ -38,7 +38,7 @@
     <div class="intro-y box mb-2">
         <div class="card">
             <div class="card-body">
-                <form action="{{ route('emailAssign.pdfReport') }}" method="post" id="">
+                <form action="{{ route('doaminEmailAssign.pdfReport') }}" method="post" id="">
                     @csrf
                     <div class="row">
                         <div class="col-md-3">
@@ -112,13 +112,7 @@
                                 '<td>' + value.email + '</td>' +
                                 '<td>' +
                                 $.map(value.email_assign, function(ea) {
-                                    if(ea.emp){
-
-                                        return ea.emp.f_name;
-                                    }else{
-
-                                        return 'N/A';
-                                    }
+                                    return ea.emp?.f_name ?? 'N/A';
                                 }).join('<br>') +
                                 '</td>' +
                                 '<td>' + (value.status) +

@@ -474,6 +474,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/email-report', [EmailAssignController::class, 'report'])->name('emailAssign.report');
     Route::get('/domain-report', [EmailAssignController::class, 'domainreport'])->name('domainAssign.report');
     Route::post('/domain-pdfReport', [EmailAssignController::class, 'domainAssign'])->name('domainAssign.pdfReport');
+    Route::post('/domain-email-assign-report', [EmailAssignController::class, 'doaminEmailAssign'])->name('doaminEmailAssign.pdfReport');
     Route::get('/get-email-report', [EmailAssignController::class, 'getreport'])->name('emailAssign.get-report');
     Route::post('/get-email-report-pdfs', [EmailAssignController::class, 'pdfReports'])->name('emailAssign.pdfReport');
 

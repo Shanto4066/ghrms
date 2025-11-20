@@ -274,4 +274,19 @@ class EmailAssignController extends Controller
 
         return response()->json(['emails' => $emails]);
     }
+
+    public function doaminEmailAssign(Request $request)
+    {
+        $domain = $request->domain_name;
+
+        $data = Email::with('emailAssign', 'emailAssign.emp')->where('doamin', $domain)->get();
+        $type     = 'Domain Wise Email Report';
+        $dom_name = Domain::where('id', $domain)->first();
+
+        $dom_name = $dom_name->domain_name;
+        $date     = date('d-m-Y');
+
+        $pdf = PDF::loadView('domain.email.domainEmailAsignReport', compact('data', 'dom_name', 'type', 'date'));
+        return $pdf->download('emdomain-email-assign-report-' . $date . '.pdf');
+    }
 }
