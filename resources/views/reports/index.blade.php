@@ -24,23 +24,15 @@
                                     <li class="">
                                         <a href="{{ route('emailAssign.report') }}" style="font-size: 15px;">- Company wise Report</a>
                                     </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="card">
-                            <div class="card-header w3-purple">Domain Report</div>
-                            <div class="card-body">
 
-                                <ul>
                                     <li class="">
-                                        <a href="{{ route('domainAssign.report') }}" style="font-size: 15px;">- Domain wise Report</a>
+                                        <a href="{{ route('domainAssign.report') }}" style="font-size: 15px;">- Domain wise Email Report</a>
                                     </li>
                                 </ul>
                             </div>
                         </div>
                     </div>
+
                     <div class="col-md-3">
                         <div class="card">
                             <div class="card-header w3-teal">Phone & Ext Report</div>
@@ -49,6 +41,9 @@
                                 <ul>
                                     <li class="">
                                         <a href="{{ route('phoneAssign.Report') }}" style="font-size: 15px;">- Company wise Report</a>
+                                    </li>
+                                    <li>
+                                        <a href="">-</a>
                                     </li>
                                 </ul>
                             </div>
@@ -66,23 +61,26 @@
                                         <a href="{{ route('employeeAssets.index') }}" style="font-size: 15px;">-
                                             Employees Assets</a>
                                     </li>
+                                    <li>
+                                        <a href="">-</a>
+                                    </li>
                                 </ul>
                             </div>
                         </div>
                     </div>
 
-                    <div class="col-md-3 mt-2">
+                    <div class="col-md-3">
                         <div class="card">
                             <div class="card-header w3-orange">Attendance Report</div>
                             <div class="card-body">
 
                                 <ul>
                                     <li class="">
-                                        <a href="{{ route('namewise_attendance') }}" style="font-size: 15px;">- All
+                                        <a href="{{ route('namewise_attendance') }}" style="font-size: 15px;">-
                                             Attendance Report</a>
                                     </li>
                                     <li class="pt-2">
-                                        <a href="{{ route('namewise_attendance') }}" style="font-size: 15px;">- All
+                                        <a href="{{ route('namewise_attendance') }}" style="font-size: 15px;">-
                                            Team Attendance Report</a>
                                     </li>
                                 </ul>
