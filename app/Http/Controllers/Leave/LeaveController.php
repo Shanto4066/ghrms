@@ -1,33 +1,47 @@
 <?php
 namespace App\Http\Controllers\Leave;
 
-use App\Http\Controllers\Controller;
-use App\Mail\notification_mail;
-use App\Models\emp\Emp;
-use App\Models\holidays\holidays;
-use App\Models\LeaveEntitlement\LeaveEntitlement as LeaEnt;
-use App\Models\Leave\Leave;
-use App\Models\Leave\LeaveApproval;
-use App\Models\Leave\LeaveType;
-use App\Models\notification;
-use App\Models\Weekend\Weekend;
-use Carbon\Carbon;
-use DateInterval;
-use DatePeriod;
 use DateTime;
+use Exception;
+use DatePeriod;
+use DateInterval;
+use Carbon\Carbon;
+use App\Models\emp\Emp;
+use App\Models\Leave\Leave;
+use App\Models\notification;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
+use App\Mail\notification_mail;
+use App\Models\Leave\LeaveType;
+use App\Models\Weekend\Weekend;
 use Yajra\DataTables\DataTables;
+use App\Models\holidays\holidays;
+use Illuminate\Support\Facades\DB;
+use App\Models\Leave\LeaveApproval;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use App\Models\Attendance\t_att_status_log as AttStatusLog;
+use App\Models\LeaveEntitlement\LeaveEntitlement as LeaEnt;
 
 class LeaveController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    // Leave status constants
+    const STATUS_APPLIED = 1;
+    const STATUS_REQUEST_FOR_REVISED = 2;
+    const STATUS_RECOMMENDED = 3;
+    const STATUS_APPROVED = 4;
+    const STATUS_REJECTED = 5;
+    const STATUS_CANCEL = 6;
+    const STATUS_ACKNOWLEDGMENT = 7;
+    const STATUS_REVISED = 8;
+
+    // Department constants
+    const DEPARTMENT_IT = 11;
+
+    // Leave type constants
+    const LEAVE_TYPE_RESPONSIBLE_PERSON = 1;
+
+    //Display a listing of the resource.
     public function index()
     {
         $me        = Auth::user();
@@ -377,232 +391,329 @@ class LeaveController extends Controller
         return $datas;
     }
 
+    //Store a newly created leave application or update an existing one.
     public function store(Request $request)
     {
+        // Validate request
+        $validationError = $this->validateLeaveRequest($request);
+        if ($validationError) {
+            return $validationError;
+        }
 
-        $validator = validator($request->all(),
-            ['approver' => 'required'],
-            // ['from_date' => 'required'],
-            ['leave_type' => 'required'],
-            ['total_number_of_days' => 'required'],
-        );
+        // Determine initial status based on department and leave type
+        $initialStatus = $this->determineInitialStatus($request);
 
-        if ($request->from_date == '0000-00-00') {
+        // Create or update leave
+        if ($request->leave_id == 0) {
+            return $this->createLeave($request, $initialStatus);
+        } else {
+            return $this->updateLeave($request);
+        }
+    }
+
+    // Validate leave request data.
+    private function validateLeaveRequest(Request $request)
+    {
+        $validator = validator($request->all(), [
+            'approver' => 'required',
+            'leave_type' => 'required',
+            'total_number_of_days' => 'required',
+        ]);
+
+        // Validate dates
+        if ($request->from_date == '0000-00-00' ||
+            $request->from_date_multi == '0000-00-00' ||
+            $request->from_date_multi == 'Invalid date') {
             return response()->json(['messege' => 'From date not valid.', 'types' => 'e']);
         }
-        if ($request->from_date_multi == 'Invalid date') {
-            return response()->json(['messege' => 'From date not valid.', 'types' => 'e']);
-        }
-        // if($request->to_date== 'Invalid date'){
-        //     return response()->json(['messege' => 'To date not valid.', 'types' => 'e']);
-        // }
-        if ($request->from_date_multi == '0000-00-00') {
-            return response()->json(['messege' => 'From date not valid.', 'types' => 'e']);
-        }
+
         if ($request->to_date == '0000-00-00') {
             return response()->json(['messege' => 'To date not valid.', 'types' => 'e']);
         }
-        if ($request->total_number_of_days <= 0) {
+
+        if ($request->total_number_of_days <= 0 || $request->total_number_of_days == null) {
             return response()->json(['messege' => 'Leave days can not be zero or minus value.', 'types' => 'e']);
         }
-        if ($request->total_number_of_days == null) {
-            return response()->json(['messege' => 'From date not valid.', 'types' => 'e']);
-        }
+
         if ($validator->fails()) {
             return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
         }
 
-        // only for IT department
-        $lstatus = 1;
-        if ($request->leave_type != 1) {
+        return null;
+    }
 
-            if (Auth::user()->emp_detail->department_id == 11) {
-                $to_sdate  = date("Y-m-d");
-                $from_date = $request->from_date;
+    //Determine initial status based on department and leave type.
+    private function determineInitialStatus(Request $request)
+    {
+        // Leave type 1 always gets status 1
+        if ($request->leave_type == self::LEAVE_TYPE_RESPONSIBLE_PERSON) {
+            return self::STATUS_APPLIED;
+        }
 
-                if ($from_date > $to_sdate) {
-                    $lstatus = 4;
-                } elseif ($from_date < $to_sdate) {
-                    // $from_date is a previous date (past)
-                    $lstatus = 1;
-                }
-            } else {
-                $lstatus = 1;
+        // IT department special handling
+        $user = Auth::user();
+        if ($user->emp_detail->department_id == self::DEPARTMENT_IT) {
+            $fromDate = $request->from_date;
+            $today = date("Y-m-d");
+
+            if ($fromDate > $today) {
+                return self::STATUS_APPROVED; // Auto-approved for future dates
             }
+        }
+
+        return self::STATUS_APPLIED;
+    }
+
+    //Prepare leave data from request.
+    private function prepareLeaveData(Request $request)
+    {
+        return [
+            'type' => $request->type,
+            'from_date' => $request->from_date,
+            'to_date' => $request->to_date,
+            'leave_type_id' => $request->leave_type,
+            'backup_person' => $request->backup_person,
+            'reason' => str_replace("'", " ", $request->reason ?? ''),
+            'leave_address' => str_replace("'", " ", $request->leave_address ?? ''),
+            'remarks' => str_replace("'", " ", $request->remarks ?? ''),
+            'approver' => $request->approver,
+            'days_count' => $request->total_number_of_days,
+        ];
+    }
+
+    //Check if employee has pending leave applications.
+    private function hasPendingLeave($empId)
+    {
+        $thisYear = date('Y');
+
+        return Leave::where('emp_mid', $empId)
+            ->whereNotIn('status', [self::STATUS_APPROVED, self::STATUS_REJECTED, self::STATUS_CANCEL])
+            ->whereBetween('from_date', [$thisYear . '-01-01', $thisYear . '-12-31'])
+            ->exists();
+    }
+
+    //Create a new leave application.
+    private function createLeave(Request $request, $initialStatus)
+    {
+        $empId = Auth::user()->emp_id;
+
+        // Check for pending leaves
+        if ($this->hasPendingLeave($empId)) {
+            return response()->json([
+                'messege' => 'Pending for approval of your earlier leave application, thats why you can not apply new leave. Please Contact with your approver.',
+                'types' => 'e'
+            ]);
+        }
+
+        // Prepare leave data
+        $leaveData = $this->prepareLeaveData($request);
+
+        // Create leave record
+        $leave = new Leave();
+        $leave->emp_mid = $empId;
+        $leave->type = $leaveData['type'];
+        $leave->leave_type_id = $leaveData['leave_type_id'];
+        $leave->from_date = $leaveData['from_date'];
+        $leave->to_date = $leaveData['to_date'];
+        $leave->days_count = $leaveData['days_count'];
+        $leave->reason = $leaveData['reason'];
+        $leave->leave_address = $leaveData['leave_address'];
+        $leave->remarks = $leaveData['remarks'];
+        $leave->status = $initialStatus;
+        $leave->backup_person = $leaveData['backup_person'];
+        $leave->is_backup_person_accepted = 'No';
+        $leave->approver = $leaveData['approver'];
+        $leave->created_by = Auth::user()->id;
+        $leave->save();
+
+        // Create notification
+        $this->createLeaveNotification($leaveData['leave_type_id'], $leaveData['backup_person'], $leaveData['approver']);
+
+        // Update attendance status logs for leave dates
+        $this->updateAttendanceStatusForLeave($leave->emp_mid, $leave->from_date, $leave->to_date);
+
+        // Send email notification
+        $this->sendLeaveEmailNotification($leave->id);
+
+        return response()->json([
+            'messege' => 'Leave application submitted successfully.',
+            'types' => 's'
+        ]);
+    }
+
+    //Update an existing leave application.
+    private function updateLeave(Request $request)
+    {
+        $leave = Leave::find($request->leave_id);
+
+        if (!$leave) {
+            return response()->json(['messege' => 'Leave application not found.', 'types' => 'e']);
+        }
+
+        // Prepare leave data
+        $leaveData = $this->prepareLeaveData($request);
+
+        // Update leave record
+        $leave->emp_mid = Auth::user()->emp_id;
+        $leave->type = $leaveData['type'];
+        $leave->leave_type_id = $leaveData['leave_type_id'];
+        $leave->from_date = $leaveData['from_date'];
+        $leave->to_date = $leaveData['to_date'];
+        $leave->days_count = $leaveData['days_count'];
+        $leave->reason = $leaveData['reason'];
+        $leave->leave_address = $leaveData['leave_address'];
+        $leave->remarks = $leaveData['remarks'];
+        $leave->backup_person = $leaveData['backup_person'];
+        $leave->is_backup_person_accepted = 'No';
+        $leave->approver = $leaveData['approver'];
+
+        // Handle status change for revised applications
+        if ($leave->status == self::STATUS_REQUEST_FOR_REVISED) {
+            $leave->status = self::STATUS_REVISED;
+            $this->createLeaveApprovalRecord($leave->id, self::STATUS_REVISED, 'Application Revised');
         } else {
-            $lstatus = 1;
+            $leave->status = self::STATUS_APPLIED;
         }
 
-        //end
+        $leave->updated_by = Auth::user()->id;
+        $leave->save();
 
-        if ($request->leave_id == 0) {
+        // Update attendance status logs for leave dates
+        $this->updateAttendanceStatusForLeave($leave->emp_mid, $leave->from_date, $leave->to_date);
 
-            // checking is there any prevoius leave pending or not
-            $me       = Auth::user()->emp_id;
-            $thisYear = date('Y');
+        // Send email notification
+        $this->sendLeaveEmailNotification($leave->id);
 
-            $previousLeaveStatus = Leave::where('emp_mid', $me)
-                ->whereNotIn('status', [4, 5, 6])
-                ->whereBetween('from_date', [$thisYear . '-01-01', $thisYear . '-12-31'])
-                ->first();
+        return response()->json([
+            'messege' => 'Leave application updated successfully.',
+            'types' => 's'
+        ]);
+    }
 
-            if ($previousLeaveStatus) {
-                return response()->json(['messege' => 'Pending for approval of your earlier leave application, thats why you can not apply new leave.Please Contact with your approver.', 'types' => 'e']);
+    //Create notification for leave application.
+    private function createLeaveNotification($leaveTypeId, $backupPerson, $approver)
+    {
+        $notification = new notification();
+        $notification->from_user = Auth::user()->emp_id;
+
+        if ($leaveTypeId == self::LEAVE_TYPE_RESPONSIBLE_PERSON) {
+            $notification->message = 'Leave Responsible Request';
+            $notification->to_user = $backupPerson;
+            $notification->route_type = 'LeaveAppliedr';
+        } else {
+            $notification->message = 'Leave Approval Pending';
+            $notification->to_user = $approver;
+            $notification->route_type = 'LeaveApplied';
+        }
+
+        $notification->save();
+    }
+
+    //Create leave approval record.
+    private function createLeaveApprovalRecord($leaveId, $status, $note)
+    {
+        $leaveApproval = new LeaveApproval();
+        $leaveApproval->leave_id = $leaveId;
+        $leaveApproval->approver_id = request()->user()->emp_id;
+        $leaveApproval->status = $status;
+        $leaveApproval->note = $note;
+        $leaveApproval->created_by = request()->user()->id;
+        $leaveApproval->save();
+    }
+
+    //Get leave information for email notification.
+    private function getLeaveInfoForEmail($leaveId)
+    {
+        return DB::table('leaves as l')
+            ->join('v_emp_info as v', 'l.emp_mid', '=', 'v.id')
+            ->where('l.id', $leaveId)
+            ->selectRaw('v.full_name, v.emp_code, v.desig_name, v.depart_name, v.company,
+                l.from_date, l.to_date, f_leavetype(l.leave_type_id) as leave_type,
+                l.days_count, l.leave_address, l.reason, date(l.created_at) as created,
+                if(l.leave_type_id=1, emp_name(backup_person), emp_name(approver)) as approver_name,
+                if(l.leave_type_id=1, f_user_email(backup_person), f_user_email(approver)) as mail_to')
+            ->first();
+    }
+
+    //Send email notification for leave application.
+    private function sendLeaveEmailNotification($leaveId)
+    {
+        try {
+            $leaveInfo = $this->getLeaveInfoForEmail($leaveId);
+
+            if ($leaveInfo && $leaveInfo->mail_to) {
+                Mail::to($leaveInfo->mail_to)->send(new notification_mail(
+                    $leaveInfo->full_name,
+                    $leaveInfo->emp_code,
+                    $leaveInfo->from_date,
+                    $leaveInfo->to_date,
+                    $leaveInfo->leave_type,
+                    $leaveInfo->days_count,
+                    $leaveInfo->leave_address,
+                    $leaveInfo->reason,
+                    $leaveInfo->desig_name,
+                    $leaveInfo->depart_name,
+                    $leaveInfo->company,
+                    $leaveInfo->created,
+                    $leaveInfo->approver_name
+                ));
+            }
+        } catch (\Exception $e) {
+            // Log error but don't fail the request
+            // Email sending failure shouldn't prevent leave creation/update
+        }
+    }
+
+    //Update attendance status logs for leave dates.
+    private function updateAttendanceStatusForLeave($empId, $fromDate, $toDate)
+    {
+        try {
+            $today = date('Y-m-d');
+
+            // Only process dates that are today or in the past
+            // Future dates won't have attendance records yet
+            $effectiveToDate = min($toDate, $today);
+
+            // If all dates are in the future, skip processing
+            if ($fromDate > $today) {
+                return;
             }
 
-            // end of checking
+            // Handle single day leave
+            if ($fromDate == $effectiveToDate) {
+                $attLogs = AttStatusLog::where('att_date', $fromDate)
+                    ->where('emp_mid', $empId)
+                    ->where('status', 'Absent')
+                    ->get();
 
-            $type = $request->type;
-
-            $from_date = $request->from_date;
-            $to_date   = $request->to_date;
-
-            $intervals     = strtotime($to_date) - strtotime($from_date);
-            $leave_type    = $request->leave_type;
-            $backup_person = $request->backup_person;
-
-            // $reason = $request->reason;
-            // $leave_address = $request->leave_address;
-            // $remarks = $request->remarks;
-            $reason = str_replace("'", " ", $request->reason);
-
-            $leave_address = str_replace("'", " ", $request->leave_address);
-            $remarks       = str_replace("'", " ", $request->remarks);
-
-            $approver = $request->approver;
-
-            $from_date = $request->from_date;
-            $to_date   = $request->to_date;
-
-            $intervals     = strtotime($to_date) - strtotime($from_date);
-            $leave_type    = $request->leave_type;
-            $backup_person = $request->backup_person;
-            $reason        = $reason;
-
-            $leave_address = $leave_address;
-            $remarks       = $remarks;
-            $approver      = $request->approver;
-
-            $leave                            = new Leave;
-            $leave->emp_mid                   = Auth::user()->emp_id;
-            $leave->type                      = $type;
-            $leave->leave_type_id             = $leave_type;
-            $leave->from_date                 = $from_date;
-            $leave->to_date                   = $to_date;
-            $leave->days_count                = $request->total_number_of_days;
-            $leave->reason                    = $reason;
-            $leave->leave_address             = $leave_address;
-            $leave->remarks                   = $remarks;
-            $leave->status                    = $lstatus; // prevous_status 1
-            $leave->backup_person             = $backup_person;
-            $leave->is_backup_person_accepted = 'No';
-            $leave->approver                  = $approver;
-
-            $leave->created_by = Auth::user()->id;
-            $leave->save();
-
-            if ($leave_type == 1) {
-                $item             = new notification();
-                $item->message    = 'Leave Responsible Request';
-                $item->to_user    = $backup_person;
-                $item->route_type = 'LeaveAppliedr';
-                $item->from_user  = Auth::user()->emp_id;
-                $item->save();
-            } else {
-                $item             = new notification();
-                $item->message    = 'Leave Approval Pending';
-                $item->to_user    = $approver;
-                $item->route_type = 'LeaveApplied';
-                $item->from_user  = Auth::user()->emp_id;
-                $item->save();
-            }
-
-            $leave_info = DB::table('leaves as l')
-                ->join('v_emp_info as v', 'l.emp_mid', '=', 'v.id')
-                ->where('l.id', $leave->id)
-                ->selectRaw('v.full_name ,v.emp_code,v.desig_name,v.depart_name,v.company,l.from_date ,l.to_date ,f_leavetype(l.leave_type_id) leave_type,
-            l.days_count,l.leave_address,l.reason,date(l.created_at) created,
-            if (l.leave_type_id=1,emp_name(backup_person),emp_name(approver)) approver_name,
-            if(l.leave_type_id=1,f_user_email(backup_person),f_user_email(approver)) mail_to')->first();
-
-            try {
-                if ($leave_info->mail_to) {
-
-                    Mail::to($leave_info->mail_to)->send(new notification_mail($leave_info->full_name, $leave_info->emp_code, $leave_info->from_date, $leave_info->to_date, $leave_info->leave_type, $leave_info->days_count, $leave_info->leave_address, $leave_info->reason, $leave_info->desig_name, $leave_info->depart_name, $leave_info->company, $leave_info->created, $leave_info->approver_name));
-                } else {
-                    return response()->json(['messege' => 'Leave application submitted successfully.', 'types' => 's']);
+                // Only update if records exist (safe for advance leave)
+                if ($attLogs->isNotEmpty()) {
+                    foreach ($attLogs as $attLog) {
+                        $attLog->status = 'Leave';
+                        $attLog->updated_by = Auth::user()->id ?? null;
+                        $attLog->save();
+                    }
                 }
-            } catch (\Exception $e) {
-                return response()->json(['messege' => 'Leave application submitted successfully.', 'types' => 's']);
-            }
-            return response()->json(['messege' => 'Leave application submitted successfully.', 'types' => 's']);
-
-        } elseif ($request->leave_id > 0) { // update
-
-            $type = $request->type;
-
-            $from_date = $request->from_date;
-            $to_date   = $request->to_date;
-
-            $intervals     = strtotime($to_date) - strtotime($from_date);
-            $leave_type    = $request->leave_type;
-            $backup_person = $request->backup_person;
-
-            $reason        = str_replace("'", " ", $request->reason);
-            $leave_address = str_replace("'", " ", $request->leave_address);
-            $remarks       = str_replace("'", " ", $request->remarks);
-
-            $approver = $request->approver;
-
-            $leave = Leave::find($request->leave_id);
-
-            $leave->emp_mid                   = Auth::user()->emp_id;
-            $leave->type                      = $type;
-            $leave->leave_type_id             = $leave_type;
-            $leave->from_date                 = $from_date;
-            $leave->to_date                   = $to_date;
-            $leave->days_count                = $request->total_number_of_days;
-            $leave->reason                    = $reason;
-            $leave->leave_address             = $leave_address;
-            $leave->remarks                   = $remarks;
-            $leave->backup_person             = $backup_person;
-            $leave->is_backup_person_accepted = 'No';
-            $leave->approver                  = $approver;
-            if ($leave->status == '2') {
-
-                $leave->status = 8;
-
-                $leaveApprv              = new LeaveApproval;
-                $leaveApprv->leave_id    = $leave->id;
-                $leaveApprv->approver_id = request()->user()->emp_id;
-                $leaveApprv->status      = 8;
-                $leaveApprv->note        = 'Application Revised';
-                $leaveApprv->created_by  = request()->user()->id;
-                $leaveApprv->save();
             } else {
+                // Handle multiple days leave (date range)
+                $attLogs = AttStatusLog::whereBetween('att_date', [$fromDate, $effectiveToDate])
+                    ->where('emp_mid', $empId)
+                    ->where('status', 'Absent')
+                    ->get();
 
-                $leave->status = 1;
+                // Only update if records exist (safe for advance leave)
+                if ($attLogs->isNotEmpty()) {
+                    foreach ($attLogs as $attLog) {
+                        $attLog->status = 'Leave';
+                        $attLog->updated_by = Auth::user()->id ?? null;
+                        $attLog->save();
+                    }
+                }
             }
-            $leave->updated_by = Auth::user()->id;
-            $leave->save();
-
-            $leave_info = DB::table('leaves as l')
-                ->join('v_emp_info as v', 'l.emp_mid', '=', 'v.id')
-                ->where('l.id', $leave->id)
-                ->selectRaw('v.full_name ,v.emp_code,v.desig_name,v.depart_name,v.company,l.from_date ,l.to_date ,f_leavetype(l.leave_type_id) leave_type,
-            l.days_count,l.leave_address,l.reason,date(l.created_at) created,
-            if (l.leave_type_id=1,emp_name(backup_person),emp_name(approver)) approver_name,
-            if(l.leave_type_id=1,f_user_email(backup_person),f_user_email(approver)) mail_to')->first();
-
-            try {
-                Mail::to($leave_info->mail_to)->send(new notification_mail($leave_info->full_name, $leave_info->emp_code, $leave_info->from_date, $leave_info->to_date, $leave_info->leave_type, $leave_info->days_count, $leave_info->leave_address, $leave_info->reason, $leave_info->desig_name, $leave_info->depart_name, $leave_info->company, $leave_info->created, $leave_info->approver_name));
-            } catch (\Exception $e) {
-                return response()->json(['messege' => 'Leave application updated successfully.', 'types' => 's']);
-            }
-            return response()->json(['messege' => 'Leave application updated successfully.', 'types' => 's']);
-
+        } catch (Exception $e) {
+            // Log error but don't fail the request
+            // Attendance status update failure shouldn't prevent leave creation/update
         }
-
     }
 
     public function destroy(Request $request)

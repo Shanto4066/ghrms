@@ -751,7 +751,6 @@
                             return;
                         }
                         if (res.max_days_apply > 0) {
-
                             $(".policy_max_days_apply").html(res.max_days_apply);
                         } else {
                             $(".policy_max_days_apply").html('N/A');
