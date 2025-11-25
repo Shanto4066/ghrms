@@ -530,7 +530,7 @@ class LeaveController extends Controller
         $this->createLeaveNotification($leaveData['leave_type_id'], $leaveData['backup_person'], $leaveData['approver']);
 
         // Update attendance status logs for leave dates
-        $this->updateAttendanceStatusForLeave($leave->emp_mid, $leave->from_date, $leave->to_date);
+        $this->updateAttendanceStatusForLeave($leave->emp_mid, $leave->from_date, $leave->to_date, $leave->leave_type_id);
 
         // Send email notification
         $this->sendLeaveEmailNotification($leave->id);
@@ -579,7 +579,7 @@ class LeaveController extends Controller
         $leave->save();
 
         // Update attendance status logs for leave dates
-        $this->updateAttendanceStatusForLeave($leave->emp_mid, $leave->from_date, $leave->to_date);
+        $this->updateAttendanceStatusForLeave($leave->emp_mid, $leave->from_date, $leave->to_date, $leave->leave_type_id);
 
         // Send email notification
         $this->sendLeaveEmailNotification($leave->id);
@@ -665,9 +665,18 @@ class LeaveController extends Controller
     }
 
     //Update attendance status logs for leave dates.
-    private function updateAttendanceStatusForLeave($empId, $fromDate, $toDate)
+    private function updateAttendanceStatusForLeave($empId, $fromDate, $toDate, $leaveTypeId)
     {
         try {
+            // Get leave type name from leave_types table
+            $leaveType = LeaveType::find($leaveTypeId);
+
+            if (!$leaveType) {
+                return; // If leave type not found, skip processing
+            }
+
+            $leaveTypeName = $leaveType->leave_name;
+
             $today = date('Y-m-d');
 
             // Only process dates that are today or in the past
@@ -683,13 +692,13 @@ class LeaveController extends Controller
             if ($fromDate == $effectiveToDate) {
                 $attLogs = AttStatusLog::where('att_date', $fromDate)
                     ->where('emp_mid', $empId)
-                    ->where('status', 'Absent')
+                    ->whereIn('status', ['Absent', 'Processing..'])
                     ->get();
 
                 // Only update if records exist (safe for advance leave)
                 if ($attLogs->isNotEmpty()) {
                     foreach ($attLogs as $attLog) {
-                        $attLog->status = 'Leave';
+                        $attLog->status = $leaveTypeName;
                         $attLog->updated_by = Auth::user()->id ?? null;
                         $attLog->save();
                     }
@@ -698,13 +707,13 @@ class LeaveController extends Controller
                 // Handle multiple days leave (date range)
                 $attLogs = AttStatusLog::whereBetween('att_date', [$fromDate, $effectiveToDate])
                     ->where('emp_mid', $empId)
-                    ->where('status', 'Absent')
+                    ->whereIn('status', ['Absent', 'Processing..'])
                     ->get();
 
                 // Only update if records exist (safe for advance leave)
                 if ($attLogs->isNotEmpty()) {
                     foreach ($attLogs as $attLog) {
-                        $attLog->status = 'Leave';
+                        $attLog->status = $leaveTypeName;
                         $attLog->updated_by = Auth::user()->id ?? null;
                         $attLog->save();
                     }
