@@ -104,33 +104,56 @@ class UpdateAbsentToLeaveType extends Command
             // First, get all records that have matching leaves using a single query
             $this->info('Checking for matching leave applications...');
 
-            // Get all Absent records with their matching leave types
-            // Using a subquery to get the most recent leave for each date range
-            $recordsWithLeaves = DB::table('t_att_status_log as att')
-                ->join('leaves as l', function($join) {
-                    $join->on('att.emp_mid', '=', 'l.emp_mid')
-                         ->whereRaw('att.att_date >= l.from_date')
-                         ->whereRaw('att.att_date <= l.to_date');
-                })
-                ->join('leave_types as lt', 'l.leave_type_id', '=', 'lt.id')
-                ->where('att.status', 'Absent')
-                ->when(!$this->option('all-years'), function($query) use ($currentYear) {
-                    $query->whereYear('att.att_date', $currentYear);
-                })
-                ->whereRaw('l.created_at = (
-                    SELECT MAX(l2.created_at)
-                    FROM leaves l2
-                    WHERE l2.emp_mid = l.emp_mid
-                    AND l2.from_date = l.from_date
-                    AND l2.to_date = l.to_date
-                    AND att.att_date >= l2.from_date
-                    AND att.att_date <= l2.to_date
-                )')
-                ->select('att.id', 'lt.leave_name')
-                ->distinct()
-                ->get();
+            // Simplified query: Get all Absent records with matching leaves
+            // For each attendance record, find the most recent leave that covers that date
+            $yearFilter = !$this->option('all-years') ? "AND YEAR(att.att_date) = {$currentYear}" : "";
 
-            $this->info("Found {$recordsWithLeaves->count()} records with matching leave applications.");
+            $recordsWithLeaves = DB::select("
+                SELECT
+                    att.id,
+                    (
+                        SELECT lt.leave_name
+                        FROM leaves l
+                        INNER JOIN leave_types lt ON l.leave_type_id = lt.id
+                        WHERE l.emp_mid = att.emp_mid
+                            AND att.att_date >= l.from_date
+                            AND att.att_date <= l.to_date
+                        ORDER BY l.created_at DESC
+                        LIMIT 1
+                    ) as leave_name
+                FROM t_att_status_log att
+                WHERE att.status = 'Absent'
+                    {$yearFilter}
+                    AND EXISTS (
+                        SELECT 1
+                        FROM leaves l
+                        WHERE l.emp_mid = att.emp_mid
+                            AND att.att_date >= l.from_date
+                            AND att.att_date <= l.to_date
+                    )
+            ");
+
+            $recordsWithLeaves = collect($recordsWithLeaves)
+                ->filter(function($record) {
+                    return !empty($record->leave_name) && $record->leave_name !== null;
+                });
+
+            $this->info("Found {$recordsWithLeaves->count()} records with matching leave applications (after filtering NULLs).");
+
+            // Log the query result
+            Log::info("UpdateAbsentToLeaveType: Found records with leaves", [
+                'total_absent' => $totalRecords,
+                'records_with_leaves' => $recordsWithLeaves->count(),
+                'year' => $currentYear
+            ]);
+
+            // Show sample records if debug mode
+            if ($this->option('debug') && $recordsWithLeaves->isNotEmpty()) {
+                $this->info("\nSample records to be updated (first 5):");
+                foreach ($recordsWithLeaves->take(5) as $sample) {
+                    $this->line("  Record ID: {$sample->id}, Leave Type: {$sample->leave_name}");
+                }
+            }
 
             if ($recordsWithLeaves->isEmpty()) {
                 $this->warn('No matching leave applications found for any Absent records.');
@@ -138,6 +161,13 @@ class UpdateAbsentToLeaveType extends Command
                 $this->info("Total records checked: {$totalRecords}");
                 $this->info("Successfully updated: 0");
                 $this->info("No leave found: {$totalRecords}");
+
+                // Log that no matches were found
+                Log::info("UpdateAbsentToLeaveType: No matching leaves found", [
+                    'total_absent_records' => $totalRecords,
+                    'year' => $currentYear
+                ]);
+
                 return 0;
             }
 
@@ -151,38 +181,71 @@ class UpdateAbsentToLeaveType extends Command
             $bar = $this->output->createProgressBar($recordsWithLeaves->count());
             $bar->start();
 
-            foreach ($chunks as $chunk) {
+            $startTime = microtime(true);
+
+            foreach ($chunks as $chunkIndex => $chunk) {
                 try {
+                    // Use bulk update for better performance
                     foreach ($chunk as $record) {
                         try {
-                            DB::table('t_att_status_log')
+                            $result = DB::table('t_att_status_log')
                                 ->where('id', $record->id)
+                                ->where('status', 'Absent') // Only update if still Absent
                                 ->update([
                                     'status' => $record->leave_name,
                                     'updated_at' => now()
                                 ]);
-                            $updatedCount++;
+
+                            if ($result > 0) {
+                                $updatedCount++;
+                            } else {
+                                // Log if update didn't affect any rows
+                                if ($this->option('debug')) {
+                                    $this->line("Record ID {$record->id} was not updated (may have been changed already)");
+                                }
+                            }
                             $bar->advance();
                         } catch (Exception $e) {
                             $errorCount++;
                             $bar->advance();
-                            Log::error("Error updating record", [
+                            $this->error("Error updating record ID {$record->id}: " . $e->getMessage());
+                            Log::error("UpdateAbsentToLeaveType: Error updating record", [
                                 'record_id' => $record->id,
-                                'error' => $e->getMessage()
+                                'leave_name' => $record->leave_name ?? 'N/A',
+                                'error' => $e->getMessage(),
+                                'trace' => $e->getTraceAsString()
                             ]);
                         }
+                    }
+
+                    // Log progress every 10 chunks
+                    if (($chunkIndex + 1) % 10 == 0) {
+                        Log::info("UpdateAbsentToLeaveType: Progress update", [
+                            'chunks_processed' => $chunkIndex + 1,
+                            'total_chunks' => $chunks->count(),
+                            'updated_so_far' => $updatedCount,
+                            'errors_so_far' => $errorCount
+                        ]);
                     }
                 } catch (Exception $e) {
                     $errorCount += $chunk->count();
                     $bar->advance($chunk->count());
-                    Log::error("Error processing chunk", [
-                        'error' => $e->getMessage()
+                    $this->error("Error processing chunk: " . $e->getMessage());
+                    Log::error("UpdateAbsentToLeaveType: Error processing chunk", [
+                        'chunk_index' => $chunkIndex,
+                        'chunk_size' => $chunk->count(),
+                        'error' => $e->getMessage(),
+                        'trace' => $e->getTraceAsString()
                     ]);
                 }
             }
 
             $bar->finish();
             $this->newLine(2);
+
+            $endTime = microtime(true);
+            $executionTime = round($endTime - $startTime, 2);
+            $this->info("Update process took {$executionTime} seconds.");
 
             // Display summary
             $notFoundCount = $totalRecords - $updatedCount - $errorCount;
@@ -195,7 +258,18 @@ class UpdateAbsentToLeaveType extends Command
                 $this->warn("Errors encountered: {$errorCount}");
             }
 
+            // Log final summary
+            Log::info("UpdateAbsentToLeaveType: Process completed", [
+                'total_records_checked' => $totalRecords,
+                'records_with_matching_leaves' => $recordsWithLeaves->count(),
+                'successfully_updated' => $updatedCount,
+                'no_leave_found' => $notFoundCount,
+                'errors' => $errorCount,
+                'execution_time_seconds' => $executionTime ?? 0
+            ]);
+
             $this->info("\nProcess completed successfully.");
+            $this->info("Check storage/logs/laravel.log for detailed logs.");
 
             return 0;
 
