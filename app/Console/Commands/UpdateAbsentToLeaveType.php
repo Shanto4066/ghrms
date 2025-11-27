@@ -76,7 +76,7 @@ class UpdateAbsentToLeaveType extends Command
                 }
             }
 
-            // Find all Absent records
+            // Get count first without loading all records
             $query = DB::table('t_att_status_log')
                 ->where('status', 'Absent');
 
@@ -87,9 +87,10 @@ class UpdateAbsentToLeaveType extends Command
                 $this->info('Processing all years (--all-years option used)');
             }
 
-            $absentRecords = $query->get();
+            $totalRecords = $query->count();
+            $this->info("Found {$totalRecords} Absent records to process.");
 
-            if ($absentRecords->isEmpty()) {
+            if ($totalRecords == 0) {
                 $this->warn('No Absent records found.');
                 if (!$this->option('all-years')) {
                     $this->info('Use --all-years to process all years, or check the year breakdown above.');
@@ -97,48 +98,100 @@ class UpdateAbsentToLeaveType extends Command
                 return 0;
             }
 
-            $totalRecords = $absentRecords->count();
-            $this->info("Found {$totalRecords} Absent records to process.");
-
             // Use optimized bulk update approach
-            // First, get all records that have matching leaves using a single query
+            // Process directly with a single optimized query instead of loading all records
             $this->info('Checking for matching leave applications...');
+            $this->info('This may take a few minutes for large datasets. Please wait...');
 
-            // Simplified query: Get all Absent records with matching leaves
-            // For each attendance record, find the most recent leave that covers that date
+            // Optimized query using JOIN instead of correlated subquery for better performance
             $yearFilter = !$this->option('all-years') ? "AND YEAR(att.att_date) = {$currentYear}" : "";
 
-            $recordsWithLeaves = DB::select("
-                SELECT
-                    att.id,
-                    (
-                        SELECT lt.leave_name
-                        FROM leaves l
-                        INNER JOIN leave_types lt ON l.leave_type_id = lt.id
-                        WHERE l.emp_mid = att.emp_mid
-                            AND att.att_date >= l.from_date
-                            AND att.att_date <= l.to_date
-                        ORDER BY l.created_at DESC
-                        LIMIT 1
-                    ) as leave_name
-                FROM t_att_status_log att
-                WHERE att.status = 'Absent'
-                    {$yearFilter}
-                    AND EXISTS (
-                        SELECT 1
-                        FROM leaves l
-                        WHERE l.emp_mid = att.emp_mid
-                            AND att.att_date >= l.from_date
-                            AND att.att_date <= l.to_date
-                    )
-            ");
+            try {
+                // First, let's try a more efficient approach using JOIN
+                $this->line('Executing optimized query...');
+
+                $recordsWithLeaves = DB::select("
+                    SELECT DISTINCT
+                        att.id,
+                        latest_leave.leave_name
+                    FROM t_att_status_log att
+                    INNER JOIN (
+                        SELECT
+                            l1.emp_mid,
+                            l1.from_date,
+                            l1.to_date,
+                            lt.leave_name,
+                            l1.created_at
+                        FROM leaves l1
+                        INNER JOIN leave_types lt ON l1.leave_type_id = lt.id
+                        WHERE l1.created_at = (
+                            SELECT MAX(l2.created_at)
+                            FROM leaves l2
+                            WHERE l2.emp_mid = l1.emp_mid
+                                AND l2.from_date = l1.from_date
+                                AND l2.to_date = l1.to_date
+                        )
+                    ) latest_leave ON att.emp_mid = latest_leave.emp_mid
+                        AND att.att_date >= latest_leave.from_date
+                        AND att.att_date <= latest_leave.to_date
+                    WHERE att.status = 'Absent'
+                        {$yearFilter}
+                ");
+
+                $this->line('Query completed successfully.');
+            } catch (Exception $e) {
+                $this->error("Error executing query: " . $e->getMessage());
+                $this->error("Query failed. Trying alternative approach...");
+
+                // Fallback to simpler query if the optimized one fails
+                try {
+                    $this->line('Trying simpler query approach...');
+                    $recordsWithLeaves = DB::select("
+                        SELECT
+                            att.id,
+                            (
+                                SELECT lt.leave_name
+                                FROM leaves l
+                                INNER JOIN leave_types lt ON l.leave_type_id = lt.id
+                                WHERE l.emp_mid = att.emp_mid
+                                    AND att.att_date >= l.from_date
+                                    AND att.att_date <= l.to_date
+                                ORDER BY l.created_at DESC
+                                LIMIT 1
+                            ) as leave_name
+                        FROM t_att_status_log att
+                        WHERE att.status = 'Absent'
+                            {$yearFilter}
+                            AND EXISTS (
+                                SELECT 1
+                                FROM leaves l
+                                WHERE l.emp_mid = att.emp_mid
+                                    AND att.att_date >= l.from_date
+                                    AND att.att_date <= l.to_date
+                            )
+                        LIMIT 10000
+                    ");
+                    $this->warn("Using limited query (first 10,000 records) due to performance constraints.");
+                } catch (Exception $e2) {
+                    $this->error("Both query approaches failed.");
+                    Log::error("UpdateAbsentToLeaveType: Query error", [
+                        'error1' => $e->getMessage(),
+                        'error2' => $e2->getMessage(),
+                        'trace' => $e2->getTraceAsString()
+                    ]);
+                    return 1;
+                }
+            }
+
+            $this->info("Query completed. Processing results...");
 
             $recordsWithLeaves = collect($recordsWithLeaves)
                 ->filter(function($record) {
                     return !empty($record->leave_name) && $record->leave_name !== null;
                 });
 
-            $this->info("Found {$recordsWithLeaves->count()} records with matching leave applications (after filtering NULLs).");
+            $matchingCount = $recordsWithLeaves->count();
+            $this->info("Found {$matchingCount} records with matching leave applications (after filtering NULLs).");
 
             // Log the query result
             Log::info("UpdateAbsentToLeaveType: Found records with leaves", [
