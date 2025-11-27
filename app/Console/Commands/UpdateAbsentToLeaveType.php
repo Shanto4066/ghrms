@@ -15,7 +15,9 @@ class UpdateAbsentToLeaveType extends Command
      *
      * @var string
      */
-    protected $signature = 'attendance:update-absent-to-leave';
+    protected $signature = 'attendance:update-absent-to-leave
+                            {--all-years : Process all years instead of just current year}
+                            {--debug : Show detailed debug information}';
 
     /**
      * The console command description.
@@ -33,16 +35,65 @@ class UpdateAbsentToLeaveType extends Command
     {
         try {
             $this->info('Starting absent to leave type update process...');
-            $this->info('Processing records from current year: ' . date('Y'));
+            $currentYear = date('Y');
+            $this->info('Processing records from current year: ' . $currentYear);
 
-            // Find all Absent records from current year
-            $absentRecords = DB::table('t_att_status_log')
+            // Debug: Check total Absent records
+            $totalAbsent = DB::table('t_att_status_log')
                 ->where('status', 'Absent')
-                ->whereYear('att_date', date('Y'))
+                ->count();
+            
+            $this->info("Total Absent records in database: {$totalAbsent}");
+
+            // Debug: Check for potential status variations
+            if ($this->option('debug')) {
+                $statusVariations = DB::table('t_att_status_log')
+                    ->selectRaw('status, COUNT(*) as count')
+                    ->whereRaw("LOWER(TRIM(status)) LIKE '%absent%'")
+                    ->groupBy('status')
+                    ->get();
+                
+                if ($statusVariations->isNotEmpty()) {
+                    $this->info('Status variations containing "absent":');
+                    foreach ($statusVariations as $statusData) {
+                        $this->line("  '{$statusData->status}': {$statusData->count} records");
+                    }
+                }
+            }
+
+            // Debug: Check Absent records by year
+            $absentByYear = DB::table('t_att_status_log')
+                ->where('status', 'Absent')
+                ->selectRaw('YEAR(att_date) as year, COUNT(*) as count')
+                ->groupBy('year')
+                ->orderBy('year', 'desc')
                 ->get();
 
+            if ($absentByYear->isNotEmpty()) {
+                $this->info('Absent records by year:');
+                foreach ($absentByYear as $yearData) {
+                    $this->line("  Year {$yearData->year}: {$yearData->count} records");
+                }
+            }
+
+            // Find all Absent records
+            $query = DB::table('t_att_status_log')
+                ->where('status', 'Absent');
+            
+            if (!$this->option('all-years')) {
+                $query->whereYear('att_date', $currentYear);
+                $this->info("Filtering for year: {$currentYear}");
+            } else {
+                $this->info('Processing all years (--all-years option used)');
+            }
+
+            $absentRecords = $query->get();
+
             if ($absentRecords->isEmpty()) {
-                $this->info('No Absent records found for the current year.');
+                $this->warn('No Absent records found.');
+                if (!$this->option('all-years')) {
+                    $this->info('Use --all-years to process all years, or check the year breakdown above.');
+                }
                 return 0;
             }
 
