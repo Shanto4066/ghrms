@@ -267,6 +267,53 @@ class SideMenu
                 'title'      => 'PIM',
             ],
 
+            'Confirmation'  => [
+                'icon'     => 'filter',
+                'title'    => 'Confirmation',
+                'sub_menu' => [
+
+                    'confirmation_list'      => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'confirmation.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'List',
+                    ],
+                    'confirmation_list_lm'   => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'confirmation.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Line Manager Action',
+                    ],
+                    'confirmation_list_hobu' => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'confirmation.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Business Head Action',
+                    ],
+                    'confirmation_list_hr'   => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'confirmation.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'HR Action',
+                    ],
+                    'confirmation_list_md'   => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'confirmation.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Management Action',
+                    ],
+                ],
+            ],
             'Attendance'    => [
                 'icon'     => 'clock',
                 'title'    => 'Attendance',

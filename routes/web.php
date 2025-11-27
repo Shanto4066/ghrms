@@ -59,6 +59,7 @@ use App\Http\Controllers\Appraisal\EmpAppraisalReportController;
 use App\Http\Controllers\salary_process\SalaryProcessDController;
 use App\Http\Controllers\Attendance\AttendanceDashboardController;
 use App\Http\Controllers\Attendance\LateAttendanceApplicationController;
+use App\Http\Controllers\Confirmation\ConfirmationController;
 use App\Http\Controllers\Attendance\LateAttendanceApplicationApproveController;
 
 
@@ -581,6 +582,9 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/appraisal-report-filter', [EmpAppraisalReportController::class, 'filter'])->name('appraisal.report.filter');
     Route::get('/appraisal-report-export', [EmpAppraisalReportController::class, 'exportExcel'])->name('appraisal.report.export');
 
+
+    // confirmation controller
+    Route::get('/index', [ConfirmationController::class, 'index'])->name('confirmation.index');
 
 
 
