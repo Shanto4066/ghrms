@@ -34,8 +34,8 @@ class NotificationController extends Controller
         else{
             return back();
         }
-        
-        
+
+
     }
 
     public function readall($to_user)
@@ -81,7 +81,9 @@ class NotificationController extends Controller
                 echo "\n\n";
             }
 
-            ob_flush();
+            if (ob_get_level() > 0) {
+                ob_flush();
+            }
             flush();
         }
 
