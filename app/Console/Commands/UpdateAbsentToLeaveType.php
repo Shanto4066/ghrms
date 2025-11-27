@@ -42,7 +42,7 @@ class UpdateAbsentToLeaveType extends Command
             $totalAbsent = DB::table('t_att_status_log')
                 ->where('status', 'Absent')
                 ->count();
-            
+
             $this->info("Total Absent records in database: {$totalAbsent}");
 
             // Debug: Check for potential status variations
@@ -52,7 +52,7 @@ class UpdateAbsentToLeaveType extends Command
                     ->whereRaw("LOWER(TRIM(status)) LIKE '%absent%'")
                     ->groupBy('status')
                     ->get();
-                
+
                 if ($statusVariations->isNotEmpty()) {
                     $this->info('Status variations containing "absent":');
                     foreach ($statusVariations as $statusData) {
@@ -79,7 +79,7 @@ class UpdateAbsentToLeaveType extends Command
             // Find all Absent records
             $query = DB::table('t_att_status_log')
                 ->where('status', 'Absent');
-            
+
             if (!$this->option('all-years')) {
                 $query->whereYear('att_date', $currentYear);
                 $this->info("Filtering for year: {$currentYear}");
@@ -97,59 +97,98 @@ class UpdateAbsentToLeaveType extends Command
                 return 0;
             }
 
-            $this->info("Found {$absentRecords->count()} Absent records to process.");
+            $totalRecords = $absentRecords->count();
+            $this->info("Found {$totalRecords} Absent records to process.");
 
+            // Use optimized bulk update approach
+            // First, get all records that have matching leaves using a single query
+            $this->info('Checking for matching leave applications...');
+
+            // Get all Absent records with their matching leave types
+            // Using a subquery to get the most recent leave for each date range
+            $recordsWithLeaves = DB::table('t_att_status_log as att')
+                ->join('leaves as l', function($join) {
+                    $join->on('att.emp_mid', '=', 'l.emp_mid')
+                         ->whereRaw('att.att_date >= l.from_date')
+                         ->whereRaw('att.att_date <= l.to_date');
+                })
+                ->join('leave_types as lt', 'l.leave_type_id', '=', 'lt.id')
+                ->where('att.status', 'Absent')
+                ->when(!$this->option('all-years'), function($query) use ($currentYear) {
+                    $query->whereYear('att.att_date', $currentYear);
+                })
+                ->whereRaw('l.created_at = (
+                    SELECT MAX(l2.created_at)
+                    FROM leaves l2
+                    WHERE l2.emp_mid = l.emp_mid
+                    AND l2.from_date = l.from_date
+                    AND l2.to_date = l.to_date
+                    AND att.att_date >= l2.from_date
+                    AND att.att_date <= l2.to_date
+                )')
+                ->select('att.id', 'lt.leave_name')
+                ->distinct()
+                ->get();
+
+            $this->info("Found {$recordsWithLeaves->count()} records with matching leave applications.");
+
+            if ($recordsWithLeaves->isEmpty()) {
+                $this->warn('No matching leave applications found for any Absent records.');
+                $this->info("\n=== Summary ===");
+                $this->info("Total records checked: {$totalRecords}");
+                $this->info("Successfully updated: 0");
+                $this->info("No leave found: {$totalRecords}");
+                return 0;
+            }
+
+            // Process updates in chunks for better performance
             $updatedCount = 0;
-            $notFoundCount = 0;
             $errorCount = 0;
+            $chunkSize = 1000;
+            $chunks = $recordsWithLeaves->chunk($chunkSize);
 
-            // Process each Absent record
-            foreach ($absentRecords as $record) {
+            $this->info("Updating records in chunks of {$chunkSize}...");
+            $bar = $this->output->createProgressBar($recordsWithLeaves->count());
+            $bar->start();
+
+            foreach ($chunks as $chunk) {
                 try {
-                    // Find matching leave application for this employee and date
-                    // Consider all leave statuses, select most recent if multiple matches
-                    $leave = DB::table('leaves as l')
-                        ->join('leave_types as lt', 'l.leave_type_id', '=', 'lt.id')
-                        ->where('l.emp_mid', $record->emp_mid)
-                        ->where('l.from_date', '<=', $record->att_date)
-                        ->where('l.to_date', '>=', $record->att_date)
-                        ->orderBy('l.created_at', 'desc')
-                        ->select('lt.leave_name')
-                        ->first();
-
-                    if ($leave) {
-                        // Update the status to leave type name
-                        DB::table('t_att_status_log')
-                            ->where('id', $record->id)
-                            ->update([
-                                'status' => $leave->leave_name,
-                                'updated_at' => now()
+                    foreach ($chunk as $record) {
+                        try {
+                            DB::table('t_att_status_log')
+                                ->where('id', $record->id)
+                                ->update([
+                                    'status' => $record->leave_name,
+                                    'updated_at' => now()
+                                ]);
+                            $updatedCount++;
+                            $bar->advance();
+                        } catch (Exception $e) {
+                            $errorCount++;
+                            $bar->advance();
+                            Log::error("Error updating record", [
+                                'record_id' => $record->id,
+                                'error' => $e->getMessage()
                             ]);
-
-                        $updatedCount++;
-                        $this->line("Updated record ID {$record->id} (Emp: {$record->emp_mid}, Date: {$record->att_date}) to '{$leave->leave_name}'");
-                    } else {
-                        $notFoundCount++;
-                        if ($this->getOutput()->isVerbose()) {
-                            $this->line("No leave found for record ID {$record->id} (Emp: {$record->emp_mid}, Date: {$record->att_date})");
                         }
                     }
                 } catch (Exception $e) {
-                    $errorCount++;
-                    $this->error("Error processing record ID {$record->id}: " . $e->getMessage());
-                    Log::error("Error updating absent to leave type", [
-                        'record_id' => $record->id,
-                        'emp_mid' => $record->emp_mid,
-                        'att_date' => $record->att_date,
-                        'error' => $e->getMessage(),
-                        'trace' => $e->getTraceAsString()
+                    $errorCount += $chunk->count();
+                    $bar->advance($chunk->count());
+                    Log::error("Error processing chunk", [
+                        'error' => $e->getMessage()
                     ]);
                 }
             }
 
+            $bar->finish();
+            $this->newLine(2);
+
             // Display summary
+            $notFoundCount = $totalRecords - $updatedCount - $errorCount;
             $this->info("\n=== Summary ===");
-            $this->info("Total records processed: {$absentRecords->count()}");
+            $this->info("Total records checked: {$totalRecords}");
+            $this->info("Records with matching leaves: {$recordsWithLeaves->count()}");
             $this->info("Successfully updated: {$updatedCount}");
             $this->info("No leave found: {$notFoundCount}");
             if ($errorCount > 0) {
