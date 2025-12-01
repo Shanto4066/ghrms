@@ -17,6 +17,13 @@
         .card-body-text {
             font-size: 16px;
         }
+
+        #imageModel{
+            height: 1200px !important;
+        }
+        .modal-backdrop {
+            z-index: 9 !important;
+        }
     </style>
 @endsection
 
