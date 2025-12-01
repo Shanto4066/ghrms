@@ -15,8 +15,8 @@ class Kernel extends ConsoleKernel
     protected $commands = [
         \App\Console\Commands\ConsolidateAttendanceData::class,
         \App\Console\Commands\OptimizedAttendanceProcess::class,
-        \App\Console\Commands\FixLateApprovalStatus::class,
         \App\Console\Commands\UpdateLateStatus::class,
+        \App\Console\Commands\UpdateAbsentToLeaveType::class,
         \App\Console\Commands\CleanupLogs::class,
     ];
 
