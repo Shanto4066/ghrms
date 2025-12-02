@@ -1454,7 +1454,7 @@
                                                                                 <div class="col-md-10 offset-1">
                                                                                     @if ($empEdu->file_type == 'pdf')
                                                                                         <embed
-                                                                                            src="{{ asset($empEdu->files) }}"
+                                                                                            src="{{ asset('public/'.$empEdu->files) }}"
                                                                                             width="600" height="500"
                                                                                             alt="pdf" />
                                                                                     @endif
@@ -2072,7 +2072,7 @@
                                                                             <div class="col-md-10 offset-1">
 
                                                                                 <img width="100%" width="100%"
-                                                                                    src="{{ asset($emp_training->certificates) }}"
+                                                                                    src="{{ asset('public/'.$emp_training->certificates) }}"
                                                                                     alt="">
                                                                             </div>
                                                                         </div>
