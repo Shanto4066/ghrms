@@ -1459,7 +1459,7 @@
                                                                                             alt="pdf" />
                                                                                     @endif
                                                                                     <img width="100%" width="100%"
-                                                                                        src="{{ asset($empEdu->files) }}"
+                                                                                        src="{{ asset('public/'.$empEdu->files) }}"
                                                                                         alt="">
                                                                                 </div>
                                                                             </div>
