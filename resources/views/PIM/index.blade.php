@@ -122,6 +122,9 @@
                 margin: 0 !important;
                 line-height: 1 !important;
             }
+            .modal-backdrop {
+            z-index: 9 !important;
+        }
         </style>
         @if ($dark_mode == 1)
             <style>
@@ -1469,6 +1472,12 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
+
+                                                            <style>
+                                                                .modal{
+                                                                    height: 200% !important;
+                                                                }
+                                                            </style>
 
 
 
