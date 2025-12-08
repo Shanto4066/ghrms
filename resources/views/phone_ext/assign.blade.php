@@ -341,7 +341,7 @@
                             var number = row.phone_ext ? row.phone_ext.number : 'N/A';
 
 
-                            var branch = row.phone_ext.branch ? row.phone_ext.branch.branch_name :
+                            var branch = row.phone_ext ? row.phone_ext.branch.branch_name :
                                 'N/A';
                             var html = '';
                             html += '<span class="text-capitalize">' + number + '</span>';
