@@ -338,7 +338,7 @@
                         title: 'Number',
                         render: function(data, type, row) {
 
-                            var number = row.phone_ext.number ? row.phone_ext.number : 'N/A';
+                            var number = row.phone_ext ? row.phone_ext.number : 'N/A';
 
 
                             var branch = row.phone_ext.branch ? row.phone_ext.branch.branch_name :
