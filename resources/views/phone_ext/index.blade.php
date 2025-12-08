@@ -76,11 +76,10 @@
                                                     @if (Auth::user()->role_id == 7 || Auth::user()->role_id == 6)
                                                         <option value="Mobile Number">Mobile Number</option>
                                                     @else
-
-                                                    <option value="Landline Phone Number">Landline Phone Number</option>
-                                                    <option value="Mobile Number">Mobile Number</option>
-                                                    <option value="IP Telephone Number">IP Phone Number</option>
-                                                    <option value="Extension Number"> Extension Number</option>
+                                                        <option value="Landline Phone Number">Landline Phone Number</option>
+                                                        <option value="Mobile Number">Mobile Number</option>
+                                                        <option value="IP Telephone Number">IP Phone Number</option>
+                                                        <option value="Extension Number"> Extension Number</option>
                                                     @endif
                                                 </select>
                                                 <label for="type">Type</label>
@@ -98,7 +97,7 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-md-3 col-sm-3 col-lg-3 number_type">
+                                    <div class="col-md-6 col-sm-6 col-lg-6 number_type">
 
                                         <div class="d-flex flex-coloumn flex-sm-row mt-2">
 
@@ -112,6 +111,11 @@
                                                 <input id="radio-switch-4" class="form-check-input" type="radio"
                                                     form="myform" id="individual" name="number_type" value="1">
                                                 <label class="form-check-label" for="radio-switch-4">Indivual</label>
+                                            </div>
+                                            <div class="form-check me-2 personal-part d-none">
+                                                <input id="radio-switch-4" class="form-check-input" type="radio"
+                                                    form="myform" id="individual" name="number_type" value="3">
+                                                <label class="form-check-label" for="radio-switch-4">Personal</label>
                                             </div>
 
 
@@ -136,7 +140,8 @@
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
                                                         <select name="company_type" form="myform"
-                                                            class="form-control form-control-sm select2" id="company_type">
+                                                            class="form-control form-control-sm select2"
+                                                            id="company_type">
                                                             <option value="" selected>Select One</option>
                                                             <option value="BU">BU</option>
                                                             <option value="SBU">SBU</option>
@@ -320,6 +325,17 @@
                 dropdownParent: $("#newPhoneExtModal")
             });
 
+            $("#type").change(function() {
+                var type = $(this).val();
+                if (type == 'Mobile Number') {
+                    $('.personal-part').removeClass('d-none');
+                }else{
+                    $('.personal-part').addClass('d-none');
+
+                }
+
+            });
+
             $('#subscription_company').select2({
                 placeholder: "=No Type Selected=",
                 dropdownParent: $("#newPhoneExtModal")
@@ -385,7 +401,7 @@
                             } else {
                                 html = '';
                                 if (row.company_type == 'BO') {
-                                    var bo =row.bo.brand_name ?? '-';
+                                    var bo = row.bo.brand_name ?? '-';
                                     html += '<span class="text-capitalize">' + bo +
                                         '</span>';
                                     html += '<br>';
@@ -395,7 +411,7 @@
 
                                 } else if (row.company_type == 'SBU') {
 
-                                    var sbu =row.sbu.sbu_name ?? '-';
+                                    var sbu = row.sbu.sbu_name ?? '-';
                                     html += '<span class="text-capitalize">' + sbu +
                                         '</span>';
                                     html += '<br>';
@@ -422,7 +438,8 @@
                         render: function(data, type, row) {
 
                             var allocation_company_type = row.allocation_company_type;
-                            var subscription_date = row.subscription_date !='0000-00-00' ? moment(row
+                            var subscription_date = row.subscription_date != '0000-00-00' ? moment(
+                                row
                                 .subscription_date).format("DD-MMM-YYYY") : '-';
                             if (allocation_company_type == 'BO') {
                                 html = '';
@@ -460,7 +477,8 @@
                         title: 'Location',
                         render: function(data, type, row) {
                             var location = row.branch ? row.branch.branch_name : 'Empty';
-                            var under_pabx_details = row.under_pabx_details ?? '-'; // under_pabx_details
+                            var under_pabx_details = row.under_pabx_details ??
+                            '-'; // under_pabx_details
 
                             var html = '';
                             html += '<span class="text-capitalize">' + location + '</span>';
@@ -583,11 +601,12 @@
         });
 
         $('input[type=radio][name=number_type]').change(function() {
+
             if (this.value == 1) {
                 $('.subscription-section-individual').removeClass('d-none');
                 $('.subscription-section-company').addClass('d-none');
 
-            } else {
+            } else if (this.value == 2) {
 
                 $('.subscription-section-company').removeClass('d-none');
                 $('.subscription-section-individual').addClass('d-none');
@@ -689,7 +708,9 @@
             var num_type = $('input[type=radio][name=number_type]:checked').val();
 
             if (num_type == 2) {
-                const requiredFields = ['type', 'number','company_type','subscription_company','allocate_company_type','allocated_company'];
+                const requiredFields = ['type', 'number', 'company_type', 'subscription_company', 'allocate_company_type',
+                    'allocated_company'
+                ];
                 const errors = [];
 
                 requiredFields.forEach(field => {
@@ -711,11 +732,35 @@
                     $(`#${field}`).focus();
                     return;
                 }
-            }
-            else{
+            } else if (num_type == 1) {
 
                 // Validate form
-                const requiredFields = ['type', 'number','subscribe_by','allocate_company_type','allocated_company'];
+                const requiredFields = ['type', 'number', 'subscribe_by', 'allocate_company_type', 'allocated_company'];
+                const errors = [];
+
+                requiredFields.forEach(field => {
+
+
+                    const value = $(`#${field}`).val();
+                    if (!value) {
+                        errors.push({
+                            field,
+                            messages: 'Please fill ' + field + ' fields.'
+                        });
+                    }
+                });
+
+                if (errors.length) {
+                    const {
+                        field,
+                        messages
+                    } = errors[0];
+                    message(messages, '#FF0000', 'white', 'error', 'Error');
+                    $(`#${field}`).focus();
+                    return;
+                }
+            }else{
+                const requiredFields = ['type', 'number', 'allocate_company_type', 'allocated_company'];
                 const errors = [];
 
                 requiredFields.forEach(field => {
@@ -763,7 +808,7 @@
                     }
                 },
                 error: function(xhr) {
-                    message(xhr.responseJSON.message, '#FF0000', 'white', 'error','Error');
+                    message(xhr.responseJSON.message, '#FF0000', 'white', 'error', 'Error');
                 }
             });
         }
@@ -773,17 +818,23 @@
             $('#type').val(data.type).trigger('change');
             $('#number').val(data.number);
 
-            $('#subsc_date').val(data.subscription_date != '0000-00-00' ? moment(data.subscription_date).format("DD-MMM-YYYY") : '');
+            $('#subsc_date').val(data.subscription_date != '0000-00-00' ? moment(data.subscription_date).format(
+                "DD-MMM-YYYY") : '');
 
             if (data.number_type == 1) {
                 $('input[type=radio][name=number_type][value=1]').prop('checked', true);
                 $('.subscription-section-individual').removeClass('d-none');
                 $('.subscription-section-company').addClass('d-none');
                 $('#subscribe_by').val(data.individual_person_name || '');
-            } else {
+            } else if (data.number_type == 2){
 
                 $('input[type=radio][name=number_type][value=2]').prop('checked', true);
                 $('.subscription-section-individual').addClass('d-none');
+
+            }else{
+
+                $('input[type=radio][name=number_type][value=3]').prop('checked', true);
+                $('.personal-part').removeClass('d-none');
 
             }
 
