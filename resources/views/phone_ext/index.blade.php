@@ -760,7 +760,7 @@
                     return;
                 }
             }else{
-                const requiredFields = ['type', 'number', 'allocate_company_type', 'allocated_company'];
+                const requiredFields = ['type', 'number'];
                 const errors = [];
 
                 requiredFields.forEach(field => {
