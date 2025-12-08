@@ -26,7 +26,7 @@ return new class extends Migration
             $table->boolean('under_pabx')->default(false)->comment('1= under PABX, 0= direct');
             $table->string('under_pabx_details')->nullable()->comment('If it is under a PABX, specify which one');
             $table->date('subscription_date')->nullable()->comment('Date of subscription');
-            $table->string('location')->comment('Location of the phone or extension');
+            $table->string('location')->nullable()->comment('Location of the phone or extension');
             $table->string('note')->nullalbe();
             $table->enum('status', ['Active', 'Surrender','Deactive'])->default('Active')->comment('Status of the phone extension');
             $table->unsignedInteger('created_by')->nullable();
