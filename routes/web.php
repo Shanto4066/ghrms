@@ -584,7 +584,18 @@ Route::group(['middleware' => ['auth','web']], function () {
 
 
     // confirmation controller
-    Route::get('/index', [ConfirmationController::class, 'index'])->name('confirmation.index');
+    Route::get('/confirmation/list', [ConfirmationController::class, 'index'])->name('confirmation.list');
+    Route::get('/confirmation/hr-action', [ConfirmationController::class, 'hrAction'])->name('confirmation.hr-action');
+    Route::get('/confirmation/management-action', [ConfirmationController::class, 'managementAction'])->name('confirmation.management-action');
+    Route::get('/confirmation/data', [ConfirmationController::class, 'getData'])->name('confirmation.data');
+    Route::get('/confirmation/hr-data', [ConfirmationController::class, 'getHrData'])->name('confirmation.hr-data');
+    Route::get('/confirmation/management-data', [ConfirmationController::class, 'getManagementData'])->name('confirmation.management-data');
+    Route::get('/confirmation/history/{empId}', [ConfirmationController::class, 'getActionHistory'])->name('confirmation.history');
+    Route::get('/confirmation/lm-hobu-actions/{empId}', [ConfirmationController::class, 'getLmHobuActions'])->name('confirmation.lm-hobu-actions');
+    Route::get('/confirmation/hr-action/{empId}', [ConfirmationController::class, 'getHrAction'])->name('confirmation.hr-action-info');
+    Route::post('/confirmation/action', [ConfirmationController::class, 'storeAction'])->name('confirmation.action.store');
+    Route::put('/confirmation/action/{id}', [ConfirmationController::class, 'updateAction'])->name('confirmation.action.update');
+    Route::post('/confirmation/action/{id}/approve', [ConfirmationController::class, 'approveAction'])->name('confirmation.action.approve');
 
 
 
