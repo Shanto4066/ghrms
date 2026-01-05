@@ -46,12 +46,25 @@ class FortifyServiceProvider extends ServiceProvider
         });
 
         Fortify::authenticateUsing(function (Request $request) {
+            $loginValue = $request->email;
 
-            $user = User::where('email', $request->email)
-                ->orWhere('official_mobile', $request->email)
-                ->orWhere('personal_mobile', $request->email)
-                ->orWhere('staff_id', $request->email)
-                ->first();
+            // Optimized: Try email first (has unique index), then check other fields only if needed
+            // This avoids full table scans by leveraging indexes
+            $user = User::where('email', $loginValue)->first();
+
+            if (!$user) {
+                // Only check other fields if email doesn't match
+                // Using separate queries allows better index usage
+                $user = User::where('official_mobile', $loginValue)->first();
+
+                if (!$user) {
+                    $user = User::where('personal_mobile', $loginValue)->first();
+                }
+
+                if (!$user) {
+                    $user = User::where('staff_id', $loginValue)->first();
+                }
+            }
 
             if (!$user) {
                 throw ValidationException::withMessages(['messege' => 'User does not exist.']);
@@ -65,9 +78,9 @@ class FortifyServiceProvider extends ServiceProvider
                         setcookie('login_email', $request->email, time() + 60 * 60 * 24 * 100);
                         setcookie('login_pass', $request->password, time() + 60 * 60 * 24 * 100);
                     }
-    
+
                     return $user;
-    
+
                 } else {
                     throw ValidationException::withMessages(['messege' => 'Password is wrong.']);
                 }

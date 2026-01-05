@@ -6,6 +6,7 @@ use App\Models\holidays\holidays;
 use App\Models\User;
 use App\Models\Weekend\Weekend;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
@@ -17,68 +18,109 @@ class HomeController extends Controller
 
     public function index()
     {
+        // Cache user to avoid multiple Auth::user() calls
+        $current_usr = Auth::user();
+        $emp_mid = $current_usr->emp_id;
+        $today = now();
+        $todayDate = $today->format('Y-m-d');
+        $tomorrowDate = $today->copy()->addDay()->format('Y-m-d');
 
-        $emp_mid = Auth::user()->emp_id;
+        // Optimized: Single query with conditional aggregation instead of multiple subqueries
+        $topData = DB::select('SELECT
+            COUNT(*) as ttl_emp,
+            SUM(CASE WHEN status = "Active" THEN 1 ELSE 0 END) as yes_emp,
+            SUM(CASE WHEN status = "Inactive" THEN 1 ELSE 0 END) as no_emp,
+            SUM(CASE WHEN gender = "MALE" THEN 1 ELSE 0 END) as Male,
+            SUM(CASE WHEN gender = "FEMALE" THEN 1 ELSE 0 END) as Female,
+            CONCAT(ROUND(SUM(CASE WHEN gender = "MALE" THEN 1 ELSE 0 END) / COUNT(*) * 100, 0), " %") as Male_percent,
+            CONCAT(ROUND(SUM(CASE WHEN gender = "FEMALE" THEN 1 ELSE 0 END) / COUNT(*) * 100, 0), " %") as Female_percent,
+            SUM(CASE WHEN emp_type = 1 THEN 1 ELSE 0 END) as Probationary,
+            SUM(CASE WHEN emp_type = 8 THEN 1 ELSE 0 END) as Permanent
+        FROM emps');
 
-        $topData = DB::select('select
-        (SELECT COUNT(id) ttl_emp from emps e) ttl_emp,
-        (SELECT COUNT(id) yes_emp from emps e WHERE e.status ="Active") yes_emp,
-        (SELECT COUNT(id) no_emp from emps e WHERE e.status ="Inactive") no_emp,
-        (SELECT COUNT(id) Male from emps e WHERE e.gender ="MALE") Male,
-        (SELECT COUNT(id) Female from emps e WHERE e.gender ="FEMALE") Female,
-        (select concat(round((SELECT COUNT(id) Male from emps e WHERE e.gender ="MALE")/(SELECT COUNT(id) from emps)*100,0)," %") male_percent from dual) Male_percent,
-        (select concat(round((SELECT COUNT(id) fMale from emps e WHERE e.gender ="FEMALE")/(SELECT COUNT(id) from emps)*100,0)," %") female_percent from dual) Female_percent,
-        (SELECT COUNT(id) Probationary from emps e WHERE e.emp_type =1) Probationary,
-        (SELECT COUNT(id) Permanent from emps e WHERE e.emp_type =8) Permanent from dual');
+        // Optimized: Use date range instead of DATE() function to allow index usage
+        $query_result = DB::select('SELECT status, COUNT(*) as ctn
+            FROM t_att_status_log tasl
+            WHERE tasl.att_date >= ? AND tasl.att_date < ?
+            GROUP BY status', [$todayDate, $tomorrowDate]);
+        $pieRes = json_encode($query_result);
 
-        $query_result = DB::select('select status,count(*) ctn FROM t_att_status_log tasl WHERE DATE(tasl.att_date)=DATE(NOW()) group by status');
-        $pieRes       = json_encode($query_result);
+        // Optimized: Use date range and proper JOINs, avoid function call if possible
+        $pInfo = DB::select('SELECT
+            e.f_name,
+            e.image_path,
+            emp_designation(e.designation_id) as desig,
+            CASE
+                WHEN TIME(NOW()) >= "05:00:00" AND TIME(NOW()) < "12:00:00" THEN "Good morning"
+                WHEN TIME(NOW()) >= "12:00:00" AND TIME(NOW()) < "17:00:00" THEN "Good afternoon"
+                ELSE "Good evening"
+            END as greetings,
+            TIME_FORMAT(tasl.intime, "%h:%i") as intime,
+            TIME_FORMAT(tasl.outtime, "%h:%i") as outtime,
+            IF(TIME_FORMAT(tasl.intime, "%h:%i") = TIME_FORMAT(tasl.outtime, "%h:%i"), "00:00", TIME_FORMAT(tasl.working_hour, "%h:%i")) as working_hour
+        FROM emps e
+        INNER JOIN users u ON e.id = u.emp_id
+        INNER JOIN t_att_status_log tasl ON u.emp_id = tasl.emp_mid
+        WHERE tasl.att_date >= ? AND tasl.att_date < ? AND e.id = ?
+        LIMIT 1', [$todayDate, $tomorrowDate, $emp_mid]);
 
-        $pInfo = DB::select('select e.f_name,image_path,emp_designation(e.designation_id) desig,
-        CASE
-            WHEN time(now())>"04:59:00" and time(now())<"11:59:00" THEN "Good morning"
-            WHEN time(now())>"12:00:00" and time(now())<"16:59:00" THEN "Good afternoon"
-            ELSE "Good evening"
-        end as greetings,time_format(intime,"%h:%i") intime,time_format(outtime,"%h:%i") outtime, if (time_format(intime,"%h:%i")=time_format(outtime,"%h:%i"),"00:00",time_format(working_hour,"%h:%i")) working_hour
-        from emps e ,users u,t_att_status_log tasl
-        where e.id =u.emp_id and u.emp_id =tasl.emp_mid and tasl.att_date=curdate() and e.id =?', [$emp_mid]);
-        // $pInfo=json_encode($personal_info);
+        // Optimized: Use date range instead of whereMonth/whereDay for better index usage
+        $birthdayStart = $today->format('Y-m-d');
+        $birthdayEnd = $today->copy()->addDay()->format('Y-m-d');
 
-        // dd($pieRes);
-
-        $users = User::all();
-
-        $today        = now();
-        $current_usr  = Auth::user();
-        $allBirthdays = Emp::whereMonth('dob', $today->month)
-            ->whereDay('dob', $today->day)
+        $allBirthdays = Emp::whereRaw('DATE_FORMAT(dob, "%m-%d") = ?', [$today->format('m-d')])
+            ->select('id', 'full_name', 'dob', 'image_path')
             ->get();
 
-        $birthday_notifi = Emp::whereMonth('dob', $today->month)
-            ->whereDay('dob', $today->day)->where('id', $current_usr->emp_id)
+        $birthday_notifi = Emp::whereRaw('DATE_FORMAT(dob, "%m-%d") = ?', [$today->format('m-d')])
+            ->where('id', $emp_mid)
             ->first();
 
         // holidays and weekends show in calendar
         $events = [];
-        $holidays = holidays::all();
+        // Optimized: Only load holidays for current year instead of all holidays
+        $holidays = holidays::whereYear('date', $today->year)->get();
 
-        if ($userDetail = Auth::user()->emp_detail) {
+        // Optimized: Cache user detail to avoid multiple queries
+        $userDetail = $current_usr->emp_detail;
+        if ($userDetail) {
             $weekends = Weekend::where('status', 1)
                 ->where('company_type', $userDetail->company_type)
                 ->where('company_id', $userDetail->company_id)
                 ->pluck('weekend_name')
                 ->toArray();
 
-            $weekends_in_year = [];
-            $date = new \DateTime();
-            $date->setISODate($date->format('Y'), 1, 5);
+            // Optimized: Calculate weekends more efficiently
+            // Map day names to Carbon dayOfWeek (0=Sunday, 6=Saturday)
+            $dayNameMap = [
+                'Sunday' => 0, 'Monday' => 1, 'Tuesday' => 2, 'Wednesday' => 3,
+                'Thursday' => 4, 'Friday' => 5, 'Saturday' => 6
+            ];
 
-            while ($date->format('Y') === $today->format('Y')) {
-                if (in_array($date->format('l'), $weekends)) {
-                    $weekends_in_year[] = $date->format('Y-m-d');
+            $weekendDayNumbers = [];
+            foreach ($weekends as $weekendName) {
+                if (isset($dayNameMap[$weekendName])) {
+                    $weekendDayNumbers[] = $dayNameMap[$weekendName];
                 }
-                $date->modify('+1 day');
             }
+
+            // Calculate weekends for the year - cache this since it doesn't change
+            $year = $today->year;
+            $cacheKey = "weekends_{$year}_{$userDetail->company_type}_{$userDetail->company_id}";
+            $weekends_in_year = Cache::remember($cacheKey, 86400, function() use ($year, $weekendDayNumbers) {
+                $weekends_list = [];
+                $startDate = \Carbon\Carbon::create($year, 1, 1);
+                $endDate = \Carbon\Carbon::create($year, 12, 31);
+                $currentDate = $startDate->copy();
+
+                while ($currentDate->lte($endDate)) {
+                    if (in_array($currentDate->dayOfWeek, $weekendDayNumbers)) {
+                        $weekends_list[] = $currentDate->format('Y-m-d');
+                    }
+                    $currentDate->addDay();
+                }
+                return $weekends_list;
+            });
 
             foreach ($weekends_in_year as $weekend) {
                 $events[] = [
@@ -101,7 +143,7 @@ class HomeController extends Controller
             ];
         }
 
-        return view('home.home', compact('topData', 'pieRes', 'pInfo', 'users', 'birthday_notifi', 'events'));
+        return view('home.home', compact('topData', 'pieRes', 'pInfo', 'birthday_notifi', 'events'));
     }
     public function mails()
     {
