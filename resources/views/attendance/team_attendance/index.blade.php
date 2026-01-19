@@ -92,7 +92,8 @@
                                     <div class="col-lg-2 col-md-6 col-6 m-0 mb-2 p-0 hvr-grow" id="abse">
                                         <div class="counter red">
                                             <span class="counter-value">{{ $today_att_sum[0]->absnt ?? '0' }}</span>
-                                            <h3>Absent</h3>
+                                            {{-- <h3>Absent</h3> --}}
+                                            <h3>Pending Leave</h3>
                                         </div>
                                     </div>
 
@@ -187,7 +188,7 @@
                     <tr>
                         <th class="">Info</th>
                         <th class="th90">Present</th>
-                        <th class="th90">Absent</th>
+                        <th class="th90">Pending Leave</th>
                         <th class="th90">Late</th>
                         <th class="th90">Late Applied</th>
                         <th class="th90">Late Approved</th>
