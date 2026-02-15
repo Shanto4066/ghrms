@@ -241,7 +241,11 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/delholidays/{id}', [HolidaysController::class, 'delholidays'])->name('delholidays');
     Route::post('/upload-form/fileupload', [HolidaysController::class, 'uploadExcel'])->name('uploadusers');
     Route::get('/documemt', function () {
-        return Storage::download('holidays sample.xlsx');
+        $path = base_path('storage/app/public/holidays sample.xlsx');
+        if (!file_exists($path)) {
+            abort(404, 'Sample file not found.');
+        }
+        return response()->download($path, 'holidays sample.xlsx');
     })->name('downloadholidaysample');
 
     //Company

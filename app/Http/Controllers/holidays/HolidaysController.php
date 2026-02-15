@@ -11,9 +11,12 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class HolidaysController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $holidays = holidays::orderBy('id', 'DESC')->get();
+        $year = $request->get('year', date('Y'));
+        $holidays = holidays::when($year, function ($q) use ($year) {
+            $q->whereYear('date', $year);
+        })->orderBy('date', 'ASC')->get();
 
         return view('basic_settings/holidays.holiday', compact('holidays'));
     }

@@ -62,26 +62,31 @@
     <!-- END: New Order Modal hvr-grow-->
 
     <div class="box p-5">
-        <h2 class="fw-medium fs-base me-auto">Upload Excel-</h2><br>
-        <p> - You can enter one by one Date by click New Button.</p>
-        <p> - or download excel sample file and fillup then upload Excel file.</p>
-        <div class="row mt-3 mb-5">
-            <div class="col-12">
+        <div class="row mt-3 mb-5 border rounded align-items-end py-5">
+            <div class="col-6 border-end">
+                <label for="year_filter" class="form-label"> <i data-feather="filter" class="w-4 h-4 me-1"></i> Filter by Year</label>
+                <form id="year_form" action="{{ route('go_holidays') }}" method="GET" class="d-flex align-items-center gap-2">
+                    <select name="year" id="year_filter" class="form-select w-auto" onchange="this.form.submit()">
+                        @php $currentYear = (int) date('Y'); @endphp
+                        @for ($y = $currentYear + 1; $y >= $currentYear - 5; $y--)
+                            <option value="{{ $y }}" {{ request('year', $currentYear) == $y ? 'selected' : '' }}>{{ $y }}</option>
+                        @endfor
+                    </select>
+                </form>
+            </div>
+            <div class="col-6">
                 <form id="up" action="{{ route('uploadusers') }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    <div class="row">
-                        <div class="col-9">
-                            <input type="file" form="up" name="file" accept=".xls,.xlsx" class="form-control">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-7">
+                            <label for="holiday_file" class="form-label">Upload Excel</label>
+                            <input type="file" form="up" id="holiday_file" name="file" accept=".xls,.xlsx" class="form-control">
                         </div>
-                        <div class="col-3">
-                            <button type="submit" form="up" class="btn btn-primary h-20 w-30"> <i
-                                    data-feather="upload-cloud" style="margin-right: 5px;"></i>Upload</button>
-                            <a href="{{ route('downloadholidaysample') }}" form="up" class="btn btn-info h-20 w-30"
-                                style="color: white"> <i data-feather="download"
-                                    style="margin-right: 5px; color: white;"></i>Download Sample</a>
+                        <div class="col-5">
+                            <button type="submit" form="up" class="btn btn-primary me-1"><i data-feather="upload-cloud" class="w-4 h-4 me-1"></i>Upload</button>
+                            <a href="{{ route('downloadholidaysample') }}" class="btn btn-info" style="color: white"><i data-feather="download" class="w-4 h-4 me-1"></i>Download Sample</a>
                         </div>
                     </div>
-
                 </form>
             </div>
         </div>
