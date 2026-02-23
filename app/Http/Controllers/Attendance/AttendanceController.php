@@ -50,13 +50,13 @@ class AttendanceController extends Controller
                 // $data = DB::table('t_att_status_log')
                 $data = t_att_status_log::join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
                     ->join('add_shifts as ads', 'ads.id', '=', 'emps.shift_id')
-
-                    ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,f_gracetime_cal(t_att_status_log.intime,ads.in_Time) as late_time_cal')
+                    ->leftJoin('designations as d', 'd.id', '=', 'emps.designation_id')
+                    ->leftJoin('departments as d2', 'd2.id', '=', 'emps.department_id')
+                    ->selectRaw('t_att_status_log.*, emps.full_name as full_name, IFNULL(d.desig_name, "Not Set") as emp_desig, IFNULL(d2.depart_name, "Not Set") as emp_dept, f_gracetime_cal(t_att_status_log.intime, ads.in_Time) as late_time_cal')
                     ->groupBy('att_date', 'emp_mid')
                     ->where('att_date', '>=', $date)
                     ->where('att_date', '<', now())
                     ->whereBetween('att_date', [$from_date, $to_date])
-
                     ->orderBy('att_date', 'desc');
                 if ($request->status) {
                     $data->where('t_att_status_log.status', $request->status)->get();
@@ -69,13 +69,13 @@ class AttendanceController extends Controller
 
                 $data = t_att_status_log::join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
                     ->join('add_shifts as ads', 'ads.id', '=', 'emps.shift_id')
+                    ->leftJoin('designations as d', 'd.id', '=', 'emps.designation_id')
+                    ->leftJoin('departments as d2', 'd2.id', '=', 'emps.department_id')
                     ->where('t_att_status_log.emp_mid', $me)
-                // ->where('att_date','>=',$date)
                     ->where('att_date', '<', now())
                     ->whereBetween('att_date', [$from_date, $to_date])
-
                     ->groupBy('att_date')
-                    ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept,f_gracetime_cal(t_att_status_log.intime,ads.in_Time) as late_time_cal')->whereBetween('att_date', [$from_date, $to_date])
+                    ->selectRaw('t_att_status_log.*, emps.full_name as full_name, IFNULL(d.desig_name, "Not Set") as emp_desig, IFNULL(d2.depart_name, "Not Set") as emp_dept, f_gracetime_cal(t_att_status_log.intime, ads.in_Time) as late_time_cal')
                     ->orderBy('att_date', 'desc');
 
                 // dd($data->get());

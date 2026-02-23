@@ -60,12 +60,16 @@ class LateAttendanceApplicationApproveController extends Controller
     {
 
         $me = Auth::user()->emp_id;
+        // Base tables (no v_emp_info)
         $data = DB::table('t_att_status_log as l')
-            ->join('v_emp_info as e', 'l.emp_mid', '=', 'e.id')
+            ->join('emps as e', 'l.emp_mid', '=', 'e.id')
+            ->leftJoin('designations as d', 'd.id', '=', 'e.designation_id')
+            ->leftJoin('departments as d2', 'd2.id', '=', 'e.department_id')
             ->join('add_shifts as s', 's.id', '=', 'e.shift_id')
-            ->where('e.lm_id', $me)
-            ->whereIn('l.status', ['Late Applied','Late Approved','Reject'])
-            ->selectRaw('l.id,e.full_name,e.desig_name emp_desig,e.depart_name emp_dept,l.att_date,intime ,outtime ,working_hour ,status,f_gracetime_cal(l.intime,s.in_Time) as late_time_cal,l.late_reason')->orderBy('att_date', 'desc');
+            ->where('e.line_manager', $me)
+            ->whereIn('l.status', ['Late Applied', 'Late Approved', 'Reject'])
+            ->selectRaw('l.id, e.full_name, IFNULL(d.desig_name, "Not Set") as emp_desig, IFNULL(d2.depart_name, "Not Set") as emp_dept, l.att_date, l.intime, l.outtime, l.working_hour, l.status, f_gracetime_cal(l.intime, s.in_Time) as late_time_cal, l.late_reason')
+            ->orderBy('l.att_date', 'desc');
 
         return DataTables::of($data)->addIndexColumn()->make(true);
 

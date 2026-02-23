@@ -327,6 +327,14 @@
             }
         }
 
+        // initcap-style: first letter of each word uppercase, rest lowercase
+        function toTitleCase(str) {
+            if (!str) return '';
+            return str.replace(/\w\S*/g, function(txt) {
+                return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();
+            });
+        }
+
         function attendance_flter(from_date, to_date, employee_id, com_id, deprt_id) {
             var com_types = $('#company_type').val();
 
@@ -420,7 +428,7 @@
                         render: function(data, type, row) {
 
                             var fullname = row.full_name;
-                            var desig_names = row.emp_desg;
+                            var desig_names = toTitleCase(row.emp_desg || '');
                             var emp_comp = row.emp_company_name;
                             var html = '';
                             html += '<div class="d-block">';
