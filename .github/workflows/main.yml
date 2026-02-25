@@ -1,21 +1,44 @@
 name: Deploy to cPanel
+
 on:
   push:
     branches:
-      - main  # or your default branch
+      - main
 
 jobs:
   FTP-Deploy-Action:
-    name: FTP-Deploy-Action
+    name: FTP Deploy
     runs-on: ubuntu-latest
+
     steps:
-      - name: Get latest code
+      - name: Checkout source
         uses: actions/checkout@v3
-        
-      - name: Sync files via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@4.3.0
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: /
+          local-dir: ./
+          log-level: verbose
+          dangerous-clean-slate: false
+          state-name: .ftp-deploy-sync-state.json
+          exclude: |
+            **/.git*/**
+            **/node_modules/**
+            **/storage/**
+            **/vendor/**
+            **/tests/**
+            **/.env
+            **/.htaccess
+            **/package.json
+            **/package-lock.json
+            **/composer.json
+            **/composer.lock
+            **/phpunit.xml
+            **/README.md
+            **/LICENSE
+            **/CHANGELOG.md
+            **/CONTRIBUTING.md

@@ -30,79 +30,102 @@ class TeamAttendanceController extends Controller
             $data2 = Emp::where('status', 'Active')->where('line_manager', $hobu_id)->union($data1);
             $empsws = $data2->get();
         }
-        $today_att_sum = DB::select('select sum(Present) Present,sum(absnt) absnt,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,sum(Leaveses) leaves,sum(Weekends) "Weekend",
-        sum(Holidays) "Holiday",sum(LRS) "LR",sum(In_Lieus) "In_Lieu",sum(Duty_Travels) "Duty_Travel",sum(Rosters) "Roster" from(
-        select full_name,sum(Present) Present,sum(Absent) absnt,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,sum(Leaves) Leaveses,sum(Weekend) "Weekends",
-        sum(Holiday) "Holidays",sum(Late_rejected) "LRS",sum(In_Lieu) "In_Lieus",sum(Duty_Travel) "Duty_Travels",sum(Roster) "Rosters"
-        from v_team_att1
-        where att_date =curdate() and hobu=? group by full_name
-        union
-        select full_name,sum(Present) Present,sum(Absent) absnt,sum(Late) Late,sum(Late_Applied) Late_Applied,sum(Late_Approved) Late_Approved,sum(Leaves) Leaveses,sum(Weekend) "Weekends",
-        sum(Holiday) "Holidays",sum(Late_rejected) "LRS",sum(In_Lieu) "In_Lieus",sum(Duty_Travel) "Duty_Travels",sum(Roster) "Rosters"
-        from v_team_att1
-        where att_date =curdate() and line_manager=? group by full_name)s', [$hobu_id, $hobu_id]);
+        // Direct from t_att_status_log + emps (no v_team_att1), today only, team by hobu or line_manager
+        $today_att_sum = DB::table('t_att_status_log as lo')
+            ->join('emps as e', 'e.id', '=', 'lo.emp_mid')
+            ->join('departments as d', 'd.id', '=', 'e.department_id')
+            ->whereDate('lo.att_date', now()->toDateString())
+            ->where(function ($q) use ($hobu_id) {
+                $q->where('e.hobu', $hobu_id)->orWhere('e.line_manager', $hobu_id);
+            })
+            ->selectRaw("
+                IFNULL(SUM(IF(lo.status = 'Present', 1, 0)), 0) as Present,
+                IFNULL(SUM(IF(lo.status IN ('Absent', 'Processing..'), 1, 0)), 0) as absnt,
+                IFNULL(SUM(IF(lo.status = 'Late', 1, 0)), 0) as Late,
+                IFNULL(SUM(IF(lo.status = 'Late Applied', 1, 0)), 0) as Late_Applied,
+                IFNULL(SUM(IF(lo.status = 'Late Approved', 1, 0)), 0) as Late_Approved,
+                IFNULL(SUM(IF(lo.status IN ('Leave', 'Sick Leave', 'Annual Leave', 'Casual Leave'), 1, 0)), 0) as leaves,
+                IFNULL(SUM(IF(lo.status = 'Weekend', 1, 0)), 0) as Weekend,
+                IFNULL(SUM(IF(lo.status = 'Holiday', 1, 0)), 0) as Holiday,
+                IFNULL(SUM(IF(lo.status = 'Reject', 1, 0)), 0) as LR,
+                IFNULL(SUM(IF(lo.status = 'In Lieu', 1, 0)), 0) as In_Lieu,
+                IFNULL(SUM(IF(lo.status = 'Duty Travel', 1, 0)), 0) as Duty_Travel,
+                IFNULL(SUM(IF(lo.status = 'Roster', 1, 0)), 0) as Roster
+            ")
+            ->first();
+        $today_att_sum = $today_att_sum ? [ (object) (array) $today_att_sum ] : [];
 
         return view('attendance.team_attendance.index', compact('empsws', 'today_att_sum'));
     }
 
     public function getMyTeamAttendance(Request $request)
     {
-        // dd($request->all());
-
         $from_date = date_format(date_create($request->from_date), "Y-m-d");
-        $to_date = date_format(date_create($request->to_date), "Y-m-d");
+        $to_date   = date_format(date_create($request->to_date), "Y-m-d");
+        $me        = Auth::user()->emp_id;
 
-        $me = Auth::user()->emp_id;
+        // Team emp IDs: line_manager=me, or hobu=me, or in emp_multiple_acls for Attend
+        $empIds = DB::table('emps')
+            ->where('status', 'Active')
+            ->where(function ($q) use ($me) {
+                $q->where('line_manager', $me)->orWhere('hobu', $me);
+            })
+            ->pluck('id')
+            ->merge(
+                DB::table('emp_multiple_acls')
+                    ->where('emp_ids', $me)
+                    ->where('auth_type', 'Attend')
+                    ->pluck('emp_mid')
+            )
+            ->unique()
+            ->values()
+            ->all();
 
-        $data1 = DB::table('v_team_att1')
-            ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
-            ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
-            ->where('v_emp_info.emp_status', 'Active')
-            ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",sum(In_Lieu) In_Lieu,sum(Roster) roster,sum(Duty_Travel) Duty_Travel,emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')->whereBetween('v_team_att1.att_date', [$from_date, $to_date])
-            ->groupBy('v_team_att1.full_name')
-            ->where('emps.line_manager', $me);
+        if (empty($empIds)) {
+            return DataTables::of(collect([]))->addIndexColumn()->make(true);
+        }
+
+        // Single query: t_att_status_log + emps + designations + company (no views, no emp_designation)
+        $data = DB::table('t_att_status_log as lo')
+            ->join('emps as e', 'e.id', '=', 'lo.emp_mid')
+            ->leftJoin('designations as d', 'd.id', '=', 'e.designation_id')
+            ->leftJoin('company_bu_levels as cbl', function ($j) {
+                $j->on('e.company_type', '=', DB::raw("'BU'"))->on('e.company_id', '=', 'cbl.id');
+            })
+            ->leftJoin('company_sbu_levels as csbl', function ($j) {
+                $j->on('e.company_type', '=', DB::raw("'SBU'"))->on('e.company_id', '=', 'csbl.id');
+            })
+            ->leftJoin('company_brand_levels as cbol', function ($j) {
+                $j->on('e.company_type', '=', DB::raw("'BO'"))->on('e.company_id', '=', 'cbol.id');
+            })
+            ->where('e.status', 'Active')
+            ->whereIn('lo.emp_mid', $empIds)
+            ->whereBetween('lo.att_date', [$from_date, $to_date])
+            ->selectRaw("
+                e.full_name as full_name,
+                e.id as emp_mid,
+                IFNULL(SUM(IF(lo.status = 'Present', 1, 0)), 0) as Present,
+                IFNULL(SUM(IF(lo.status IN ('Absent', 'Processing..'), 1, 0)), 0) as absent,
+                IFNULL(SUM(IF(lo.status = 'Late', 1, 0)), 0) as Late,
+                IFNULL(SUM(IF(lo.status = 'Late Applied', 1, 0)), 0) as Late_Applied,
+                IFNULL(SUM(IF(lo.status = 'Late Approved', 1, 0)), 0) as Late_Approved,
+                IFNULL(SUM(IF(lo.status IN ('Leave', 'Sick Leave', 'Annual Leave', 'Casual Leave'), 1, 0)), 0) as Leaveses,
+                IFNULL(SUM(IF(lo.status = 'Weekend', 1, 0)), 0) as Weekend,
+                IFNULL(SUM(IF(lo.status = 'Holiday', 1, 0)), 0) as Holiday,
+                IFNULL(SUM(IF(lo.status = 'Reject', 1, 0)), 0) as LR,
+                IFNULL(SUM(IF(lo.status = 'In Lieu', 1, 0)), 0) as In_Lieu,
+                IFNULL(SUM(IF(lo.status = 'Roster', 1, 0)), 0) as roster,
+                IFNULL(SUM(IF(lo.status = 'Duty Travel', 1, 0)), 0) as Duty_Travel,
+                IFNULL(d.desig_name, 'Not Set') as emp_desg,
+                COALESCE(cbl.bu_name, csbl.sbu_name, cbol.brand_name, 'No Company') as emp_company_name
+            ")
+            ->groupBy('e.id', 'e.full_name', 'd.desig_name', 'cbl.bu_name', 'csbl.sbu_name', 'cbol.brand_name');
 
         if ($request->employee_id) {
-            $data1->where('v_team_att1.emp_mid', $request->employee_id)->get();
+            $data->where('lo.emp_mid', $request->employee_id);
         }
-
         if ($request->deprt_id) {
-            $data1->where('emps.department_id', $request->deprt_id)->get();
-        }
-
-        $data2 = DB::table('v_team_att1')
-            ->join('emps', 'emps.id', 'v_team_att1.emp_mid')
-            ->join('v_emp_info', 'v_emp_info.id', 'emps.id')
-            ->selectRaw('v_team_att1.full_name,v_team_att1.emp_mid,sum(Present) Present,sum(Absent) absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved) "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",sum(In_Lieu) In_Lieu,sum(Roster) roster,sum(Duty_Travel) Duty_Travel,emp_designation(emps.designation_id) as emp_desg,v_emp_info.company as emp_company_name')
-            ->whereBetween('att_date', [$from_date, $to_date])
-            ->groupBy('v_team_att1.full_name')
-            ->where('emps.hobu', $me)
-            ->union($data1);
-        if ($request->employee_id) {
-            $data2->where('v_team_att1.emp_mid', $request->employee_id);
-        }
-
-        if ($request->deprt_id) {
-            $data2->where('emps.department_id', $request->deprt_id)->get();
-        }
-
-        $data = DB::table('v_team_att1 as att')
-            ->join('v_emp_info as info', 'info.id', 'att.emp_mid')
-            ->join('emp_multiple_acls as acl', 'info.id', 'acl.emp_mid')
-            ->selectRaw('att.full_name,att.emp_mid,sum(Present) Present,sum(Absent) absent,sum(Late) Late,sum(Late_Applied) "Late_Applied",sum(Late_Approved)
-            "Late_Approved",sum(Leaves) "Leaveses",sum(Weekend) "Weekend",sum(Holiday) "Holiday",sum(Late_rejected) "LR",sum(In_Lieu) In_Lieu,sum(Roster) roster,
-            sum(Duty_Travel) Duty_Travel,info.desig_name as emp_desg,info.company as emp_company_name')
-            ->whereBetween('att_date', [$from_date, $to_date])
-            ->groupBy('att.full_name')
-            ->where('acl.emp_ids', $me)
-            ->where('acl.auth_type', 'Attend')
-            ->union($data2);
-        if ($request->employee_id) {
-            $data->where('att.emp_mid', $request->employee_id);
-        }
-
-        if ($request->deprt_id) {
-            $data->where('info.department_id', $request->deprt_id)->get();
+            $data->where('e.department_id', $request->deprt_id);
         }
 
         return DataTables::of($data)->addIndexColumn()->make(true);
@@ -130,14 +153,18 @@ class TeamAttendanceController extends Controller
 
         $emp_name = Emp::where('id', $request->emp_mid)->select('full_name')->first();
 
-        // $attendanceLists = t_att_status_log::join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
-        $attendanceLists = DB::table('t_att_status_log')->join('emps', 't_att_status_log.emp_mid', '=', 'emps.id')
-            ->where('t_att_status_log.emp_mid', $emp_mid)
-            ->where('att_date', '<', now())
-            ->whereBetween('att_date', [$from_date_controller, $to_date_controller])
-            ->groupBy('att_date')
-            ->selectRaw('t_att_status_log.*,emps.full_name as full_name,emp_designation(emps.designation_id) as emp_desig,emp_depaerment(emps.department_id) as emp_dept')->whereBetween('att_date', [$from_date_controller, $to_date_controller])
-            ->orderBy('att_date', 'desc')->get();
+        // Base tables + JOINs (no emp_designation/emp_depaerment); one row per att_date
+        $attendanceLists = DB::table('t_att_status_log as lo')
+            ->join('emps as e', 'e.id', '=', 'lo.emp_mid')
+            ->leftJoin('designations as d', 'd.id', '=', 'e.designation_id')
+            ->leftJoin('departments as d2', 'd2.id', '=', 'e.department_id')
+            ->where('lo.emp_mid', $emp_mid)
+            ->where('lo.att_date', '<', now())
+            ->whereBetween('lo.att_date', [$from_date_controller, $to_date_controller])
+            ->groupBy('lo.att_date', 'lo.emp_mid', 'e.full_name', 'd.desig_name', 'd2.depart_name')
+            ->selectRaw('MAX(lo.id) as id, lo.att_date, lo.machine_id, MAX(lo.intime) as intime, MAX(lo.outtime) as outtime, MAX(lo.status) as status, lo.emp_mid, MAX(lo.late_reason) as late_reason, MAX(lo.approval_note) as approval_note, MAX(lo.src) as src, lo.shift_id, MAX(lo.approver_id) as approver_id, MAX(lo.created_by) as created_by, MAX(lo.updated_by) as updated_by, MAX(lo.created_at) as created_at, MAX(lo.updated_at) as updated_at, e.full_name as full_name, d.desig_name as emp_desig, d2.depart_name as emp_dept')
+            ->orderBy('lo.att_date', 'desc')
+            ->get();
 
         return view('attendance.team_attendance.indivisual_team_emp_att', compact('attendanceLists', 'emp_mid', 'emp_name', 'from_date_controller', 'to_date_controller', 'empsws'));
     }
@@ -149,15 +176,19 @@ class TeamAttendanceController extends Controller
         $from_date = date_format(date_create($request->from_date), "Y-m-d");
         $to_date = date_format(date_create($request->to_date), "Y-m-d");
 
+        // Base tables (no v_emp_info)
         $data = DB::table('t_att_status_log as al')
-            ->join('v_emp_info as vei', 'vei.id', 'al.emp_mid')
-            ->selectRaw('al.id as idds,al.att_date,al.intime,outtime,working_hour,status,full_name,desig_name,depart_name,al.late_reason')->whereBetween('al.att_date', [$from_date, $to_date])
-            ->orderBy('att_date', 'desc');
+            ->join('emps as e', 'e.id', '=', 'al.emp_mid')
+            ->leftJoin('designations as d', 'd.id', '=', 'e.designation_id')
+            ->leftJoin('departments as d2', 'd2.id', '=', 'e.department_id')
+            ->whereBetween('al.att_date', [$from_date, $to_date])
+            ->orderBy('al.att_date', 'desc')
+            ->selectRaw('al.id as idds, al.att_date, al.intime, al.outtime, al.status, e.full_name, d.desig_name, d2.depart_name, al.late_reason');
         if ($request->status) {
-            $data->where('al.status', $request->status)->get();
+            $data->where('al.status', $request->status);
         }
         if ($request->new_employee_id) {
-            $data->where('al.emp_mid', $request->new_employee_id)->get();
+            $data->where('al.emp_mid', $request->new_employee_id);
         }
 
 
@@ -180,27 +211,34 @@ class TeamAttendanceController extends Controller
 
         $me = Auth::user()->emp_id;
 
-        $lmData = DB::table('t_att_status_log as al')
-            ->join('v_emp_info as vei', 'vei.id', 'al.emp_mid')
-            ->selectRaw('al.att_date,al.intime,outtime,working_hour,status,full_name,desig_name,depart_name')
-            ->whereBetween('al.att_date', [$from_date, $to_date])
-            ->where('vei.lm_id', $me);
-        $HobuData = DB::table('t_att_status_log as al')
-            ->join('v_emp_info as vei', 'vei.id', 'al.emp_mid')
-            ->selectRaw('al.att_date,al.intime,outtime,working_hour,status,full_name,desig_name,depart_name')
-            ->whereBetween('al.att_date', [$from_date, $to_date])
-            ->where('vei.hobu_id', $me)
-            ->union($lmData);
-        $FinalData = DB::table('t_att_status_log as al')
-            ->join('v_emp_info as vei', 'vei.id', 'al.emp_mid')
-            ->join('emp_multiple_acls as ema', 'al.emp_mid', 'ema.emp_mid')
-            ->selectRaw('al.att_date,al.intime,outtime,working_hour,status,full_name,desig_name,depart_name')
-            ->whereBetween('al.att_date', [$from_date, $to_date])
-            ->where('ema.emp_ids', $me)
-            ->where('ema.auth_type', 'Attend')
-            ->union($HobuData)
-            ->orderBy('full_name')
-            ->get();
+        // Base tables (no v_emp_info)
+        $empIds = DB::table('emps')
+            ->where(function ($q) use ($me) {
+                $q->where('line_manager', $me)->orWhere('hobu', $me);
+            })
+            ->pluck('id')
+            ->merge(
+                DB::table('emp_multiple_acls')
+                    ->where('emp_ids', $me)
+                    ->where('auth_type', 'Attend')
+                    ->pluck('emp_mid')
+            )
+            ->unique()
+            ->values()
+            ->all();
+        if (empty($empIds)) {
+            $FinalData = collect([]);
+        } else {
+            $FinalData = DB::table('t_att_status_log as al')
+                ->join('emps as e', 'e.id', '=', 'al.emp_mid')
+                ->leftJoin('designations as d', 'd.id', '=', 'e.designation_id')
+                ->leftJoin('departments as d2', 'd2.id', '=', 'e.department_id')
+                ->whereIn('al.emp_mid', $empIds)
+                ->whereBetween('al.att_date', [$from_date, $to_date])
+                ->selectRaw('al.att_date, al.intime, al.outtime, al.status, e.full_name, d.desig_name as desig_name, d2.depart_name as depart_name')
+                ->orderBy('e.full_name')
+                ->get();
+        }
 
             // dd($FinalData);
 
