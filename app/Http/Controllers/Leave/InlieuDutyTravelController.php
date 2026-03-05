@@ -132,6 +132,8 @@ class InlieuDutyTravelController extends Controller
             $leave->emp_mid = Auth::user()->emp_id;
             $leave->status = 1;
             $leave->save();
+
+
             return response()->json(['messege' => 'Leave application updated successfully.', 'types' => 's']);
         }else{
 
