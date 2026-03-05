@@ -116,12 +116,36 @@ class DutyTravelController extends Controller
             $leave->from_date = $request->from_date;
 
             $diff = date_diff(date_create($request->from_date), date_create($request->to_date));
-            $r    = $diff->format("%a days");
-
+            $r    = $diff->format("%a");
             $leave->days_count = $r + 1;
+
             $leave->emp_mid    = Auth::user()->emp_id;
             $leave->status     = 1;
             $leave->save();
+
+            $from_date = $leave->from_date;
+            $to_date   = $leave->to_date;
+            if ($from_date == $to_date) {
+
+                $att_logs = t_att_status_log::where('att_date', $from_date)->where('emp_mid', $leave->emp_mid)->get();
+
+                if ($att_logs) {
+                    foreach ($att_logs as $att_log) {
+                        $att_log->status = 'Duty Travel';
+                        $att_log->save();
+                    }
+                }
+            } else {
+
+                $att_logs = t_att_status_log::whereBetween('att_date', [$from_date, $to_date])->where('emp_mid', $leave->emp_mid)->get();
+
+                if ($att_logs) {
+                    foreach ($att_logs as $att_log) {
+                        $att_log->status = 'Duty Travel';
+                        $att_log->save();
+                    }
+                }
+            }
 
             return response()->json(['messege' => 'Leave application updated successfully.', 'types' => 's']);
         } else {
