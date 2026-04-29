@@ -19,8 +19,8 @@ class KpiAssignController extends Controller
     public function index()
     {
 
-        $periods = Kpi_period::select('id', DB::raw("CONCAT(DATE_FORMAT(start_date, '%d-%b-%Y'), ' to ', DATE_FORMAT(end_date, '%d-%b-%Y')) as period"))->get();
-
+        $periods = Kpi_period::where('status', 1)->select('id', DB::raw("CONCAT(DATE_FORMAT(start_date, '%d-%b-%Y'), ' to ', DATE_FORMAT(end_date, '%d-%b-%Y')) as period",))->get();
+        // dd($periods);
         // Get employees based on user role
         if (Auth::user()->role_id == 1) {
 
