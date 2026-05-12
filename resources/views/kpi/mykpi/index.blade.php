@@ -365,8 +365,8 @@
                                 <div class="card-body">
                                     <form id="finalCommentForm">
                                         <div class="mb-1">
-                                            <label for="finalComment" class="form-label">Final Comment</label>
-                                            <textarea class="form-control" id="finalComment" rows="3" placeholder="Enter your final comment here..."></textarea>
+                                            <label for="finalComment" class="form-label"><b>Final Comment</b></label>
+                                            <textarea class="form-control" id="finalComment" rows="14" placeholder="Your accomplishments this year, goals for next year and your expectations.."></textarea>
                                         </div>
                                         <input type="hidden" id="final_comment_emp_id"
                                             value="{{ $data[0]->emp_id ?? '' }}">
