@@ -191,7 +191,7 @@ class KpiAssignController extends Controller
 
         $final_comment = EmpAppraisalScore::where('emp_mid', $userId)->where('year', $year)->first();
 
-
+        // dd($data->count());
         return view('kpi.mykpi.index', compact('data','final_comment','year'));
     }
 

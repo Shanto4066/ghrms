@@ -348,37 +348,42 @@
         </div>
     </div>
     {{-- final comment modal auto open -- --}}
-    @if ($final_comment == null)
-        {{-- modal open when click this page --}}
-        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
-            aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLabel">Please Enter Your Final Comment</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="card">
-                            <div class="card-body">
-                                <form id="finalCommentForm">
-                                    <div class="mb-1">
-                                        <label for="finalComment" class="form-label">Final Comment</label>
-                                        <textarea class="form-control" id="finalComment" rows="3" placeholder="Enter your final comment here..."></textarea>
-                                    </div>
-                                    <input type="hidden" id="final_comment_emp_id" value="{{ $data[0]->emp_id ?? '' }}">
-                                    <input type="hidden" id="final_comment_year" value="{{ $year ?? '' }}">
-                                </form>
+    @if ($data->count() > 0)
+        @if ($final_comment == null)
+            {{-- modal open when click this page --}}
+            <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">Please Enter Your Final Comment</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="card">
+                                <div class="card-body">
+                                    <form id="finalCommentForm">
+                                        <div class="mb-1">
+                                            <label for="finalComment" class="form-label">Final Comment</label>
+                                            <textarea class="form-control" id="finalComment" rows="3" placeholder="Enter your final comment here..."></textarea>
+                                        </div>
+                                        <input type="hidden" id="final_comment_emp_id"
+                                            value="{{ $data[0]->emp_id ?? '' }}">
+                                        <input type="hidden" id="final_comment_year" value="{{ $year ?? '' }}">
+                                    </form>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" onclick="submitFinalComment()" class="btn btn-primary">Save changes</button>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" onclick="submitFinalComment()" class="btn btn-primary">Save
+                                changes</button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        @endif
     @endif
 @endsection
 
@@ -809,7 +814,7 @@
         });
     </script>
 
-    @if ($final_comment == null)
+    @if ($data->count() > 0)
         <script>
             document.addEventListener('DOMContentLoaded', function() {
                 setTimeout(function() {
