@@ -92,6 +92,22 @@
                                 </table>
                             </div>
 
+                            @isset($app->emp_note)
+                                <div class=" mt-2">
+                                    <span class="fw-bold">Staff Notes</span>
+                                    <br>
+                                    <table class="table table-bordered table-sm mt-2">
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-start">
+                                                    {{ $app->emp_note }}
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            @endisset
+
                             <div class=" mt-2">
                                 <span class="fw-bold">Other Recommendation</span>
                                 <br>

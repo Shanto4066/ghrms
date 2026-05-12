@@ -534,7 +534,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/get-my-own-kpi', [KpiAssignController::class, 'myKpiData'])->name('ownKpi.myKpiData');
     Route::get('/get-my-own-kpi-performance/{id}', [KpiAssignController::class, 'myKpiPerformance'])->name('ownKpi.myKpiPerformance');
     Route::post('/submit-own-kpi', [KpiAssignController::class, 'submitAssessment'])->name('ownKpi.submitAssessment');
-
+    Route::post('/submitFinalComment', [KpiAssignController::class, 'submitFinalComment'])->name('ownKpi.submitFinalComment');
     // kpi assign part
     Route::get('/kpi-assign-list', [KpiAssignController::class, 'index'])->name('kpiAssign.index');
     Route::post('/store.kpi.assign', [KpiAssignController::class, 'store'])->name('store.kpi.assign');

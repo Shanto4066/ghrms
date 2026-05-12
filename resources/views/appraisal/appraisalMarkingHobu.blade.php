@@ -102,11 +102,10 @@
                                                             $total = $kpi_a->weight;
                                                         } else {
                                                             $total = number_format($total, 2);
-
                                                         }
                                                         $value += number_format($total, 2);
                                                     @endphp
-                                                    {{  $total }}
+                                                    {{ $total }}
                                                 @else
                                                     @php
                                                         $total =
@@ -123,7 +122,7 @@
                                                         }
                                                         $value += number_format($total, 2);
                                                     @endphp
-                                                    {{  $total }}
+                                                    {{ $total }}
                                                 @endif
                                             </td>
                                             <td class="text-center">{{ $kpi_a->lm_assessment }}</td>
@@ -175,7 +174,8 @@
                                             <b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b>
                                         </td>
                                         <td></td>
-                                        <td class="text-center"><b>{{ number_format($value,2) }} ({{ number_format($value*60/100,2) }} out of 60)</b></td>
+                                        <td class="text-center"><b>{{ number_format($value, 2) }}
+                                                ({{ number_format(($value * 60) / 100, 2) }} out of 60)</b></td>
                                         <td class="text-center"></td>
                                         <td class="text-center"><b><span
                                                     class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
@@ -265,7 +265,8 @@
                                     </tr>
                                     <tr>
                                         <td class="p-0  text-center">1</td>
-                                        <td class="p-0"><span style="margin-left: 1rem; display: inline-block;">Priority
+                                        <td class="p-0"><span
+                                                style="margin-left: 1rem; display: inline-block;">Priority
                                                 Setting</span>
                                         </td>
                                         <td class="p-0  text-center">5</td>
@@ -432,6 +433,21 @@
                                 </table>
                             </div>
 
+                            @isset($app->emp_note)
+                                <div class=" mt-2">
+                                    <span class="fw-bold">Staff Notes</span>
+                                    <br>
+                                    <table class="table table-bordered table-sm mt-2">
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-start">
+                                                    {{ $app->emp_note }}
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            @endisset
 
                             <div class=" mt-2">
                                 <span class="fw-bold">Other Recommendation [LM]</span>

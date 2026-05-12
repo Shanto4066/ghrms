@@ -65,6 +65,7 @@ return new class extends Migration
 
             $table->decimal('approved_increment', 9, 2)->nullable();
             $table->text('final_note')->nullable();
+            $table->text('emp_note')->nullable();
             $table->integer('approved_designation')->nullable();
 
             $table->boolean('incomplete_kpi_agreed')->default(false);
@@ -92,6 +93,8 @@ return new class extends Migration
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
+
+            // ALTER TABLE `emp_appraisal_scores` ADD `emp_note` TEXT NULL DEFAULT NULL AFTER `year`;
         });
     }
 

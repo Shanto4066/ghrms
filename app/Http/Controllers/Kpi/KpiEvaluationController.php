@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Kpi;
 use App\Http\Controllers\Controller;
 use App\Models\Kpi\KpiAssign;
 use App\Models\Kpi\KpiPerformance;
+use App\Models\Kpi\Kpi_period;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -14,6 +15,7 @@ class KpiEvaluationController extends Controller
 {
     public function index()
     {
+        $kpi_active_id = Kpi_period::where('status', 1)->first()->id;
         $query = KpiAssign::select(
             'kpi_assigns.id',
             'emp_id',
@@ -28,7 +30,8 @@ class KpiEvaluationController extends Controller
             'v_emp_info.desig_name',
             'v_emp_info.depart_name'
         )
-            ->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id');
+            ->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
+            ->where('period_id', $kpi_active_id);
 
         if (Auth::user()->role_id == 1) {
             // Admin can see all KPI evaluations
@@ -62,8 +65,11 @@ class KpiEvaluationController extends Controller
     public function getList()
     {
         // dd(Auth::user()->role_id);
+        $kpi_active_id = Kpi_period::where('status', 1)->first()->id;
+
         $query = KpiAssign::with(['kpi', 'kpi.kra', 'kpi_period', 'emp', 'createdBy'])
-            ->join('kpi_performances', 'kpi_assigns.id', '=', 'kpi_performances.kpi_assign_id');
+            ->join('kpi_performances', 'kpi_assigns.id', '=', 'kpi_performances.kpi_assign_id')
+            ->where('period_id', $kpi_active_id);
 
         if (Auth::user()->role_id == 1) {
             // Admin can see all KPI evaluations

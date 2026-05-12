@@ -608,6 +608,29 @@
                                     </div>
 
                                 </div>
+
+                                @isset($app->emp_note)
+                                    <div class=" mt-2">
+                                        <div class="d-flex  justify-content-between">
+                                            <span class="fw-bold"> Staff Notes</span>
+                                        </div>
+
+                                        <table class="table table-bordered table-sm mt-2">
+
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-start">
+                                                        {{ $app->emp_note }}
+                                                    </td>
+
+                                                </tr>
+                                            </tbody>
+
+                                        </table>
+
+                                    </div>
+                                @endisset
+
                                 <div class="mb-2 mt-5 p-2">
                                     <p class="w3-blue fw-bold p-1">LM Recommendation</p>
                                     <div class="row mt-2">

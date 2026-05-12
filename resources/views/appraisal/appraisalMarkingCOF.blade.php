@@ -14,7 +14,8 @@
                     <div class="card-body text-center">
                         <div class="d-flex aligh-center justify-content-center  mb-3">
 
-                            <img id="emp_image" src="{{ asset('/public/'.$kpi_assign[0]->image_path ?? 'default-avatar.png') }}"
+                            <img id="emp_image"
+                                src="{{ asset('/public/' . $kpi_assign[0]->image_path ?? 'default-avatar.png') }}"
                                 alt="Employee" class="rounded-circle"
                                 style="width: 100px; height: 100px; object-fit: cover;">
                         </div>
@@ -55,51 +56,51 @@
 
                         <div class="table-responsive">
                             <table class="table table-sm table-bordered small mb-2">
-                            <thead class="table-light">
-                                <tr>
-                                    <th>#SL</th>
-                                    <th>KRA</th>
-                                    <th>KPIs</th>
-                                    <th>Weight</th>
-                                    <th>Weighted Achivement</th>
-                                    <th>Target</th>
-                                    <th>Achivement</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($kpi_assign as $kpi_a)
+                                <thead class="table-light">
                                     <tr>
-                                        <td class="text-center">{{ $loop->iteration }}</td>
-                                        <td class="text-center">{{ $kpi_a->kpi->kra->kra_name ?? '' }}</td>
-                                        <td class="text-center">{{ $kpi_a->kpi->name ?? '' }}</td>
-                                        <td class="text-center">{{ $kpi_a->weight }}</td>
-                                        <td class="text-center">{{ $kpi_a->achive_weight }}</td>
-                                        <td class="text-center">{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
-                                                {{ $kpi_a->measure_by }}) </small></td>
-
-                                        <td class="text-center">{{ $kpi_a->kpi_percent }}</td>
+                                        <th>#SL</th>
+                                        <th>KRA</th>
+                                        <th>KPIs</th>
+                                        <th>Weight</th>
+                                        <th>Weighted Achivement</th>
+                                        <th>Target</th>
+                                        <th>Achivement</th>
                                     </tr>
-                                @endforeach
+                                </thead>
+                                <tbody>
+                                    @foreach ($kpi_assign as $kpi_a)
+                                        <tr>
+                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                            <td class="text-center">{{ $kpi_a->kpi->kra->kra_name ?? '' }}</td>
+                                            <td class="text-center">{{ $kpi_a->kpi->name ?? '' }}</td>
+                                            <td class="text-center">{{ $kpi_a->weight }}</td>
+                                            <td class="text-center">{{ $kpi_a->achive_weight }}</td>
+                                            <td class="text-center">{{ $kpi_a->target }} <small>({{ $kpi_a->frequency }} -
+                                                    {{ $kpi_a->measure_by }}) </small></td>
 
-                            </tbody>
-                            <tfoot>
-                                <tr>
-                                    <td class="text-end fw-bold" colspan="3"><b>KPI Total</b></td>
-                                    <td class="text-center">
-                                        <b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b>
-                                    </td>
-                                    <td class="text-center"><b><span
-                                                class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
-                                    </td>
-                                    <td class="text-center">
-                                        {{-- {{ array_sum(array_column($kpi_assign->toArray(), 'target')) }} --}}
-                                    </td>
-                                    <td class="text-center">
-                                        {{-- <b>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'target')) : 0, 2) }}%</b> --}}
-                                    </td>
-                                </tr>
-                            </tfoot>
-                        </table>
+                                            <td class="text-center">{{ $kpi_a->kpi_percent }}</td>
+                                        </tr>
+                                    @endforeach
+
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td class="text-end fw-bold" colspan="3"><b>KPI Total</b></td>
+                                        <td class="text-center">
+                                            <b>{{ array_sum(array_column($kpi_assign->toArray(), 'weight')) }}</b>
+                                        </td>
+                                        <td class="text-center"><b><span
+                                                    class="total_achived_weight">{{ array_sum(array_column($kpi_assign->toArray(), 'achive_weight')) }}</span></b>
+                                        </td>
+                                        <td class="text-center">
+                                            {{-- {{ array_sum(array_column($kpi_assign->toArray(), 'target')) }} --}}
+                                        </td>
+                                        <td class="text-center">
+                                            {{-- <b>{{ number_format(array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) > 0 ? (array_sum(array_column($kpi_assign->toArray(), 'kpi_percent')) * 100) / array_sum(array_column($kpi_assign->toArray(), 'target')) : 0, 2) }}%</b> --}}
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
                         </div>
 
                         @if ($kpi_assign[0]->incomplete_kpi_agreed == 1)
@@ -340,13 +341,28 @@
                                 </table>
                             </div>
 
+                            @isset($app->emp_note)
+                                <div class=" mt-2">
+                                    <span class="fw-bold">Staff Notes</span>
+                                    <br>
+                                    <table class="table table-bordered table-sm mt-2">
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-start">
+                                                    {{ $app->emp_note }}
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            @endisset
 
                             <div class=" mt-2">
                                 <span class="fw-bold">Other Recommendation</span>
                                 <br>
 
                                 <table class="table table-bordered table-sm mt-2">
-                                    <thead >
+                                    <thead>
                                         <tr>
                                             <th class="text-center">Name</th>
                                             <th class="text-center">LM Recommended</th>
@@ -511,7 +527,7 @@
                                             </td>
 
                                             <td class="text-start text-wrap">
-                                               {{ $kpi_assign[0]->hobu_recommendation}}
+                                                {{ $kpi_assign[0]->hobu_recommendation }}
                                                 {{-- {{ substr($kpi_assign[0]->hobu_recommendation, 0, 30) }}
                                                 @if (strlen($kpi_assign[0]->hobu_recommendation) > 20)
                                                     <br>
@@ -611,13 +627,14 @@
                                                 @endif
                                             </td>
                                             <td class="text-center fw">
-                                                <input type="checkbox" id="COF_promotionCheckbox" name="promotionCheckbox"
-                                                    value="1">
+                                                <input type="checkbox" id="COF_promotionCheckbox"
+                                                    name="promotionCheckbox" value="1">
 
                                             </td>
                                             <td class="hr-recommended-designation d-none">
-                                                <input type="text" class="form-control" id="cof_recomended_designation"
-                                                    name="cof_recomended_designation" placeholder="Enter Designation">
+                                                <input type="text" class="form-control"
+                                                    id="cof_recomended_designation" name="cof_recomended_designation"
+                                                    placeholder="Enter Designation">
                                             </td>
                                         </tr>
                                     </tbody>
@@ -629,7 +646,8 @@
                             <div class="mb-3 mt-4">
 
                                 <label class="form-label fw-bold">Comments & Remarks</label>
-                                <textarea class="form-control" id="remarkss" name="remarks" rows="3" placeholder="Enter your remarks here..."></textarea>
+                                <textarea class="form-control" id="remarkss" name="remarks" rows="3"
+                                    placeholder="Enter your remarks here..."></textarea>
                             </div>
                             <div class="text-end">
                                 <button type="button" class="btn btn-primary" onclick="submitAppraisal()">Submit

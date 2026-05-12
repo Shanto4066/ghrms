@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Kpi;
 use App\Http\Controllers\Controller;
 use App\Models\emp\Emp;
 use App\Models\emp\v_emp_info;
+use App\Models\appraisal\EmpAppraisalScore;
 use App\Models\Kpi\Kpi;
 use App\Models\Kpi\KpiAssign;
 use App\Models\Kpi\KpiPerformance;
@@ -163,6 +164,9 @@ class KpiAssignController extends Controller
 
     public function ownKpi()
     {
+        $kpi_active_id = Kpi_period::where('status', 1)->first()->id;
+        $year = Kpi_period::where('status', 1)->first()->end_date ? date('Y', strtotime(Kpi_period::where('status', 1)->first()->end_date)) : '';
+
         $userId = Auth::user()->emp_id;
 
         $data = KpiAssign::select(
@@ -181,21 +185,49 @@ class KpiAssignController extends Controller
         )
             ->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
             ->where('emp_id', $userId)
+            ->where('period_id', $kpi_active_id)
             ->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name')
             ->get();
 
-        // dd($data);
+        $final_comment = EmpAppraisalScore::where('emp_mid', $userId)->where('year', $year)->first();
 
-        return view('kpi.mykpi.index', compact('data'));
+
+        return view('kpi.mykpi.index', compact('data','final_comment','year'));
+    }
+
+    public function submitFinalComment(Request $request)
+    {
+        // dd($request->all());
+
+        $app = EmpAppraisalScore::where('emp_mid', $request->emp_mid)
+            ->where('year', $request->year)
+            ->first();
+        if($app){
+            $app->emp_note = $request->final_comment;
+            $app->emp_mid = $request->emp_id;
+
+            $app->year = $request->year;
+            $app->save();
+        }else{
+            $app = new EmpAppraisalScore();
+            $app->emp_mid = $request->emp_id;
+            $app->year = $request->year;
+            $app->emp_note = $request->final_comment;
+            $app->save();
+        }
+
+        return response()->json(['success' => true,'message' => 'Final comment submitted successfully', 'data' => $app]);
     }
 
     public function myKpiData(Request $request)
     {
+        $kpi_active_id = Kpi_period::where('status', 1)->first()->id;
         $userId = Auth::user()->emp_id;
         $data   = KpiAssign::with(['kpi', 'kpi.kra', 'kpi_period', 'emp', 'createdBy'])
             ->leftJoin('kpi_performances', 'kpi_assigns.id', '=', 'kpi_performances.kpi_assign_id')
             ->select('kpi_assigns.*', 'kpi_performances.own_assessment', 'kpi_performances.lm_assessment', 'kpi_performances.frequency_value', 'kpi_performances.id as performance_id')
             ->where('emp_id', $userId)
+            ->where('period_id', $kpi_active_id)
             ->get();
         // dd($data);
 
@@ -527,7 +559,10 @@ class KpiAssignController extends Controller
 
     public function allKpiAssign($id)
     {
-        $kpiAssigns = KpiAssign::with('kpi')->where('emp_id', $id)->get();
+        $kpi_active_id = Kpi_period::where('status', 1)->first()->id;
+        $kpiAssigns = KpiAssign::with('kpi')
+        ->where('period_id',$kpi_active_id)
+        ->where('emp_id', $id)->get();
 
         return response()->json($kpiAssigns);
 

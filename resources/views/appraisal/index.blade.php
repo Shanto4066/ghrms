@@ -318,7 +318,7 @@
                     title: '<i class="fas fa-traffic-light me-2 text-primary"></i>Status',
                     className: 'text-center',
                     render: function(data, type, row) {
-                        // console.log(row.lm_status);
+                        console.log(row);
                         const weight = parseFloat(row.total_weight) || 0;
 
                         var html = '';
