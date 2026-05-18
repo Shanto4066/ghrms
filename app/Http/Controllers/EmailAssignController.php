@@ -208,28 +208,64 @@ class EmailAssignController extends Controller
 
     public function Inventoryreport()
     {
+        // $reportData = Domain::where('status', 'Active')
+        //     ->with(['emails' => function ($query) {
+        //         $query->whereIn('status', ['Active', 'Suspend', 'Deleted']);
+        //     }, 'emails.emailAssign' => function ($query) {
+        //         $query->whereIn('status', ['Assigned', 'Revoked', 'Open']);
+        //     }])
+        //     ->get()
+        //     ->map(function ($domain) {
+        //         $totalEmails = $domain->emails->count();
+        //         $assigned    = $domain->emails->sum(function ($email) {
+        //             return $email->emailAssign->count();
+        //         });
+
+        //         return (object) [
+        //             'domain_name'  => $domain->domain_name,
+        //             'total_emails' => $totalEmails,
+        //             'assigned'     => $assigned,
+        //             'free'         => $totalEmails - $assigned,
+        //         ];
+        //     });
+
         $reportData = Domain::where('status', 'Active')
             ->with(['emails' => function ($query) {
-                $query->whereIn('status', ['Active', 'Suspend','Deleted']);
+                $query->whereIn('status', ['Active', 'Suspend', 'Deleted']);
             }, 'emails.emailAssign' => function ($query) {
-                $query->whereIn('status', ['Assigned', 'Revoked','Open']);
-
+                $query->whereIn('status', ['Assigned', 'Revoked', 'Open']);
             }])
             ->get()
             ->map(function ($domain) {
                 $totalEmails = $domain->emails->count();
-                $assigned    = $domain->emails->sum(function ($email) {
-                    return $email->emailAssign->count();
+
+                // Separate counts based on emailAssign status
+                $openCount = $domain->emails->sum(function ($email) {
+                    return $email->emailAssign->where('status', 'Open')->count();
                 });
+
+                $revokedCount = $domain->emails->sum(function ($email) {
+                    return $email->emailAssign->where('status', 'Revoked')->count();
+                });
+
+                $assignedCount = $domain->emails->sum(function ($email) {
+                    return $email->emailAssign->where('status', 'Assigned')->count();
+                });
+
+                $suspendCount = $domain->emails->where('status', 'Suspend')->count();
+                $deletedCount = $domain->emails->where('status', 'Deleted')->count();
 
                 return (object) [
                     'domain_name'  => $domain->domain_name,
                     'total_emails' => $totalEmails,
-                    'assigned'     => $assigned,
-                    'free'         => $totalEmails - $assigned,
+                    'assigned'     => $assignedCount,
+                    'open'         => $openCount,
+                    'revoked'      => $revokedCount,
+                    'suspend'      => $suspendCount,
+                    'deleted'      => $deletedCount,
+                    // 'free'         => $totalEmails - $assignedCount,
                 ];
             });
-
         return view('domain.email.inventoryReport', compact('reportData'));
     }
 
