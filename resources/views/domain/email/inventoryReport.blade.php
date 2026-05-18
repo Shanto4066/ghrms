@@ -151,7 +151,7 @@
                                 <th>Domain</th>
                                 <th>Total Email</th>
                                 <th>Assigned Email</th>
-                                <th>Free Email</th>
+                                {{-- <th>Free Email</th> --}}
                                 <th>Open Email</th>
                                 <th>Revoked Email</th>
                                 <th>Suspend Email</th>
@@ -182,7 +182,7 @@
                                     <td>{{ $data->total_emails }}</td>
                                     <td>{{ $data->assigned }}</td>
                                     <td>{{ $data->free }}</td>
-                                    <td>{{ $data->open }}</td>
+                                    {{-- <td>{{ $data->open }}</td> --}}
                                     <td>{{ $data->revoked }}</td>
                                     <td>{{ $data->suspend }}</td>
                                     <td>{{ $data->deleted }}</td>
