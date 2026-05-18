@@ -173,14 +173,14 @@
                                 </tr>
                             @endforeach
                         </tbody>
-                        <tfoot class="table-secondary">
+                        {{-- <tfoot class="table-secondary">
                             <tr class="summary-row">
                                 <td colspan="2"><strong>Total Summary</strong></td>
                                 <td><strong>{{ $totalAll }}</strong></td>
                                 <td><strong>{{ $totalAssigned }}</strong></td>
                                 <td><strong>{{ $totalFree }}</strong></td>
                             </tr>
-                        </tfoot>
+                        </tfoot> --}}
                     </table>
                 </div>
 
@@ -270,7 +270,7 @@
                 </div>
             `;
 
-            var finalContent = printHeader + printContent.innerHTML + printFooter;
+            var finalContent = printHeader + printContent.innerHTML; //+ printFooter
 
             var printWindow = window.open('', '_blank');
             printWindow.document.write(`
