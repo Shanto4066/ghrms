@@ -125,7 +125,7 @@
 @section('subcontent')
     <div class="print-section">
         <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8 mb-4">
-            <h2 class="fs-lg fw-medium me-auto">Email Inventory Summary Report</h2>
+            <h2 class="fs-lg fw-medium me-auto no-print">Email Inventory Summary Report</h2>
             <div class="no-print">
                 <button onclick="printReport()" class="btn btn-primary">
                     <i data-feather="printer" class="w-4 h-4 me-2"></i> Print Report
