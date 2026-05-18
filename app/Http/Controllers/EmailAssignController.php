@@ -238,20 +238,15 @@ class EmailAssignController extends Controller
             ->get()
             ->map(function ($domain) {
                 $totalEmails = $domain->emails->count();
-
-                // Separate counts based on emailAssign status
                 $openCount = $domain->emails->sum(function ($email) {
                     return $email->emailAssign->where('status', 'Open')->count();
                 });
-
                 $revokedCount = $domain->emails->sum(function ($email) {
                     return $email->emailAssign->where('status', 'Revoked')->count();
                 });
-
                 $assignedCount = $domain->emails->sum(function ($email) {
                     return $email->emailAssign->where('status', 'Assigned')->count();
                 });
-
                 $suspendCount = $domain->emails->where('status', 'Suspend')->count();
                 $deletedCount = $domain->emails->where('status', 'Deleted')->count();
 
