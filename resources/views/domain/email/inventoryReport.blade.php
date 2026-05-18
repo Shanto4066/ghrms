@@ -75,14 +75,14 @@
                                 <td><strong>{{ $data->domain_name }}</strong></td>
                                 <td>{{ $data->total_emails }}</td>
                                 <td>
-                                    <span class="badge bg-success text-white">
+                                    {{-- <span class="badge bg-success text-white"> --}}
                                         {{ $data->assigned }}
-                                    </span>
+                                    {{-- </span> --}}
                                 </td>
                                 <td>
-                                    <span class="badge bg-warning text-dark">
+                                    {{-- <span class="badge bg-warning text-dark"> --}}
                                         {{ $data->free }}
-                                    </span>
+                                    {{-- </span> --}}
                                 </td>
                             </tr>
                         @endforeach
