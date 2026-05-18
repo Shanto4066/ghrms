@@ -55,6 +55,27 @@
             vertical-align: middle;
         }
 
+        /* Zero filter badge */
+        #zeroBadge {
+            display: none;
+            background-color: #ffc107;
+            color: #000;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            vertical-align: middle;
+            margin-left: 6px;
+        }
+
+        #zeroBadge.active {
+            display: inline-block;
+        }
+
+        /* Row highlight for zero-email domains */
+        tr.zero-email-row td {
+            background-color: #fff3cd !important;
+        }
+
         /* Print Styles */
         @media print {
             body * {
@@ -127,8 +148,19 @@
 @section('subcontent')
     <div class="print-section">
         <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8 mb-4">
-            <h2 class="fs-lg fw-medium me-auto no-print">Email Inventory Summary Report</h2>
-            <div class="no-print">
+            <h2 class="fs-lg fw-medium me-auto no-print">
+                Email Inventory Summary Report
+                <span id="zeroBadge">Zero Email Only</span>
+            </h2>
+            <div class="no-print d-flex gap-2 align-items-center flex-wrap">
+                <!-- Zero Email Filter Toggle -->
+                <div class="form-check form-switch mb-0 me-2" title="Show only domains with zero emails">
+                    <input class="form-check-input" type="checkbox" id="zeroEmailFilter" role="switch">
+                    <label class="form-check-label fw-medium" for="zeroEmailFilter">
+                        Zero Email Domains
+                    </label>
+                </div>
+
                 <button onclick="printReport()" class="btn btn-primary">
                     <i data-feather="printer" class="w-4 h-4 me-2"></i> Print Report
                 </button>
@@ -162,7 +194,6 @@
                             @php
                                 $totalAll = 0;
                                 $totalAssigned = 0;
-                                $totalOpen = 0;
                                 $totalRevoked = 0;
                                 $totalSuspend = 0;
                                 $totalDeleted = 0;
@@ -171,35 +202,24 @@
                                 @php
                                     $totalAll += $data->total_emails;
                                     $totalAssigned += $data->assigned;
-                                    $totalOpen += $data->open;
                                     $totalRevoked += $data->revoked;
                                     $totalSuspend += $data->suspend;
                                     $totalDeleted += $data->deleted;
+                                    $isZero = ($data->total_emails == 0);
                                 @endphp
-                                <tr>
+                                <tr data-total="{{ $data->total_emails }}"
+                                    class="{{ $isZero ? 'zero-email-row' : '' }}">
                                     <td>{{ $index + 1 }}</td>
                                     <td><strong>{{ $data->domain_name }}</strong></td>
                                     <td>{{ $data->total_emails }}</td>
                                     <td>{{ $data->assigned }}</td>
                                     <td>{{ $data->free }}</td>
-                                    {{-- <td>{{ $data->open }}</td> --}}
                                     <td>{{ $data->revoked }}</td>
                                     <td>{{ $data->suspend }}</td>
                                     <td>{{ $data->deleted }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
-                        {{-- <tfoot class="table-secondary">
-                            <tr class="summary-row">
-                                <td colspan="2"><strong>Total Summary</strong></td>
-                                <td><strong>{{ $totalAll }}</strong></td>
-                                <td><strong>{{ $totalAssigned }}</strong></td>
-                                <td><strong>{{ $totalOpen }}</strong></td>
-                                <td><strong>{{ $totalRevoked }}</strong></td>
-                                <td><strong>{{ $totalSuspend }}</strong></td>
-                                <td><strong>{{ $totalDeleted }}</strong></td>
-                            </tr>
-                        </tfoot> --}}
                     </table>
                 </div>
 
@@ -226,14 +246,24 @@
     <script src="https://cdn.datatables.net/responsive/2.4.1/js/dataTables.responsive.min.js"></script>
 
     <script>
+        var dtTable;
+
+        // Track filter state globally so printReport() can read it
+        var zeroFilterActive = false;
+
+        $.fn.dataTable.ext.search.push(function(settings, data, dataIndex) {
+            if (!zeroFilterActive) return true;
+            // Column index 2 = "Total Email"
+            var totalEmail = parseInt(data[2], 10) || 0;
+            return totalEmail === 0;
+        });
+
         $(document).ready(function() {
-            // Check if DataTable is already initialized
             if ($.fn.DataTable.isDataTable('#EntryTable')) {
                 $('#EntryTable').DataTable().destroy();
             }
 
-            // Initialize DataTable with pagination
-            var table = $('#EntryTable').DataTable({
+            dtTable = $('#EntryTable').DataTable({
                 "pageLength": 50,
                 "lengthMenu": [5, 10, 25, 50, 100],
                 "ordering": true,
@@ -255,10 +285,23 @@
                     "<'row'<'col-sm-12'tr>>" +
                     "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>"
             });
+
+            // Toggle zero-email filter
+            $('#zeroEmailFilter').on('change', function() {
+                zeroFilterActive = this.checked;
+
+                // Show/hide badge in heading
+                if (zeroFilterActive) {
+                    $('#zeroBadge').addClass('active');
+                } else {
+                    $('#zeroBadge').removeClass('active');
+                }
+
+                dtTable.draw();
+            });
         });
 
         function printReport() {
-            // Your existing print function
             var originalTitle = document.title;
             document.title = "Email Inventory Report - {{ date('d-m-Y') }}";
 
@@ -266,36 +309,51 @@
 
             // Remove DataTable controls and pagination elements
             $(printContent).find(
-                '.dataTables_filter, .dataTables_length, .dataTables_info, .dataTables_paginate, .no-print').remove();
+                '.dataTables_filter, .dataTables_length, .dataTables_info, .dataTables_paginate, .no-print'
+            ).remove();
 
             // Ensure all rows are visible in print (not paginated)
             $(printContent).find('#EntryTable').removeClass('dataTable');
-            $(printContent).find('#EntryTable tbody tr').show();
+
+            // ── Apply zero-email filter to print output ──────────────────────────
+            if (zeroFilterActive) {
+                $(printContent).find('#EntryTable tbody tr').each(function() {
+                    var total = parseInt($(this).attr('data-total'), 10) || 0;
+                    if (total !== 0) {
+                        $(this).remove(); // hide non-zero rows from print
+                    }
+                });
+            } else {
+                $(printContent).find('#EntryTable tbody tr').show();
+            }
+            // ─────────────────────────────────────────────────────────────────────
+
+            // Re-number the # column after filtering
+            var counter = 1;
+            $(printContent).find('#EntryTable tbody tr').each(function() {
+                $(this).find('td:first').text(counter++);
+            });
 
             var currentDate = new Date();
-
-            var day = String(currentDate.getDate()).padStart(2, '0');
+            var day   = String(currentDate.getDate()).padStart(2, '0');
             var month = String(currentDate.getMonth() + 1).padStart(2, '0');
-            var year = currentDate.getFullYear();
+            var year  = currentDate.getFullYear();
+            var dateTimeString = `${day}/${month}/${year}`;
 
-            var dateTimeString = `${day}/${month}/${year}`; // 18/05/2026
+            var filterNote = zeroFilterActive
+                ? '<p style="color:#856404;background:#fff3cd;padding:4px 10px;border-radius:4px;display:inline-block;">Filtered: Zero Email Domains Only</p>'
+                : '';
 
             var printHeader = `
                 <div style="text-align: center; margin-bottom: 30px;">
                     <h2>Email Inventory Summary Report</h2>
+                    ${filterNote}
                     <p>Generated on: ${dateTimeString}</p>
                     <hr>
                 </div>
             `;
 
-            var printFooter = `
-                <div style="text-align: center; margin-top: 30px; font-size: 12px;">
-                    <hr>
-                    <p>This is a computer generated report.</p>
-                </div>
-            `;
-
-            var finalContent = printHeader + printContent.innerHTML; //+ printFooter
+            var finalContent = printHeader + printContent.innerHTML;
 
             var printWindow = window.open('', '_blank');
             printWindow.document.write(`
@@ -310,14 +368,18 @@
                         table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
                         th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
                         th { background-color: #f2f2f2; }
+                        tr.zero-email-row td { background-color: #fff3cd !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
                         @media print {
-                            @page { size: A4 }
+                            @page { size: A4 landscape; }
                         }
                     </style>
                 </head>
                 <body>${finalContent}
                 <script>
-                    window.onload = function() { window.print(); window.onafterprint = function() { window.close(); }; };
+                    window.onload = function() {
+                        window.print();
+                        window.onafterprint = function() { window.close(); };
+                    };
                 <\/script>
                 </body>
                 </html>
