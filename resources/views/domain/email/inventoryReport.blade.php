@@ -151,6 +151,7 @@
                                 <th>Domain</th>
                                 <th>Total Email</th>
                                 <th>Assigned Email</th>
+                                <th>Free Email</th>
                                 <th>Open Email</th>
                                 <th>Revoked Email</th>
                                 <th>Suspend Email</th>
@@ -161,19 +162,26 @@
                             @php
                                 $totalAll = 0;
                                 $totalAssigned = 0;
-                                $totalFree = 0;
+                                $totalOpen = 0;
+                                $totalRevoked = 0;
+                                $totalSuspend = 0;
+                                $totalDeleted = 0;
                             @endphp
                             @foreach ($reportData as $index => $data)
                                 @php
                                     $totalAll += $data->total_emails;
                                     $totalAssigned += $data->assigned;
-                                    // $totalFree += $data->free;
+                                    $totalOpen += $data->open;
+                                    $totalRevoked += $data->revoked;
+                                    $totalSuspend += $data->suspend;
+                                    $totalDeleted += $data->deleted;
                                 @endphp
                                 <tr>
                                     <td>{{ $index + 1 }}</td>
                                     <td><strong>{{ $data->domain_name }}</strong></td>
                                     <td>{{ $data->total_emails }}</td>
                                     <td>{{ $data->assigned }}</td>
+                                    <td>{{ $data->free }}</td>
                                     <td>{{ $data->open }}</td>
                                     <td>{{ $data->revoked }}</td>
                                     <td>{{ $data->suspend }}</td>
@@ -186,7 +194,10 @@
                                 <td colspan="2"><strong>Total Summary</strong></td>
                                 <td><strong>{{ $totalAll }}</strong></td>
                                 <td><strong>{{ $totalAssigned }}</strong></td>
-                                <td><strong>{{ $totalFree }}</strong></td>
+                                <td><strong>{{ $totalOpen }}</strong></td>
+                                <td><strong>{{ $totalRevoked }}</strong></td>
+                                <td><strong>{{ $totalSuspend }}</strong></td>
+                                <td><strong>{{ $totalDeleted }}</strong></td>
                             </tr>
                         </tfoot> --}}
                     </table>
