@@ -255,7 +255,7 @@
             if (!zeroFilterActive) return true;
             // Column index 2 = "Total Email"
             var totalEmail = parseInt(data[2], 10) || 0;
-            return totalEmail === 0;
+            return totalEmail != 0;
         });
 
         $(document).ready(function() {
