@@ -8,10 +8,10 @@
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
         <h2 class="fs-lg fw-medium me-auto">Company</h2>
-        <div class="w-sm-auto d-flex mb-3">
+        {{-- <div class="w-sm-auto d-flex mb-3">
             <button href="javascript:;" onclick="window.location='{{ route('go_buCreate') }}'"
             style="pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }}" class="btn-hover-sm color-3 hvr-grow"><i data-feather="plus" class="w-6 h-6"></i> New</button>
-        </div>
+        </div> --}}
     </div>
 
 
@@ -22,11 +22,11 @@
                     @foreach ($company_bu_levels as $company_bu_level)
                     <div class="accordion-header">
                         {{ $company_bu_level->bu_name }} - {{ count($company_sbu_levels) }}
-                        <div class="buttons">
+                        {{-- <div class="buttons">
                                 <a href="{{ route('sbulevel', ['buId' => $company_bu_level->id, 'buname' => $company_bu_level->bu_name]) }}" data-theme="light" class="tooltip" title="Add Under This"><i data-feather="plus-circle"></i></a>
                                 <a href="{{ route('buLevelEdit', [$company_bu_level->id]) }}" data-theme="light" class="tooltip" title="Edit This Company"><i data-feather="edit"></i></a>
                                 <a href="{{ route('del_bu', [$company_bu_level->id]) }}" data-theme="light" class="tooltip" title="Delete This Company" style="pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }}"><i data-feather="trash"></i></a>
-                        </div>
+                        </div> --}}
                     </div>
                     @endforeach
                     <div class="accordion-body">
@@ -35,11 +35,11 @@
                             @foreach ($company_sbu_levels as $company_sbu_level)
                             <div class="accordion-header">
                                 {{ $company_sbu_level->sbu_name }}
-                                <div class="buttons">
+                                {{-- <div class="buttons">
                                     <a href="{{ route('brandlevel', ['sbuId' => $company_sbu_level->id, 'sbuname' => $company_sbu_level->sbu_name]) }}" data-theme="light" class="tooltip" title="Add Under This"><i data-feather="plus-circle"></i></a>
-                                    <a href="{{ route('sbuLevelEdit', [$company_sbu_level->id]) }}" data-theme="light" class="tooltip" title="Edit This Company"><i data-feather="edit"></i></a>
-                                    <a href="{{ route('del_sbu', [$company_sbu_level->id]) }}" data-theme="light" class="tooltip" title="Delete This Company" style="pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }} "><i data-feather="trash"></i></a>
-                                </div>
+                                    <a href="{{ route('sbuLevelEdit', [$company_sbu_level->id]) }}"  class="tooltip" title="Edit This Company"><i data-feather="edit"></i></a>
+                                    <a href="{{ route('del_sbu', [$company_sbu_level->id]) }}"  class="tooltip" title="Delete This Company" style="pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }} "><i data-feather="trash"></i></a>
+                                </div> --}}
                             </div>
                             <div class="accordion-body">
                                 <div class="accordion-group" data-behavior="accordion" data-multiple="true">
@@ -74,11 +74,11 @@
                                 <div class="the-chart d-flex align-items-center">
                                     <img src="{{ asset($company_bu_level->bu_logo_path) }}" onerror="this.src='resources/images/appimages/dummylogo.png'" class=" border border-3 rounded-circle mx-auto d-block" alt="" height="50" width="50">
                                     <div> <b>{{ $company_bu_level->bu_name }}</b> </div>
-                                    <div class="btns">
+                                    {{-- <div class="btns">
                                         <a href="{{ route('sbulevel', ['buId' => $company_bu_level->id, 'buname' => $company_bu_level->bu_name]) }}" data-theme="light" class="tooltip" title="Add Under This"><i data-feather="plus-circle"></i></a>
                                         <a href="{{ route('buLevelEdit', [$company_bu_level->id]) }}" data-theme="light" class="tooltip" title="Edit This Company"><i data-feather="edit"></i></a>
                                         <a href="{{ route('del_bu', [$company_bu_level->id]) }}" data-theme="light" class="tooltip" title="Delete This Company" style="pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }} "><i data-feather="trash"></i></a>
-                                    </div>
+                                    </div> --}}
                                 </div>
 
                                 </li>
@@ -95,11 +95,11 @@
                             <div class="the-chart d-flex align-items-center">
                                 <img src="{{ asset($company_sbu_level->sbu_logo_path) }}" onerror="this.src='resources/images/appimages/dummylogo.png'" class=" border border-3 rounded-circle mx-auto d-block" alt="" height="50" width="50">
                                 <div> <b>{{ $company_sbu_level->sbu_name }}</b> </div>
-                                <div class="btns">
+                                {{-- <div class="btns">
                                     <a href="{{ route('brandlevel', ['sbuId' => $company_sbu_level->id, 'sbuname' => $company_sbu_level->sbu_name]) }}" data-theme="light" class="tooltip" title="Add Under This"><i data-feather="plus-circle"></i></a>
                                     <a href="{{ route('sbuLevelEdit', [$company_sbu_level->id]) }}" data-theme="light" class="tooltip" title="Edit This Company"><i data-feather="edit"></i></a>
                                     <a href="{{ route('del_sbu', [$company_sbu_level->id]) }}" data-theme="light" class="tooltip" title="Delete This Company" style="pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }} "><i data-feather="trash"></i></a>
-                                </div>
+                                </div> --}}
                             </div>
                           </li>
                         @endforeach
@@ -117,10 +117,10 @@
                                 <div class="the-chart d-flex align-items-center">
                                     <img src="{{ asset($company_brand_level->brand_logo_path) }}" onerror="this.src='resources/images/appimages/dummylogo.png'" class=" border border-3 rounded-circle mx-auto d-block" alt="" height="50" width="50">
                                     <div> <b>{{ $company_brand_level->brand_name }}</b> </div>
-                                    <div class="btns">
+                                    {{-- <div class="btns">
                                         <a href="{{ route('brandLevelEdit', [$company_brand_level->id]) }}" data-theme="light" class="tooltip" title="Edit This Company"><i data-feather="edit"></i></a>
                                         <a href="{{ route('del_brand', [$company_brand_level->id]) }}" data-theme="light" class="tooltip" title="Delete This Company" style="pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }} "><i data-feather="trash"></i></a>
-                                    </div>
+                                    </div> --}}
                                 </div>
                                 </li>
                             </ul>
