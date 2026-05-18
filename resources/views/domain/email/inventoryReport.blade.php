@@ -61,7 +61,8 @@
                 visibility: hidden;
             }
 
-            .print-section, .print-section * {
+            .print-section,
+            .print-section * {
                 visibility: visible;
             }
 
@@ -93,7 +94,8 @@
                 border-collapse: collapse !important;
             }
 
-            th, td {
+            th,
+            td {
                 border: 1px solid #ddd !important;
                 padding: 8px !important;
             }
@@ -136,7 +138,7 @@
         <!-- Report Header for Print -->
         <div class="report-header no-display-print" style="display: none;">
             <h3>Email Inventory Summary Report</h3>
-            <p>Generated on: {{ date('F j, Y g:i A') }}</p>
+            <p>Generated on: {{ date('d-m-y') }}</p>
         </div>
 
         <div class="box p-5 mt-4">
@@ -215,7 +217,7 @@
 
             // Initialize DataTable with pagination
             var table = $('#EntryTable').DataTable({
-                "pageLength": 10,
+                "pageLength": 50,
                 "lengthMenu": [5, 10, 25, 50, 100],
                 "ordering": true,
                 "responsive": true,
@@ -233,27 +235,33 @@
                     }
                 },
                 "dom": "<'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6'f>>" +
-                       "<'row'<'col-sm-12'tr>>" +
-                       "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>"
+                    "<'row'<'col-sm-12'tr>>" +
+                    "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>"
             });
         });
 
         function printReport() {
             // Your existing print function
             var originalTitle = document.title;
-            document.title = "Email Inventory Report - {{ date('Y-m-d') }}";
+            document.title = "Email Inventory Report - {{ date('d-m-Y') }}";
 
             var printContent = document.querySelector('.print-section').cloneNode(true);
 
             // Remove DataTable controls and pagination elements
-            $(printContent).find('.dataTables_filter, .dataTables_length, .dataTables_info, .dataTables_paginate, .no-print').remove();
+            $(printContent).find(
+                '.dataTables_filter, .dataTables_length, .dataTables_info, .dataTables_paginate, .no-print').remove();
 
             // Ensure all rows are visible in print (not paginated)
             $(printContent).find('#EntryTable').removeClass('dataTable');
             $(printContent).find('#EntryTable tbody tr').show();
 
             var currentDate = new Date();
-            var dateTimeString = currentDate.toLocaleString();
+
+            var day = String(currentDate.getDate()).padStart(2, '0');
+            var month = String(currentDate.getMonth() + 1).padStart(2, '0');
+            var year = currentDate.getFullYear();
+
+            var dateTimeString = `${day}/${month}/${year}`; // 18/05/2026
 
             var printHeader = `
                 <div style="text-align: center; margin-bottom: 30px;">
