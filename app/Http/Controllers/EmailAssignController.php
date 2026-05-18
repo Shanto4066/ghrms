@@ -210,10 +210,8 @@ class EmailAssignController extends Controller
     {
         $reportData = Domain::where('status', 'Active')
             ->with(['emails' => function ($query) {
-                // $query->where('status', 'Active');
                 $query->whereIn('status', ['Active', 'Suspend','Deleted']);
             }, 'emails.emailAssign' => function ($query) {
-                // $query->where('status', 'Assigned');
                 $query->whereIn('status', ['Assigned', 'Revoked','Open']);
 
             }])
