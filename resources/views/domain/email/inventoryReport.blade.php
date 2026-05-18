@@ -21,6 +21,23 @@
             margin-bottom: 20px;
         }
 
+        /* Custom DataTables styling */
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            padding: 0.5em 1em;
+            margin: 0 2px;
+        }
+
+        .dataTables_wrapper .dataTables_length select {
+            width: auto;
+            display: inline-block;
+        }
+
+        .dataTables_wrapper .dataTables_filter input {
+            margin-left: 0.5em;
+            display: inline-block;
+            width: auto;
+        }
+
         @media only screen and (max-width: 600px) {
             .card-element-item {
                 margin: 0px 79px auto;
@@ -156,14 +173,14 @@
                                 </tr>
                             @endforeach
                         </tbody>
-                        {{-- <tfoot class="table-secondary">
+                        <tfoot class="table-secondary">
                             <tr class="summary-row">
                                 <td colspan="2"><strong>Total Summary</strong></td>
                                 <td><strong>{{ $totalAll }}</strong></td>
                                 <td><strong>{{ $totalAssigned }}</strong></td>
                                 <td><strong>{{ $totalFree }}</strong></td>
                             </tr>
-                        </tfoot> --}}
+                        </tfoot>
                     </table>
                 </div>
 
@@ -185,68 +202,76 @@
 @endsection
 
 @section('script')
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.4.1/js/dataTables.responsive.min.js"></script>
+
     <script>
         $(document).ready(function() {
-            // Initialize DataTable if needed
-            if ($('#EntryTable').length) {
-                $('#EntryTable').DataTable({
-                    "pageLength": 25,
-                    "ordering": true,
-                    "responsive": true,
-                    "dom": 'Bfrtip',
-                    "buttons": [
-                        {
-                            extend: 'print',
-                            text: 'Print',
-                            className: 'btn btn-primary d-none' // Hidden, we use custom print
-                        }
-                    ],
-                    "language": {
-                        "search": "Search:",
-                        "lengthMenu": "Show _MENU_ entries",
-                        "info": "Showing _START_ to _END_ of _TOTAL_ entries"
-                    }
-                });
+            // Check if DataTable is already initialized
+            if ($.fn.DataTable.isDataTable('#EntryTable')) {
+                $('#EntryTable').DataTable().destroy();
             }
+
+            // Initialize DataTable with pagination
+            var table = $('#EntryTable').DataTable({
+                "pageLength": 10,
+                "lengthMenu": [5, 10, 25, 50, 100],
+                "ordering": true,
+                "responsive": true,
+                "language": {
+                    "search": "Search:",
+                    "lengthMenu": "Show _MENU_ entries",
+                    "info": "Showing _START_ to _END_ of _TOTAL_ entries",
+                    "infoEmpty": "No entries found",
+                    "infoFiltered": "(filtered from _MAX_ total entries)",
+                    "paginate": {
+                        "first": "&laquo;",
+                        "last": "&raquo;",
+                        "next": "&rsaquo;",
+                        "previous": "&lsaquo;"
+                    }
+                },
+                "dom": "<'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6'f>>" +
+                       "<'row'<'col-sm-12'tr>>" +
+                       "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>"
+            });
         });
 
         function printReport() {
-            // Store original title
+            // Your existing print function
             var originalTitle = document.title;
             document.title = "Email Inventory Report - {{ date('Y-m-d') }}";
 
-            // Get the print section content
             var printContent = document.querySelector('.print-section').cloneNode(true);
 
-            // Remove DataTable controls for print
-            $(printContent).find('.dataTables_filter, .dataTables_length, .dataTables_info, .dataTables_paginate').remove();
-            $(printContent).find('.no-print').remove();
+            // Remove DataTable controls and pagination elements
+            $(printContent).find('.dataTables_filter, .dataTables_length, .dataTables_info, .dataTables_paginate, .no-print').remove();
 
-            // Add proper print header
+            // Ensure all rows are visible in print (not paginated)
+            $(printContent).find('#EntryTable').removeClass('dataTable');
+            $(printContent).find('#EntryTable tbody tr').show();
+
             var currentDate = new Date();
             var dateTimeString = currentDate.toLocaleString();
 
             var printHeader = `
                 <div style="text-align: center; margin-bottom: 30px;">
-                    <h2 style="margin-bottom: 10px;">Email Inventory Summary Report</h2>
-                    <p style="margin: 5px 0;">Generated on: ${dateTimeString}</p>
+                    <h2>Email Inventory Summary Report</h2>
+                    <p>Generated on: ${dateTimeString}</p>
                     <hr>
                 </div>
             `;
 
-            // Add footer with page info
             var printFooter = `
-                <div style="text-align: center; margin-top: 30px; font-size: 12px; color: #666;">
+                <div style="text-align: center; margin-top: 30px; font-size: 12px;">
                     <hr>
-                    <p>This is a computer generated report. No signature required.</p>
-                    <p>Page 1 of 1</p>
+                    <p>This is a computer generated report.</p>
                 </div>
             `;
 
-            // Combine everything
             var finalContent = printHeader + printContent.innerHTML + printFooter;
 
-            // Create print window
             var printWindow = window.open('', '_blank');
             printWindow.document.write(`
                 <!DOCTYPE html>
@@ -256,70 +281,24 @@
                     <meta charset="utf-8">
                     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
                     <style>
-                        body {
-                            font-family: Arial, Helvetica, sans-serif;
-                            margin: 20px;
-                            padding: 0;
-                        }
-                        table {
-                            width: 100%;
-                            border-collapse: collapse;
-                            margin-bottom: 20px;
-                        }
-                        th, td {
-                            border: 1px solid #ddd;
-                            padding: 8px;
-                            text-align: left;
-                        }
-                        th {
-                            background-color: #f2f2f2;
-                            font-weight: bold;
-                        }
-                        tfoot td {
-                            background-color: #f8f9fc;
-                            font-weight: bold;
-                        }
-                        .summary-row td {
-                            font-weight: bold;
-                            background-color: #f2f2f2;
-                        }
+                        body { font-family: Arial, sans-serif; margin: 20px; }
+                        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+                        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                        th { background-color: #f2f2f2; }
                         @media print {
-                            body {
-                                margin: 0;
-                                padding: 15px;
-                            }
-                            @page {
-                                size: landscape;
-                                margin: 1cm;
-                            }
-                            .no-break {
-                                page-break-inside: avoid;
-                            }
+                            @page { size: landscape; margin: 1cm; }
                         }
                     </style>
                 </head>
-                <body>
-                    ${finalContent}
-                    <script>
-                        window.onload = function() {
-                            window.print();
-                            window.onafterprint = function() {
-                                window.close();
-                            };
-                        };
-                    <\/script>
+                <body>${finalContent}
+                <script>
+                    window.onload = function() { window.print(); window.onafterprint = function() { window.close(); }; };
+                <\/script>
                 </body>
                 </html>
             `);
             printWindow.document.close();
-
-            // Restore original title
             document.title = originalTitle;
-        }
-
-        // Alternative simple print function (if you prefer)
-        function simplePrint() {
-            window.print();
         }
     </script>
 @endsection
