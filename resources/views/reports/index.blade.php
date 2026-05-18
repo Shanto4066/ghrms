@@ -28,6 +28,9 @@
                                     <li class="">
                                         <a href="{{ route('domainAssign.report') }}" style="font-size: 15px;">- Domain wise Email Report</a>
                                     </li>
+                                    <li class="">
+                                        <a href="{{ route('emailAssign.Inventoryreport') }}" style="font-size: 15px;">- Email Inventory Summary</a>
+                                    </li>
                                 </ul>
                             </div>
                         </div>
