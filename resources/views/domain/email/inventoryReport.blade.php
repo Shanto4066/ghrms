@@ -76,7 +76,7 @@
             background-color: #fff3cd !important;
         }
 
-        /* Print Styles */
+        /* Print Styles - Portrait Mode Optimized */
         @media print {
             body * {
                 visibility: hidden;
@@ -93,7 +93,7 @@
                 left: 0;
                 width: 100%;
                 margin: 0;
-                padding: 20px;
+                padding: 10px;
             }
 
             .no-print {
@@ -110,36 +110,69 @@
                 margin: 0 !important;
             }
 
+            /* Table styling for portrait mode */
             table {
                 width: 100% !important;
                 border-collapse: collapse !important;
+                table-layout: auto !important;
+                font-size: 9pt !important;
             }
 
             th,
             td {
-                border: 1px solid #ddd !important;
-                padding: 8px !important;
+                border: 1px solid #ccc !important;
+                padding: 4px 5px !important;
+                font-size: 8pt !important;
+                word-break: break-word !important;
             }
 
-            thead {
+            /* Specific column widths for better fit */
+            th:nth-child(1), td:nth-child(1) {
+                width: 4% !important;
+                text-align: center !important;
+            }
+            th:nth-child(2), td:nth-child(2) {
+                width: 23% !important;
+            }
+            th:nth-child(3), td:nth-child(3),
+            th:nth-child(4), td:nth-child(4),
+            th:nth-child(5), td:nth-child(5),
+            th:nth-child(6), td:nth-child(6),
+            th:nth-child(7), td:nth-child(7),
+            th:nth-child(8), td:nth-child(8) {
+                width: 9% !important;
+                text-align: center !important;
+            }
+
+            /* Make headers more compact */
+            th {
                 background-color: #f2f2f2 !important;
+                font-weight: bold !important;
+                font-size: 8pt !important;
+                padding: 4px 3px !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
 
+            /* Remove extra elements */
+            .report-footer hr {
+                margin: 5px 0;
+            }
+
+            /* Page settings - Portrait */
             @page {
-                size: landscape;
-                margin: 1cm;
+                size: A4;
+                margin: 0.5cm;
             }
 
             .report-header {
-                margin-bottom: 20px !important;
+                margin-bottom: 10px !important;
                 text-align: center !important;
             }
 
-            .report-date {
-                text-align: right !important;
-                margin-bottom: 10px !important;
+            /* Hide responsive wrapper that might cause issues */
+            .table-responsive {
+                overflow: visible !important;
             }
         }
     </style>
@@ -150,7 +183,7 @@
         <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8 mb-4">
             <h2 class="fs-lg fw-medium me-auto no-print">
                 Email Inventory Summary Report
-                <span id="zeroBadge">Zero Email Only</span>
+                <span id="zeroBadge">Domains with Emails Only</span>
             </h2>
             <div class="no-print d-flex gap-2 align-items-center flex-wrap">
                 <!-- Zero Email Filter Toggle -->
@@ -181,13 +214,12 @@
                             <tr>
                                 <th>#</th>
                                 <th>Domain</th>
-                                <th>Total Email</th>
-                                <th>Assigned Email</th>
-                                {{-- <th>Free Email</th> --}}
-                                <th>Open Email</th>
-                                <th>Revoked Email</th>
-                                <th>Suspend Email</th>
-                                <th>Deleted Email</th>
+                                <th>Total</th>
+                                <th>Assigned</th>
+                                <th>Open</th>
+                                <th>Revoked</th>
+                                <th>Suspend</th>
+                                <th>Deleted</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -224,13 +256,13 @@
                 </div>
 
                 <!-- Additional Report Info for Print -->
-                <div class="report-footer mt-4 text-muted" style="font-size: 12px;">
+                {{-- <div class="report-footer mt-4 text-muted" style="font-size: 12px;">
                     <hr>
                     <div class="d-flex justify-content-between">
                         <span>Report Generated: {{ date('F j, Y g:i A') }}</span>
                         <span>Generated by: {{ auth()->user()->name ?? 'System' }}</span>
                     </div>
-                </div>
+                </div> --}}
             @else
                 <div class="alert alert-info text-center">
                     No active domains found.
@@ -315,6 +347,9 @@
             // Ensure all rows are visible in print (not paginated)
             $(printContent).find('#EntryTable').removeClass('dataTable');
 
+            // Remove Bootstrap table classes that might affect printing
+            $(printContent).find('#EntryTable').removeClass('table table-hover table-striped');
+
             // ── Apply zero-email filter to print output ──────────────────────────
             if (zeroFilterActive) {
                 $(printContent).find('#EntryTable tbody tr').each(function() {
@@ -340,16 +375,17 @@
             var year  = currentDate.getFullYear();
             var dateTimeString = `${day}/${month}/${year}`;
 
+            var timeString = currentDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
             var filterNote = zeroFilterActive
-                ? '<p style="color:#856404;background:#fff3cd;padding:4px 10px;border-radius:4px;display:inline-block;">Filtered: Zero Email Domains Only</p>'
+                ? '<p style="color:#856404;background:#fff3cd;padding:3px 8px;border-radius:4px;display:inline-block;font-size:9pt;margin:5px 0;">Filtered: Zero Email Domains Only</p>'
                 : '';
 
             var printHeader = `
-                <div style="text-align: center; margin-bottom: 30px;">
-                    <h2>Email Inventory Summary Report</h2>
-                    ${filterNote}
-                    <p>Generated on: ${dateTimeString}</p>
-                    <hr>
+                <div style="text-align: center; margin-bottom: 15px;">
+                    <h3 style="margin-bottom: 3px; font-size: 14pt;">Email Inventory Summary Report</h3>
+                    <p style="margin-bottom: 3px; font-size: 9pt;">Generated on: ${dateTimeString} </p>
+                    <hr style="margin: 8px 0;">
                 </div>
             `;
 
@@ -362,25 +398,147 @@
                 <head>
                     <title>Email Inventory Report</title>
                     <meta charset="utf-8">
-                    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
                     <style>
-                        body { font-family: Arial, sans-serif; margin: 20px; }
-                        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
-                        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-                        th { background-color: #f2f2f2; }
-                        tr.zero-email-row td { background-color: #fff3cd !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                        /* RESET & GLOBAL */
+                        * {
+                            margin: 0;
+                            padding: 0;
+                            box-sizing: border-box;
+                        }
+                        body {
+                            font-family: Arial, Helvetica, sans-serif;
+                            margin: 0;
+                            padding: 10px;
+                            background: white;
+                        }
+                        .print-container {
+                            max-width: 100%;
+                            margin: 0 auto;
+                        }
+                        /* TABLE STYLES - COMPACT FOR PORTRAIT */
+                        table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-bottom: 10px;
+                            font-size: 8pt;
+                            table-layout: auto;
+                        }
+                        th, td {
+                            border: 1px solid #999;
+                            padding: 4px 5px;
+                            text-align: left;
+                            vertical-align: middle;
+                        }
+                        th {
+                            background-color: #f2f2f2;
+                            font-weight: bold;
+                            font-size: 8pt;
+                            padding: 4px 3px;
+                            -webkit-print-color-adjust: exact;
+                            print-color-adjust: exact;
+                        }
+                        /* Column width definitions for portrait mode */
+                        th:nth-child(1), td:nth-child(1) {
+                            width: 4%;
+                            text-align: center;
+                        }
+                        th:nth-child(2), td:nth-child(2) {
+                            width: 23%;
+                        }
+                        th:nth-child(3), td:nth-child(3),
+                        th:nth-child(4), td:nth-child(4),
+                        th:nth-child(5), td:nth-child(5),
+                        th:nth-child(6), td:nth-child(6),
+                        th:nth-child(7), td:nth-child(7),
+                        th:nth-child(8), td:nth-child(8) {
+                            width: 9%;
+                            text-align: center;
+                        }
+
+                        /* Center align numeric columns */
+                        td:nth-child(3),
+                        td:nth-child(4),
+                        td:nth-child(5),
+                        td:nth-child(6),
+                        td:nth-child(7),
+                        td:nth-child(8) {
+                            text-align: center;
+                        }
+
+                        tr.zero-email-row td {
+                            background-color: #fff3cd !important;
+                            -webkit-print-color-adjust: exact;
+                            print-color-adjust: exact;
+                        }
+
+                        /* No page breaks inside rows */
+                        tr {
+                            page-break-inside: avoid;
+                            page-break-after: avoid;
+                        }
+                        thead {
+                            display: table-header-group;
+                        }
+                        tfoot {
+                            display: table-footer-group;
+                        }
+                        /* Footer styling */
+                        .report-footer {
+                            margin-top: 10px;
+                            font-size: 8pt;
+                            color: #666;
+                            text-align: center;
+                        }
+                        .report-footer hr {
+                            margin: 5px 0;
+                        }
+                        /* PRINT OPTIMIZATIONS */
                         @media print {
-                            @page { size: A4 landscape; }
+                            @page {
+                                size: A4;
+                                margin: 0.3cm;
+                            }
+                            body {
+                                margin: 0;
+                                padding: 0;
+                            }
+                            table {
+                                page-break-inside: avoid;
+                            }
+                            thead {
+                                display: table-header-group;
+                            }
+                            tbody tr {
+                                page-break-inside: avoid;
+                            }
+                        }
+                        /* For screen preview before printing */
+                        @media screen {
+                            body {
+                                background: white;
+                                padding: 15px;
+                            }
+                            table {
+                                box-shadow: 0 0 3px rgba(0,0,0,0.1);
+                            }
                         }
                     </style>
                 </head>
-                <body>${finalContent}
-                <script>
-                    window.onload = function() {
-                        window.print();
-                        window.onafterprint = function() { window.close(); };
-                    };
-                <\/script>
+                <body>
+                    <div class="print-container">
+                        ${finalContent}
+                        <div class="report-footer">
+                            Generated by: {{ auth()->user()->name ?? 'System Admin' }} | Report Date: ${dateTimeString}
+                        </div>
+                    </div>
+                    <script>
+                        window.onload = function() {
+                            setTimeout(function() {
+                                window.print();
+                                window.onafterprint = function() { window.close(); };
+                            }, 200);
+                        };
+                    <\/script>
                 </body>
                 </html>
             `);
