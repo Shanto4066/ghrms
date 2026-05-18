@@ -263,7 +263,7 @@ class EmailAssignController extends Controller
                     'revoked'      => $revokedCount,
                     'suspend'      => $suspendCount,
                     'deleted'      => $deletedCount,
-                    'free'         => $totalEmails - $assignedCount,
+                    'free'         => $totalEmails - $assignedCount - $revokedCount - $suspendCount - $deletedCount,
                 ];
             });
         return view('domain.email.inventoryReport', compact('reportData'));
