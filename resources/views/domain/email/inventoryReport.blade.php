@@ -286,7 +286,7 @@
                         th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
                         th { background-color: #f2f2f2; }
                         @media print {
-                            @page { size: landscape; margin: 1cm; }
+                            @page { size: A4; margin: 1cm; }
                         }
                     </style>
                 </head>
