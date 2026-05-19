@@ -355,7 +355,7 @@
 
             // ── Apply zero-email filter to print output ──────────────────────────
             if (zeroFilterActive) {
-                $(printContent).find('#EntryTable tbody tr').each(function() {
+                $(printContent).find('#EntryTable tbody tr summary-row').each(function() {
                     var total = parseInt($(this).attr('data-total'), 10) || 0;
                     if (total === 0) {
                         $(this).remove(); // hide non-zero rows from print
