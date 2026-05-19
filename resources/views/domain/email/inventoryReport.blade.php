@@ -355,7 +355,7 @@
 
             // ── Apply zero-email filter to print output ──────────────────────────
             if (zeroFilterActive) {
-                $(printContent).find('#EntryTable tbody tr summary-row').each(function() {
+                $(printContent).find('#EntryTable tbody tr').each(function() {
                     var total = parseInt($(this).attr('data-total'), 10) || 0;
                     if (total === 0) {
                         $(this).remove(); // hide non-zero rows from print
@@ -369,7 +369,7 @@
             // Re-number the # column after filtering
             var counter = 1;
             $(printContent).find('#EntryTable tbody tr').each(function() {
-                $(this).find('td:first').text(counter++);
+                // $(this).find('td:first').text(counter++);
             });
 
             var currentDate = new Date();
