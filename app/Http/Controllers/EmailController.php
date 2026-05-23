@@ -23,7 +23,7 @@ class EmailController extends Controller
 
     public function store(Request $request)
     {
-
+        dd($request->all());
         $validator = validator($request->all(),
             ['email' => 'required'],
             ['domain' => 'required'],
