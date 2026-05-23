@@ -35,13 +35,11 @@ class EmailController extends Controller
         if ($request->email_id > 0) {
             // dd($request->all());
             if($request->status == 'Suspend' || $request->status == 'Deleted') {
-                dd('here');
                 $assignedEmail = EmailAssign::where('email', $request->email_id)->first();
                 if($assignedEmail->status == 'Assigned') {
                     return response()->json(['messege' => 'This email is assigned to an employee. Please revoke it first.', 'types' => 'e']);
                 }
             }
-            dd($request->doamin);
             $d = Domain::where('id',$request->doamin)->first();
             $email = Email::find($request->email_id);
             $email->email = $request->email.'@'.$d->domain_name;
