@@ -407,7 +407,6 @@
                         data: 'status',
                         render: function(data, type, row) {
 
-
                             var st = row.assigned_status;
 
                             var html = '';
