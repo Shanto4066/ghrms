@@ -146,6 +146,8 @@ class EmailAssignController extends Controller
     public function statusChange(Request $request)
     {
         $assEmail = EmailAssign::where('id', $request->assign_email_id)->first();
+        $total = EmailAssign::where('email', $assEmail->email)->count();
+
 
         if ($request->status == 'Assigned') {
             $assEmail->status = 'Assigned';
@@ -154,6 +156,7 @@ class EmailAssignController extends Controller
         } else {
             $assEmail->status = 'Open';
         }
+
         $assEmail->save();
 
         return response()->json(['messege' => 'Eamil assign to employee(s) successfully.', 'types' => 's']);
