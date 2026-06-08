@@ -419,6 +419,9 @@ class KpiAssignController extends Controller
     public function getList()
     {
 
+        $kpi_active_id = Kpi_period::where('status', 1)->first()->id;
+
+
         $query = KpiAssign::select(
             'kpi_assigns.id',
             'emp_id',
@@ -433,7 +436,9 @@ class KpiAssignController extends Controller
             'v_emp_info.full_name',
             'v_emp_info.desig_name',
             'v_emp_info.depart_name', 'v_emp_info.lm_name', 'v_emp_info.hobu_name', 'v_emp_info.cof_name'
-        )->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id');
+        )->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
+        ->where('period_id', $kpi_active_id)
+        ;
 
         if (Auth::user()->role_id == 1) {
             // Admin can see all KPI assignments
