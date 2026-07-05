@@ -1405,7 +1405,7 @@ class pimController extends Controller
     {
         $bank_name = $request->bank_name;
 
-        $account_no = DB::table('salary_ds')
+        $account_no = DB::table('salary_process_d')
             ->select('bank_name', 'account_no')
             ->where('bank_name', $bank_name)
             ->distinct()

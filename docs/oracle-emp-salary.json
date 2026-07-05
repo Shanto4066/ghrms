@@ -1,0 +1,8138 @@
+[
+    {
+        "EMP_CODE": "GWL055",
+        "SALARY": 68000
+    },
+    {
+        "EMP_CODE": "GBX059",
+        "SALARY": 69300
+    },
+    {
+        "EMP_CODE": "GB-067",
+        "SALARY": 68000
+    },
+    {
+        "EMP_CODE": "GBX054",
+        "SALARY": 30500
+    },
+    {
+        "EMP_CODE": "GWL034",
+        "SALARY": 29000
+    },
+    {
+        "EMP_CODE": "GLL007",
+        "SALARY": 21582
+    },
+    {
+        "EMP_CODE": "GWL049",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "AG-063",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "GBX060",
+        "SALARY": 22500
+    },
+    {
+        "EMP_CODE": "AQ2009",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "GB-075",
+        "SALARY": 52000
+    },
+    {
+        "EMP_CODE": "GWL013",
+        "SALARY": 58000
+    },
+    {
+        "EMP_CODE": "GTI003",
+        "SALARY": 22400
+    },
+    {
+        "EMP_CODE": "GWL007",
+        "SALARY": 18500
+    },
+    {
+        "EMP_CODE": "GB-042",
+        "SALARY": 43500
+    },
+    {
+        "EMP_CODE": "GWL094",
+        "SALARY": 46200
+    },
+    {
+        "EMP_CODE": "ORX",
+        "SALARY": 25600
+    },
+    {
+        "EMP_CODE": "ORX021",
+        "SALARY": 36700
+    },
+    {
+        "EMP_CODE": "GTI039",
+        "SALARY": 19000
+    },
+    {
+        "EMP_CODE": "GWL087",
+        "SALARY": 48500
+    },
+    {
+        "EMP_CODE": "GEL064",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "ORX067",
+        "SALARY": 30300
+    },
+    {
+        "EMP_CODE": "ORX068",
+        "SALARY": 14500
+    },
+    {
+        "EMP_CODE": "GTI042",
+        "SALARY": 38000
+    },
+    {
+        "EMP_CODE": "GH-048",
+        "SALARY": 55500
+    },
+    {
+        "EMP_CODE": "ORX055",
+        "SALARY": 30800
+    },
+    {
+        "EMP_CODE": "ORX066",
+        "SALARY": 13500
+    },
+    {
+        "EMP_CODE": "GBX013",
+        "SALARY": 30800
+    },
+    {
+        "EMP_CODE": "GHS025",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GH-052",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "AQ2030",
+        "SALARY": 19500
+    },
+    {
+        "EMP_CODE": "AG-008",
+        "SALARY": 15500
+    },
+    {
+        "EMP_CODE": "ORX255",
+        "SALARY": 42000
+    },
+    {
+        "EMP_CODE": "ORX264",
+        "SALARY": 33000
+    },
+    {
+        "EMP_CODE": "GBX115",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GHR005",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "AQ2016",
+        "SALARY": 43500
+    },
+    {
+        "EMP_CODE": "AQ2031",
+        "SALARY": 20900
+    },
+    {
+        "EMP_CODE": "APG007",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "AQ2042",
+        "SALARY": 29000
+    },
+    {
+        "EMP_CODE": "GHS018",
+        "SALARY": 44600
+    },
+    {
+        "EMP_CODE": "APG031",
+        "SALARY": 21500
+    },
+    {
+        "EMP_CODE": "ATG039",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "ORX070",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "OAI005",
+        "SALARY": 19000
+    },
+    {
+        "EMP_CODE": "GEL035",
+        "SALARY": 25500
+    },
+    {
+        "EMP_CODE": "JJ9084",
+        "SALARY": 52800
+    },
+    {
+        "EMP_CODE": "GBX117",
+        "SALARY": 25500
+    },
+    {
+        "EMP_CODE": "GLL020",
+        "SALARY": 180000
+    },
+    {
+        "EMP_CODE": "GB-019",
+        "SALARY": 385000
+    },
+    {
+        "EMP_CODE": "GBX043",
+        "SALARY": 195000
+    },
+    {
+        "EMP_CODE": "GTI001",
+        "SALARY": 125000
+    },
+    {
+        "EMP_CODE": "GB-037",
+        "SALARY": 110000
+    },
+    {
+        "EMP_CODE": "GH-001",
+        "SALARY": 105000
+    },
+    {
+        "EMP_CODE": "GB-050",
+        "SALARY": 235000
+    },
+    {
+        "EMP_CODE": "GBX095",
+        "SALARY": 110000
+    },
+    {
+        "EMP_CODE": "AG-001",
+        "SALARY": 91000
+    },
+    {
+        "EMP_CODE": "GBX050",
+        "SALARY": 150000
+    },
+    {
+        "EMP_CODE": "AQ2005",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GB-012",
+        "SALARY": 130000
+    },
+    {
+        "EMP_CODE": "JJ9070",
+        "SALARY": 135000
+    },
+    {
+        "EMP_CODE": "GBX096",
+        "SALARY": 150000
+    },
+    {
+        "EMP_CODE": "GBX042",
+        "SALARY": 205000
+    },
+    {
+        "EMP_CODE": "AG-002",
+        "SALARY": 73500
+    },
+    {
+        "EMP_CODE": "GWL011",
+        "SALARY": 72800
+    },
+    {
+        "EMP_CODE": "GEL008",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GEL005",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GEL002",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GEL006",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GEL009",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "AQ2012",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "AQ2013",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "AQ2004",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "APG002",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "APG009",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "APG012",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "APG013",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "APG019",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "APG026",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GH-045",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GH-041",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GH-046",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GH-030",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GH-049",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GH-043",
+        "SALARY": 15700
+    },
+    {
+        "EMP_CODE": "GTI026",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GTI025",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GTI005",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GTI030",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GTI013",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GTI015",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GTI019",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GTI037",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GTI012",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GTI029",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "GTI035",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GTI034",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GWL033",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GWL054",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GWL038",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GWL039",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GWL037",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GWL042",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GWL032",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GHR003",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX041",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX022",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX069",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX016",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX040",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX065",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX034",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX021",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX048",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX070",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX066",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX037",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX055",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX052",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX079",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "AG-043",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "UA-031",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "UA-032",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "UA-028",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "UA-029",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "UA-026",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "UA-010",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GH-034",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GH-042",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GH-019",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GH-037",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GH-038",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX097",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "APG039",
+        "SALARY": 9300
+    },
+    {
+        "EMP_CODE": "APG030",
+        "SALARY": 6000
+    },
+    {
+        "EMP_CODE": "ORX072",
+        "SALARY": 7100
+    },
+    {
+        "EMP_CODE": "GB-049",
+        "SALARY": 6500
+    },
+    {
+        "EMP_CODE": "GWL050",
+        "SALARY": 20700
+    },
+    {
+        "EMP_CODE": "GEL016",
+        "SALARY": 5500
+    },
+    {
+        "EMP_CODE": "GWL061",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "GBX088",
+        "SALARY": 9500
+    },
+    {
+        "EMP_CODE": "ORX013",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "ORX032",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "ORX046",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "ORX059",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "ORX062",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GHS010",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GHS019",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GHS009",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX078",
+        "SALARY": 20600
+    },
+    {
+        "EMP_CODE": "GHS016",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GHS020",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GB-033",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GB-040",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GB-020",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GB-027",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GB-034",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "AG-046",
+        "SALARY": 9500
+    },
+    {
+        "EMP_CODE": "ORX165",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "ORX031",
+        "SALARY": 15200
+    },
+    {
+        "EMP_CODE": "ORX236",
+        "SALARY": 25600
+    },
+    {
+        "EMP_CODE": "GBX064",
+        "SALARY": 23300
+    },
+    {
+        "EMP_CODE": "AQ2015",
+        "SALARY": 9500
+    },
+    {
+        "EMP_CODE": "APG016",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "ORX136",
+        "SALARY": 33500
+    },
+    {
+        "EMP_CODE": "ORX060",
+        "SALARY": 11100
+    },
+    {
+        "EMP_CODE": "GBX068",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "GWL053",
+        "SALARY": 14200
+    },
+    {
+        "EMP_CODE": "ORX151",
+        "SALARY": 17500
+    },
+    {
+        "EMP_CODE": "GHR012",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GWL081",
+        "SALARY": 26900
+    },
+    {
+        "EMP_CODE": "GASL03",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "AQ2023",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "APG018",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "ORX054",
+        "SALARY": 22600
+    },
+    {
+        "EMP_CODE": "GHS013",
+        "SALARY": 31600
+    },
+    {
+        "EMP_CODE": "GB-035",
+        "SALARY": 13500
+    },
+    {
+        "EMP_CODE": "UA-034",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "SJA034",
+        "SALARY": 22500
+    },
+    {
+        "EMP_CODE": "GASL05",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "ORX237",
+        "SALARY": 28500
+    },
+    {
+        "EMP_CODE": "ORX023",
+        "SALARY": 27100
+    },
+    {
+        "EMP_CODE": "GBX076",
+        "SALARY": 18500
+    },
+    {
+        "EMP_CODE": "GWL058",
+        "SALARY": 13500
+    },
+    {
+        "EMP_CODE": "AG-051",
+        "SALARY": 11000
+    },
+    {
+        "EMP_CODE": "GH-009",
+        "SALARY": 21400
+    },
+    {
+        "EMP_CODE": "GBX062",
+        "SALARY": 30800
+    },
+    {
+        "EMP_CODE": "GTI040",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GWL060",
+        "SALARY": 13300
+    },
+    {
+        "EMP_CODE": "GEL007",
+        "SALARY": 12800
+    },
+    {
+        "EMP_CODE": "ORX020",
+        "SALARY": 10300
+    },
+    {
+        "EMP_CODE": "GTI027",
+        "SALARY": 11600
+    },
+    {
+        "EMP_CODE": "GWL026",
+        "SALARY": 14300
+    },
+    {
+        "EMP_CODE": "AG-050",
+        "SALARY": 9800
+    },
+    {
+        "EMP_CODE": "GTI036",
+        "SALARY": 21500
+    },
+    {
+        "EMP_CODE": "GBX067",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "GEL004",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "GBX072",
+        "SALARY": 120000
+    },
+    {
+        "EMP_CODE": "AWY081",
+        "SALARY": 65000
+    },
+    {
+        "EMP_CODE": "GB-065",
+        "SALARY": 62000
+    },
+    {
+        "EMP_CODE": "OAI008",
+        "SALARY": 42000
+    },
+    {
+        "EMP_CODE": "GB-046",
+        "SALARY": 110000
+    },
+    {
+        "EMP_CODE": "GBX074",
+        "SALARY": 100000
+    },
+    {
+        "EMP_CODE": "GWL014",
+        "SALARY": 48500
+    },
+    {
+        "EMP_CODE": "GH-040",
+        "SALARY": 49000
+    },
+    {
+        "EMP_CODE": "GBX082",
+        "SALARY": 50000
+    },
+    {
+        "EMP_CODE": "GH-024",
+        "SALARY": 56000
+    },
+    {
+        "EMP_CODE": "GEL001",
+        "SALARY": 158000
+    },
+    {
+        "EMP_CODE": "ATG018",
+        "SALARY": 220000
+    },
+    {
+        "EMP_CODE": "GB-064",
+        "SALARY": 149800
+    },
+    {
+        "EMP_CODE": "ORX005",
+        "SALARY": 105000
+    },
+    {
+        "EMP_CODE": "GWL002",
+        "SALARY": 78000
+    },
+    {
+        "EMP_CODE": "OAI001",
+        "SALARY": 43500
+    },
+    {
+        "EMP_CODE": "GB-006",
+        "SALARY": 48000
+    },
+    {
+        "EMP_CODE": "ORX065",
+        "SALARY": 58000
+    },
+    {
+        "EMP_CODE": "APG028",
+        "SALARY": 58000
+    },
+    {
+        "EMP_CODE": "GBX071",
+        "SALARY": 108000
+    },
+    {
+        "EMP_CODE": "GWL005",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "GWL078",
+        "SALARY": 89200
+    },
+    {
+        "EMP_CODE": "AG-003",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "AG-094",
+        "SALARY": 50000
+    },
+    {
+        "EMP_CODE": "GWL079",
+        "SALARY": 75600
+    },
+    {
+        "EMP_CODE": "AG-064",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GBX125",
+        "SALARY": 77000
+    },
+    {
+        "EMP_CODE": "AQ2018",
+        "SALARY": 57500
+    },
+    {
+        "EMP_CODE": "AG-092",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GTI008",
+        "SALARY": 68000
+    },
+    {
+        "EMP_CODE": "GBX051",
+        "SALARY": 40500
+    },
+    {
+        "EMP_CODE": "GBX045",
+        "SALARY": 41500
+    },
+    {
+        "EMP_CODE": "GBX092",
+        "SALARY": 97000
+    },
+    {
+        "EMP_CODE": "GWL019",
+        "SALARY": 64500
+    },
+    {
+        "EMP_CODE": "GB-043",
+        "SALARY": 108000
+    },
+    {
+        "EMP_CODE": "AQ2033",
+        "SALARY": 42500
+    },
+    {
+        "EMP_CODE": "GH-033",
+        "SALARY": 63000
+    },
+    {
+        "EMP_CODE": "AG-105",
+        "SALARY": 64000
+    },
+    {
+        "EMP_CODE": "GBX033",
+        "SALARY": 82500
+    },
+    {
+        "EMP_CODE": "SJA056",
+        "SALARY": 35500
+    },
+    {
+        "EMP_CODE": "APG005",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "ORX042",
+        "SALARY": 36500
+    },
+    {
+        "EMP_CODE": "GTI041",
+        "SALARY": 46600
+    },
+    {
+        "EMP_CODE": "GBX098",
+        "SALARY": 43000
+    },
+    {
+        "EMP_CODE": "GWL063",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "GLL022",
+        "SALARY": 19800
+    },
+    {
+        "EMP_CODE": "GH-039",
+        "SALARY": 49500
+    },
+    {
+        "EMP_CODE": "AG-070",
+        "SALARY": 26500
+    },
+    {
+        "EMP_CODE": "GWL035",
+        "SALARY": 80000
+    },
+    {
+        "EMP_CODE": "GBX020",
+        "SALARY": 53000
+    },
+    {
+        "EMP_CODE": "ORX003",
+        "SALARY": 104000
+    },
+    {
+        "EMP_CODE": "APG004",
+        "SALARY": 52000
+    },
+    {
+        "EMP_CODE": "GB-041",
+        "SALARY": 24000
+    },
+    {
+        "EMP_CODE": "GTI043",
+        "SALARY": 73000
+    },
+    {
+        "EMP_CODE": "GLL017",
+        "SALARY": 30660
+    },
+    {
+        "EMP_CODE": "GWL052",
+        "SALARY": 26500
+    },
+    {
+        "EMP_CODE": "GHS022",
+        "SALARY": 18600
+    },
+    {
+        "EMP_CODE": "GWL106",
+        "SALARY": 39000
+    },
+    {
+        "EMP_CODE": "GWL004",
+        "SALARY": 69500
+    },
+    {
+        "EMP_CODE": "GBX123",
+        "SALARY": 126500
+    },
+    {
+        "EMP_CODE": "GBX083",
+        "SALARY": 55000
+    },
+    {
+        "EMP_CODE": "GWL086",
+        "SALARY": 56000
+    },
+    {
+        "EMP_CODE": "GH-044",
+        "SALARY": 41000
+    },
+    {
+        "EMP_CODE": "GBX091",
+        "SALARY": 21000
+    },
+    {
+        "EMP_CODE": "GFS037",
+        "SALARY": 14300
+    },
+    {
+        "EMP_CODE": "GBX014",
+        "SALARY": 75000
+    },
+    {
+        "EMP_CODE": "GB-024",
+        "SALARY": 50500
+    },
+    {
+        "EMP_CODE": "GTI007",
+        "SALARY": 36500
+    },
+    {
+        "EMP_CODE": "GEL014",
+        "SALARY": 67500
+    },
+    {
+        "EMP_CODE": "GB-074",
+        "SALARY": 44000
+    },
+    {
+        "EMP_CODE": "APG034",
+        "SALARY": 21500
+    },
+    {
+        "EMP_CODE": "GBX046",
+        "SALARY": 36000
+    },
+    {
+        "EMP_CODE": "AQ2032",
+        "SALARY": 20900
+    },
+    {
+        "EMP_CODE": "AQ2024",
+        "SALARY": 33000
+    },
+    {
+        "EMP_CODE": "GLL003",
+        "SALARY": 48487
+    },
+    {
+        "EMP_CODE": "AQ2028",
+        "SALARY": 19200
+    },
+    {
+        "EMP_CODE": "AWY086",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "GLL019",
+        "SALARY": 39066
+    },
+    {
+        "EMP_CODE": "GBX085",
+        "SALARY": 35500
+    },
+    {
+        "EMP_CODE": "GBX119",
+        "SALARY": 38000
+    },
+    {
+        "EMP_CODE": "GB-023",
+        "SALARY": 62000
+    },
+    {
+        "EMP_CODE": "GEL003",
+        "SALARY": 166000
+    },
+    {
+        "EMP_CODE": "GWL057",
+        "SALARY": 92000
+    },
+    {
+        "EMP_CODE": "GBX128",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "GBX101",
+        "SALARY": 63000
+    },
+    {
+        "EMP_CODE": "GBX053",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "ORX002",
+        "SALARY": 173000
+    },
+    {
+        "EMP_CODE": "GBX057",
+        "SALARY": 39000
+    },
+    {
+        "EMP_CODE": "GBX073",
+        "SALARY": 48000
+    },
+    {
+        "EMP_CODE": "ATG043",
+        "SALARY": 25300
+    },
+    {
+        "EMP_CODE": "GHS015",
+        "SALARY": 66200
+    },
+    {
+        "EMP_CODE": "GTI038",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "GBX093",
+        "SALARY": 5500
+    },
+    {
+        "EMP_CODE": "AQ2021",
+        "SALARY": 11500
+    },
+    {
+        "EMP_CODE": "GBX121",
+        "SALARY": 46000
+    },
+    {
+        "EMP_CODE": "GHS004",
+        "SALARY": 95000
+    },
+    {
+        "EMP_CODE": "ORX048",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GB-003",
+        "SALARY": 350000
+    },
+    {
+        "EMP_CODE": "GWL059",
+        "SALARY": 6200
+    },
+    {
+        "EMP_CODE": "GB-025",
+        "SALARY": 117000
+    },
+    {
+        "EMP_CODE": "GHS024",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "GBX100",
+        "SALARY": 29000
+    },
+    {
+        "EMP_CODE": "AG-066",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "GB-039",
+        "SALARY": 118800
+    },
+    {
+        "EMP_CODE": "GBX102",
+        "SALARY": 16900
+    },
+    {
+        "EMP_CODE": "AWY022",
+        "SALARY": 135000
+    },
+    {
+        "EMP_CODE": "APG020",
+        "SALARY": 31000
+    },
+    {
+        "EMP_CODE": "AQ2062",
+        "SALARY": 24800
+    },
+    {
+        "EMP_CODE": "GB-021",
+        "SALARY": 176500
+    },
+    {
+        "EMP_CODE": "GHR002",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "GBX136",
+        "SALARY": 23800
+    },
+    {
+        "EMP_CODE": "GWL021",
+        "SALARY": 67400
+    },
+    {
+        "EMP_CODE": "OAI002",
+        "SALARY": 41500
+    },
+    {
+        "EMP_CODE": "OAI004",
+        "SALARY": 27800
+    },
+    {
+        "EMP_CODE": "OAI007",
+        "SALARY": 29000
+    },
+    {
+        "EMP_CODE": "OAI006",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "ORX010",
+        "SALARY": 310000
+    },
+    {
+        "EMP_CODE": "GB-066",
+        "SALARY": 73000
+    },
+    {
+        "EMP_CODE": "SJA039",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "ORX041",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "AWY107",
+        "SALARY": 23200
+    },
+    {
+        "EMP_CODE": "ORX061",
+        "SALARY": 18400
+    },
+    {
+        "EMP_CODE": "GBX127",
+        "SALARY": 53900
+    },
+    {
+        "EMP_CODE": "GBX084",
+        "SALARY": 46500
+    },
+    {
+        "EMP_CODE": "ATG028",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "APG043",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "AQ2035",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GLL024",
+        "SALARY": 47083
+    },
+    {
+        "EMP_CODE": "GHR006",
+        "SALARY": 52000
+    },
+    {
+        "EMP_CODE": "AQ2034",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "ORX155",
+        "SALARY": 21000
+    },
+    {
+        "EMP_CODE": "AG-060",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "GEL077",
+        "SALARY": 24500
+    },
+    {
+        "EMP_CODE": "APG017",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "JJ9014",
+        "SALARY": 130000
+    },
+    {
+        "EMP_CODE": "GBX105",
+        "SALARY": 5000
+    },
+    {
+        "EMP_CODE": "GEL088",
+        "SALARY": 56000
+    },
+    {
+        "EMP_CODE": "GBX056",
+        "SALARY": 63000
+    },
+    {
+        "EMP_CODE": "APG041",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "APG042",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "GBX090",
+        "SALARY": 72000
+    },
+    {
+        "EMP_CODE": "GBX080",
+        "SALARY": 19500
+    },
+    {
+        "EMP_CODE": "GBX077",
+        "SALARY": 23500
+    },
+    {
+        "EMP_CODE": "GBX124",
+        "SALARY": 68000
+    },
+    {
+        "EMP_CODE": "GEL010",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "GBX107",
+        "SALARY": 16500
+    },
+    {
+        "EMP_CODE": "GH-053",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "GQ2001",
+        "SALARY": 260000
+    },
+    {
+        "EMP_CODE": "ORX078",
+        "SALARY": 75000
+    },
+    {
+        "EMP_CODE": "ORX079",
+        "SALARY": 75000
+    },
+    {
+        "EMP_CODE": "ORX080",
+        "SALARY": 94000
+    },
+    {
+        "EMP_CODE": "ORX083",
+        "SALARY": 108000
+    },
+    {
+        "EMP_CODE": "ORX085",
+        "SALARY": 88500
+    },
+    {
+        "EMP_CODE": "ORX087",
+        "SALARY": 43500
+    },
+    {
+        "EMP_CODE": "ORX089",
+        "SALARY": 83500
+    },
+    {
+        "EMP_CODE": "ORX074",
+        "SALARY": 29300
+    },
+    {
+        "EMP_CODE": "ORX096",
+        "SALARY": 35600
+    },
+    {
+        "EMP_CODE": "ORX097",
+        "SALARY": 31300
+    },
+    {
+        "EMP_CODE": "ORX100",
+        "SALARY": 17500
+    },
+    {
+        "EMP_CODE": "QR-085",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "ORX101",
+        "SALARY": 16500
+    },
+    {
+        "EMP_CODE": "ORX103",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "USV046",
+        "SALARY": 27200
+    },
+    {
+        "EMP_CODE": "ORX107",
+        "SALARY": 14500
+    },
+    {
+        "EMP_CODE": "GBX108",
+        "SALARY": 345000
+    },
+    {
+        "EMP_CODE": "GWL066",
+        "SALARY": 41000
+    },
+    {
+        "EMP_CODE": "GB-083",
+        "SALARY": 80000
+    },
+    {
+        "EMP_CODE": "AWY001",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "AWY002",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "AWY004",
+        "SALARY": 31000
+    },
+    {
+        "EMP_CODE": "AWY005",
+        "SALARY": 25500
+    },
+    {
+        "EMP_CODE": "AWY006",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "GQ2011",
+        "SALARY": 84000
+    },
+    {
+        "EMP_CODE": "AWY066",
+        "SALARY": 52800
+    },
+    {
+        "EMP_CODE": "AWY010",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "AWY011",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "AWY012",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "AWY015",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "AG-067",
+        "SALARY": 49000
+    },
+    {
+        "EMP_CODE": "GTI028",
+        "SALARY": 37700
+    },
+    {
+        "EMP_CODE": "GTI016",
+        "SALARY": 34300
+    },
+    {
+        "EMP_CODE": "GBX087",
+        "SALARY": 15800
+    },
+    {
+        "EMP_CODE": "AWY084",
+        "SALARY": 36000
+    },
+    {
+        "EMP_CODE": "GWL067",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "QR-101",
+        "SALARY": 44294
+    },
+    {
+        "EMP_CODE": "AG-112",
+        "SALARY": 52000
+    },
+    {
+        "EMP_CODE": "ORX084",
+        "SALARY": 106500
+    },
+    {
+        "EMP_CODE": "QR-201",
+        "SALARY": 41910
+    },
+    {
+        "EMP_CODE": "ORX086",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "ORX088",
+        "SALARY": 84000
+    },
+    {
+        "EMP_CODE": "QR-236",
+        "SALARY": 33750
+    },
+    {
+        "EMP_CODE": "ORX099",
+        "SALARY": 18500
+    },
+    {
+        "EMP_CODE": "AG-091",
+        "SALARY": 54500
+    },
+    {
+        "EMP_CODE": "ORX102",
+        "SALARY": 16500
+    },
+    {
+        "EMP_CODE": "AWY009",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "ORX106",
+        "SALARY": 11500
+    },
+    {
+        "EMP_CODE": "AWY014",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "AWY016",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GB-047",
+        "SALARY": 295000
+    },
+    {
+        "EMP_CODE": "GEL017",
+        "SALARY": 49500
+    },
+    {
+        "EMP_CODE": "GH-004",
+        "SALARY": 90000
+    },
+    {
+        "EMP_CODE": "GB-053",
+        "SALARY": 128000
+    },
+    {
+        "EMP_CODE": "GH-054",
+        "SALARY": 33000
+    },
+    {
+        "EMP_CODE": "AQ2029",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX118",
+        "SALARY": 30500
+    },
+    {
+        "EMP_CODE": "APG045",
+        "SALARY": 16500
+    },
+    {
+        "EMP_CODE": "APG046",
+        "SALARY": 16500
+    },
+    {
+        "EMP_CODE": "AWY018",
+        "SALARY": 19000
+    },
+    {
+        "EMP_CODE": "GEL018",
+        "SALARY": 20800
+    },
+    {
+        "EMP_CODE": "GH-017",
+        "SALARY": 83500
+    },
+    {
+        "EMP_CODE": "OAI009",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "APG014",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "AQ2036",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "ATG044",
+        "SALARY": 34000
+    },
+    {
+        "EMP_CODE": "GBX139",
+        "SALARY": 33000
+    },
+    {
+        "EMP_CODE": "GWL068",
+        "SALARY": 5500
+    },
+    {
+        "EMP_CODE": "GWL064",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GB-044",
+        "SALARY": 19000
+    },
+    {
+        "EMP_CODE": "NUL000",
+        "SALARY": 25300
+    },
+    {
+        "EMP_CODE": "APG047",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "GHR007",
+        "SALARY": 70000
+    },
+    {
+        "EMP_CODE": "GHR008",
+        "SALARY": 38000
+    },
+    {
+        "EMP_CODE": "GHR009",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "AWY019",
+        "SALARY": 63000
+    },
+    {
+        "EMP_CODE": "AG-071",
+        "SALARY": 34000
+    },
+    {
+        "EMP_CODE": "GBX110",
+        "SALARY": 19100
+    },
+    {
+        "EMP_CODE": "GB-000",
+        "SALARY": 525000
+    },
+    {
+        "EMP_CODE": "SJA030",
+        "SALARY": 33500
+    },
+    {
+        "EMP_CODE": "GWL084",
+        "SALARY": 85000
+    },
+    {
+        "EMP_CODE": "GHR010",
+        "SALARY": 11900
+    },
+    {
+        "EMP_CODE": "GWL069",
+        "SALARY": 6300
+    },
+    {
+        "EMP_CODE": "GB-056",
+        "SALARY": 33500
+    },
+    {
+        "EMP_CODE": "AQ2037",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GEL020",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "AQ2039",
+        "SALARY": 26500
+    },
+    {
+        "EMP_CODE": "GBX113",
+        "SALARY": 50600
+    },
+    {
+        "EMP_CODE": "GEL019",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GB-058",
+        "SALARY": 120000
+    },
+    {
+        "EMP_CODE": "GHR017",
+        "SALARY": 54000
+    },
+    {
+        "EMP_CODE": "GBX111",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "AWY024",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "AWY025",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "AWY026",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "SJA031",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "AWY029",
+        "SALARY": 21600
+    },
+    {
+        "EMP_CODE": "SJA032",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "AWY031",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "GTI044",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GEL021",
+        "SALARY": 65000
+    },
+    {
+        "EMP_CODE": "GEL022",
+        "SALARY": 73500
+    },
+    {
+        "EMP_CODE": "GEL023",
+        "SALARY": 5500
+    },
+    {
+        "EMP_CODE": "ORX075",
+        "SALARY": 20900
+    },
+    {
+        "EMP_CODE": "AWY132",
+        "SALARY": 19500
+    },
+    {
+        "EMP_CODE": "GHR018",
+        "SALARY": 19000
+    },
+    {
+        "EMP_CODE": "GHR020",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GHR019",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "GHS026",
+        "SALARY": 26100
+    },
+    {
+        "EMP_CODE": "GB-057",
+        "SALARY": 37000
+    },
+    {
+        "EMP_CODE": "ORX090",
+        "SALARY": 31500
+    },
+    {
+        "EMP_CODE": "GHR013",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GHR025",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "GHR028",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "GHR030",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "GHR022",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GHR023",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GHR024",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "APG049",
+        "SALARY": 55000
+    },
+    {
+        "EMP_CODE": "GHR027",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "GEL024",
+        "SALARY": 25900
+    },
+    {
+        "EMP_CODE": "AQ2038",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "APG050",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "APG051",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "APG052",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR029",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GHR031",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "GHR033",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "GAS012",
+        "SALARY": 8300
+    },
+    {
+        "EMP_CODE": "AWY035",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "AWY036",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GH-032",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "GB-070",
+        "SALARY": 135000
+    },
+    {
+        "EMP_CODE": "ORX098",
+        "SALARY": 39000
+    },
+    {
+        "EMP_CODE": "GBX089",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "GLL002",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "APG011",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX061",
+        "SALARY": 44000
+    },
+    {
+        "EMP_CODE": "AG-072",
+        "SALARY": 34500
+    },
+    {
+        "EMP_CODE": "GAS009",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "GAS011",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "GAS013",
+        "SALARY": 17200
+    },
+    {
+        "EMP_CODE": "GEL025",
+        "SALARY": 6000
+    },
+    {
+        "EMP_CODE": "GH-047",
+        "SALARY": 16500
+    },
+    {
+        "EMP_CODE": "ORX037",
+        "SALARY": 200000
+    },
+    {
+        "EMP_CODE": "AG-073",
+        "SALARY": 91500
+    },
+    {
+        "EMP_CODE": "GEL026",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "AWY109",
+        "SALARY": 21200
+    },
+    {
+        "EMP_CODE": "GB-060",
+        "SALARY": 52500
+    },
+    {
+        "EMP_CODE": "AG-075",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "ORX154",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "AWY090",
+        "SALARY": 22500
+    },
+    {
+        "EMP_CODE": "GBX112",
+        "SALARY": 13500
+    },
+    {
+        "EMP_CODE": "ATG017",
+        "SALARY": 104500
+    },
+    {
+        "EMP_CODE": "GHR034",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "GWL071",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "ORX082",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GBX114",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GEL027",
+        "SALARY": 24400
+    },
+    {
+        "EMP_CODE": "GEL013",
+        "SALARY": 38600
+    },
+    {
+        "EMP_CODE": "GHR014",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR015",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS004",
+        "SALARY": 23800
+    },
+    {
+        "EMP_CODE": "GFS005",
+        "SALARY": 11500
+    },
+    {
+        "EMP_CODE": "GFS006",
+        "SALARY": 11500
+    },
+    {
+        "EMP_CODE": "GFS009",
+        "SALARY": 11300
+    },
+    {
+        "EMP_CODE": "GFS010",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "GFS011",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "GFS012",
+        "SALARY": 11800
+    },
+    {
+        "EMP_CODE": "GFS014",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS015",
+        "SALARY": 10700
+    },
+    {
+        "EMP_CODE": "GFS017",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GFS019",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GFS007",
+        "SALARY": 16900
+    },
+    {
+        "EMP_CODE": "GHR163",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "GBX081",
+        "SALARY": 62700
+    },
+    {
+        "EMP_CODE": "GWL095",
+        "SALARY": 27100
+    },
+    {
+        "EMP_CODE": "AQ2010",
+        "SALARY": 117000
+    },
+    {
+        "EMP_CODE": "ATG033",
+        "SALARY": 70000
+    },
+    {
+        "EMP_CODE": "GEL028",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "GBX153",
+        "SALARY": 20500
+    },
+    {
+        "EMP_CODE": "GHR036",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GHR035",
+        "SALARY": 19000
+    },
+    {
+        "EMP_CODE": "GHR037",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR038",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "GHR039",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GQ2015",
+        "SALARY": 72000
+    },
+    {
+        "EMP_CODE": "GHR041",
+        "SALARY": 24000
+    },
+    {
+        "EMP_CODE": "AG-065",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "GHR042",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "ATG098",
+        "SALARY": 25200
+    },
+    {
+        "EMP_CODE": "GB-022",
+        "SALARY": 214000
+    },
+    {
+        "EMP_CODE": "QR-047",
+        "SALARY": 42644
+    },
+    {
+        "EMP_CODE": "ORX109",
+        "SALARY": 34500
+    },
+    {
+        "EMP_CODE": "GB-051",
+        "SALARY": 428000
+    },
+    {
+        "EMP_CODE": "GB-011",
+        "SALARY": 118800
+    },
+    {
+        "EMP_CODE": "GTI018",
+        "SALARY": 30200
+    },
+    {
+        "EMP_CODE": "ORX056",
+        "SALARY": 29700
+    },
+    {
+        "EMP_CODE": "AG-058",
+        "SALARY": 108000
+    },
+    {
+        "EMP_CODE": "APG003",
+        "SALARY": 27500
+    },
+    {
+        "EMP_CODE": "ORX105",
+        "SALARY": 18500
+    },
+    {
+        "EMP_CODE": "GWL065",
+        "SALARY": 21500
+    },
+    {
+        "EMP_CODE": "GHR021",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GHR016",
+        "SALARY": 18500
+    },
+    {
+        "EMP_CODE": "GBX075",
+        "SALARY": 28500
+    },
+    {
+        "EMP_CODE": "AQ2019",
+        "SALARY": 21400
+    },
+    {
+        "EMP_CODE": "APG036",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "GBX133",
+        "SALARY": 95000
+    },
+    {
+        "EMP_CODE": "AG-047",
+        "SALARY": 21000
+    },
+    {
+        "EMP_CODE": "GBX094",
+        "SALARY": 17200
+    },
+    {
+        "EMP_CODE": "GH-051",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GHS017",
+        "SALARY": 42600
+    },
+    {
+        "EMP_CODE": "GBX049",
+        "SALARY": 150000
+    },
+    {
+        "EMP_CODE": "GHR001",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "AQ2027",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GH-005",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GTI014",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "OAI003",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GBX063",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "UA-027",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GH-031",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GEL015",
+        "SALARY": 6000
+    },
+    {
+        "EMP_CODE": "ORX053",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GHS021",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "GB-026",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "USV045",
+        "SALARY": 24500
+    },
+    {
+        "EMP_CODE": "GWL051",
+        "SALARY": 11500
+    },
+    {
+        "EMP_CODE": "AQ2001",
+        "SALARY": 36000
+    },
+    {
+        "EMP_CODE": "GB-015",
+        "SALARY": 28500
+    },
+    {
+        "EMP_CODE": "GEL012",
+        "SALARY": 27300
+    },
+    {
+        "EMP_CODE": "GBX104",
+        "SALARY": 59400
+    },
+    {
+        "EMP_CODE": "GB-038",
+        "SALARY": 85000
+    },
+    {
+        "EMP_CODE": "GBX086",
+        "SALARY": 66000
+    },
+    {
+        "EMP_CODE": "GB-052",
+        "SALARY": 75600
+    },
+    {
+        "EMP_CODE": "AWY013",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GB-054",
+        "SALARY": 21400
+    },
+    {
+        "EMP_CODE": "AWY028",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GB-059",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR026",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "GHR032",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "ORX091",
+        "SALARY": 39500
+    },
+    {
+        "EMP_CODE": "GB-055",
+        "SALARY": 250000
+    },
+    {
+        "EMP_CODE": "AQ2040",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GHR054",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "ORX108",
+        "SALARY": 26500
+    },
+    {
+        "EMP_CODE": "AWY039",
+        "SALARY": 24000
+    },
+    {
+        "EMP_CODE": "AWY040",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GHR052",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "GHR053",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GHR056",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "GHR043",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR044",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GHR045",
+        "SALARY": 12600
+    },
+    {
+        "EMP_CODE": "GHR046",
+        "SALARY": 29500
+    },
+    {
+        "EMP_CODE": "GHR047",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GHR048",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GHR049",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR050",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GHR051",
+        "SALARY": 21500
+    },
+    {
+        "EMP_CODE": "GHR055",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GHR057",
+        "SALARY": 12600
+    },
+    {
+        "EMP_CODE": "GHR058",
+        "SALARY": 25200
+    },
+    {
+        "EMP_CODE": "GEL029",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "GHR059",
+        "SALARY": 6000
+    },
+    {
+        "EMP_CODE": "GHR060",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR061",
+        "SALARY": 9500
+    },
+    {
+        "EMP_CODE": "GHR062",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GHR063",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR064",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR065",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GHR066",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GHR067",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GHR068",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR069",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GHR070",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "GHR071",
+        "SALARY": 12100
+    },
+    {
+        "EMP_CODE": "GHR072",
+        "SALARY": 70000
+    },
+    {
+        "EMP_CODE": "GHR073",
+        "SALARY": 15500
+    },
+    {
+        "EMP_CODE": "GTI053",
+        "SALARY": 70000
+    },
+    {
+        "EMP_CODE": "GEL030",
+        "SALARY": 9500
+    },
+    {
+        "EMP_CODE": "GEL031",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GHR074",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GHR075",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GHR076",
+        "SALARY": 11000
+    },
+    {
+        "EMP_CODE": "GHR077",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GEL032",
+        "SALARY": 12500
+    },
+    {
+        "EMP_CODE": "GHR078",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR079",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "GHR080",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR081",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "APG055",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "GHR082",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GHR083",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "AWY041",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "AQ2041",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "GEL033",
+        "SALARY": 19900
+    },
+    {
+        "EMP_CODE": "GEL034",
+        "SALARY": 24600
+    },
+    {
+        "EMP_CODE": "GHR085",
+        "SALARY": 70000
+    },
+    {
+        "EMP_CODE": "GEL036",
+        "SALARY": 19000
+    },
+    {
+        "EMP_CODE": "ORX076",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "AWY042",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "GBX116",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "AWY146",
+        "SALARY": 70000
+    },
+    {
+        "EMP_CODE": "APG054",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "GWL072",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GWL073",
+        "SALARY": 22700
+    },
+    {
+        "EMP_CODE": "GWL074",
+        "SALARY": 22700
+    },
+    {
+        "EMP_CODE": "GWL075",
+        "SALARY": 22700
+    },
+    {
+        "EMP_CODE": "GHR088",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GHR089",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "AWY065",
+        "SALARY": 45100
+    },
+    {
+        "EMP_CODE": "GH-056",
+        "SALARY": 15500
+    },
+    {
+        "EMP_CODE": "AG-077",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GFS021",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GHR097",
+        "SALARY": 23500
+    },
+    {
+        "EMP_CODE": "GHR099",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "GHR101",
+        "SALARY": 38000
+    },
+    {
+        "EMP_CODE": "ORX093",
+        "SALARY": 74000
+    },
+    {
+        "EMP_CODE": "GHR104",
+        "SALARY": 38500
+    },
+    {
+        "EMP_CODE": "GEL037",
+        "SALARY": 51000
+    },
+    {
+        "EMP_CODE": "GEL038",
+        "SALARY": 6000
+    },
+    {
+        "EMP_CODE": "GWL076",
+        "SALARY": 77000
+    },
+    {
+        "EMP_CODE": "USV033",
+        "SALARY": 54500
+    },
+    {
+        "EMP_CODE": "ORX094",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR103",
+        "SALARY": 19000
+    },
+    {
+        "EMP_CODE": "ORX095",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "GEL039",
+        "SALARY": 25800
+    },
+    {
+        "EMP_CODE": "GEL040",
+        "SALARY": 22800
+    },
+    {
+        "EMP_CODE": "ORX110",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "ORX111",
+        "SALARY": 46000
+    },
+    {
+        "EMP_CODE": "GHR106",
+        "SALARY": 18500
+    },
+    {
+        "EMP_CODE": "GHR108",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "ORX112",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "APG057",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "GFS022",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "ORX113",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "APG059",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GAS035",
+        "SALARY": 120000
+    },
+    {
+        "EMP_CODE": "APG058",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "ORX117",
+        "SALARY": 19000
+    },
+    {
+        "EMP_CODE": "ORX116",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GWL077",
+        "SALARY": 107520
+    },
+    {
+        "EMP_CODE": "ORX118",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GEL041",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "GEL042",
+        "SALARY": 66000
+    },
+    {
+        "EMP_CODE": "ORX119",
+        "SALARY": 55000
+    },
+    {
+        "EMP_CODE": "ORX115",
+        "SALARY": 46500
+    },
+    {
+        "EMP_CODE": "GBX120",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "GEL044",
+        "SALARY": 26500
+    },
+    {
+        "EMP_CODE": "ORX120",
+        "SALARY": 79000
+    },
+    {
+        "EMP_CODE": "ORX152",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "AG-080",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "ORX121",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "AQ2044",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GBX161",
+        "SALARY": 22500
+    },
+    {
+        "EMP_CODE": "GB-061",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "ORX122",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GWL080",
+        "SALARY": 98500
+    },
+    {
+        "EMP_CODE": "ORX124",
+        "SALARY": 28500
+    },
+    {
+        "EMP_CODE": "GEL045",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "GEL046",
+        "SALARY": 6000
+    },
+    {
+        "EMP_CODE": "GEL047",
+        "SALARY": 94500
+    },
+    {
+        "EMP_CODE": "GEL048",
+        "SALARY": 59000
+    },
+    {
+        "EMP_CODE": "GEL049",
+        "SALARY": 210000
+    },
+    {
+        "EMP_CODE": "ORX135",
+        "SALARY": 33500
+    },
+    {
+        "EMP_CODE": "APG061",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "ORX125",
+        "SALARY": 36300
+    },
+    {
+        "EMP_CODE": "ORX126",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "ORX127",
+        "SALARY": 19500
+    },
+    {
+        "EMP_CODE": "ORX128",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "ORX129",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "ORX130",
+        "SALARY": 70000
+    },
+    {
+        "EMP_CODE": "ORX131",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "ORX132",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "ORX133",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "ORX134",
+        "SALARY": 14500
+    },
+    {
+        "EMP_CODE": "GHR116",
+        "SALARY": 15500
+    },
+    {
+        "EMP_CODE": "GHR118",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "AWY045",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "AWY046",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "APG063",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GEL050",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "GEL051",
+        "SALARY": 38100
+    },
+    {
+        "EMP_CODE": "GBX126",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "ORX137",
+        "SALARY": 36000
+    },
+    {
+        "EMP_CODE": "EJJ006",
+        "SALARY": 9500
+    },
+    {
+        "EMP_CODE": "GH-068",
+        "SALARY": 45500
+    },
+    {
+        "EMP_CODE": "GTI048",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GTI046",
+        "SALARY": 0
+    },
+    {
+        "EMP_CODE": "AG-081",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "AG-082",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GWL083",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "GHR122",
+        "SALARY": 13700
+    },
+    {
+        "EMP_CODE": "GHR124",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "GHR125",
+        "SALARY": 17500
+    },
+    {
+        "EMP_CODE": "GB-062",
+        "SALARY": 140000
+    },
+    {
+        "EMP_CODE": "AQ2056",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "APG065",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "AQ2045",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "GHR119",
+        "SALARY": 23500
+    },
+    {
+        "EMP_CODE": "GHR126",
+        "SALARY": 200000
+    },
+    {
+        "EMP_CODE": "GHR127",
+        "SALARY": 63000
+    },
+    {
+        "EMP_CODE": "ORX138",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "ORX139",
+        "SALARY": 21000
+    },
+    {
+        "EMP_CODE": "SJA058",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GEL053",
+        "SALARY": 20700
+    },
+    {
+        "EMP_CODE": "GEL054",
+        "SALARY": 21100
+    },
+    {
+        "EMP_CODE": "GEL055",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GEL056",
+        "SALARY": 21100
+    },
+    {
+        "EMP_CODE": "GEL057",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GEL052",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "AQ2046",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "APG067",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "GHR128",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "SJA052",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "SJA001",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "GHR130",
+        "SALARY": 19000
+    },
+    {
+        "EMP_CODE": "SJA002",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "SJA003",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "JJ9027",
+        "SALARY": 66000
+    },
+    {
+        "EMP_CODE": "GBX129",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "GQ2100",
+        "SALARY": 115000
+    },
+    {
+        "EMP_CODE": "SJA005",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "JJ9073",
+        "SALARY": 22200
+    },
+    {
+        "EMP_CODE": "GWL088",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "SJA015",
+        "SALARY": 26500
+    },
+    {
+        "EMP_CODE": "SJA014",
+        "SALARY": 16500
+    },
+    {
+        "EMP_CODE": "SJA008",
+        "SALARY": 16500
+    },
+    {
+        "EMP_CODE": "SJA006",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "JJ9074",
+        "SALARY": 16700
+    },
+    {
+        "EMP_CODE": "SJA012",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "SJA010",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "ORX140",
+        "SALARY": 28500
+    },
+    {
+        "EMP_CODE": "ATG049",
+        "SALARY": 55000
+    },
+    {
+        "EMP_CODE": "ORX142",
+        "SALARY": 29000
+    },
+    {
+        "EMP_CODE": "JJ9034",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "APG069",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "ATG094",
+        "SALARY": 24000
+    },
+    {
+        "EMP_CODE": "ORX141",
+        "SALARY": 32500
+    },
+    {
+        "EMP_CODE": "GFS023",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS024",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS025",
+        "SALARY": 9300
+    },
+    {
+        "EMP_CODE": "GFS026",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GFS027",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GFS028",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS029",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "AG-084",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "APG070",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GB-063",
+        "SALARY": 37000
+    },
+    {
+        "EMP_CODE": "GEL058",
+        "SALARY": 42000
+    },
+    {
+        "EMP_CODE": "GEL059",
+        "SALARY": 85500
+    },
+    {
+        "EMP_CODE": "SJA020",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "SJA021",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GHS027",
+        "SALARY": 36000
+    },
+    {
+        "EMP_CODE": "ORX143",
+        "SALARY": 50500
+    },
+    {
+        "EMP_CODE": "SJA022",
+        "SALARY": 11900
+    },
+    {
+        "EMP_CODE": "JJ9030",
+        "SALARY": 22200
+    },
+    {
+        "EMP_CODE": "GFS030",
+        "SALARY": 13700
+    },
+    {
+        "EMP_CODE": "GFS031",
+        "SALARY": 6500
+    },
+    {
+        "EMP_CODE": "GHR137",
+        "SALARY": 13500
+    },
+    {
+        "EMP_CODE": "SJA028",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "SJA024",
+        "SALARY": 20500
+    },
+    {
+        "EMP_CODE": "SJA025",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "AWY089",
+        "SALARY": 20400
+    },
+    {
+        "EMP_CODE": "SJA027",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GTI049",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GHR138",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GHR139",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GHR140",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "AWY048",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "SJA029",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "JJ9025",
+        "SALARY": 28800
+    },
+    {
+        "EMP_CODE": "SJA035",
+        "SALARY": 14500
+    },
+    {
+        "EMP_CODE": "GEL060",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "ORX144",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GHR142",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GHR141",
+        "SALARY": 210000
+    },
+    {
+        "EMP_CODE": "GFS032",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS033",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "AQ2050",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GHR143",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GHR144",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "SJA037",
+        "SALARY": 220000
+    },
+    {
+        "EMP_CODE": "AG-085",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "AG-086",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GHR146",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "GHR147",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "GHR148",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "SJA036",
+        "SALARY": 23500
+    },
+    {
+        "EMP_CODE": "SJA038",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "GH-058",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "AWY049",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GEL061",
+        "SALARY": 29000
+    },
+    {
+        "EMP_CODE": "AG-087",
+        "SALARY": 205000
+    },
+    {
+        "EMP_CODE": "ORX145",
+        "SALARY": 82000
+    },
+    {
+        "EMP_CODE": "GEL062",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GHR145",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GQ2002",
+        "SALARY": 52000
+    },
+    {
+        "EMP_CODE": "SJA048",
+        "SALARY": 18500
+    },
+    {
+        "EMP_CODE": "GWL089",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "GFS093",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "AG-089",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "AG-088",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "JJ9099",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "GFS034",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS035",
+        "SALARY": 12500
+    },
+    {
+        "EMP_CODE": "ORX146",
+        "SALARY": 15500
+    },
+    {
+        "EMP_CODE": "SJA051",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "SJA050",
+        "SALARY": 20500
+    },
+    {
+        "EMP_CODE": "ATG002",
+        "SALARY": 97000
+    },
+    {
+        "EMP_CODE": "JJ9060",
+        "SALARY": 55000
+    },
+    {
+        "EMP_CODE": "ORX174",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GHR149",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GHR150",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GHR151",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "ORX147",
+        "SALARY": 21300
+    },
+    {
+        "EMP_CODE": "GB-068",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "GEL063",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GH-059",
+        "SALARY": 31000
+    },
+    {
+        "EMP_CODE": "GHR152",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GHR153",
+        "SALARY": 8800
+    },
+    {
+        "EMP_CODE": "GWL090",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR154",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GB-069",
+        "SALARY": 22500
+    },
+    {
+        "EMP_CODE": "GHR155",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "GHS028",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "ORX150",
+        "SALARY": 80000
+    },
+    {
+        "EMP_CODE": "ORX149",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GEL066",
+        "SALARY": 49700
+    },
+    {
+        "EMP_CODE": "EJJ001",
+        "SALARY": 86400
+    },
+    {
+        "EMP_CODE": "ORX153",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "EJJ002",
+        "SALARY": 220000
+    },
+    {
+        "EMP_CODE": "EJJ004",
+        "SALARY": 180000
+    },
+    {
+        "EMP_CODE": "GBX131",
+        "SALARY": 43500
+    },
+    {
+        "EMP_CODE": "GBX130",
+        "SALARY": 58300
+    },
+    {
+        "EMP_CODE": "EJJ005",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GBX149",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "GBX134",
+        "SALARY": 26300
+    },
+    {
+        "EMP_CODE": "GBX163",
+        "SALARY": 27800
+    },
+    {
+        "EMP_CODE": "GEL067",
+        "SALARY": 9300
+    },
+    {
+        "EMP_CODE": "GEL068",
+        "SALARY": 31800
+    },
+    {
+        "EMP_CODE": "SJA064",
+        "SALARY": 26500
+    },
+    {
+        "EMP_CODE": "AG-095",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "GHR159",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GHR156",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GHR157",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR158",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GR160",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GBX135",
+        "SALARY": 27300
+    },
+    {
+        "EMP_CODE": "GHR161",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "EJJ007",
+        "SALARY": 302500
+    },
+    {
+        "EMP_CODE": "GHR162",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "EJJ008",
+        "SALARY": 48000
+    },
+    {
+        "EMP_CODE": "EJJ009",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "SJA061",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "SAJ062",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GH-060",
+        "SALARY": 30800
+    },
+    {
+        "EMP_CODE": "GH-061",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "ULL004",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "AWY050",
+        "SALARY": 34650
+    },
+    {
+        "EMP_CODE": "GEL069",
+        "SALARY": 16800
+    },
+    {
+        "EMP_CODE": "AWY148",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GWL093",
+        "SALARY": 70000
+    },
+    {
+        "EMP_CODE": "GEL070",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GEL071",
+        "SALARY": 9300
+    },
+    {
+        "EMP_CODE": "GEL072",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GH-062",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "SJA065",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GEL073",
+        "SALARY": 17300
+    },
+    {
+        "EMP_CODE": "SJA066",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "GEL076",
+        "SALARY": 8700
+    },
+    {
+        "EMP_CODE": "GEL074",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GEL075",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "ORX157",
+        "SALARY": 34500
+    },
+    {
+        "EMP_CODE": "ORX158",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "USV028",
+        "SALARY": 235000
+    },
+    {
+        "EMP_CODE": "GWL096",
+        "SALARY": 38300
+    },
+    {
+        "EMP_CODE": "ORX161",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "ORX162",
+        "SALARY": 11000
+    },
+    {
+        "EMP_CODE": "SJA120",
+        "SALARY": 15700
+    },
+    {
+        "EMP_CODE": "SJA068",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "ORX159",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "ORX160",
+        "SALARY": 17500
+    },
+    {
+        "EMP_CODE": "EJJ010",
+        "SALARY": 105000
+    },
+    {
+        "EMP_CODE": "EJJ011",
+        "SALARY": 82000
+    },
+    {
+        "EMP_CODE": "SJA069",
+        "SALARY": 15500
+    },
+    {
+        "EMP_CODE": "ORX164",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GB-071",
+        "SALARY": 43000
+    },
+    {
+        "EMP_CODE": "GB-072",
+        "SALARY": 190000
+    },
+    {
+        "EMP_CODE": "SJA070",
+        "SALARY": 50000
+    },
+    {
+        "EMP_CODE": "ORX163",
+        "SALARY": 24500
+    },
+    {
+        "EMP_CODE": "GEL078",
+        "SALARY": 18400
+    },
+    {
+        "EMP_CODE": "SJA071",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "SJA072",
+        "SALARY": 9500
+    },
+    {
+        "EMP_CODE": "GHR164",
+        "SALARY": 76500
+    },
+    {
+        "EMP_CODE": "ORX166",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "ATG076",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "EJJ012",
+        "SALARY": 78000
+    },
+    {
+        "EMP_CODE": "GBX151",
+        "SALARY": 8800
+    },
+    {
+        "EMP_CODE": "GFS003",
+        "SALARY": 9300
+    },
+    {
+        "EMP_CODE": "GFS020",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GBX148",
+        "SALARY": 17200
+    },
+    {
+        "EMP_CODE": "AQ2059",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "ATG077",
+        "SALARY": 53000
+    },
+    {
+        "EMP_CODE": "GEL079",
+        "SALARY": 11000
+    },
+    {
+        "EMP_CODE": "GFS038",
+        "SALARY": 8700
+    },
+    {
+        "EMP_CODE": "GFS039",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS040",
+        "SALARY": 8700
+    },
+    {
+        "EMP_CODE": "GFS041",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GFS042",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS043",
+        "SALARY": 9900
+    },
+    {
+        "EMP_CODE": "GFS044",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "GFS045",
+        "SALARY": 11900
+    },
+    {
+        "EMP_CODE": "AQ2060",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "AG-098",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "GFS047",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS048",
+        "SALARY": 9900
+    },
+    {
+        "EMP_CODE": "GFS050",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS051",
+        "SALARY": 8700
+    },
+    {
+        "EMP_CODE": "GFS053",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS054",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS056",
+        "SALARY": 8700
+    },
+    {
+        "EMP_CODE": "GFS057",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS058",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS059",
+        "SALARY": 12600
+    },
+    {
+        "EMP_CODE": "GFS060",
+        "SALARY": 8700
+    },
+    {
+        "EMP_CODE": "GFS061",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GFS062",
+        "SALARY": 8700
+    },
+    {
+        "EMP_CODE": "GFS063",
+        "SALARY": 12200
+    },
+    {
+        "EMP_CODE": "GFS064",
+        "SALARY": 12500
+    },
+    {
+        "EMP_CODE": "GFS066",
+        "SALARY": 11200
+    },
+    {
+        "EMP_CODE": "GFS067",
+        "SALARY": 11900
+    },
+    {
+        "EMP_CODE": "GFS068",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS069",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS071",
+        "SALARY": 11700
+    },
+    {
+        "EMP_CODE": "GFS072",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS073",
+        "SALARY": 11400
+    },
+    {
+        "EMP_CODE": "GFS074",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS075",
+        "SALARY": 12900
+    },
+    {
+        "EMP_CODE": "GFS076",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS077",
+        "SALARY": 19200
+    },
+    {
+        "EMP_CODE": "GFS078",
+        "SALARY": 12400
+    },
+    {
+        "EMP_CODE": "GFS079",
+        "SALARY": 12400
+    },
+    {
+        "EMP_CODE": "GFS049",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GHR 165",
+        "SALARY": 221000
+    },
+    {
+        "EMP_CODE": "GHR 166",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "EJJ013",
+        "SALARY": 130000
+    },
+    {
+        "EMP_CODE": "ATG073",
+        "SALARY": 70000
+    },
+    {
+        "EMP_CODE": "GBX137",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "SJA076",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GHR167",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "EJJ014",
+        "SALARY": 150000
+    },
+    {
+        "EMP_CODE": "GHS029",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "GFS080",
+        "SALARY": 9900
+    },
+    {
+        "EMP_CODE": "GFS081",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS082",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GFS083",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS084",
+        "SALARY": 11400
+    },
+    {
+        "EMP_CODE": "GFS085",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "SJA077",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR168",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "GEL080",
+        "SALARY": 19100
+    },
+    {
+        "EMP_CODE": "GHR169",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "ORX173",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "ORX167",
+        "SALARY": 53500
+    },
+    {
+        "EMP_CODE": "EJJ015",
+        "SALARY": 100000
+    },
+    {
+        "EMP_CODE": "EJJ016",
+        "SALARY": 75000
+    },
+    {
+        "EMP_CODE": "ORX172",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "ORX175",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "ORX176",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "ORX177",
+        "SALARY": 11200
+    },
+    {
+        "EMP_CODE": "GHR170",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "AWY143",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "GFS088",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS089",
+        "SALARY": 9800
+    },
+    {
+        "EMP_CODE": "GFS090",
+        "SALARY": 9900
+    },
+    {
+        "EMP_CODE": "GBX138",
+        "SALARY": 50000
+    },
+    {
+        "EMP_CODE": "ORX179",
+        "SALARY": 11000
+    },
+    {
+        "EMP_CODE": "ORX180",
+        "SALARY": 33000
+    },
+    {
+        "EMP_CODE": "ORX178",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "ORX181",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "GEL081",
+        "SALARY": 17300
+    },
+    {
+        "EMP_CODE": "ORX184",
+        "SALARY": 64500
+    },
+    {
+        "EMP_CODE": "GB-073",
+        "SALARY": 38500
+    },
+    {
+        "EMP_CODE": "ORX183",
+        "SALARY": 49000
+    },
+    {
+        "EMP_CODE": "ORX190",
+        "SALARY": 49500
+    },
+    {
+        "EMP_CODE": "ORX191",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "AQ2064",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "ORX189",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "SJA080",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "ORX182",
+        "SALARY": 18500
+    },
+    {
+        "EMP_CODE": "ORX194",
+        "SALARY": 25500
+    },
+    {
+        "EMP_CODE": "AG-099",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "SJA078",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "SJA079",
+        "SALARY": 10300
+    },
+    {
+        "EMP_CODE": "GFS091",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS052",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "ORX193",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS094",
+        "SALARY": 11200
+    },
+    {
+        "EMP_CODE": "JJ9081",
+        "SALARY": 16500
+    },
+    {
+        "EMP_CODE": "ORX195",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "ORX197",
+        "SALARY": 18500
+    },
+    {
+        "EMP_CODE": "GBX140",
+        "SALARY": 19500
+    },
+    {
+        "EMP_CODE": "EJJ017",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "ORX196",
+        "SALARY": 71000
+    },
+    {
+        "EMP_CODE": "ORX198",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "ORX199",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "ORX192",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "GFS098",
+        "SALARY": 8600
+    },
+    {
+        "EMP_CODE": "GFS095",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS096",
+        "SALARY": 9800
+    },
+    {
+        "EMP_CODE": "GFS097",
+        "SALARY": 12600
+    },
+    {
+        "EMP_CODE": "GFS099",
+        "SALARY": 9600
+    },
+    {
+        "EMP_CODE": "GB-076",
+        "SALARY": 39000
+    },
+    {
+        "EMP_CODE": "ORX200",
+        "SALARY": 34000
+    },
+    {
+        "EMP_CODE": "EJJ018",
+        "SALARY": 70000
+    },
+    {
+        "EMP_CODE": "GHR171",
+        "SALARY": 38000
+    },
+    {
+        "EMP_CODE": "GFS101",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "AWY151",
+        "SALARY": 31500
+    },
+    {
+        "EMP_CODE": "ORX201",
+        "SALARY": 50000
+    },
+    {
+        "EMP_CODE": "ORX202",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "ORX203",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "ORX064",
+        "SALARY": 26500
+    },
+    {
+        "EMP_CODE": "GB-077",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GHR174",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "GHR173",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "GHR175",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "SJA081",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "EJJ024",
+        "SALARY": 130000
+    },
+    {
+        "EMP_CODE": "EJJ019",
+        "SALARY": 75000
+    },
+    {
+        "EMP_CODE": "EJJ020",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "EJJ021",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "EJJ023",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "EJJ022",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "EJJ031",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "EJJ032",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "EJJ025",
+        "SALARY": 93500
+    },
+    {
+        "EMP_CODE": "EJJ026",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "EJJ027",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "EJJ028",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "EJJ030",
+        "SALARY": 80000
+    },
+    {
+        "EMP_CODE": "EJJ033",
+        "SALARY": 78000
+    },
+    {
+        "EMP_CODE": "GB-078",
+        "SALARY": 36000
+    },
+    {
+        "EMP_CODE": "EJJ029",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "ORX204",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "EJJ034",
+        "SALARY": 300000
+    },
+    {
+        "EMP_CODE": "USV051",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "EJJ035",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GFS100",
+        "SALARY": 12500
+    },
+    {
+        "EMP_CODE": "JAL038",
+        "SALARY": 18500
+    },
+    {
+        "EMP_CODE": "JJ9108",
+        "SALARY": 27500
+    },
+    {
+        "EMP_CODE": "EJJ056",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "EJJ055",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "SJA083",
+        "SALARY": 16500
+    },
+    {
+        "EMP_CODE": "SJA084",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GBX142",
+        "SALARY": 52000
+    },
+    {
+        "EMP_CODE": "GHR 172",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GHR176",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR177",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "EJJ038",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "GFS102",
+        "SALARY": 8700
+    },
+    {
+        "EMP_CODE": "EJJ036",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "AWY147",
+        "SALARY": 56000
+    },
+    {
+        "EMP_CODE": "EJJ037",
+        "SALARY": 48000
+    },
+    {
+        "EMP_CODE": "GB-079",
+        "SALARY": 46000
+    },
+    {
+        "EMP_CODE": "GWL098",
+        "SALARY": 37000
+    },
+    {
+        "EMP_CODE": "EJJ039",
+        "SALARY": 300000
+    },
+    {
+        "EMP_CODE": "EJJ040",
+        "SALARY": 100000
+    },
+    {
+        "EMP_CODE": "EJJ041",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "ORX207",
+        "SALARY": 69000
+    },
+    {
+        "EMP_CODE": "GB-080",
+        "SALARY": 307000
+    },
+    {
+        "EMP_CODE": "SJA085",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "EJJ042",
+        "SALARY": 52000
+    },
+    {
+        "EMP_CODE": "GHR178",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GHR179",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GHR180",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GEL140",
+        "SALARY": 52000
+    },
+    {
+        "EMP_CODE": "GEL082",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS103",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS104",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "EJJ048",
+        "SALARY": 55000
+    },
+    {
+        "EMP_CODE": "EJJ049",
+        "SALARY": 55000
+    },
+    {
+        "EMP_CODE": "EJJ050",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "EJJ051",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "AWY075",
+        "SALARY": 63250
+    },
+    {
+        "EMP_CODE": "EJJ047",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "ORX208",
+        "SALARY": 120000
+    },
+    {
+        "EMP_CODE": "EJJ043",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "EJJ044",
+        "SALARY": 31500
+    },
+    {
+        "EMP_CODE": "EJJ045",
+        "SALARY": 31500
+    },
+    {
+        "EMP_CODE": "ULL005",
+        "SALARY": 43000
+    },
+    {
+        "EMP_CODE": "GEL083",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GEL084",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "SJA088",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "SJA087",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "SJA089",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GEL085",
+        "SALARY": 32400
+    },
+    {
+        "EMP_CODE": "SJA098",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GFS105",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS106",
+        "SALARY": 11600
+    },
+    {
+        "EMP_CODE": "ULL006",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "SJA095",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "SJA093",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "ATG012",
+        "SALARY": 15500
+    },
+    {
+        "EMP_CODE": "SJA097",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "SJA099",
+        "SALARY": 11000
+    },
+    {
+        "EMP_CODE": "GHR181",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GHR182",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "SJA090",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "SJA091",
+        "SALARY": 24000
+    },
+    {
+        "EMP_CODE": "SJA092",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "EJJ052",
+        "SALARY": 52000
+    },
+    {
+        "EMP_CODE": "JJ9029",
+        "SALARY": 57000
+    },
+    {
+        "EMP_CODE": "GBX150",
+        "SALARY": 17500
+    },
+    {
+        "EMP_CODE": "GHR183",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GFS107",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GB-082",
+        "SALARY": 192500
+    },
+    {
+        "EMP_CODE": "GHR184",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "EJJ053",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GHR185",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "AQ2066",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "SJA102",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "SJA100",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "SJA101",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "AQ2067",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "GHR186",
+        "SALARY": 50000
+    },
+    {
+        "EMP_CODE": "GH-063",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "EJJ057",
+        "SALARY": 90000
+    },
+    {
+        "EMP_CODE": "EJJ058",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "EJJ059",
+        "SALARY": 80000
+    },
+    {
+        "EMP_CODE": "SJA106",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "GFS108",
+        "SALARY": 11400
+    },
+    {
+        "EMP_CODE": "ULL007",
+        "SALARY": 46750
+    },
+    {
+        "EMP_CODE": "AWY108",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "EJJ060",
+        "SALARY": 141000
+    },
+    {
+        "EMP_CODE": "EJJ064",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "EJJ065",
+        "SALARY": 185000
+    },
+    {
+        "EMP_CODE": "EJJ062",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "EJJ063",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GAS016",
+        "SALARY": 65000
+    },
+    {
+        "EMP_CODE": "ATG038",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "JJ9033",
+        "SALARY": 50000
+    },
+    {
+        "EMP_CODE": "AWY095",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "SJA107",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "SJA108",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "GBX144",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "GEL086",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "ORX209",
+        "SALARY": 23500
+    },
+    {
+        "EMP_CODE": "ORX210",
+        "SALARY": 24500
+    },
+    {
+        "EMP_CODE": "GFS109",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS110",
+        "SALARY": 10600
+    },
+    {
+        "EMP_CODE": "GFS111",
+        "SALARY": 11800
+    },
+    {
+        "EMP_CODE": "GFS112",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS113",
+        "SALARY": 11600
+    },
+    {
+        "EMP_CODE": "GBX145",
+        "SALARY": 18800
+    },
+    {
+        "EMP_CODE": "GBX146",
+        "SALARY": 7700
+    },
+    {
+        "EMP_CODE": "GBX147",
+        "SALARY": 11500
+    },
+    {
+        "EMP_CODE": "GHR187",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "SJA109",
+        "SALARY": 50000
+    },
+    {
+        "EMP_CODE": "JJ9001",
+        "SALARY": 187000
+    },
+    {
+        "EMP_CODE": "JAL002",
+        "SALARY": 55000
+    },
+    {
+        "EMP_CODE": "EJJ061",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "EJJ066",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "EJJ067",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GBX162",
+        "SALARY": 44000
+    },
+    {
+        "EMP_CODE": "GEL087",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GFS114",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "ORX211",
+        "SALARY": 56000
+    },
+    {
+        "EMP_CODE": "GHR188",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "ORX212",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "ORX213",
+        "SALARY": 28500
+    },
+    {
+        "EMP_CODE": "AWY094",
+        "SALARY": 21500
+    },
+    {
+        "EMP_CODE": "EJJ068",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "EJJ069",
+        "SALARY": 48000
+    },
+    {
+        "EMP_CODE": "EJJ070",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "ORX215",
+        "SALARY": 21000
+    },
+    {
+        "EMP_CODE": "GQ2014",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "JAL003",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "ORX226",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GHR189",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GFS115",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS116",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS117",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "ORX225",
+        "SALARY": 46000
+    },
+    {
+        "EMP_CODE": "JJ9006",
+        "SALARY": 65000
+    },
+    {
+        "EMP_CODE": "ORX217",
+        "SALARY": 21000
+    },
+    {
+        "EMP_CODE": "AWY140",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "SJA111",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "EJJ071",
+        "SALARY": 170000
+    },
+    {
+        "EMP_CODE": "GB-084",
+        "SALARY": 125000
+    },
+    {
+        "EMP_CODE": "USV029",
+        "SALARY": 84810
+    },
+    {
+        "EMP_CODE": "AWY101",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "AWY104",
+        "SALARY": 39500
+    },
+    {
+        "EMP_CODE": "JJ9082",
+        "SALARY": 71000
+    },
+    {
+        "EMP_CODE": "AWY105",
+        "SALARY": 18500
+    },
+    {
+        "EMP_CODE": "JAL012",
+        "SALARY": 6500
+    },
+    {
+        "EMP_CODE": "JAL013",
+        "SALARY": 13500
+    },
+    {
+        "EMP_CODE": "GFS118",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS119",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "GBX143",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "GHR190",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GHR191",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "EJJ072",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "EJJ073",
+        "SALARY": 130000
+    },
+    {
+        "EMP_CODE": "EJJ074",
+        "SALARY": 125000
+    },
+    {
+        "EMP_CODE": "EJJ075",
+        "SALARY": 100000
+    },
+    {
+        "EMP_CODE": "EJJ076",
+        "SALARY": 80000
+    },
+    {
+        "EMP_CODE": "EJJ077",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "EJJ078",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "EJJ079",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "EJJ080",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "GEL089",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "GEL090",
+        "SALARY": 19000
+    },
+    {
+        "EMP_CODE": "EJJ081",
+        "SALARY": 140000
+    },
+    {
+        "EMP_CODE": "EJJ082",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "EJJ083",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "JAL015",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "EJJ084",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "ORX219",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "ORX220",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "EJJ085",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "ORX017",
+        "SALARY": 26500
+    },
+    {
+        "EMP_CODE": "AQ2073",
+        "SALARY": 24000
+    },
+    {
+        "EMP_CODE": "GBX154",
+        "SALARY": 29200
+    },
+    {
+        "EMP_CODE": "EJJ086",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GWL100",
+        "SALARY": 22200
+    },
+    {
+        "EMP_CODE": "GHR192",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GHR193",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "EJJ087",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "GAS018",
+        "SALARY": 100000
+    },
+    {
+        "EMP_CODE": "GBX152",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GWL101",
+        "SALARY": 18500
+    },
+    {
+        "EMP_CODE": "GEL091",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "JJ9024",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "ORX221",
+        "SALARY": 17500
+    },
+    {
+        "EMP_CODE": "GB-085",
+        "SALARY": 65000
+    },
+    {
+        "EMP_CODE": "USV052",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "GFS120",
+        "SALARY": 9600
+    },
+    {
+        "EMP_CODE": "GFS121",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS122",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS123",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS124",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS125",
+        "SALARY": 9600
+    },
+    {
+        "EMP_CODE": "GFS126",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS127",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "ORX222",
+        "SALARY": 29000
+    },
+    {
+        "EMP_CODE": "ORX223",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "ORX224",
+        "SALARY": 31500
+    },
+    {
+        "EMP_CODE": "GFS128",
+        "SALARY": 8300
+    },
+    {
+        "EMP_CODE": "GHR194",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GHR195",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GHR196",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GHR197",
+        "SALARY": 92000
+    },
+    {
+        "EMP_CODE": "GHR198",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "AWY142",
+        "SALARY": 28500
+    },
+    {
+        "EMP_CODE": "AWY103",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "JJ9080",
+        "SALARY": 50000
+    },
+    {
+        "EMP_CODE": "AQ2071",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "AWY106",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "AWY053",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GAS022",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "AWY052",
+        "SALARY": 42000
+    },
+    {
+        "EMP_CODE": "AWY051",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "ATG080",
+        "SALARY": 19000
+    },
+    {
+        "EMP_CODE": "GAS020",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "AWY085",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "AQ2072",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "ULL008",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "GHR199",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GB-086",
+        "SALARY": 70000
+    },
+    {
+        "EMP_CODE": "USV031",
+        "SALARY": 105000
+    },
+    {
+        "EMP_CODE": "GFS129",
+        "SALARY": 9600
+    },
+    {
+        "EMP_CODE": "GHR200",
+        "SALARY": 56500
+    },
+    {
+        "EMP_CODE": "GHR201",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "EJJ088",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "EJJ089",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "EJJ090",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "EJJ091",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "EJJ092",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "GHR202",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GHR203",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "ATG075",
+        "SALARY": 225000
+    },
+    {
+        "EMP_CODE": "ORX229",
+        "SALARY": 55000
+    },
+    {
+        "EMP_CODE": "ORX228",
+        "SALARY": 50000
+    },
+    {
+        "EMP_CODE": "ORX230",
+        "SALARY": 20500
+    },
+    {
+        "EMP_CODE": "GWL102",
+        "SALARY": 159500
+    },
+    {
+        "EMP_CODE": "ORX231",
+        "SALARY": 37000
+    },
+    {
+        "EMP_CODE": "AWY057",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "USV047",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "GEL092",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "GEL093",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "JJ9028",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "ORX232",
+        "SALARY": 37000
+    },
+    {
+        "EMP_CODE": "ORX233",
+        "SALARY": 36000
+    },
+    {
+        "EMP_CODE": "ORX234",
+        "SALARY": 39000
+    },
+    {
+        "EMP_CODE": "ATG055",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "ATG037",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "SJA236",
+        "SALARY": 10500
+    },
+    {
+        "EMP_CODE": "GHR204",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GHR205",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GHR206",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GHR207",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "SJA121",
+        "SALARY": 19000
+    },
+    {
+        "EMP_CODE": "AWY153",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "ORX239",
+        "SALARY": 12500
+    },
+    {
+        "EMP_CODE": "JJ9031",
+        "SALARY": 19000
+    },
+    {
+        "EMP_CODE": "ATG011",
+        "SALARY": 11000
+    },
+    {
+        "EMP_CODE": "AWY076",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "ATG045",
+        "SALARY": 19000
+    },
+    {
+        "EMP_CODE": "ATG050",
+        "SALARY": 49000
+    },
+    {
+        "EMP_CODE": "ORX243",
+        "SALARY": 41000
+    },
+    {
+        "EMP_CODE": "ORX244",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "AWY077",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "ORX246",
+        "SALARY": 16500
+    },
+    {
+        "EMP_CODE": "GAS029",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "ORX293",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "JJ9037",
+        "SALARY": 33500
+    },
+    {
+        "EMP_CODE": "GHR208",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR209",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GHR210",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GB-089",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "AWY058",
+        "SALARY": 13500
+    },
+    {
+        "EMP_CODE": "AWY067",
+        "SALARY": 9500
+    },
+    {
+        "EMP_CODE": "JJ9100",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "GAS030",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "ORX247",
+        "SALARY": 15500
+    },
+    {
+        "EMP_CODE": "JJ9040",
+        "SALARY": 19000
+    },
+    {
+        "EMP_CODE": "ATG064",
+        "SALARY": 100000
+    },
+    {
+        "EMP_CODE": "GAS031",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GAS032",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "ORX248",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GEL094",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "AWY056",
+        "SALARY": 17500
+    },
+    {
+        "EMP_CODE": "GEL095",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "ORX249",
+        "SALARY": 35500
+    },
+    {
+        "EMP_CODE": "ATG008",
+        "SALARY": 91300
+    },
+    {
+        "EMP_CODE": "GEL096",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "GEL097",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GBX156",
+        "SALARY": 17500
+    },
+    {
+        "EMP_CODE": "USV017",
+        "SALARY": 375000
+    },
+    {
+        "EMP_CODE": "AWY059",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "JJ9042",
+        "SALARY": 44000
+    },
+    {
+        "EMP_CODE": "GAS034",
+        "SALARY": 62700
+    },
+    {
+        "EMP_CODE": "AWY063",
+        "SALARY": 42000
+    },
+    {
+        "EMP_CODE": "ATG001",
+        "SALARY": 140000
+    },
+    {
+        "EMP_CODE": "ATG003",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "AWY060",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "AWY062",
+        "SALARY": 24000
+    },
+    {
+        "EMP_CODE": "USV058",
+        "SALARY": 70000
+    },
+    {
+        "EMP_CODE": "GFS130",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GHR211",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GHR212",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GHR213",
+        "SALARY": 7000
+    },
+    {
+        "EMP_CODE": "GHR214",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR215",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "USV008",
+        "SALARY": 96600
+    },
+    {
+        "EMP_CODE": "USV013",
+        "SALARY": 84100
+    },
+    {
+        "EMP_CODE": "USV014",
+        "SALARY": 115000
+    },
+    {
+        "EMP_CODE": "USV007",
+        "SALARY": 77080
+    },
+    {
+        "EMP_CODE": "USV002",
+        "SALARY": 187080
+    },
+    {
+        "EMP_CODE": "USV009",
+        "SALARY": 82600
+    },
+    {
+        "EMP_CODE": "USV022",
+        "SALARY": 160000
+    },
+    {
+        "EMP_CODE": "USV011",
+        "SALARY": 95600
+    },
+    {
+        "EMP_CODE": "USV019",
+        "SALARY": 69100
+    },
+    {
+        "EMP_CODE": "USV018",
+        "SALARY": 123575
+    },
+    {
+        "EMP_CODE": "USV003",
+        "SALARY": 127500
+    },
+    {
+        "EMP_CODE": "USV010",
+        "SALARY": 81600
+    },
+    {
+        "EMP_CODE": "USV020",
+        "SALARY": 41600
+    },
+    {
+        "EMP_CODE": "USV021",
+        "SALARY": 72100
+    },
+    {
+        "EMP_CODE": "USV004",
+        "SALARY": 139740
+    },
+    {
+        "EMP_CODE": "USV025",
+        "SALARY": 39080
+    },
+    {
+        "EMP_CODE": "USV005",
+        "SALARY": 179000
+    },
+    {
+        "EMP_CODE": "USV023",
+        "SALARY": 87080
+    },
+    {
+        "EMP_CODE": "USV001",
+        "SALARY": 147080
+    },
+    {
+        "EMP_CODE": "GB-090",
+        "SALARY": 62000
+    },
+    {
+        "EMP_CODE": "GFS131",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "GFS132",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GFS133",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "GFS134",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS135",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "ORX251",
+        "SALARY": 24500
+    },
+    {
+        "EMP_CODE": "GWL105",
+        "SALARY": 43000
+    },
+    {
+        "EMP_CODE": "ORX252",
+        "SALARY": 24500
+    },
+    {
+        "EMP_CODE": "GFS136",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "JJ9044",
+        "SALARY": 52000
+    },
+    {
+        "EMP_CODE": "ATG004",
+        "SALARY": 42000
+    },
+    {
+        "EMP_CODE": "ATG005",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "JJ9043",
+        "SALARY": 57000
+    },
+    {
+        "EMP_CODE": "GEL098",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "JJ9045",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "USV006",
+        "SALARY": 204100
+    },
+    {
+        "EMP_CODE": "AWY068",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GFS137",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GFS138",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "GFS139",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GFS140",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GFS141",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "GFS142",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "USV034",
+        "SALARY": 19500
+    },
+    {
+        "EMP_CODE": "USV035",
+        "SALARY": 19500
+    },
+    {
+        "EMP_CODE": "ORX295",
+        "SALARY": 19500
+    },
+    {
+        "EMP_CODE": "USV037",
+        "SALARY": 19500
+    },
+    {
+        "EMP_CODE": "ATG010",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "JJ9046",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "SD",
+        "SALARY": 28500
+    },
+    {
+        "EMP_CODE": "JJ9048",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "JJ9072",
+        "SALARY": 39000
+    },
+    {
+        "EMP_CODE": "AG-102",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "ATG035",
+        "SALARY": 50000
+    },
+    {
+        "EMP_CODE": "JJ9035",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "AG-103",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "AG-100",
+        "SALARY": 58300
+    },
+    {
+        "EMP_CODE": "AG-101",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "JJ9050",
+        "SALARY": 19500
+    },
+    {
+        "EMP_CODE": "JJ9051",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "JJ9052",
+        "SALARY": 25500
+    },
+    {
+        "EMP_CODE": "JJ9053",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "AWY069",
+        "SALARY": 9500
+    },
+    {
+        "EMP_CODE": "AWY087",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GFS143",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "ATG034",
+        "SALARY": 47000
+    },
+    {
+        "EMP_CODE": "JJ9054",
+        "SALARY": 9500
+    },
+    {
+        "EMP_CODE": "JJ9055",
+        "SALARY": 11500
+    },
+    {
+        "EMP_CODE": "GFS144",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GFS145",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "ATG009",
+        "SALARY": 150000
+    },
+    {
+        "EMP_CODE": "GWL103",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "AWY070",
+        "SALARY": 63000
+    },
+    {
+        "EMP_CODE": "ORX250",
+        "SALARY": 20500
+    },
+    {
+        "EMP_CODE": "GFS146",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "USV038",
+        "SALARY": 46000
+    },
+    {
+        "EMP_CODE": "GB-091",
+        "SALARY": 42000
+    },
+    {
+        "EMP_CODE": "GB-092",
+        "SALARY": 40700
+    },
+    {
+        "EMP_CODE": "GBX157",
+        "SALARY": 44000
+    },
+    {
+        "EMP_CODE": "ATG041",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "ATG036",
+        "SALARY": 52000
+    },
+    {
+        "EMP_CODE": "AWY073",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "AWY071",
+        "SALARY": 38000
+    },
+    {
+        "EMP_CODE": "SJA123",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "JJ9071",
+        "SALARY": 38000
+    },
+    {
+        "EMP_CODE": "ATG088",
+        "SALARY": 41400
+    },
+    {
+        "EMP_CODE": "USV039",
+        "SALARY": 65100
+    },
+    {
+        "EMP_CODE": "USV040",
+        "SALARY": 62100
+    },
+    {
+        "EMP_CODE": "AWY072",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GBX158",
+        "SALARY": 35700
+    },
+    {
+        "EMP_CODE": "GB-094",
+        "SALARY": 75600
+    },
+    {
+        "EMP_CODE": "GBX159",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "SJA125",
+        "SALARY": 33000
+    },
+    {
+        "EMP_CODE": "GB-095",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "ATG048",
+        "SALARY": 20500
+    },
+    {
+        "EMP_CODE": "ATG040",
+        "SALARY": 49000
+    },
+    {
+        "EMP_CODE": "SJA126",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GHR241",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "SJA128",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GQ2005",
+        "SALARY": 19500
+    },
+    {
+        "EMP_CODE": "ATG046",
+        "SALARY": 19500
+    },
+    {
+        "EMP_CODE": "ATG042",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "ATG047",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GFS147",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS148",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS149",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "JJ9079",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GHR217",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR218",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GHR219",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "USV042",
+        "SALARY": 38100
+    },
+    {
+        "EMP_CODE": "GAS040",
+        "SALARY": 150000
+    },
+    {
+        "EMP_CODE": "USV041",
+        "SALARY": 84100
+    },
+    {
+        "EMP_CODE": "GHR221",
+        "SALARY": 6500
+    },
+    {
+        "EMP_CODE": "AWY102",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "GHR220",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "JJ9061",
+        "SALARY": 17500
+    },
+    {
+        "EMP_CODE": "BS-001",
+        "SALARY": 130000
+    },
+    {
+        "EMP_CODE": "GQ2012",
+        "SALARY": 42900
+    },
+    {
+        "EMP_CODE": "GH-064",
+        "SALARY": 36000
+    },
+    {
+        "EMP_CODE": "GHR222",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "ATG013",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "JJ9062",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "ATG014",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "GBX160",
+        "SALARY": 43200
+    },
+    {
+        "EMP_CODE": "SJA132",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "BS-002",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GB-098",
+        "SALARY": 145000
+    },
+    {
+        "EMP_CODE": "ORX254",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GFS150",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "GFS151",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GFS152",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "JJ9063",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "ATG015",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "AG-106",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "JJ9064",
+        "SALARY": 23500
+    },
+    {
+        "EMP_CODE": "ATG016",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "AWY078",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GWL104",
+        "SALARY": 35800
+    },
+    {
+        "EMP_CODE": "AWY079",
+        "SALARY": 41000
+    },
+    {
+        "EMP_CODE": "ORX256",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GHR240",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GFS153",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GFS154",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS155",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "GFS156",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "GFS157",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GFS158",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "GHR223",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "GFS159",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GFS160",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GHR224",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GFS161",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS162",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "BS-003",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "ATG019",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GFS163",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "ATG020",
+        "SALARY": 34000
+    },
+    {
+        "EMP_CODE": "JJ9065",
+        "SALARY": 34000
+    },
+    {
+        "EMP_CODE": "ATG021",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "GFS164",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GB-100",
+        "SALARY": 55000
+    },
+    {
+        "EMP_CODE": "GFS165",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "GFS166",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GFS167",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GFS168",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS169",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "ATG022",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "BS-004",
+        "SALARY": 46500
+    },
+    {
+        "EMP_CODE": "GFS170",
+        "SALARY": 20700
+    },
+    {
+        "EMP_CODE": "ORX257",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "ATG023",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "ATG024",
+        "SALARY": 40500
+    },
+    {
+        "EMP_CODE": "AWY150",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "BS-005",
+        "SALARY": 28500
+    },
+    {
+        "EMP_CODE": "GEL099",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "ATG025",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "GHR225",
+        "SALARY": 234000
+    },
+    {
+        "EMP_CODE": "GHR226",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GHR227",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "GHR228",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "ORX259",
+        "SALARY": 23500
+    },
+    {
+        "EMP_CODE": "JJ9066",
+        "SALARY": 18500
+    },
+    {
+        "EMP_CODE": "ATG026",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "ATG027",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GFS171",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS172",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GFS173",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "JJ9067",
+        "SALARY": 24500
+    },
+    {
+        "EMP_CODE": "GHR229",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GHR230",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "ATG029",
+        "SALARY": 50400
+    },
+    {
+        "EMP_CODE": "JJ9068",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "JJ9069",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "ATG030",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "ORX260",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "AWY093",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "ORX262",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GFS174",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "GHR231",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GHR232",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "BS-006",
+        "SALARY": 42000
+    },
+    {
+        "EMP_CODE": "USV049",
+        "SALARY": 41100
+    },
+    {
+        "EMP_CODE": "GEL100",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GFS175",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "BS-007",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "ATG031",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "ATG032",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "GFS176",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GFS177",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS178",
+        "SALARY": 10200
+    },
+    {
+        "EMP_CODE": "GQ2008",
+        "SALARY": 82200
+    },
+    {
+        "EMP_CODE": "GHR233",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GHR234",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR235",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "ORX263",
+        "SALARY": 21000
+    },
+    {
+        "EMP_CODE": "AG-108",
+        "SALARY": 10500
+    },
+    {
+        "EMP_CODE": "BS-011",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "BS-009",
+        "SALARY": 111000
+    },
+    {
+        "EMP_CODE": "BS-010",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "BS-012",
+        "SALARY": 61000
+    },
+    {
+        "EMP_CODE": "BS-013",
+        "SALARY": 63500
+    },
+    {
+        "EMP_CODE": "GQ2009",
+        "SALARY": 82000
+    },
+    {
+        "EMP_CODE": "GEL101",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GHR236",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "GHR237",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR238",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GB-101",
+        "SALARY": 21500
+    },
+    {
+        "EMP_CODE": "GEL102",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "AWY083",
+        "SALARY": 82500
+    },
+    {
+        "EMP_CODE": "ORX265",
+        "SALARY": 16500
+    },
+    {
+        "EMP_CODE": "GFS180",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS179",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS181",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "GFS182",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS183",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS184",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GHR239",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "JJ9075",
+        "SALARY": 29000
+    },
+    {
+        "EMP_CODE": "ATG066",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GB-102",
+        "SALARY": 150000
+    },
+    {
+        "EMP_CODE": "GB-103",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "AWY098",
+        "SALARY": 38500
+    },
+    {
+        "EMP_CODE": "AWY099",
+        "SALARY": 11500
+    },
+    {
+        "EMP_CODE": "GFS185",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "ATG051",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "ATG052",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "ATG053",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "ATG054",
+        "SALARY": 8500
+    },
+    {
+        "EMP_CODE": "GEL103",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "USV050",
+        "SALARY": 46000
+    },
+    {
+        "EMP_CODE": "GTI054",
+        "SALARY": 29900
+    },
+    {
+        "EMP_CODE": "GFS186",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "BS-015",
+        "SALARY": 44500
+    },
+    {
+        "EMP_CODE": "GHR242",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GHR243",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GH-065",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "GHR244",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GB-104",
+        "SALARY": 14500
+    },
+    {
+        "EMP_CODE": "AWY110",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "AWY111",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "AWY112",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GH-066",
+        "SALARY": 28500
+    },
+    {
+        "EMP_CODE": "AWY120",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "AWY121",
+        "SALARY": 44000
+    },
+    {
+        "EMP_CODE": "AWY122",
+        "SALARY": 17700
+    },
+    {
+        "EMP_CODE": "AWY123",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "GFS187",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS188",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS189",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS190",
+        "SALARY": 8000
+    },
+    {
+        "EMP_CODE": "GFS191",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GEL104",
+        "SALARY": 17500
+    },
+    {
+        "EMP_CODE": "GEL105",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GEL106",
+        "SALARY": 20500
+    },
+    {
+        "EMP_CODE": "GEL107",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GEL108",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "GEL109",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "BS-016",
+        "SALARY": 59000
+    },
+    {
+        "EMP_CODE": "GEL110",
+        "SALARY": 10500
+    },
+    {
+        "EMP_CODE": "GEL111",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GEL112",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GEL113",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "GEL114",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR245",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "AG-109",
+        "SALARY": 40150
+    },
+    {
+        "EMP_CODE": "BS-017",
+        "SALARY": 53000
+    },
+    {
+        "EMP_CODE": "GTI055",
+        "SALARY": 38500
+    },
+    {
+        "EMP_CODE": "GEL115",
+        "SALARY": 70000
+    },
+    {
+        "EMP_CODE": "GH-067",
+        "SALARY": 21500
+    },
+    {
+        "EMP_CODE": "BS-018",
+        "SALARY": 50000
+    },
+    {
+        "EMP_CODE": "AWY124",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "AWY125",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GB-105",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "ATG056",
+        "SALARY": 15500
+    },
+    {
+        "EMP_CODE": "GB-106",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GHR246",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR247",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "GFS192",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS193",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "BS-019",
+        "SALARY": 49000
+    },
+    {
+        "EMP_CODE": "JJ9083",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "BS-020",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "GB-107",
+        "SALARY": 65000
+    },
+    {
+        "EMP_CODE": "ATG057",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "ATG058",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GB-108",
+        "SALARY": 45000
+    },
+    {
+        "EMP_CODE": "SJA116",
+        "SALARY": 34100
+    },
+    {
+        "EMP_CODE": "USV012",
+        "SALARY": 84600
+    },
+    {
+        "EMP_CODE": "GB-109",
+        "SALARY": 121000
+    },
+    {
+        "EMP_CODE": "ORX268",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "ORX269",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "ORX267",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "ORX266",
+        "SALARY": 13500
+    },
+    {
+        "EMP_CODE": "GHR248",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GBX164",
+        "SALARY": 24500
+    },
+    {
+        "EMP_CODE": "GFS196",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS197",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "ATG059",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "ATG061",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "ATG062",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "ATG060",
+        "SALARY": 11500
+    },
+    {
+        "EMP_CODE": "ATG067",
+        "SALARY": 55000
+    },
+    {
+        "EMP_CODE": "AWY129",
+        "SALARY": 11000
+    },
+    {
+        "EMP_CODE": "AWY127",
+        "SALARY": 31500
+    },
+    {
+        "EMP_CODE": "GQ2010",
+        "SALARY": 31000
+    },
+    {
+        "EMP_CODE": "GHR249",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GFS194",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "AWY138",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "AWY130",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "ORX270",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "ORX271",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "AWY149",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "ORX272",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "AWY128",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "GFS199",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS198",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GHR250",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "GHR251",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "GHR252",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GEL116",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GHR253",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GHR254",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GHR255",
+        "SALARY": 34000
+    },
+    {
+        "EMP_CODE": "GHR256",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "ORX274",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "JJ9085",
+        "SALARY": 61500
+    },
+    {
+        "EMP_CODE": "AWY126",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "AG-110",
+        "SALARY": 13200
+    },
+    {
+        "EMP_CODE": "GFS201",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS202",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "USV060",
+        "SALARY": 22500
+    },
+    {
+        "EMP_CODE": "ORX275",
+        "SALARY": 24000
+    },
+    {
+        "EMP_CODE": "GFS203",
+        "SALARY": 34000
+    },
+    {
+        "EMP_CODE": "ORX276",
+        "SALARY": 24000
+    },
+    {
+        "EMP_CODE": "GFS204",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GBX165",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GHR257",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "AWY135",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GB-110",
+        "SALARY": 50000
+    },
+    {
+        "EMP_CODE": "GHR258",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "JJ9087",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GB-111",
+        "SALARY": 20500
+    },
+    {
+        "EMP_CODE": "AG-111",
+        "SALARY": 31000
+    },
+    {
+        "EMP_CODE": "ATG065",
+        "SALARY": 68000
+    },
+    {
+        "EMP_CODE": "GB-112",
+        "SALARY": 38000
+    },
+    {
+        "EMP_CODE": "GFS206",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS205",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "ATG063",
+        "SALARY": 15500
+    },
+    {
+        "EMP_CODE": "GB-113",
+        "SALARY": 29000
+    },
+    {
+        "EMP_CODE": "AWY133",
+        "SALARY": 11000
+    },
+    {
+        "EMP_CODE": "AWY134",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "AWY136",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "JJ9095",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "JJ9096",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "ORX278",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GFS207",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GH-069",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GH-070",
+        "SALARY": 27500
+    },
+    {
+        "EMP_CODE": "GTI056",
+        "SALARY": 31000
+    },
+    {
+        "EMP_CODE": "ORX279",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GFS208",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS209",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS210",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GB-114",
+        "SALARY": 51000
+    },
+    {
+        "EMP_CODE": "AWY137",
+        "SALARY": 34000
+    },
+    {
+        "EMP_CODE": "GHR259",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "GHR260",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "ORX280",
+        "SALARY": 37000
+    },
+    {
+        "EMP_CODE": "GHR261",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "ATG087",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "ATG086",
+        "SALARY": 36800
+    },
+    {
+        "EMP_CODE": "GHR262",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "USV053",
+        "SALARY": 73000
+    },
+    {
+        "EMP_CODE": "GHR263",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR264",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR265",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GHR266",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "AWY139",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GHR267",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GHR268",
+        "SALARY": 16000
+    },
+    {
+        "EMP_CODE": "GHR269",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "JJ9098",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "USV054",
+        "SALARY": 75000
+    },
+    {
+        "EMP_CODE": "GHR270",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "AWY145",
+        "SALARY": 49500
+    },
+    {
+        "EMP_CODE": "GHR271",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR272",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "GHR273",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR274",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "BS-024",
+        "SALARY": 42500
+    },
+    {
+        "EMP_CODE": "GHR275",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "ATG081",
+        "SALARY": 42000
+    },
+    {
+        "EMP_CODE": "ATG069",
+        "SALARY": 29000
+    },
+    {
+        "EMP_CODE": "GHR276",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "BS-025",
+        "SALARY": 50500
+    },
+    {
+        "EMP_CODE": "JJ9110",
+        "SALARY": 46500
+    },
+    {
+        "EMP_CODE": "GB-117",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "JJ9102",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "JJ9103",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "ATG071",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "ATG072",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "ATG074",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "TFS211",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS212",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS213",
+        "SALARY": 9200
+    },
+    {
+        "EMP_CODE": "ATG070",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "JJ9104",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "GFS214",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "ORX281",
+        "SALARY": 18500
+    },
+    {
+        "EMP_CODE": "GB-118",
+        "SALARY": 53000
+    },
+    {
+        "EMP_CODE": "GHR277",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GH-071",
+        "SALARY": 112000
+    },
+    {
+        "EMP_CODE": "ORX284",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GB-119",
+        "SALARY": 140400
+    },
+    {
+        "EMP_CODE": "GB-120",
+        "SALARY": 139000
+    },
+    {
+        "EMP_CODE": "ORX282",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GB-121",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "GFS217",
+        "SALARY": 29000
+    },
+    {
+        "EMP_CODE": "GEL133",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "GFS216",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "ORX283",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "AWY141",
+        "SALARY": 31500
+    },
+    {
+        "EMP_CODE": "GFS211",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GHR278",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR279",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "ORX286",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "ATG079",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "ORX287",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "GQ2013",
+        "SALARY": 13500
+    },
+    {
+        "EMP_CODE": "GB-123",
+        "SALARY": 34000
+    },
+    {
+        "EMP_CODE": "GHR280",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHS030",
+        "SALARY": 72000
+    },
+    {
+        "EMP_CODE": "ATG078",
+        "SALARY": 16500
+    },
+    {
+        "EMP_CODE": "ATG082",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GB-124",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "GB-125",
+        "SALARY": 345000
+    },
+    {
+        "EMP_CODE": "GBX166",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "GBX167",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GBX172",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GHR281",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "ORX290",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GWL109",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "ORX292",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "GTI057",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "GHR282",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "JJ9105",
+        "SALARY": 210000
+    },
+    {
+        "EMP_CODE": "GEI117",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GEL117",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GEL118",
+        "SALARY": 11500
+    },
+    {
+        "EMP_CODE": "GEL119",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GEL120",
+        "SALARY": 11000
+    },
+    {
+        "EMP_CODE": "GWL107",
+        "SALARY": 11500
+    },
+    {
+        "EMP_CODE": "USV059",
+        "SALARY": 12500
+    },
+    {
+        "EMP_CODE": "GBX168",
+        "SALARY": 11500
+    },
+    {
+        "EMP_CODE": "GEL121",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GFS218",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GHR283",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GEL122",
+        "SALARY": 16500
+    },
+    {
+        "EMP_CODE": "GEL123",
+        "SALARY": 11000
+    },
+    {
+        "EMP_CODE": "JJ9107",
+        "SALARY": 11500
+    },
+    {
+        "EMP_CODE": "GHR284",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "GHR285",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR286",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "GHR287",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR288",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR289",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR290",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR291",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR292",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR293",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR294",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GWL108",
+        "SALARY": 50000
+    },
+    {
+        "EMP_CODE": "GBX169",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "ATG084",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "AWY144",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GHR295",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GHR296",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR297",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "GHR298",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "ATG085",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "GHR299",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR300",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GHR301",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "GHR302",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "ATG089",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "GBX170",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GEL124",
+        "SALARY": 11500
+    },
+    {
+        "EMP_CODE": "GHR303",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GHR304",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "GHR305",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "GHR306",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GB-127",
+        "SALARY": 250000
+    },
+    {
+        "EMP_CODE": "GB-128",
+        "SALARY": 29000
+    },
+    {
+        "EMP_CODE": "ORX294",
+        "SALARY": 21000
+    },
+    {
+        "EMP_CODE": "USV063",
+        "SALARY": 43000
+    },
+    {
+        "EMP_CODE": "GEL125",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "GEL126",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GEL127",
+        "SALARY": 11000
+    },
+    {
+        "EMP_CODE": "GEL128",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GBX171",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "GHR307",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "GHR308",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GH-072",
+        "SALARY": 33000
+    },
+    {
+        "EMP_CODE": "GEL129",
+        "SALARY": 11500
+    },
+    {
+        "EMP_CODE": "GHR309",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GHR310",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GWL111",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "ATG090",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GHR311",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GWL112",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "GEL130",
+        "SALARY": 24000
+    },
+    {
+        "EMP_CODE": "GBX174",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "SV1000",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "SV1001",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "SV1002",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "SV1003",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "SV1005",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GHR312",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GHR313",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "GEL131",
+        "SALARY": 11500
+    },
+    {
+        "EMP_CODE": "GEL132",
+        "SALARY": 11500
+    },
+    {
+        "EMP_CODE": "GFS215",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GBX175",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "JJ9109",
+        "SALARY": 31500
+    },
+    {
+        "EMP_CODE": "GHR314",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR315",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "GHR316",
+        "SALARY": 28000
+    },
+    {
+        "EMP_CODE": "ATG091",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "APG001",
+        "SALARY": 90000
+    },
+    {
+        "EMP_CODE": "GHR318",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR319",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GHR320",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GHR321",
+        "SALARY": 55000
+    },
+    {
+        "EMP_CODE": "GHR322",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "GB-129",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "ATG093",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "GHR323",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "GHR324",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "GHR325",
+        "SALARY": 15000
+    },
+    {
+        "EMP_CODE": "GHR326",
+        "SALARY": 11000
+    },
+    {
+        "EMP_CODE": "GHR327",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "GHR328",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR329",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "GHR330",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GHR331",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GEL134",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "ORX296",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GHR332",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR333",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "GHR334",
+        "SALARY": 9000
+    },
+    {
+        "EMP_CODE": "GEL135",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "GEL136",
+        "SALARY": 100000
+    },
+    {
+        "EMP_CODE": "GWL110",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GB-130",
+        "SALARY": 400000
+    },
+    {
+        "EMP_CODE": "GEL137",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "ATG095",
+        "SALARY": 23000
+    },
+    {
+        "EMP_CODE": "GFS221",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS223",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "JJ9111",
+        "SALARY": 32000
+    },
+    {
+        "EMP_CODE": "JJ9112",
+        "SALARY": 22000
+    },
+    {
+        "EMP_CODE": "GEL138",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GHR335",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR336",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GHR337",
+        "SALARY": 14000
+    },
+    {
+        "EMP_CODE": "GEL139",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GHR338",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "JJ9113",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "USV061",
+        "SALARY": 65000
+    },
+    {
+        "EMP_CODE": "ATG097",
+        "SALARY": 60000
+    },
+    {
+        "EMP_CODE": "GFS224",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS225",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS226",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "USV062",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "GB-131",
+        "SALARY": 38000
+    },
+    {
+        "EMP_CODE": "GB-132",
+        "SALARY": 30000
+    },
+    {
+        "EMP_CODE": "GHR339",
+        "SALARY": 13000
+    },
+    {
+        "EMP_CODE": "GHR340",
+        "SALARY": 55000
+    },
+    {
+        "EMP_CODE": "GHR341",
+        "SALARY": 26000
+    },
+    {
+        "EMP_CODE": "ATG096",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "GEL141",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GQ2003",
+        "SALARY": 27000
+    },
+    {
+        "EMP_CODE": "GQ2006",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "GQ2004",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GH-073",
+        "SALARY": 20000
+    },
+    {
+        "EMP_CODE": "GEL142",
+        "SALARY": 18000
+    },
+    {
+        "EMP_CODE": "GQ2007",
+        "SALARY": 10000
+    },
+    {
+        "EMP_CODE": "AWY154",
+        "SALARY": 42000
+    },
+    {
+        "EMP_CODE": "GHR342",
+        "SALARY": 17000
+    },
+    {
+        "EMP_CODE": "ORX297",
+        "SALARY": 19000
+    },
+    {
+        "EMP_CODE": "GFS227",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS228",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS229",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS230",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS231",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS232",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS233",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "AKQ001",
+        "SALARY": 40000
+    },
+    {
+        "EMP_CODE": "GHR343",
+        "SALARY": 12000
+    },
+    {
+        "EMP_CODE": "GB-133",
+        "SALARY": 110000
+    },
+    {
+        "EMP_CODE": "GHR344",
+        "SALARY": 25000
+    },
+    {
+        "EMP_CODE": "GHR345",
+        "SALARY": 19500
+    },
+    {
+        "EMP_CODE": "GFS234",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS235",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS236",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS237",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS238",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS239",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS240",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GFS241",
+        "SALARY": 7500
+    },
+    {
+        "EMP_CODE": "GB-134",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "BS-026",
+        "SALARY": 35000
+    },
+    {
+        "EMP_CODE": "BS-027",
+        "SALARY": 45000
+    }
+]
