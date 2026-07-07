@@ -35,7 +35,7 @@ try {
         echo "Total Managers Found: " . $groupedResults->count() . "\n";
         echo "Total Active Employees: " . $totalEmployees . "\n\n";
 
-        // Prepare CSV data-fht
+        // Prepare CSV data-fhtdsd
         $csvData = [];
         $csvData[] = ['Manager Name', 'Manager Designation', 'Manager Company', 'Total Employee Under Manager'];
 
