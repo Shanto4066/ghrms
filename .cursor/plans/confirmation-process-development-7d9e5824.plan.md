@@ -1,4 +1,13 @@
-<!-- 7d9e5824-c027-41f8-87f8-d6078667419b 12e083d1-241a-4380-a41f-3d9b7991be99 -->
+---
+name: Confirmation Process Development
+overview: ""
+todos:
+  - id: a1b77b09-75bd-4e92-b823-3dd8913e84ad
+    content: Update SideMenu.php to point to correct routes for List, HR Action, and Management Action
+    status: pending
+isProject: false
+---
+
 # Confirmation Process Development
 
 ## Overview
@@ -155,28 +164,3 @@ Update `app/Main/SideMenu.php`:
 - HR reviews/updates → status: 'Pending' or 'Recommended'
 - Management approves → status: 'Approved'
 - Management rejects → status: 'Rejected'
-
-### To-dos
-
-- [ ] Create migration for confirmation_actions table with all required fields
-- [ ] Create ConfirmationAction model with relationships and fillable fields
-- [ ] Implement index() method with hierarchy filtering for LM/HOBU in ConfirmationController
-- [ ] Implement hrAction() and getHrData() methods for HR view
-- [ ] Implement managementAction() and getManagementData() methods for Management view
-- [ ] Implement storeAction(), updateAction(), and approveAction() methods
-- [ ] Create list.blade.php view with DataTable, remove contact column, show age in bold, add action buttons
-- [ ] Create hr-action.blade.php view showing action history and HR action buttons
-- [ ] Create management-action.blade.php view showing all recommendations with approve/reject
-- [ ] Add all confirmation routes to web.php
-- [ ] Update SideMenu.php to point to correct routes for List, HR Action, and Management Action
-- [ ] Create migration for confirmation_actions table with all required fields
-- [ ] Create ConfirmationAction model with relationships and fillable fields
-- [ ] Implement index() method with hierarchy filtering for LM/HOBU in ConfirmationController
-- [ ] Implement hrAction() and getHrData() methods for HR view
-- [ ] Implement managementAction() and getManagementData() methods for Management view
-- [ ] Implement storeAction(), updateAction(), and approveAction() methods
-- [ ] Create list.blade.php view with DataTable, remove contact column, show age in bold, add action buttons
-- [ ] Create hr-action.blade.php view showing action history and HR action buttons
-- [ ] Create management-action.blade.php view showing all recommendations with approve/reject
-- [ ] Add all confirmation routes to web.php
-- [ ] Update SideMenu.php to point to correct routes for List, HR Action, and Management Action
