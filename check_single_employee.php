@@ -5,9 +5,9 @@
  * Filters by emp_status='Active' and groups by lm_id
  */
 
-require __DIR__.'/vendor/autoload.php';
+require __DIR__ . '/vendor/autoload.php';
 
-$app = require_once __DIR__.'/bootstrap/app.php';
+$app = require_once __DIR__ . '/bootstrap/app.php';
 $app->make('Illuminate\Contracts\Console\Kernel')->bootstrap();
 
 use Illuminate\Support\Facades\DB;
@@ -35,7 +35,7 @@ try {
         echo "Total Managers Found: " . $groupedResults->count() . "\n";
         echo "Total Active Employees: " . $totalEmployees . "\n\n";
 
-        // Prepare CSV data
+        // Prepare CSV data-fht
         $csvData = [];
         $csvData[] = ['Manager Name', 'Manager Designation', 'Manager Company', 'Total Employee Under Manager'];
 
@@ -73,7 +73,7 @@ try {
         $csvFile = fopen($csvFilePath, 'w');
 
         // Add BOM for UTF-8 (helps Excel display Bengali/Unicode correctly)
-        fprintf($csvFile, chr(0xEF).chr(0xBB).chr(0xBF));
+        fprintf($csvFile, chr(0xEF) . chr(0xBB) . chr(0xBF));
 
         foreach ($csvData as $row) {
             fputcsv($csvFile, $row);
@@ -88,10 +88,8 @@ try {
     } else {
         echo "No managers found with active employees.\n";
     }
-
 } catch (Exception $e) {
     echo "Error: " . $e->getMessage() . "\n";
     echo "File: " . $e->getFile() . "\n";
     echo "Line: " . $e->getLine() . "\n";
 }
-
