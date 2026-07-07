@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\designations;
+use App\Support\RoleScope;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Response;
@@ -15,14 +17,14 @@ class DesignationsController extends Controller
 {
     public function desiglist()
     {
-        $designations = designations::orderBy('id', 'DESC')->get();
+        $designations = designations::forCurrentUser()->orderBy('id', 'DESC')->get();
 
         return view('basic_settings.designations', compact('designations'));
     }
 
     public function editDesig($id)
     {
-        $desigDatas = designations::findOrFail($id);
+        $desigDatas = $this->findVisibleOrFail($id);
 
         return view('basic_settings.editDesig', compact('desigDatas'));
     }
@@ -30,7 +32,7 @@ class DesignationsController extends Controller
     //ajax Table Date
     public function Get_desig_data()
     {
-        $data = designations::orderBy('id', 'DESC')->get();
+        $data = designations::forCurrentUser()->orderBy('id', 'DESC')->get();
 
         return Datatables::of($data)
             ->addIndexColumn()
@@ -48,37 +50,40 @@ class DesignationsController extends Controller
                 $deleteButton = "<a href='{{ route('del_desig', [$row->id]) }}' class='btn btn-sm btn-danger hvr-grow m-1' style='width: 80px; pointer-events:{{ Auth::user()->user_type=='Operator' ? 'none':'painted' }} '><i
                     class='ri-delete-bin-6-line hvr-buzz'></i> |Del</a>";
 
-                return $updateButton.' '.$deleteButton;
+                return $updateButton . ' ' . $deleteButton;
             })
             ->rawColumns(['action'])->make(true);
     }
 
     public function Createdesig()
     {
-        $designations = designations::orderBy('id', 'DESC')->get();
-
         return view('basic_settings.Createdesig');
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'desig_name' => 'required|unique:designations|max:100',
+            'desig_name' => [
+                'required',
+                'max:100',
+                RoleScope::uniqueWithinRoleScope('designations', 'desig_name', Auth::user()->role_id),
+            ],
             'attachment_path' => 'max:1024',
         ]);
 
         if ($request->hasFile('attachment_path')) {
             $file = $request->file('attachment_path');
-            $fileName = str_replace('/', '', str_replace('.', '', str_replace(' ', '', $request->get('desig_name')))).'.'.$file->getClientOriginalExtension();
+            $fileName = str_replace('/', '', str_replace('.', '', str_replace(' ', '', $request->get('desig_name')))) . '.' . $file->getClientOriginalExtension();
             $destinationPath = public_path('/resources/files/desig/');
             $file->move($destinationPath, $fileName);
 
             $designations = new designations();
             $designations->desig_name = $request->desig_name;
-            $designations->attachment_path = '/resources/files/desig/'.$fileName;
+            $designations->attachment_path = '/resources/files/desig/' . $fileName;
             $designations->file_name = $fileName;
             $designations->jd = Purifier::clean($request->get('jd'));
             $designations->created_by = $request->created_by;
+            $designations->roles = RoleScope::rolesOnCreate(Auth::user()->role_id);
             $designations->save();
             $notify = ['messege' => 'Successfully Saved', 'alert-type' => 's'];
 
@@ -90,19 +95,19 @@ class DesignationsController extends Controller
             $designations->file_name = '';
             $designations->jd = Purifier::clean($request->get('jd'));
             $designations->created_by = $request->created_by;
+            $designations->roles = RoleScope::rolesOnCreate(Auth::user()->role_id);
             $designations->save();
             $notify = ['messege' => 'Successfully Saved', 'alert-type' => 's'];
 
             return redirect()->route('desiglist')->with($notify);
         }
-
     }
 
     public function DEL_DESG($id)
     {
-        $empdata = designations::find($id);
+        $empdata = $this->findVisibleOrFail($id);
         $getData = DB::table('designations')->where('id', $id)->first();
-        $filePath = public_path().'/resources/files/desig/'.$getData->file_name;
+        $filePath = public_path() . '/resources/files/desig/' . $getData->file_name;
 
         if ($empdata->delete()) {
             File::delete($filePath);
@@ -114,12 +119,11 @@ class DesignationsController extends Controller
 
             return redirect()->back()->with($notify);
         }
-
     }
 
     public function downdesig($filename)
     {
-        $pathToFile = public_path('/resources/files/desig/'.$filename);
+        $pathToFile = public_path('/resources/files/desig/' . $filename);
 
         return Response::download($pathToFile);
     }
@@ -127,6 +131,7 @@ class DesignationsController extends Controller
     public function UPDATE_DESIG(Request $request)
     {
         $rowId = $request->input('rowId');
+        $this->findVisibleOrFail($rowId);
         $Status_value = $request->input('Status_value');
         designations::where('id', $rowId)->update(['desig_status' => $Status_value]);
 
@@ -136,6 +141,7 @@ class DesignationsController extends Controller
     public function update_desig_single(Request $request)
     {
         $desigId = $request->input('desigId');
+        $this->findVisibleOrFail($desigId);
         $desigName = $request->input('desig_name');
         $updatedby = $request->input('created_by');
 
@@ -147,16 +153,28 @@ class DesignationsController extends Controller
 
     public function all_edit_save(Request $request)
     {
+        $desigId = $request->desigId;
+        $this->findVisibleOrFail($desigId);
+
         $request->validate(
             [
-                'desig_name' => 'required|unique:designations|max:100',
+                'desig_name' => [
+                    'required',
+                    'max:100',
+                    RoleScope::uniqueWithinRoleScope(
+                        'designations',
+                        'desig_name',
+                        Auth::user()->role_id,
+                        (int) $desigId
+                    ),
+                ],
                 'attachment_path' => 'max:1024',
-            ], [
+            ],
+            [
                 'unique' => 'No Changes',
             ]
         );
 
-        $desigId = $request->desigId;
         $desigName = $request->desig_name;
         $updatedby = $request->updated_by;
         $jd = Purifier::clean($request->get('jd'));
@@ -165,23 +183,27 @@ class DesignationsController extends Controller
 
             //delete file
             $getData = DB::table('designations')->where('id', $desigId)->first();
-            $filePath = public_path().'/resources/files/desig/'.$getData->file_name;
+            $filePath = public_path() . '/resources/files/desig/' . $getData->file_name;
             File::delete($filePath);
 
             //Move new file
             $file = $request->file('attachment_path');
-            $fileName = str_replace('/', '', str_replace('.', '', str_replace(' ', '', $request->get('desig_name')))).'.'.$file->getClientOriginalExtension();
+            $fileName = str_replace('/', '', str_replace('.', '', str_replace(' ', '', $request->get('desig_name')))) . '.' . $file->getClientOriginalExtension();
             $destinationPath = public_path('/resources/files/desig/');
             $file->move($destinationPath, $fileName);
 
             //update Desig
-            designations::where('id', $desigId)->update(['desig_name' => $desigName, 'updated_by' => $updatedby, 'jd' => $jd,
-                'attachment_path' => '/resources/files/desig/'.$fileName, 'file_name' => $fileName]);
+            designations::where('id', $desigId)->update([
+                'desig_name' => $desigName,
+                'updated_by' => $updatedby,
+                'jd' => $jd,
+                'attachment_path' => '/resources/files/desig/' . $fileName,
+                'file_name' => $fileName
+            ]);
 
             $notify = ['messege' => 'Successfully Updated.', 'alert-type' => 's'];
 
             return redirect()->route('desiglist')->with($notify);
-
         } else {
             //update Desig
             designations::where('id', $desigId)->update(['desig_name' => $desigName, 'updated_by' => $updatedby, 'jd' => $jd]);
@@ -189,6 +211,10 @@ class DesignationsController extends Controller
 
             return redirect()->route('desiglist')->with($notify);
         }
+    }
 
+    private function findVisibleOrFail(int $id): designations
+    {
+        return RoleScope::findVisibleOrFail(designations::class, $id, Auth::user()->role_id);
     }
 }

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Appraisal;
 
 use App\Http\Controllers\Controller;
@@ -63,7 +64,7 @@ class AppraisalController extends Controller
             )
                 ->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
                 ->join('kpi_periods as kp', 'kpi_assigns.period_id', '=', 'kp.id')
-            // ->leftJoin('emp_appraisal_scores as eas', 'kpi_assigns.emp_id', '=', 'eas.emp_mid')
+                // ->leftJoin('emp_appraisal_scores as eas', 'kpi_assigns.emp_id', '=', 'eas.emp_mid')
                 ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_year) {
                     $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
                         ->where('eas.year', '=', $kpi_year);
@@ -101,7 +102,7 @@ class AppraisalController extends Controller
                 DB::raw('(SELECT COUNT(*) > 0 FROM v_emp_info as vei WHERE vei.cof_id = ' . $userId . ') as is_cof')
             )
                 ->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
-            // ->leftJoin('emp_appraisal_scores as eas', 'kpi_assigns.emp_id', '=', 'eas.emp_mid')
+                // ->leftJoin('emp_appraisal_scores as eas', 'kpi_assigns.emp_id', '=', 'eas.emp_mid')
                 ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_year) {
                     $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
                         ->where('eas.year', '=', $kpi_year);
@@ -134,7 +135,7 @@ class AppraisalController extends Controller
         $kpi_active    = Kpi_period::where('status', 1)->first();
         $kpi_active_id = $kpi_active->id;
 
-        $designations = designations::orderBy('id', 'DESC')->get();
+        $designations = designations::forCurrentUser()->orderBy('id', 'DESC')->get();
 
         $kpi_assign = DB::table('kpi_assigns as asi')
             ->leftJoin('kpis as kp', 'asi.kpi_id', '=', 'kp.id')
@@ -206,7 +207,7 @@ class AppraisalController extends Controller
             ->where('period_id', $kpi_active_id)
             ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
             ->leftjoin('kpi_performances', 'kpi_assigns.id', '=', 'kpi_performances.kpi_assign_id')
-        // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
+            // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_active_id) {
                 $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
                     ->where('eas.year', '=', date('Y')); // 👈 add period filter
@@ -228,7 +229,7 @@ class AppraisalController extends Controller
             ->where('period_id', $kpi_active_id)
             ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
             ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
-        // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
+            // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_active_id) {
                 $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
                     ->where('eas.year', '=', date('Y'));
@@ -259,7 +260,7 @@ class AppraisalController extends Controller
             ->where('period_id', $kpi_active_id)
             ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
             ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
-        // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
+            // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_active_id) {
                 $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
                     ->where('eas.year', '=', date('Y'));
@@ -290,7 +291,7 @@ class AppraisalController extends Controller
             ->where('period_id', $kpi_active_id)
             ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
             ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
-        // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
+            // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_active_id) {
                 $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
                     ->where('eas.year', '=', date('Y'));
@@ -318,7 +319,7 @@ class AppraisalController extends Controller
             ->where('period_id', $kpi_active_id)
             ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
             ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
-        // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
+            // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_active_id) {
                 $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
                     ->where('eas.year', '=', date('Y'));
@@ -342,7 +343,7 @@ class AppraisalController extends Controller
             ->where('period_id', $kpi_active_id)
             ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
             ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
-        // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
+            // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_active_id) {
                 $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
                     ->where('eas.year', '=', date('Y'));
@@ -365,7 +366,7 @@ class AppraisalController extends Controller
             ->where('period_id', $kpi_active_id)
             ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
             ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
-        // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
+            // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_active_id) {
                 $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
                     ->where('eas.year', '=', date('Y'));
@@ -390,7 +391,7 @@ class AppraisalController extends Controller
             ->where('period_id', $kpi_active_id)
             ->leftjoin('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
             ->leftjoin('kpi_performances', 'kpi_assigns.kpi_id', '=', 'kpi_performances.id')
-        // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
+            // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_active_id) {
                 $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
                     ->where('eas.year', '=', date('Y'));

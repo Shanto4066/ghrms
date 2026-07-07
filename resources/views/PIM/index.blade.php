@@ -685,15 +685,21 @@
                                                 name="company_type">
                                                 <option value="">Choose...</option>
 
+                                                @if (in_array('BU', $allowedCompanyTypes ?? ['BU', 'SBU', 'BO']))
                                                 <option
                                                     @isset($emp){{ $emp->company_type == 'BU' ? 'selected' : '' }}                                                @endisset
                                                     value="BU">BU</option>
+                                                @endif
+                                                @if (in_array('SBU', $allowedCompanyTypes ?? ['BU', 'SBU', 'BO']))
                                                 <option
                                                     @isset($emp){{ $emp->company_type == 'SBU' ? 'selected' : '' }}                                                @endisset
                                                     value="SBU">SBU</option>
+                                                @endif
+                                                @if (in_array('BO', $allowedCompanyTypes ?? ['BU', 'SBU', 'BO']))
                                                 <option
                                                     @isset($emp){{ $emp->company_type == 'BO' ? 'selected' : '' }}                                                @endisset
                                                     value="BO">BO</option>
+                                                @endif
                                             </select>
                                             <label for="company_type">Company Type</label>
                                         </div>
@@ -4448,9 +4454,13 @@
 
         var cropImage;
         var data_id_form = $("#form_general_id").val();
+        const pimDefaults = @json($pimDefaults ?? null);
+        let pimDefaultCompanyPending = pimDefaults?.company_id ?? null;
 
         if (data_id_form) {
             $('#company_type').trigger('change');
+        } else if (pimDefaults?.company_type) {
+            $('#company_type').val(pimDefaults.company_type).trigger('change');
         }
 
         function onlyNumberWithFormat(inputField) {
@@ -4835,6 +4845,11 @@
 
                                 $("#company_id").append(option).trigger('change');
 
+                            }
+
+                            if (pimDefaultCompanyPending) {
+                                $("#company_id").val(pimDefaultCompanyPending).trigger('change');
+                                pimDefaultCompanyPending = null;
                             }
 
                         }

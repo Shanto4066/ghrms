@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\PIM;
 
 use Exception;
@@ -31,6 +32,9 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use App\Models\company\company_sbu_levels;
 use App\Models\company\company_brand_levels;
+use App\Models\departments;
+use App\Models\designations;
+use App\Support\PimScope;
 
 class pimController extends Controller
 {
@@ -47,9 +51,22 @@ class pimController extends Controller
         $emp_contact       = emp_contact::where('emp_mid', $request->emp)->first();
         $emp_health        = emp_health::where('emp_mid', $request->emp)->first();
         $emp_service_multi = emp_multiple_acl::where('emp_mid', $request->emp)->get('emp_ids');
-        $roles             = Role::where('status', 1)->get();
+        $user_info         = User::where('emp_id', $request->emp)->first();
+        $loggedInRoleId    = Auth::user()->role_id;
+        $allowedCompanyTypes = PimScope::allowedCompanyTypes($loggedInRoleId) ?? ['BU', 'SBU', 'BO'];
+        if ($emp && $emp->company_type && ! in_array($emp->company_type, $allowedCompanyTypes, true)) {
+            $allowedCompanyTypes[] = $emp->company_type;
+        }
 
-        $user_info = User::where('emp_id', $request->emp)->first();
+        $roles = PimScope::filterRoles(Role::where('status', 1)->get(), $loggedInRoleId);
+        if ($user_info && $user_info->role_id && ! $roles->contains('id', $user_info->role_id)) {
+            $currentRole = Role::find($user_info->role_id);
+            if ($currentRole) {
+                $roles->push($currentRole);
+            }
+        }
+
+        $pimDefaults = PimScope::defaultsForNewEmployee($loggedInRoleId);
 
         $BUs = DB::table('company_bu_levels')->select('id', 'bu_name')->get();
 
@@ -91,7 +108,16 @@ class pimController extends Controller
             ->orderBy('effective_from')
             ->get();
 
-        return view('PIM.index', compact('emp_service_multi', 'salary_master', 'emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health', 'payRoll', 'counter', 'deductions_item', 'allowances_item', 'empSalaryIncrements', 'BUs', 'SBUs', 'BOs'));
+        $designations = designations::visibleForCurrentUserIncluding(
+            $emp ? [$emp->designation_id] : [],
+            ['desig_status' => 1]
+        );
+        $departments = departments::visibleForCurrentUserIncluding(
+            $emp ? [$emp->department_id] : [],
+            ['depart_status' => 1]
+        );
+
+        return view('PIM.index', compact('emp_service_multi', 'salary_master', 'emp_types', 'user_info', 'roles', 'emp', 'emp_edus', 'emp_trainings', 'emp_languages', 'emp_employments', 'emp_references', 'emp_contact', 'emp_health', 'payRoll', 'counter', 'deductions_item', 'allowances_item', 'empSalaryIncrements', 'BUs', 'SBUs', 'BOs', 'designations', 'departments', 'allowedCompanyTypes', 'pimDefaults'));
     }
 
     public function SalaryHistory(Request $request)
@@ -127,7 +153,6 @@ class pimController extends Controller
             $salary_master->save();
 
             Emp::where('id', $request->emp_id)->update(['gross_salary' => $request->gross_salary]);
-
         } else {
             $salary_master                 = salary_ms::find($request->SalaryId);
             $salary_master->gross_salary   = $request->gross_salary;
@@ -159,11 +184,9 @@ class pimController extends Controller
             $salaryDsExist = salary_ds::where('salary_mid', $latestSalaryMs->id)->where('emp_mid', $empId)->exists();
 
             if ($salaryDsExist) {
-
             } else {
                 $salary_details = [];
             }
-
         } else {
             $salary_details = [];
         }
@@ -209,6 +232,16 @@ class pimController extends Controller
         $rowId = $request->input('id');
 
         $emps = Emp::where(['id' => $rowId]);
+        $existingEmp = $emps->exists() ? Emp::find($rowId) : null;
+        $existingUser = $existingEmp ? User::where('emp_id', $rowId)->first() : null;
+
+        PimScope::validateEmployeeGeneral(
+            $request,
+            Auth::user()->role_id,
+            $existingEmp?->company_type,
+            $existingEmp?->company_id,
+            $existingUser?->role_id
+        );
 
         if ($emps->exists()) {
 
@@ -408,9 +441,9 @@ class pimController extends Controller
         $emps->emp_type        = $request->employee_status;
         $emps->doj             = $request->joining_date;
         $emps->probation_month = $request->probation;                 // 6 month
-                                                                      // $emps->confirmation_due = $request->due_date;
+        // $emps->confirmation_due = $request->due_date;
         $emps->confirmation_due = $new_date;                          // auto
-                                                                      // $emps->confirmation_date = $request->confirmation_due; // auto
+        // $emps->confirmation_date = $request->confirmation_due; // auto
         $emps->confirmation_date = $request->confirmation_date ?? ''; // auto
         $emps->line_manager      = $request->line_man;
         $emps->hobu              = $request->hobu;
@@ -888,17 +921,21 @@ class pimController extends Controller
     public function getCompany(Request $request)
     {
         $mid = DB::select('select ifnull(max(machine_id),100000)+1 maid from emps');
+        $roleId = Auth::user()->role_id;
 
         if ($request->pType == 'BU') {
             $BU = company_bu_levels::select('id', 'bu_name as name', 'bu_code as cod')->get();
+            $BU = PimScope::filterCompanies($BU, 'BU', $roleId);
 
             return response()->json(['data' => $BU, $mid]);
         } elseif ($request->pType == 'SBU') {
             $SBU = company_sbu_levels::select('id', 'sbu_name as name', 'sbu_code as cod')->get();
+            $SBU = PimScope::filterCompanies($SBU, 'SBU', $roleId);
 
             return response()->json(['data' => $SBU, $mid]);
         } elseif ($request->pType == 'BO') {
             $BRAND = company_brand_levels::select('id', 'brand_name as name', 'brand_code as cod')->get();
+            $BRAND = PimScope::filterCompanies($BRAND, 'BO', $roleId);
 
             return response()->json(['data' => $BRAND, $mid]);
         } else {
@@ -1371,8 +1408,8 @@ class pimController extends Controller
                 $salaryDs->type            = $row['type'] ?? null;
                 $salaryDs->payroll_item_id = $row['payroll_item_id'] ?? null;
                 $salaryDs->effective_from  = isset($row['effective_from']) && ! empty($row['effective_from'])
-                ? \Carbon\Carbon::createFromFormat('d-M-Y', $row['effective_from'])->format('Y-m-d')
-                : null;
+                    ? \Carbon\Carbon::createFromFormat('d-M-Y', $row['effective_from'])->format('Y-m-d')
+                    : null;
                 $salaryDs->amount         = $row['amount'] ?? ($row['this_company_amount'] ?? 0);
                 $salaryDs->company_amount = $row['company_amount'] ?? 0;
                 $salaryDs->created_by     = Auth::user()->id;
@@ -1421,7 +1458,7 @@ class pimController extends Controller
         $activeEmployees = DB::table('v_emp_info as vem')
             ->leftjoin('emps', 'emps.id', '=', 'vem.id')
             ->leftjoin('emp_contacts as ec', 'emps.id', '=', 'ec.emp_mid')
-            ->select('vem.id','vem.emp_code','vem.full_name', 'vem.lm_name', 'vem.hobu_name','vem.desig_name','vem.depart_name','vem.company','vem.office_location','vem.machine_id','vem.doj','emps.dob','vem.emp_type','vem.gender','vem.gross_salary','ec.office_email as email','vem.blood_group','ec.office_mobile','vem.cof_name')
+            ->select('vem.id', 'vem.emp_code', 'vem.full_name', 'vem.lm_name', 'vem.hobu_name', 'vem.desig_name', 'vem.depart_name', 'vem.company', 'vem.office_location', 'vem.machine_id', 'vem.doj', 'emps.dob', 'vem.emp_type', 'vem.gender', 'vem.gross_salary', 'ec.office_email as email', 'vem.blood_group', 'ec.office_mobile', 'vem.cof_name')
             ->where('vem.emp_status', 'Active')
             ->get();
 
@@ -1450,14 +1487,14 @@ class pimController extends Controller
 
         $row = 2;
         foreach ($activeEmployees as $employee) {
-            if($employee->dob){
+            if ($employee->dob) {
 
                 $dob = Carbon::createFromFormat('Y-m-d', $employee->dob);
                 $now = Carbon::now();
                 $diff = $dob->diff($now);
                 $age = $diff->y . 'Y ' . $diff->m . 'M ' . $diff->d . 'D';
-                $dt = date_format($dob,"d-M-Y");
-            }else{
+                $dt = date_format($dob, "d-M-Y");
+            } else {
                 $age = '';
                 $dt = '';
             }
@@ -1491,6 +1528,5 @@ class pimController extends Controller
         header("Content-Disposition: attachment; filename=\"$filename\"");
         $writer->save('php://output');
         exit;
-
     }
 }
