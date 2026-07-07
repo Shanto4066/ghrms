@@ -43,6 +43,11 @@ class pimController extends Controller
 
         $emp_types         = EmploymentType::get();
         $emp               = Emp::where('id', $request->emp)->first();
+
+        if ($emp) {
+            PimScope::assertCanAccessEmployee(Auth::user()->role_id, $emp->company_type, $emp->company_id);
+        }
+
         $emp_edus          = emp_education::where('emp_mid', $request->emp)->get();
         $emp_trainings     = emp_training::where('emp_mid', $request->emp)->get();
         $emp_languages     = emp_language::where('emp_mid', $request->emp)->get();
@@ -945,6 +950,13 @@ class pimController extends Controller
 
     public function getEmployeeByCompanytypeAndId(Request $request)
     {
+        if (! PimScope::canAccessEmployee(
+            Auth::user()->role_id,
+            $request->company_type,
+            (int) $request->com_id
+        )) {
+            return response()->json(['data' => []]);
+        }
 
         $data = DB::table('emps')
             ->join('designations', 'designations.id', '=', 'emps.designation_id')
@@ -973,10 +985,11 @@ class pimController extends Controller
     {
         if ($request->ajax()) {
 
-            $data = DB::table('v_emp_info')
+            $query = DB::table('v_emp_info')
                 ->selectRaw('id,machine_id,emp_code,full_name,ifnull(desig_name,"") desig_name,ifnull(depart_name,"") depart_name,ifnull(company,"") company,image_path,gender,ifnull(emp_type,"")emp_type,ifnull(emp_status,"") as estatuski,blood_group,doj,job_age,office_mobile,office_email,personal_mobile,personal_email,office_extension,confirmation_date,marital_status,role_name')
-                ->orderByDesc('id')
-                ->get();
+                ->orderByDesc('id');
+
+            $data = PimScope::applyToEmployeeQuery($query, Auth::user()->role_id)->get();
 
             return DataTables::of($data)
                 ->addIndexColumn()
@@ -988,6 +1001,9 @@ class pimController extends Controller
     public function updateUserStatus(Request $request)
     {
         $rowId = $request->input('rowId');
+
+        $emp = Emp::find($rowId);
+        PimScope::assertCanAccessEmployee(Auth::user()->role_id, $emp?->company_type, $emp?->company_id);
 
         $Status_value = $request->input('Status_value');
 
@@ -1007,8 +1023,8 @@ class pimController extends Controller
     {
         $emp_id          = $request->emp;
         $emp             = Emp::where('id', $emp_id)->first();
+        PimScope::assertCanAccessEmployee(Auth::user()->role_id, $emp?->company_type, $emp?->company_id);
         $user_info       = User::where('emp_id', $emp_id)->first();
-        $emp             = Emp::where('id', $request->emp)->first();
         $emp_edus        = emp_education::where('emp_mid', $request->emp)->get();
         $emp_trainings   = emp_training::where('emp_mid', $request->emp)->get();
         $emp_languages   = emp_language::where('emp_mid', $request->emp)->get();
@@ -1455,12 +1471,18 @@ class pimController extends Controller
     {
         //download excel file from v_emp_info table where emp_status = active with lm_name and hobu_name
 
-        $activeEmployees = DB::table('v_emp_info as vem')
+        $activeEmployeesQuery = DB::table('v_emp_info as vem')
             ->leftjoin('emps', 'emps.id', '=', 'vem.id')
             ->leftjoin('emp_contacts as ec', 'emps.id', '=', 'ec.emp_mid')
             ->select('vem.id', 'vem.emp_code', 'vem.full_name', 'vem.lm_name', 'vem.hobu_name', 'vem.desig_name', 'vem.depart_name', 'vem.company', 'vem.office_location', 'vem.machine_id', 'vem.doj', 'emps.dob', 'vem.emp_type', 'vem.gender', 'vem.gross_salary', 'ec.office_email as email', 'vem.blood_group', 'ec.office_mobile', 'vem.cof_name')
-            ->where('vem.emp_status', 'Active')
-            ->get();
+            ->where('vem.emp_status', 'Active');
+
+        $activeEmployees = PimScope::applyToEmployeeQuery(
+            $activeEmployeesQuery,
+            Auth::user()->role_id,
+            'vem.company_type',
+            'vem.company_id'
+        )->get();
 
         $spreadsheet = new Spreadsheet();
         $sheet       = $spreadsheet->getActiveSheet();

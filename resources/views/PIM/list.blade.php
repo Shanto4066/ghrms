@@ -275,11 +275,12 @@
                     title: 'Image',
                     render: function(data, type, row) {
 
-                        var man = "'" + "{{ asset('resources/images/appimages/man.png') }}" + "'";
-                        var wman = "'" + "{{ asset('resources/images/appimages/female.svg') }}" + "'";
+                        var manUrl = "{{ asset('resources/images/appimages/man.png') }}";
+                        var wmanUrl = "{{ asset('resources/images/appimages/female.svg') }}";
+                        var man = "'" + manUrl + "'";
+                        var wman = "'" + wmanUrl + "'";
                         var image_path = '';
-                        if (row.image_path != null) {
-
+                        if (row.image_path != null && row.image_path !== '') {
                             image_path = '{{ asset('') }}' + 'public/' + row.image_path;
                         }
 
@@ -288,21 +289,21 @@
                             html +=
                                 '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
                             html += '<img alt="userImage" class="rounded-circle" data-action="zoom" src="' +
-                                image_path + '" onerror="this.src=' +
+                                (image_path || manUrl) + '" onerror="this.onerror=null;this.src=' +
                                 man + '" >';
                             return html;
                         } else if (row.gender == 'Female') {
                             var html = '';
                             html +=
                                 '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img data-action="zoom" class="rounded-circle" src="' + image_path +
-                                '" onerror="this.src=' + wman + '" >';
+                            html += '<img data-action="zoom" class="rounded-circle" src="' + (image_path || wmanUrl) +
+                                '" onerror="this.onerror=null;this.src=' + wman + '" >';
                             return html;
                         } else {
                             var html = '';
                             html +=
                                 '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">';
-                            html += '<img data-action="zoom" class="rounded-circle" src="' + man + '">';
+                            html += '<img data-action="zoom" class="rounded-circle" src="' + manUrl + '">';
                             return html;
                         }
 

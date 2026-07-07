@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
@@ -81,6 +82,64 @@ class PimScope
             'company_type' => $companyType,
             'company_id' => $companyIds[0],
         ];
+    }
+
+    public static function canAccessEmployee(?int $roleId, ?string $companyType, ?int $companyId): bool
+    {
+        if (self::isUnrestricted($roleId)) {
+            return true;
+        }
+
+        $allowedTypes = self::allowedCompanyTypes($roleId) ?? [];
+
+        if (! $companyType || ! in_array($companyType, $allowedTypes, true)) {
+            return false;
+        }
+
+        $allowedIds = self::allowedCompanyIds($roleId, $companyType);
+
+        if ($allowedIds === null || $allowedIds === []) {
+            return true;
+        }
+
+        return in_array((int) $companyId, $allowedIds, true);
+    }
+
+    public static function assertCanAccessEmployee(?int $roleId, ?string $companyType, ?int $companyId): void
+    {
+        if (! self::canAccessEmployee($roleId, $companyType, $companyId)) {
+            abort(404);
+        }
+    }
+
+    public static function applyToEmployeeQuery(
+        Builder $query,
+        ?int $roleId,
+        string $companyTypeColumn = 'company_type',
+        string $companyIdColumn = 'company_id'
+    ): Builder {
+        $restrictions = self::getRestrictions($roleId);
+
+        if ($restrictions === null) {
+            return $query;
+        }
+
+        $companyTypes = $restrictions['company_types'] ?? [];
+        $companies = $restrictions['companies'] ?? [];
+
+        return $query->where(function (Builder $outer) use ($companyTypes, $companies, $companyTypeColumn, $companyIdColumn) {
+            foreach ($companyTypes as $type) {
+                $ids = array_values(array_map('intval', $companies[$type] ?? []));
+
+                $outer->orWhere(function (Builder $inner) use ($type, $ids, $companyTypeColumn, $companyIdColumn) {
+                    $inner->where($companyTypeColumn, $type);
+
+                    if (! empty($ids)) {
+                        $inner->whereIn($companyIdColumn, $ids);
+                    }
+                });
+            }
+        });
     }
 
     public static function filterRoles(EloquentCollection $roles, ?int $roleId): EloquentCollection
