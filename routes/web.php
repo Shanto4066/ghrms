@@ -102,7 +102,7 @@ Route::get('/migrate', function () {
 
 Route::get('/help-documents', [HelpController::class, 'documents'])->name('help.help-doctuments');
 
-Route::group(['middleware' => ['auth','web']], function () {
+Route::group(['middleware' => ['auth', 'web']], function () {
 
 
     Route::get('/whistleblower/create', [WhistleblowerController::class, 'create'])->name('whistleblower.create');
@@ -172,14 +172,14 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::get('/get-employee-grade-list', [EmpGradeController::class, 'getEmpGradeList'])->name('get-employee-grade-list');
     Route::post('/store-emp-grade', [EmpGradeController::class, 'store'])->name('grade.store-emp-grade');
     Route::get('/update-emp-grade-status', [EmpGradeController::class, 'updateGradeStatus'])->name('update-emp-grade-status');
-    Route::get('/destroy-emp-grade',[EmpGradeController::class,'destroy'])->name('destroy-emp-grade');
+    Route::get('/destroy-emp-grade', [EmpGradeController::class, 'destroy'])->name('destroy-emp-grade');
 
     //payroll-items
     Route::get('/payroll-items', [PayrollItemController::class, 'index'])->name('payroll.payroll-items');
     Route::post('/store-payroll-item', [PayrollItemController::class, 'store'])->name('payroll.store-payroll-item');
     Route::get('/get-payroll-item-list', [PayrollItemController::class, 'getPayrollItemList'])->name('get-payroll-item-list');
     Route::get('/update-payroll-item-status', [PayrollItemController::class, 'updatePayrollStatus'])->name('update-payroll-item-status');
-    Route::get('/destroy-payroll-item',[PayrollItemController::class,'destroy'])->name('destroy-payroll-item');
+    Route::get('/destroy-payroll-item', [PayrollItemController::class, 'destroy'])->name('destroy-payroll-item');
 
     Route::get('/get-all-payroll-item-list-by-id-{id}', [PayrollItemController::class, 'getAllPayrollItemListById'])->name('payroll.get-all-payroll-item-list-by-id');
 
@@ -193,8 +193,8 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/store-payroll-policy', [PayrollMasterController::class, 'store'])->name('store.payroll-policy');
     Route::post('/update-payroll-policy/{id}', [PayrollMasterController::class, 'update'])->name('update.payroll-policy');
     Route::get('/update-payroll-policy-master-status', [PayrollMasterController::class, 'updatePayrollPolicyStatus'])->name('update-payroll-policy-master-status');
-    Route::get('/destroy-payroll-policy',[PayrollMasterController::class,'destroy'])->name('destroy-payroll-policy');
-    Route::get('/payroll-policy-details/{id}',[PayrollMasterController::class,'show'])->name('payroll.details');
+    Route::get('/destroy-payroll-policy', [PayrollMasterController::class, 'destroy'])->name('destroy-payroll-policy');
+    Route::get('/payroll-policy-details/{id}', [PayrollMasterController::class, 'show'])->name('payroll.details');
 
     //attendance dashboard
     Route::get('/attendance-dashboard', [AttendanceDashboardController::class, 'index'])->name('attendance.dashboard');
@@ -289,6 +289,7 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/pim-store', [pimController::class, 'store'])->name('pim-store');
     Route::post('/pim-salary-store', [pimController::class, 'salarystore'])->name('pim-salary-store');
     Route::post('/pim-service-store', [pimController::class, 'serviceStore'])->name('pim-service-store');
+    Route::get('/pim-job-description/{emp}', [pimController::class, 'downloadJobDescription'])->name('pim.job-description.download');
     Route::post('/pim-education-store', [pimController::class, 'educationStore'])->name('pim-education-store');
     Route::post('/pim-training-store', [pimController::class, 'trainingStore'])->name('pim-training-store');
     Route::post('/pim-language-store', [pimController::class, 'languageStore'])->name('pim-language-store');
@@ -378,7 +379,7 @@ Route::group(['middleware' => ['auth','web']], function () {
 
     // Leave Management
     Route::get('/leave-application', [LeaveController::class, 'index'])->name('leave_application');
-    Route::get('/all-leave-list', [LeaveController::class, 'allLeaveApplicationList'])->name('all_leave_application_list');//HR Admin role
+    Route::get('/all-leave-list', [LeaveController::class, 'allLeaveApplicationList'])->name('all_leave_application_list'); //HR Admin role
     Route::post('/store-leave-application', [LeaveController::class, 'store'])->name('store.leavesApplication');
     Route::get('/get-leave-application-data', [LeaveController::class, 'getLeaveApplication'])->name('get-leave-application-data');
     Route::get('/get-all-leave-application-data', [LeaveController::class, 'getAllLeaveApplication'])->name('get-all-leave-application-data');
@@ -602,9 +603,6 @@ Route::group(['middleware' => ['auth','web']], function () {
     Route::post('/confirmation/action', [ConfirmationController::class, 'storeAction'])->name('confirmation.action.store');
     Route::put('/confirmation/action/{id}', [ConfirmationController::class, 'updateAction'])->name('confirmation.action.update');
     Route::post('/confirmation/action/{id}/approve', [ConfirmationController::class, 'approveAction'])->name('confirmation.action.approve');
-
-
-
 });
 Route::middleware('auth')->group(function () {
     Route::get('logout1', [AuthController::class, 'logout'])->name('logout1');

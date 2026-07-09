@@ -1150,7 +1150,7 @@
                     {{-- services --}}
                     <div class="tab-pane fade" id="v-pills-service" role="tabpanel"
                         aria-labelledby="v-pills-service-tab">
-                        <form action="" id="form_service">
+                        <form action="" id="form_service" enctype="multipart/form-data">
                             <div class="container-fluid">
                                 <input type="hidden" name="id" id="form_general_id" form="form_service"
                                     value="{{ $emp->id ?? '' }}">
@@ -1324,6 +1324,25 @@
                                             </select>
                                             <label for="office_location">Office Location </label>
                                         </div>
+                                    </div>
+
+                                    <div class="col-md-12 mt-3">
+                                        <label for="job_description_file"><b>Job Description</b></label>
+
+                                        @if (isset($emp) && $emp->jd_attachment_path)
+                                            <div class="mb-2">
+                                                <a href="{{ route('pim.job-description.download', $emp->id) }}"
+                                                    class="btn btn-outline-primary btn-sm">
+                                                    <i data-feather="download" class="w-4 h-4"></i> Download Job Description
+                                                </a>
+                                                <small class="text-muted ms-2">{{ $emp->jd_file_name }}</small>
+                                            </div>
+                                            <small class="text-muted d-block mb-1">Upload new file to replace</small>
+                                        @endif
+
+                                        <input form="form_service" type="file" id="job_description_file"
+                                            name="job_description_file" class="form-control mt-1"
+                                            accept=".jpg,.jpeg,.png,.gif,.pdf,.doc,.docx" autocomplete="off">
                                     </div>
 
                                     <div class="col-md-4 mt-3">
@@ -4963,6 +4982,23 @@
                 'office_location'
             ];
 
+            var jobDescriptionFile = document.getElementById('job_description_file');
+            if (jobDescriptionFile && jobDescriptionFile.files.length > 0) {
+                var file = jobDescriptionFile.files[0];
+                var allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'pdf', 'doc', 'docx'];
+                var extension = file.name.split('.').pop().toLowerCase();
+
+                if (allowedExtensions.indexOf(extension) === -1) {
+                    message('Job Description must be an image, PDF, or Word document.', '#FF0000', 'white', 'error', 'Error');
+                    return;
+                }
+
+                if (file.size > 2 * 1024 * 1024) {
+                    message('Job Description file must be 2 MB or smaller.', '#FF0000', 'white', 'error', 'Error');
+                    return;
+                }
+            }
+
             if (EmptyValueFocus(y)) {
                 // btn.disabled = true;
                 serviceSave();
@@ -5414,7 +5450,7 @@
             formData.append('joining_date', moment($('#joining_date').val()).format("YYYY-MM-DD"));
             formData.append('due_date', moment($('#due_date').val()).format("YYYY-MM-DD"));
             formData.append('confirmation_date', moment($('#confirmation_date').val()).format("YYYY-MM-DD"));
-            if (serviceValue == allInputs) {
+            if (serviceValue == allInputs && !$('#job_description_file').val()) {
                 message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
             } else {
                 $.ajax({
@@ -5423,14 +5459,30 @@
                     },
                     error: function(res) {
                         $('#llogo').hide();
-                        const ErrowArray = res.responseJSON['message'];
-                        const EE = res.responseJSON['exception'];
+                        const response = res.responseJSON || {};
+                        if (response.messege) {
+                            message(response.messege, '#FF0000', 'white', 'error', 'Error');
+                            return;
+                        }
+
+                        if (response.errors) {
+                            const firstError = Object.values(response.errors)[0];
+                            message(Array.isArray(firstError) ? firstError[0] : firstError, '#FF0000', 'white', 'error', 'Error');
+                            return;
+                        }
+
+                        const ErrowArray = response.message;
+                        if (!ErrowArray) {
+                            message('Something went wrong. Please try again.', '#FF0000', 'white', 'error', 'Error');
+                            return;
+                        }
+
+                        const EE = response.exception;
                         const msgs = ErrowArray.split(':');
                         if (EE == 'ErrorException') {
-
                             message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
                         } else {
-                            message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                            message(msgs[2] || ErrowArray, '#FF0000', 'white', 'error', msgs[1] || 'Error');
                         }
                     },
                     complete: function() {
