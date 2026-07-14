@@ -25,19 +25,23 @@ return [
     |
     */
 
-    'head_office_roles' => [2, 6, 7, 10, 4, 5],
+    'head_office_roles' => [2, 6, 7, 10, 4, 5, 12],
 
-    /*
-    |--------------------------------------------------------------------------
-    | Default Roles for Existing Records
-    |--------------------------------------------------------------------------
-    |
-    | Applied when backfilling the roles column on existing master data rows so
-    | all legacy head office tiers retain access to pre-existing records.
-    |
+    /* new role add korle ai query golo chalate hobe
+
+        UPDATE designations
+        SET roles = JSON_ARRAY_APPEND(roles, '$', 12)
+        WHERE JSON_CONTAINS(roles, '1')   -- or '6' / any marker of HO legacy pack
+        AND NOT JSON_CONTAINS(roles, '12');
+
+        UPDATE departments
+        SET roles = JSON_ARRAY_APPEND(roles, '$', 12)
+        WHERE JSON_CONTAINS(roles, '1')
+        AND NOT JSON_CONTAINS(roles, '12');
+
     */
 
-    'default_roles' => [1, 2, 6, 7, 10, 4, 5],
+    'default_roles' => [1, 2, 6, 7, 10, 4, 5, 12],
 
     /*
     |--------------------------------------------------------------------------
