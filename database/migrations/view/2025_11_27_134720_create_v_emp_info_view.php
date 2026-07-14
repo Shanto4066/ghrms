@@ -58,9 +58,21 @@ return new class extends Migration
             left join `departments` `d2` on
                 (`e`.`department_id` = `d2`.`id`))
             left join `emp_contacts` `ec` on
-                (`e`.`id` = `ec`.`emp_mid`))
+                (`e`.`id` = `ec`.`emp_mid`
+                    and `ec`.`id` = (
+                        select max(`ec2`.`id`)
+                        from `emp_contacts` `ec2`
+                        where `ec2`.`emp_mid` = `e`.`id`
+                    )))
             left join `users` `u` on
-                (`e`.`id` = `u`.`emp_id`))
+                (`e`.`id` = `u`.`emp_id`
+                    and `u`.`deleted_at` is null
+                    and `u`.`id` = (
+                        select max(`u2`.`id`)
+                        from `users` `u2`
+                        where `u2`.`emp_id` = `e`.`id`
+                            and `u2`.`deleted_at` is null
+                    )))
             left join `roles` `r` on
                 (`r`.`id` = `u`.`role_id`))
             left join `branches` `b` on
