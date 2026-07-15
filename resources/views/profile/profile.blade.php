@@ -505,15 +505,17 @@
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Job Desctcription
-                                                        <span class="religion">
-                                                            <a href="{{ route('pim.job-description.download', $emp->id) }}"
-                                                                class="btn btn-outline-primary btn-sm">
-                                                                <i data-feather="download" class="w-4 h-4"></i> Download
-                                                                Job Description
-                                                            </a>
-                                                            <small
-                                                                class="text-muted ms-2">{{ $emp->jd_file_name }}</small>
-                                                        </span>
+                                                    @if (isset($emp) && $emp->jd_attachment_path)
+                                                    <span class="religion">
+                                                        <a href="{{ route('pim.job-description.download', $emp->id) }}"
+                                                            class="btn btn-outline-primary btn-sm">
+                                                            <i data-feather="download" class="w-4 h-4"></i> Download
+                                                            Job Description
+                                                        </a>
+                                                        <small
+                                                            class="text-muted ms-2">{{ $emp->jd_file_name }}</small>
+                                                    </span>
+                                                    @endif
                                                     </span>
                                                 </h4>
                                             </div>

@@ -1286,7 +1286,7 @@ class pimController extends Controller
                 }
             }
 
-            if (! is_writable($imagePath)) {
+            if (!is_writable($imagePath)) {
                 return response()->json([
                     'messege' => 'Upload directory is not writable. Please contact system administrator.',
                     'types'   => 'e',
