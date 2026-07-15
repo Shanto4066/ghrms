@@ -1297,7 +1297,7 @@ class pimController extends Controller
                 // );
                 $emps->jd_attachment_path = 'public/resources/files/emp_job_description/' . $imageName;
                 $emps->jd_file_name       = $originalName;
-                dd($emps);
+                // dd($emps);
                 $emps->save();
 
             }
