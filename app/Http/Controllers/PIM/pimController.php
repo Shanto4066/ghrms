@@ -1261,50 +1261,50 @@ class pimController extends Controller
 
     public function emp_jd_data_store(Request $request)
     {
+
         $request->validate([
             'job_description_file' => 'nullable|file|mimes:jpg,jpeg,png,gif,pdf,doc,docx|max:2048',
         ]);
         $rowId = $request->input('emp_id');
-
+        // dd($rowId);
         $emps = Emp::where(['id' => $rowId])->first();
-        // dd($emps);
-        if ($emps->exists()) {
 
-            if ($request->hasFile('job_description_file')) {
-                $emps = Emp::find($rowId);
-                if ($emps->jd_attachment_path) {
-                    $filePath = public_path() . $emps->jd_attachment_path;
-                    File::delete($filePath);
-                }
-
-                $request_image = $request->file('job_description_file');
-                $originalName  = $request_image->getClientOriginalName();
-
-                $imageName = str_replace(' ', '', ($emps->emp_code ?? 'emp') . '-' . now()->format('dmY-') . time()) . '.' . $request_image->extension();
-                $imagePath = public_path('public/resources/files/emp_job_description/');
-                // dd($request_image->move($imagePath, $imageName));
-                if (! File::exists($imagePath)) {
-                    File::makeDirectory($imagePath, 0777, true);
-                }
-
-                $request_image->move($imagePath, $imageName);
-                // Emp::where('id', $rowId)->update(
-                //     [
-                //         'jd_attachment_path' => 'public/resources/files/emp_job_description/' . $imageName,
-                //         'jd_file_name'       => $originalName
-
-                //     ]
-                // );
-                $emps->jd_attachment_path = 'public/resources/files/emp_job_description/' . $imageName;
-                $emps->jd_file_name       = $originalName;
-                // dd($emps);
-                $emps->save();
-
+        if ($request->hasFile('job_description_file')) {
+            // $emps = Emp::find($rowId);
+            if ($emps->jd_attachment_path) {
+                $filePath = public_path() . $emps->jd_attachment_path;
+                File::delete($filePath);
             }
+
+            $request_image = $request->file('job_description_file');
+            $originalName  = $request_image->getClientOriginalName();
+
+            $imageName = str_replace(' ', '', ($emps->emp_code ?? 'emp') . '-' . now()->format('dmY-') . time()) . '.' . $request_image->extension();
+            $imagePath = public_path('public/resources/files/emp_job_description/');
+            // dd($request_image->move($imagePath, $imageName));
+            if (! File::exists($imagePath)) {
+                File::makeDirectory($imagePath, 0777, true);
+            }
+
+            $request_image->move($imagePath, $imageName);
+            // Emp::where('id', $rowId)->update(
+            //     [
+            //         'jd_attachment_path' => 'public/resources/files/emp_job_description/' . $imageName,
+            //         'jd_file_name'       => $originalName
+
+            //     ]
+            // );
+            $emps->jd_attachment_path = 'public/resources/files/emp_job_description/' . $imageName;
+            $emps->jd_file_name       = $originalName;
+            // dd($emps);
+            $emps->save();
+
         }
 
         return redirect()->back();
     }
+
+
 
     public function allContactStore(Request $request)
     {

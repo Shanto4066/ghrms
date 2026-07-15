@@ -33,7 +33,7 @@
                         <input type="file"
                             class="form-control flex-1 text-center mt-1" name="job_description_file" id="job_description_file"
                             placeholder="Enter jd" value="{{ old('job_desctiption') }}">
-                            <input type="hidden" name="emp_id" value="{{ Auth::user()->id }}">
+                            <input type="hidden" name="emp_id" value="{{ Auth::user()->emp_id }}">
                     </div>
                 </div>
                 <!-- END: Modal Body -->
