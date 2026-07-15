@@ -23,7 +23,7 @@ class Emp extends Model
     use HasFactory;
     use CreatedUpdatedBy;
 
-    protected $fillable = ['f_name', 'm_name', 'l_name', 'full_name', 'emp_category', 'gender', 'company_type', 'company_id', 'machine_id', 'emp_code', 'marital_status', 'blood_group', 'dob', 'birth_place', 'religion', 'nationality', 'nid', 'tin', 'passrort_no', 'shift_id','passport_expiry', 'district', 'division', 'country', 'present_address', 'permanent_address','image_path','status','gross_salary'];
+    protected $fillable = ['f_name', 'm_name', 'l_name', 'full_name', 'emp_category', 'gender', 'company_type', 'company_id', 'machine_id', 'emp_code', 'marital_status', 'blood_group', 'dob', 'birth_place', 'religion', 'nationality', 'nid', 'tin', 'passrort_no', 'shift_id','passport_expiry', 'district', 'division', 'country', 'present_address', 'permanent_address','image_path','status','gross_salary','jd_attachment_path','image_path'];
 
     public function buCompany()
     {

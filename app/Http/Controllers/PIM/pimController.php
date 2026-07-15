@@ -1261,52 +1261,47 @@ class pimController extends Controller
 
     public function emp_jd_data_store(Request $request)
     {
-        $emps = Emp::where('id', $request->emp_id)->first();
-        if ($request->hasFile('job_description_file')) {
-            if ($emps->jd_attachment_path) {
-                $oldFilePath = public_path($emps->jd_attachment_path);
-                if (File::exists($oldFilePath)) {
-                    File::delete($oldFilePath);
+        $request->validate([
+            'job_description_file' => 'nullable|file|mimes:jpg,jpeg,png,gif,pdf,doc,docx|max:2048',
+        ]);
+        $rowId = $request->input('emp_id');
+
+        $emps = Emp::where(['id' => $rowId])->first();
+        // dd($emps);
+        if ($emps->exists()) {
+
+            if ($request->hasFile('job_description_file')) {
+                $emps = Emp::find($rowId);
+                if ($emps->jd_attachment_path) {
+                    $filePath = public_path() . $emps->jd_attachment_path;
+                    File::delete($filePath);
                 }
-            }
 
-            $requestFile  = $request->file('job_description_file');
-            $originalName = $requestFile->getClientOriginalName();
-            $imageName    = str_replace(' ', '', ($emps->emp_code ?? 'emp') . '-' . now()->format('dmY-') . time()) . '.' . $requestFile->extension();
-            $imagePath    = public_path('public/resources/files/emp_job_description/');
+                $request_image = $request->file('job_description_file');
+                $originalName  = $request_image->getClientOriginalName();
 
-            if (! File::exists($imagePath)) {
-                try {
-                    File::makeDirectory($imagePath, 0755, true);
-                } catch (\Throwable $e) {
-                    return response()->json([
-                        'messege' => 'Unable to create upload directory. Please contact system administrator.',
-                        'types'   => 'e',
-                    ]);
+                $imageName = str_replace(' ', '', ($emps->emp_code ?? 'emp') . '-' . now()->format('dmY-') . time()) . '.' . $request_image->extension();
+                $imagePath = public_path('public/resources/files/emp_job_description/');
+                // dd($request_image->move($imagePath, $imageName));
+                if (! File::exists($imagePath)) {
+                    File::makeDirectory($imagePath, 0777, true);
                 }
-            }
 
-            if (!is_writable($imagePath)) {
-                return response()->json([
-                    'messege' => 'Upload directory is not writable. Please contact system administrator.',
-                    'types'   => 'e',
-                ]);
-            }
+                $request_image->move($imagePath, $imageName);
+                // Emp::where('id', $rowId)->update(
+                //     [
+                //         'jd_attachment_path' => 'public/resources/files/emp_job_description/' . $imageName,
+                //         'jd_file_name'       => $originalName
 
-            try {
-                $requestFile->move($imagePath, $imageName);
-            } catch (\Throwable $e) {
-                return response()->json([
-                    'messege' => 'Unable to store Job Description file. Please try again.',
-                    'types'   => 'e',
-                ]);
-            }
+                //     ]
+                // );
+                $emps->jd_attachment_path = 'public/resources/files/emp_job_description/' . $imageName;
+                $emps->jd_file_name       = $originalName;
+                dd($emps);
+                $emps->save();
 
-            $emps->jd_attachment_path = 'public/resources/files/emp_job_description/' . $imageName;
-            $emps->jd_file_name       = $originalName;
+            }
         }
-
-        $emps->save();
 
         return redirect()->back();
     }
