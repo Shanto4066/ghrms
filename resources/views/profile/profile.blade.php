@@ -18,9 +18,10 @@
             font-size: 16px;
         }
 
-        #imageModel{
+        #imageModel {
             height: 1200px !important;
         }
+
         .modal-backdrop {
             z-index: 9 !important;
         }
@@ -505,7 +506,13 @@
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Job Desctcription
                                                         <span class="religion">
-                                                            {{ $emp->jd_attachment_path ?? 'Blank' }}
+                                                            <a href="{{ route('pim.job-description.download', $emp->id) }}"
+                                                                class="btn btn-outline-primary btn-sm">
+                                                                <i data-feather="download" class="w-4 h-4"></i> Download
+                                                                Job Description
+                                                            </a>
+                                                            <small
+                                                                class="text-muted ms-2">{{ $emp->jd_file_name }}</small>
                                                         </span>
                                                     </span>
                                                 </h4>
@@ -1150,6 +1157,7 @@
         function religion_edit_button() {
             $('#religion_modal').modal('show');
         }
+
         function jd_edit_button() {
             $('#jd_modal').modal('show');
         }
@@ -1173,6 +1181,7 @@
         function present_address_edit() {
             $("#present_address_modal").modal('show');
         }
+
         function openAllContactModal() {
             $('#allContactModal').modal({
                 backdrop: 'static',
@@ -1597,7 +1606,6 @@
                 }
             });
         }
-
     </script>
     @include('profile.modal.allContactModal')
 @endsection

@@ -1276,7 +1276,6 @@ class pimController extends Controller
             $imagePath    = public_path('public/resources/files/emp_job_description/');
 
             if (! File::exists($imagePath)) {
-
                 try {
                     File::makeDirectory($imagePath, 0755, true);
                 } catch (\Throwable $e) {
@@ -1286,7 +1285,22 @@ class pimController extends Controller
                     ]);
                 }
             }
-            $requestFile->move($imagePath, $imageName);
+
+            if (! is_writable($imagePath)) {
+                return response()->json([
+                    'messege' => 'Upload directory is not writable. Please contact system administrator.',
+                    'types'   => 'e',
+                ]);
+            }
+
+            try {
+                $requestFile->move($imagePath, $imageName);
+            } catch (\Throwable $e) {
+                return response()->json([
+                    'messege' => 'Unable to store Job Description file. Please try again.',
+                    'types'   => 'e',
+                ]);
+            }
 
             $emps->jd_attachment_path = 'public/resources/files/emp_job_description/' . $imageName;
             $emps->jd_file_name       = $originalName;
