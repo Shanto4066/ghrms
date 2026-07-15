@@ -1,64 +1,63 @@
 <?php
-
 namespace App\Http\Controllers\PIM;
 
-use Exception;
-use Carbon\Carbon;
-use App\Models\User;
-use App\Models\emp\Emp;
-use App\Models\role\Role;
-use Illuminate\Http\Request;
-use App\Models\emp\emp_health;
-use App\Models\emp\emp_contact;
-use App\Models\emp\emp_language;
-use App\Models\emp\emp_training;
-use App\Models\emp_multiple_acl;
-use Yajra\DataTables\DataTables;
-use App\Models\emp\emp_education;
-use App\Models\emp\emp_reference;
-use App\Models\Salarys\salary_ds;
-use App\Models\Salarys\salary_ms;
-use App\Models\emp\emp_employment;
-use App\Models\emp\EmploymentType;
-use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
-use App\Models\payroll\Payroll_item;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Hash;
-use App\Models\payroll\Payroll_master;
-use App\Models\company\company_bu_levels;
-use PhpOffice\PhpSpreadsheet\Spreadsheet;
-use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
-use App\Models\company\company_sbu_levels;
 use App\Models\company\company_brand_levels;
+use App\Models\company\company_bu_levels;
+use App\Models\company\company_sbu_levels;
 use App\Models\departments;
 use App\Models\designations;
+use App\Models\emp\Emp;
+use App\Models\emp\EmploymentType;
+use App\Models\emp\emp_contact;
+use App\Models\emp\emp_education;
+use App\Models\emp\emp_employment;
+use App\Models\emp\emp_health;
+use App\Models\emp\emp_language;
+use App\Models\emp\emp_reference;
+use App\Models\emp\emp_training;
+use App\Models\emp_multiple_acl;
+use App\Models\payroll\Payroll_item;
+use App\Models\payroll\Payroll_master;
+use App\Models\role\Role;
+use App\Models\Salarys\salary_ds;
+use App\Models\Salarys\salary_ms;
+use App\Models\User;
 use App\Support\PimScope;
+use Carbon\Carbon;
+use Exception;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Response;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use Yajra\DataTables\DataTables;
 
 class pimController extends Controller
 {
     public function indexNew(Request $request)
     {
 
-        $emp_types         = EmploymentType::get();
-        $emp               = Emp::where('id', $request->emp)->first();
+        $emp_types = EmploymentType::get();
+        $emp       = Emp::where('id', $request->emp)->first();
 
         if ($emp) {
             PimScope::assertCanAccessEmployee(Auth::user()->role_id, $emp->company_type, $emp->company_id);
         }
 
-        $emp_edus          = emp_education::where('emp_mid', $request->emp)->get();
-        $emp_trainings     = emp_training::where('emp_mid', $request->emp)->get();
-        $emp_languages     = emp_language::where('emp_mid', $request->emp)->get();
-        $emp_employments   = emp_employment::where('emp_mid', $request->emp)->get();
-        $emp_references    = emp_reference::where('emp_mid', $request->emp)->get();
-        $emp_contact       = emp_contact::where('emp_mid', $request->emp)->first();
-        $emp_health        = emp_health::where('emp_mid', $request->emp)->first();
-        $emp_service_multi = emp_multiple_acl::where('emp_mid', $request->emp)->get('emp_ids');
-        $user_info         = User::where('emp_id', $request->emp)->first();
-        $loggedInRoleId    = Auth::user()->role_id;
+        $emp_edus            = emp_education::where('emp_mid', $request->emp)->get();
+        $emp_trainings       = emp_training::where('emp_mid', $request->emp)->get();
+        $emp_languages       = emp_language::where('emp_mid', $request->emp)->get();
+        $emp_employments     = emp_employment::where('emp_mid', $request->emp)->get();
+        $emp_references      = emp_reference::where('emp_mid', $request->emp)->get();
+        $emp_contact         = emp_contact::where('emp_mid', $request->emp)->first();
+        $emp_health          = emp_health::where('emp_mid', $request->emp)->first();
+        $emp_service_multi   = emp_multiple_acl::where('emp_mid', $request->emp)->get('emp_ids');
+        $user_info           = User::where('emp_id', $request->emp)->first();
+        $loggedInRoleId      = Auth::user()->role_id;
         $allowedCompanyTypes = PimScope::allowedCompanyTypes($loggedInRoleId) ?? ['BU', 'SBU', 'BO'];
         if ($emp && $emp->company_type && ! in_array($emp->company_type, $allowedCompanyTypes, true)) {
             $allowedCompanyTypes[] = $emp->company_type;
@@ -237,8 +236,8 @@ class pimController extends Controller
 
         $rowId = $request->input('id');
 
-        $emps = Emp::where(['id' => $rowId]);
-        $existingEmp = $emps->exists() ? Emp::find($rowId) : null;
+        $emps         = Emp::where(['id' => $rowId]);
+        $existingEmp  = $emps->exists() ? Emp::find($rowId) : null;
         $existingUser = $existingEmp ? User::where('emp_id', $rowId)->first() : null;
 
         PimScope::validateEmployeeGeneral(
@@ -449,9 +448,9 @@ class pimController extends Controller
         $emps->emp_type        = $request->employee_status;
         $emps->doj             = $request->joining_date;
         $emps->probation_month = $request->probation;                 // 6 month
-        // $emps->confirmation_due = $request->due_date;
+                                                                      // $emps->confirmation_due = $request->due_date;
         $emps->confirmation_due = $new_date;                          // auto
-        // $emps->confirmation_date = $request->confirmation_due; // auto
+                                                                      // $emps->confirmation_date = $request->confirmation_due; // auto
         $emps->confirmation_date = $request->confirmation_date ?? ''; // auto
         $emps->line_manager      = $request->line_man;
         $emps->hobu              = $request->hobu;
@@ -990,7 +989,7 @@ class pimController extends Controller
 
     public function getCompany(Request $request)
     {
-        $mid = DB::select('select ifnull(max(machine_id),100000)+1 maid from emps');
+        $mid    = DB::select('select ifnull(max(machine_id),100000)+1 maid from emps');
         $roleId = Auth::user()->role_id;
 
         if ($request->pType == 'BU') {
@@ -1086,8 +1085,8 @@ class pimController extends Controller
 
     public function pimProfileView(Request $request)
     {
-        $emp_id          = $request->emp;
-        $emp             = Emp::where('id', $emp_id)->first();
+        $emp_id = $request->emp;
+        $emp    = Emp::where('id', $emp_id)->first();
         PimScope::assertCanAccessEmployee(Auth::user()->role_id, $emp?->company_type, $emp?->company_id);
         $user_info       = User::where('emp_id', $emp_id)->first();
         $emp_edus        = emp_education::where('emp_mid', $request->emp)->get();
@@ -1258,6 +1257,44 @@ class pimController extends Controller
             'language_name'        => $lang->language_name ?? '',
             'language_proficiency' => $lang->proficiency ?? '',
         ]);
+    }
+
+    public function emp_jd_data_store(Request $request)
+    {
+        $emps = Emp::where('id', $request->emp_id)->first();
+        if ($request->hasFile('job_description_file')) {
+            if ($emps->jd_attachment_path) {
+                $oldFilePath = public_path($emps->jd_attachment_path);
+                if (File::exists($oldFilePath)) {
+                    File::delete($oldFilePath);
+                }
+            }
+
+            $requestFile  = $request->file('job_description_file');
+            $originalName = $requestFile->getClientOriginalName();
+            $imageName    = str_replace(' ', '', ($emps->emp_code ?? 'emp') . '-' . now()->format('dmY-') . time()) . '.' . $requestFile->extension();
+            $imagePath    = public_path('public/resources/files/emp_job_description/');
+
+            if (! File::exists($imagePath)) {
+
+                try {
+                    File::makeDirectory($imagePath, 0755, true);
+                } catch (\Throwable $e) {
+                    return response()->json([
+                        'messege' => 'Unable to create upload directory. Please contact system administrator.',
+                        'types'   => 'e',
+                    ]);
+                }
+            }
+            $requestFile->move($imagePath, $imageName);
+
+            $emps->jd_attachment_path = 'public/resources/files/emp_job_description/' . $imageName;
+            $emps->jd_file_name       = $originalName;
+        }
+
+        $emps->save();
+
+        return redirect()->back();
     }
 
     public function allContactStore(Request $request)
@@ -1576,14 +1613,14 @@ class pimController extends Controller
         foreach ($activeEmployees as $employee) {
             if ($employee->dob) {
 
-                $dob = Carbon::createFromFormat('Y-m-d', $employee->dob);
-                $now = Carbon::now();
+                $dob  = Carbon::createFromFormat('Y-m-d', $employee->dob);
+                $now  = Carbon::now();
                 $diff = $dob->diff($now);
-                $age = $diff->y . 'Y ' . $diff->m . 'M ' . $diff->d . 'D';
-                $dt = date_format($dob, "d-M-Y");
+                $age  = $diff->y . 'Y ' . $diff->m . 'M ' . $diff->d . 'D';
+                $dt   = date_format($dob, "d-M-Y");
             } else {
                 $age = '';
-                $dt = '';
+                $dt  = '';
             }
 
             $sheet->setCellValue('A' . $row, $employee->id);

@@ -137,21 +137,7 @@
                     </div>
                 </div>
             </div>
-            {{-- <div
-                class="mt-6 mt-lg-0 flex-1 d-flex align-items-center justify-content-center px-5 border-top border-lg-0 border-gray-200 dark-border-dark-5 pt-5 pt-lg-0">
-                <div class="text-center rounded-2 w-20 py-3">
-                    <div class="fw-medium text-theme-1 dark-text-theme-10 fs-xl">201</div>
-                    <div class="text-gray-600">Orders</div>
-                </div>
-                <div class="text-center rounded-2 w-20 py-3">
-                    <div class="fw-medium text-theme-1 dark-text-theme-10 fs-xl">1k</div>
-                    <div class="text-gray-600">Purchases</div>
-                </div>
-                <div class="text-center rounded-2 w-20 py-3">
-                    <div class="fw-medium text-theme-1 dark-text-theme-10 fs-xl">492</div>
-                    <div class="text-gray-600">Reviews</div>
-                </div>
-            </div> --}}
+
         </div>
         <ul class="nav nav-link-tabs flex-column flex-sm-row justify-content-center justify-content-lg-start"
             role="tablist">
@@ -508,6 +494,35 @@
                                 </div>
                             </div>
 
+                            <div class="col-md-12 mt-2">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+                                                <i class="fa fa-file fa-2x"></i>
+
+                                            </div>
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4> <span class="card-body-text"> Job Desctcription
+                                                        <span class="religion">
+                                                            {{ $emp->jd_attachment_path ?? 'Blank' }}
+                                                        </span>
+                                                    </span>
+                                                </h4>
+                                            </div>
+                                            <div class="col-md-1">
+                                                <button onclick="jd_edit_button();"
+                                                    class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center">
+                                                    <i class="fa fa-pencil" class="card-body-text"></i>
+                                                </button>
+
+                                            </div>
+                                            @include('profile.modal.JdModal')
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                 </div>
@@ -522,7 +537,6 @@
                 <div class="card" style="border-color: #34328f;">
                     <div class="card-body">
                         <div class="row mt-2">
-
                             <div class="col-md-12 mt-2">
                                 <div class="card">
                                     <div class="card-body">
@@ -576,27 +590,6 @@
                                 </div>
                             </div>
 
-                            {{-- <div class="col-md-12 mt-3">
-                                <div class="card">
-                                    <div class="card-body">
-                                        <div class="row">
-                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
-
-                                                <i class="fa fa-bangladeshi-taka-sign fa-2x"></i>
-                                            </div>
-                                            <div class="col-md-10 text-start p-0 py-1">
-                                                <h4> <span class="card-body-text"> Your Gross Salaray
-                                                        <b><i class="fa fa-bangladeshi-taka-sign"></i>
-                                                            {{ $emp->gross_salary ?? 'Blank' }}
-                                                        </b>
-                                                    </span>
-                                                </h4>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div> --}}
-
                             <div class="col-md-12 mt-3">
                                 <div class="card">
                                     <div class="card-body">
@@ -633,6 +626,27 @@
                                     </div>
                                 </div>
                             </div>
+                            {{-- <div class="col-md-12 mt-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-1 d-flex align-items-center justify-content-center mr-0">
+
+                                                <i class="fa fa-bangladeshi-taka-sign fa-2x"></i>
+                                            </div>
+                                            <div class="col-md-10 text-start p-0 py-1">
+                                                <h4> <span class="card-body-text"> Your Gross Salaray
+                                                        <b><i class="fa fa-bangladeshi-taka-sign"></i>
+                                                            {{ $emp->gross_salary ?? 'Blank' }}
+                                                        </b>
+                                                    </span>
+                                                </h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> --}}
+
                         </div>
                     </div>
                 </div>
@@ -1135,6 +1149,9 @@
 
         function religion_edit_button() {
             $('#religion_modal').modal('show');
+        }
+        function jd_edit_button() {
+            $('#jd_modal').modal('show');
         }
 
         function maritiarial_status_edit_button() {
