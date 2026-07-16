@@ -505,17 +505,18 @@
                                             </div>
                                             <div class="col-md-10 text-start p-0 py-1">
                                                 <h4> <span class="card-body-text"> Job Desctcription
-                                                    @if (isset($emp) && $emp->jd_attachment_path)
-                                                    <span class="religion">
-                                                        <a href="{{ route('pim.job-description.download', $emp->id) }}"
-                                                            class="btn btn-outline-primary btn-sm">
-                                                            <i data-feather="download" class="w-4 h-4"></i> Download
-                                                            Job Description
-                                                        </a>
-                                                        <small
-                                                            class="text-muted ms-2">{{ $emp->jd_file_name }}</small>
-                                                    </span>
-                                                    @endif
+                                                        @if (isset($emp) && $emp->jd_attachment_path)
+                                                            <span class="religion">
+                                                                <a href="{{ route('pim.job-description.download', $emp->id) }}"
+                                                                    class="btn btn-outline-primary btn-sm">
+                                                                    <i data-feather="download" class="w-4 h-4"></i>
+                                                                    Download
+                                                                    Job Description
+                                                                </a>
+                                                                <small
+                                                                    class="text-muted ms-2">{{ $emp->jd_file_name }}</small>
+                                                            </span>
+                                                        @endif
                                                     </span>
                                                 </h4>
                                             </div>
@@ -877,8 +878,154 @@
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f; width:100%;">
                     <div class="card-body">
+                        {{-- <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Education</a> --}}
+                        <a data-bs-toggle="modal" data-bs-target="#new-order-modal" class="w3-text-blue"
+                            style="cursor: pointer;">
+                            <i class="fa fa-plus"></i> New
+                        </a>
                         <div class="row mt-2">
-                            <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Education</a>
+                            <!-- BEGIN: education Modal -->
+                            <div id="new-order-modal" class="modal fade w3-animate-zoom" tabindex="-1"
+                                aria-hidden="true">
+                                <div class="modal-dialog modal-lg">
+                                    <div class="modal-content">
+                                        <!-- BEGIN: Modal Header -->
+                                        <div class="modal-header">
+                                            <h2 class="fw-medium fs-base me-auto">Add New Education Details</h2>
+                                        </div>
+                                        <!-- END: Modal Header -->
+                                        <!-- BEGIN: Modal Body -->
+                                        <form action="" id="form_education">
+
+                                            <div class="modal-body">
+
+                                                <input type="hidden" name="emp_mid" id="form_education_id"
+                                                    form="form_education" value="{{ $emp->id ?? '' }}">
+
+                                                <div class="row">
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" id="degree_name"
+                                                                    class="form-control" form="form_education"
+                                                                    placeholder="Enter Degree Name" name="degree_name"
+                                                                    autocomplete="off">
+                                                                <label for="tt8">Degree Name</label>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" form="form_education"
+                                                                    id="major" class="form-control"
+                                                                    placeholder="Enter Field Of Study (Major)"
+                                                                    name="major" autocomplete="off">
+                                                                <label for="tt8">Field Of Study (Major)</label>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" form="form_education"
+                                                                    id="edu_duration" class="form-control"
+                                                                    placeholder="Enter Duration" name="duration"
+                                                                    autocomplete="off">
+                                                                <label for="tt8">Duration</label>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" form="form_education"
+                                                                    id="institute_name" class="form-control"
+                                                                    placeholder="Enter Institution Name"
+                                                                    name="institute_name" autocomplete="off">
+                                                                <label for="tt8">Institution Name</label>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" form="form_education"
+                                                                    id="passing_year" class="form-control"
+                                                                    placeholder="Enter Passing Year" name="passing_year"
+                                                                    autocomplete="off">
+                                                                <label for="tt8">Passing Year</label>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" form="form_education"
+                                                                    id="edu_result" class="form-control"
+                                                                    placeholder="Enter Result" name="result"
+                                                                    autocomplete="off">
+                                                                <label for="tt8">Result</label>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" form="form_education"
+                                                                    id="board" class="form-control"
+                                                                    placeholder="Enter Result" name="board"
+                                                                    autocomplete="off">
+                                                                <label for="tt8">Board</label>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="file" form="form_education"
+                                                                    id="file" class="form-control"
+                                                                    placeholder="Enter Certificate Upload" name="file"
+                                                                    autocomplete="off">
+                                                                <label for="tt8">Certificate Upload</label>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                            <!-- END: Modal Body -->
+                                            <!-- BEGIN: Modal Footer -->
+                                            <div class="modal-footer text-end">
+                                                <button type="button" data-bs-dismiss="modal"
+                                                    class="btn-hover-sm color-11 hvr-grow me-5"><i data-feather="x"
+                                                        class="w-5 h-5"></i> Cancel</button>
+                                                <button onclick="educationFormCheck()" type="button"
+                                                    form="editDesigForm" class="btn-hover-sm color-5 hvr-grow"><i
+                                                        data-feather="save" class="w-5 h-5"></i>
+                                                    Save</button>
+                                            </div>
+                                        </form>
+                                        <!-- END: Modal Footer -->
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- END: education Modal -->
                             @if ($emp->edu_infos->count() > 0)
                                 @foreach ($emp->edu_infos as $edu)
                                     <div class="col-md-12 mt-2">
@@ -890,7 +1037,7 @@
 
                                                         <i class="fa fa-graduation-cap fa-2x"></i>
                                                     </div>
-                                                    <div class="col-md-10 text-start p-0 py-1">
+                                                    <div class="col-md-9 text-start p-0 py-1">
                                                         <h4> <span class="card-body-text"> Studied
                                                                 {{ $edu->degree_name }} at
                                                                 <b>{{ $edu->institute_name }}</b>
@@ -898,12 +1045,257 @@
                                                         </h4>
                                                         <h4>{{ $edu->passing_year }}</h4>
                                                     </div>
-                                                    <div class="col-md-1">
-                                                        <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                    <div class="col-md-2">
+                                                        <a href="{{ route('admin.deleteEducation', $edu->id) }}"
+                                                            class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
                                                             style="margin-top:5px;">
-                                                            <i class="fa fa-pencil" class="card-body-text"></i>
+                                                            <i class="ri-delete-bin-6-line"></i>
+                                                        </a>
+                                                        {{-- <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                            style="margin-top:5px; margin-right: 5px;">
+                                                            <i class="fa fa-download" class="card-body-text"></i>
+                                                        </div> --}}
+                                                        <button class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                            style="margin-top:5px; margin-right: 5px;"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#previewModal{{ $edu->id }}">
+                                                                <i class="ri-profile-line"></i>
+                                                            </button>
+                                                        <div class="modal fade" id="previewModal{{ $edu->id }}"
+                                                            tabindex="-1" aria-labelledby="exampleModalLabel"
+                                                            aria-hidden="true">
+                                                            <div class="modal-dialog modal-lg">
+                                                                <div class="modal-content">
+                                                                    <div class="modal-header">
+                                                                        <h1 class="modal-title fs-5"
+                                                                            id="exampleModalLabel">Preview Certificate
+                                                                        </h1>
+                                                                        <button type="button" class="btn-close"
+                                                                            data-bs-dismiss="modal"
+                                                                            aria-label="Close"></button>
+                                                                    </div>
+                                                                    <div class="modal-body">
+                                                                        <div class="row">
+
+                                                                            <div class="col-md-10 offset-1">
+                                                                                @if ($edu->file_type == 'pdf')
+                                                                                    <embed
+                                                                                        src="{{ asset('public/' . $edu->files) }}"
+                                                                                        width="600" height="500"
+                                                                                        alt="pdf" />
+                                                                                @endif
+                                                                                <img width="100%" width="100%"
+                                                                                    src="{{ asset('public/' . $edu->files) }}"
+                                                                                    alt="">
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="modal-footer">
+                                                                        <button type="button" class="btn btn-secondary"
+                                                                            data-bs-dismiss="modal">Close</button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
                                                         </div>
 
+                                                        <button style="margin: 5px 4px 0 0;" type="button"
+                                                            class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-cente"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#editEduModal{{ $edu->id }}">
+                                                            <i class="fa fa-pencil" style="margin-left:7px;"
+                                                                class="card-body-text"></i>
+                                                        </button>
+                                                        <!-- BEGIN: education Modal -->
+                                                        <div id="editEduModal{{ $edu->id }}"
+                                                            class="modal fade w3-animate-zoom" tabindex="-1"
+                                                            aria-hidden="true">
+                                                            <div class="modal-dialog modal-lg">
+                                                                <div class="modal-content">
+                                                                    <!-- BEGIN: Modal Header -->
+                                                                    <div class="modal-header">
+                                                                        <h2 class="fw-medium fs-base me-auto">Edit
+                                                                            Education Details</h2>
+                                                                    </div>
+                                                                    <!-- END: Modal Header -->
+                                                                    <!-- BEGIN: Modal Body -->
+                                                                    <form action="{{ route('pim-education-store') }}"
+                                                                        method="post" enctype="multipart/form-data">
+                                                                        @csrf
+                                                                        <div class="modal-body">
+                                                                            <input type="hidden" name="emp_mid"
+                                                                                id="form_education_id"
+                                                                                @isset($emp) value="{{ $emp->id }}"  @endisset>
+                                                                            <input type="hidden" name="id"
+                                                                                id=""
+                                                                                value="{{ $edu->id }}">
+                                                                            <input type="hidden" name="updateCheck"
+                                                                                id="" value="update">
+                                                                            <div class="row">
+                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                    <div class="form-group">
+                                                                                        <div
+                                                                                            class="form-label-group in-border">
+                                                                                            <input type="text"
+                                                                                                id="degree_name"
+                                                                                                class="form-control"
+                                                                                                placeholder="Enter Degree Name"
+                                                                                                value="{{ $edu->degree_name }}"
+                                                                                                name="degree_name"
+                                                                                                autocomplete="off">
+                                                                                            <label for="tt8">Degree
+                                                                                                Name</label>
+                                                                                        </div>
+
+                                                                                    </div>
+                                                                                </div>
+
+                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                    <div class="form-group">
+                                                                                        <div
+                                                                                            class="form-label-group in-border">
+                                                                                            <input type="text"
+                                                                                                id="major"
+                                                                                                class="form-control"
+                                                                                                placeholder="Enter Field Of Study (Major)"
+                                                                                                name="major"
+                                                                                                value="{{ $edu->major }}"
+                                                                                                autocomplete="off">
+                                                                                            <label for="tt8">Field
+                                                                                                Of Study (Major)</label>
+                                                                                        </div>
+
+                                                                                    </div>
+                                                                                </div>
+
+                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                    <div class="form-group">
+                                                                                        <div
+                                                                                            class="form-label-group in-border">
+                                                                                            <input type="text"
+                                                                                                id="edu_duration"
+                                                                                                class="form-control"
+                                                                                                placeholder="Enter Duration"
+                                                                                                name="duration"
+                                                                                                value="{{ $edu->duration }}"
+                                                                                                autocomplete="off">
+                                                                                            <label
+                                                                                                for="tt8">Duration</label>
+                                                                                        </div>
+
+                                                                                    </div>
+                                                                                </div>
+
+                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                    <div class="form-group mt-2">
+                                                                                        <div
+                                                                                            class="form-label-group in-border">
+                                                                                            <input type="text"
+                                                                                                id="institute_name"
+                                                                                                class="form-control"
+                                                                                                placeholder="Enter Institution Name"
+                                                                                                name="institute_name"
+                                                                                                value="{{ $edu->institute_name }}"
+                                                                                                autocomplete="off">
+                                                                                            <label
+                                                                                                for="tt8">Institution
+                                                                                                Name</label>
+                                                                                        </div>
+
+                                                                                    </div>
+                                                                                </div>
+
+                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                    <div class="form-group mt-2">
+                                                                                        <div
+                                                                                            class="form-label-group in-border">
+                                                                                            <input type="text"
+                                                                                                id="passing_year"
+                                                                                                class="form-control"
+                                                                                                placeholder="Enter Passing Year"
+                                                                                                value="{{ $edu->passing_year }}"
+                                                                                                name="passing_year"
+                                                                                                autocomplete="off">
+                                                                                            <label for="tt8">Passing
+                                                                                                Year</label>
+                                                                                        </div>
+
+                                                                                    </div>
+                                                                                </div>
+
+                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                    <div class="form-group mt-2">
+                                                                                        <div
+                                                                                            class="form-label-group in-border">
+                                                                                            <input type="text"
+                                                                                                id="edu_result"
+                                                                                                class="form-control"
+                                                                                                placeholder="Enter Result"
+                                                                                                name="result"
+                                                                                                value="{{ $edu->result }}"
+                                                                                                autocomplete="off">
+                                                                                            <label
+                                                                                                for="tt8">Result</label>
+                                                                                        </div>
+
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                    <div class="form-group mt-2">
+                                                                                        <div
+                                                                                            class="form-label-group in-border">
+                                                                                            <input type="text"
+                                                                                                id="board"
+                                                                                                class="form-control"
+                                                                                                placeholder="Enter Board"
+                                                                                                name="board"
+                                                                                                value="{{ $edu->board }}"
+                                                                                                autocomplete="off">
+                                                                                            <label
+                                                                                                for="tt8">Board</label>
+                                                                                        </div>
+
+                                                                                    </div>
+                                                                                </div>
+
+                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                    <div class="form-group mt-2">
+                                                                                        <div
+                                                                                            class="form-label-group in-border">
+                                                                                            <input type="file"
+                                                                                                id="file"
+                                                                                                class="form-control"
+                                                                                                placeholder="Enter Certificate Upload"
+                                                                                                name="file"
+                                                                                                autocomplete="off">
+                                                                                            <label
+                                                                                                for="tt8">Certificate
+                                                                                                Upload</label>
+                                                                                        </div>
+
+                                                                                    </div>
+                                                                                </div>
+
+                                                                            </div>
+                                                                        </div>
+                                                                        <!-- END: Modal Body -->
+                                                                        <!-- BEGIN: Modal Footer -->
+                                                                        <div class="modal-footer text-end">
+                                                                            <button type="button" data-bs-dismiss="modal"
+                                                                                class="btn-hover-sm color-11 hvr-grow me-5"><i
+                                                                                    data-feather="x" class="w-5 h-5"></i>
+                                                                                Cancel</button>
+                                                                            <button type="submit"
+                                                                                class="btn-hover-sm color-5 hvr-grow toastrDefaultSuccess"><i
+                                                                                    data-feather="save"
+                                                                                    class="w-5 h-5"></i>
+                                                                                Save</button>
+                                                                        </div>
+                                                                    </form>
+                                                                    <!-- END: Modal Footer -->
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <!-- END: education Modal -->
                                                     </div>
                                                 </div>
                                             </div>
@@ -1607,6 +1999,67 @@
                     }
                 }
             });
+        }
+
+        var eduValue = $("#form_education").serialize();
+
+        function educationFormCheck() {
+            var x = ['degree_name', 'major', 'edu_duration', 'institute_name', 'passing_year', 'edu_result', 'board'];
+
+            if (EmptyValueFocus(x)) {
+                educationSave();
+            }
+        }
+
+        function educationSave() {
+
+            var allInputs = $("#form_education").serialize();
+            var formData = new FormData(form_education);
+
+            if (eduValue == allInputs) {
+                message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
+            } else {
+                $.ajax({
+                    beforeSend: function() {
+                        $('#llogo').show();
+                    },
+                    error: function(res) {
+                        $('#llogo').hide();
+                        const ErrowArray = res.responseJSON['message'];
+                        const EE = res.responseJSON['exception'];
+                        const msgs = ErrowArray.split(':');
+                        if (EE == 'ErrorException') {
+
+                            message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                        } else {
+                            message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                        }
+                    },
+                    complete: function() {
+                        $('#llogo').hide();
+                    },
+                    type: 'POST',
+                    url: "{{ route('pim-education-store') }}",
+                    contentType: false,
+                    processData: false,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                    },
+                    data: formData,
+
+                    success: function(res) {
+                        if (res.types == 'e') {
+                            message(res.messege, '#FF0000', 'white', 'error', 'error');
+
+                        } else {
+
+                            window.location.href = "/profile";
+
+                            message(res.messege, '#29912b', 'white', 'error', 'Success');
+                        }
+                    }
+                });
+            }
         }
     </script>
     @include('profile.modal.allContactModal')
