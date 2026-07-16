@@ -878,7 +878,6 @@
             <div class="p-5 d-flex">
                 <div class="card" style="border-color: #34328f; width:100%;">
                     <div class="card-body">
-                        {{-- <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Education</a> --}}
                         <a data-bs-toggle="modal" data-bs-target="#new-order-modal" class="w3-text-blue"
                             style="cursor: pointer;">
                             <i class="fa fa-plus"></i> New
@@ -1051,16 +1050,14 @@
                                                             style="margin-top:5px;">
                                                             <i class="ri-delete-bin-6-line"></i>
                                                         </a>
-                                                        {{-- <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
-                                                            style="margin-top:5px; margin-right: 5px;">
-                                                            <i class="fa fa-download" class="card-body-text"></i>
-                                                        </div> --}}
-                                                        <button class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+
+                                                        <button
+                                                            class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
                                                             style="margin-top:5px; margin-right: 5px;"
-                                                                data-bs-toggle="modal"
-                                                                data-bs-target="#previewModal{{ $edu->id }}">
-                                                                <i class="ri-profile-line"></i>
-                                                            </button>
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#previewModal{{ $edu->id }}">
+                                                            <i class="ri-profile-line"></i>
+                                                        </button>
                                                         <div class="modal fade" id="previewModal{{ $edu->id }}"
                                                             tabindex="-1" aria-labelledby="exampleModalLabel"
                                                             aria-hidden="true">
@@ -1319,7 +1316,165 @@
                 <div class="card" style="border-color: #34328f; width:100%;">
                     <div class="card-body">
                         <div class="row mt-2">
-                            <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Training</a>
+                            <a data-bs-toggle="modal" data-bs-target="#new-training-modal" class="w3-text-blue"
+                                style="cursor: pointer;">
+                                <i class="fa fa-plus"></i> New
+                            </a>
+                            <!-- BEGIN: training Modal -->
+                            <div id="new-training-modal" class="modal fade w3-animate-zoom" tabindex="-1"
+                                aria-hidden="true">
+                                <div class="modal-dialog modal-lg">
+                                    <div class="modal-content">
+                                        <!-- BEGIN: Modal Header -->
+                                        <div class="modal-header">
+                                            <h2 class="fw-medium fs-base me-auto">Add New Training</h2>
+                                        </div>
+                                        <!-- END: Modal Header -->
+                                        <!-- BEGIN: Modal Body -->
+                                        <form id="form_training" action="">
+                                            <div class="modal-body">
+                                                <div class="row">
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" id="training_name"
+                                                                    class="form-control" form="form_training"
+                                                                    placeholder="Enter Training Name" name="traning_name"
+                                                                    autocomplete="off">
+                                                                <label for="tt8">Training Name</label>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" id="start_date"
+                                                                    class="form-control training_start_date"
+                                                                    placeholder="Start Date" name="start_date"
+                                                                    form="form_training" autocomplete="off"
+                                                                    data-single-mode="true">
+
+                                                                <label for="start_date">Start Date</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+
+                                                        <div class="form-group">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" id="end_date"
+                                                                    class="form-control training_end_date"
+                                                                    placeholder="End Date" name="end_date"
+                                                                    form="form_training" autocomplete="off"
+                                                                    data-single-mode="true">
+
+                                                                <label for="end_date">End Date</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" id="t_institute_name"
+                                                                    class="form-control" placeholder="Enter Where Trained"
+                                                                    form="form_training" name="institute_name"
+                                                                    autocomplete="off">
+                                                                <label for="tt8">Where Trained</label>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                    <input type="hidden" name="emp_mid" id="form_training_id"
+                                                        form="form_training" value="{{ $emp->id ?? '' }}">
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" id="training_duration"
+                                                                    class="form-control" placeholder="Enter Duration"
+                                                                    form="form_training" name="duration"
+                                                                    autocomplete="off">
+                                                                <label for="tt8">Duration</label>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" id="training_result"
+                                                                    class="form-control" placeholder="Enter Result"
+                                                                    form="form_training" name="result"
+                                                                    autocomplete="off">
+                                                                <label for="tt8">Result</label>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" id="effectiveness"
+                                                                    class="form-control" placeholder="Enter Effectiveness"
+                                                                    form="form_training" name="effectiveness"
+                                                                    autocomplete="off">
+                                                                <label for="tt8">Effectiveness</label>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" id="location" form="form_training"
+                                                                    class="form-control" placeholder="Enter location"
+                                                                    name="location" autocomplete="off">
+                                                                <label for="tt8">Location</label>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="file" id="certificate"
+                                                                    form="form_training" class="form-control"
+                                                                    placeholder="Enter Certificate Upload"
+                                                                    name="certificate" autocomplete="off">
+                                                                <label for="tt8">Certificate Upload</label>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <!-- END: Modal Body -->
+                                            <!-- BEGIN: Modal Footer -->
+                                            <div class="modal-footer text-end">
+                                                <button type="button" data-bs-dismiss="modal"
+                                                    class="btn-hover-sm color-11 hvr-grow me-5"><i data-feather="x"
+                                                        class="w-5 h-5"></i> Cancel</button>
+                                                <button onclick="trainingFormCheck()" type="button"
+                                                    class="btn-hover-sm color-5 hvr-grow"><i data-feather="save"
+                                                        class="w-5 h-5"></i> Save</button>
+                                            </div>
+                                        </form>
+
+                                        <!-- END: Modal Footer -->
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- END: training Modal -->
                             @if ($emp->edu_trainings->count() > 0)
                                 @foreach ($emp->edu_trainings as $training)
                                     <div class="col-md-12 mt-2">
@@ -1331,7 +1486,7 @@
 
                                                         <i class="fa fa-certificate fa-2x"></i>
                                                     </div>
-                                                    <div class="col-md-10 text-start p-0 py-1">
+                                                    <div class="col-md-9 text-start p-0 py-1">
                                                         <h4> <span class="card-body-text">
                                                                 {{ $training->traning_name }}
                                                                 From {{ $training->institute_name }}
@@ -1346,12 +1501,269 @@
                                                             ({{ $training->duration }})
                                                         </h4>
                                                     </div>
-                                                    <div class="col-md-1">
+                                                    <div class="col-md-2">
+                                                        <a href="{{ route('admin.deleteTraining', $training->id) }}"
+                                                            class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                            style="margin:5px 2px 1px 1px">
+                                                            <i class="ri-delete-bin-6-line hvr-buzz"></i>
+                                                        </a>
+
+                                                        <button
+                                                            class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                            style="margin:5px 4px 2px 4px;" data-bs-toggle="modal"
+                                                            data-bs-target="#previewAttachment{{ $training->id }}">
+                                                            <i class="ri-profile-line"></i>
+                                                        </button>
+
                                                         <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
-                                                            style="margin-top:5px;">
+                                                            style="margin-top:5px; cursor: pointer;" data-bs-toggle="modal"
+                                                            data-bs-target="#edit_training{{ $training->id }}">
                                                             <i class="fa fa-pencil" class="card-body-text"></i>
                                                         </div>
+                                                    </div>
+                                                    {{-- preview --}}
+                                                    <div class="modal fade" id="previewAttachment{{ $training->id }}"
+                                                        data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+                                                        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                                                        <div class="modal-dialog">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title" id="staticBackdropLabel">
+                                                                        Preview Attachment
+                                                                    </h5>
+                                                                    <button type="button" class="btn-close"
+                                                                        data-bs-dismiss="modal"
+                                                                        aria-label="Close"></button>
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    <div class="row">
 
+                                                                        <div class="col-md-10 offset-1">
+
+                                                                            <img width="100%" width="100%"
+                                                                                src="{{ asset('public/' . $training->certificates) }}"
+                                                                                alt="">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="modal-footer">
+                                                                    <button type="button" class="btn btn-secondary"
+                                                                        data-bs-dismiss="modal">Close</button>
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    {{-- ./preview --}}
+
+                                                    <!-- edit modal -->
+                                                    <div class="modal fade" id="edit_training{{ $training->id }}"
+                                                        data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+                                                        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                                                        <div class="modal-dialog modal-lg">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title" id="staticBackdropLabel">Edit
+                                                                        Training Details
+                                                                    </h5>
+                                                                    <button type="button" class="btn-close"
+                                                                        data-bs-dismiss="modal"
+                                                                        aria-label="Close"></button>
+                                                                </div>
+                                                                <form method="post"
+                                                                    action="{{ route('pim-training-store') }}"
+                                                                    enctype="multipart/form-data">
+                                                                    @csrf
+                                                                    <div class="modal-body">
+                                                                        <div class="row">
+                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                <div class="form-group">
+                                                                                    <div
+                                                                                        class="form-label-group in-border">
+                                                                                        <input type="text"
+                                                                                            id="training_name"
+                                                                                            class="form-control"
+                                                                                            placeholder="Enter Training Name"
+                                                                                            name="traning_name"
+                                                                                            autocomplete="off"
+                                                                                            value="{{ $training->traning_name }}">
+                                                                                        <label for="tt8">Training
+                                                                                            Name</label>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                <div class="form-group">
+                                                                                    <div
+                                                                                        class="form-label-group in-border">
+                                                                                        <input type="text"
+                                                                                            id="start_date"
+                                                                                            class="form-control training_start_date"
+                                                                                            placeholder="Start Date"
+                                                                                            name="start_date"
+                                                                                            autocomplete="off"
+                                                                                            value="{{ $training->start_date }}">
+
+                                                                                        <label for="start_date">Start
+                                                                                            Date</label>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
+
+                                                                                <div class="form-group">
+                                                                                    <div
+                                                                                        class="form-label-group in-border">
+                                                                                        <input type="text"
+                                                                                            id="end_date"
+                                                                                            class="form-control training_end_date"
+                                                                                            placeholder="End Date"
+                                                                                            name="end_date"
+                                                                                            autocomplete="off"
+                                                                                            value="{{ $training->end_date }}">
+
+                                                                                        <label for="end_date">End
+                                                                                            Date</label>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                <div class="form-group mt-2">
+                                                                                    <div
+                                                                                        class="form-label-group in-border">
+                                                                                        <input type="text"
+                                                                                            id="tinstitute_name"
+                                                                                            class="form-control"
+                                                                                            placeholder="Enter Where Trained"
+                                                                                            name="institute_name"
+                                                                                            value="{{ $training->institute_name }}"
+                                                                                            autocomplete="off">
+                                                                                        <label for="tt8">Where
+                                                                                            Trained</label>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                            </div>
+                                                                            <input type="hidden" name="emp_mid"
+                                                                                id="form_training_id"
+                                                                                @isset($emp) value="{{ $emp->id }}"  @endisset>
+                                                                            <input type="hidden" name="id"
+                                                                                id="form_training_id"
+                                                                                value="{{ $training->id }}">
+
+                                                                            <input type="hidden" name="updateCheck"
+                                                                                id="form_training_id" value="update">
+
+                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                <div class="form-group mt-2">
+                                                                                    <div
+                                                                                        class="form-label-group in-border">
+                                                                                        <input type="text"
+                                                                                            id="training_duration"
+                                                                                            class="form-control"
+                                                                                            placeholder="Enter Duration"
+                                                                                            value="{{ $training->duration }}"
+                                                                                            name="duration"
+                                                                                            autocomplete="off">
+                                                                                        <label
+                                                                                            for="tt8">Duration</label>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                <div class="form-group mt-2">
+                                                                                    <div
+                                                                                        class="form-label-group in-border">
+                                                                                        <input type="text"
+                                                                                            id="training_result"
+                                                                                            class="form-control"
+                                                                                            placeholder="Enter Result"
+                                                                                            value="{{ $training->result }}"
+                                                                                            name="result"
+                                                                                            autocomplete="off">
+                                                                                        <label
+                                                                                            for="tt8">Result</label>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                <div class="form-group mt-2">
+                                                                                    <div
+                                                                                        class="form-label-group in-border">
+                                                                                        <input type="text"
+                                                                                            id="effectiveness"
+                                                                                            class="form-control"
+                                                                                            placeholder="Enter Effectiveness"
+                                                                                            value="{{ $training->effectiveness }}"
+                                                                                            name="effectiveness"
+                                                                                            autocomplete="off">
+                                                                                        <label
+                                                                                            for="tt8">Effectiveness</label>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                <div class="form-group mt-2">
+                                                                                    <div
+                                                                                        class="form-label-group in-border">
+                                                                                        <input type="text"
+                                                                                            id="location"
+                                                                                            value="{{ $training->location }}"
+                                                                                            class="form-control"
+                                                                                            placeholder="Enter location"
+                                                                                            name="location"
+                                                                                            autocomplete="off">
+                                                                                        <label
+                                                                                            for="tt8">Location</label>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                <div class="form-group mt-2">
+                                                                                    <div
+                                                                                        class="form-label-group in-border">
+                                                                                        <input type="file"
+                                                                                            id="certificate"
+                                                                                            class="form-control"
+                                                                                            placeholder="Enter Certificate Upload"
+                                                                                            name="certificate"
+                                                                                            autocomplete="off">
+                                                                                        <label for="tt8">Certificate
+                                                                                            Upload</label>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                            </div>
+
+                                                                        </div>
+                                                                    </div>
+                                                                    <!-- END: Modal Body -->
+                                                                    <!-- BEGIN: Modal Footer -->
+                                                                    <div class="modal-footer text-end">
+                                                                        <button type="button" data-bs-dismiss="modal"
+                                                                            class="btn-hover-sm color-11 hvr-grow me-5"><i
+                                                                                data-feather="x" class="w-5 h-5"></i>
+                                                                            Cancel</button>
+                                                                        <button type="submit"
+                                                                            class="btn-hover-sm color-5 hvr-grow toastrDefaultSuccess"><i
+                                                                                data-feather="save" class="w-5 h-5"></i>
+                                                                            Save</button>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -2047,6 +2459,103 @@
                     },
                     data: formData,
 
+                    success: function(res) {
+                        if (res.types == 'e') {
+                            message(res.messege, '#FF0000', 'white', 'error', 'error');
+
+                        } else {
+
+                            window.location.href = "/profile";
+
+                            message(res.messege, '#29912b', 'white', 'error', 'Success');
+                        }
+                    }
+                });
+            }
+        }
+
+        // training save
+        $('.training_start_date').daterangepicker({
+            singleDatePicker: true,
+            autoApply: true,
+            showDropdowns: true,
+            autoUpdateInput: false,
+            readonly: true,
+            locale: {
+                format: "DD-MMM-YYYY",
+                cancelLabel: 'Clear'
+            },
+        });
+        $('.training_end_date').daterangepicker({
+            singleDatePicker: true,
+            autoApply: true,
+            showDropdowns: true,
+            autoUpdateInput: false,
+            readonly: true,
+            locale: {
+                format: "DD-MMM-YYYY",
+                cancelLabel: 'Clear'
+            },
+        });
+
+        $('input[name="start_date"]').on('apply.daterangepicker', function(ev, picker) {
+
+            $(this).val(picker.startDate.format('DD-MMM-Y'));
+        });
+        $('input[name="end_date"]').on('apply.daterangepicker', function(ev, picker) {
+
+            $(this).val(picker.startDate.format('DD-MMM-Y'));
+        });
+        var trainingValue = $("#form_training").serialize();
+
+        function trainingFormCheck() {
+            var x = ['training_name', 't_institute_name', 'training_duration', 'training_result', 'effectiveness',
+                'location'
+            ];
+
+            if (EmptyValueFocus(x)) {
+                trainingSave();
+            }
+        }
+
+        function trainingSave() {
+            var allInputs = $("#form_training").serialize();
+            var formData = new FormData(form_training);
+
+            formData.append('start_date', moment($('#start_date').val()).format("YYYY-MM-DD"));
+            formData.append('end_date', moment($('#end_date').val()).format("YYYY-MM-DD"));
+
+            if (trainingValue == allInputs) {
+                message('Nothing changed !', '#FECC43', '#1A389F', 'info', 'Info');
+            } else {
+                $.ajax({
+                    beforeSend: function() {
+                        $('#llogo').show();
+                    },
+                    error: function(res) {
+                        $('#llogo').hide();
+                        const ErrowArray = res.responseJSON['message'];
+                        const EE = res.responseJSON['exception'];
+                        const msgs = ErrowArray.split(':');
+                        if (EE == 'ErrorException') {
+
+                            message(ErrowArray, '#FF0000', 'white', 'error', 'Error');
+                        } else {
+                            message(msgs[2], '#FF0000', 'white', 'error', msgs[1]);
+                        }
+                    },
+                    complete: function() {
+                        $('#llogo').hide();
+                    },
+                    type: 'POST',
+                    url: "{{ route('pim-training-store') }}",
+                    processData: false,
+                    contentType: false,
+
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    data: formData,
                     success: function(res) {
                         if (res.types == 'e') {
                             message(res.messege, '#FF0000', 'white', 'error', 'error');
