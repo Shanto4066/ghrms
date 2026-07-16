@@ -2332,11 +2332,6 @@
                                                             </div>
                                                         </div>
 
-                                                        {{-- <a href="" class="btn btn-sm btn-danger hvr-grow "
-                                                            style="width: 50px; pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }} "><i
-                                                                class="ri-delete-bin-6-line hvr-buzz"></i>
-                                                        </a> --}}
-
                                                         <a href="{{ route('admin.deleteTraining',$emp_training->id) }}" style="width: 50px;"
                                                             class="btn btn-sm btn-danger hvr-grow">
                                                             <i class="ri-delete-bin-6-line hvr-buzz"></i>
@@ -2644,10 +2639,10 @@
                                                             </div>
                                                         </div>
 
-                                                        <a href="" class="btn btn-sm btn-danger hvr-grow "
+                                                        {{-- <a href="" class="btn btn-sm btn-danger hvr-grow "
                                                             style="width: 50px; pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }} "><i
                                                                 class="ri-delete-bin-6-line hvr-buzz"></i>
-                                                        </a>
+                                                        </a> --}}
                                                     </div>
 
                                                 </td>
@@ -2808,10 +2803,10 @@
                                                     </div>
                                                     <!-- END: language Modal -->
 
-                                                    <a href="" class="btn btn-sm btn-danger hvr-grow "
+                                                    {{-- <a href="" class="btn btn-sm btn-danger hvr-grow "
                                                         style="width: 50px; pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }} "><i
                                                             class="ri-delete-bin-6-line hvr-buzz"></i>
-                                                    </a>
+                                                    </a> --}}
                                                 </div>
 
                                             </td>
@@ -3484,10 +3479,10 @@
                                                         </div>
                                                     </div>
 
-                                                    <a href="" class="btn btn-sm btn-danger hvr-grow "
+                                                    {{-- <a href="" class="btn btn-sm btn-danger hvr-grow "
                                                         style="width: 50px; pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }} "><i
                                                             class="ri-delete-bin-6-line hvr-buzz"></i>
-                                                    </a>
+                                                    </a> --}}
                                                 </div>
 
                                             </td>
