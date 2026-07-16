@@ -317,6 +317,8 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::post('/deleteSalaryDistributionCompanyRow', [pimController::class, 'deleteSalaryDistributionCompanyRow'])->name('deleteSalaryDistributionCompanyRow');
     Route::post('/getSalaryDistributionAccountNo', [pimController::class, 'getSalaryDistributionAccountNo'])->name('getSalaryDistributionAccountNo');
 
+    Route::get('/delete/pim/eduction/{id}', [pimController::class, 'deleteEducation'])->name('admin.deleteEducation');
+    Route::get('/delete/pim/training/{id}', [pimController::class, 'deleteTraining'])->name('admin.deleteTraining');
     //Salary
     Route::get('/salary-process-index', [SalaryProcessDController::class, 'index'])->name('payroll.salary.process.index');
     Route::post('/SalaryProcess', [SalaryProcessDController::class, 'SalaryProcess'])->name('SalaryProcess');

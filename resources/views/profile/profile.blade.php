@@ -878,7 +878,7 @@
                 <div class="card" style="border-color: #34328f; width:100%;">
                     <div class="card-body">
                         <div class="row mt-2">
-                            {{-- <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Education</a> --}}
+                            <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Education</a>
                             @if ($emp->edu_infos->count() > 0)
                                 @foreach ($emp->edu_infos as $edu)
                                     <div class="col-md-12 mt-2">
@@ -898,13 +898,13 @@
                                                         </h4>
                                                         <h4>{{ $edu->passing_year }}</h4>
                                                     </div>
-                                                    {{-- <div class="col-md-1">
+                                                    <div class="col-md-1">
                                                         <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
                                                             style="margin-top:5px;">
                                                             <i class="fa fa-pencil" class="card-body-text"></i>
                                                         </div>
 
-                                                    </div> --}}
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -927,7 +927,7 @@
                 <div class="card" style="border-color: #34328f; width:100%;">
                     <div class="card-body">
                         <div class="row mt-2">
-                            {{-- <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Training</a> --}}
+                            <a href="" class="w3-text-blue"><i class="fa fa-plus"></i> Add Training</a>
                             @if ($emp->edu_trainings->count() > 0)
                                 @foreach ($emp->edu_trainings as $training)
                                     <div class="col-md-12 mt-2">
@@ -954,13 +954,13 @@
                                                             ({{ $training->duration }})
                                                         </h4>
                                                     </div>
-                                                    {{-- <div class="col-md-1">
+                                                    <div class="col-md-1">
                                                         <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
                                                             style="margin-top:5px;">
                                                             <i class="fa fa-pencil" class="card-body-text"></i>
                                                         </div>
 
-                                                    </div> --}}
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>

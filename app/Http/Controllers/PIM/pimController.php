@@ -1304,8 +1304,6 @@ class pimController extends Controller
         return redirect()->back();
     }
 
-
-
     public function allContactStore(Request $request)
     {
         $emp_id = Auth::user()->emp_id;
@@ -1661,5 +1659,51 @@ class pimController extends Controller
         header("Content-Disposition: attachment; filename=\"$filename\"");
         $writer->save('php://output');
         exit;
+    }
+
+    public function deleteEducation(Request $request)
+    {
+        $id = $request->id;
+
+        // Find the record first
+        $education = emp_education::find($id);
+
+        if ($education) {
+            // Delete the physical file if it exists
+            if ($education->files) {
+                $filePath = public_path($education->files);
+                if (File::exists($filePath)) {
+                    File::delete($filePath);
+                }
+            }
+
+            // Delete the database record
+            $education->delete();
+        }
+
+        return back()->with('success', 'Education record deleted successfully.');
+    }
+
+    public function deleteTraining(Request $request)
+    {
+        $id = $request->id;
+
+        // Find the record first
+        $training = emp_training::find($id);
+
+        if ($training) {
+            // Delete the physical file if it exists
+            if ($training->certificates) {
+                $filePath = public_path($training->certificates);
+                if (File::exists($filePath)) {
+                    File::delete($filePath);
+                }
+            }
+
+            // Delete the database record
+            $training->delete();
+        }
+
+        return back()->with('success', 'Training record deleted successfully.');
     }
 }
