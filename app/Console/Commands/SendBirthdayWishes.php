@@ -9,8 +9,6 @@ use Illuminate\Console\Command;
 use App\Mail\BirthdayWishMail;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-use Barryvdh\Debugbar\Facades\Debugbar;
-use App\Notifications\BirthdayNotification;
 
 class SendBirthdayWishes extends Command
 {
@@ -23,13 +21,21 @@ class SendBirthdayWishes extends Command
         $staticToEmail = 'myportal@galaxybd.com';
         // $staticBccEmail = 'shakaouth.hossain@galaxybd.com';
 
-        // Get employees whose birthday is today
-        $birthday_employees = v_emp_info::whereMonth('dob', $today->month)->whereDay('dob', $today->day)
-            ->where('emp_status', 'Active')->get();
+        // v_emp_info has no dob — filter via emps.dob
+        $birthday_employees = v_emp_info::query()
+            ->join('emps', 'emps.id', '=', 'v_emp_info.id')
+            ->whereMonth('emps.dob', $today->month)
+            ->whereDay('emps.dob', $today->day)
+            ->where('v_emp_info.emp_status', 'Active')
+            ->select('v_emp_info.*')
+            ->get();
 
-        Debugbar::info('Birthday employees found:', $birthday_employees->toArray());
+        if ($birthday_employees->isEmpty()) {
+            $this->info('No active employees with birthday today.');
+            return 0;
+        }
+
         foreach ($birthday_employees as $employee) {
-            // Send birthday wish to the employee
             try {
                 Mail::to($staticToEmail)->send(new BirthdayWishMail($employee));
                 $this->info("Birthday wish sent to {$employee->full_name}");
@@ -39,5 +45,6 @@ class SendBirthdayWishes extends Command
             }
         }
         $this->info('Birthday wishes sent successfully!');
+        return 0;
     }
 }
