@@ -47,7 +47,7 @@ class Kernel extends ConsoleKernel
             ->appendOutputTo(storage_path('logs/attendance-processing.log'));
 
         // Run late status update daily at 11:00 PM
-        // $schedule->command('attendance:update-late-status')->dailyAt('23:00');
+        $schedule->command('attendance:update-late-status')->dailyAt('23:00');
 
         // Optional: Run a cleanup command to remove old log files
         $schedule->command('logs:cleanup --days=30')->dailyAt('02:00');
@@ -60,7 +60,7 @@ class Kernel extends ConsoleKernel
      */
     protected function commands()
     {
-        $this->load(__DIR__.'/Commands');
+        $this->load(__DIR__ . '/Commands');
 
         require base_path('routes/console.php');
     }
