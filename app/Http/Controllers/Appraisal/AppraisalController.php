@@ -211,8 +211,7 @@ class AppraisalController extends Controller
             ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_active_id) {
                 $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
                     ->where('eas.year', '=', date('Y')); // 👈 add period filter
-            })
-            ->get();
+            })->get();
         $year = date('Y', strtotime($kpi_active->end_date));
         $app  = EmpAppraisalScore::where('emp_mid', $id)
             ->where('year', $year)
