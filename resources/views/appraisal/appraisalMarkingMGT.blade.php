@@ -96,10 +96,10 @@
                                 <div class=" mt-2">
                                     <span class="fw-bold">Staff Notes</span>
                                     <br>
-                                    <table class="table table-bordered table-sm mt-2">
+                                    <table class="table table-bordered table-sm mt-2" style="table-layout: fixed; width: 100%;">
                                         <tbody>
                                             <tr>
-                                                <td class="text-start">
+                                                <td class="text-start" style="word-break: break-all; white-space: normal;">
                                                     {{ $app->emp_note }}
                                                 </td>
                                             </tr>
@@ -569,7 +569,8 @@
                             <div class="mb-3 mt-4">
 
                                 <label class="form-label fw-bold">Comments & Remarks</label>
-                                <textarea class="form-control" id="remarkss" name="remarks" rows="3" placeholder="Enter your remarks here..."></textarea>
+                                <textarea class="form-control" id="remarkss" name="remarks" rows="3"
+                                    placeholder="Enter your remarks here..."></textarea>
                             </div>
                             <div class="text-end">
                                 <button type="button" class="btn btn-primary" onclick="submitAppraisal()">Submit
