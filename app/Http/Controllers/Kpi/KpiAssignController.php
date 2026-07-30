@@ -464,9 +464,9 @@ class KpiAssignController extends Controller
             $data = $query->where(function ($query) use ($userId) {
                 $query->where('v_emp_info.hobu_id', $userId)
                     ->orWhere('v_emp_info.lm_id', $userId)
-                    // ->orWhereIn('v_emp_info.lm_id', function ($subquery) use ($userId) {
-                    //     $subquery->select('id')->from('v_emp_info')->where('hobu_id', $userId);
-                    // })
+                    ->orWhereIn('v_emp_info.lm_id', function ($subquery) use ($userId) {
+                        $subquery->select('id')->from('v_emp_info')->where('hobu_id', $userId);
+                    })
                     ->orWhere('v_emp_info.id', $userId);
             })
                 ->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name')
