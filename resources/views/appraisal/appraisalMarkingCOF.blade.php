@@ -348,9 +348,11 @@
                                     <table class="table table-bordered table-sm mt-2">
                                         <tbody>
                                             <tr>
-                                                <td class="text-start" style="white-space: nowrap;">
-                                                    {{ $app->emp_note }}
-                                                </td>
+                                                <td class="text-start">
+                                                        <div style="word-break: break-all; max-width: 200px;">
+                                                            {{ $app->emp_note }}
+                                                        </div>
+                                                    </td>
                                             </tr>
                                         </tbody>
                                     </table>
