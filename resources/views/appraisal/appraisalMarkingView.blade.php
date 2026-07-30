@@ -341,6 +341,26 @@
                                 </table>
                             </div>
 
+                            @isset($kpi_assign[0]->emp_note)
+                                <div class=" mt-2">
+                                    <div class="d-flex  justify-content-between">
+                                        <span class="fw-bold"> Staff Notes</span>
+                                    </div>
+
+                                    <table class="table table-bordered table-sm mt-2"
+                                        style="table-layout: fixed; width: 100%;">
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-start" style="word-break: break-all; white-space: normal;">
+                                                    {{ $kpi_assign[0]->emp_note }}
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            @endisset
+
 
                             <div class=" mt-2">
                                 <span class="fw-bold">Other Recommendation</span>
@@ -447,7 +467,8 @@
                                                 <td class="text-center"> <span id="current_gross">
                                                         {{ $kpi_assign[0]->gross_salary }} </span></td>
                                                 <td class="text-center">{{ $kpi_assign[0]->incremented_amount }}</td>
-                                                <td class="text-center">{{ number_format($kpi_assign[0]->lm_salary_increment, 0) }}</td>
+                                                <td class="text-center">
+                                                    {{ number_format($kpi_assign[0]->lm_salary_increment, 0) }}</td>
                                                 <td class="text-center">
                                                     {{ number_format($kpi_assign[0]->gross_salary + $kpi_assign[0]->incremented_amount + $kpi_assign[0]->lm_salary_increment, 0) }}
                                                 </td>
