@@ -72,7 +72,7 @@ class KpiAssignController extends Controller
             $userId = Auth::user()->emp_id;
             $kpis   = Kpi::with('kra', 'kra.department')
             // ->where('department_id', Auth::user()->emp_detail->department_id)
-                ->whereIn('department_id', $users_in_charge_depts)
+                // ->whereIn('department_id', $users_in_charge_depts)
                 ->where('created_by', Auth::user()->id)
                 ->get();
 
