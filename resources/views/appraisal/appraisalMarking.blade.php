@@ -619,7 +619,7 @@
 
                                             <tbody>
                                                 <tr>
-                                                    <td class="text-start">
+                                                    <td class="text-start" style="white-space: nowrap;">
                                                         {{ $app->emp_note }}
                                                     </td>
 
