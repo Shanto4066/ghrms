@@ -460,7 +460,7 @@ class KpiAssignController extends Controller
         } else {
             $userId = Auth::user()->emp_id;
 
-            // Apply the same hierarchical access logic
+            // Apply the same hierarchical access logic nned change
             $data = $query->where(function ($query) use ($userId) {
                 $query->where('v_emp_info.hobu_id', $userId)
                     ->orWhere('v_emp_info.lm_id', $userId)
