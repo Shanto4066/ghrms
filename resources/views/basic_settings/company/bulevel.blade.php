@@ -35,11 +35,11 @@
                             @foreach ($company_sbu_levels as $company_sbu_level)
                             <div class="accordion-header">
                                 {{ $company_sbu_level->sbu_name }}
-                                {{-- <div class="buttons">
-                                    <a href="{{ route('brandlevel', ['sbuId' => $company_sbu_level->id, 'sbuname' => $company_sbu_level->sbu_name]) }}" data-theme="light" class="tooltip" title="Add Under This"><i data-feather="plus-circle"></i></a>
-                                    <a href="{{ route('sbuLevelEdit', [$company_sbu_level->id]) }}"  class="tooltip" title="Edit This Company"><i data-feather="edit"></i></a>
-                                    <a href="{{ route('del_sbu', [$company_sbu_level->id]) }}"  class="tooltip" title="Delete This Company" style="pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }} "><i data-feather="trash"></i></a>
-                                </div> --}}
+                                <div class="buttons">
+                                    <a href="{{ route('brandlevel', ['sbuId' => $company_sbu_level->id, 'sbuname' => $company_sbu_level->sbu_name]) }}" data-theme="light" class="btn btn-sm btn-success" title="Add Under This"><i data-feather="plus-circle"></i></a>
+                                    {{-- <a href="{{ route('sbuLevelEdit', [$company_sbu_level->id]) }}"  class="btn btn-sm btn-success" title="Edit This Company"><i data-feather="edit"></i></a>
+                                    <a href="{{ route('del_sbu', [$company_sbu_level->id]) }}"  class="btn btn-sm btn-success" title="Delete This Company" style="pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }} "><i data-feather="trash"></i></a> --}}
+                                </div>
                             </div>
                             <div class="accordion-body">
                                 <div class="accordion-group" data-behavior="accordion" data-multiple="true">
