@@ -64,6 +64,7 @@ class pimController extends Controller
         }
 
         $roles = PimScope::filterRoles(Role::where('status', 1)->get(), $loggedInRoleId);
+
         if ($user_info && $user_info->role_id && ! $roles->contains('id', $user_info->role_id)) {
             $currentRole = Role::find($user_info->role_id);
             if ($currentRole) {
