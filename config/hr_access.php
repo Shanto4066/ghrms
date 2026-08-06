@@ -60,7 +60,7 @@ return [
             'companies' => [
                 'SBU' => [12],
             ],
-            'assignable_roles' => [3, 13],
+            'assignable_roles' => [3, 13,4,5],
         ],
     ],
 
