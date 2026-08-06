@@ -345,15 +345,17 @@
                                 <div class=" mt-2">
                                     <span class="fw-bold">Staff Notes</span>
                                     <br>
-                                    <table class="table table-bordered table-sm mt-2">
-                                        <tbody>
-                                            <tr>
-                                                <td class="text-start">
-                                                    {{ $app->emp_note }}
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                                    <table class="table table-bordered table-sm mt-2"
+                                            style="table-layout: fixed; width: 100%;">
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-start"
+                                                        style="word-break: break-all; white-space: normal;">
+                                                        {{ $app->emp_note }}
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
                                 </div>
                             @endisset
 

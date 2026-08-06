@@ -72,8 +72,16 @@ class KpiAssignController extends Controller
             array_push($users_in_charge_depts, $deptId);
             $userId = Auth::user()->emp_id;
             $kpis   = Kpi::with('kra', 'kra.department')
+<<<<<<< HEAD
                 // ->where('department_id', Auth::user()->emp_detail->department_id)
                 ->whereIn('department_id', $users_in_charge_depts)
+||||||| 23252cca
+            // ->where('department_id', Auth::user()->emp_detail->department_id)
+                ->whereIn('department_id', $users_in_charge_depts)
+=======
+            // ->where('department_id', Auth::user()->emp_detail->department_id)
+                // ->whereIn('department_id', $users_in_charge_depts)
+>>>>>>> 649a7869d4d40dc83653d6354da90dfbc00e547e
                 ->where('created_by', Auth::user()->id)
                 ->get();
 
@@ -461,7 +469,7 @@ class KpiAssignController extends Controller
         } else {
             $userId = Auth::user()->emp_id;
 
-            // Apply the same hierarchical access logic
+            // Apply the same hierarchical access logic nned change
             $data = $query->where(function ($query) use ($userId) {
                 $query->where('v_emp_info.hobu_id', $userId)
                     ->orWhere('v_emp_info.lm_id', $userId)

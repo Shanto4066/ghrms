@@ -96,7 +96,7 @@ class KpiController extends Controller
                 $query->select('kpi_id', DB::raw('COUNT(*) as assignment_count'))
                     ->groupBy('kpi_id');
             }])
-                ->whereIn('kpis.department_id', $users_in_charge_depts)
+                // ->whereIn('kpis.department_id', $users_in_charge_depts)
                 ->where('kpis.created_by', Auth::user()->id)
                 ->get();
         }
