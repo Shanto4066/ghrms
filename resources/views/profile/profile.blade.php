@@ -1540,9 +1540,16 @@
 
                                                                         <div class="col-md-10 offset-1">
 
+                                                                            @if ($training->file_type == 'pdf')
+                                                                                    <embed
+                                                                                        src="{{ asset('public/' . $training->certificates) }}"
+                                                                                        width="600" height="500"
+                                                                                        alt="pdf" />
+                                                                                @endif
                                                                             <img width="100%" width="100%"
                                                                                 src="{{ asset('public/' . $training->certificates) }}"
                                                                                 alt="">
+
                                                                         </div>
                                                                     </div>
                                                                 </div>
