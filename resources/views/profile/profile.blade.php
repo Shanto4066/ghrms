@@ -1542,8 +1542,7 @@
                                                                         <div class="col-md-10 offset-1">
 
                                                                             @php
-                                                                                $extension = strtolower(
-                                                                                    pathinfo($training->certificates,PATHINFO_EXTENSION,),);
+                                                                                $extension = strtolower(pathinfo($training->certificates, PATHINFO_EXTENSION));
                                                                             @endphp
 
                                                                             @if ($extension == 'pdf')
