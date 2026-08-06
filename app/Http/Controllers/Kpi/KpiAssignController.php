@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Kpi;
 
 use App\Http\Controllers\Controller;
@@ -39,7 +40,7 @@ class KpiAssignController extends Controller
             array_push($users_in_charge_depts, $deptId);
             $userId = Auth::user()->emp_id;
             $kpis   = Kpi::with('kra', 'kra.department')
-            // ->where('department_id', Auth::user()->emp_detail->department_id)
+                // ->where('department_id', Auth::user()->emp_detail->department_id)
                 ->whereIn('department_id', $users_in_charge_depts)
                 ->where('created_by', Auth::user()->id)
                 ->get();
@@ -71,7 +72,7 @@ class KpiAssignController extends Controller
             array_push($users_in_charge_depts, $deptId);
             $userId = Auth::user()->emp_id;
             $kpis   = Kpi::with('kra', 'kra.department')
-            // ->where('department_id', Auth::user()->emp_detail->department_id)
+                // ->where('department_id', Auth::user()->emp_detail->department_id)
                 ->whereIn('department_id', $users_in_charge_depts)
                 ->where('created_by', Auth::user()->id)
                 ->get();
@@ -192,7 +193,7 @@ class KpiAssignController extends Controller
         $final_comment = EmpAppraisalScore::where('emp_mid', $userId)->where('year', $year)->first();
 
         // dd($data->count());
-        return view('kpi.mykpi.index', compact('data','final_comment','year'));
+        return view('kpi.mykpi.index', compact('data', 'final_comment', 'year'));
     }
 
     public function submitFinalComment(Request $request)
@@ -202,13 +203,13 @@ class KpiAssignController extends Controller
         $app = EmpAppraisalScore::where('emp_mid', $request->emp_mid)
             ->where('year', $request->year)
             ->first();
-        if($app){
+        if ($app) {
             $app->emp_note = $request->final_comment;
             $app->emp_mid = $request->emp_id;
 
             $app->year = $request->year;
             $app->save();
-        }else{
+        } else {
             $app = new EmpAppraisalScore();
             $app->emp_mid = $request->emp_id;
             $app->year = $request->year;
@@ -216,7 +217,7 @@ class KpiAssignController extends Controller
             $app->save();
         }
 
-        return response()->json(['success' => true,'message' => 'Final comment submitted successfully', 'data' => $app]);
+        return response()->json(['success' => true, 'message' => 'Final comment submitted successfully', 'data' => $app]);
     }
 
     public function myKpiData(Request $request)
@@ -256,16 +257,16 @@ class KpiAssignController extends Controller
 
             $kpiAssign = KpiAssign::findOrFail($kpiAssignId);
 
-            if (($kpiAssign->measure_by == 'Time to Resolve') || ($kpiAssign->measure_by == 'Hours Log') || ($kpiAssign->measure_by == 'Days') || ($kpiAssign->measure_by == 'Weeks') || ($kpiAssign->measure_by == 'Months') || ($kpiAssign->measure_by =='Deadline')) {
+            if (($kpiAssign->measure_by == 'Time to Resolve') || ($kpiAssign->measure_by == 'Hours Log') || ($kpiAssign->measure_by == 'Days') || ($kpiAssign->measure_by == 'Weeks') || ($kpiAssign->measure_by == 'Months') || ($kpiAssign->measure_by == 'Deadline')) {
 
-                 $kpiPerformance = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->where('frequency_value', $frequencyValue)->first();
+                $kpiPerformance = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->where('frequency_value', $frequencyValue)->first();
 
 
                 if ($kpiPerformance) {
                     //update
                     $kpiPerformance->own_assessment = $ownAssessment;
                     $kpiPerformance->own_comment    = $request->own_comment; // own comment
-                                                                             // $kpiPerformance->next_goal = $request->next_goal; // next goal
+                    // $kpiPerformance->next_goal = $request->next_goal; // next goal
                     $kpiPerformance->updated_by = Auth::id();
                     $kpiPerformance->save();
                 } else {
@@ -275,7 +276,7 @@ class KpiAssignController extends Controller
                     $kpiPerformance->frequency_value = $frequencyValue;
                     $kpiPerformance->own_assessment  = $ownAssessment;
                     $kpiPerformance->own_comment     = $request->own_comment; // own comment
-                                                                              // $kpiPerformance->next_goal = $request->next_goal; // next goal
+                    // $kpiPerformance->next_goal = $request->next_goal; // next goal
                     $kpiPerformance->created_by = Auth::id();
                     $kpiPerformance->save();
                 }
@@ -329,8 +330,6 @@ class KpiAssignController extends Controller
                 } else {
                     $kpiAssign->achive_weight = $achive_weight_calculation;
                 }
-
-
             } else {
 
                 $kpiPerformance = KpiPerformance::where('kpi_assign_id', $kpiAssignId)->where('frequency_value', $frequencyValue)->first();
@@ -339,7 +338,7 @@ class KpiAssignController extends Controller
                     //update
                     $kpiPerformance->own_assessment = $ownAssessment;
                     $kpiPerformance->own_comment    = $request->own_comment; // own comment
-                                                                             // $kpiPerformance->next_goal = $request->next_goal; // next goal
+                    // $kpiPerformance->next_goal = $request->next_goal; // next goal
                     $kpiPerformance->updated_by = Auth::id();
                     $kpiPerformance->save();
                 } else {
@@ -349,7 +348,7 @@ class KpiAssignController extends Controller
                     $kpiPerformance->frequency_value = $frequencyValue;
                     $kpiPerformance->own_assessment  = $ownAssessment;
                     $kpiPerformance->own_comment     = $request->own_comment; // own comment
-                                                                              // $kpiPerformance->next_goal = $request->next_goal; // next goal
+                    // $kpiPerformance->next_goal = $request->next_goal; // next goal
                     $kpiPerformance->created_by = Auth::id();
                     $kpiPerformance->save();
                 }
@@ -435,10 +434,12 @@ class KpiAssignController extends Controller
             DB::raw('count(kpi_assigns.id) as total_kpi'),
             'v_emp_info.full_name',
             'v_emp_info.desig_name',
-            'v_emp_info.depart_name', 'v_emp_info.lm_name', 'v_emp_info.hobu_name', 'v_emp_info.cof_name'
+            'v_emp_info.depart_name',
+            'v_emp_info.lm_name',
+            'v_emp_info.hobu_name',
+            'v_emp_info.cof_name'
         )->join('v_emp_info', 'kpi_assigns.emp_id', '=', 'v_emp_info.id')
-        ->where('period_id', $kpi_active_id)
-        ;
+            ->where('period_id', $kpi_active_id);
 
         if (Auth::user()->role_id == 1) {
             // Admin can see all KPI assignments
@@ -464,9 +465,9 @@ class KpiAssignController extends Controller
             $data = $query->where(function ($query) use ($userId) {
                 $query->where('v_emp_info.hobu_id', $userId)
                     ->orWhere('v_emp_info.lm_id', $userId)
-                    ->orWhereIn('v_emp_info.lm_id', function ($subquery) use ($userId) {
-                        $subquery->select('id')->from('v_emp_info')->where('hobu_id', $userId);
-                    })
+                    // ->orWhereIn('v_emp_info.lm_id', function ($subquery) use ($userId) {
+                    //     $subquery->select('id')->from('v_emp_info')->where('hobu_id', $userId);
+                    // })
                     ->orWhere('v_emp_info.id', $userId);
             })
                 ->groupBy('emp_id', 'v_emp_info.full_name', 'v_emp_info.desig_name', 'v_emp_info.depart_name')
@@ -566,10 +567,9 @@ class KpiAssignController extends Controller
     {
         $kpi_active_id = Kpi_period::where('status', 1)->first()->id;
         $kpiAssigns = KpiAssign::with('kpi')
-        ->where('period_id',$kpi_active_id)
-        ->where('emp_id', $id)->get();
+            ->where('period_id', $kpi_active_id)
+            ->where('emp_id', $id)->get();
 
         return response()->json($kpiAssigns);
-
     }
 }
