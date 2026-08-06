@@ -1497,7 +1497,7 @@
 
                                                             {{ date_format(new DateTime($training->start_date), 'd-M-Y') }}
                                                             to
-                                                            {{ date_format(new DateTime($training->to_date), 'd-M-Y') }}
+                                                            {{ date_format(new DateTime($training->end_date), 'd-M-Y') }}
                                                             ({{ $training->duration }})
                                                         </h4>
                                                     </div>
