@@ -1516,7 +1516,8 @@
                                                         </button>
 
                                                         <div class="edit-button-profile float-end border border-primary rounded-circle d-flex align-items-center justify-content-center"
-                                                            style="margin-top:5px; cursor: pointer;" data-bs-toggle="modal"
+                                                            style="margin-top:5px; cursor: pointer;"
+                                                            data-bs-toggle="modal"
                                                             data-bs-target="#edit_training{{ $training->id }}">
                                                             <i class="fa fa-pencil" class="card-body-text"></i>
                                                         </div>
@@ -1540,15 +1541,21 @@
 
                                                                         <div class="col-md-10 offset-1">
 
-                                                                            @if ($training->file_type == 'pdf')
-                                                                                    <embed
-                                                                                        src="{{ asset('public/' . $training->certificates) }}"
-                                                                                        width="600" height="500"
-                                                                                        alt="pdf" />
-                                                                                @endif
-                                                                            <img width="100%" width="100%"
-                                                                                src="{{ asset('public/' . $training->certificates) }}"
-                                                                                alt="">
+                                                                            @php
+                                                                                $extension = strtolower(
+                                                                                    pathinfo($training->certificates,PATHINFO_EXTENSION,),);
+                                                                            @endphp
+
+                                                                            @if ($extension == 'pdf')
+                                                                                <embed
+                                                                                    src="{{ asset('public/' . $training->certificates) }}"
+                                                                                    width="600" height="500"
+                                                                                    alt="pdf" />
+                                                                            @else
+                                                                                <img width="100%"
+                                                                                    src="{{ asset('public/' . $training->certificates) }}"
+                                                                                    alt="">
+                                                                            @endif
 
                                                                         </div>
                                                                     </div>
