@@ -405,10 +405,10 @@
         function edit(idd, kra_name, department_id, status) {
 
             var role = "{{ Auth::user()->role_id }}";
-            if (role != 1) {
-                message('You are not authorized to access this page!', '#FF0000', 'white', 'error', 'Error');
-                return false;
-            }
+            // if (role != 1) {
+            //     message('You are not authorized to access this page!', '#FF0000', 'white', 'error', 'Error');
+            //     return false;
+            // }
             $('#kra_name').val(kra_name);
             $('#kra_id').val(idd);
             $('.status').val(status).change();
