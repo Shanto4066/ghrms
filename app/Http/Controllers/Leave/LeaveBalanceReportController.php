@@ -18,6 +18,7 @@ class LeaveBalanceReportController extends Controller
         $departments = DB::table('departments')->select('id', 'depart_name')->orderBy('depart_name')->get();
 
         $empCodes = DB::table('v_emp_info')
+            ->where('emp_status', 'Active')
             ->whereNotNull('emp_code')
             ->where('emp_code', '!=', '')
             ->orderBy('emp_code')
@@ -39,7 +40,8 @@ class LeaveBalanceReportController extends Controller
     protected function buildQuery(Request $request)
     {
         $query = DB::table('leave_balance as lb')
-            ->join('v_emp_info as v', 'v.id', '=', 'lb.emp_id');
+            ->join('v_emp_info as v', 'v.id', '=', 'lb.emp_id')
+            ->where('v.emp_status', 'Active');
 
         if ($request->filled('emp_code')) {
             $query->where('v.emp_code', 'like', '%' . $request->emp_code . '%');
