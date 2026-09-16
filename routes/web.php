@@ -50,6 +50,7 @@ use App\Http\Controllers\payroll\PayrollMasterController;
 use App\Http\Controllers\role\AssingPermissionController;
 use App\Http\Controllers\Leave\InlieuDutyTravelController;
 use App\Http\Controllers\Leave\LeaveEntitlementController;
+use App\Http\Controllers\Leave\LeaveBalanceReportController;
 use App\Http\Controllers\Leave\LeaveResponsibleController;
 use App\Http\Controllers\contact\ContactDirectoryController;
 use App\Http\Controllers\Leave\DutyTravelApprovalController;
@@ -380,6 +381,11 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::get('/get-all-deducted-leave', [LeaveEntitlementController::class, 'getalldeductedLeave'])->name('get.all-deducted-leave');
     Route::post('/leave-deduction/{id}', [LeaveEntitlementController::class, 'deleteDeduction'])->name('get.deleteDeduction');
     Route::post('/store-leave-deduaction', [LeaveEntitlementController::class, 'storeLeaveDeducation'])->name('store.storeLeaveDeducation');
+
+    // leave_balance_report
+    Route::get('/leave-balance-list', [LeaveBalanceReportController::class, 'index'])->name('leave_balance_report');
+    Route::get('/leave-balance-list/get-data', [LeaveBalanceReportController::class, 'getData'])->name('leave_balance_report.get-data');
+    Route::get('/leave-balance-list/pdf', [LeaveBalanceReportController::class, 'pdfReport'])->name('leave_balance_report.pdf');
 
     // Leave Management
     Route::get('/leave-application', [LeaveController::class, 'index'])->name('leave_application');
