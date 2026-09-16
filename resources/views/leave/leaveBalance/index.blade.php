@@ -94,7 +94,17 @@
                 </div> --}}
                 <form id="filterForm">
                     <div class="row g-2">
-                        <div class="col-12 col-sm-6 col-lg-2">
+                        <div class="col-12 col-sm-6 col-lg-3">
+                            <label class="fs-sm fw-medium">Employee Code</label>
+                            <select name="emp_code" class="form-control form-control-sm select2 mt-1" id="emp_code_filter">
+                                <option value="">All</option>
+                                @foreach ($empCodes as $ec)
+                                    <option value="{{ $ec->emp_code }}">{{ $ec->full_name }} [{{ $ec->emp_code }}]</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-lg-3">
                             <label class="fs-sm fw-medium">Company Type</label>
                             <select name="company_type" class="form-control form-control-sm select2 mt-1" id="company_type">
                                 <option value="">All</option>
@@ -111,7 +121,7 @@
                             </select>
                         </div>
 
-                        <div class="col-12 col-sm-6 col-lg-2">
+                        <div class="col-12 col-sm-6 col-lg-3">
                             <label class="fs-sm fw-medium">Department</label>
                             <select name="department_id" class="form-control form-control-sm select2 mt-1" id="department_id">
                                 <option value="">All Departments</option>
@@ -121,7 +131,7 @@
                             </select>
                         </div>
 
-                        <div class="col-12 col-sm-6 col-lg-2">
+                        <div class="col-12 col-sm-6 col-lg-3">
                             <label class="fs-sm fw-medium">Leave Type</label>
                             <select name="leave_type_id" class="form-control form-control-sm select2 mt-1" id="leave_type_id">
                                 <option value="">All Types</option>
@@ -131,7 +141,7 @@
                             </select>
                         </div>
 
-                        <div class="col-12 col-sm-6 col-lg-1">
+                        <div class="col-12 col-sm-6 col-lg-3">
                             <label class="fs-sm fw-medium">Year</label>
                             <select name="year" class="form-control form-control-sm select2 mt-1" id="year">
                                 @foreach ($years as $yr)
@@ -148,15 +158,15 @@
                     </div>
 
                     <div class="row g-2 mt-1">
-                        <div class="col-12 d-flex flex-wrap gap-1">
-                            <button type="button" class="btn btn-danger btn-sm" id="btnPdf">
-                                <i class="fa fa-file-pdf"></i> PDF
+                        <div class="col-12 d-flex flex-wrap justify-content-end gap-1">
+                            <button type="button" class="btn btn-danger" id="btnPdf">
+                                <i class="fa fa-file-pdf"></i> &nbsp PDF
                             </button>
-                            <button type="button" class="btn btn-success btn-sm" id="btnExcel">
-                                <i class="fa fa-file-excel"></i> Excel
+                            <button type="button" class="btn btn-success" id="btnExcel">
+                                <i class="fa fa-file-excel"></i> &nbsp Excel
                             </button>
-                            <button type="button" class="btn btn-secondary btn-sm" id="btnPrint">
-                                <i class="fa fa-print"></i> Print
+                            <button type="button" class="btn btn-secondary" id="btnPrint">
+                                <i class="fa fa-print"></i> &nbsp Print
                             </button>
                         </div>
                     </div>
@@ -384,6 +394,7 @@
                         url: "{{ route('leave_balance_report.get-data') }}",
                         type: 'get',
                         data: {
+                            emp_code: $('#emp_code_filter').val(),
                             company_type: $('#company_type').val(),
                             company_id: $('#company_id').val(),
                             department_id: $('#department_id').val(),
@@ -425,6 +436,7 @@
 
             $('#btnPdf').on('click', function() {
                 var params = $.param({
+                    emp_code: $('#emp_code_filter').val(),
                     company_type: $('#company_type').val(),
                     company_id: $('#company_id').val(),
                     department_id: $('#department_id').val(),

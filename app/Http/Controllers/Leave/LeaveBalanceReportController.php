@@ -17,6 +17,13 @@ class LeaveBalanceReportController extends Controller
 
         $departments = DB::table('departments')->select('id', 'depart_name')->orderBy('depart_name')->get();
 
+        $empCodes = DB::table('v_emp_info')
+            ->whereNotNull('emp_code')
+            ->where('emp_code', '!=', '')
+            ->orderBy('emp_code')
+            ->select('emp_code', 'full_name')
+            ->get();
+
         $leaveTypes = DB::table('leave_types')->where('status', 1)->orderBy('id')->select('id', 'leave_name')->get();
 
         $currentYear = (int) date('Y');
@@ -26,7 +33,7 @@ class LeaveBalanceReportController extends Controller
         }
         $years = $years->unique()->sortDesc()->values();
 
-        return view('leave.leaveBalance.index', compact('BU', 'SBU', 'BRAND', 'departments', 'leaveTypes', 'years', 'currentYear'));
+        return view('leave.leaveBalance.index', compact('BU', 'SBU', 'BRAND', 'departments', 'empCodes', 'leaveTypes', 'years', 'currentYear'));
     }
 
     protected function buildQuery(Request $request)
@@ -34,6 +41,9 @@ class LeaveBalanceReportController extends Controller
         $query = DB::table('leave_balance as lb')
             ->join('v_emp_info as v', 'v.id', '=', 'lb.emp_id');
 
+        if ($request->filled('emp_code')) {
+            $query->where('v.emp_code', 'like', '%' . $request->emp_code . '%');
+        }
         if ($request->filled('company_type')) {
             $query->where('v.company_type', $request->company_type);
         }
