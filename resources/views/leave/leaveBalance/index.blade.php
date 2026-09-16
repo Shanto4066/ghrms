@@ -196,6 +196,7 @@
         const leaveTypeIds = @json($leaveTypes->pluck('id'));
 
         let aTable = null;
+        let hasSearched = false;
 
         function prefixCompanyIds(data) {
             return data.map(function(item) {
@@ -345,6 +346,9 @@
                 serverSide: false,
                 pageLength: 10,
                 dom: 'lfrtip',
+                language: {
+                    emptyTable: 'Click "Search" to load leave balance data.'
+                },
                 buttons: [
                     {
                         extend: 'excelHtml5',
@@ -361,15 +365,24 @@
                         }
                     }
                 ],
-                ajax: {
-                    url: "{{ route('leave_balance_report.get-data') }}",
-                    type: 'get',
-                    data: function(d) {
-                        d.company_type = $('#company_type').val();
-                        d.company_id = $('#company_id').val();
-                        d.department_id = $('#department_id').val();
-                        d.year = $('#year').val();
+                ajax: function(data, callback, settings) {
+                    if (!hasSearched) {
+                        callback({
+                            data: []
+                        });
+                        return;
                     }
+                    $.ajax({
+                        url: "{{ route('leave_balance_report.get-data') }}",
+                        type: 'get',
+                        data: {
+                            company_type: $('#company_type').val(),
+                            company_id: $('#company_id').val(),
+                            department_id: $('#department_id').val(),
+                            year: $('#year').val(),
+                        },
+                        success: callback
+                    });
                 },
                 columnDefs: [{
                     defaultContent: '-',
@@ -383,6 +396,7 @@
             });
 
             $('#search').on('click', function() {
+                hasSearched = true;
                 aTable.ajax.reload();
             });
 
