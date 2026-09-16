@@ -165,9 +165,9 @@
                             <button type="button" class="btn btn-success" id="btnExcel">
                                 <i class="fa fa-file-excel"></i> &nbsp Excel
                             </button>
-                            <button type="button" class="btn btn-secondary" id="btnPrint">
+                            {{-- <button type="button" class="btn btn-secondary" id="btnPrint">
                                 <i class="fa fa-print"></i> &nbsp Print
-                            </button>
+                            </button> --}}
                         </div>
                     </div>
                 </form>
