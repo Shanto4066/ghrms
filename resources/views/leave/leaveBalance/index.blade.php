@@ -61,6 +61,22 @@
         #EntryTable td.lb-emp-col {
             text-align: left;
         }
+
+        #EntryTable_processing {
+            top: 60% !important;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 20px;
+            font-weight: 600;
+            letter-spacing: .3px;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, .35);
+        }
+
+        #EntryTable_processing i {
+            margin-right: 8px;
+        }
     </style>
 @endsection
 
@@ -324,16 +340,7 @@
 
             leaveTypeIds.forEach(function(id) {
                 var visible = !selected || selected == id;
-                $('.lt-group-' + id).toggle(visible);
-
-                if (aTable) {
-                    ['alloc', 'used', 'rem'].forEach(function(suffix) {
-                        var col = aTable.column('lt_' + id + '_' + suffix + ':name');
-                        if (col.length) {
-                            col.visible(visible);
-                        }
-                    });
-                }
+                $('#EntryTable .lt-group-' + id).toggle(visible);
             });
         }
 
@@ -347,7 +354,8 @@
                 pageLength: 10,
                 dom: 'lfrtip',
                 language: {
-                    emptyTable: 'Click "Search" to load leave balance data.'
+                    emptyTable: 'Click "Search" to load leave balance data.',
+                    processing: '<i class="fa fa-spinner fa-spin"></i> Searching...'
                 },
                 buttons: [
                     {
@@ -391,6 +399,9 @@
                 columns: buildColumns(),
                 initComplete: function() {
                     aTable = this.api();
+                    applyLeaveTypeVisibility();
+                },
+                drawCallback: function() {
                     applyLeaveTypeVisibility();
                 }
             });
