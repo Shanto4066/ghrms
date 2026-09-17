@@ -220,6 +220,7 @@
         const SBUs = @json($SBU);
         const BRANDs = @json($BRAND);
         const leaveTypeIds = @json($leaveTypes->pluck('id'));
+        const leaveTypeNames = @json($leaveTypes->pluck('leave_name', 'id'));
 
         let aTable = null;
         let hasSearched = false;
@@ -345,6 +346,14 @@
 
         var exportColumnSelector = ':visible:not(.lb-emp-col-header), .always-export';
 
+        function exportHeaderFormatter(data, columnIdx, node) {
+            var match = /lt-group-(\d+)/.exec($(node).attr('class') || '');
+            if (match && leaveTypeNames[match[1]]) {
+                return leaveTypeNames[match[1]] + ' - ' + data;
+            }
+            return data;
+        }
+
         function applyLeaveTypeVisibility() {
             var selected = $('#leave_type_id').val();
 
@@ -372,14 +381,20 @@
                         extend: 'excelHtml5',
                         title: 'Leave Balance Report',
                         exportOptions: {
-                            columns: exportColumnSelector
+                            columns: exportColumnSelector,
+                            format: {
+                                header: exportHeaderFormatter
+                            }
                         }
                     },
                     {
                         extend: 'print',
                         title: 'Leave Balance Report',
                         exportOptions: {
-                            columns: exportColumnSelector
+                            columns: exportColumnSelector,
+                            format: {
+                                header: exportHeaderFormatter
+                            }
                         }
                     }
                 ],
