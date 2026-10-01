@@ -4,6 +4,9 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile
+    # Pinned because podman names the project after the compose file's directory ("docker"),
+    # so the default tag docker_app:latest is shared with every other project using an "app" service.
+    image: mpc_app:latest
     container_name: mpc-app
     command: /bin/bash -lc "a2enmod rewrite; apache2-foreground"
     environment:
