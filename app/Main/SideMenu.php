@@ -395,6 +395,15 @@ class SideMenu
                         'title'      => 'Leave Deduction',
                     ],
 
+                    'leave_bal_report'            => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'leave_balance_report',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Leave Balance',
+                    ],
+
                 ],
             ],
 
