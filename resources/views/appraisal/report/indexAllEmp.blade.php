@@ -104,25 +104,7 @@
 
                             <td><b>BDT {{ number_format($eas->gross_salary, 0) }}</b></td>
                             <td>
-                                @php
-
-                                    $datas = DB::table('salary_ms')
-                                        ->selectRaw(
-                                            'id,emp_mid,entry_type,
-                                        gross_salary,
-                                        status,
-                                        effective_from,
-                                        gross_salary - COALESCE(
-                                            LAG(gross_salary) OVER (PARTITION BY emp_mid ORDER BY effective_from),
-                                            gross_salary
-                                        ) AS changed_salary,f_month_to_year(TIMESTAMPDIFF(MONTH,LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),effective_from)) AS diff_months',
-                                        )
-                                        ->where('emp_mid', $eas->emp_mid)
-                                        ->orderBy('effective_from', 'desc')
-                                        ->limit(3)
-                                        ->get();
-                                @endphp
-                                @foreach ($datas as $item)
+                                @foreach ($salaryHistory[$eas->emp_mid] ?? [] as $item)
                                     {{ \Carbon\Carbon::parse($item->effective_from)->format('Y') }}:
                                     @if ($item->changed_salary != 0)
                                         <b>BDT {{ $item->changed_salary }}</b>

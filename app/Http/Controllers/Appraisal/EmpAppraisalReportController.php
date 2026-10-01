@@ -14,14 +14,6 @@ class EmpAppraisalReportController extends Controller
 {
     public function index()
     {
-        // all kpi_period show
-        $periods = Kpi_period::select('id', DB::raw("CONCAT(DATE_FORMAT(start_date, '%d-%b-%Y'), ' to ', DATE_FORMAT(end_date, '%d-%b-%Y')) as period"))->get();
-
-        $companies = DB::table('v_emp_info as vemp')
-            ->select('vemp.company as cname')
-            ->groupBy('vemp.company')
-            ->get();
-
         $pEndDate = DB::table('kpi_periods')->where('status', 1)->pluck('end_date')->first();
 
         $EmpAppraisalScores = DB::table('v_emp_info as ei')
@@ -46,7 +38,9 @@ class EmpAppraisalReportController extends Controller
                 'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id', 'vkp.avg_own_percent', 'ei.office_location')
             ->get();
 
-        return view('appraisal.report.indexAllEmp', compact('periods', 'EmpAppraisalScores', 'companies'));
+        $salaryHistory = $this->salaryChangesByEmp($EmpAppraisalScores->pluck('emp_mid'), 3);
+
+        return view('appraisal.report.indexAllEmp', compact('EmpAppraisalScores', 'salaryHistory'));
 
         // previous code
         // $EmpAppraisalScores = DB::table('emp_appraisal_scores as eas')
@@ -68,6 +62,22 @@ class EmpAppraisalReportController extends Controller
         //         'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id','vkp.avg_own_percent','ei.office_location')
         //     ->get();
         // return view('appraisal.report.index', compact('periods', 'EmpAppraisalScores', 'companies'));
+    }
+
+    // latest $limit salary changes per employee (newest first), keyed by emp_mid — one query instead of one per employee
+    private function salaryChangesByEmp($empMids, int $limit)
+    {
+        $salaryChanges = DB::table('salary_ms')
+            ->selectRaw('emp_mid, effective_from,
+                gross_salary - COALESCE(LAG(gross_salary) OVER (PARTITION BY emp_mid ORDER BY effective_from), gross_salary) AS changed_salary,
+                ROW_NUMBER() OVER (PARTITION BY emp_mid ORDER BY effective_from DESC) AS rn')
+            ->whereIn('emp_mid', collect($empMids)->filter()->unique()->values());
+
+        return DB::query()->fromSub($salaryChanges, 't')
+            ->where('rn', '<=', $limit)
+            ->orderBy('effective_from', 'desc')
+            ->get()
+            ->groupBy('emp_mid');
     }
 
     public function filter(Request $request)
@@ -394,21 +404,11 @@ class EmpAppraisalReportController extends Controller
             $sheet->getStyle($cell)->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
         }
 
+        $salaryHistory = $this->salaryChangesByEmp($EmpAppraisalScores->pluck('emp_mid'), 2);
+
         $row = 4;
         foreach ($EmpAppraisalScores as $score) {
-            // $sal_hists = salary_ms::where('emp_mid', $score->emp_mid)->orderBy('salary_ms.effective_from','desc')->limit(2)->get();
-            $sal_hists = DB::table('salary_ms')
-                ->selectRaw('id,emp_mid,entry_type,
-                gross_salary,
-                status,
-                effective_from,
-                gross_salary - COALESCE(
-                    LAG(gross_salary) OVER (PARTITION BY emp_mid ORDER BY effective_from),
-                    gross_salary
-                ) AS changed_salary,f_month_to_year(TIMESTAMPDIFF(MONTH,LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),effective_from)) AS diff_months')
-                ->where('emp_mid', $score->emp_mid)
-                ->orderBy('effective_from', 'desc')
-                ->limit(2)->get();
+            $sal_hists = $salaryHistory[$score->emp_mid] ?? [];
 
             $all_salaries = [];
 
@@ -486,13 +486,21 @@ class EmpAppraisalReportController extends Controller
             $sheet->setCellValue('S' . $row, $score->hr_recommendation);
             $sheet->setCellValue('T' . $row, ''); // Blank for MD's Approval
 
-            foreach (range('A', 'S') as $col) {
-                $sheet->getStyle($col . $row)->getAlignment()->setWrapText(true);
-                $sheet->getStyle($col . $row)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
-                $sheet->getStyle($col . $row)->getAlignment()->setVertical(Alignment::VERTICAL_CENTER);
-                $sheet->getStyle($col . $row)->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
-            }
             $row++;
+        }
+
+        // style all data rows in one call — per-cell getStyle() inside the loop was the main slowdown
+        if ($row > 4) {
+            $sheet->getStyle('A4:S' . ($row - 1))->applyFromArray([
+                'alignment' => [
+                    'wrapText'   => true,
+                    'horizontal' => Alignment::HORIZONTAL_CENTER,
+                    'vertical'   => Alignment::VERTICAL_CENTER,
+                ],
+                'borders'   => [
+                    'allBorders' => ['borderStyle' => Border::BORDER_THIN],
+                ],
+            ]);
         }
         foreach (range('A', 'R') as $col) {
             $sheet->getColumnDimension($col)->setAutoSize(true);
