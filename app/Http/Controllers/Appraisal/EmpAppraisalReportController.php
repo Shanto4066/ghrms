@@ -14,11 +14,16 @@ class EmpAppraisalReportController extends Controller
 {
     public function index()
     {
-        $pEndDate = DB::table('kpi_periods')->where('status', 1)->pluck('end_date')->first();
+        $activePeriod = DB::table('kpi_periods')->where('status', 1)->first();
+        $pEndDate     = $activePeriod->end_date;
+        $periodId     = $activePeriod->id;
 
         $EmpAppraisalScores = DB::table('v_emp_info as ei')
-            ->leftJoin('emp_appraisal_scores as eas', 'ei.id', '=', 'eas.emp_mid')
-            ->leftJoin('kpi_assigns as ka', 'ka.emp_id', '=', 'eas.emp_mid')
+            ->join('emp_appraisal_scores as eas', 'ei.id', '=', 'eas.emp_mid')
+            ->leftJoin('kpi_assigns as ka', function ($join) use ($periodId) {
+                $join->on('ka.emp_id', '=', 'eas.emp_mid')
+                    ->where('ka.period_id', '=', $periodId);
+            })
             ->leftJoin('v_kpi_avg_percent as vkp', function ($join) {
                 $join->on('ka.emp_id', '=', 'vkp.emp_id')
                     ->on('vkp.period_id', '=', 'ka.period_id');
@@ -26,18 +31,60 @@ class EmpAppraisalReportController extends Controller
             ->where('ei.emp_status', 'Active')
             ->where('ei.emp_type', 'Permanent')
             ->where('eas.year', date('Y'))
-            ->whereRaw("STR_TO_DATE(ei.doj, '%d-%b-%Y') <= DATE_SUB(STR_TO_DATE('$pEndDate', '%Y-%m-%d'), INTERVAL 1 YEAR)")
-            ->whereRaw("ei.company_id != 12")
-            ->select('eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
-                'eas.HR_promotionCheckbox',
-                'eas.HoBupromotionCheckbox',
-                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id', 'vkp.avg_own_percent', 'ei.office_location', 'ei.id as emp_mid')
-
-            ->groupBy('eas.id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
-                'eas.HR_promotionCheckbox',
-                'eas.HoBupromotionCheckbox',
-                'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id', 'vkp.avg_own_percent', 'ei.office_location','eas.id')
+            ->whereRaw("STR_TO_DATE(ei.doj, '%d-%b-%Y') <= DATE_SUB(STR_TO_DATE(?, '%Y-%m-%d'), INTERVAL 1 YEAR)", [$pEndDate])
+            ->where('ei.company_id', '!=', 12)
+            ->select(
+                'eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount',
+                'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment',
+                'eas.core_score', 'eas.kpi_score', 'eas.total_score',
+                'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age',
+                'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment',
+                'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo',
+                'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj',
+                'eas.promotionCheckbox', 'eas.HR_promotionCheckbox', 'eas.HoBupromotionCheckbox',
+                'eas.approved_designation', 'eas.lm_recomended_designation',
+                'eas.hobu_recomended_designation', 'eas.hr_recomended_designation',
+                'ei.machine_id', 'ei.office_location', 'ei.id as emp_mid',
+                DB::raw('ROUND(AVG(vkp.avg_own_percent), 2) as avg_own_percent')
+            )
+            ->groupBy(
+                'eas.id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount',
+                'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment',
+                'eas.core_score', 'eas.kpi_score', 'eas.total_score',
+                'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age',
+                'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment',
+                'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo',
+                'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj',
+                'eas.promotionCheckbox', 'eas.HR_promotionCheckbox', 'eas.HoBupromotionCheckbox',
+                'eas.approved_designation', 'eas.lm_recomended_designation',
+                'eas.hobu_recomended_designation', 'eas.hr_recomended_designation',
+                'ei.machine_id', 'ei.office_location', 'ei.id'
+            )
             ->get();
+        // $pEndDate = DB::table('kpi_periods')->where('status', 1)->pluck('end_date')->first();
+
+        // $EmpAppraisalScores = DB::table('v_emp_info as ei')
+        //     ->leftJoin('emp_appraisal_scores as eas', 'ei.id', '=', 'eas.emp_mid')
+        //     ->leftJoin('kpi_assigns as ka', 'ka.emp_id', '=', 'eas.emp_mid')
+        //     ->leftJoin('v_kpi_avg_percent as vkp', function ($join) {
+        //         $join->on('ka.emp_id', '=', 'vkp.emp_id')
+        //             ->on('vkp.period_id', '=', 'ka.period_id');
+        //     })
+        //     ->where('ei.emp_status', 'Active')
+        //     ->where('ei.emp_type', 'Permanent')
+        //     ->where('eas.year', date('Y'))
+        //     ->whereRaw("STR_TO_DATE(ei.doj, '%d-%b-%Y') <= DATE_SUB(STR_TO_DATE('$pEndDate', '%Y-%m-%d'), INTERVAL 1 YEAR)")
+        //     ->whereRaw("ei.company_id != 12")
+        //     ->select('eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
+        //         'eas.HR_promotionCheckbox',
+        //         'eas.HoBupromotionCheckbox',
+        //         'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id', 'vkp.avg_own_percent', 'ei.office_location', 'ei.id as emp_mid')
+
+        //     ->groupBy('eas.id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
+        //         'eas.HR_promotionCheckbox',
+        //         'eas.HoBupromotionCheckbox',
+        //         'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id', 'vkp.avg_own_percent', 'ei.office_location','eas.id')
+        //     ->get();
 
         $salaryHistory = $this->salaryChangesByEmp($EmpAppraisalScores->pluck('emp_mid'), 3);
 
