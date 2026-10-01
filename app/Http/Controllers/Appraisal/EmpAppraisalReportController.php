@@ -415,7 +415,6 @@ class EmpAppraisalReportController extends Controller
             $all_salaries = [];
 
             foreach ($sal_hists as $sal_hist) {
-                $sal_hist->gross_salary;
                 $ef = date_format(date_create_from_format('Y-m-d', $sal_hist->effective_from), 'Y');
                 array_push($all_salaries, $ef . ': BDT' . number_format($sal_hist->changed_salary));
             }
