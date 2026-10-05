@@ -7,10 +7,36 @@
         <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Appraisal Report</h2>
     </div>
     <div class="box p-5">
-        <div class="intro-y d-flex flex-row-reverse mt-5">
-            <div class="text-right">
-                <button class="btn btn-primary w-20 mr-2" onclick="exportExcel()"><i data-feather="file-text"
-                        class="w-4 h-4 mr-2"></i> Excel</button>
+        <div class="intro-y d-flex flex-wrap align-items-end justify-content-between gap-3 mt-3 mb-3 report-filter">
+            <div class="d-flex flex-wrap align-items-end gap-3">
+                <div class="filter-field">
+                    <label class="fs-sm fw-medium mb-1">Company Type</label>
+                    <select class="form-control form-control-sm w-100" id="company_type" name="company_type">
+                        <option value="">All</option>
+                        <option value="BU">BU</option>
+                        <option value="SBU">SBU</option>
+                        <option value="BO">BO</option>
+                    </select>
+                </div>
+                <div class="filter-field">
+                    <label class="fs-sm fw-medium mb-1">Company</label>
+                    <select class="form-control form-control-sm w-100" id="company_id" name="company_id">
+                        <option value="">All Companies</option>
+                    </select>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-primary filter-btn" id="btn_search">
+                        <i data-feather="search" class="w-4 h-4 me-1"></i> Search
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary filter-btn" id="btn_reset">
+                        <i data-feather="rotate-ccw" class="w-4 h-4 me-1"></i> Reset
+                    </button>
+                </div>
+            </div>
+            <div>
+                <button type="button" class="btn btn-primary filter-btn" onclick="exportExcel()">
+                    <i data-feather="file-text" class="w-4 h-4 me-1"></i> Excel
+                </button>
             </div>
         </div>
 
@@ -69,7 +95,7 @@
                 </thead>
                 <tbody class="filtered-data">
                     @foreach ($EmpAppraisalScores as $eas)
-                        <tr>
+                        <tr class="emp-row" data-company="{{ strtolower(trim($eas->company)) }}">
                             <td>
                                 {{ $eas->full_name }}
                                 <br>
@@ -180,23 +206,125 @@
                             <td>{{ $eas->hr_recommendation }}</td>
                         </tr>
                     @endforeach
+                    <tr class="no-data-row" style="display:none;">
+                        <td colspan="15" class="text-center">No data found</td>
+                    </tr>
                 </tbody>
             </table>
         </div>
     </div>
 
-    @push('styles')
+    @push('css')
+        <style>
+            .report-filter .filter-field {
+                width: 260px;
+                max-width: 100%;
+            }
+
+            .report-filter .filter-btn {
+                height: 34px;
+                display: inline-flex;
+                align-items: center;
+                padding: 0 14px;
+                white-space: nowrap;
+            }
+
+            .report-filter .select2-container .select2-selection--single {
+                height: 34px;
+            }
+        </style>
     @endpush
 @endsection
 @section('script')
     <script>
+        $('#company_type').select2({
+            width: '100%'
+        });
+        $('#company_id').select2({
+            placeholder: 'All Companies',
+            allowClear: true,
+            width: '100%'
+        });
+
+        // company names (lowercased) of the currently selected type
+        var typeCompanyNames = [];
+
+        function normalizeName(name) {
+            return $.trim(name || '').toLowerCase();
+        }
+
+        $('#company_type').on('change', function() {
+            var companyType = $(this).val();
+            var $company = $('#company_id');
+
+            typeCompanyNames = [];
+            $company.empty().append('<option value="">All Companies</option>').val('').trigger('change');
+            if (!companyType) {
+                $company.select2({
+                    placeholder: 'All Companies',
+                    allowClear: true,
+                    width: '100%'
+                });
+                return;
+            }
+
+            $.ajax({
+                url: "{{ route('pimgetCompany') }}",
+                type: 'GET',
+                data: {
+                    pType: companyType
+                },
+                success: function(response) {
+                    $.each(response.data || [], function(index, item) {
+                        $company.append(new Option(item.name, item.id));
+                        typeCompanyNames.push(normalizeName(item.name));
+                    });
+                    $company.select2({
+                        placeholder: '=Select ' + companyType + '=',
+                        allowClear: true,
+                        width: '100%'
+                    });
+                }
+            });
+        });
+
+        $('#btn_search').on('click', function() {
+            var companyType = $('#company_type').val();
+            var companyName = $('#company_id').val() ? normalizeName($('#company_id option:selected').text()) : '';
+            var visible = 0;
+
+            $('.filtered-data .emp-row').each(function() {
+                var rowCompany = $(this).data('company') + '';
+                var show = true;
+
+                if (companyName) {
+                    show = rowCompany === companyName;
+                } else if (companyType) {
+                    show = typeCompanyNames.indexOf(rowCompany) !== -1;
+                }
+
+                $(this).toggle(show);
+                if (show) visible++;
+            });
+
+            $('.filtered-data .no-data-row').toggle(visible === 0);
+        });
+
+        $('#btn_reset').on('click', function() {
+            $('#company_type').val('').trigger('change');
+            $('.filtered-data .emp-row').show();
+            $('.filtered-data .no-data-row').hide();
+        });
+
         function exportExcel() {
-            var company = $("#comp_name").val();
+            var companyType = $('#company_type').val();
+            var company = $('#company_id').val() ? $.trim($('#company_id option:selected').text()) : '';
             var period_id = $("#period_id").val();
 
             // Create URL with query parameters
             var url = "{{ route('appraisal.report.export') }}";
             var params = new URLSearchParams();
+            if (companyType) params.append('comp_type', companyType);
             if (company) params.append('comp_name', company);
             if (period_id) params.append('period_id', period_id);
 
