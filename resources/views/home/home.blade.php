@@ -321,9 +321,10 @@
 @else
     @section('subcontent')
         <div class="row mt-2">
-            <marquee behavior="" class="mt-3" direction="right" scrollamount="4" onmouseover="this.stop();"
+            <marquee behavior="" class="mt-3" direction="left" scrollamount="4" onmouseover="this.stop();"
                 onmouseout="this.start();" style="font-size: 16px;">
-                <mark class="rounded">During Implementation, Please reach out to IT for any assistance.<mark>
+         <mark class="rounded">On the occasion of the upcoming Sharadiya Durga Puja 2026, holidays will be observed from October 20 to October 22, 2026 (Tuesday, Wednesday, and Thursday, respectively). All offices will remain open on Saturday, October 17, 2026.<mark>
+
             </marquee>
             <!-- Codes by HTMLcodes.ws -->
 
