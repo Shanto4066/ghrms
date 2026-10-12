@@ -83,7 +83,7 @@
                         <th>Self</th>
                         <th>Score</th>
                         <th>Gross Salary</th>
-                        <th>Previous Incremented Amount</th>
+                        <!-- <th>Previous Incremented Amount</th> -->
                         <th>LM Recommendation</th>
                         <th>HOBU Recommendation</th>
                         <th>HR Recommendation</th>
@@ -129,7 +129,7 @@
                             </td>
 
                             <td><b>BDT {{ number_format($eas->gross_salary, 0) }}</b></td>
-                            <td>
+                            <!-- <td>
                                 @foreach ($salaryHistory[$eas->emp_mid] ?? [] as $item)
                                     {{ \Carbon\Carbon::parse($item->effective_from)->format('Y') }}:
                                     @if ($item->changed_salary != 0)
@@ -139,7 +139,7 @@
                                     @endif
                                     <br>
                                 @endforeach
-                            </td>
+                            </td> -->
                             <td><b>BDT {{ number_format($eas->incremented_amount + $eas->lm_salary_increment, 0) }}</b>
 
                                 @if ($eas->incremented_amount)
