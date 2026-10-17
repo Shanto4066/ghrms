@@ -99,10 +99,10 @@
 @if (Auth::user()->role_id == 1)
     @section('subcontent')
         <div class="row">
-            <marquee behavior="" class="mt-3" direction="left" scrollamount="4" onmouseover="this.stop();"
+            <!-- <marquee behavior="" class="mt-3" direction="left" scrollamount="4" onmouseover="this.stop();"
                 onmouseout="this.start();" style="font-size: 16px;">
                 <mark class="rounded">On the occasion of the upcoming Sharadiya Durga Puja 2026, holidays will be observed from October 20 to October 22, 2026 (Tuesday, Wednesday, and Thursday, respectively). All offices will remain open on Saturday, October 17, 2026.<mark>
-            </marquee>
+            </marquee> -->
             <div class="row mt-3" style="height: 20%">
 
                 <div class="col-sm-12 col-md-12 col-lg-9 intro-x">
@@ -321,11 +321,11 @@
 @else
     @section('subcontent')
         <div class="row mt-2">
-            <marquee behavior="" class="mt-3" direction="left" scrollamount="4" onmouseover="this.stop();"
+            <!-- <marquee behavior="" class="mt-3" direction="left" scrollamount="4" onmouseover="this.stop();"
                 onmouseout="this.start();" style="font-size: 16px;">
          <mark class="rounded">On the occasion of the upcoming Sharadiya Durga Puja 2026, holidays will be observed from October 20 to October 22, 2026 (Tuesday, Wednesday, and Thursday, respectively). All offices will remain open on Saturday, October 17, 2026.<mark>
 
-            </marquee>
+            </marquee> -->
             <!-- Codes by HTMLcodes.ws -->
 
             <div class="col-md-9">
