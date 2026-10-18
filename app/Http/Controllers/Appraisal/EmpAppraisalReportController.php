@@ -37,7 +37,7 @@ class EmpAppraisalReportController extends Controller
             ->whereRaw("STR_TO_DATE(ei.doj, '%d-%b-%Y') <= DATE_SUB(STR_TO_DATE(?, '%Y-%m-%d'), INTERVAL 1 YEAR)", [$pEndDate])
             ->where('ei.company_id', '!=', 12)
             ->select(
-                'eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount',
+                'eas.id as id','eas.emp_note', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount',
                 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment',
                 'eas.core_score', 'eas.kpi_score', 'eas.total_score',
                 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age',
@@ -51,7 +51,7 @@ class EmpAppraisalReportController extends Controller
                 DB::raw('ROUND(AVG(vkp.avg_own_percent), 2) as avg_own_percent')
             )
             ->groupBy(
-                'eas.id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount',
+                'eas.id', 'eas.emp_note', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount',
                 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment',
                 'eas.core_score', 'eas.kpi_score', 'eas.total_score',
                 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age',
@@ -104,11 +104,11 @@ class EmpAppraisalReportController extends Controller
             ->when($period_id, function ($query, $period_id) {
                 return $query->where('ka.period_id', $period_id);
             })
-            ->select('eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
+            ->select('eas.id as id','eas.emp_note', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
                 'eas.HR_promotionCheckbox',
                 'eas.HoBupromotionCheckbox',
                 'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id')
-            ->groupBy('eas.id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
+            ->groupBy('eas.id','eas.emp_note', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount', 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment', 'eas.core_score', 'eas.kpi_score', 'eas.total_score', 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age', 'eas.hr_recommendation', 'eas.approved_increment', 'eas.final_note', 'eas.hr_salary_increment', 'ei.gross_salary', 'eas.lm_succession_planing_pool', 'eas.lm_hipo', 'eas.hobu_succession_planing_pool', 'eas.hobu_hipo', 'ei.doj', 'eas.promotionCheckbox',
                 'eas.HR_promotionCheckbox',
                 'eas.HoBupromotionCheckbox',
                 'eas.approved_designation', 'eas.lm_recomended_designation', 'eas.hobu_recomended_designation', 'eas.hr_recomended_designation', 'ei.machine_id')
@@ -175,7 +175,7 @@ class EmpAppraisalReportController extends Controller
                 return $query->whereIn('ei.company', $typeCompanies);
             })
             ->select(
-                'eas.id as id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount',
+                'eas.id as id','eas.emp_note', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount',
                 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment',
                 'eas.core_score', 'eas.kpi_score', 'eas.total_score',
                 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age',
@@ -189,7 +189,7 @@ class EmpAppraisalReportController extends Controller
                 DB::raw('ROUND(AVG(vkp.avg_own_percent), 2) as avg_own_percent')
             )
             ->groupBy(
-                'eas.id', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount',
+                'eas.id','eas.emp_note', 'eas.remarks', 'eas.lm_recommendation', 'eas.incremented_amount',
                 'eas.hobu_recommendation', 'eas.lm_salary_increment', 'eas.hobu_salary_increment',
                 'eas.core_score', 'eas.kpi_score', 'eas.total_score',
                 'ei.emp_code', 'ei.full_name', 'ei.desig_name', 'ei.depart_name', 'ei.company', 'ei.job_age',
@@ -234,15 +234,16 @@ class EmpAppraisalReportController extends Controller
 
         // Set headers as per image (shifted to row 3)
         $headers = [
-            'A3' => 'Employee Details',
-            'B3' => 'Deptartment',
-            'C3' => 'Company',
-            'D3' => 'Office Location',
-            'E3' => 'ID & Job Age',
-            'F3' => 'Self Score',
-            'G3' => 'Score',
-            'H3' => 'Gross Salary',
-            'I3' => 'Previous Incremented Amount',
+            'A3' => 'Employee ID',
+            'B3' => 'Employee Details',
+            'C3' => 'Deptartment',
+            'D3' => 'Company',
+            'E3' => 'Office Location',
+            'F3' => 'ID & Job Age',
+            'G3' => 'Self Score',
+            'H3' => 'Score',
+            'I3' => 'Gross Salary',
+            // 'J3' => 'Previous Incremented Amount',
             'J3' => 'LM Incremented Amount',
             'K3' => 'LM Recommendation (%)',
             'L3' => 'HOBU Incremented Amount',
@@ -250,10 +251,11 @@ class EmpAppraisalReportController extends Controller
             'N3' => 'HR Recommendation',
             'O3' => 'HR Recommendation (%)',
             'P3' => 'Promotions',
-            'Q3' => 'LM Remarks',
-            'R3' => 'HoBu Remarks',
-            'S3' => 'HR Remarks',
-            'T3' => "MD's Approval",
+            'Q3' => 'Employee Remarks',
+            'R3' => 'LM Remarks',
+            'S3' => 'HoBu Remarks',
+            'T3' => 'HR Remarks',
+            'U3' => "MD's Approval",
         ];
         foreach ($headers as $cell => $value) {
             $sheet->setCellValue($cell, $value);
@@ -322,15 +324,16 @@ class EmpAppraisalReportController extends Controller
             $promos .= "\nHobu: " . ($score->HoBupromotionCheckbox == 1 ? 'Yes (' . $score->hobu_recomended_designation . ')' : '-');
             $promos .= "\nHR: " . ($score->HR_promotionCheckbox == 1 ? 'Yes (' . $score->hr_recomended_designation . ')' : '-');
 
-            $sheet->setCellValue('A' . $row, $empDetails);
-            $sheet->setCellValue('B' . $row, $emp_dept);
-            $sheet->setCellValue('C' . $row, $company);
-            $sheet->setCellValue('D' . $row, $location);
-            $sheet->setCellValue('E' . $row, $idJobAge);
-            $sheet->setCellValue('F' . $row, $self);
-            $sheet->setCellValue('G' . $row, $scoreText);
-            $sheet->setCellValue('H' . $row, $grossSalary);
-            $sheet->setCellValue('I' . $row, $pre_salary);
+            $sheet->setCellValue('A' . $row, $score->emp_code);
+            $sheet->setCellValue('B' . $row, $empDetails);
+            $sheet->setCellValue('C' . $row, $emp_dept);
+            $sheet->setCellValue('D' . $row, $company);
+            $sheet->setCellValue('E' . $row, $location);
+            $sheet->setCellValue('F' . $row, $idJobAge);
+            $sheet->setCellValue('G' . $row, $self);
+            $sheet->setCellValue('H' . $row, $scoreText);
+            $sheet->setCellValue('I' . $row, $grossSalary);
+            // $sheet->setCellValue('J' . $row, $pre_salary);
             $sheet->setCellValue('J' . $row, $lmRec);
             $sheet->setCellValue('K' . $row, $lmRecOthers);
 
@@ -339,10 +342,11 @@ class EmpAppraisalReportController extends Controller
             $sheet->setCellValue('N' . $row, $hrRec);
             $sheet->setCellValue('O' . $row, $hrPer);
             $sheet->setCellValue('P' . $row, $promos);
-            $sheet->setCellValue('Q' . $row, $score->remarks);
-            $sheet->setCellValue('R' . $row, $score->hobu_recommendation);
-            $sheet->setCellValue('S' . $row, $score->hr_recommendation);
-            $sheet->setCellValue('T' . $row, ''); // Blank for MD's Approval
+            $sheet->setCellValue('Q' . $row, $score->emp_note);
+            $sheet->setCellValue('R' . $row, $score->remarks);
+            $sheet->setCellValue('S' . $row, $score->hobu_recommendation);
+            $sheet->setCellValue('T' . $row, $score->hr_recommendation);
+            $sheet->setCellValue('U' . $row, ''); // Blank for MD's Approval
 
             $row++;
         }

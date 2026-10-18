@@ -76,6 +76,7 @@
                 width="100%">
                 <thead>
                     <tr class="intro-y">
+                        <th>Employee ID</th>
                         <th>Employee Details</th>
                         <th>Company</th>
                         <th>Office</th>
@@ -84,6 +85,7 @@
                         <th>Score</th>
                         <th>Gross Salary</th>
                         <!-- <th>Previous Incremented Amount</th> -->
+                        <th>Employee Remarks</th>
                         <th>LM Recommendation</th>
                         <th>HOBU Recommendation</th>
                         <th>HR Recommendation</th>
@@ -96,6 +98,7 @@
                 <tbody class="filtered-data">
                     @foreach ($EmpAppraisalScores as $eas)
                         <tr class="emp-row" data-company="{{ strtolower(trim($eas->company)) }}">
+                            <td>{{ $eas->emp_code }}</td>
                             <td>
                                 {{ $eas->full_name }}
                                 <br>
@@ -140,6 +143,13 @@
                                     <br>
                                 @endforeach
                             </td> -->
+                            <td>
+                                @if ($eas->emp_note)
+                                    {{ $eas->emp_note }}
+                                @else
+                                    <span class="badge-danger">-</span>
+                                @endif
+                            </td>
                             <td><b>BDT {{ number_format($eas->incremented_amount + $eas->lm_salary_increment, 0) }}</b>
 
                                 @if ($eas->incremented_amount)
