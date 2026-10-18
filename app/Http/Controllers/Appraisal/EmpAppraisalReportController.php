@@ -369,10 +369,17 @@ class EmpAppraisalReportController extends Controller
         }
         $writer   = new Xlsx($spreadsheet);
         $filename = 'appraisal_report_' . date('Y-m-d_H-i-s') . '.xlsx';
-        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        header('Content-Disposition: attachment;filename="' . $filename . '"');
-        header('Cache-Control: max-age=0');
-        $writer->save('php://output');
-        exit;
+
+        // Write to a temp file and let Laravel send it. Streaming to php://output with raw
+        // headers + exit breaks behind nginx/gzip/proxies (ERR_INVALID_RESPONSE on live).
+        $tmpPath = tempnam(sys_get_temp_dir(), 'appr_');
+        $writer->save($tmpPath);
+        $spreadsheet->disconnectWorksheets();
+        unset($spreadsheet);
+
+        return response()->download($tmpPath, $filename, [
+            'Content-Type'  => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'Cache-Control' => 'max-age=0',
+        ])->deleteFileAfterSend(true);
     }
 }
