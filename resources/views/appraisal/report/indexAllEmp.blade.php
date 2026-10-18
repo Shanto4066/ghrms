@@ -2,7 +2,7 @@
 @section('subhead')
     <title>Appraisal Report</title>
 @endsection
-@section('subcontent')
+@section('subcontent') 
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
         <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Appraisal Report</h2>
     </div>
