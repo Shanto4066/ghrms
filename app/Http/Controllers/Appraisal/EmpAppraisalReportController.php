@@ -324,29 +324,29 @@ class EmpAppraisalReportController extends Controller
             $promos .= "\nHobu: " . ($score->HoBupromotionCheckbox == 1 ? 'Yes (' . $score->hobu_recomended_designation . ')' : '-');
             $promos .= "\nHR: " . ($score->HR_promotionCheckbox == 1 ? 'Yes (' . $score->hr_recomended_designation . ')' : '-');
 
-            $sheet->setCellValue('A' . $row, $score->emp_code);
-            $sheet->setCellValue('B' . $row, $empDetails);
-            $sheet->setCellValue('C' . $row, $emp_dept);
-            $sheet->setCellValue('D' . $row, $company);
-            $sheet->setCellValue('E' . $row, $location);
-            $sheet->setCellValue('F' . $row, $idJobAge);
-            $sheet->setCellValue('G' . $row, $self);
-            $sheet->setCellValue('H' . $row, $scoreText);
-            $sheet->setCellValue('I' . $row, $grossSalary);
-            // $sheet->setCellValue('J' . $row, $pre_salary);
-            $sheet->setCellValue('J' . $row, $lmRec);
-            $sheet->setCellValue('K' . $row, $lmRecOthers);
+            $sheet->setCellValueExplicit('A' . $row, (string) ($score->emp_code), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('B' . $row, (string) ($empDetails), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('C' . $row, (string) ($emp_dept), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('D' . $row, (string) ($company), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('E' . $row, (string) ($location), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('F' . $row, (string) ($idJobAge), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('G' . $row, (string) ($self), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('H' . $row, (string) ($scoreText), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('I' . $row, (string) ($grossSalary), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            // $sheet->setCellValueExplicit('J' . $row, (string) ($pre_salary), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('J' . $row, (string) ($lmRec), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('K' . $row, (string) ($lmRecOthers), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
 
-            $sheet->setCellValue('L' . $row, $hobuRec);
-            $sheet->setCellValue('M' . $row, $hobuRecOthers);
-            $sheet->setCellValue('N' . $row, $hrRec);
-            $sheet->setCellValue('O' . $row, $hrPer);
-            $sheet->setCellValue('P' . $row, $promos);
-            $sheet->setCellValue('Q' . $row, $score->emp_note);
-            $sheet->setCellValue('R' . $row, $score->remarks);
-            $sheet->setCellValue('S' . $row, $score->hobu_recommendation);
-            $sheet->setCellValue('T' . $row, $score->hr_recommendation);
-            $sheet->setCellValue('U' . $row, ''); // Blank for MD's Approval
+            $sheet->setCellValueExplicit('L' . $row, (string) ($hobuRec), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('M' . $row, (string) ($hobuRecOthers), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('N' . $row, (string) ($hrRec), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('O' . $row, (string) ($hrPer), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('P' . $row, (string) ($promos), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('Q' . $row, (string) ($score->emp_note), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('R' . $row, (string) ($score->remarks), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('S' . $row, (string) ($score->hobu_recommendation), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('T' . $row, (string) ($score->hr_recommendation), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('U' . $row, (string) (''), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING); // Blank for MD's Approval
 
             $row++;
         }
