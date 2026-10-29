@@ -284,7 +284,7 @@ class PhoneAssignController extends Controller
         $com_type   = $request->company_type;
         $company_id = $request->company_id;
         $type       = $request->type;
-        // dd( $type );
+        dd( $type );
 
         $data = PhoneAssign::with(['createdBy', 'emp', 'phoneExt', 'assignby', 'branch'])
             ->leftJoin('phone_exts as pe', 'phone_assigns.phone_exts_id', '=', 'pe.id')
