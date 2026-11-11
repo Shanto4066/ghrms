@@ -538,13 +538,13 @@
                     <h2 id="TabFormTitle" class="fw-medium fs-base me-auto">General</h2>
 
                     <!-- Language Switcher Pill (Consistent with project style) -->
-                    <div class="btn-group rounded-pill p-1 mx-auto" role="group" style="background: rgba(255, 255, 255, 0.18);">
-                        <button type="button" id="btn-sw-en" onclick="switchGeneralLang('en')"
+                    <div id="lang-switcher" class="btn-group rounded-pill p-1 mx-auto" role="group" style="background: rgba(255, 255, 255, 0.18);">
+                        <button type="button" id="btn-sw-en" onclick="switchActiveTabLang('en')"
                             class="btn btn-sm rounded-pill px-3 fw-medium"
                             style="background: #ffffff; color: #34328f; transition: all 0.2s;">
                             English
                         </button>
-                        <button type="button" id="btn-sw-bn" onclick="switchGeneralLang('bn')"
+                        <button type="button" id="btn-sw-bn" onclick="switchActiveTabLang('bn')"
                             class="btn btn-sm rounded-pill px-3 fw-medium"
                             style="background: transparent; color: #ffffff; transition: all 0.2s;">
                             বাংলা <span class="badge bg-light text-dark rounded-pill ms-1" id="bnCountBadge">0/9</span>
@@ -1822,6 +1822,9 @@
             var oTab = $(e.relatedTarget).attr("id") // pactivated tab
             $('#' + pTab).addClass("bg-theme-20 dark-bg-dark-1 fw-medium");
             $('#' + oTab).removeClass("bg-theme-20 dark-bg-dark-1 fw-medium");
+
+            // Dynamic language switcher visibility & badge
+            updateLangSwitcher(pTab);
         });
 
         function readURL(input) {
@@ -4251,19 +4254,13 @@
             });
         }
 
-        function syncDobToBangla(dobVal) {
-            if (!dobVal) {
-                $('#dob_bn').val('');
-                return;
-            }
-            var m = moment(dobVal, ['DD-MMM-YYYY', 'DD-MMM-Y', 'DD-MM-YYYY', 'YYYY-MM-DD']);
-            // return m.format('DD-MM-YYYY')
+        function syncDateToBangla(dateVal) {
+            if (!dateVal) return '';
+            var m = moment(dateVal, ['DD-MMM-YYYY', 'DD-MMM-Y', 'DD-MM-YYYY', 'YYYY-MM-DD']);
             if (m.isValid()) {
-                $('#dob_bn').val(avroTransliterate(m.format('DD-MM-YYYY')));
-                // $('#dob_bn').val(m.format('DD-MM-YYYY'));
+                return avroTransliterate(m.format('DD-MM-YYYY'));
             } else {
-                $('#dob_bn').val(avroTransliterate(dobVal));
-                // $('#dob_bn').val(dobVal);
+                return avroTransliterate(dateVal);
             }
         }
 
@@ -4278,13 +4275,12 @@
             // bindAvroAutoTransliteration('#nid', '#nid_bn');
 
             // When typed manually:
-            $('#dob').on('input change', function () {
-                syncDobToBangla($(this).val());
-            });
+        //    $('#dob').on('input change', function () {
+        //         $('#dob_bn').val(syncDateToBangla($(this).val()));
+        //     });
             // When selected from DateRangePicker calendar:
-            $('input[name="dob"]').on('apply.daterangepicker', function (ev, picker) {
-                syncDobToBangla(picker.startDate.format('DD-MM-YYYY'));
-                // picker.startDate.format('DD-MM-YYYY');
+           $('input[name="dob"]').on('apply.daterangepicker', function (ev, picker) {
+                $('#dob_bn').val(syncDateToBangla(picker.startDate.format('DD-MM-YYYY')));
             });
 
             var bloodGroupMap = {
@@ -4353,22 +4349,121 @@
                 $('#ref-' + key).text(val ? val.trim() : 'not entered yet');
             });
 
-            // Update Completion Badge (now 9 fields)
-            var bnKeys = [
-                '#full_name_bn', '#father_name_bn', '#mother_name_bn', '#spouse_name_bn',
-                '#dob_bn', '#nid_bn', '#blood_group_bn',
-                '#present_address_bn', '#permanent_address_bn'
-            ];
-            var filledCount = bnKeys.filter(function (id) {
-                return $(id).val() && $(id).val().trim() !== '';
-            }).length;
-            $('#bnCountBadge').text(filledCount + '/9');
+            // Update Completion Badge dynamically
+            updateBnCountBadge();
+        }
+
+        // Language switcher for Services tab
+        function switchServiceLang(lang) {
+            if (lang === 'bn') {
+                $('#section-services-en').hide();
+                $('#section-services-bn').fadeIn(200);
+                $('#btn-sw-bn').css({ 'background': '#ffffff', 'color': '#34328f' });
+                $('#btn-sw-en').css({ 'background': 'transparent', 'color': '#ffffff' });
+            } else {
+                $('#section-services-bn').hide();
+                $('#section-services-en').fadeIn(200);
+                $('#btn-sw-en').css({ 'background': '#ffffff', 'color': '#34328f' });
+                $('#btn-sw-bn').css({ 'background': 'transparent', 'color': '#ffffff' });
+            }
+            syncServiceReferences();
+        }
+        // Sync English previews to Bangla section
+        function syncServiceReferences() {
+            // English Designation text
+            var desigText = $('#designation option:selected').text();
+            if ($('#designation').val() === '') desigText = 'not selected yet';
+            $('#ref-service-designation').text(desigText);
+            // English Joining Date
+            var joinDate = $('#joining_date').val();
+            $('#ref-service-joining_date').text(joinDate || 'not selected yet');
+            // Update badge count
+            updateBnCountBadge();
+        }
+        // Auto-convert Joining Date & bind events
+        $(document).ready(function () {
+            // When Joining Date is picked via DateRangePicker
+            $('input[name="joining_date"]').on('apply.daterangepicker', function (ev, picker) {
+                var bnDate = syncDateToBangla(picker.startDate.format('DD-MM-YYYY'));
+                $('#joining_date_bn').val(bnDate); 
+                syncServiceReferences();
+            });
+            // When Designation dropdown changes
+            $('#designation').on('change', function () {
+                var selectedText = $('#designation option:selected').text().trim();
+                $('#designation_bn').val(avroTransliterate(selectedText));
+                syncServiceReferences();
+            });
+            // Initial sync
+            syncServiceReferences();
+        });
+
+        // ── Tab ↔ Bangla config map ──────────────────────────────
+        // Keys = tab button id attributes (from the left nav pills)
+        // Only tabs that have a Bengali section get an entry here.
+        var tabBanglaConfig = {
+            'General': {
+                bnFields: [
+                    '#full_name_bn', '#father_name_bn', '#mother_name_bn', '#spouse_name_bn',
+                    '#dob_bn', '#nid_bn', '#blood_group_bn',
+                    '#present_address_bn', '#permanent_address_bn'
+                ],
+                switchFn: switchGeneralLang
+            },
+            'service': {
+                bnFields: ['#designation_bn', '#joining_date_bn'],
+                switchFn: switchServiceLang
+            }
+            // Future: just add another entry when a new tab gets Bengali support
+        };
+
+        // Show/hide the language switcher and update badge for the active tab
+        function updateLangSwitcher(tabId) {
+            var config = tabBanglaConfig[tabId];
+
+            if (!config) {
+                // This tab has no Bengali section — hide the switcher
+                $('#lang-switcher').hide();
+                return;
+            }
+
+            // This tab has a Bengali section — show the switcher & reset to English view
+            $('#lang-switcher').show();
+            config.switchFn('en');
+
+            // Update badge
+            updateBnCountBadge();
+        }
+
+        // Dynamic badge count based on the currently active tab
+        function updateBnCountBadge() {
+            var activeTabId = $('#v-pills-tab button.active').attr('id');
+            var config = tabBanglaConfig[activeTabId];
+            if (config) {
+                var total = config.bnFields.length;
+                var filled = config.bnFields.filter(function (id) {
+                    return $(id).val() && $(id).val().trim() !== '';
+                }).length;
+                $('#bnCountBadge').text(filled + '/' + total);
+            }
+        }
+
+        // Config-driven language switcher
+        function switchActiveTabLang(lang) {
+            var activeTabId = $('#v-pills-tab button.active').attr('id');
+            var config = tabBanglaConfig[activeTabId];
+            if (config) {
+                config.switchFn(lang);
+                updateBnCountBadge();
+            }
         }
 
         // Sync on page load and on typing
         $(document).ready(function () {
             syncBanglaReferences();
             $('#form_general').on('input change', syncBanglaReferences);
+            // Initialize switcher for default active tab
+            updateLangSwitcher('General');
         });
     </script>
 @endsection

@@ -469,6 +469,7 @@ class pimController extends Controller
         $emps->gross_salary    = $request->gross;
         $emps->emp_type        = $request->employee_status;
         $emps->doj             = $request->joining_date;
+        $emps->doj_bn          = $request->joining_date_bn;
         $emps->probation_month = $request->probation;                 // 6 month
                                                                       // $emps->confirmation_due = $request->due_date;
         $emps->confirmation_due = $new_date;                          // auto

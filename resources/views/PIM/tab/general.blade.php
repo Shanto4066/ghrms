@@ -704,9 +704,9 @@
 
             <!-- bangla section -->
             <div id="section-general-bn" style="display: none;">
-                <p class="text-muted fs-xs mb-3">
+                <!-- <p class="text-muted fs-xs mb-3">
                     বাংলা তথ্য। শুধু নাম ও ঠিকানা বাংলায় লিখুন, বাকি তথ্য English স্ক্রিন থেকে সংরক্ষিত হবে।
-                </p>
+                </p> -->
                 <div class="row">
                     <!-- সম্পূর্ণ নাম -->
                     <div class="col-md-6 col-sm-6 col-lg-6">
