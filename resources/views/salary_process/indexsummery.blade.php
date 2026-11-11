@@ -118,6 +118,10 @@
             ]
         });
 
+        function edit(id) {
+            window.location.href = "{{ route('payroll.salary.summery.edit', ['id' => ':id']) }}".replace(':id', id);
+        }
+
         function showdetailsview(id) {
             // Open pay bill report in new tab
             var url = "{{ route('payroll.salary.paybill.report', ['id' => ':id']) }}".replace(':id', id);

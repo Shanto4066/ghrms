@@ -332,6 +332,11 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::get('/salary-summery-datatable', [SalaryProcessDController::class, 'salarySummeryDatatable'])->name('payroll.salary.summery.datatable');
     Route::get('/get-employees/{c_type}/{companyId}/{processDate}', [SalaryProcessDController::class, 'getEmployeesByCompany'])->name('payroll.salary.getEmployeesByCompany');
     Route::delete('/delete-salary-summery/{id}', [SalaryProcessDController::class, 'deleteSalarySummery'])->name('payroll.salary.deleteSalarySummery');
+    Route::get('/salary-summery-edit/{id}', [SalaryProcessDController::class, 'salarySummeryEdit'])->name('payroll.salary.summery.edit');
+    Route::get('/salary-summery-edit/{id}/data', [SalaryProcessDController::class, 'salarySummeryEditData'])->name('payroll.salary.summery.edit.data');
+    Route::post('/salary-summery-edit/{id}/remove-employees', [SalaryProcessDController::class, 'salarySummeryRemoveEmployees'])->name('payroll.salary.summery.edit.remove');
+    Route::post('/salary-summery-edit/{id}/add-employees', [SalaryProcessDController::class, 'salarySummeryAddEmployees'])->name('payroll.salary.summery.edit.add');
+    Route::post('/salary-summery-edit/{id}/status', [SalaryProcessDController::class, 'salarySummeryUpdateStatus'])->name('payroll.salary.summery.edit.status');
 
     // Route::get('/get-employee-details/{employeeId}', [SalaryProcessDController::class, 'getEmployeesDetails'])->name('payroll.salary.getEmployeesByCompany');
 

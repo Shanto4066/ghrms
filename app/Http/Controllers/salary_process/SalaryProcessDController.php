@@ -346,6 +346,230 @@ class SalaryProcessDController extends Controller
 
     }
 
+    // ---------------------------------------------------------------
+    // Salary Summery Edit (add / remove employees, change status)
+    // ---------------------------------------------------------------
+
+    private function summeryCompanyName(SalaryProcessM $m): string
+    {
+        $table = null; $col = null;
+        if ($m->company_type === 'BU') { $table = 'company_bu_levels'; $col = 'bu_name'; }
+        elseif ($m->company_type === 'SBU') { $table = 'company_sbu_levels'; $col = 'sbu_name'; }
+        elseif (in_array($m->company_type, ['BO', 'BRAND'])) { $table = 'company_brand_levels'; $col = 'brand_name'; }
+        if (! $table) { return ''; }
+        return (string) (DB::table($table)->where('id', $m->company_id)->value($col) ?? '');
+    }
+
+    public function salarySummeryEdit($id)
+    {
+        $master = SalaryProcessM::findOrFail($id);
+        $companyName = $this->summeryCompanyName($master);
+
+        return view('salary_process.summery-edit', compact('master', 'companyName'));
+    }
+
+    // JSON: master info + employees in the process + employees that can be added
+    public function salarySummeryEditData($id)
+    {
+        $master = SalaryProcessM::findOrFail($id);
+
+        // type: 1 = salary, 2 = allowance (both receivable), 3 = deduction
+        $rows = DB::table('salary_process_d as spd')
+            ->leftJoin('emps as e', 'e.id', '=', 'spd.emp_mid')
+            ->leftJoin('v_emp_info as vei', 'vei.id', '=', 'spd.emp_mid')
+            ->where('spd.salary_process_m_id', $master->id)
+            ->groupBy('spd.emp_mid', 'e.full_name', 'e.f_name', 'e.emp_code', 'vei.full_name', 'vei.emp_code', 'vei.desig_name')
+            ->orderBy(DB::raw('COALESCE(vei.emp_code, e.emp_code)'))
+            ->select(
+                'spd.emp_mid as emp_id',
+                DB::raw('COALESCE(vei.emp_code, e.emp_code) as emp_code'),
+                DB::raw('COALESCE(vei.full_name, e.full_name, e.f_name) as emp_name'),
+                DB::raw("COALESCE(vei.desig_name, '') as designation"),
+                DB::raw('SUM(CASE WHEN spd.type = 1 THEN spd.amount ELSE 0 END) as salary'),
+                DB::raw('SUM(CASE WHEN spd.type = 2 THEN spd.amount ELSE 0 END) as allowance'),
+                DB::raw('SUM(CASE WHEN spd.type = 3 THEN spd.amount ELSE 0 END) as deduction')
+            )
+            ->get()
+            ->map(function ($r) {
+                $r->salary = (float) $r->salary;
+                $r->allowance = (float) $r->allowance;
+                $r->deduction = (float) $r->deduction;
+                $r->gross = $r->salary + $r->allowance;
+                $r->net = $r->gross - $r->deduction;
+                return $r;
+            });
+
+        $totals = [
+            'salary' => $rows->sum('salary'),
+            'allowance' => $rows->sum('allowance'),
+            'gross' => $rows->sum('gross'),
+            'deduction' => $rows->sum('deduction'),
+            'net' => $rows->sum('net'),
+            'count' => $rows->count(),
+        ];
+
+        $available = [];
+        if ($master->status === 'Proccesed') {
+            $inProcess = $rows->pluck('emp_id')->all();
+            $available = DB::table('v_latest_salary as vls')
+                ->join('emps as e', 'e.id', '=', 'vls.emp_mid')
+                ->where('vls.company_type', $master->company_type)
+                ->where('vls.company_id', $master->company_id)
+                ->when(count($inProcess), fn ($q) => $q->whereNotIn('vls.emp_mid', $inProcess))
+                ->groupBy('e.id', 'e.full_name', 'e.f_name', 'e.emp_code')
+                ->orderBy('e.emp_code')
+                ->get([
+                    'e.id',
+                    'e.emp_code',
+                    DB::raw('COALESCE(e.full_name, e.f_name) as emp_name'),
+                ]);
+        }
+
+        return response()->json([
+            'status' => true,
+            'master' => [
+                'id' => $master->id,
+                'company_name' => $this->summeryCompanyName($master),
+                'process_type' => $master->process_type,
+                'bonus_type' => $master->bonus_type,
+                'process_date' => $master->process_date instanceof \DateTimeInterface
+                    ? $master->process_date->format('Y-m-d') : (string) $master->process_date,
+                'state' => $master->status,
+                'locked' => $master->status === 'Approved',
+                'can_edit_employees' => $master->status === 'Proccesed',
+            ],
+            'employees' => $rows->values(),
+            'totals' => $totals,
+            'available' => $available,
+        ]);
+    }
+
+    // Lock the master row and make sure it is still editable. Returns [master, errorResponse]
+    private function lockSummeryMaster($id, bool $requireProcessed)
+    {
+        $master = SalaryProcessM::lockForUpdate()->find($id);
+        if (! $master) {
+            return [null, response()->json(['status' => false, 'message' => 'Salary process not found.'], 404)];
+        }
+        if ($master->status === 'Approved') {
+            return [null, response()->json(['status' => false, 'message' => 'This salary process is Approved and locked. No changes are allowed.'], 403)];
+        }
+        if ($requireProcessed && $master->status !== 'Proccesed') {
+            return [null, response()->json(['status' => false, 'message' => 'Employees can only be changed while the status is Proccesed.'], 422)];
+        }
+        return [$master, null];
+    }
+
+    public function salarySummeryRemoveEmployees(Request $request, $id)
+    {
+        $request->validate([
+            'emp_ids' => 'required|array|min:1',
+            'emp_ids.*' => 'required|integer|distinct',
+        ]);
+
+        try {
+            DB::beginTransaction();
+            [$master, $err] = $this->lockSummeryMaster($id, true);
+            if ($err) {
+                DB::rollBack();
+                return $err;
+            }
+            $removed = SalaryProcessD::where('salary_process_m_id', $master->id)
+                ->whereIn('emp_mid', $request->emp_ids)
+                ->delete();
+            DB::commit();
+
+            return response()->json(['status' => true, 'message' => 'Employee(s) removed from this salary process.', 'deleted_rows' => $removed]);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json(['status' => false, 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function salarySummeryAddEmployees(Request $request, $id)
+    {
+        $request->validate([
+            'emp_ids' => 'required|array|min:1',
+            'emp_ids.*' => 'required|integer|distinct',
+        ]);
+
+        try {
+            DB::beginTransaction();
+            [$master, $err] = $this->lockSummeryMaster($id, true);
+            if ($err) {
+                DB::rollBack();
+                return $err;
+            }
+
+            // skip employees already in this process
+            $already = SalaryProcessD::where('salary_process_m_id', $master->id)
+                ->whereIn('emp_mid', $request->emp_ids)
+                ->distinct()->pluck('emp_mid')->all();
+            $toAdd = array_values(array_diff($request->emp_ids, $already));
+
+            // only employees that belong to this company's latest salary
+            $salaryData = VLatestSalary::where('company_id', $master->company_id)
+                ->where('company_type', $master->company_type)
+                ->whereIn('emp_mid', $toAdd)
+                ->get();
+
+            $addedEmps = $salaryData->pluck('emp_mid')->unique()->values();
+            if ($addedEmps->isEmpty()) {
+                DB::rollBack();
+                return response()->json(['status' => false, 'message' => 'No valid employees to add (already in this process or not in this company).'], 422);
+            }
+
+            foreach ($salaryData as $asData) {
+                $spd = new SalaryProcessD;
+                $spd->salary_process_m_id = $master->id;
+                $spd->emp_mid = $asData['emp_mid'];
+                $spd->type = $asData['type'];
+                $spd->payroll_item_id = $asData['payroll_item_id'];
+                $spd->grade_id = '';
+                $spd->payment_type = $asData['payment_type'];
+                $spd->bank_name = $asData['bank_name'];
+                $spd->account_no = $asData['account_no'];
+                $spd->amount = $asData['amount'];
+                $spd->status = 'Proccesed';
+                $spd->save(); // created_by set by CreatedUpdatedBy trait
+            }
+            DB::commit();
+
+            return response()->json(['status' => true, 'message' => $addedEmps->count() . ' employee(s) added to this salary process.']);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json(['status' => false, 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function salarySummeryUpdateStatus(Request $request, $id)
+    {
+        $request->validate([
+            'status' => 'required|in:Proccesed,Approved,Rejected',
+        ]);
+
+        try {
+            DB::beginTransaction();
+            [$master, $err] = $this->lockSummeryMaster($id, false);
+            if ($err) {
+                DB::rollBack();
+                return $err;
+            }
+            if ($request->status === 'Approved' && ! SalaryProcessD::where('salary_process_m_id', $master->id)->exists()) {
+                DB::rollBack();
+                return response()->json(['status' => false, 'message' => 'Cannot approve a salary process with no employees.'], 422);
+            }
+            $master->status = $request->status;
+            $master->save();
+            DB::commit();
+
+            return response()->json(['status' => true, 'message' => 'Status changed to ' . $master->status . '.', 'state' => $master->status]);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json(['status' => false, 'message' => $e->getMessage()], 500);
+        }
+    }
+
         public function showPayBillReport($id)
     {
         // Get salary process master data

@@ -13,11 +13,13 @@ return new class extends Migration
      * @return void
      */
     public function up(): void {
-        DB::statement("select ms.id,gross_salary,entry_type,ms.status,salary_mid,ds.emp_mid,company_type,
-        company_id,payment_type,bank_name,account_no,`type`,
-        payroll_item_id,ds.effective_from,amount,company_amount
-        from salary_ms ms, salary_ds ds
-        where ms.id=ds.salary_mid and ms.status=1");
+        DB::statement("CREATE OR REPLACE VIEW v_latest_salary AS
+        select ms.id, ms.gross_salary, ms.entry_type, ms.status, ds.salary_mid, ds.emp_mid, ds.company_type,
+        ds.company_id, ds.payment_type, ds.bank_name, ds.account_no, ds.`type`,
+        ds.payroll_item_id, ds.effective_from, ds.amount, ds.company_amount
+        from salary_ms ms
+        join salary_ds ds on ms.id = ds.salary_mid
+        where ms.status = 1");
     }
 
     /**
@@ -27,6 +29,6 @@ return new class extends Migration
      */
     public function down()
     {
-        //
+        DB::statement('DROP VIEW IF EXISTS v_latest_salary');
     }
 };
