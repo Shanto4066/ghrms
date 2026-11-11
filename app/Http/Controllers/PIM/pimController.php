@@ -274,6 +274,9 @@ class pimController extends Controller
                         'm_name'            => $request->m_name,
                         'l_name'            => $request->l_name,
                         'full_name'         => $request->full_name,
+                        'father_name'       => $request->father_name,
+                        'mother_name'       => $request->mother_name,
+                        'spouse_name'       => $request->spouse_name,
                         'emp_category'      => $request->emp_category,
                         'gender'            => $request->gender,
                         'company_type'      => $request->company_type,
@@ -297,6 +300,15 @@ class pimController extends Controller
                         'present_address'   => $request->present_address,
                         'permanent_address' => $request->permanent_address,
                         'image_path'        => 'public/resources/images/userimages/' . $image_name,
+                        'full_name_bn'         => $request->full_name_bn,
+                        'father_name_bn'       => $request->father_name_bn,
+                        'mother_name_bn'       => $request->mother_name_bn,
+                        'spouse_name_bn'       => $request->spouse_name_bn,
+                        'present_address_bn'   => $request->present_address_bn,
+                        'permanent_address_bn' => $request->permanent_address_bn,
+                        'dob_bn'         => $request->dob_bn,
+                        'nid_bn'         => $request->nid_bn,
+                        'blood_group_bn' => $request->blood_group_bn,
 
                     ]
                 );
@@ -327,6 +339,9 @@ class pimController extends Controller
                         'm_name'            => $request->m_name,
                         'l_name'            => $request->l_name,
                         'full_name'         => $request->full_name,
+                        'father_name'       => $request->father_name,
+                        'mother_name'       => $request->mother_name,
+                        'spouse_name'       => $request->spouse_name,
                         'emp_category'      => $request->emp_category,
                         'gender'            => $request->gender,
                         'company_type'      => $request->company_type,
@@ -350,6 +365,12 @@ class pimController extends Controller
                         'permanent_address' => $request->permanent_address,
                         'shift_id'          => $request->shift_id,
                         // 'image_path' => '/resources/images/userimages/'.$image_name,
+                        'full_name_bn'         => $request->full_name_bn,
+                        'father_name_bn'       => $request->father_name_bn,
+                        'mother_name_bn'       => $request->mother_name_bn,
+                        'spouse_name_bn'       => $request->spouse_name_bn,
+                        'present_address_bn'   => $request->present_address_bn,
+                        'permanent_address_bn' => $request->permanent_address_bn,
                     ]
                 );
 
