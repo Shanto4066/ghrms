@@ -5925,7 +5925,7 @@
                             const rowId = 'company-row-' + Date.now() + Math.floor(Math.random() *
                                 1000);
                             const newRow = `
-                                <tr id="${rowId}">
+                                <tr id="${rowId}" data-company-type="${row.company_type || ''}" data-company-id="${row.company_id || ''}">
                                     <td class="d-none m-0 p-0">
                                         <input type="checkbox" class="form-check-input" id="CompanyRowCheckbox" data-row="${rowId}">
                                     </td>
@@ -6019,6 +6019,11 @@
                                 });
                             }, 200);
                         });
+
+                        // Auto-show the first company's existing distribution (same as clicking its binoculars)
+                        setTimeout(function() {
+                            $tbody.find('tr:first .show-company-distribution').trigger('click');
+                        }, 600);
                     }
                     // Hide spinner, fade in UI
                     $('#salary-distribution-spinner').fadeOut(200, function() {
@@ -6519,10 +6524,15 @@
                 'box-shadow': '0 0 0 2px #0dcaf0', // Bootstrap info color
                 'background': '#e7f6fa'
             });
-            var company_type = $row.find('.company-type-select').val();
-            var company_id = $row.find('.company-id-select').val();
+            // Fall back to the saved values on the row while the company select is still loading
+            var company_type = $row.find('.company-type-select').val() || $row.data('company-type');
+            var company_id = $row.find('.company-id-select').val() || $row.data('company-id');
             var salary_mid = SalaryMid;
             var emp_mid = EmpMid;
+
+            if (!company_type || !company_id) {
+                return;
+            }
 
             var deleteBtn =
                 '<div class="d-flex justify-content-center align-items-center h-100 w-100 cursor-pointer"><i class="fa-regular fa-trash-can text-danger delete-policy-row"></i></div>';
@@ -6547,11 +6557,22 @@
                     $('#salary-breakdown-modal-footer').removeClass('d-none');
                     $('#salary-distribution-spinner').hide();
 
-                    var company_amount = response.salary_ds.find(item => item.type == 1).company_amount;
-                    company_amount = Number(company_amount).toLocaleString('en-US');
-                    $checkbox.closest('tr').find('.company-amount-input').val(company_amount);
-
                     PayrollItems = response.PayrollItems;
+
+                    // No saved distribution for this company yet: show a note instead of failing
+                    if (!response.salary_ds || response.salary_ds.length === 0) {
+                        $('#salary-distribution-table tbody').append(
+                            '<tr><td class="d-none"></td><td colspan="2" class="pl-1 py-2 text-center text-slate-500">No saved distribution for this company yet. Use <i class="fa fa-eye"></i> to load the policy distribution.</td></tr>'
+                        );
+                        $('#salary-breakdown-modal .progress').fadeIn(400);
+                        return;
+                    }
+
+                    var salaryItem = response.salary_ds.find(item => item.type == 1);
+                    if (salaryItem) {
+                        var company_amount = Number(salaryItem.company_amount).toLocaleString('en-US');
+                        $checkbox.closest('tr').find('.company-amount-input').val(company_amount);
+                    }
 
                     var salaryTotal = 0;
                     response.salary_ds.forEach(function(item) {
