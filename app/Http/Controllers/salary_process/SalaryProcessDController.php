@@ -15,6 +15,17 @@ class SalaryProcessDController extends Controller
 {
     public function index(Request $request)
     {
+        [$BU, $SBU, $BRAND] = $this->companyOptionLists();
+
+        return view('salary_process.index', compact('BU', 'SBU', 'BRAND'));
+    }
+
+    /**
+     * BU / SBU / BRAND lists (active employees + payroll master) used by the
+     * company type -> company selects on the salary pages.
+     */
+    private function companyOptionLists(): array
+    {
 
         // $BU = company_bu_levels::select('id', 'bu_name as text', 'bu_code as cod')->get();
 
@@ -62,8 +73,7 @@ class SalaryProcessDController extends Controller
             ->groupBy('tbu.id', 'tbu.brand_name', 'tbu.brand_code')
             ->get();
 
-
-        return view('salary_process.index', compact('BU', 'SBU', 'BRAND'));
+        return [$BU, $SBU, $BRAND];
     }
 
     public function SalaryProcess(Request $request)
@@ -570,10 +580,24 @@ class SalaryProcessDController extends Controller
         }
     }
 
-        public function showPayBillReport($id)
+    public function showPayBillReport($id)
     {
         // Get salary process master data
         $salaryProcessM = SalaryProcessM::findOrFail($id);
+
+        return $this->buildPayBillReport($salaryProcessM);
+    }
+
+    /**
+     * Build the printable pay bill view for a salary process master.
+     *
+     * @param  string|null  $paymentType  'Bank' | 'Cash' to restrict employees by pay mode (null = everyone)
+     * @param  string|null  $bankName     restrict to one bank (null = any bank)
+     * @param  string|null  $heading      full document heading; null keeps the default "Pay Bill - Mon-YYYY"
+     */
+    private function buildPayBillReport(SalaryProcessM $salaryProcessM, ?string $paymentType = null, ?string $bankName = null, ?string $heading = null)
+    {
+        $id = $salaryProcessM->id;
 
         // Get company information based on company type
         $companyInfo = null;
@@ -600,6 +624,12 @@ class SalaryProcessDController extends Controller
             ->join('v_emp_info as vei', 'spd.emp_mid', '=', 'vei.id')
             ->join('payroll_items as pi', 'spd.payroll_item_id', '=', 'pi.id')
             ->where('spd.salary_process_m_id', $id)
+            ->when($paymentType, function ($q) use ($paymentType) {
+                $q->where('spd.payment_type', $paymentType);
+            })
+            ->when($bankName, function ($q) use ($bankName) {
+                $q->where('spd.bank_name', $bankName);
+            })
             ->select(
                 'spd.*',
                 'pi.item_name',
@@ -891,6 +921,352 @@ class SalaryProcessDController extends Controller
             $totalsColumns
         );
 
-        return view('salary_process.paybill-report', compact('salaryProcessM', 'companyInfo', 'employees', 'payrollItems', 'allAbbreviations'));
+        $reportHeading = $heading;
+
+        return view('salary_process.paybill-report', compact('salaryProcessM', 'companyInfo', 'employees', 'payrollItems', 'allAbbreviations', 'reportHeading'));
+    }
+
+    // ---------------------------------------------------------------
+    // Salary Reports launcher + statements (All / Bank / Cash)
+    // ---------------------------------------------------------------
+
+    public function salaryReportsIndex(Request $request)
+    {
+        [$BU, $SBU, $BRAND] = $this->companyOptionLists();
+
+        $banks = DB::table('salary_process_d')
+            ->whereNotNull('bank_name')
+            ->whereRaw("TRIM(bank_name) <> ''")
+            ->distinct()
+            ->orderBy('bank_name')
+            ->pluck('bank_name');
+
+        return view('salary_process.reports', compact('BU', 'SBU', 'BRAND', 'banks'));
+    }
+
+    private function companyNameByType(?string $type, $id): string
+    {
+        $map = [
+            'BU'    => ['company_bu_levels', 'bu_name'],
+            'SBU'   => ['company_sbu_levels', 'sbu_name'],
+            'BO'    => ['company_brand_levels', 'brand_name'],
+            'BRAND' => ['company_brand_levels', 'brand_name'],
+        ];
+        if (! isset($map[$type])) {
+            return '';
+        }
+        [$table, $col] = $map[$type];
+
+        return (string) (DB::table($table)->where('id', $id)->value($col) ?? '');
+    }
+
+    private function statementMessage(string $message, int $status = 404)
+    {
+        return response()->view('salary_process.report-message', [
+            'message' => $message,
+            'backUrl' => route('payroll.salary.reports'),
+        ], $status);
+    }
+
+    private const PARAMS_MESSAGE = 'Please select Company Type, Company Name and Month Year before opening a report.';
+
+    private function validReportParams(string $companyType, $companyId, string $month): bool
+    {
+        return in_array($companyType, ['BU', 'SBU', 'BO'], true)
+            && ctype_digit((string) $companyId)
+            && preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $month) === 1;
+    }
+
+    /**
+     * Find the Salary process master for a company + month (YYYY-MM).
+     * BO also matches the legacy 'BRAND' company type.
+     * Returns [master|null, "Mon-YYYY" label].
+     */
+    private function findSalaryProcess(string $companyType, $companyId, string $month): array
+    {
+        $monthStart = \Carbon\Carbon::createFromFormat('Y-m-d', $month . '-01')->startOfDay();
+
+        $master = SalaryProcessM::where('process_type', 'Salary')
+            ->where('company_id', (int) $companyId)
+            ->whereIn('company_type', $companyType === 'BO' ? ['BO', 'BRAND'] : [$companyType])
+            ->whereBetween('process_date', [$monthStart->toDateString(), $monthStart->copy()->endOfMonth()->toDateString()])
+            ->orderByDesc('process_date')
+            ->orderByDesc('id')
+            ->first();
+
+        return [$master, $monthStart->format('M-Y')];
+    }
+
+    private function noProcessMessage(string $companyType, $companyId, string $monthLabel)
+    {
+        $name = $this->companyNameByType($companyType, $companyId) ?: ($companyType . ' #' . $companyId);
+
+        return $this->statementMessage('No processed salary found for ' . $name . ' ' . $monthLabel . '.');
+    }
+
+    public function salaryStatementReport(Request $request)
+    {
+        $companyType = strtoupper((string) $request->query('company_type'));
+        $companyId   = $request->query('company_id');
+        $month       = (string) $request->query('month');
+        $paymentType = strtolower((string) $request->query('payment_type', 'all'));
+        $bankName    = trim((string) $request->query('bank_name', 'ANY'));
+
+        if (! $this->validReportParams($companyType, $companyId, $month)
+            || ! in_array($paymentType, ['all', 'bank', 'cash'], true)) {
+            return $this->statementMessage(self::PARAMS_MESSAGE, 422);
+        }
+
+        [$master, $monthLabel] = $this->findSalaryProcess($companyType, $companyId, $month);
+
+        if (! $master) {
+            return $this->noProcessMessage($companyType, $companyId, $monthLabel);
+        }
+
+        $filterPayment = null;
+        $filterBank    = null;
+        $heading       = null; // default "Pay Bill - Mon-YYYY"
+
+        if ($paymentType === 'bank') {
+            $filterPayment = 'Bank';
+            $heading = 'Bank Statement - ' . $monthLabel;
+            if ($bankName !== '' && strcasecmp($bankName, 'ANY') !== 0) {
+                $filterBank = $bankName;
+                $heading .= ' (' . $bankName . ')';
+            }
+        } elseif ($paymentType === 'cash') {
+            $filterPayment = 'Cash';
+            $heading = 'Cash Statement - ' . $monthLabel;
+        }
+
+        return $this->buildPayBillReport($master, $filterPayment, $filterBank, $heading);
+    }
+
+    /**
+     * Department Wise Statement: Company -> Office Location -> Department.
+     * Covers every employee of the process (payment type / bank are ignored).
+     */
+    public function salaryDeptWiseReport(Request $request)
+    {
+        $companyType = strtoupper((string) $request->query('company_type'));
+        $companyId   = $request->query('company_id');
+        $month       = (string) $request->query('month');
+
+        if (! $this->validReportParams($companyType, $companyId, $month)) {
+            return $this->statementMessage(self::PARAMS_MESSAGE, 422);
+        }
+
+        [$master, $monthLabel] = $this->findSalaryProcess($companyType, $companyId, $month);
+
+        if (! $master) {
+            return $this->noProcessMessage($companyType, $companyId, $monthLabel);
+        }
+
+        // payroll_items.type: 1 = salary, 2 = allowance (both receivable), 3 = deduction
+        $itemId = fn (string $name) => DB::table('payroll_items')->where('item_name', $name)->value('id');
+        $nspId = $itemId('NSP');
+        $aitId = $itemId('AIT');
+        $pfId  = $itemId('PF');
+
+        $sumItem = function (?int $id) {
+            return $id ? 'SUM(CASE WHEN spd.payroll_item_id = ' . (int) $id . ' THEN spd.amount ELSE 0 END)' : '0';
+        };
+
+        $rows = DB::table('salary_process_d as spd')
+            ->join('emps as e', 'e.id', '=', 'spd.emp_mid')
+            ->leftJoin('branches as b', 'b.id', '=', 'e.office_location')
+            ->leftJoin('departments as d', 'd.id', '=', 'e.department_id')
+            ->where('spd.salary_process_m_id', $master->id)
+            ->groupBy('b.id', 'b.branch_name', 'd.id', 'd.depart_name')
+            ->orderByRaw('(b.branch_name IS NULL OR TRIM(b.branch_name) = \'\')')
+            ->orderBy('b.branch_name')
+            ->orderByRaw('(d.depart_name IS NULL OR TRIM(d.depart_name) = \'\')')
+            ->orderBy('d.depart_name')
+            ->selectRaw(
+                "COALESCE(NULLIF(TRIM(b.branch_name), ''), 'N/A') as location,
+                 COALESCE(NULLIF(TRIM(d.depart_name), ''), 'N/A') as department,
+                 COUNT(DISTINCT spd.emp_mid) as staff,
+                 {$sumItem($nspId)} as nsp,
+                 SUM(CASE WHEN spd.type = 1 THEN spd.amount ELSE 0 END) as gross,
+                 SUM(CASE WHEN spd.type IN (1, 2) THEN spd.amount WHEN spd.type = 3 THEN -spd.amount ELSE 0 END) as net_pay,
+                 {$sumItem($aitId)} as tds,
+                 {$sumItem($pfId)} as pf"
+            )
+            ->get();
+
+        $blank = fn () => ['staff' => 0, 'nsp' => 0.0, 'gross' => 0.0, 'net_pay' => 0.0, 'tds' => 0.0, 'pf' => 0.0];
+        $add = function (array &$t, $r) {
+            foreach (['staff', 'nsp', 'gross', 'net_pay', 'tds', 'pf'] as $k) {
+                $t[$k] += (float) $r->$k;
+            }
+        };
+
+        // Rows whose location/department are both unset merge into one "N/A" bucket
+        // (NULL and empty-string names are different GROUP BY keys but one label).
+        $locations = [];
+        $grand = $blank();
+        foreach ($rows as $r) {
+            $loc = $r->location;
+            $locations[$loc] ??= ['name' => $loc, 'departments' => [], 'total' => $blank()];
+            $dept = $r->department;
+            if (! isset($locations[$loc]['departments'][$dept])) {
+                $locations[$loc]['departments'][$dept] = $blank();
+            }
+            $add($locations[$loc]['departments'][$dept], $r);
+            $add($locations[$loc]['total'], $r);
+            $add($grand, $r);
+        }
+
+        $companyName = $this->companyNameByType($companyType, $companyId);
+        $reportTitle = 'Department Wise Statement - ' . $monthLabel;
+
+        return view('salary_process.deptwise-report', compact('companyName', 'reportTitle', 'locations', 'grand'));
+    }
+
+    /**
+     * Per-employee Net Pay rows of a salary process for one payment type (Bank / Cash),
+     * ordered by emp_code like the pay bill. Net Pay = SUM(type 1 + 2) - SUM(type 3).
+     * Optional bank filter ('' / 'ANY' = no filter). Columns: name, designation,
+     * account_no, bank_name, amount.
+     */
+    private function employeeNetPayRows(SalaryProcessM $master, string $paymentType, ?string $bankName = null)
+    {
+        $bankName = trim((string) $bankName);
+
+        return DB::table('salary_process_d as spd')
+            ->join('v_emp_info as vei', 'spd.emp_mid', '=', 'vei.id')
+            ->join('payroll_items as pi', 'spd.payroll_item_id', '=', 'pi.id')
+            ->where('spd.salary_process_m_id', $master->id)
+            ->where('spd.payment_type', $paymentType)
+            ->when($bankName !== '' && strcasecmp($bankName, 'ANY') !== 0, function ($q) use ($bankName) {
+                $q->where('spd.bank_name', $bankName);
+            })
+            ->groupBy('spd.emp_mid', 'vei.emp_code', 'vei.full_name')
+            ->orderBy('vei.emp_code')
+            ->orderBy('spd.emp_mid')
+            ->selectRaw(
+                "vei.full_name as name,
+                 MAX(vei.desig_name) as designation,
+                 MAX(NULLIF(TRIM(spd.account_no), '')) as account_no,
+                 MAX(NULLIF(TRIM(spd.bank_name), '')) as bank_name,
+                 SUM(CASE WHEN pi.type IN (1, 2) THEN spd.amount WHEN pi.type = 3 THEN -spd.amount ELSE 0 END) as amount"
+            )
+            ->get();
+    }
+
+    /**
+     * Bank Advice: salary transfer letter (xlsx) for the Bank-paid employees of a process.
+     * Rows: one per employee with payment_type = Bank (optionally one bank), ordered by
+     * emp_code like the pay bill; amount = Net Pay = (type 1 + type 2) - type 3.
+     * An empty table is still produced when nobody is paid through the bank.
+     */
+    public function salaryBankAdvice(Request $request)
+    {
+        $companyType = strtoupper((string) $request->query('company_type'));
+        $companyId   = $request->query('company_id');
+        $month       = (string) $request->query('month');
+        $bankName    = trim((string) $request->query('bank_name', 'ANY'));
+
+        if (! $this->validReportParams($companyType, $companyId, $month)) {
+            return $this->statementMessage(self::PARAMS_MESSAGE, 422);
+        }
+
+        [$master, $monthLabel] = $this->findSalaryProcess($companyType, $companyId, $month);
+
+        if (! $master) {
+            return $this->noProcessMessage($companyType, $companyId, $monthLabel);
+        }
+
+        $rows = $this->employeeNetPayRows($master, 'Bank', $bankName);
+
+        $company = preg_replace('/[^A-Za-z0-9]+/', '_', $this->companyNameByType($companyType, $companyId));
+        $company = trim(substr($company, 0, 40), '_') ?: ($companyType . '_' . (int) $companyId);
+        $fileName = 'Bank_Advice_' . $company . '_' . $monthLabel . '.xlsx';
+
+        return \Maatwebsite\Excel\Facades\Excel::download(
+            new \App\Exports\BankAdviceExport($rows, \Carbon\Carbon::createFromFormat('Y-m-d', $month . '-01')),
+            $fileName
+        );
+    }
+
+    /**
+     * Cash Advice: printable letter (HTML, A4 portrait) listing the Cash-paid employees
+     * of a process. Same Net Pay rule/ordering as the Bank Advice; the bank filter is ignored.
+     * An empty table (Total 0, "BDT : Zero Only") is still rendered when nobody is paid in cash.
+     */
+    public function salaryCashAdvice(Request $request)
+    {
+        $companyType = strtoupper((string) $request->query('company_type'));
+        $companyId   = $request->query('company_id');
+        $month       = (string) $request->query('month');
+
+        if (! $this->validReportParams($companyType, $companyId, $month)) {
+            return $this->statementMessage(self::PARAMS_MESSAGE, 422);
+        }
+
+        [$master, $monthLabel] = $this->findSalaryProcess($companyType, $companyId, $month);
+
+        if (! $master) {
+            return $this->noProcessMessage($companyType, $companyId, $monthLabel);
+        }
+
+        return $this->renderCashAdvice($master, $companyType, $companyId, $month, 'Cash');
+    }
+
+    /** $paymentType is only varied by tests; the route always uses 'Cash'. */
+    private function renderCashAdvice(SalaryProcessM $master, string $companyType, $companyId, string $month, string $paymentType)
+    {
+        $rows        = $this->employeeNetPayRows($master, $paymentType);
+        $total       = (float) $rows->sum('amount');
+        $monthLabel  = strtoupper(\Carbon\Carbon::createFromFormat('Y-m-d', $month . '-01')->format('M-Y'));
+        $companyName = strtoupper($this->companyNameByType($companyType, $companyId) ?: ($companyType . ' #' . (int) $companyId));
+        $today       = \Carbon\Carbon::now()->format('l, F d Y');
+        $amountWords = \App\Support\AmountInWords::words($total);
+
+        return view('salary_process.cash-advice-report', compact('rows', 'total', 'monthLabel', 'companyName', 'today', 'amountWords'));
+    }
+
+    /**
+     * Fund Approval: printable "Salary Disbursement Notification" letter (HTML, A4 portrait).
+     * One row per payment mode (BANK, CASH, and CHEQUE only when its total > 0) with the Net Pay
+     * total of the employees paid that way. BANK shows the static company account from
+     * config/salary_advice.php. The Bank Name filter of the launcher is ignored.
+     */
+    public function salaryFundApproval(Request $request)
+    {
+        $companyType = strtoupper((string) $request->query('company_type'));
+        $companyId   = $request->query('company_id');
+        $month       = (string) $request->query('month');
+
+        if (! $this->validReportParams($companyType, $companyId, $month)) {
+            return $this->statementMessage(self::PARAMS_MESSAGE, 422);
+        }
+
+        [$master, $monthLabel] = $this->findSalaryProcess($companyType, $companyId, $month);
+
+        if (! $master) {
+            return $this->noProcessMessage($companyType, $companyId, $monthLabel);
+        }
+
+        $bankTotal   = (float) $this->employeeNetPayRows($master, 'Bank')->sum('amount');
+        $cashTotal   = (float) $this->employeeNetPayRows($master, 'Cash')->sum('amount');
+        $chequeTotal = (float) $this->employeeNetPayRows($master, 'Cheque')->sum('amount');
+
+        $rows = [
+            ['mode' => 'BANK', 'amount' => $bankTotal, 'bank' => true],
+            ['mode' => 'CASH', 'amount' => $cashTotal, 'bank' => false],
+        ];
+        if ($chequeTotal > 0) {
+            $rows[] = ['mode' => 'CHEQUE', 'amount' => $chequeTotal, 'bank' => false];
+        }
+
+        $total       = $bankTotal + $cashTotal + ($chequeTotal > 0 ? $chequeTotal : 0);
+        $monthLabel  = strtoupper(\Carbon\Carbon::createFromFormat('Y-m-d', $month . '-01')->format('M-Y'));
+        $companyName = $this->companyNameByType($companyType, $companyId) ?: ($companyType . ' #' . (int) $companyId);
+        $now         = \Carbon\Carbon::now()->format('l, F d Y g:i A');
+        $amountWords = \App\Support\AmountInWords::words($total);
+        $advice      = config('salary_advice');
+
+        return view('salary_process.fund-approval-report', compact('rows', 'total', 'monthLabel', 'companyName', 'now', 'amountWords', 'advice'));
     }
 }

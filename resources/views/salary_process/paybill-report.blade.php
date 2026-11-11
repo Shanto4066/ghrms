@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pay Bill Report - {{ $salaryProcessM->process_date }}</title>
+    <title>{{ isset($reportHeading) ? $reportHeading : 'Pay Bill Report - ' . $salaryProcessM->process_date }}</title>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -358,7 +358,7 @@
     @php
         $itemsPerPage = 17;
         $totalEmployees = count($employees);
-        $totalPages = ceil($totalEmployees / $itemsPerPage);
+        $totalPages = max(1, (int) ceil($totalEmployees / $itemsPerPage));
         $grandTotalReceivable = 0;
         $grandTotalDeduction = 0;
         $grandTotalNetPay = 0;
@@ -398,7 +398,7 @@
                         {{ $companyInfo ? $companyInfo->bu_name ?? ($companyInfo->sbu_name ?? $companyInfo->brand_name) : 'Company Name' }}
                     </div>
                     <div class="document-title">
-                        Pay Bill - {{ \Carbon\Carbon::parse($salaryProcessM->process_date)->format('M-Y') }}
+                        {{ $reportHeading ?? 'Pay Bill - ' . \Carbon\Carbon::parse($salaryProcessM->process_date)->format('M-Y') }}
                     </div>
                     <div class="address-row">
                         <div class="company-address">
@@ -439,7 +439,7 @@
                                 $allowanceColspan = $payrollItems->where('item_type', 2)->count();
                                 $totalColspan = $salaryColspan + $allowanceColspan + 1; // +1 for Total Rec
                             @endphp
-                            <th class="allowance-header" colspan="{{ $totalColspan }}">ALLOWANCE</th>
+                            <th class="allowance-header" colspan="{{ $totalColspan }}">EARNINGS</th>
 
                             <!-- Deduction section header spanning from after Total Rec to Net Pay -->
                             <th class="deduction-header"
@@ -662,7 +662,7 @@
                         Approved by Managing Director
                     </div>
                     <div class="approval-line">
-                        Approved by Chairmen
+                        Approved by Chairman
                     </div>
                 </div>
 

@@ -349,6 +349,14 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     // Pay Bill Report
     Route::get('/salary-pay-bill-report/{id}', [SalaryProcessDController::class, 'showPayBillReport'])->name('payroll.salary.paybill.report');
 
+    // Salary Reports launcher + statements (All / Bank / Cash / Dept Wise)
+    Route::get('/salary-reports', [SalaryProcessDController::class, 'salaryReportsIndex'])->name('payroll.salary.reports');
+    Route::get('/salary-reports/statement', [SalaryProcessDController::class, 'salaryStatementReport'])->name('payroll.salary.reports.statement');
+    Route::get('/salary-reports/dept-wise', [SalaryProcessDController::class, 'salaryDeptWiseReport'])->name('payroll.salary.reports.deptwise');
+    Route::get('/salary-reports/bank-advice', [SalaryProcessDController::class, 'salaryBankAdvice'])->name('payroll.salary.reports.bankadvice');
+    Route::get('/salary-reports/cash-advice', [SalaryProcessDController::class, 'salaryCashAdvice'])->name('payroll.salary.reports.cashadvice');
+    Route::get('/salary-reports/fund-approval', [SalaryProcessDController::class, 'salaryFundApproval'])->name('payroll.salary.reports.fundapproval');
+
 
     // weekend Management
     Route::get('/weekend-list', [WeekendController::class, 'index'])->name('weekend.index');
