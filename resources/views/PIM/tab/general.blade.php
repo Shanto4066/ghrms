@@ -769,7 +769,7 @@
                                 <input type="text" form="form_general" id="company_name_bn" readonly
                                     class="form-control" placeholder="কোম্পানির নাম"
                                     name="company_name_bn" autocomplete="off"
-                                    value="{{ $emp->sbuCompany->sbu_name_bn ?? '' }}">
+                                   >
                                 <label for="company_name_bn">কোম্পানি</label>
                             </div>
                             <small class="text-muted ps-1">English: <span id="ref-company_name" class="fw-bold">not entered yet</span></small>

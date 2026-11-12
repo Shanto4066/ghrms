@@ -1021,7 +1021,7 @@ class pimController extends Controller
         $roleId = Auth::user()->role_id;
 
         if ($request->pType == 'BU') {
-            $BU = company_bu_levels::select('id', 'bu_name as name', 'bu_code as cod')->get();
+            $BU = company_bu_levels::select('id', 'bu_name as name', 'bu_code as cod', 'bu_name_bn as name_bn')->get();
             $BU = PimScope::filterCompanies($BU, 'BU', $roleId);
 
             return response()->json(['data' => $BU, $mid]);
@@ -1031,7 +1031,7 @@ class pimController extends Controller
 
             return response()->json(['data' => $SBU, $mid]);
         } elseif ($request->pType == 'BO') {
-            $BRAND = company_brand_levels::select('id', 'brand_name as name', 'brand_code as cod')->get();
+            $BRAND = company_brand_levels::select('id', 'brand_name as name', 'brand_code as cod', 'brand_name_bn as name_bn')->get();
             $BRAND = PimScope::filterCompanies($BRAND, 'BO', $roleId);
 
             return response()->json(['data' => $BRAND, $mid]);

@@ -4297,8 +4297,14 @@
                 // Set value and trigger 'change' so Select2 updates its visual label
                 $('#blood_group_bn').val(bnGroup).trigger('change');
             });
+            // $('#company_id').on('change', function () {
+            //     var bnName = $('#company_id option:selected').data('bn') || '';
+            //     $('#company_name_bn').val(bnName);
+            //     syncBanglaReferences();
+            // });
+
             $('#company_id').on('change', function () {
-                var bnName = $('#company_id option:selected').data('bn') || '';
+                var bnName = $(this).find('option:selected').data('bn') || '';
                 $('#company_name_bn').val(bnName);
                 syncBanglaReferences();
             });
