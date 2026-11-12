@@ -5742,7 +5742,12 @@
                         tbody += '<tr style="display:none">' +
                             '<td>' + (sm.entry_type || '') + '</td>' +
                             '<td>' + (number_format(sm.gross_salary) || '') + '</td>' +
-                            '<td>' + (sm.company_count || 0) + '</td>' +
+                            '<td>' + (sm.company_count || 0) +
+                            ((sm.company_names && sm.company_names.length) ?
+                                ' <i class="fa-solid fa-circle-info text-primary ms-1 company-names-tip" style="cursor:pointer;font-size:12px;" data-companies="' +
+                                encodeURIComponent(JSON.stringify(sm.company_names)) + '"></i>' :
+                                '') +
+                            '</td>' +
                             '<td>' + (number_format(sm.changed_salary) || '') + '</td>' +
                             '<td>' + (sm.diff_months || '') + '</td>' +
                             '<td>' + statusBadge + '</td>' +
@@ -5766,6 +5771,28 @@
                             '</tr>';
                     });
                     $('#salary-history-table tbody').html(tbody);
+
+                    // Company names tooltip (built with textContent so names are never parsed as HTML)
+                    tippy('#salary-history-table .company-names-tip', {
+                        theme: 'custom',
+                        animation: 'scale',
+                        placement: 'top',
+                        content: function(ref) {
+                            var names = [];
+                            try {
+                                names = JSON.parse(decodeURIComponent(ref.getAttribute('data-companies')));
+                            } catch (e) {}
+                            var box = document.createElement('div');
+                            box.style.textAlign = 'left';
+                            names.forEach(function(name) {
+                                var line = document.createElement('div');
+                                line.textContent = '• ' + name;
+                                box.appendChild(line);
+                            });
+                            return box;
+                        }
+                    });
+
                     // Animate each row in sequence for a smooth effect
                     var rows = $('#salary-history-table tbody tr');
                     var i = 0;

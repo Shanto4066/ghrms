@@ -139,10 +139,23 @@ class pimController extends Controller
                 ) AS changed_salary,f_month_to_year(TIMESTAMPDIFF(MONTH,LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),effective_from)) AS diff_months,
                 (SELECT COUNT(DISTINCT ds.company_type, ds.company_id)
                     FROM salary_ds ds
-                    WHERE ds.salary_mid = salary_ms.id) AS company_count')
+                    WHERE ds.salary_mid = salary_ms.id) AS company_count,
+                (SELECT GROUP_CONCAT(DISTINCT CONCAT(
+                        COALESCE(bu.bu_name, sbu.sbu_name, bo.brand_name, CONCAT(\'#\', ds.company_id)),
+                        \' (\', ds.company_type, \')\'
+                    ) SEPARATOR \'||\')
+                    FROM salary_ds ds
+                    LEFT JOIN company_bu_levels bu ON ds.company_type = \'BU\' AND bu.id = ds.company_id
+                    LEFT JOIN company_sbu_levels sbu ON ds.company_type = \'SBU\' AND sbu.id = ds.company_id
+                    LEFT JOIN company_brand_levels bo ON ds.company_type = \'BO\' AND bo.id = ds.company_id
+                    WHERE ds.salary_mid = salary_ms.id) AS company_names')
             ->where('emp_mid', $request->emp)
             ->orderBy('effective_from')
-            ->get();
+            ->get()
+            ->map(function ($row) {
+                $row->company_names = $row->company_names ? explode('||', $row->company_names) : [];
+                return $row;
+            });
 
         return response()->json($empSalaryIncrements);
     }
