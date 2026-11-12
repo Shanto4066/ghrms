@@ -761,6 +761,21 @@
                         </div>
                     </div>
                 </div>
+                <div class="row">
+                    <!-- কোম্পানি (Company in Bangla) -->
+                    <div class="col-md-6 col-sm-6 col-lg-6">
+                        <div class="form-group mt-3">
+                            <div class="form-label-group in-border">
+                                <input type="text" form="form_general" id="company_name_bn" readonly
+                                    class="form-control" placeholder="কোম্পানির নাম"
+                                    name="company_name_bn" autocomplete="off"
+                                    value="{{ $emp->sbuCompany->sbu_name_bn ?? '' }}">
+                                <label for="company_name_bn">কোম্পানি</label>
+                            </div>
+                            <small class="text-muted ps-1">English: <span id="ref-company_name" class="fw-bold">not entered yet</span></small>
+                        </div>
+                    </div>
+                </div>
                 <!-- Addresses in Bangla -->
                 <div class="row mt-3">
                     <div class="col-md-5 col-sm-4 col-lg-5">

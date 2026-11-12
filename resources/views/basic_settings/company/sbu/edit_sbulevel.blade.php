@@ -40,6 +40,14 @@
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <div class="mt-3 fw-medium">
+                        <label for="sbu_name_bn">কোম্পানির নাম</label>
+                        <input id="sbu_name_bn" name="sbu_name_bn" type="text" 
+                            value="{{ old('sbu_name_bn') ?? $company_sbu_levels->sbu_name_bn }}" 
+                            class="form-control" placeholder="কোম্পানির নাম লিখুন">
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="mt-3 fw-medium">
                         <label for="bu_code">Short Code</label>
                         <input id="sbu_code" name="sbu_code" type="text" value="{{ old('sbu_code') ?? $company_sbu_levels->sbu_code }}" class="form-control" placeholder="Company Short Code">
                     </div>

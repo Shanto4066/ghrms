@@ -45,6 +45,14 @@
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <div class="mt-3 fw-medium">
+                        <label for="sbu_name_bn">কোম্পানির নাম</label>
+                        <input id="sbu_name_bn" name="sbu_name_bn" type="text" value="{{ old('sbu_name_bn') }}"
+                            class="form-control"
+                            placeholder="কোম্পানির নাম লিখুন">
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="mt-3 fw-medium">
                         <label for="sbu_code">Short Code</label>
                         <input id="sbu_code" name="sbu_code" type="text" value="{{ old('sbu_code') }}" class="form-control" placeholder="Company Short Code">
                     </div>
@@ -168,6 +176,7 @@
 @endsection
 
 @section('script')
+    <script src="{{ asset('/resources/js/avro-v1.1.4.min.js') }}"></script>
     <script type="text/javascript">
 
         function readURL(input) {
@@ -216,6 +225,13 @@
                     break;
             }
         @endif
+
+        $('#sbu_name').on('input', function () {
+            var englishVal = $(this).val();
+            if (typeof OmicronLab !== 'undefined' && OmicronLab.Avro && OmicronLab.Avro.Phonetic) {
+                $('#sbu_name_bn').val(OmicronLab.Avro.Phonetic.parse(englishVal));
+            }
+        });
     </script>
 
 @endsection

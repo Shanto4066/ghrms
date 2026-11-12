@@ -8,10 +8,10 @@
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
         <h2 class="fs-lg fw-medium me-auto">Company</h2>
-        {{-- <div class="w-sm-auto d-flex mb-3">
+         <!-- <div class="w-sm-auto d-flex mb-3">
             <button href="javascript:;" onclick="window.location='{{ route('go_buCreate') }}'"
             style="pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }}" class="btn-hover-sm color-3 hvr-grow"><i data-feather="plus" class="w-6 h-6"></i> New</button>
-        </div> --}}
+        </div>  -->
     </div>
 
 

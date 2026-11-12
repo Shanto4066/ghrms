@@ -455,6 +455,7 @@ class pimController extends Controller
 
     public function serviceStore(Request $request)
     {
+        // dd($request->all());
         $request->validate([
             'job_description_file' => 'nullable|file|mimes:jpg,jpeg,png,gif,pdf,doc,docx|max:2048',
         ]);
@@ -983,6 +984,10 @@ class pimController extends Controller
                     'cm'                   => $request->cm,
                     'feet'                 => $request->feet,
                     'inchi'                => $request->inchi,
+                    'cm_bn'                => $request->cm_bn,
+                    'feet_bn'              => $request->feet_bn,
+                    'inchi_bn'             => $request->inchi_bn,
+                    'distinguish_mark_bn'  => $request->distinguish_mark_bn,
                     'physical_disability'  => $request->physical_disability,
                     'distinguish_mark'     => $request->distinguish_mark,
                     'skin_color'           => $request->skin_color,
@@ -1021,7 +1026,7 @@ class pimController extends Controller
 
             return response()->json(['data' => $BU, $mid]);
         } elseif ($request->pType == 'SBU') {
-            $SBU = company_sbu_levels::select('id', 'sbu_name as name', 'sbu_code as cod')->get();
+            $SBU = company_sbu_levels::select('id', 'sbu_name as name', 'sbu_code as cod', 'sbu_name_bn as name_bn')->get();
             $SBU = PimScope::filterCompanies($SBU, 'SBU', $roleId);
 
             return response()->json(['data' => $SBU, $mid]);

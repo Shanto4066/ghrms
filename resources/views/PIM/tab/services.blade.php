@@ -17,7 +17,8 @@
                                         @isset($emp)
                                     {{ $emp->designation_id == $designation->id ? 'selected' : '' }}
                                 @endisset
-                                        value="{{ $designation->id }}">{{ $designation->desig_name }}
+                                        value="{{ $designation->id }}"  data-bn="{{ $designation->desig_name_bn ?? '' }}">
+                                        {{ $designation->desig_name }}
                                     </option>
                                 @endforeach
                             </select>
@@ -252,10 +253,10 @@
                     <div class="col-md-6 col-sm-6 col-lg-6">
                         <div class="form-group mt-3">
                             <div class="form-label-group in-border">
-                                <input type="text" form="form_service" id="designation_bn"
+                                <input type="text" form="form_service" id="designation_bn" readonly
                                     class="form-control" placeholder="পদবী লিখুন"
                                     name="designation_bn" autocomplete="off"
-                                    value="{{ $emp->designation_bn ?? '' }}">
+                                    value="{{ $emp->designation->desig_name_bn ?? '' }}">
                                 <label for="designation_bn">পদবী</label>
                             </div>
                             <small class="text-muted ps-1">English: <span id="ref-service-designation" class="fw-bold">not selected yet</span></small>
@@ -268,7 +269,7 @@
                                 <input type="text" form="form_service" id="joining_date_bn"
                                     class="form-control" placeholder="যেমন: ০১-০১-২০২৪"
                                     name="joining_date_bn" autocomplete="off"
-                                    value="{{ $emp->joining_date_bn ?? '' }}">
+                                    value="{{ $emp->doj_bn  ?? '' }}">
                                 <label for="joining_date_bn">যোগদানের তারিখ</label>
                             </div>
                             <small class="text-muted ps-1">English: <span id="ref-service-joining_date" class="fw-bold">not selected yet</span></small>

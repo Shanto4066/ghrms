@@ -1991,13 +1991,11 @@
                                 var id = res.data[i].id;
                                 var name = res.data[i].name;
                                 var cod = res.data[i].cod;
-
-                                var option = "<option value='" + id + "' data-value='" + cod + "'>" + name +
+                                var name_bn = res.data[i].name_bn || ''; 
+                                var option = "<option value='" + id + "' data-value='" + cod + "' data-bn='" + name_bn + "'>" + name +
                                     " | " +
                                     cod.replace('-', '') + "</option>";
-
                                 $("#company_id").append(option).trigger('change');
-
                             }
 
                             if (pimDefaultCompanyPending) {
@@ -2046,13 +2044,11 @@
                                 var id = res.data[i].id;
                                 var name = res.data[i].name;
                                 var cod = res.data[i].cod;
-
-                                var option = "<option value='" + id + "' data-value='" + cod + "'>" + name +
+                                var name_bn = res.data[i].name_bn || ''; // <--- read name_bn
+                                var option = "<option value='" + id + "' data-value='" + cod + "' data-bn='" + name_bn + "'>" + name +
                                     " | " +
                                     cod.replace('-', '') + "</option>";
-
                                 $("#company_id").append(option).trigger('change');
-
                             }
                         }
 
@@ -2580,7 +2576,9 @@
         function serviceSave() {
 
             var allInputs = $("#form_service").serialize();
+            
             var formData = new FormData(form_service);
+            // console.log(formData);
             formData.append('joining_date', moment($('#joining_date').val()).format("YYYY-MM-DD"));
             formData.append('due_date', moment($('#due_date').val()).format("YYYY-MM-DD"));
             formData.append('confirmation_date', moment($('#confirmation_date').val()).format("YYYY-MM-DD"));
@@ -4299,6 +4297,19 @@
                 // Set value and trigger 'change' so Select2 updates its visual label
                 $('#blood_group_bn').val(bnGroup).trigger('change');
             });
+            $('#company_id').on('change', function () {
+                var bnName = $('#company_id option:selected').data('bn') || '';
+                $('#company_name_bn').val(bnName);
+                syncBanglaReferences();
+            });
+
+            bindAvroAutoTransliteration('#distinguish_mark', '#distinguish_mark_bn');
+            bindAvroAutoTransliteration('#feet', '#feet_bn');
+            bindAvroAutoTransliteration('#inchi', '#inchi_bn');
+            bindAvroAutoTransliteration('#cm', '#cm_bn');
+            // Real-time sync of reference labels and completion counter
+            $('#form_health').on('input change', syncHealthReferences);
+            syncHealthReferences();
         });
 
         // $(document).ready(function () {
@@ -4341,7 +4352,8 @@
                 'nid': $('#nid').val(),                      
                 'blood_group': $('#blood_group').val(),      
                 'present_address': $('#present_address').val(),
-                'permanent_address': $('#permanent_address').val()
+                'permanent_address': $('#permanent_address').val(),
+                'company_name': $('#company_id option:selected').text().split('|')[0] || '',
             };
 
             // Update reference previews
@@ -4389,9 +4401,20 @@
                 syncServiceReferences();
             });
             // When Designation dropdown changes
+            // $('#designation').on('change', function () {
+            //     var selectedText = $('#designation option:selected').text().trim();
+            //     $('#designation_bn').val(avroTransliterate(selectedText));
+            //     syncServiceReferences();
+            // });
             $('#designation').on('change', function () {
-                var selectedText = $('#designation option:selected').text().trim();
-                $('#designation_bn').val(avroTransliterate(selectedText));
+                var bnName = $('#designation option:selected').data('bn');
+                if (bnName) {
+                    $('#designation_bn').val(bnName);
+                } else {
+                    // Fallback to Avro transliteration
+                    var selectedText = $('#designation option:selected').text().trim();
+                    $('#designation_bn').val(avroTransliterate(selectedText));
+                }
                 syncServiceReferences();
             });
             // Initial sync
@@ -4404,7 +4427,7 @@
         var tabBanglaConfig = {
             'General': {
                 bnFields: [
-                    '#full_name_bn', '#father_name_bn', '#mother_name_bn', '#spouse_name_bn',
+                    '#full_name_bn', '#father_name_bn', '#mother_name_bn', '#spouse_name_bn', '#company_name_bn',
                     '#dob_bn', '#nid_bn', '#blood_group_bn',
                     '#present_address_bn', '#permanent_address_bn'
                 ],
@@ -4413,6 +4436,10 @@
             'service': {
                 bnFields: ['#designation_bn', '#joining_date_bn'],
                 switchFn: switchServiceLang
+            },
+            'Health': {
+                bnFields: ['#feet_bn', '#inchi_bn', '#cm_bn', '#distinguish_mark_bn'],
+                switchFn: switchHealthLang
             }
             // Future: just add another entry when a new tab gets Bengali support
         };
@@ -4465,5 +4492,98 @@
             // Initialize switcher for default active tab
             updateLangSwitcher('General');
         });
+
+        // Language switcher for Health tab
+        function switchHealthLang(lang) {
+            if (lang === 'bn') {
+                $('#section-health-en').hide();
+                $('#section-health-bn').fadeIn(200);
+                $('#btn-sw-bn').css({ 'background': '#ffffff', 'color': '#34328f' });
+                $('#btn-sw-en').css({ 'background': 'transparent', 'color': '#ffffff' });
+            } else {
+                $('#section-health-bn').hide();
+                $('#section-health-en').fadeIn(200);
+                $('#btn-sw-en').css({ 'background': '#ffffff', 'color': '#34328f' });
+                $('#btn-sw-bn').css({ 'background': 'transparent', 'color': '#ffffff' });
+            }
+            syncHealthReferences();
+        }
+
+        // Sync English previews to Bangla Health section
+        // function syncHealthReferences() {
+        //     var feet = $('#feet').val();
+        //     var inchi = $('#inchi').val();
+        //     var heightText = (feet || inchi) ? ((feet ? feet + ' Ft ' : '') + (inchi ? inchi + ' In' : '')) : 'not entered yet';
+        //     $('#ref-health-height').text(heightText);
+
+        //     var mark = $('#distinguish_mark').val();
+        //     $('#ref-health-distinguish-mark').text(mark ? mark.trim() : 'not entered yet');
+
+        //     updateBnCountBadge();
+        // }
+        function syncHealthReferences() {
+            var feet = $('#feet').val();
+            var inchi = $('#inchi').val();
+            var cm = $('#cm').val();
+            
+            var parts = [];
+            if (feet) parts.push(feet + ' Ft');
+            if (inchi) parts.push(inchi + ' In');
+            if (cm) parts.push(cm + ' Cm');
+            
+            var heightText = parts.length > 0 ? parts.join(' ') : 'not entered yet';
+            $('#ref-health-height').text(heightText);
+
+            var mark = $('#distinguish_mark').val();
+            $('#ref-health-distinguish-mark').text(mark ? mark.trim() : 'not entered yet');
+
+            updateBnCountBadge();
+        }
+
+        $(document).ready(function () {
+            // 1. General Tab: Auto-populate empty Bangla fields from English values for legacy records
+            if (!$('#full_name_bn').val() && $('#full_name').val()) {
+                $('#full_name_bn').val(avroTransliterate($('#full_name').val()));
+            }
+            if (!$('#father_name_bn').val() && $('#father_name').val()) {
+                $('#father_name_bn').val(avroTransliterate($('#father_name').val()));
+            }
+            if (!$('#mother_name_bn').val() && $('#mother_name').val()) {
+                $('#mother_name_bn').val(avroTransliterate($('#mother_name').val()));
+            }
+            if (!$('#spouse_name_bn').val() && $('#spouse_name').val()) {
+                $('#spouse_name_bn').val(avroTransliterate($('#spouse_name').val()));
+            }
+            if (!$('#dob_bn').val() && $('#dob').val()) {
+                $('#dob_bn').val(syncDateToBangla($('#dob').val()));
+            }
+            if (!$('#nid_bn').val() && $('#nid').val()) {
+                $('#nid_bn').val(avroTransliterate($('#nid').val()));
+            }
+            if (!$('#blood_group_bn').val() && $('#blood_group').val()) {
+                var enBg = $('#blood_group').val();
+                var bnBg = bloodGroupMap[enBg] || '';
+                if (bnBg) {
+                    $('#blood_group_bn').val(bnBg).trigger('change');
+                }
+            }
+
+            // 2. Service Tab: Auto-populate empty Bangla fields on edit
+            if (!$('#designation_bn').val()) {
+                var desigBn = $('#designation option:selected').data('bn');
+                if (desigBn) {
+                    $('#designation_bn').val(desigBn);
+                }
+            }
+            if (!$('#joining_date_bn').val() && $('#joining_date').val()) {
+                $('#joining_date_bn').val(syncDateToBangla($('#joining_date').val()));
+            }
+
+            // 3. Sync all English reference previews & badge counts immediately on page load
+            syncBanglaReferences();
+            syncServiceReferences();
+            updateLangSwitcher('General');
+        });
     </script>
+
 @endsection
