@@ -208,6 +208,24 @@
                 color: #4e73df;
             }
 
+            /* Salary history: undo the page-wide fixed layout so columns size to their content */
+            #salary-history-table {
+                table-layout: auto;
+                width: 100%;
+                margin-bottom: 0;
+            }
+
+            #salary-history-table th,
+            #salary-history-table td {
+                overflow: visible;
+                white-space: nowrap;
+                vertical-align: middle;
+            }
+
+            #salary-history-table td:last-child {
+                width: 1%;
+            }
+
             .action-btn-edit {
                 border-color: #1cc88a;
                 color: #1cc88a;
@@ -1756,12 +1774,14 @@
 
                             </div>
                             <div class="card-body">
+                                <div class="table-responsive">
                                 <table id="salary-history-table"
-                                    class="table table-responsive border table-bordered table-striped table-hover">
+                                    class="table border table-bordered table-striped table-hover">
                                     <thead>
                                         <tr>
                                             <th>Entry Type</th>
                                             <th>Salary</th>
+                                            <th>Companies</th>
                                             <th>Changed</th>
                                             <th>After</th>
                                             <th>Status</th>
@@ -1773,6 +1793,7 @@
                                         <!-- JS will populate -->
                                     </tbody>
                                 </table>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -4156,8 +4177,9 @@
                                         <select class="form-control" id="entry_type" name="entry_type" required>
                                             <option value="" selected>=Select=</option>
                                             {{-- @if ($salary_master->count() > 0) --}}
-                                                <option value="Increment">Increment</option>
+                                                <option value="Yearly Increment">Yearly Increment</option>
                                                 <option value="Special Review">Special Review</option>
+                                                <option value="Confirmation Increment">Confirmation Increment</option>
                                             {{-- @else --}}
                                                 <option value="Initial">Initial</option>
                                             {{-- @endif --}}
@@ -4173,6 +4195,18 @@
                                             name="effective_from" placeholder="Effective From" autocomplete="off"
                                             readonly>
                                         <label for="effective_from">Effective From</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-lg-4">
+                                <div class="form-group mt-3">
+                                    <div class="form-label-group in-border">
+                                        <select class="form-control" id="salary_status" name="status" required>
+                                            <option value="1" selected>Active</option>
+                                            <option value="2">Inactive</option>
+                                            <option value="3">Hold</option>
+                                        </select>
+                                        <label for="salary_status">Status</label>
                                     </div>
                                 </div>
                             </div>
@@ -4243,11 +4277,12 @@
                                         <thead>
                                             <tr>
                                                 <th class="m-0 p-0" width="7%">Company Type</th>
-                                                <th class="m-0 p-0" width="25%">Company</th>
+                                                <th class="m-0 p-0" width="20%">Company</th>
                                                 <th class="m-0 p-0" width="10%">Payment Type</th>
                                                 <th class="m-0 p-0" width="10%">Bank Name</th>
-                                                <th class="m-0 p-0" width="18%">Account No</th>
+                                                <th class="m-0 p-0" width="16%">Account No</th>
                                                 <th class="m-0 p-0" width="10%">Amount</th>
+                                                <th class="m-0 p-0" width="8%">Status</th>
                                                 <th class="m-0 p-0 text-center" width="10%">Action</th>
                                             </tr>
                                         </thead>
@@ -5692,19 +5727,22 @@
                     var tbody = '';
                     if (data.length === 0) {
                         $('#salary-history-table tbody').html(
-                            '<tr><td colspan="7" class="text-center text-danger">No Salary Configured</td></tr>'
+                            '<tr><td colspan="8" class="text-center text-danger">No Salary Configured</td></tr>'
                         );
                         return;
                     }
                     data.forEach(function(sm) {
                         var statusBadge = sm.status == 1 ?
                             '<span class="badge bg-success">Active</span>' :
-                            '<span class="badge bg-danger">Inactive</span>';
+                            (sm.status == 3 ?
+                                '<span class="badge bg-warning">Hold</span>' :
+                                '<span class="badge bg-danger">Inactive</span>');
                         var effectiveFrom = sm.effective_from ? moment(sm.effective_from).format(
                             'DD-MMM-YYYY') : '';
                         tbody += '<tr style="display:none">' +
                             '<td>' + (sm.entry_type || '') + '</td>' +
                             '<td>' + (number_format(sm.gross_salary) || '') + '</td>' +
+                            '<td>' + (sm.company_count || 0) + '</td>' +
                             '<td>' + (number_format(sm.changed_salary) || '') + '</td>' +
                             '<td>' + (sm.diff_months || '') + '</td>' +
                             '<td>' + statusBadge + '</td>' +
@@ -5713,11 +5751,14 @@
                             '<a href="#" class="action-btn action-btn-view" onclick="prepareSalary(' +
                             sm.id + ',' + empId + ',' + empName + ',' + sm.gross_salary +
                             ',\'' + effectiveFrom +
-                            '\')" title="View"><i class="fa-solid fa-eye"></i></a>' +
-                            (sm.status == 1 ?
+                            '\')" title="Configure Salary"><i class="fa-solid fa-gear"></i></a>' +
+                            ((sm.status == 1 || sm.status == 3) ?
                                 '<a href="#" class="action-btn action-btn-edit" title="Edit" onclick="editSalary(' +
                                 sm.id + ',' + sm.gross_salary + ',\'' + sm.entry_type + '\',\'' + sm
-                                .effective_from + '\')"><i class="fa fa-pencil"></i></a>' +
+                                .effective_from + '\',' + sm.status + ')"><i class="fa fa-pencil"></i></a>' :
+                                ''
+                            ) +
+                            (sm.status == 1 ?
                                 '<a href="#" class="action-btn action-btn-delete" title="Delete"><i class="fa-regular fa-trash-can"></i></a>' :
                                 ''
                             ) +
@@ -5739,7 +5780,7 @@
                 },
                 error: function() {
                     $('#salary-history-table tbody').html(
-                        '<tr><td colspan="7" class="text-center text-danger">Failed to load data</td></tr>');
+                        '<tr><td colspan="8" class="text-center text-danger">Failed to load data</td></tr>');
                 }
             });
         }
@@ -5750,10 +5791,11 @@
             var entry_type = $('#entry_type').val();
             var effective_from = $('#effective_from').val();
             var SalaryId = $('#SalaryId').val();
+            var status = $('#salary_status').val();
             //change effective_from to date format
             effective_from = moment(effective_from).format("YYYY-MM-DD");
 
-            if (!gross_salary || !entry_type || !effective_from) {
+            if (!gross_salary || !entry_type || !effective_from || !status) {
                 message('All fields are required!', '#FF0000', 'white', 'error', 'Error');
                 return;
             }
@@ -5768,6 +5810,7 @@
                     gross_salary: gross_salary,
                     entry_type: entry_type,
                     effective_from: effective_from,
+                    status: status,
                     SalaryId: SalaryId
                 },
                 beforeSend: function() {
@@ -5872,14 +5915,23 @@
             loadSalaryHistory();
         }
 
-        function editSalary(id, gross_salary, entry_type, effective_from) {
+        function editSalary(id, gross_salary, entry_type, effective_from, status) {
             $('#SalaryId').val(id);
             $('#gross_salary').val(gross_salary);
             $('#entry_type').val(entry_type);
             $('#effective_from').val(date_format(effective_from));
+            $('#salary_status').val(status || 1);
             $('#salary-modal-title').text('Edit Salary');
             $('#new-salary-modal').modal('show');
         }
+
+        // Reset to "Add" mode whenever the salary modal closes, so Add New never reuses an edited row's id
+        $(document).on('hidden.bs.modal', '#new-salary-modal', function() {
+            $('#form_salary')[0].reset();
+            $('#SalaryId').val(0);
+            $('#salary_status').val(1);
+            $('#salary-modal-title').html('<i class="fa fa-dollar-sign me-2"></i> Add New Salary');
+        });
 
         function prepareSalary(id, empId, empName, gross_salary, effective_from) {
 
@@ -5964,12 +6016,13 @@
                                     <td class="m-0 p-0">
                                         <input type="text" oninput="onlyNumberWithFormat(this)" class="form-control company-amount-input" placeholder="Enter Amount">
                                     </td>
+                                    ${companyStatusCell(row.status)}
                                     <td class="m-0 p-0 text-center">
-                                        <button type="button" class="btn btn-primary btn-sm show-company-distribution" data-row="${rowId}" >
-                                            <i class="fa-solid fa-binoculars"></i>
-                                        </button>
                                         <button type="button" class="btn btn-success btn-sm show-policy-distribution" data-row="${rowId}" >
                                             <i class="fa fa-eye"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-primary btn-sm show-company-distribution" data-row="${rowId}" >
+                                            <i class="fa-solid fa-binoculars"></i>
                                         </button>
                                         <button type="button" class="btn btn-danger btn-sm delete-company-row" data-row="${rowId}" >
                                             <i class="fa fa-trash"></i>
@@ -6024,6 +6077,9 @@
                         setTimeout(function() {
                             $tbody.find('tr:first .show-company-distribution').trigger('click');
                         }, 600);
+                    } else {
+                        // Nothing saved yet: start with one blank company row (same as clicking "Add Company")
+                        addCompanyRow();
                     }
                     // Hide spinner, fade in UI
                     $('#salary-distribution-spinner').fadeOut(200, function() {
@@ -6040,6 +6096,19 @@
                     $('#salary-distribution-table').closest('.card-body').fadeIn(400);
                 }
             });
+        }
+
+        // Status cell for a company distribution row (salary_ds.status: 1 = Active, 2 = Inactive, 3 = Hold)
+        function companyStatusCell(status) {
+            status = parseInt(status, 10) || 1;
+            const opt = (value, label) =>
+                `<option value="${value}"${status === value ? ' selected' : ''}>${label}</option>`;
+            return `
+                <td class="m-0 p-0">
+                    <select class="form-control company-status-select">
+                        ${opt(1, 'Active')}${opt(2, 'Inactive')}${opt(3, 'Hold')}
+                    </select>
+                </td>`;
         }
 
         // Add new company row
@@ -6085,12 +6154,13 @@
                     <td class="m-0 p-0">
                         <input type="text" oninput="onlyNumberWithFormat(this)" class="form-control  company-amount-input" placeholder="Enter Amount">
                     </td>
+                    ${companyStatusCell(prefill ? prefill.status : 1)}
                     <td class="m-0 p-0 text-center">
-                        <button type="button" class="btn btn-primary btn-sm show-company-distribution" data-row="${rowId}" title="Show Existing Distribution" data-tippy-content="Show Existing Distribution">
-                            <i class="fa-solid fa-binoculars"></i>
-                        </button>
                         <button type="button" class="btn btn-success btn-sm show-policy-distribution" data-row="${rowId}" title="Show Policy Distribution" data-tippy-content="Show Policy Distribution">
                             <i class="fa fa-eye"></i>
+                        </button>
+                        <button type="button" class="btn btn-primary btn-sm show-company-distribution" data-row="${rowId}" title="Show Existing Distribution" data-tippy-content="Show Existing Distribution">
+                            <i class="fa-solid fa-binoculars"></i>
                         </button>
                         <button type="button" class="btn btn-danger btn-sm delete-company-row" data-row="${rowId}" title="Delete" data-tippy-content="Delete Row">
                             <i class="fa fa-trash"></i>
@@ -6799,7 +6869,8 @@
                     payment_type: $checkedRow.find('.payment-type-select').val(),
                     bank_name: $checkedRow.find('.bank-name-select').val(),
                     account_no: $checkedRow.find('.account-no-input').val(),
-                    company_amount: ($checkedRow.find('.company-amount-input').val() || '0').replace(/,/g, '')
+                    company_amount: ($checkedRow.find('.company-amount-input').val() || '0').replace(/,/g, ''),
+                    status: $checkedRow.find('.company-status-select').val() || 1
                 };
 
                 if (tableId === 'salary-distribution-table') {

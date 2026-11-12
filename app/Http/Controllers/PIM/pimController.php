@@ -136,7 +136,10 @@ class pimController extends Controller
                 gross_salary - COALESCE(
                     LAG(gross_salary) OVER (PARTITION BY emp_mid ORDER BY effective_from),
                     gross_salary
-                ) AS changed_salary,f_month_to_year(TIMESTAMPDIFF(MONTH,LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),effective_from)) AS diff_months')
+                ) AS changed_salary,f_month_to_year(TIMESTAMPDIFF(MONTH,LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),effective_from)) AS diff_months,
+                (SELECT COUNT(DISTINCT ds.company_type, ds.company_id)
+                    FROM salary_ds ds
+                    WHERE ds.salary_mid = salary_ms.id) AS company_count')
             ->where('emp_mid', $request->emp)
             ->orderBy('effective_from')
             ->get();
@@ -146,35 +149,52 @@ class pimController extends Controller
 
     public function StoreSalaryMs(Request $request)
     {
+        // Salary status: 1 = Active, 2 = Inactive, 3 = Hold
+        $status = (int) ($request->status ?? 1);
+        if (!in_array($status, [1, 2, 3], true)) {
+            return response()->json(['messege' => 'Invalid salary status', 'types' => 'e'], 422);
+        }
 
-        if ($request->SalaryId == 0) {
+        $isNew = $request->SalaryId == 0;
+
+        if ($isNew) {
             $salary_master                 = new salary_ms;
             $salary_master->emp_mid        = $request->emp_id;
-            $salary_master->effective_from = $request->effective_from;
-            $salary_master->status         = 1;
-            $salary_master->gross_salary   = $request->gross_salary;
-            $salary_master->entry_type     = $request->entry_type;
             $salary_master->created_by     = Auth::user()->id;
             $salary_master->created_at     = now();
-            $salary_master->save();
-
-            Emp::where('id', $request->emp_id)->update(['gross_salary' => $request->gross_salary]);
         } else {
-            $salary_master                 = salary_ms::find($request->SalaryId);
-            $salary_master->gross_salary   = $request->gross_salary;
-            $salary_master->entry_type     = $request->entry_type;
-            $salary_master->effective_from = $request->effective_from;
-            $salary_master->save();
+            $salary_master = salary_ms::where('id', $request->SalaryId)->where('emp_mid', $request->emp_id)->first();
+            if (!$salary_master) {
+                return response()->json(['messege' => 'Salary record not found', 'types' => 'e'], 404);
+            }
+            // Inactive salaries are locked; only Active (1) or Hold (3) can be edited
+            if (!in_array((int) $salary_master->status, [1, 3], true)) {
+                return response()->json(['messege' => 'Inactive salary cannot be edited', 'types' => 'e'], 422);
+            }
+            $salary_master->updated_by = Auth::user()->id;
+        }
+
+        $salary_master->gross_salary   = $request->gross_salary;
+        $salary_master->entry_type     = $request->entry_type;
+        $salary_master->effective_from = $request->effective_from;
+        $salary_master->status         = $status;
+        $salary_master->save();
+
+        // Only one salary can be active: activating this one makes the employee's other active salaries inactive.
+        // Hold / Inactive rows are left alone, and the employee's gross salary follows only the active salary.
+        if ($status === 1) {
+            salary_ms::where('id', '!=', $salary_master->id)
+                ->where('emp_mid', $request->emp_id)
+                ->where('status', 1)
+                ->update(['status' => 2]);
 
             Emp::where('id', $request->emp_id)->update(['gross_salary' => $request->gross_salary]);
         }
 
-        //if salary_master is created then all salary status will be 0
-        if ($salary_master) {
-            salary_ms::where('id', '!=', $salary_master->id)->where('emp_mid', $request->emp_id)->update(['status' => 0]);
-        }
-
-        return response()->json(['messege' => 'Salary Created Successfully', 'types' => 's']);
+        return response()->json([
+            'messege' => $isNew ? 'Salary Created Successfully' : 'Salary Updated Successfully',
+            'types'   => 's',
+        ]);
     }
 
     public function PayrollDetails(Request $request)
@@ -1388,7 +1408,8 @@ class pimController extends Controller
                 'payment_type',
                 'bank_name',
                 'account_no',
-                'company_amount'
+                'company_amount',
+                'status'
             )
             ->where('emp_mid', $emp_id)
             ->where('salary_mid', $salary_mid)
@@ -1512,6 +1533,12 @@ class pimController extends Controller
             return response()->json(['success' => false, 'message' => 'Missing required identifiers.'], 400);
         }
 
+        // Company row status (salary_ds.status): 1 = Active, 2 = Inactive, 3 = Hold
+        $status = (int) ($first['status'] ?? 1);
+        if (! in_array($status, [1, 2, 3], true)) {
+            return response()->json(['success' => false, 'message' => 'Invalid status.'], 422);
+        }
+
         DB::beginTransaction();
         try {
             // Delete existing rows for this salary_mid, emp_mid, company_type, company_id
@@ -1538,6 +1565,7 @@ class pimController extends Controller
                     : null;
                 $salaryDs->amount         = $row['amount'] ?? ($row['this_company_amount'] ?? 0);
                 $salaryDs->company_amount = $row['company_amount'] ?? 0;
+                $salaryDs->status         = $status;
                 $salaryDs->created_by     = Auth::user()->id;
                 $salaryDs->save();
             }
