@@ -13,7 +13,7 @@ class designations extends Model
 
     protected $table = 'designations';
 
-    protected $fillable = ['desig_name', 'jd', 'created_by', 'roles'];
+    protected $fillable = ['desig_name', 'desig_name_bn', 'jd', 'created_by', 'roles'];
 
     protected $casts = [
         'roles' => 'array',

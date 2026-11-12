@@ -274,6 +274,9 @@ class pimController extends Controller
                         'm_name'            => $request->m_name,
                         'l_name'            => $request->l_name,
                         'full_name'         => $request->full_name,
+                        'father_name'       => $request->father_name,
+                        'mother_name'       => $request->mother_name,
+                        'spouse_name'       => $request->spouse_name,
                         'emp_category'      => $request->emp_category,
                         'gender'            => $request->gender,
                         'company_type'      => $request->company_type,
@@ -297,6 +300,15 @@ class pimController extends Controller
                         'present_address'   => $request->present_address,
                         'permanent_address' => $request->permanent_address,
                         'image_path'        => 'public/resources/images/userimages/' . $image_name,
+                        'full_name_bn'         => $request->full_name_bn,
+                        'father_name_bn'       => $request->father_name_bn,
+                        'mother_name_bn'       => $request->mother_name_bn,
+                        'spouse_name_bn'       => $request->spouse_name_bn,
+                        'present_address_bn'   => $request->present_address_bn,
+                        'permanent_address_bn' => $request->permanent_address_bn,
+                        'dob_bn'         => $request->dob_bn,
+                        'nid_bn'         => $request->nid_bn,
+                        'blood_group_bn' => $request->blood_group_bn,
 
                     ]
                 );
@@ -327,6 +339,9 @@ class pimController extends Controller
                         'm_name'            => $request->m_name,
                         'l_name'            => $request->l_name,
                         'full_name'         => $request->full_name,
+                        'father_name'       => $request->father_name,
+                        'mother_name'       => $request->mother_name,
+                        'spouse_name'       => $request->spouse_name,
                         'emp_category'      => $request->emp_category,
                         'gender'            => $request->gender,
                         'company_type'      => $request->company_type,
@@ -350,6 +365,12 @@ class pimController extends Controller
                         'permanent_address' => $request->permanent_address,
                         'shift_id'          => $request->shift_id,
                         // 'image_path' => '/resources/images/userimages/'.$image_name,
+                        'full_name_bn'         => $request->full_name_bn,
+                        'father_name_bn'       => $request->father_name_bn,
+                        'mother_name_bn'       => $request->mother_name_bn,
+                        'spouse_name_bn'       => $request->spouse_name_bn,
+                        'present_address_bn'   => $request->present_address_bn,
+                        'permanent_address_bn' => $request->permanent_address_bn,
                     ]
                 );
 
@@ -434,6 +455,7 @@ class pimController extends Controller
 
     public function serviceStore(Request $request)
     {
+        // dd($request->all());
         $request->validate([
             'job_description_file' => 'nullable|file|mimes:jpg,jpeg,png,gif,pdf,doc,docx|max:2048',
         ]);
@@ -448,6 +470,7 @@ class pimController extends Controller
         $emps->gross_salary    = $request->gross;
         $emps->emp_type        = $request->employee_status;
         $emps->doj             = $request->joining_date;
+        $emps->doj_bn          = $request->joining_date_bn;
         $emps->probation_month = $request->probation;                 // 6 month
                                                                       // $emps->confirmation_due = $request->due_date;
         $emps->confirmation_due = $new_date;                          // auto
@@ -961,6 +984,10 @@ class pimController extends Controller
                     'cm'                   => $request->cm,
                     'feet'                 => $request->feet,
                     'inchi'                => $request->inchi,
+                    'cm_bn'                => $request->cm_bn,
+                    'feet_bn'              => $request->feet_bn,
+                    'inchi_bn'             => $request->inchi_bn,
+                    'distinguish_mark_bn'  => $request->distinguish_mark_bn,
                     'physical_disability'  => $request->physical_disability,
                     'distinguish_mark'     => $request->distinguish_mark,
                     'skin_color'           => $request->skin_color,
@@ -999,7 +1026,7 @@ class pimController extends Controller
 
             return response()->json(['data' => $BU, $mid]);
         } elseif ($request->pType == 'SBU') {
-            $SBU = company_sbu_levels::select('id', 'sbu_name as name', 'sbu_code as cod')->get();
+            $SBU = company_sbu_levels::select('id', 'sbu_name as name', 'sbu_code as cod', 'sbu_name_bn as name_bn')->get();
             $SBU = PimScope::filterCompanies($SBU, 'SBU', $roleId);
 
             return response()->json(['data' => $SBU, $mid]);
