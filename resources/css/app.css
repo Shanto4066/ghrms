@@ -14,6 +14,7 @@
     text-decoration: none;
 }
 .action-btn-view { border-color: #4e73df; color: #4e73df; }
+.action-btn-statement { border-color: #36b9cc; color: #36b9cc; }
 .action-btn-edit { border-color: #1cc88a; color: #1cc88a; }
 .action-btn-delete { border-color: #f6c23e; color: #f6c23e; }
 .action-btn:hover { background: #f8f9fc; text-decoration: none; }

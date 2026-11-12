@@ -220,10 +220,16 @@
                 overflow: visible;
                 white-space: nowrap;
                 vertical-align: middle;
+                padding: 0.6rem 0.75rem;
             }
 
             #salary-history-table td:last-child {
                 width: 1%;
+            }
+
+            .action-btn-statement {
+                border-color: #36b9cc;
+                color: #36b9cc;
             }
 
             .action-btn-edit {
@@ -5753,6 +5759,8 @@
                             '<td>' + statusBadge + '</td>' +
                             '<td>' + effectiveFrom + '</td>' +
                             '<td>' +
+                            '<a href="#" class="action-btn action-btn-statement" title="Statement" onclick="salaryStatement(event,' +
+                            sm.id + ',' + empId + ')"><i class="fa-regular fa-file-lines"></i></a>' +
                             '<a href="#" class="action-btn action-btn-view" onclick="prepareSalary(' +
                             sm.id + ',' + empId + ',' + empName + ',' + sm.gross_salary +
                             ',\'' + effectiveFrom +
@@ -5959,6 +5967,12 @@
             $('#salary_status').val(1);
             $('#salary-modal-title').html('<i class="fa fa-dollar-sign me-2"></i> Add New Salary');
         });
+
+        // Company-wise salary statement for one salary entry (salary_ms.id)
+        function salaryStatement(e, salaryMid, empId) {
+            if (e) e.preventDefault();
+            window.location.href = "{{ url('/pim-salary-statement') }}/" + salaryMid;
+        }
 
         function prepareSalary(id, empId, empName, gross_salary, effective_from) {
 

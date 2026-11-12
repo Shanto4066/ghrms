@@ -160,6 +160,111 @@ class pimController extends Controller
         return response()->json($empSalaryIncrements);
     }
 
+    /**
+     * Company-wise salary statement for one salary entry (salary_ms.id).
+     * salary_ds.type: 1 = Salary, 2 = Allowance, 3 = Deduction
+     */
+    public function SalaryStatement(salary_ms $master)
+    {
+        $emp = DB::table('v_emp_info')->where('id', $master->emp_mid)->first();
+
+        $rows = DB::table('salary_ds as ds')
+            ->leftJoin('payroll_items as pi', 'pi.id', '=', 'ds.payroll_item_id')
+            ->leftJoin('company_bu_levels as bu', function ($j) {
+                $j->on('bu.id', '=', 'ds.company_id')->where('ds.company_type', '=', 'BU');
+            })
+            ->leftJoin('company_sbu_levels as sbu', function ($j) {
+                $j->on('sbu.id', '=', 'ds.company_id')->where('ds.company_type', '=', 'SBU');
+            })
+            ->leftJoin('company_brand_levels as bo', function ($j) {
+                $j->on('bo.id', '=', 'ds.company_id')->where('ds.company_type', '=', 'BO');
+            })
+            ->select(
+                'ds.company_type',
+                'ds.company_id',
+                'ds.payment_type',
+                'ds.bank_name',
+                'ds.account_no',
+                'ds.company_amount',
+                'ds.status',
+                'ds.type',
+                'ds.payroll_item_id',
+                'ds.amount',
+                'pi.item_name',
+                DB::raw('COALESCE(bu.bu_name, sbu.sbu_name, bo.brand_name) as company_name')
+            )
+            ->where('ds.salary_mid', $master->id)
+            ->orderBy('ds.company_type')
+            ->orderBy('ds.company_id')
+            ->orderBy('ds.type')
+            ->orderBy('ds.payroll_item_id')
+            ->get();
+
+        $companies = $rows->groupBy(function ($r) {
+            return $r->company_type . '-' . $r->company_id;
+        })->map(function ($items) use ($master) {
+            $first = $items->first();
+
+            // Policy in force on the salary's effective date; fall back to the latest one
+            $pm = DB::table('payroll_masters')
+                ->where('company_type', $first->company_type)
+                ->where('company_id', $first->company_id)
+                ->where('effective_date', '<=', $master->effective_from)
+                ->orderByDesc('effective_date')
+                ->first()
+                ?? DB::table('payroll_masters')
+                ->where('company_type', $first->company_type)
+                ->where('company_id', $first->company_id)
+                ->orderByDesc('effective_date')
+                ->first();
+
+            // One policy line per item; "All grades" (grade_id 0) wins over grade-specific lines
+            $policy = $pm
+                ? DB::table('payroll_details')->where('payroll_master_id', $pm->id)
+                ->orderBy('grade_id')->get()->unique('payroll_item_id')->keyBy('payroll_item_id')
+                : collect();
+
+            $items->each(function ($it) use ($policy) {
+                $p               = $policy->get($it->payroll_item_id);
+                $it->amount_type = $p->amount_type ?? null;
+                $it->policy      = $p
+                    ? ($p->amount_type == 'Percentage'
+                        ? number_format((float) $p->percent, 2) . '%'
+                        : 'BDT ' . number_format((float) $p->flat, 2))
+                    : '-';
+            });
+
+            $salary    = (float) $items->where('type', 1)->sum('amount');
+            $allowance = (float) $items->where('type', 2)->sum('amount');
+            $deduction = (float) $items->where('type', 3)->sum('amount');
+
+            return (object) [
+                'company_type'   => $first->company_type,
+                'company_name'   => $first->company_name ?? ('#' . $first->company_id),
+                'payment_type'   => $first->payment_type,
+                'bank_name'      => $first->bank_name,
+                'account_no'     => $first->account_no,
+                'company_amount' => (float) $first->company_amount,
+                'status'         => (int) $first->status,
+                'policy_date'    => $pm->effective_date ?? null,
+                'groups'         => $items->groupBy('type')->sortKeys(),
+                'salary'         => $salary,
+                'allowance'      => $allowance,
+                'deduction'      => $deduction,
+                'net'            => $salary + $allowance - $deduction,
+            ];
+        })->values();
+
+        $totals = (object) [
+            'salary'    => $companies->sum('salary'),
+            'allowance' => $companies->sum('allowance'),
+            'deduction' => $companies->sum('deduction'),
+            'net'       => $companies->sum('net'),
+        ];
+
+        return view('PIM.salary.statement', compact('master', 'emp', 'companies', 'totals'));
+    }
+
     public function StoreSalaryMs(Request $request)
     {
         // Salary status: 1 = Active, 2 = Inactive, 3 = Hold
