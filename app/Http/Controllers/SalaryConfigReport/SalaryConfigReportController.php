@@ -66,8 +66,20 @@ class SalaryConfigReportController extends Controller
             ->leftJoin('salary_ms as smr', 'smr.id', '=', 'sm.salary_mid')
             ->leftJoinSub($salaryD, 'sd', 'sd.salary_mid', '=', 'sm.salary_mid')
             ->where('e.status', 'Active')
-            ->where('e.company_type', $request->company_type)
-            ->where('e.company_id', $request->company_id)
+            // employees who work in this company, or whose active salary is paid by it
+            ->where(function ($q) use ($request) {
+                $q->where(function ($q) use ($request) {
+                    $q->where('e.company_type', $request->company_type)
+                        ->where('e.company_id', $request->company_id);
+                })->orWhereExists(function ($q) use ($request) {
+                    $q->select(DB::raw(1))
+                        ->from('salary_ds as sdc')
+                        ->whereColumn('sdc.salary_mid', 'sm.salary_mid')
+                        ->where('sdc.status', 1)
+                        ->where('sdc.company_type', $request->company_type)
+                        ->where('sdc.company_id', $request->company_id);
+                });
+            })
             ->orderBy('e.full_name')
             ->select(
                 'e.full_name',
