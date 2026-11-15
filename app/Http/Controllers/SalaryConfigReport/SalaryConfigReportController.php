@@ -49,64 +49,68 @@ class SalaryConfigReportController extends Controller
             ->groupBy('emp_mid')
             ->select('emp_mid', DB::raw('MAX(id) as salary_mid'));
 
-        // active salary details per master: salary company + total amount
-        $salaryD = DB::table('salary_ds')
-            ->where('status', 1)
-            ->groupBy('salary_mid')
+        // active salary detail amounts per (salary master, paying company);
+        // type 3 = deduction, left out of the salary total
+        $companyTotals = DB::table('salary_ds as d')
+            ->joinSub($activeSalaryM, 'sm', 'sm.salary_mid', '=', 'd.salary_mid')
+            ->where('d.status', 1)
+            ->groupBy('d.salary_mid', 'd.company_type', 'd.company_id')
             ->select(
-                'salary_mid',
-                DB::raw('MAX(company_type) as salary_company_type'),
-                DB::raw('MAX(company_id) as salary_company_id'),
-                // type 3 = deduction, left out of the salary total
-                DB::raw('SUM(CASE WHEN type = 3 THEN 0 ELSE amount END) as total_salary')
-            );
-
-        $rows = DB::table('emps as e')
-            ->leftJoinSub($activeSalaryM, 'sm', 'sm.emp_mid', '=', 'e.id')
-            ->leftJoin('salary_ms as smr', 'smr.id', '=', 'sm.salary_mid')
-            ->leftJoinSub($salaryD, 'sd', 'sd.salary_mid', '=', 'sm.salary_mid')
-            ->where('e.status', 'Active')
-            // employees who work in this company, or whose active salary is paid by it
-            ->where(function ($q) use ($request) {
-                $q->where(function ($q) use ($request) {
-                    $q->where('e.company_type', $request->company_type)
-                        ->where('e.company_id', $request->company_id);
-                })->orWhereExists(function ($q) use ($request) {
-                    $q->select(DB::raw(1))
-                        ->from('salary_ds as sdc')
-                        ->whereColumn('sdc.salary_mid', 'sm.salary_mid')
-                        ->where('sdc.status', 1)
-                        ->where('sdc.company_type', $request->company_type)
-                        ->where('sdc.company_id', $request->company_id);
-                });
-            })
-            ->orderBy('e.full_name')
-            ->select(
-                'e.full_name',
-                'e.company_type',
-                'e.company_id',
-                'sd.salary_mid',
-                'sd.salary_company_type',
-                'sd.salary_company_id',
-                'sd.total_salary',
-                'smr.gross_salary'
+                'd.salary_mid',
+                'd.company_type',
+                'd.company_id',
+                DB::raw('SUM(CASE WHEN d.type = 3 THEN 0 ELSE d.amount END) as amount')
             )
             ->get();
 
-        $data = $rows->map(function ($row) use ($companyNames) {
-            $configured = !is_null($row->salary_mid);
+        // per salary master: total salary + one salary company
+        // (the company paying the largest share of the salary)
+        $salaryInfo = [];
+        foreach ($companyTotals as $ct) {
+            $info = $salaryInfo[$ct->salary_mid] ?? ['total' => 0, 'type' => null, 'id' => null, 'best' => null];
+            $info['total'] += (float) $ct->amount;
+            if ($info['best'] === null || (float) $ct->amount > $info['best']) {
+                $info['best'] = (float) $ct->amount;
+                $info['type'] = $ct->company_type;
+                $info['id']   = $ct->company_id;
+            }
+            $salaryInfo[$ct->salary_mid] = $info;
+        }
 
-            return [
-                'employee_name'  => $row->full_name,
-                'company'        => $companyNames[$row->company_type][$row->company_id] ?? '-',
-                'salary_company' => $configured
-                    ? ($companyNames[$row->salary_company_type][$row->salary_company_id] ?? '-')
-                    : '-',
-                'salary'         => $configured ? (float) $row->total_salary : null,
-                'gross_salary'   => is_null($row->gross_salary) ? null : (float) $row->gross_salary,
-                'status'         => $configured ? 'Configured' : 'Not Configured',
-            ];
-        });
+        $normType = fn ($type) => strtoupper(trim((string) $type));
+        $isSelected = fn ($type, $id) => $normType($type) === $request->company_type
+            && (int) $id === (int) $request->company_id;
+        $companyName = fn ($type, $id) => $companyNames[$normType($type)][(int) $id] ?? '-';
+
+        $employees = DB::table('emps as e')
+            ->leftJoinSub($activeSalaryM, 'sm', 'sm.emp_mid', '=', 'e.id')
+            ->leftJoin('salary_ms as smr', 'smr.id', '=', 'sm.salary_mid')
+            ->where('e.status', 'Active')
+            ->orderBy('e.full_name')
+            ->select('e.full_name', 'e.company_type', 'e.company_id', 'sm.salary_mid', 'smr.gross_salary')
+            ->get();
+
+        $data = $employees
+            ->map(function ($row) use ($salaryInfo, $companyName, $isSelected) {
+                $info = $row->salary_mid ? ($salaryInfo[$row->salary_mid] ?? null) : null;
+
+                // employees who work in this company, or whose salary company is this one
+                if (!$isSelected($row->company_type, $row->company_id)
+                    && !($info && $isSelected($info['type'], $info['id']))) {
+                    return null;
+                }
+
+                return [
+                    'employee_name'  => $row->full_name,
+                    'company'        => $companyName($row->company_type, $row->company_id),
+                    'salary_company' => $info ? $companyName($info['type'], $info['id']) : '-',
+                    'salary'         => $info ? $info['total'] : null,
+                    'gross_salary'   => is_null($row->gross_salary) ? null : (float) $row->gross_salary,
+                    'status'         => $info ? 'Configured' : 'Not Configured',
+                ];
+            })
+            ->filter()
+            ->values();
 
         return response()->json(['data' => $data]);
     }
