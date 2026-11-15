@@ -280,6 +280,49 @@
             #salary-distribution-table tbody tr:hover {
                 background-color: #f5f5f5;
             }
+
+            /* Transliteration Suggestion Menu */
+            .translit-suggestions-menu {
+                position: absolute;
+                z-index: 9999;
+                background: #ffffff;
+                border: 1px solid #dcdfe6;
+                border-radius: 6px;
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+                list-style: none;
+                margin: 4px 0 0 0;
+                padding: 4px 0;
+                min-width: 180px;
+                font-size: 14px;
+                display: none;
+            }
+
+            .translit-suggestions-menu li {
+                padding: 7px 12px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                transition: background-color 0.15s ease;
+                color: #2d3748;
+            }
+
+            .translit-suggestions-menu li.active,
+            .translit-suggestions-menu li:hover {
+                background-color: #f0f4ff;
+                color: #34328f;
+                font-weight: 500;
+            }
+
+            .translit-suggestions-menu li .num-key {
+                font-size: 11px;
+                color: #718096;
+                background: #edf2f7;
+                border-radius: 3px;
+                padding: 1px 5px;
+                margin-right: 8px;
+                font-weight: 600;
+            }
         </style>
     @endpush
     <div class="intro-y d-flex align-items-center mt-8">
@@ -4501,6 +4544,221 @@
             }
         }
 
+        // Fetch up to 5 transliterated suggestions from Google Input Tools with Avro fallback
+        async function getTransliterationSuggestions(word, maxResults = 5) {
+            if (!word || !word.trim()) return [];
+
+            // If offline, fallback to Avro
+            if (typeof navigator !== 'undefined' && !navigator.onLine) {
+                var avroResult = avroTransliterate(word);
+                return avroResult ? [avroResult] : [];
+            }
+
+            var itc = 'bn-t-i0-und';
+            var url = 'https://inputtools.google.com/request?text=' + encodeURIComponent(word) +
+                      '&itc=' + itc + '&num=' + maxResults + '&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
+
+            try {
+                var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                var timer = controller ? setTimeout(function () { controller.abort(); }, 2000) : null;
+
+                var res = await fetch(url, controller ? { signal: controller.signal } : {});
+                if (timer) clearTimeout(timer);
+
+                if (!res.ok) throw new Error("HTTP error " + res.status);
+                var data = await res.json();
+
+                if (data && data[0] === 'SUCCESS' && data[1] && data[1][0] && Array.isArray(data[1][0][1])) {
+                    return data[1][0][1];
+                }
+            } catch (e) {
+                console.warn("Google suggestions failed, using Avro fallback:", e.message || e);
+            }
+
+            var fallback = avroTransliterate(word);
+            return fallback ? [fallback] : [];
+        }
+
+        // Transliteration Dropdown UI Controller
+        var TranslitDropdown = (function () {
+            var $menu = null;
+            var currentInput = null;
+            var activeIndex = 0;
+            var currentSuggestions = [];
+            var wordBoundary = { start: 0, end: 0, word: '' };
+
+            function init() {
+                if ($('#translitMenu').length === 0) {
+                    $menu = $('<ul id="translitMenu" class="translit-suggestions-menu"></ul>').appendTo('body');
+
+                    // Click selection
+                    $menu.on('mousedown', 'li', function (e) {
+                        e.preventDefault();
+                        var idx = $(this).data('index');
+                        selectSuggestion(idx);
+                    });
+
+                    // Dismiss on clicking outside
+                    $(document).on('mousedown', function (e) {
+                        if (!$(e.target).closest('#translitMenu').length && !$(e.target).is(currentInput)) {
+                            hide();
+                        }
+                    });
+
+                    $(window).on('scroll resize', function () {
+                        hide();
+                    });
+                } else {
+                    $menu = $('#translitMenu');
+                }
+            }
+
+            // Extract English characters before the cursor
+            function getCurrentWord(input) {
+                var pos = input.selectionStart || 0;
+                var text = input.value || '';
+                var left = text.slice(0, pos);
+                var match = left.match(/[a-zA-Z0-9]+$/);
+                if (!match) return null;
+
+                return {
+                    word: match[0],
+                    start: pos - match[0].length,
+                    end: pos
+                };
+            }
+
+            function show(input, suggestions, boundary) {
+                if (!suggestions || suggestions.length === 0) {
+                    hide();
+                    return;
+                }
+
+                currentInput = input;
+                currentSuggestions = suggestions;
+                wordBoundary = boundary;
+                activeIndex = 0;
+
+                var html = '';
+                suggestions.forEach(function (sug, idx) {
+                    var num = idx + 1;
+                    html += '<li data-index="' + idx + '" class="' + (idx === 0 ? 'active' : '') + '">' +
+                                '<span><span class="num-key">' + num + '</span>' + $('<div>').text(sug).html() + '</span>' +
+                            '</li>';
+                });
+                $menu.html(html);
+
+                var offset = $(input).offset();
+                $menu.css({
+                    top: offset.top + $(input).outerHeight() + 3,
+                    left: offset.left,
+                    minWidth: Math.max($(input).outerWidth(), 200)
+                }).show();
+            }
+
+            function hide() {
+                if ($menu) $menu.hide();
+                currentInput = null;
+                currentSuggestions = [];
+            }
+
+            function selectSuggestion(index) {
+                if (!currentInput || !currentSuggestions[index]) return;
+                var chosen = currentSuggestions[index];
+
+                var val = currentInput.value;
+                var before = val.substring(0, wordBoundary.start);
+                var after = val.substring(wordBoundary.end);
+                currentInput.value = before + chosen + after;
+
+                var newPos = wordBoundary.start + chosen.length;
+                currentInput.setSelectionRange(newPos, newPos);
+
+                // Update visual references (strictly does not update English input)
+                $(currentInput).trigger('change');
+                if (typeof syncBanglaReferences === 'function') {
+                    syncBanglaReferences();
+                }
+
+                hide();
+            }
+
+            function handleKeyDown(e, input) {
+                if (!$menu || !$menu.is(':visible')) return;
+
+                var key = e.key;
+
+                // Numbers 1-5 selection
+                if (key >= '1' && key <= '5') {
+                    var idx = parseInt(key, 10) - 1;
+                    if (idx < currentSuggestions.length) {
+                        e.preventDefault();
+                        selectSuggestion(idx);
+                        return;
+                    }
+                }
+
+                if (key === 'ArrowDown') {
+                    e.preventDefault();
+                    activeIndex = (activeIndex + 1) % currentSuggestions.length;
+                    $menu.find('li').removeClass('active').eq(activeIndex).addClass('active');
+                } else if (key === 'ArrowUp') {
+                    e.preventDefault();
+                    activeIndex = (activeIndex - 1 + currentSuggestions.length) % currentSuggestions.length;
+                    $menu.find('li').removeClass('active').eq(activeIndex).addClass('active');
+                } else if (key === 'Enter' || key === 'Tab') {
+                    e.preventDefault();
+                    selectSuggestion(activeIndex);
+                } else if (key === 'Escape') {
+                    hide();
+                }
+            }
+
+            return {
+                init: init,
+                show: show,
+                hide: hide,
+                getCurrentWord: getCurrentWord,
+                handleKeyDown: handleKeyDown
+            };
+        })();
+
+        // Attach suggestion dropdown to Bengali input fields
+        function attachBanglaInputSuggestions(selector) {
+            TranslitDropdown.init();
+
+            var debounceTimer;
+
+            $(selector).on('keydown', function (e) {
+                TranslitDropdown.handleKeyDown(e, this);
+            });
+
+            $(selector).on('input', function (e) {
+                var input = this;
+                var boundary = TranslitDropdown.getCurrentWord(input);
+
+                if (!boundary || !boundary.word) {
+                    TranslitDropdown.hide();
+                    return;
+                }
+
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(async function () {
+                    var suggestions = await getTransliterationSuggestions(boundary.word, 5);
+                    // Ensure the input is still focused before showing
+                    if ($(input).is(':focus')) {
+                        TranslitDropdown.show(input, suggestions, boundary);
+                    }
+                }, 200);
+            });
+
+            $(selector).on('blur', function () {
+                setTimeout(function () {
+                    TranslitDropdown.hide();
+                }, 200);
+            });
+        }
+
         $(document).ready(function () {
             // Bind the personal fields with Google Input Tools (instant Avro feedback + debounced refinement)
             bindAutoTransliteration('#father_name', '#father_name_bn');
@@ -4549,6 +4807,17 @@
             });
 
             bindAutoTransliteration('#distinguish_mark', '#distinguish_mark_bn');
+
+            // Attach 5-suggestion transliteration dropdown to Bengali text inputs
+            attachBanglaInputSuggestions([
+                '#full_name_bn',
+                '#father_name_bn',
+                '#mother_name_bn',
+                '#spouse_name_bn',
+                '#present_address_bn',
+                '#permanent_address_bn',
+                '#distinguish_mark_bn'
+            ].join(', '));
             bindAvroAutoTransliteration('#feet', '#feet_bn');
             bindAvroAutoTransliteration('#inchi', '#inchi_bn');
             bindAvroAutoTransliteration('#cm', '#cm_bn');
