@@ -50,6 +50,7 @@
         <table class="table table-bordered table-hover table-striped" id="ReportTable" width="100%">
             <thead>
                 <tr>
+                    <th class="text-center">SL</th>
                     <th class="text-center">Employee Name</th>
                     <th class="text-center">Company</th>
                     <th class="text-center">Salary Company</th>
@@ -111,10 +112,12 @@
                         if ($.fn.DataTable.isDataTable('#ReportTable')) {
                             $('#ReportTable').DataTable().destroy();
                         }
-                        $('#ReportTable').DataTable({
+                        var table = $('#ReportTable').DataTable({
                             data: res.data,
                             pageLength: 50,
+                            order: [[1, 'asc']],
                             columns: [
+                                { data: null, orderable: false, searchable: false, className: 'text-center', defaultContent: '' },
                                 { data: 'employee_name' },
                                 { data: 'company', className: 'text-center' },
                                 { data: 'salary_company', className: 'text-center' },
@@ -140,6 +143,13 @@
                                 },
                             ],
                         });
+
+                        // serial number follows the current sort/search order
+                        table.on('order.dt search.dt', function() {
+                            table.column(0, { search: 'applied', order: 'applied' }).nodes().each(function(cell, i) {
+                                cell.innerHTML = i + 1;
+                            });
+                        }).draw();
                     },
                     error: function() {
                         message('Failed to load report', '#FF0000', 'white', 'error', 'Error');
