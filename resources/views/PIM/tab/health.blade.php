@@ -442,7 +442,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <small class="text-muted ps-1">English: <span id="ref-health-height" class="fw-bold">not entered yet</span></small>
+                                <!-- <small class="text-muted ps-1">English: <span id="ref-health-height" class="fw-bold">not entered yet</span></small> -->
                             </div>
                         </div>
                         <!-- দৃশ্যমান শনাক্তকরণ চিহ্ন (Visible Distinguish Mark) -->
@@ -455,7 +455,7 @@
                                         value="{{ $emp_health->distinguish_mark_bn ?? '' }}">
                                     <label for="distinguish_mark_bn">সনাক্তকরণ চিহ্ন</label>
                                 </div>
-                                <small class="text-muted ps-1">English: <span id="ref-health-distinguish-mark" class="fw-bold">not entered yet</span></small>
+                                <!-- <small class="text-muted ps-1">English: <span id="ref-health-distinguish-mark" class="fw-bold">not entered yet</span></small> -->
                             </div>
                         </div>
                     </div>

@@ -644,7 +644,7 @@ class SideMenu
                     ],
                     'salary_reports' => [
                         'icon'       => 'airplay',
-                        'route_name' => 'payroll.salary.index',
+                        'route_name' => 'payroll.salary.reports',
                         'params'     => [
                             'layout' => 'side-menu',
                         ],

@@ -307,6 +307,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::post('/emp-profile-language-data-store', [pimController::class, 'languageStoreByUser'])->name('emp-profile-language-data-store');
     Route::post('/uploadUserImage', [pimController::class, 'uploadUserImage'])->name('uploadUserImage');
     Route::get('/pim-salary-history', [pimController::class, 'SalaryHistory'])->name('pim-salary-history');
+    Route::get('/pim-salary-statement/{master}', [pimController::class, 'SalaryStatement'])->name('pim-salary-statement');
     Route::post('/pim-salary-master-store', [pimController::class, 'StoreSalaryMs'])->name('pim-salary-master-store');
 
     Route::get('/pim-salary-details/{master_data}/{emp}', [pimController::class, 'salaryBreak'])->name('pim-salary-break-down');
@@ -332,6 +333,11 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::get('/salary-summery-datatable', [SalaryProcessDController::class, 'salarySummeryDatatable'])->name('payroll.salary.summery.datatable');
     Route::get('/get-employees/{c_type}/{companyId}/{processDate}', [SalaryProcessDController::class, 'getEmployeesByCompany'])->name('payroll.salary.getEmployeesByCompany');
     Route::delete('/delete-salary-summery/{id}', [SalaryProcessDController::class, 'deleteSalarySummery'])->name('payroll.salary.deleteSalarySummery');
+    Route::get('/salary-summery-edit/{id}', [SalaryProcessDController::class, 'salarySummeryEdit'])->name('payroll.salary.summery.edit');
+    Route::get('/salary-summery-edit/{id}/data', [SalaryProcessDController::class, 'salarySummeryEditData'])->name('payroll.salary.summery.edit.data');
+    Route::post('/salary-summery-edit/{id}/remove-employees', [SalaryProcessDController::class, 'salarySummeryRemoveEmployees'])->name('payroll.salary.summery.edit.remove');
+    Route::post('/salary-summery-edit/{id}/add-employees', [SalaryProcessDController::class, 'salarySummeryAddEmployees'])->name('payroll.salary.summery.edit.add');
+    Route::post('/salary-summery-edit/{id}/status', [SalaryProcessDController::class, 'salarySummeryUpdateStatus'])->name('payroll.salary.summery.edit.status');
 
     // Route::get('/get-employee-details/{employeeId}', [SalaryProcessDController::class, 'getEmployeesDetails'])->name('payroll.salary.getEmployeesByCompany');
 
@@ -343,6 +349,14 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 
     // Pay Bill Report
     Route::get('/salary-pay-bill-report/{id}', [SalaryProcessDController::class, 'showPayBillReport'])->name('payroll.salary.paybill.report');
+
+    // Salary Reports launcher + statements (All / Bank / Cash / Dept Wise)
+    Route::get('/salary-reports', [SalaryProcessDController::class, 'salaryReportsIndex'])->name('payroll.salary.reports');
+    Route::get('/salary-reports/statement', [SalaryProcessDController::class, 'salaryStatementReport'])->name('payroll.salary.reports.statement');
+    Route::get('/salary-reports/dept-wise', [SalaryProcessDController::class, 'salaryDeptWiseReport'])->name('payroll.salary.reports.deptwise');
+    Route::get('/salary-reports/bank-advice', [SalaryProcessDController::class, 'salaryBankAdvice'])->name('payroll.salary.reports.bankadvice');
+    Route::get('/salary-reports/cash-advice', [SalaryProcessDController::class, 'salaryCashAdvice'])->name('payroll.salary.reports.cashadvice');
+    Route::get('/salary-reports/fund-approval', [SalaryProcessDController::class, 'salaryFundApproval'])->name('payroll.salary.reports.fundapproval');
 
 
     // weekend Management

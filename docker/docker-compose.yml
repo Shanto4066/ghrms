@@ -1,4 +1,7 @@
 version: '3'
+# Own compose project — without this podman names it after the directory ("docker"),
+# lumping every project whose compose lives in docker/ into one group.
+name: mpc
 services:
   app:
     build:
