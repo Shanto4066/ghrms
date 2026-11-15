@@ -94,9 +94,12 @@ class SalaryConfigReportController extends Controller
             ->map(function ($row) use ($salaryInfo, $companyName, $isSelected) {
                 $info = $row->salary_mid ? ($salaryInfo[$row->salary_mid] ?? null) : null;
 
-                // employees who work in this company, or whose salary company is this one
-                if (!$isSelected($row->company_type, $row->company_id)
-                    && !($info && $isSelected($info['type'], $info['id']))) {
+                // selected company = salary company.
+                // not configured yet (no salary company) -> fall back to the employee's own company
+                $matches = $info
+                    ? $isSelected($info['type'], $info['id'])
+                    : $isSelected($row->company_type, $row->company_id);
+                if (!$matches) {
                     return null;
                 }
 
