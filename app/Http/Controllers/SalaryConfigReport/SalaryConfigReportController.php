@@ -66,9 +66,9 @@ class SalaryConfigReportController extends Controller
             ->where('e.status', 'Active')
             ->where('e.company_type', $request->company_type)
             ->where('e.company_id', $request->company_id)
-            ->orderBy('e.f_name')
+            ->orderBy('e.full_name')
             ->select(
-                'e.f_name',
+                'e.full_name',
                 'e.company_type',
                 'e.company_id',
                 'sd.salary_mid',
@@ -82,7 +82,7 @@ class SalaryConfigReportController extends Controller
             $configured = !is_null($row->salary_mid);
 
             return [
-                'employee_name'  => $row->f_name,
+                'employee_name'  => $row->full_name,
                 'company'        => $companyNames[$row->company_type][$row->company_id] ?? '-',
                 'salary_company' => $configured
                     ? ($companyNames[$row->salary_company_type][$row->salary_company_id] ?? '-')
