@@ -57,11 +57,13 @@ class SalaryConfigReportController extends Controller
                 'salary_mid',
                 DB::raw('MAX(company_type) as salary_company_type'),
                 DB::raw('MAX(company_id) as salary_company_id'),
-                DB::raw('SUM(amount) as total_salary')
+                // type 3 = deduction, so subtract it
+                DB::raw('SUM(CASE WHEN type = 3 THEN -amount ELSE amount END) as total_salary')
             );
 
         $rows = DB::table('emps as e')
             ->leftJoinSub($activeSalaryM, 'sm', 'sm.emp_mid', '=', 'e.id')
+            ->leftJoin('salary_ms as smr', 'smr.id', '=', 'sm.salary_mid')
             ->leftJoinSub($salaryD, 'sd', 'sd.salary_mid', '=', 'sm.salary_mid')
             ->where('e.status', 'Active')
             ->where('e.company_type', $request->company_type)
@@ -74,7 +76,8 @@ class SalaryConfigReportController extends Controller
                 'sd.salary_mid',
                 'sd.salary_company_type',
                 'sd.salary_company_id',
-                'sd.total_salary'
+                'sd.total_salary',
+                'smr.gross_salary'
             )
             ->get();
 
@@ -88,6 +91,7 @@ class SalaryConfigReportController extends Controller
                     ? ($companyNames[$row->salary_company_type][$row->salary_company_id] ?? '-')
                     : '-',
                 'salary'         => $configured ? (float) $row->total_salary : null,
+                'gross_salary'   => is_null($row->gross_salary) ? null : (float) $row->gross_salary,
                 'status'         => $configured ? 'Configured' : 'Not Configured',
             ];
         });

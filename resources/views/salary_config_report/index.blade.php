@@ -121,8 +121,13 @@
                                 {
                                     data: 'salary',
                                     className: 'text-center',
-                                    render: function(val) {
-                                        return val === null ? '-' : Number(val).toLocaleString('en-IN');
+                                    render: function(val, type, row) {
+                                        var html = val === null ? '-' : Number(val).toLocaleString('en-IN');
+                                        if (row.gross_salary !== null) {
+                                            html += '<br><small class="text-muted">(Gross: ' +
+                                                Number(row.gross_salary).toLocaleString('en-IN') + ')</small>';
+                                        }
+                                        return html;
                                     }
                                 },
                                 {
