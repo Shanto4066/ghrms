@@ -93,6 +93,26 @@
                 border-style: solid;
             }
 
+            .field-set-personal-info {
+                border-color: #4a6fd65c;
+                border-style: solid;
+            }
+
+            .field-set-company-info {
+                border-color: #a74eff73;
+                border-style: solid;
+            }
+
+            .field-set-identity-info {
+                border-color: #277aee5c;
+                border-style: solid;
+            }
+
+            .field-set-address-info {
+                border-color: #3bfb5d75;
+                border-style: solid;
+            }
+
             .form-check-input[type=radio] {
                 border-color: #000;
             }
