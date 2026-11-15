@@ -7166,7 +7166,8 @@
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                     },
                     data: {
-                        bank_name: bank_name
+                        bank_name: bank_name,
+                        emp_mid: EmpMid
                     },
                     success: function(response) {
                         if (response.success) {

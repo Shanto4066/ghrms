@@ -1712,11 +1712,16 @@ class pimController extends Controller
 
     public function getSalaryDistributionAccountNo(Request $request)
     {
-        $bank_name = $request->bank_name;
+        $request->validate([
+            'bank_name' => 'required',
+            'emp_mid'   => 'required|integer',
+        ]);
 
+        // only this employee's account numbers
         $account_no = DB::table('salary_process_d')
             ->select('bank_name', 'account_no')
-            ->where('bank_name', $bank_name)
+            ->where('bank_name', $request->bank_name)
+            ->where('emp_mid', $request->emp_mid)
             ->distinct()
             ->get();
 
