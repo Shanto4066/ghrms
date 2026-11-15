@@ -90,44 +90,6 @@
                         </div>
                     </div>
 
-                    <!-- Full Name (Bengali) -->
-                    <!-- <div class="col-md-6 col-sm-6 col-lg-4">
-                        <div class="form-group mt-3">
-                            <div class="form-label-group in-border">
-                                <input type="text" form="form_general" id="full_name_bn"
-                                    class="form-control" placeholder="সম্পূর্ণ নাম লিখুন"
-                                    name="full_name_bn" autocomplete="off"
-                                    value="{{ $emp->full_name_bn ?? '' }}">
-                                <label for="full_name_bn">সম্পূর্ণ নাম</label>
-                            </div>
-                        </div>
-                    </div> -->
-
-                    <!-- Father's Name (Bengali) -->
-                    <!-- <div class="col-md-6 col-sm-6 col-lg-4">
-                        <div class="form-group mt-3">
-                            <div class="form-label-group in-border">
-                                <input type="text" form="form_general" id="father_name_bn"
-                                    class="form-control" placeholder="পিতার নাম লিখুন"
-                                    name="father_name_bn" autocomplete="off"
-                                    value="{{ $emp->father_name_bn ?? '' }}">
-                                <label for="father_name_bn">পিতার নাম</label>
-                            </div>
-                        </div>
-                    </div> -->
-
-                    <!-- Mother's Name (Bengali) -->
-                    <!-- <div class="col-md-6 col-sm-6 col-lg-4">
-                        <div class="form-group mt-3">
-                            <div class="form-label-group in-border">
-                                <input type="text" form="form_general" id="mother_name_bn"
-                                    class="form-control" placeholder="মাতার নাম লিখুন"
-                                    name="mother_name_bn" autocomplete="off"
-                                    value="{{ $emp->mother_name_bn ?? '' }}">
-                                <label for="mother_name_bn">মাতার নাম</label>
-                            </div>
-                        </div>
-                    </div> -->
 
                     <!-- Spouse Name -->
                     <div class="col-md-6 col-sm-6 col-lg-4">
@@ -718,7 +680,7 @@
                                     value="{{ $emp->full_name_bn ?? '' }}">
                                 <label for="full_name_bn">সম্পূর্ণ নাম</label>
                             </div>
-                            <small class="text-muted ps-1">English: <span id="ref-full_name" class="fw-bold">not entered yet</span></small>
+                            <!-- <small class="text-muted ps-1">English: <span id="ref-full_name" class="fw-bold">not entered yet</span></small> -->
                         </div>
                     </div>
                     <!-- পিতার নাম -->
@@ -731,7 +693,7 @@
                                     value="{{ $emp->father_name_bn ?? '' }}">
                                 <label for="father_name_bn">পিতার নাম</label>
                             </div>
-                            <small class="text-muted ps-1">English: <span id="ref-father_name" class="fw-bold">not entered yet</span></small>
+                            <!-- <small class="text-muted ps-1">English: <span id="ref-father_name" class="fw-bold">not entered yet</span></small> -->
                         </div>
                     </div>
                     <!-- মাতার নাম -->
@@ -744,7 +706,7 @@
                                     value="{{ $emp->mother_name_bn ?? '' }}">
                                 <label for="mother_name_bn">মাতার নাম</label>
                             </div>
-                            <small class="text-muted ps-1">English: <span id="ref-mother_name" class="fw-bold">not entered yet</span></small>
+                            <!-- <small class="text-muted ps-1">English: <span id="ref-mother_name" class="fw-bold">not entered yet</span></small> -->
                         </div>
                     </div>
                     <!-- স্বামী/স্ত্রীর নাম -->
@@ -757,7 +719,7 @@
                                     value="{{ $emp->spouse_name_bn ?? '' }}">
                                 <label for="spouse_name_bn">স্বামী/স্ত্রীর নাম</label>
                             </div>
-                            <small class="text-muted ps-1">English: <span id="ref-spouse_name" class="fw-bold">not entered yet</span></small>
+                            <!-- <small class="text-muted ps-1">English: <span id="ref-spouse_name" class="fw-bold">not entered yet</span></small> -->
                         </div>
                     </div>
                 </div>
@@ -772,7 +734,7 @@
                                    >
                                 <label for="company_name_bn">কোম্পানি</label>
                             </div>
-                            <small class="text-muted ps-1">English: <span id="ref-company_name" class="fw-bold">not entered yet</span></small>
+                            <!-- <small class="text-muted ps-1">English: <span id="ref-company_name" class="fw-bold">not entered yet</span></small> -->
                         </div>
                     </div>
                 </div>
@@ -785,7 +747,7 @@
                                     rows="2" placeholder="বর্তমান ঠিকানা লিখুন">{{ $emp->present_address_bn ?? '' }}</textarea>
                                 <label for="present_address_bn">বর্তমান ঠিকানা</label>
                             </div>
-                            <small class="text-muted ps-1">English: <span id="ref-present_address" class="fw-bold">not entered yet</span></small>
+                            <!-- <small class="text-muted ps-1">English: <span id="ref-present_address" class="fw-bold">not entered yet</span></small> -->
                         </div>
                     </div>
                     <div class="col-md-2 col-sm-1 col-lg-2 d-flex justify-content-center align-items-center">
@@ -802,7 +764,7 @@
                                     rows="2" placeholder="স্থায়ী ঠিকানা লিখুন">{{ $emp->permanent_address_bn ?? '' }}</textarea>
                                 <label for="permanent_address_bn">স্থায়ী ঠিকানা</label>
                             </div>
-                            <small class="text-muted ps-1">English: <span id="ref-permanent_address" class="fw-bold">not entered yet</span></small>
+                            <!-- <small class="text-muted ps-1">English: <span id="ref-permanent_address" class="fw-bold">not entered yet</span></small> -->
                         </div>
                     </div>
                 </div>
@@ -818,7 +780,7 @@
                                     value="{{ $emp->dob_bn ?? '' }}">
                                 <label for="dob_bn">জন্ম তারিখ (বাংলা)</label>
                             </div>
-                            <small class="text-muted ps-1">English: <span id="ref-dob" class="fw-bold">not entered yet</span></small>
+                            <!-- <small class="text-muted ps-1">English: <span id="ref-dob" class="fw-bold">not entered yet</span></small> -->
                         </div>
                     </div>
 
@@ -832,7 +794,7 @@
                                     value="{{ $emp->nid_bn ?? '' }}">
                                 <label for="nid_bn">জাতীয় পরিচয়পত্র (NID)</label>
                             </div>
-                            <small class="text-muted ps-1">English: <span id="ref-nid" class="fw-bold">not entered yet</span></small>
+                            <!-- <small class="text-muted ps-1">English: <span id="ref-nid" class="fw-bold">not entered yet</span></small> -->
                         </div>
                     </div>
 
@@ -854,7 +816,7 @@
                                 </select>
                                 <label for="blood_group_bn">রক্তের গ্রুপ</label>
                             </div>
-                            <small class="text-muted ps-1">English: <span id="ref-blood_group" class="fw-bold">not entered yet</span></small>
+                            <!-- <small class="text-muted ps-1">English: <span id="ref-blood_group" class="fw-bold">not entered yet</span></small> -->
                         </div>
                     </div>
                 </div>

@@ -259,7 +259,7 @@
                                     value="{{ $emp->designation->desig_name_bn ?? '' }}">
                                 <label for="designation_bn">পদবী</label>
                             </div>
-                            <small class="text-muted ps-1">English: <span id="ref-service-designation" class="fw-bold">not selected yet</span></small>
+                            <!-- <small class="text-muted ps-1">English: <span id="ref-service-designation" class="fw-bold">not selected yet</span></small> -->
                         </div>
                     </div>
                     <!-- যোগদানের তারিখ (Joining Date in Bangla) -->
@@ -272,7 +272,7 @@
                                     value="{{ $emp->doj_bn  ?? '' }}">
                                 <label for="joining_date_bn">যোগদানের তারিখ</label>
                             </div>
-                            <small class="text-muted ps-1">English: <span id="ref-service-joining_date" class="fw-bold">not selected yet</span></small>
+                            <!-- <small class="text-muted ps-1">English: <span id="ref-service-joining_date" class="fw-bold">not selected yet</span></small> -->
                         </div>
                     </div>
                 </div>
