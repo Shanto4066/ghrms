@@ -27,6 +27,7 @@ use App\Http\Controllers\Kpi\KpiPeriodController;
 use App\Http\Controllers\WhistleblowerController;
 use App\Http\Controllers\grade\EmpGradeController;
 use App\Http\Controllers\Reports\ReportController;
+use App\Http\Controllers\SalaryConfigReport\SalaryConfigReportController;
 use App\Http\Controllers\Leave\LeaveTypeController;
 use App\Http\Controllers\role\PermissionController;
 use App\Http\Controllers\Weekend\WeekendController;
@@ -467,6 +468,8 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 
     // reports
     Route::get('/all-reports', [ReportController::class, 'index'])->name('system.reports.index');
+    Route::get('/salary-config-report', [SalaryConfigReportController::class, 'index'])->name('salaryConfig.report');
+    Route::get('/salary-config-report/data', [SalaryConfigReportController::class, 'getData'])->name('salaryConfig.report.data');
 
     //help
     Route::get('/all-help-list', [HelpController::class, 'index'])->name('help.index');
