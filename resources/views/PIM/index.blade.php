@@ -1993,6 +1993,23 @@
             }, 3000);
         }
 
+        // Full name debounced refinement via Google Input Tools with Avro fallback
+        var usernameLatestReq = 0;
+        var debouncedRefineFullName = function (fullname) {
+            clearTimeout(window._fnTimer);
+            window._fnTimer = setTimeout(async function () {
+                if (!fullname || !fullname.trim()) return;
+                var req = ++usernameLatestReq;
+                if (typeof transliterateText === 'function') {
+                    var refined = await transliterateText(fullname);
+                    if (req === usernameLatestReq && refined && document.getElementById('full_name_bn')) {
+                        document.getElementById('full_name_bn').value = refined;
+                        $('#full_name_bn').trigger('change');
+                    }
+                }
+            }, 350);
+        };
+
         // name concatenation function
         function username() {
             var f = document.getElementById('f_name').value;
@@ -2001,10 +2018,12 @@
             var fullname = f + ' ' + m + ' ' + l;
             document.getElementById('full_name').value = fullname;
 
-            // Auto-update Bengali Full Name via Avro
+            // Auto-update Bengali Full Name via Avro (instant feedback)
             if (document.getElementById('full_name_bn')) {
                 document.getElementById('full_name_bn').value = avroTransliterate(fullname);
             }
+            // Refine Bengali Full Name via Google Input Tools
+            debouncedRefineFullName(fullname);
         }
 
         function getCompany(flag, type) {
@@ -4383,7 +4402,7 @@
             }
         });
 
-        // Function to transliterate text using offline Avro Phonetic
+        // Function to transliterate text using offline Avro Phonetic (fallback & instant response)
         function avroTransliterate(text) {
             if (!text) return '';
             try {
@@ -4396,7 +4415,74 @@
             return text;
         }
 
-        // Bind English input fields to automatically populate Bengali fields
+        // Google Input Tools Transliteration with Avro Fallback
+        async function transliterateText(text) {
+            if (!text || !text.trim()) return '';
+
+            // If offline, fallback immediately to Avro
+            if (typeof navigator !== 'undefined' && !navigator.onLine) {
+                return avroTransliterate(text);
+            }
+
+            var itc = 'bn-t-i0-und';
+            var url = 'https://inputtools.google.com/request?text=' + encodeURIComponent(text) + '&itc=' + itc + '&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
+
+            var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 2500) : null;
+
+            try {
+                var response = await fetch(url, controller ? { signal: controller.signal } : {});
+                if (timeoutId) clearTimeout(timeoutId);
+
+                if (!response.ok) {
+                    throw new Error('Google Input Tools HTTP ' + response.status);
+                }
+
+                var data = await response.json();
+                if (data && data[0] === 'SUCCESS' && Array.isArray(data[1])) {
+                    var result = data[1].map(function (item) {
+                        return (item[1] && item[1][0]) ? item[1][0] : item[0];
+                    }).join(' ');
+                    return result;
+                } else {
+                    throw new Error('Invalid Google Input Tools response');
+                }
+            } catch (err) {
+                console.warn('Google Input Tools fallback to Avro:', err.message || err);
+                return avroTransliterate(text);
+            }
+        }
+
+        // Bind English input fields using Google Input Tools with instant Avro feedback & debouncing
+        function bindAutoTransliteration(sourceSelector, targetSelector) {
+            var latestRequestId = 0;
+            var debounceTimer;
+
+            $(sourceSelector).on('input', function () {
+                var englishVal = $(this).val();
+                if (!englishVal) {
+                    $(targetSelector).val('');
+                    return;
+                }
+
+                // 1. Instant offline transliteration via Avro for smooth typing feedback
+                var instantVal = avroTransliterate(englishVal);
+                $(targetSelector).val(instantVal);
+
+                // 2. Debounced refinement via Google Input Tools with fallback
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(async function () {
+                    var currentReq = ++latestRequestId;
+                    var refinedVal = await transliterateText(englishVal);
+                    if (currentReq === latestRequestId && refinedVal) {
+                        $(targetSelector).val(refinedVal);
+                        $(targetSelector).trigger('change');
+                    }
+                }, 350);
+            });
+        }
+
+        // Pure Avro transliteration binding (ideal for numeric fields e.g., NID, measurements)
         function bindAvroAutoTransliteration(sourceSelector, targetSelector) {
             $(sourceSelector).on('input', function () {
                 var englishVal = $(this).val();
@@ -4416,13 +4502,13 @@
         }
 
         $(document).ready(function () {
-            // Bind the personal fields
-            bindAvroAutoTransliteration('#father_name', '#father_name_bn');
-            bindAvroAutoTransliteration('#mother_name', '#mother_name_bn');
-            bindAvroAutoTransliteration('#spouse_name', '#spouse_name_bn');
-            bindAvroAutoTransliteration('#present_address', '#present_address_bn');
-            bindAvroAutoTransliteration('#permanent_address', '#permanent_address_bn');
-            bindAvroAutoTransliteration('#nid', '#nid_bn');
+            // Bind the personal fields with Google Input Tools (instant Avro feedback + debounced refinement)
+            bindAutoTransliteration('#father_name', '#father_name_bn');
+            bindAutoTransliteration('#mother_name', '#mother_name_bn');
+            bindAutoTransliteration('#spouse_name', '#spouse_name_bn');
+            bindAutoTransliteration('#present_address', '#present_address_bn');
+            bindAutoTransliteration('#permanent_address', '#permanent_address_bn');
+            bindAvroAutoTransliteration('#nid', '#nid_bn'); // Digits convert via Avro
             // bindAvroAutoTransliteration('#nid', '#nid_bn');
 
             // When typed manually:
@@ -4462,7 +4548,7 @@
                 syncBanglaReferences();
             });
 
-            bindAvroAutoTransliteration('#distinguish_mark', '#distinguish_mark_bn');
+            bindAutoTransliteration('#distinguish_mark', '#distinguish_mark_bn');
             bindAvroAutoTransliteration('#feet', '#feet_bn');
             bindAvroAutoTransliteration('#inchi', '#inchi_bn');
             bindAvroAutoTransliteration('#cm', '#cm_bn');
@@ -4565,14 +4651,18 @@
             //     $('#designation_bn').val(avroTransliterate(selectedText));
             //     syncServiceReferences();
             // });
-            $('#designation').on('change', function () {
+            $('#designation').on('change', async function () {
                 var bnName = $('#designation option:selected').data('bn');
                 if (bnName) {
                     $('#designation_bn').val(bnName);
                 } else {
-                    // Fallback to Avro transliteration
+                    // Instant Avro transliteration + Google Input Tools refinement
                     var selectedText = $('#designation option:selected').text().trim();
                     $('#designation_bn').val(avroTransliterate(selectedText));
+                    var refinedDesig = await transliterateText(selectedText);
+                    if (refinedDesig) {
+                        $('#designation_bn').val(refinedDesig);
+                    }
                 }
                 syncServiceReferences();
             });
@@ -4700,18 +4790,30 @@
         }
 
         $(document).ready(function () {
-            // 1. General Tab: Auto-populate empty Bangla fields from English values for legacy records
+            // 1. General Tab: Auto-populate empty Bangla fields from English values for legacy records (Instant Avro + Google Input Tools refinement)
             if (!$('#full_name_bn').val() && $('#full_name').val()) {
                 $('#full_name_bn').val(avroTransliterate($('#full_name').val()));
+                transliterateText($('#full_name').val()).then(function (bn) {
+                    if (bn) $('#full_name_bn').val(bn);
+                });
             }
             if (!$('#father_name_bn').val() && $('#father_name').val()) {
                 $('#father_name_bn').val(avroTransliterate($('#father_name').val()));
+                transliterateText($('#father_name').val()).then(function (bn) {
+                    if (bn) $('#father_name_bn').val(bn);
+                });
             }
             if (!$('#mother_name_bn').val() && $('#mother_name').val()) {
                 $('#mother_name_bn').val(avroTransliterate($('#mother_name').val()));
+                transliterateText($('#mother_name').val()).then(function (bn) {
+                    if (bn) $('#mother_name_bn').val(bn);
+                });
             }
             if (!$('#spouse_name_bn').val() && $('#spouse_name').val()) {
                 $('#spouse_name_bn').val(avroTransliterate($('#spouse_name').val()));
+                transliterateText($('#spouse_name').val()).then(function (bn) {
+                    if (bn) $('#spouse_name_bn').val(bn);
+                });
             }
             if (!$('#dob_bn').val() && $('#dob').val()) {
                 $('#dob_bn').val(syncDateToBangla($('#dob').val()));
