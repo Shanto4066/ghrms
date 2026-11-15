@@ -57,8 +57,8 @@ class SalaryConfigReportController extends Controller
                 'salary_mid',
                 DB::raw('MAX(company_type) as salary_company_type'),
                 DB::raw('MAX(company_id) as salary_company_id'),
-                // type 3 = deduction, so subtract it
-                DB::raw('SUM(CASE WHEN type = 3 THEN -amount ELSE amount END) as total_salary')
+                // type 3 = deduction, left out of the salary total
+                DB::raw('SUM(CASE WHEN type = 3 THEN 0 ELSE amount END) as total_salary')
             );
 
         $rows = DB::table('emps as e')
