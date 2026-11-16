@@ -205,9 +205,9 @@
                     </div>
                 @else
                     @foreach ($companies as $i => $c)
-                        <div class="stmt-company {{ $i === 0 ? 'open' : '' }}">
+                        <div class="stmt-company">
                             <div class="stmt-company-head" role="button" tabindex="0"
-                                aria-expanded="{{ $i === 0 ? 'true' : 'false' }}">
+                                aria-expanded="false">
                                 <i class="fa-solid fa-chevron-right stmt-caret"></i>
                                 <div class="flex-grow-1">
                                     <div>
