@@ -53,7 +53,13 @@
                         @foreach ($company_bu_levels as $company_bu_level)
                             <tr>
                                 <td>{{ $sl++ }}</td>
-                                <td>{{ $company_bu_level->bu_name }}</td>
+                                <!-- <td>{{ $company_bu_level->bu_name }}</td> -->
+                                 <td>
+                                    <div class="fw-medium">{{ $company_bu_level->bu_name }}</div>
+                                    @if (!empty($company_bu_level->bu_name_bn))
+                                        <div class="text-muted fs-xs">{{ $company_bu_level->bu_name_bn }}</div>
+                                    @endif
+                                </td>
                                 <td><span class="badge bg-primary">BU</span></td>
                                 <td>—</td>
                                 <td>
@@ -75,7 +81,13 @@
                             @endphp
                             <tr>
                                 <td>{{ $sl++ }}</td>
-                                <td>{{ $company_sbu_level->sbu_name }}</td>
+                                <!-- <td>{{ $company_sbu_level->sbu_name }}</td> -->
+                                 <td>
+                                    <div class="fw-medium">{{ $company_sbu_level->sbu_name }}</div>
+                                    @if (!empty($company_sbu_level->sbu_name_bn))
+                                        <div class="text-muted fs-xs">{{ $company_sbu_level->sbu_name_bn }}</div>
+                                    @endif
+                                </td>
                                 <td><span class="badge bg-success">SBU</span></td>
                                 <td>{{ $parentBu ? $parentBu->bu_name : '—' }}</td>
                                 <td>
@@ -97,7 +109,13 @@
                             @endphp
                             <tr>
                                 <td>{{ $sl++ }}</td>
-                                <td>{{ $company_brand_level->brand_name }}</td>
+                                <!-- <td>{{ $company_brand_level->brand_name }}</td> -->
+                                 <td>
+                                    <div class="fw-medium">{{ $company_brand_level->brand_name }}</div>
+                                    @if (!empty($company_brand_level->brand_name_bn))
+                                        <div class="text-muted fs-xs">{{ $company_brand_level->brand_name_bn }}</div>
+                                    @endif
+                                </td>
                                 <td><span class="badge bg-warning">BO</span></td>
                                 <td>{{ $parentSbu ? $parentSbu->sbu_name : '—' }}</td>
                                 <td>
