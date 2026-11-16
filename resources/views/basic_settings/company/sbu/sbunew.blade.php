@@ -4,6 +4,53 @@
     <title>SBU Level</title>
 @endsection
 
+@push('css')
+    <style>
+        /* Transliteration Suggestion Menu */
+        .translit-suggestions-menu {
+            position: absolute;
+            z-index: 9999;
+            background: #ffffff;
+            border: 1px solid #dcdfe6;
+            border-radius: 6px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            list-style: none;
+            margin: 4px 0 0 0;
+            padding: 4px 0;
+            min-width: 180px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .translit-suggestions-menu li {
+            padding: 7px 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background-color 0.15s ease;
+            color: #2d3748;
+        }
+
+        .translit-suggestions-menu li.active,
+        .translit-suggestions-menu li:hover {
+            background-color: #f0f4ff;
+            color: #34328f;
+            font-weight: 500;
+        }
+
+        .translit-suggestions-menu li .num-key {
+            font-size: 11px;
+            color: #718096;
+            background: #edf2f7;
+            border-radius: 3px;
+            padding: 1px 5px;
+            margin-right: 8px;
+            font-weight: 600;
+        }
+    </style>
+@endpush
+
 @section('subcontent')
     <div class="intro-y box px-5 pt-5 mt-5 pb-5">
         <form method="POST" enctype="multipart/form-data" action="{{ route('sbuStore') }}">
@@ -48,7 +95,7 @@
                         <label for="sbu_name_bn">কোম্পানির নাম</label>
                         <input id="sbu_name_bn" name="sbu_name_bn" type="text" value="{{ old('sbu_name_bn') }}"
                             class="form-control"
-                            placeholder="কোম্পানির নাম লিখুন">
+                            placeholder="কোম্পানির নাম লিখুন" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
@@ -142,6 +189,22 @@
                             placeholder="Contact Email">
                     </div>
                 </div>
+                <!-- Owner Name (English) -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="mt-3 fw-medium">
+                        <label for="sbu_owner_name">Owner Name</label>
+                        <input id="sbu_owner_name" name="sbu_owner_name" type="text" value="{{ old('sbu_owner_name') }}"
+                            class="form-control" placeholder="Enter Owner Name">
+                    </div>
+                </div>
+                <!-- Owner Name (Bengali) -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="mt-3 fw-medium">
+                        <label for="sbu_owner_name_bn">মালিকের নাম</label>
+                        <input id="sbu_owner_name_bn" name="sbu_owner_name_bn" type="text" value="{{ old('sbu_owner_name_bn') }}"
+                            class="form-control" placeholder="মালিকের নাম বাংলায় লিখুন" autocomplete="off">
+                    </div>
+                </div>
 
             </div>
         </div>
@@ -226,11 +289,303 @@
             }
         @endif
 
-        $('#sbu_name').on('input', function () {
-            var englishVal = $(this).val();
-            if (typeof OmicronLab !== 'undefined' && OmicronLab.Avro && OmicronLab.Avro.Phonetic) {
-                $('#sbu_name_bn').val(OmicronLab.Avro.Phonetic.parse(englishVal));
+        // 1. Offline Avro Phonetic parser (Fallback & instant zero-lag typing)
+        function avroTransliterate(text) {
+            if (!text) return '';
+            try {
+                if (typeof OmicronLab !== 'undefined' && OmicronLab.Avro && OmicronLab.Avro.Phonetic) {
+                    return OmicronLab.Avro.Phonetic.parse(text);
+                }
+            } catch (e) {
+                console.error("Avro parsing error:", e);
             }
+            return text;
+        }
+
+        // 2. Google Input Tools Transliteration with Avro Fallback
+        async function transliterateText(text) {
+            if (!text || !text.trim()) return '';
+
+            if (typeof navigator !== 'undefined' && !navigator.onLine) {
+                return avroTransliterate(text);
+            }
+
+            var itc = 'bn-t-i0-und';
+            var url = 'https://inputtools.google.com/request?text=' + encodeURIComponent(text) +
+                      '&itc=' + itc + '&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
+
+            var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 2500) : null;
+
+            try {
+                var response = await fetch(url, controller ? { signal: controller.signal } : {});
+                if (timeoutId) clearTimeout(timeoutId);
+
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+
+                var data = await response.json();
+                if (data && data[0] === 'SUCCESS' && Array.isArray(data[1])) {
+                    return data[1].map(function (item) {
+                        return (item[1] && item[1][0]) ? item[1][0] : item[0];
+                    }).join(' ');
+                } else {
+                    throw new Error('Invalid response');
+                }
+            } catch (err) {
+                console.warn('Google Input Tools fallback to Avro:', err.message || err);
+                return avroTransliterate(text);
+            }
+        }
+
+        // 3. Auto-transliteration from English to Bangla (Instant Avro + Debounced Google Refinement)
+        function bindAutoTransliteration(sourceSelector, targetSelector) {
+            var latestRequestId = 0;
+            var debounceTimer;
+
+            $(sourceSelector).on('input', function () {
+                var englishVal = $(this).val();
+                if (!englishVal) {
+                    $(targetSelector).val('');
+                    return;
+                }
+
+                // Instant offline feedback via Avro
+                var instantVal = avroTransliterate(englishVal);
+                $(targetSelector).val(instantVal);
+
+                // Debounced refinement via Google Input Tools
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(async function () {
+                    var currentReq = ++latestRequestId;
+                    var refinedVal = await transliterateText(englishVal);
+                    if (currentReq === latestRequestId && refinedVal) {
+                        $(targetSelector).val(refinedVal);
+                        $(targetSelector).trigger('change');
+                    }
+                }, 350);
+            });
+        }
+
+        // 4. Fetch up to 5 alternative suggestions from Google Input Tools
+        async function getTransliterationSuggestions(word, maxResults = 5) {
+            if (!word || !word.trim()) return [];
+
+            if (typeof navigator !== 'undefined' && !navigator.onLine) {
+                var avroResult = avroTransliterate(word);
+                return avroResult ? [avroResult] : [];
+            }
+
+            var itc = 'bn-t-i0-und';
+            var url = 'https://inputtools.google.com/request?text=' + encodeURIComponent(word) +
+                      '&itc=' + itc + '&num=' + maxResults + '&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
+
+            try {
+                var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                var timer = controller ? setTimeout(function () { controller.abort(); }, 2000) : null;
+
+                var res = await fetch(url, controller ? { signal: controller.signal } : {});
+                if (timer) clearTimeout(timer);
+
+                if (!res.ok) throw new Error("HTTP error " + res.status);
+                var data = await res.json();
+
+                if (data && data[0] === 'SUCCESS' && data[1] && data[1][0] && Array.isArray(data[1][0][1])) {
+                    return data[1][0][1];
+                }
+            } catch (e) {
+                console.warn("Google suggestions fallback to Avro:", e.message || e);
+            }
+
+            var fallback = avroTransliterate(word);
+            return fallback ? [fallback] : [];
+        }
+
+        // 5. Floating Suggestion Dropdown UI Controller
+        var TranslitDropdown = (function () {
+            var $menu = null;
+            var currentInput = null;
+            var activeIndex = 0;
+            var currentSuggestions = [];
+            var wordBoundary = { start: 0, end: 0, word: '' };
+
+            function init() {
+                if ($('#translitMenu').length === 0) {
+                    $menu = $('<ul id="translitMenu" class="translit-suggestions-menu"></ul>').appendTo('body');
+
+                    // Click to select
+                    $menu.on('mousedown', 'li', function (e) {
+                        e.preventDefault();
+                        var idx = $(this).data('index');
+                        selectSuggestion(idx);
+                    });
+
+                    // Dismiss on clicking outside or scrolling
+                    $(document).on('mousedown', function (e) {
+                        if (!$(e.target).closest('#translitMenu').length && !$(e.target).is(currentInput)) {
+                            hide();
+                        }
+                    });
+
+                    $(window).on('scroll resize', function () {
+                        hide();
+                    });
+                } else {
+                    $menu = $('#translitMenu');
+                }
+            }
+
+            function getCurrentWord(input) {
+                var pos = input.selectionStart || 0;
+                var text = input.value || '';
+                var left = text.slice(0, pos);
+                var match = left.match(/[a-zA-Z0-9]+$/);
+                if (!match) return null;
+
+                return {
+                    word: match[0],
+                    start: pos - match[0].length,
+                    end: pos
+                };
+            }
+
+            function show(input, suggestions, boundary) {
+                if (!suggestions || suggestions.length === 0) {
+                    hide();
+                    return;
+                }
+
+                currentInput = input;
+                currentSuggestions = suggestions;
+                wordBoundary = boundary;
+                activeIndex = 0;
+
+                var html = '';
+                suggestions.forEach(function (sug, idx) {
+                    var num = idx + 1;
+                    html += '<li data-index="' + idx + '" class="' + (idx === 0 ? 'active' : '') + '">' +
+                                '<span><span class="num-key">' + num + '</span>' + $('<div>').text(sug).html() + '</span>' +
+                            '</li>';
+                });
+                $menu.html(html);
+
+                var offset = $(input).offset();
+                $menu.css({
+                    top: offset.top + $(input).outerHeight() + 3,
+                    left: offset.left,
+                    minWidth: Math.max($(input).outerWidth(), 200)
+                }).show();
+            }
+
+            function hide() {
+                if ($menu) $menu.hide();
+                currentInput = null;
+                currentSuggestions = [];
+            }
+
+            function selectSuggestion(index) {
+                if (!currentInput || !currentSuggestions[index]) return;
+                var chosen = currentSuggestions[index];
+
+                var val = currentInput.value;
+                var before = val.substring(0, wordBoundary.start);
+                var after = val.substring(wordBoundary.end);
+                currentInput.value = before + chosen + after;
+
+                var newPos = wordBoundary.start + chosen.length;
+                currentInput.setSelectionRange(newPos, newPos);
+
+                // Dispatches change on the Bangla input only (English input is NOT affected)
+                $(currentInput).trigger('change');
+                hide();
+            }
+
+            function handleKeyDown(e, input) {
+                if (!$menu || !$menu.is(':visible')) return;
+
+                var key = e.key;
+
+                // Numbers 1-5 selection
+                if (key >= '1' && key <= '5') {
+                    var idx = parseInt(key, 10) - 1;
+                    if (idx < currentSuggestions.length) {
+                        e.preventDefault();
+                        selectSuggestion(idx);
+                        return;
+                    }
+                }
+
+                if (key === 'ArrowDown') {
+                    e.preventDefault();
+                    activeIndex = (activeIndex + 1) % currentSuggestions.length;
+                    $menu.find('li').removeClass('active').eq(activeIndex).addClass('active');
+                } else if (key === 'ArrowUp') {
+                    e.preventDefault();
+                    activeIndex = (activeIndex - 1 + currentSuggestions.length) % currentSuggestions.length;
+                    $menu.find('li').removeClass('active').eq(activeIndex).addClass('active');
+                } else if (key === 'Enter' || key === 'Tab') {
+                    e.preventDefault();
+                    selectSuggestion(activeIndex);
+                } else if (key === 'Escape') {
+                    hide();
+                }
+            }
+
+            return {
+                init: init,
+                show: show,
+                hide: hide,
+                getCurrentWord: getCurrentWord,
+                handleKeyDown: handleKeyDown
+            };
+        })();
+
+        // 6. Attach suggestion dropdown to Bengali input fields
+        function attachBanglaInputSuggestions(selector) {
+            TranslitDropdown.init();
+
+            var debounceTimer;
+
+            $(selector).on('keydown', function (e) {
+                TranslitDropdown.handleKeyDown(e, this);
+            });
+
+            $(selector).on('input', function (e) {
+                var input = this;
+                var boundary = TranslitDropdown.getCurrentWord(input);
+
+                if (!boundary || !boundary.word) {
+                    TranslitDropdown.hide();
+                    return;
+                }
+
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(async function () {
+                    var suggestions = await getTransliterationSuggestions(boundary.word, 5);
+                    if ($(input).is(':focus')) {
+                        TranslitDropdown.show(input, suggestions, boundary);
+                    }
+                }, 200);
+            });
+
+            $(selector).on('blur', function () {
+                setTimeout(function () {
+                    TranslitDropdown.hide();
+                }, 200);
+            });
+        }
+
+        $(document).ready(function () {
+            // Auto-transliterate English Company Name to Bangla Field
+            bindAutoTransliteration('#sbu_name', '#sbu_name_bn');
+
+            // Auto-transliterate English Owner Name to Bangla Owner Name Field
+            bindAutoTransliteration('#sbu_owner_name', '#sbu_owner_name_bn');
+
+            // Attach 5-suggestion interactive dropdown when typing directly in Bangla fields (identical to PIM)
+            attachBanglaInputSuggestions([
+                '#sbu_name_bn',
+                '#sbu_owner_name_bn'
+            ].join(', '));
         });
     </script>
 

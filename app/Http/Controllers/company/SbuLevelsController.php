@@ -105,6 +105,8 @@ class SbuLevelsController extends Controller
                     [
                         'sbu_name' => $request->sbu_name,
                         'sbu_name_bn' => $request->sbu_name_bn,
+                        'sbu_owner_name' => $request->sbu_owner_name,       
+                        'sbu_owner_name_bn' => $request->sbu_owner_name_bn, 
                         'sbu_code' => $request->sbu_code,
                         'sbu_business_type' => $request->sbu_business_type,
                         'sbu_establishment' => $request->sbu_establishment,
@@ -134,6 +136,8 @@ class SbuLevelsController extends Controller
                 [
                     'sbu_name' => $request->sbu_name,
                     'sbu_name_bn' => $request->sbu_name_bn,
+                    'sbu_owner_name' => $request->sbu_owner_name,       
+                    'sbu_owner_name_bn' => $request->sbu_owner_name_bn, 
                     'sbu_code' => $request->sbu_code,
                     'sbu_business_type' => $request->sbu_business_type,
                     'sbu_establishment' => $request->sbu_establishment,

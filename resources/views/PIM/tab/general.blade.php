@@ -213,7 +213,7 @@
                             </div>
 
                             <!-- DOB -->
-                            <div class="col-md-6 col-sm-6 col-lg-2">
+                            <div class="col-md-6 col-sm-6 col-lg-4">
                                 <div class="form-group mt-3">
                                     <div class="form-label-group in-border">
                                         <input type="text" form="form_general" id="dob"
@@ -230,7 +230,7 @@
                             </div>
 
                             <!-- Birth Place -->
-                            <div class="col-md-6 col-sm-6 col-lg-2">
+                            <div class="col-md-6 col-sm-6 col-lg-4">
                                 <div class="form-group mt-3">
                                     <div class="form-label-group in-border">
                                         <input type="text" form="form_general" id="birth_place"
