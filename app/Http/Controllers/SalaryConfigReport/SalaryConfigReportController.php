@@ -245,6 +245,14 @@ class SalaryConfigReportController extends Controller
 
             $configured = $companies->isNotEmpty();
 
+            // Matched: company wise salary (type 1) adds up to the gross salary
+            $difference = $configured && !is_null($row->gross_salary)
+                ? round((float) $row->gross_salary - $companies->sum('salary'), 2)
+                : null;
+            $status = !$configured
+                ? 'Not Configured'
+                : ($difference !== null && abs($difference) < 0.01 ? 'Matched' : 'Not Fully Configured');
+
             return [
                 'salary_mid'     => $configured ? $row->salary_mid : null,
                 'emp_code'       => $row->emp_code,
@@ -259,7 +267,9 @@ class SalaryConfigReportController extends Controller
                 'allowance'      => $configured ? $companies->sum('allowance') : null,
                 'deduction'      => $configured ? $companies->sum('deduction') : null,
                 'net'            => $configured ? $companies->sum('net') : null,
-                'status'         => $configured ? 'Configured' : 'Not Configured',
+                // gross - company wise salary total (positive = not yet distributed)
+                'difference'     => $difference,
+                'status'         => $status,
             ];
         })->values();
 

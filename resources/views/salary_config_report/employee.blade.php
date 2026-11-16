@@ -83,6 +83,37 @@
             min-width: 170px;
         }
 
+        .st-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .st-badge.ok {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .st-badge.warn {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .st-badge.no {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .diff-note {
+            font-size: 11px;
+            color: #b45309;
+            margin-top: 3px;
+            white-space: nowrap;
+        }
+
         .co-table tr.co-total td {
             background: rgba(52, 50, 143, .08) !important;
             font-weight: 700;
@@ -146,10 +177,8 @@
                     <th class="text-center">Employee</th>
                     <th class="text-center">Company</th>
                     <th class="text-center">Gross Salary</th>
-                    <th class="text-center">No. of Companies</th>
                     <th class="text-center">Company wise Salary Breakdown</th>
                     <th class="text-center">Status</th>
-                    <th class="text-center">Action</th>
                 </tr>
             </thead>
             <tbody></tbody>
@@ -164,9 +193,19 @@
             SBU: @json($SBU),
             BO: @json($BRAND),
         };
-        const statementUrl = @json(route('pim-salary-statement', '__ID__'));
-
         var reportCtx = null;
+
+        // Matched = company wise salary total equals gross salary
+        function statusClass(status) {
+            return status === 'Matched' ? 'ok' : (status === 'Not Fully Configured' ? 'warn' : 'no');
+        }
+
+        // how far the company wise salary total is from the gross salary
+        function diffNote(r) {
+            if (r.status !== 'Not Fully Configured' || r.difference === null) return '';
+            var label = r.difference > 0 ? 'Short' : 'Excess';
+            return '<div class="diff-note">' + label + ': ' + money(Math.abs(r.difference)) + '</div>';
+        }
 
         function esc(s) {
             return String(s === null || s === undefined ? '' : s)
@@ -239,16 +278,6 @@
                                 }
                             },
                             {
-                                // how many companies pay this employee
-                                data: 'companies',
-                                className: 'text-center',
-                                searchable: false,
-                                render: function(list, type) {
-                                    if (type !== 'display') return list.length;
-                                    return list.length ? '<span class="co-count">' + list.length + '</span>' : '-';
-                                }
-                            },
-                            {
                                 // one line per paying company with its own breakdown, plus a total line
                                 data: 'companies',
                                 className: 'col-pay',
@@ -257,8 +286,9 @@
                                     if (type !== 'display') return list.map(function(c) { return c.name; }).join(' ');
                                     if (!list.length) return '<div class="text-center text-muted">Salary not configured</div>';
 
-                                    var line = function(name, o, cls) {
+                                    var line = function(sl, name, o, cls) {
                                         return '<tr class="' + (cls || '') + '">' +
+                                            '<td class="text-center">' + sl + '</td>' +
                                             '<td class="co-name">' + name + '</td>' +
                                             '<td class="num">' + money(o.salary) + '</td>' +
                                             '<td class="num">' + money(o.allowance) + '</td>' +
@@ -266,13 +296,14 @@
                                             '<td class="num net">' + money(o.net) + '</td></tr>';
                                     };
 
-                                    var body = list.map(function(c) {
-                                        return line(esc(c.name) + ' <span class="text-muted">(' + esc(c.type) +
+                                    var body = list.map(function(c, k) {
+                                        return line(k + 1, esc(c.name) + ' <span class="text-muted">(' + esc(c.type) +
                                             (c.payment_type ? ' · ' + esc(c.payment_type) : '') + ')</span>', c);
                                     }).join('');
-                                    if (list.length > 1) body += line('Total', row, 'co-total');
+                                    if (list.length > 1) body += line('', 'Total', row, 'co-total');
 
                                     return '<table class="co-table"><thead><tr>' +
+                                        '<th class="text-center" style="width:36px">SL</th>' +
                                         '<th>Company</th><th class="num">Salary</th><th class="num">Allowance</th>' +
                                         '<th class="num">Deduction</th><th class="num">Net Payable</th>' +
                                         '</tr></thead><tbody>' + body + '</tbody></table>';
@@ -281,21 +312,10 @@
                             {
                                 data: 'status',
                                 className: 'text-center',
-                                render: function(val) {
-                                    var cls = val === 'Configured' ? 'text-success' : 'text-danger';
-                                    return '<span class="fw-medium ' + cls + '">' + val + '</span>';
-                                }
-                            },
-                            {
-                                data: 'salary_mid',
-                                className: 'text-center',
-                                orderable: false,
-                                searchable: false,
-                                render: function(val) {
-                                    if (!val) return '-';
-                                    return '<a href="' + statementUrl.replace('__ID__', val) + '" target="_blank" ' +
-                                        'class="btn btn-sm btn-outline-primary text-nowrap" title="Salary Statement">' +
-                                        '<i class="fa fa-eye"></i> Statement</a>';
+                                render: function(val, type, row) {
+                                    if (type !== 'display') return val;
+                                    return '<span class="st-badge ' + statusClass(val) + '">' + esc(val) + '</span>' +
+                                        diffNote(row);
                                 }
                             },
                         ],
@@ -335,13 +355,13 @@
             }
 
             var tot = { gross: 0, salary: 0, allowance: 0, deduction: 0, net: 0 };
-            var configured = 0;
+            var count = { 'Matched': 0, 'Not Fully Configured': 0, 'Not Configured': 0 };
 
             var body = rows.map(function(r, i) {
                 var list = r.companies || [];
                 var span = list.length > 1 ? list.length + 1 : 1;
-                var ok = r.status === 'Configured';
                 var stripe = i % 2 ? ' class="alt"' : '';
+                count[r.status] = (count[r.status] || 0) + 1;
 
                 if (r.gross_salary !== null) tot.gross += r.gross_salary;
 
@@ -356,14 +376,13 @@
                     '<td class="num" rowspan="' + span + '">' + (r.gross_salary === null ? '-' : money(r.gross_salary)) +
                         (r.effective_from ? '<div class="sub">From ' + esc(r.effective_from) + '</div>' : '') + '</td>';
                 var statusCell = '<td class="center" rowspan="' + span + '"><span class="badge ' +
-                    (ok ? 'ok' : 'no') + '">' + esc(r.status) + '</span></td>';
+                    statusClass(r.status) + '">' + esc(r.status) + '</span>' + diffNote(r) + '</td>';
 
                 if (!list.length) {
                     return '<tbody class="emp"><tr' + stripe + '>' + empCells +
                         '<td class="center muted" colspan="5">Salary not configured</td>' + statusCell + '</tr></tbody>';
                 }
 
-                configured++;
                 tot.salary += r.salary;
                 tot.allowance += r.allowance;
                 tot.deduction += r.deduction;
@@ -378,7 +397,7 @@
                 };
 
                 var html = list.map(function(c, k) {
-                    var name = esc(c.name) + ' <span class="sub-inline">(' + esc(c.type) +
+                    var name = (k + 1) + '. ' + esc(c.name) + ' <span class="sub-inline">(' + esc(c.type) +
                         (c.payment_type ? ' · ' + esc(c.payment_type) : '') + ')</span>';
                     return '<tr' + stripe + '>' + (k === 0 ? empCells : '') + money5(name, c) +
                         (k === 0 ? statusCell : '') + '</tr>';
@@ -390,7 +409,6 @@
                 return '<tbody class="emp">' + html + '</tbody>';
             }).join('');
 
-            var notConfigured = rows.length - configured;
             var search = reportCtx.table.search();
             var printed = new Date().toLocaleString('en-GB', {
                 day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true
@@ -415,8 +433,9 @@
 
                 '<div class="cards">' +
                     '<div><span>Employees</span><b>' + rows.length + '</b></div>' +
-                    '<div><span>Configured</span><b class="c-ok">' + configured + '</b></div>' +
-                    '<div><span>Not Configured</span><b class="c-no">' + notConfigured + '</b></div>' +
+                    '<div><span>Matched</span><b class="c-ok">' + count['Matched'] + '</b></div>' +
+                    '<div><span>Not Fully Configured</span><b class="c-warn">' + count['Not Fully Configured'] + '</b></div>' +
+                    '<div><span>Not Configured</span><b class="c-no">' + count['Not Configured'] + '</b></div>' +
                     '<div><span>Total Salary</span><b>' + money(tot.salary) + '</b></div>' +
                     '<div><span>Total Allowance</span><b>' + money(tot.allowance) + '</b></div>' +
                     '<div><span>Total Deduction</span><b class="c-no">(' + money(tot.deduction) + ')</b></div>' +
@@ -491,6 +510,9 @@
                 .badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 9px; font-weight: 600; }
                 .badge.ok { background: #dcfce7; color: #15803d; }
                 .badge.no { background: #fee2e2; color: #b91c1c; }
+                .badge.warn { background: #fef3c7; color: #b45309; }
+                .c-warn { color: #b45309; }
+                .diff-note { font-size: 9px; color: #b45309; margin-top: 2px; white-space: nowrap; }
                 .note { margin-top: 8px; font-size: 9.5px; color: #555; }
                 .doc-foot { margin-top: 16px; text-align: center; font-size: 9px; color: #666;
                     border-top: 1px solid #ddd; padding-top: 6px; }
