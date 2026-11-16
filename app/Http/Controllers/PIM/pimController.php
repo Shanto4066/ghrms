@@ -136,45 +136,183 @@ class pimController extends Controller
                 gross_salary - COALESCE(
                     LAG(gross_salary) OVER (PARTITION BY emp_mid ORDER BY effective_from),
                     gross_salary
-                ) AS changed_salary,f_month_to_year(TIMESTAMPDIFF(MONTH,LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),effective_from)) AS diff_months')
+                ) AS changed_salary,f_month_to_year(TIMESTAMPDIFF(MONTH,LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),effective_from)) AS diff_months,
+                (SELECT COUNT(DISTINCT ds.company_type, ds.company_id)
+                    FROM salary_ds ds
+                    WHERE ds.salary_mid = salary_ms.id) AS company_count,
+                (SELECT GROUP_CONCAT(DISTINCT CONCAT(
+                        COALESCE(bu.bu_name, sbu.sbu_name, bo.brand_name, CONCAT(\'#\', ds.company_id)),
+                        \' (\', ds.company_type, \')\'
+                    ) SEPARATOR \'||\')
+                    FROM salary_ds ds
+                    LEFT JOIN company_bu_levels bu ON ds.company_type = \'BU\' AND bu.id = ds.company_id
+                    LEFT JOIN company_sbu_levels sbu ON ds.company_type = \'SBU\' AND sbu.id = ds.company_id
+                    LEFT JOIN company_brand_levels bo ON ds.company_type = \'BO\' AND bo.id = ds.company_id
+                    WHERE ds.salary_mid = salary_ms.id) AS company_names')
             ->where('emp_mid', $request->emp)
             ->orderBy('effective_from')
-            ->get();
+            ->get()
+            ->map(function ($row) {
+                $row->company_names = $row->company_names ? explode('||', $row->company_names) : [];
+                return $row;
+            });
 
         return response()->json($empSalaryIncrements);
     }
 
+    /**
+     * Company-wise salary statement for one salary entry (salary_ms.id).
+     * salary_ds.type: 1 = Salary, 2 = Allowance, 3 = Deduction
+     */
+    public function SalaryStatement(salary_ms $master)
+    {
+        $emp = DB::table('v_emp_info')->where('id', $master->emp_mid)->first();
+
+        $rows = DB::table('salary_ds as ds')
+            ->leftJoin('payroll_items as pi', 'pi.id', '=', 'ds.payroll_item_id')
+            ->leftJoin('company_bu_levels as bu', function ($j) {
+                $j->on('bu.id', '=', 'ds.company_id')->where('ds.company_type', '=', 'BU');
+            })
+            ->leftJoin('company_sbu_levels as sbu', function ($j) {
+                $j->on('sbu.id', '=', 'ds.company_id')->where('ds.company_type', '=', 'SBU');
+            })
+            ->leftJoin('company_brand_levels as bo', function ($j) {
+                $j->on('bo.id', '=', 'ds.company_id')->where('ds.company_type', '=', 'BO');
+            })
+            ->select(
+                'ds.company_type',
+                'ds.company_id',
+                'ds.payment_type',
+                'ds.bank_name',
+                'ds.account_no',
+                'ds.company_amount',
+                'ds.status',
+                'ds.type',
+                'ds.payroll_item_id',
+                'ds.amount',
+                'pi.item_name',
+                DB::raw('COALESCE(bu.bu_name, sbu.sbu_name, bo.brand_name) as company_name')
+            )
+            ->where('ds.salary_mid', $master->id)
+            ->orderBy('ds.company_type')
+            ->orderBy('ds.company_id')
+            ->orderBy('ds.type')
+            ->orderBy('ds.payroll_item_id')
+            ->get();
+
+        $companies = $rows->groupBy(function ($r) {
+            return $r->company_type . '-' . $r->company_id;
+        })->map(function ($items) use ($master) {
+            $first = $items->first();
+
+            // Policy in force on the salary's effective date; fall back to the latest one
+            $pm = DB::table('payroll_masters')
+                ->where('company_type', $first->company_type)
+                ->where('company_id', $first->company_id)
+                ->where('effective_date', '<=', $master->effective_from)
+                ->orderByDesc('effective_date')
+                ->first()
+                ?? DB::table('payroll_masters')
+                ->where('company_type', $first->company_type)
+                ->where('company_id', $first->company_id)
+                ->orderByDesc('effective_date')
+                ->first();
+
+            // One policy line per item; "All grades" (grade_id 0) wins over grade-specific lines
+            $policy = $pm
+                ? DB::table('payroll_details')->where('payroll_master_id', $pm->id)
+                ->orderBy('grade_id')->get()->unique('payroll_item_id')->keyBy('payroll_item_id')
+                : collect();
+
+            $items->each(function ($it) use ($policy) {
+                $p               = $policy->get($it->payroll_item_id);
+                $it->amount_type = $p->amount_type ?? null;
+                $it->policy      = $p
+                    ? ($p->amount_type == 'Percentage'
+                        ? number_format((float) $p->percent, 2) . '%'
+                        : 'BDT ' . number_format((float) $p->flat, 2))
+                    : '-';
+            });
+
+            $salary    = (float) $items->where('type', 1)->sum('amount');
+            $allowance = (float) $items->where('type', 2)->sum('amount');
+            $deduction = (float) $items->where('type', 3)->sum('amount');
+
+            return (object) [
+                'company_type'   => $first->company_type,
+                'company_name'   => $first->company_name ?? ('#' . $first->company_id),
+                'payment_type'   => $first->payment_type,
+                'bank_name'      => $first->bank_name,
+                'account_no'     => $first->account_no,
+                'company_amount' => (float) $first->company_amount,
+                'status'         => (int) $first->status,
+                'policy_date'    => $pm->effective_date ?? null,
+                'groups'         => $items->groupBy('type')->sortKeys(),
+                'salary'         => $salary,
+                'allowance'      => $allowance,
+                'deduction'      => $deduction,
+                'net'            => $salary + $allowance - $deduction,
+            ];
+        })->values();
+
+        $totals = (object) [
+            'salary'    => $companies->sum('salary'),
+            'allowance' => $companies->sum('allowance'),
+            'deduction' => $companies->sum('deduction'),
+            'net'       => $companies->sum('net'),
+        ];
+
+        return view('PIM.salary.statement', compact('master', 'emp', 'companies', 'totals'));
+    }
+
     public function StoreSalaryMs(Request $request)
     {
+        // Salary status: 1 = Active, 2 = Inactive, 3 = Hold
+        $status = (int) ($request->status ?? 1);
+        if (!in_array($status, [1, 2, 3], true)) {
+            return response()->json(['messege' => 'Invalid salary status', 'types' => 'e'], 422);
+        }
 
-        if ($request->SalaryId == 0) {
+        $isNew = $request->SalaryId == 0;
+
+        if ($isNew) {
             $salary_master                 = new salary_ms;
             $salary_master->emp_mid        = $request->emp_id;
-            $salary_master->effective_from = $request->effective_from;
-            $salary_master->status         = 1;
-            $salary_master->gross_salary   = $request->gross_salary;
-            $salary_master->entry_type     = $request->entry_type;
             $salary_master->created_by     = Auth::user()->id;
             $salary_master->created_at     = now();
-            $salary_master->save();
-
-            Emp::where('id', $request->emp_id)->update(['gross_salary' => $request->gross_salary]);
         } else {
-            $salary_master                 = salary_ms::find($request->SalaryId);
-            $salary_master->gross_salary   = $request->gross_salary;
-            $salary_master->entry_type     = $request->entry_type;
-            $salary_master->effective_from = $request->effective_from;
-            $salary_master->save();
+            $salary_master = salary_ms::where('id', $request->SalaryId)->where('emp_mid', $request->emp_id)->first();
+            if (!$salary_master) {
+                return response()->json(['messege' => 'Salary record not found', 'types' => 'e'], 404);
+            }
+            // Inactive salaries are locked; only Active (1) or Hold (3) can be edited
+            if (!in_array((int) $salary_master->status, [1, 3], true)) {
+                return response()->json(['messege' => 'Inactive salary cannot be edited', 'types' => 'e'], 422);
+            }
+            $salary_master->updated_by = Auth::user()->id;
+        }
+
+        $salary_master->gross_salary   = $request->gross_salary;
+        $salary_master->entry_type     = $request->entry_type;
+        $salary_master->effective_from = $request->effective_from;
+        $salary_master->status         = $status;
+        $salary_master->save();
+
+        // Only one salary can be active: activating this one makes the employee's other active salaries inactive.
+        // Hold / Inactive rows are left alone, and the employee's gross salary follows only the active salary.
+        if ($status === 1) {
+            salary_ms::where('id', '!=', $salary_master->id)
+                ->where('emp_mid', $request->emp_id)
+                ->where('status', 1)
+                ->update(['status' => 2]);
 
             Emp::where('id', $request->emp_id)->update(['gross_salary' => $request->gross_salary]);
         }
 
-        //if salary_master is created then all salary status will be 0
-        if ($salary_master) {
-            salary_ms::where('id', '!=', $salary_master->id)->where('emp_mid', $request->emp_id)->update(['status' => 0]);
-        }
-
-        return response()->json(['messege' => 'Salary Created Successfully', 'types' => 's']);
+        return response()->json([
+            'messege' => $isNew ? 'Salary Created Successfully' : 'Salary Updated Successfully',
+            'types'   => 's',
+        ]);
     }
 
     public function PayrollDetails(Request $request)
@@ -1388,7 +1526,8 @@ class pimController extends Controller
                 'payment_type',
                 'bank_name',
                 'account_no',
-                'company_amount'
+                'company_amount',
+                'status'
             )
             ->where('emp_mid', $emp_id)
             ->where('salary_mid', $salary_mid)
@@ -1512,6 +1651,12 @@ class pimController extends Controller
             return response()->json(['success' => false, 'message' => 'Missing required identifiers.'], 400);
         }
 
+        // Company row status (salary_ds.status): 1 = Active, 2 = Inactive, 3 = Hold
+        $status = (int) ($first['status'] ?? 1);
+        if (! in_array($status, [1, 2, 3], true)) {
+            return response()->json(['success' => false, 'message' => 'Invalid status.'], 422);
+        }
+
         DB::beginTransaction();
         try {
             // Delete existing rows for this salary_mid, emp_mid, company_type, company_id
@@ -1538,6 +1683,7 @@ class pimController extends Controller
                     : null;
                 $salaryDs->amount         = $row['amount'] ?? ($row['this_company_amount'] ?? 0);
                 $salaryDs->company_amount = $row['company_amount'] ?? 0;
+                $salaryDs->status         = $status;
                 $salaryDs->created_by     = Auth::user()->id;
                 $salaryDs->save();
             }
@@ -1566,11 +1712,16 @@ class pimController extends Controller
 
     public function getSalaryDistributionAccountNo(Request $request)
     {
-        $bank_name = $request->bank_name;
+        $request->validate([
+            'bank_name' => 'required',
+            'emp_mid'   => 'required|integer',
+        ]);
 
+        // only this employee's account numbers
         $account_no = DB::table('salary_process_d')
             ->select('bank_name', 'account_no')
-            ->where('bank_name', $bank_name)
+            ->where('bank_name', $request->bank_name)
+            ->where('emp_mid', $request->emp_mid)
             ->distinct()
             ->get();
 

@@ -27,6 +27,7 @@ use App\Http\Controllers\Kpi\KpiPeriodController;
 use App\Http\Controllers\WhistleblowerController;
 use App\Http\Controllers\grade\EmpGradeController;
 use App\Http\Controllers\Reports\ReportController;
+use App\Http\Controllers\SalaryConfigReport\SalaryConfigReportController;
 use App\Http\Controllers\Leave\LeaveTypeController;
 use App\Http\Controllers\role\PermissionController;
 use App\Http\Controllers\Weekend\WeekendController;
@@ -308,6 +309,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::post('/emp-profile-language-data-store', [pimController::class, 'languageStoreByUser'])->name('emp-profile-language-data-store');
     Route::post('/uploadUserImage', [pimController::class, 'uploadUserImage'])->name('uploadUserImage');
     Route::get('/pim-salary-history', [pimController::class, 'SalaryHistory'])->name('pim-salary-history');
+    Route::get('/pim-salary-statement/{master}', [pimController::class, 'SalaryStatement'])->name('pim-salary-statement');
     Route::post('/pim-salary-master-store', [pimController::class, 'StoreSalaryMs'])->name('pim-salary-master-store');
 
     Route::get('/pim-salary-details/{master_data}/{emp}', [pimController::class, 'salaryBreak'])->name('pim-salary-break-down');
@@ -467,6 +469,10 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 
     // reports
     Route::get('/all-reports', [ReportController::class, 'index'])->name('system.reports.index');
+    Route::get('/salary-config-report', [SalaryConfigReportController::class, 'index'])->name('salaryConfig.report');
+    Route::get('/salary-config-report/data', [SalaryConfigReportController::class, 'getData'])->name('salaryConfig.report.data');
+    Route::get('/salary-config-report/employee', [SalaryConfigReportController::class, 'employeeIndex'])->name('salaryConfig.employeeReport');
+    Route::get('/salary-config-report/employee/data', [SalaryConfigReportController::class, 'getEmployeeData'])->name('salaryConfig.employeeReport.data');
 
     //help
     Route::get('/all-help-list', [HelpController::class, 'index'])->name('help.index');

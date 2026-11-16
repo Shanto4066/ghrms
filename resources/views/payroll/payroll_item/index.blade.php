@@ -21,7 +21,7 @@
         <h2 class="fs-lg fw-medium me-auto">Payroll Item</h2>
         <div class="w-sm-auto d-flex mb-3">
             <button href="javascript:;" onclick="new_button()" class="btn-hover-sm color-5 hvr-grow"><i data-feather="plus"
-                    class="w-6 h-6"></i> Apply</button>
+                    class="w-6 h-6"></i> New</button>
         </div>
     </div>
 

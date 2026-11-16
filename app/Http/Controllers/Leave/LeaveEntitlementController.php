@@ -190,7 +190,7 @@ class LeaveEntitlementController extends Controller
 
     public function store(Request $request)
     {
-        // dd($request->all());
+        
 
         if ($request->type == 'staff') {
 
@@ -342,20 +342,20 @@ class LeaveEntitlementController extends Controller
 
     public function companayEntitlementStore(Request $request)
     {
-
+        // dd($request->all());
         $policy_type = $request->leave_policy;
 
         $leave_type   = $request->leave_type;
         $prodata_type = $request->employee_status;
 
-        $validator = validator($request->all(),
-            ['company_type' => 'required'],
-            ['company_id' => 'required'],
-            ['leave_policy' => 'required'],
-            ['leave_type' => 'required'],
-            ['to_date' => 'required'],
-            ['employee_status' => 'required'], // non_prorata or prorata
-        );
+        $validator = Validator::make($request->all(), [
+            'company_type'    => 'required',
+            'company_id'      => 'required',
+            'leave_period'    => 'required',
+            'leave_policy'    => 'required',
+            'leave_type'      => 'required',
+            'employee_status' => 'required', // non_prorata or prodata
+        ]);
 
         if ($validator->fails()) {
             return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
@@ -364,85 +364,77 @@ class LeaveEntitlementController extends Controller
         $company_type = $request->company_type;
         $company_id   = $request->company_id;
         $leave_period = LeavePeriod::where('id', $request->leave_period)->first();
-        $check_type   = [];
 
-        if ($policy_type == 'non_policy_base') {
-            if ($prodata_type == "non_prorata") {
-                $employees = Emp::where('company_type', $company_type)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->where('status', 'Active')->where('company_id', $company_id)->get();
-                foreach ($employees as $employeeHistory) {
-
-                    if (strtoupper($employeeHistory->gender) == 'MALE') {
-                        if ($leave_type == "All") {
-                            $lts = LeaveType::where('gender_specification', '<>', 'female')->get();
-
-                            foreach ($lts as $lt) {
-                                $check_type = explode(',', $lt->emp_type);
-                                if (! in_array($employeeHistory->emp_type, $check_type)) {
-
-                                    $leaveEntitle                = new LeaveEntitlement;
-                                    $leaveEntitle->emp_mid       = $employeeHistory->id;
-                                    $leaveEntitle->leave_type_id = $lt->id;
-                                    $leaveEntitle->from_date     = $leave_period->from_date;
-                                    $leaveEntitle->to_date       = $leave_period->to_date;
-                                    $leaveEntitle->allocation    = $lt->number_of_days;
-                                    $leaveEntitle->save();
-                                }
-                            }
-                        } else {
-                            $lt = LeaveType::where('id', $leave_type)->where('gender_specification', '<>', 'female')->first();
-
-                            if ($lt) {
-                                $check_type = explode(',', $lt->emp_type);
-                                if (! in_array($employeeHistory->emp_type, $check_type)) {
-                                    $leaveEntitle                = new LeaveEntitlement;
-                                    $leaveEntitle->emp_mid       = $employeeHistory->id;
-                                    $leaveEntitle->leave_type_id = $lt->id;
-                                    $leaveEntitle->from_date     = $leave_period->from_date;
-                                    $leaveEntitle->to_date       = $leave_period->to_date;
-                                    $leaveEntitle->allocation    = $lt->number_of_days;
-                                    $leaveEntitle->save();
-                                }
-
-                            }
-                        }
-                    } else if (strtoupper($employeeHistory->gender) == 'FEMALE') {
-                        if ($leave_type == "All") {
-
-                            $lts = LeaveType::where('gender_specification', '<>', 'male')->get();
-
-                            foreach ($lts as $lt) {
-                                $check_type = explode(',', $lt->emp_type);
-                                if (! in_array($employeeHistory->emp_type, $check_type)) {
-                                    $leaveEntitle                = new LeaveEntitlement;
-                                    $leaveEntitle->emp_mid       = $employeeHistory->id;
-                                    $leaveEntitle->leave_type_id = $lt->id;
-                                    $leaveEntitle->from_date     = $leave_period->from_date;
-                                    $leaveEntitle->to_date       = $leave_period->to_date;
-                                    $leaveEntitle->allocation    = $lt->number_of_days;
-                                    $leaveEntitle->save();
-                                }
-                            }
-                        } else {
-                            $lt = LeaveType::where('id', $leave_type)->where('gender_specification', '<>', 'male')->first();
-                            if ($lt) {
-                                $check_type = explode(',', $lt->emp_type);
-                                if (! in_array($employeeHistory->emp_type, $check_type)) {
-                                    $leaveEntitle                = new LeaveEntitlement;
-                                    $leaveEntitle->emp_mid       = $employeeHistory->id;
-                                    $leaveEntitle->leave_type_id = $lt->id;
-                                    $leaveEntitle->from_date     = $leave_period->from_date;
-                                    $leaveEntitle->to_date       = $leave_period->to_date;
-                                    $leaveEntitle->allocation    = $lt->number_of_days;
-                                    $leaveEntitle->save();
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            return response()->json(['messege' => 'Successfully Saved.', 'types' => 's']);
+        if (! $leave_period) {
+            return response()->json(['messege' => 'Leave Period Not Found.', 'types' => 'e']);
         }
 
+        if ($policy_type != 'non_policy_base' || $prodata_type != 'non_prorata') {
+            return response()->json(['messege' => 'Feature is under construction. Please keep patience.', 'types' => 'e']);
+        }
+
+        $employees = Emp::where('company_type', $company_type)->where('emp_type', '<>', 9)->where('emp_type', '<>', 10)->where('status', 'Active')->where('company_id', $company_id)->get();
+
+        $saved   = 0;
+        $skipped = 0;
+
+        DB::beginTransaction();
+        try {
+            foreach ($employees as $employeeHistory) {
+                $gender = strtoupper($employeeHistory->gender);
+
+                if ($gender == 'MALE') {
+                    $excludeGender = 'female';
+                } elseif ($gender == 'FEMALE') {
+                    $excludeGender = 'male';
+                } else {
+                    continue;
+                }
+
+                $ltQuery = LeaveType::where('gender_specification', '<>', $excludeGender);
+                if ($leave_type != "All") {
+                    $ltQuery->where('id', $leave_type);
+                }
+                $lts = $ltQuery->get();
+
+                foreach ($lts as $lt) {
+                    $check_type = explode(',', $lt->emp_type);
+                    if (in_array($employeeHistory->emp_type, $check_type)) {
+                        continue;
+                    }
+
+                    // skip if already entitled (unique key: emp_mid + leave_type_id + to_date)
+                    $exists = LeaveEntitlement::where('emp_mid', $employeeHistory->id)
+                        ->where('leave_type_id', $lt->id)
+                        ->whereDate('to_date', $leave_period->to_date)
+                        ->exists();
+
+                    if ($exists) {
+                        $skipped++;
+                        continue;
+                    }
+
+                    $leaveEntitle                = new LeaveEntitlement;
+                    $leaveEntitle->emp_mid       = $employeeHistory->id;
+                    $leaveEntitle->leave_type_id = $lt->id;
+                    $leaveEntitle->from_date     = $leave_period->from_date;
+                    $leaveEntitle->to_date       = $leave_period->to_date;
+                    $leaveEntitle->allocation    = $lt->number_of_days;
+                    $leaveEntitle->save();
+                    $saved++;
+                }
+            }
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json(['messege' => 'Something went wrong: ' . $e->getMessage(), 'types' => 'e']);
+        }
+
+        if ($saved == 0 && $skipped > 0) {
+            return response()->json(['messege' => 'All selected entitlements already exist. Nothing new saved.', 'types' => 'e']);
+        }
+
+        return response()->json(['messege' => "Successfully Saved ($saved new, $skipped already existed).", 'types' => 's']);
     }
 
     public function leaveDeduction(Request $request)
