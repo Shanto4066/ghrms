@@ -102,12 +102,10 @@
                             <div class="card-body">
                                 <ul>
                                     <li class="">
-                                        <a href="{{ route('salaryConfig.report') }}" style="font-size: 14px;">- Company wise
-                                            Configuration Report</a>
+                                        <a href="{{ route('salaryConfig.report') }}" style="font-size: 14px;">- Company wise Report</a>
                                     </li>
                                     <li class="mt-1">
-                                        <a href="{{ route('salaryConfig.employeeReport') }}" style="font-size: 14px;">- Employee wise
-                                            Configuration Report</a>
+                                        <a href="{{ route('salaryConfig.employeeReport') }}" style="font-size: 14px;">- Employee wise Report</a>
                                     </li>
                                 </ul>
                             </div>

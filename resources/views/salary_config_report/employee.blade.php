@@ -93,7 +93,7 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">Employee wise Configuration Report</h2>
+        <h2 class="fs-lg fw-medium me-auto">Employee wise Report</h2>
     </div>
 
     <div class="intro-y box mb-2">

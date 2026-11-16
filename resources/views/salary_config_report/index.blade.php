@@ -9,35 +9,182 @@
             padding: 0;
         }
 
-        /* let long names / companies wrap so the table fits narrower screens */
+        /* report header, same look as the printed report */
+        .rpt-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 10px;
+            border-bottom: 3px solid #34328f;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        .rpt-org {
+            font-size: 20px;
+            font-weight: 700;
+            color: #34328f;
+        }
+
+        .rpt-title {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-top: 2px;
+        }
+
+        .rpt-ref {
+            text-align: right;
+            font-size: 12px;
+            color: #555;
+        }
+
+        .rpt-cards {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .rpt-cards > div {
+            border: 1px solid #d4d4e2;
+            border-radius: 6px;
+            padding: 8px 10px;
+            text-align: center;
+        }
+
+        .rpt-cards span {
+            display: block;
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .rpt-cards b {
+            display: block;
+            font-size: 17px;
+            margin-top: 2px;
+        }
+
+        .rpt-cards .hl {
+            background: #34328f;
+            border-color: #34328f;
+        }
+
+        .rpt-cards .hl span,
+        .rpt-cards .hl b {
+            color: #fff;
+        }
+
+        .c-ok {
+            color: #15803d;
+        }
+
+        .c-no {
+            color: #b91c1c;
+        }
+
+        @media (max-width: 1200px) {
+            .rpt-cards {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .rpt-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* report table */
+        #ReportTable,
+        .dataTables_scrollHead table,
+        .dataTables_scrollFoot table {
+            font-size: 13px;
+        }
+
         #ReportTable td {
             white-space: normal;
             vertical-align: middle;
+            padding: 7px 10px;
+        }
+
+        .dataTables_scrollHead thead th,
+        #ReportTable thead th {
+            background: #34328f !important;
+            color: #fff !important;
+            font-weight: 600;
+            border-color: #34328f !important;
+            white-space: nowrap;
+        }
+
+        #ReportTable tbody tr:nth-child(even) td {
+            background: #f7f7fb;
         }
 
         #ReportTable td.col-name {
-            min-width: 160px;
+            min-width: 170px;
+            font-weight: 600;
         }
 
         #ReportTable td.col-company {
-            min-width: 140px;
+            min-width: 170px;
         }
 
-        .stmt-breakdown td {
+        .num {
+            text-align: right !important;
+            white-space: nowrap !important;
+        }
+
+        .ded {
+            color: #b91c1c;
+        }
+
+        .net {
+            font-weight: 700;
+        }
+
+        .dataTables_scrollFoot tfoot td,
+        #ReportTable tfoot td {
+            font-weight: 700;
+            background: #e8e8f3 !important;
+            border-top: 2px solid #34328f !important;
+            color: #34328f;
             white-space: nowrap;
-            font-size: 12px;
-            background: transparent !important;
         }
 
-        .stmt-breakdown td + td {
-            padding-left: 12px !important;
+        .st-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .st-badge.ok {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .st-badge.no {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .rpt-note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
         }
     </style>
 @endsection
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">Company wise Configuration Report</h2>
+        <h2 class="fs-lg fw-medium me-auto">Company wise Report</h2>
     </div>
 
     <div class="intro-y box mb-2">
@@ -73,20 +220,61 @@
     </div>
 
     <div class="box p-5" style="min-height: 450px;">
-        <table class="table table-bordered table-hover table-striped" id="ReportTable" width="100%">
+        {{-- header + summary, filled after a search --}}
+        <div id="rpt-summary" style="display: none;">
+            <div class="rpt-head">
+                <div>
+                    <div class="rpt-org" id="rpt-org"></div>
+                    <div class="rpt-title">COMPANY WISE SALARY CONFIGURATION REPORT</div>
+                </div>
+                <div class="rpt-ref">Company Type: <b id="rpt-type"></b></div>
+            </div>
+
+            <div class="rpt-cards">
+                <div><span>Employees</span><b id="sum-emp">0</b></div>
+                <div><span>Configured</span><b class="c-ok" id="sum-ok">0</b></div>
+                <div><span>Not Configured</span><b class="c-no" id="sum-no">0</b></div>
+                <div><span>Total Salary</span><b id="sum-salary">0.00</b></div>
+                <div><span>Total Allowance</span><b id="sum-allowance">0.00</b></div>
+                <div><span>Total Deduction</span><b class="c-no" id="sum-deduction">(0.00)</b></div>
+                <div class="hl"><span>Net Payable</span><b id="sum-net">0.00</b></div>
+            </div>
+        </div>
+
+        <table class="table table-bordered table-hover" id="ReportTable" width="100%">
             <thead>
                 <tr>
                     <th class="text-center">SL</th>
-                    <th class="text-center">Employee Name</th>
-                    <th class="text-center">Company</th>
-                    <th class="text-center">Salary Company</th>
-                    <th class="text-center">Salary</th>
-                    <th class="text-center">Breakdown</th>
+                    <th>Employee Name</th>
+                    <th>Company</th>
+                    <th class="num">Gross Salary</th>
+                    <th class="num">Salary</th>
+                    <th class="num">Allowance</th>
+                    <th class="num">Deduction</th>
+                    <th class="num">Net Payable</th>
                     <th class="text-center">Status</th>
                 </tr>
             </thead>
             <tbody></tbody>
+            <tfoot>
+                <tr>
+                    <td></td>
+                    <td>Grand Total</td>
+                    <td></td>
+                    <td class="num"></td>
+                    <td class="num"></td>
+                    <td class="num"></td>
+                    <td class="num ded"></td>
+                    <td class="num"></td>
+                    <td></td>
+                </tr>
+            </tfoot>
         </table>
+
+        <div class="rpt-note" id="rpt-note" style="display: none;">
+            Salary, Allowance and Deduction are the amounts paid by the selected company.
+            Net Payable = Salary + Allowance &minus; Deduction. Amounts are in BDT. Totals follow the search box filter.
+        </div>
     </div>
 @endsection
 
@@ -139,6 +327,24 @@
                         if ($.fn.DataTable.isDataTable('#ReportTable')) {
                             $('#ReportTable').DataTable().destroy();
                         }
+                        // money cell: number for sorting, formatted text for display, '-' when empty
+                        var amountCol = function(get, cls, wrap) {
+                            return {
+                                data: null,
+                                className: 'num ' + (cls || ''),
+                                searchable: false,
+                                render: function(val, type, row) {
+                                    var v = get(row);
+                                    if (type !== 'display') return v === null ? -1 : v;
+                                    if (v === null) return '-';
+                                    return wrap ? wrap(money(v)) : money(v);
+                                }
+                            };
+                        };
+                        var part = function(key) {
+                            return function(row) { return row.breakdown ? row.breakdown[key] : null; };
+                        };
+
                         var table = $('#ReportTable').DataTable({
                             data: res.data,
                             pageLength: 50,
@@ -147,53 +353,44 @@
                             columns: [
                                 { data: null, orderable: false, searchable: false, className: 'text-center', defaultContent: '' },
                                 { data: 'employee_name', className: 'col-name' },
-                                { data: 'company', className: 'text-center col-company' },
-                                { data: 'salary_company', className: 'text-center col-company' },
-                                {
-                                    data: 'salary',
-                                    className: 'text-center',
-                                    render: function(val, type, row) {
-                                        var html = val === null ? '-' : Number(val).toLocaleString('en-IN');
-                                        if (row.gross_salary !== null) {
-                                            html += '<br><small class="text-muted">(G: ' +
-                                                Number(row.gross_salary).toLocaleString('en-IN') + ')</small>';
-                                        }
-                                        return html;
-                                    }
-                                },
-                                {
-                                    data: 'breakdown',
-                                    orderable: false,
-                                    searchable: false,
-                                    render: function(b) {
-                                        if (!b) return '<div class="text-center">-</div>';
-                                        var fmt = function(n) {
-                                            return Number(n).toLocaleString('en-IN', {
-                                                minimumFractionDigits: 2,
-                                                maximumFractionDigits: 2
-                                            });
-                                        };
-                                        var line = function(label, val) {
-                                            return '<tr><td class="fw-bold border-0 ps-0 py-1">' + label + '</td>' +
-                                                '<td class="fw-bold text-end border-0 pe-0 py-1">' + val + '</td></tr>';
-                                        };
-                                        return '<table class="w-100 mb-0 stmt-breakdown">' +
-                                            line('Total Salary', fmt(b.salary)) +
-                                            line('Total Allowance', fmt(b.allowance)) +
-                                            line('Total Deduction', '(' + fmt(b.deduction) + ')') +
-                                            '</table>';
-                                    }
-                                },
+                                { data: 'company', className: 'col-company' },
+                                amountCol(function(r) { return r.gross_salary; }),
+                                amountCol(part('salary')),
+                                amountCol(part('allowance')),
+                                amountCol(part('deduction'), 'ded', function(s) { return '(' + s + ')'; }),
+                                amountCol(rowNet, 'net'),
                                 {
                                     data: 'status',
                                     className: 'text-center',
                                     render: function(val) {
-                                        var cls = val === 'Configured' ? 'text-success' : 'text-danger';
-                                        return '<span class="fw-medium ' + cls + '">' + val + '</span>';
+                                        var cls = val === 'Configured' ? 'ok' : 'no';
+                                        return '<span class="st-badge ' + cls + '">' + val + '</span>';
                                     }
                                 },
                             ],
+                            // summary cards + grand total follow the search box filter
+                            footerCallback: function() {
+                                var api = this.api();
+                                var t = summarize(api.rows({ search: 'applied' }).data().toArray());
+                                $(api.column(3).footer()).html(money(t.gross));
+                                $(api.column(4).footer()).html(money(t.salary));
+                                $(api.column(5).footer()).html(money(t.allowance));
+                                $(api.column(6).footer()).html('(' + money(t.deduction) + ')');
+                                $(api.column(7).footer()).html(money(t.net));
+
+                                $('#sum-emp').text(t.count);
+                                $('#sum-ok').text(t.configured);
+                                $('#sum-no').text(t.count - t.configured);
+                                $('#sum-salary').text(money(t.salary));
+                                $('#sum-allowance').text(money(t.allowance));
+                                $('#sum-deduction').text('(' + money(t.deduction) + ')');
+                                $('#sum-net').text(money(t.net));
+                            },
                         });
+
+                        $('#rpt-org').text($('#company_id option:selected').text());
+                        $('#rpt-type').text(company_type);
+                        $('#rpt-summary, #rpt-note').show();
 
                         // serial number follows the current sort/search order
                         table.on('order.dt search.dt', function() {
@@ -228,6 +425,26 @@
 
         function money(n) {
             return Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // net paid by the selected company, null when not configured
+        function rowNet(r) {
+            var b = r.breakdown;
+            return b ? b.salary + b.allowance - b.deduction : null;
+        }
+
+        function summarize(rows) {
+            var t = { count: rows.length, configured: 0, gross: 0, salary: 0, allowance: 0, deduction: 0, net: 0 };
+            rows.forEach(function(r) {
+                if (r.gross_salary !== null) t.gross += r.gross_salary;
+                if (!r.breakdown) return;
+                t.configured++;
+                t.salary += r.breakdown.salary;
+                t.allowance += r.breakdown.allowance;
+                t.deduction += r.breakdown.deduction;
+                t.net += rowNet(r);
+            });
+            return t;
         }
 
         // Print the report (rows in the current sort / search order) as an A4 landscape document
