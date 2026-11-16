@@ -219,6 +219,10 @@
                     document.getElementById('btnTreeView').classList.add('btn-outline-primary');
                     document.getElementById('btnTreeView').classList.remove('btn-primary', 'active');
                     if (typeof feather !== 'undefined') feather.replace();
+                    // Recalculate columns and pagination layout when list view is revealed
+                    if ($.fn.DataTable.isDataTable('#buLevelListTable')) {
+                        $('#buLevelListTable').DataTable().columns.adjust().responsive.recalc();
+                    }
                 }
             }
 
@@ -264,31 +268,56 @@
 
 
 
+        // $(document).ready(function() {
+
+        //     $(function() {
+        //         $("#EntryTable").DataTable({
+        //             "responsive": true,
+        //             "lengthChange": true,
+        //             "autoWidth": false,
+        //             "pageLength": 10,
+        //             "paging": true,
+        //             "ordering": true,
+        //             buttons: ["pdf", "print", "excel"],
+        //             columnDefs: [{
+        //                 orderable: false,
+        //                 targets: [5, 2]
+        //             }],
+        //             lengthMenu: [
+        //                 [10, 25, 50, -1],
+        //                 [10, 25, 50, 'All'],
+        //             ],
+
+        //         });
+
+        //     });
+
+
+        // });
+
         $(document).ready(function() {
-
-            $(function() {
-                $("#EntryTable").DataTable({
-                    "responsive": true,
-                    "lengthChange": true,
-                    "autoWidth": false,
-                    "pageLength": 10,
-                    "paging": true,
-                    "ordering": true,
-                    buttons: ["pdf", "print", "excel"],
-                    columnDefs: [{
-                        orderable: false,
-                        targets: [5, 2]
-                    }],
-                    lengthMenu: [
-                        [10, 25, 50, -1],
-                        [10, 25, 50, 'All'],
-                    ],
-
-                });
-
+            $('#buLevelListTable').DataTable({
+                responsive: true,
+                lengthChange: true,
+                autoWidth: false,
+                pageLength: 10,
+                paging: true,
+                pagingType: "full_numbers", // <-- Matches PIM list pagination style
+                ordering: true,
+                columnDefs: [{
+                    orderable: false,
+                    targets: [4] // Disables ordering on the Action column (index 4)
+                }],
+                lengthMenu: [
+                    [10, 25, 50, -1],
+                    [10, 25, 50, 'All'],
+                ],
+                language: {
+                    search: '',
+                    searchPlaceholder: "Anything..",
+                    zeroRecords: 'No company found'
+                }
             });
-
-
         });
 
         var storeRoutes = {
