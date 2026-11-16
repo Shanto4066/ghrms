@@ -1,0 +1,481 @@
+@extends('../layout/' . $layout)
+
+@section('subhead')
+    <title>Employee wise Configuration Report</title>
+
+    <style>
+        .select2 {
+            width: 100% !important;
+            padding: 0;
+        }
+
+        /* let long names / companies wrap so the table fits narrower screens */
+        #ReportTable td {
+            white-space: normal;
+            vertical-align: middle;
+        }
+
+        #ReportTable td.col-name {
+            min-width: 180px;
+        }
+
+        #ReportTable td.col-company {
+            min-width: 140px;
+        }
+
+        #ReportTable td.col-pay {
+            min-width: 220px;
+        }
+
+        .emp-meta {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .pay-co {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 12px;
+            padding: 3px 0;
+        }
+
+        .pay-co + .pay-co {
+            border-top: 1px dashed rgba(0, 0, 0, .12);
+        }
+
+        .pay-co .amt {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .stmt-breakdown td {
+            white-space: nowrap;
+            font-size: 12px;
+            background: transparent !important;
+        }
+
+        .stmt-breakdown td + td {
+            padding-left: 12px !important;
+        }
+
+        .stmt-breakdown tr.net td {
+            border-top: 1px solid rgba(0, 0, 0, .2) !important;
+            color: #34328f;
+        }
+    </style>
+@endsection
+
+@section('subcontent')
+    <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
+        <h2 class="fs-lg fw-medium me-auto">Employee wise Configuration Report</h2>
+    </div>
+
+    <div class="intro-y box mb-2">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-2">
+                        <label for="company_type"><b>Company Type</b></label>
+                        <select name="company_type" class="form-control form-control-sm select2 mt-1" id="company_type">
+                            <option value="">All</option>
+                            <option value="BU">BU</option>
+                            <option value="SBU">SBU</option>
+                            <option value="BO">BO</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="company_id"><b>Company</b></label>
+                        <select name="company_id" class="form-control form-control-sm select2 mt-1" id="company_id">
+                            <option value="">All</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="emp_id"><b>Employee</b></label>
+                        <select name="emp_id" class="form-control form-control-sm select2 mt-1" id="emp_id">
+                            <option value="">All</option>
+                            @foreach ($employees as $e)
+                                <option value="{{ $e->id }}">{{ $e->text }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="col-md-auto d-flex align-items-end mt-2 mt-md-0">
+                        <button type="button" class="btn btn-primary text-nowrap" id="search"><i class="fa fa-search"></i>
+                            &nbsp; Search</button>
+                        <button type="button" class="btn btn-outline-primary text-nowrap ms-2" id="print" disabled
+                            title="Search first to print the report"><i class="fa fa-print"></i> &nbsp; Print</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="box p-5" style="min-height: 450px;">
+        <table class="table table-bordered table-hover table-striped" id="ReportTable" width="100%">
+            <thead>
+                <tr>
+                    <th class="text-center">SL</th>
+                    <th class="text-center">Employee</th>
+                    <th class="text-center">Company</th>
+                    <th class="text-center">Gross Salary</th>
+                    <th class="text-center">Salary Companies</th>
+                    <th class="text-center">Breakdown</th>
+                    <th class="text-center">Status</th>
+                    <th class="text-center">Action</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+@endsection
+
+@section('script')
+    <script type="text/javascript">
+        const companies = {
+            BU: @json($BU),
+            SBU: @json($SBU),
+            BO: @json($BRAND),
+        };
+        const statementUrl = @json(route('pim-salary-statement', '__ID__'));
+
+        var reportCtx = null;
+
+        function esc(s) {
+            return String(s === null || s === undefined ? '' : s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function money(n) {
+            return Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        $(document).ready(function() {
+            $('.select2').select2();
+
+            // fill Company dropdown based on Company Type
+            $('#company_type').on('change', function() {
+                var company_type = $(this).val();
+                $('#company_id').empty().append('<option value="">All</option>');
+                $('#company_id').select2({
+                    data: companies[company_type] || [],
+                });
+                $('#company_id').val('').trigger('change');
+            });
+
+            $('#search').on('click', loadReport);
+            $('#print').on('click', printReport);
+        });
+
+        function loadReport() {
+            var filters = {
+                company_type: $('#company_type').val(),
+                company_id: $('#company_type').val() ? $('#company_id').val() : '',
+                emp_id: $('#emp_id').val(),
+            };
+
+            $.ajax({
+                url: "{{ route('salaryConfig.employeeReport.data') }}",
+                type: 'GET',
+                data: filters,
+                success: function(res) {
+                    if ($.fn.DataTable.isDataTable('#ReportTable')) {
+                        $('#ReportTable').DataTable().destroy();
+                    }
+                    var table = $('#ReportTable').DataTable({
+                        data: res.data,
+                        pageLength: 50,
+                        scrollX: true,
+                        order: [[1, 'asc']],
+                        columns: [
+                            { data: null, orderable: false, searchable: false, className: 'text-center', defaultContent: '' },
+                            {
+                                data: 'employee_name',
+                                className: 'col-name',
+                                render: function(val, type, row) {
+                                    if (type !== 'display') return val + ' ' + (row.emp_code || '');
+                                    return '<div class="fw-medium">' + esc(val) + '</div>' +
+                                        '<div class="emp-meta">' + esc(row.emp_code || '-') +
+                                        (row.designation ? ' · ' + esc(row.designation) : '') + '</div>' +
+                                        (row.department ? '<div class="emp-meta">' + esc(row.department) + '</div>' : '');
+                                }
+                            },
+                            { data: 'company', className: 'text-center col-company' },
+                            {
+                                data: 'gross_salary',
+                                className: 'text-center',
+                                render: function(val, type, row) {
+                                    if (type !== 'display') return val === null ? -1 : val;
+                                    if (val === null) return '-';
+                                    return money(val) + (row.effective_from ?
+                                        '<br><small class="text-muted">From ' + esc(row.effective_from) + '</small>' : '');
+                                }
+                            },
+                            {
+                                data: 'companies',
+                                className: 'col-pay',
+                                orderable: false,
+                                render: function(list, type) {
+                                    if (type !== 'display') return list.map(function(c) { return c.name; }).join(' ');
+                                    if (!list.length) return '<div class="text-center">-</div>';
+                                    return list.map(function(c) {
+                                        return '<div class="pay-co"><span>' + esc(c.name) +
+                                            ' <span class="text-muted">(' + esc(c.type) + ')</span></span>' +
+                                            '<span class="amt">' + money(c.net) + '</span></div>';
+                                    }).join('');
+                                }
+                            },
+                            {
+                                data: 'net',
+                                orderable: false,
+                                searchable: false,
+                                render: function(val, type, row) {
+                                    if (val === null) return '<div class="text-center">-</div>';
+                                    var line = function(label, v, cls) {
+                                        return '<tr class="' + (cls || '') + '"><td class="fw-bold border-0 ps-0 py-1">' + label +
+                                            '</td><td class="fw-bold text-end border-0 pe-0 py-1">' + v + '</td></tr>';
+                                    };
+                                    return '<table class="w-100 mb-0 stmt-breakdown">' +
+                                        line('Total Salary', money(row.salary)) +
+                                        line('Total Allowance', money(row.allowance)) +
+                                        line('Total Deduction', '(' + money(row.deduction) + ')') +
+                                        line('Net Payable', money(row.net), 'net') +
+                                        '</table>';
+                                }
+                            },
+                            {
+                                data: 'status',
+                                className: 'text-center',
+                                render: function(val) {
+                                    var cls = val === 'Configured' ? 'text-success' : 'text-danger';
+                                    return '<span class="fw-medium ' + cls + '">' + val + '</span>';
+                                }
+                            },
+                            {
+                                data: 'salary_mid',
+                                className: 'text-center',
+                                orderable: false,
+                                searchable: false,
+                                render: function(val) {
+                                    if (!val) return '-';
+                                    return '<a href="' + statementUrl.replace('__ID__', val) + '" target="_blank" ' +
+                                        'class="btn btn-sm btn-outline-primary text-nowrap" title="Salary Statement">' +
+                                        '<i class="fa fa-eye"></i> Statement</a>';
+                                }
+                            },
+                        ],
+                    });
+
+                    // serial number follows the current sort/search order
+                    table.on('order.dt search.dt', function() {
+                        table.column(0, { search: 'applied', order: 'applied' }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    }).draw();
+
+                    // remember what was searched, for the print header
+                    reportCtx = {
+                        table: table,
+                        companyType: filters.company_type,
+                        companyName: filters.company_id ? $('#company_id option:selected').text() : '',
+                        employee: filters.emp_id ? $('#emp_id option:selected').text() : '',
+                    };
+                    $('#print').prop('disabled', false).attr('title', 'Print report');
+                },
+                error: function() {
+                    message('Failed to load report', '#FF0000', 'white', 'error', 'Error');
+                }
+            });
+        }
+
+        // Print the report (rows in the current sort / search order) as an A4 landscape document.
+        // One line per paying company; an employee paid by several companies gets a total line.
+        function printReport() {
+            if (!reportCtx) return;
+
+            var rows = reportCtx.table.rows({ search: 'applied', order: 'applied' }).data().toArray();
+            if (!rows.length) {
+                message('No data to print', '#FF0000', 'white', 'error', 'Error');
+                return;
+            }
+
+            var tot = { gross: 0, salary: 0, allowance: 0, deduction: 0, net: 0 };
+            var configured = 0;
+
+            var body = rows.map(function(r, i) {
+                var list = r.companies || [];
+                var span = list.length > 1 ? list.length + 1 : 1;
+                var ok = r.status === 'Configured';
+                var stripe = i % 2 ? ' class="alt"' : '';
+
+                if (r.gross_salary !== null) tot.gross += r.gross_salary;
+
+                var empCells =
+                    '<td class="center" rowspan="' + span + '">' + (i + 1) + '</td>' +
+                    '<td rowspan="' + span + '"><b>' + esc(r.employee_name) + '</b>' +
+                        '<div class="sub">' + esc(r.emp_code || '-') +
+                        (r.designation ? ' · ' + esc(r.designation) : '') + '</div></td>' +
+                    '<td rowspan="' + span + '">' + esc(r.company) + '</td>' +
+                    '<td class="num" rowspan="' + span + '">' + (r.gross_salary === null ? '-' : money(r.gross_salary)) +
+                        (r.effective_from ? '<div class="sub">From ' + esc(r.effective_from) + '</div>' : '') + '</td>';
+                var statusCell = '<td class="center" rowspan="' + span + '"><span class="badge ' +
+                    (ok ? 'ok' : 'no') + '">' + esc(r.status) + '</span></td>';
+
+                if (!list.length) {
+                    return '<tbody class="emp"><tr' + stripe + '>' + empCells +
+                        '<td class="center muted" colspan="5">Salary not configured</td>' + statusCell + '</tr></tbody>';
+                }
+
+                configured++;
+                tot.salary += r.salary;
+                tot.allowance += r.allowance;
+                tot.deduction += r.deduction;
+                tot.net += r.net;
+
+                var money5 = function(name, o) {
+                    return '<td>' + name + '</td>' +
+                        '<td class="num">' + money(o.salary) + '</td>' +
+                        '<td class="num">' + money(o.allowance) + '</td>' +
+                        '<td class="num ded">(' + money(o.deduction) + ')</td>' +
+                        '<td class="num net">' + money(o.net) + '</td>';
+                };
+
+                var html = list.map(function(c, k) {
+                    var name = esc(c.name) + ' <span class="sub-inline">(' + esc(c.type) +
+                        (c.payment_type ? ' · ' + esc(c.payment_type) : '') + ')</span>';
+                    return '<tr' + stripe + '>' + (k === 0 ? empCells : '') + money5(name, c) +
+                        (k === 0 ? statusCell : '') + '</tr>';
+                }).join('');
+
+                if (list.length > 1) {
+                    html += '<tr class="emp-total">' + money5('Employee Total', r) + '</tr>';
+                }
+                return '<tbody class="emp">' + html + '</tbody>';
+            }).join('');
+
+            var notConfigured = rows.length - configured;
+            var search = reportCtx.table.search();
+            var printed = new Date().toLocaleString('en-GB', {
+                day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true
+            });
+
+            var scope = reportCtx.employee ? reportCtx.employee :
+                (reportCtx.companyName ? reportCtx.companyName :
+                    (reportCtx.companyType ? 'All ' + reportCtx.companyType + ' Companies' : 'All Companies'));
+
+            var html =
+                '<div class="doc-head">' +
+                    '<div>' +
+                        '<div class="org">' + esc(scope) + '</div>' +
+                        '<div class="title">EMPLOYEE WISE SALARY CONFIGURATION REPORT</div>' +
+                    '</div>' +
+                    '<div class="doc-ref">' +
+                        (reportCtx.companyType ? '<div>Company Type: <b>' + esc(reportCtx.companyType) + '</b></div>' : '') +
+                        (search ? '<div>Filter: <b>' + esc(search) + '</b></div>' : '') +
+                        '<div>Printed: ' + esc(printed) + '</div>' +
+                    '</div>' +
+                '</div>' +
+
+                '<div class="cards">' +
+                    '<div><span>Employees</span><b>' + rows.length + '</b></div>' +
+                    '<div><span>Configured</span><b class="c-ok">' + configured + '</b></div>' +
+                    '<div><span>Not Configured</span><b class="c-no">' + notConfigured + '</b></div>' +
+                    '<div><span>Total Salary</span><b>' + money(tot.salary) + '</b></div>' +
+                    '<div><span>Total Allowance</span><b>' + money(tot.allowance) + '</b></div>' +
+                    '<div><span>Total Deduction</span><b class="c-no">(' + money(tot.deduction) + ')</b></div>' +
+                    '<div class="hl"><span>Net Payable</span><b>' + money(tot.net) + '</b></div>' +
+                '</div>' +
+
+                '<table class="grid">' +
+                    '<thead><tr>' +
+                        '<th class="center" style="width:3.5%">SL</th>' +
+                        '<th style="width:16%">Employee</th>' +
+                        '<th style="width:13%">Company</th>' +
+                        '<th class="num">Gross Salary</th>' +
+                        '<th style="width:18%">Salary Company</th>' +
+                        '<th class="num">Salary</th>' +
+                        '<th class="num">Allowance</th>' +
+                        '<th class="num">Deduction</th>' +
+                        '<th class="num">Net Payable</th>' +
+                        '<th class="center" style="width:9%">Status</th>' +
+                    '</tr></thead>' +
+                    body +
+                    '<tfoot><tr>' +
+                        '<td colspan="3" class="num">Grand Total</td>' +
+                        '<td class="num">' + money(tot.gross) + '</td>' +
+                        '<td></td>' +
+                        '<td class="num">' + money(tot.salary) + '</td>' +
+                        '<td class="num">' + money(tot.allowance) + '</td>' +
+                        '<td class="num ded">(' + money(tot.deduction) + ')</td>' +
+                        '<td class="num net">' + money(tot.net) + '</td>' +
+                        '<td></td>' +
+                    '</tr></tfoot>' +
+                '</table>' +
+
+                '<div class="note">Net Payable = Salary + Allowance &minus; Deduction. ' +
+                    'Amounts are in Bangladeshi Taka (BDT), from each employee\'s latest active salary.</div>' +
+
+                '<div class="doc-foot">This is a system generated report.</div>';
+
+            var css = `
+                @page { size: A4 landscape; margin: 12mm 10mm; }
+                * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                body { font-family: "Segoe UI", Roboto, Arial, sans-serif; font-size: 10px; color: #111; margin: 0; }
+                .doc-head { display: flex; justify-content: space-between; align-items: flex-end;
+                    border-bottom: 3px solid #34328f; padding-bottom: 8px; margin-bottom: 12px; }
+                .org { font-size: 18px; font-weight: 700; color: #34328f; }
+                .title { font-size: 12px; font-weight: 700; letter-spacing: 2px; margin-top: 3px; }
+                .doc-ref { text-align: right; font-size: 10px; color: #444; line-height: 1.5; }
+                .cards { display: flex; gap: 6px; margin-bottom: 12px; }
+                .cards div { flex: 1; border: 1px solid #c9c9d6; border-radius: 4px; padding: 6px 8px; text-align: center; }
+                .cards span { display: block; font-size: 9px; color: #555; text-transform: uppercase; letter-spacing: .5px; }
+                .cards b { display: block; font-size: 13px; margin-top: 2px; }
+                .cards .hl { background: #34328f; border-color: #34328f; }
+                .cards .hl span, .cards .hl b { color: #fff; }
+                .c-ok { color: #15803d; }
+                .c-no { color: #b91c1c; }
+                table { width: 100%; border-collapse: collapse; }
+                .grid th, .grid td { padding: 4px 6px; border: 1px solid #c9c9d6; text-align: left; vertical-align: middle; }
+                .grid thead { display: table-header-group; }
+                .grid thead th { background: #34328f; color: #fff; font-weight: 600; border-color: #34328f; }
+                .grid tbody.emp { page-break-inside: avoid; }
+                .grid tr { page-break-inside: avoid; }
+                .grid tr.alt td { background: #f7f7fb; }
+                .grid tr.emp-total td { background: #eeeef6; font-weight: 700; }
+                .grid tfoot { display: table-row-group; }
+                .grid tfoot td { font-weight: 700; background: #e8e8f3; border-top: 2px solid #34328f; color: #34328f; }
+                .sub { font-size: 9px; color: #555; margin-top: 1px; font-weight: 400; }
+                .sub-inline { font-size: 9px; color: #555; }
+                .muted { color: #777; font-style: italic; }
+                .num { text-align: right !important; white-space: nowrap; }
+                .center { text-align: center !important; }
+                .ded { color: #b91c1c; }
+                .net { font-weight: 700; }
+                .badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 9px; font-weight: 600; }
+                .badge.ok { background: #dcfce7; color: #15803d; }
+                .badge.no { background: #fee2e2; color: #b91c1c; }
+                .note { margin-top: 8px; font-size: 9.5px; color: #555; }
+                .doc-foot { margin-top: 16px; text-align: center; font-size: 9px; color: #666;
+                    border-top: 1px solid #ddd; padding-top: 6px; }
+            `;
+
+            var frame = document.createElement('iframe');
+            frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+            document.body.appendChild(frame);
+            var doc = frame.contentWindow.document;
+            doc.open();
+            doc.write('<!doctype html><html><head><meta charset="utf-8"><title>Employee wise Salary Configuration Report</title>' +
+                '<style>' + css + '</style></head><body>' + html + '</body></html>');
+            doc.close();
+            setTimeout(function() {
+                frame.contentWindow.focus();
+                frame.contentWindow.print();
+                setTimeout(function() {
+                    document.body.removeChild(frame);
+                }, 1000);
+            }, 250);
+        }
+    </script>
+@endsection
