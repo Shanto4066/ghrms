@@ -174,6 +174,25 @@
             color: #b91c1c;
         }
 
+        .st-filter {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .st-filter .btn {
+            font-size: 12px;
+            padding: 4px 12px;
+        }
+
+        .st-filter .btn.active {
+            background: #34328f;
+            border-color: #34328f;
+            color: #fff;
+        }
+
         .rpt-note {
             font-size: 12px;
             color: #666;
@@ -238,6 +257,13 @@
                 <div><span>Total Allowance</span><b id="sum-allowance">0.00</b></div>
                 <div><span>Total Deduction</span><b class="c-no" id="sum-deduction">(0.00)</b></div>
                 <div class="hl"><span>Net Payable</span><b id="sum-net">0.00</b></div>
+            </div>
+
+            <div class="st-filter">
+                <span class="fw-medium me-1"><i class="fa fa-filter"></i> Status:</span>
+                <button type="button" class="btn btn-outline-secondary active" data-status="">All</button>
+                <button type="button" class="btn btn-outline-secondary" data-status="Configured">Configured</button>
+                <button type="button" class="btn btn-outline-secondary" data-status="Not Configured">Not Configured</button>
             </div>
         </div>
 
@@ -362,7 +388,8 @@
                                 {
                                     data: 'status',
                                     className: 'text-center',
-                                    render: function(val) {
+                                    render: function(val, type) {
+                                        if (type !== 'display') return val;
                                         var cls = val === 'Configured' ? 'ok' : 'no';
                                         return '<span class="st-badge ' + cls + '">' + val + '</span>';
                                     }
@@ -387,6 +414,9 @@
                                 $('#sum-net').text(money(t.net));
                             },
                         });
+
+                        // new data starts with the status filter on "All"
+                        $('.st-filter .btn').removeClass('active').filter('[data-status=""]').addClass('active');
 
                         $('#rpt-org').text($('#company_id option:selected').text());
                         $('#rpt-type').text(company_type);
@@ -414,6 +444,17 @@
             });
 
             $('#print').on('click', printReport);
+
+            // Status filter: exact match on the Status column (cards, totals and print follow it)
+            $('.st-filter').on('click', '.btn', function() {
+                if (!reportCtx) return;
+                var status = $(this).data('status');
+                $('.st-filter .btn').removeClass('active');
+                $(this).addClass('active');
+                reportCtx.table.column(8)
+                    .search(status ? '^' + $.fn.dataTable.util.escapeRegex(status) + '$' : '', true, false)
+                    .draw();
+            });
         });
 
         var reportCtx = null;
@@ -487,6 +528,7 @@
 
             var notConfigured = rows.length - configured;
             var search = reportCtx.table.search();
+            var statusFilter = $('.st-filter .btn.active').data('status');
             var printed = new Date().toLocaleString('en-GB', {
                 day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true
             });
@@ -499,6 +541,7 @@
                     '</div>' +
                     '<div class="doc-ref">' +
                         '<div>Company Type: <b>' + esc(reportCtx.companyType) + '</b></div>' +
+                        (statusFilter ? '<div>Status: <b>' + esc(statusFilter) + '</b></div>' : '') +
                         (search ? '<div>Filter: <b>' + esc(search) + '</b></div>' : '') +
                         '<div>Printed: ' + esc(printed) + '</div>' +
                     '</div>' +
