@@ -8,6 +8,30 @@
             width: 100% !important;
             padding: 0;
         }
+
+        /* let long names / companies wrap so the table fits narrower screens */
+        #ReportTable td {
+            white-space: normal;
+            vertical-align: middle;
+        }
+
+        #ReportTable td.col-name {
+            min-width: 160px;
+        }
+
+        #ReportTable td.col-company {
+            min-width: 140px;
+        }
+
+        .stmt-breakdown td {
+            white-space: nowrap;
+            font-size: 12px;
+            background: transparent !important;
+        }
+
+        .stmt-breakdown td + td {
+            padding-left: 12px !important;
+        }
     </style>
 @endsection
 
@@ -116,12 +140,13 @@
                         var table = $('#ReportTable').DataTable({
                             data: res.data,
                             pageLength: 50,
+                            scrollX: true,
                             order: [[1, 'asc']],
                             columns: [
                                 { data: null, orderable: false, searchable: false, className: 'text-center', defaultContent: '' },
-                                { data: 'employee_name' },
-                                { data: 'company', className: 'text-center' },
-                                { data: 'salary_company', className: 'text-center' },
+                                { data: 'employee_name', className: 'col-name' },
+                                { data: 'company', className: 'text-center col-company' },
+                                { data: 'salary_company', className: 'text-center col-company' },
                                 {
                                     data: 'salary',
                                     className: 'text-center',
