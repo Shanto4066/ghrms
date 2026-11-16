@@ -55,6 +55,7 @@
                     <th class="text-center">Company</th>
                     <th class="text-center">Salary Company</th>
                     <th class="text-center">Salary</th>
+                    <th class="text-center">Breakdown</th>
                     <th class="text-center">Status</th>
                 </tr>
             </thead>
@@ -137,6 +138,29 @@
                                                 Number(row.gross_salary).toLocaleString('en-IN') + ')</small>';
                                         }
                                         return html;
+                                    }
+                                },
+                                {
+                                    data: 'breakdown',
+                                    orderable: false,
+                                    searchable: false,
+                                    render: function(b) {
+                                        if (!b) return '<div class="text-center">-</div>';
+                                        var fmt = function(n) {
+                                            return Number(n).toLocaleString('en-IN', {
+                                                minimumFractionDigits: 2,
+                                                maximumFractionDigits: 2
+                                            });
+                                        };
+                                        var line = function(label, val) {
+                                            return '<tr><td class="fw-bold border-0 ps-0 py-1">' + label + '</td>' +
+                                                '<td class="fw-bold text-end border-0 pe-0 py-1">' + val + '</td></tr>';
+                                        };
+                                        return '<table class="w-100 mb-0 stmt-breakdown">' +
+                                            line('Total Salary', fmt(b.salary)) +
+                                            line('Total Allowance', fmt(b.allowance)) +
+                                            line('Total Deduction', '(' + fmt(b.deduction) + ')') +
+                                            '</table>';
                                     }
                                 },
                                 {

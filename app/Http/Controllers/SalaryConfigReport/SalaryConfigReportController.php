@@ -59,7 +59,11 @@ class SalaryConfigReportController extends Controller
                 'd.salary_mid',
                 'd.company_type',
                 'd.company_id',
-                DB::raw('SUM(CASE WHEN d.type = 3 THEN 0 ELSE d.amount END) as amount')
+                DB::raw('SUM(CASE WHEN d.type = 3 THEN 0 ELSE d.amount END) as amount'),
+                // type 1 = salary, 2 = allowance, 3 = deduction
+                DB::raw('SUM(CASE WHEN d.type = 1 THEN d.amount ELSE 0 END) as salary_amount'),
+                DB::raw('SUM(CASE WHEN d.type = 2 THEN d.amount ELSE 0 END) as allowance_amount'),
+                DB::raw('SUM(CASE WHEN d.type = 3 THEN d.amount ELSE 0 END) as deduction_amount')
             )
             ->get();
 
@@ -72,10 +76,17 @@ class SalaryConfigReportController extends Controller
         // (a salary can be split across several companies)
         $salaryInfo = [];
         foreach ($companyTotals as $ct) {
-            $info = $salaryInfo[$ct->salary_mid] ?? ['total' => 0, 'companies' => []];
+            $info = $salaryInfo[$ct->salary_mid] ?? ['total' => 0, 'companies' => [], 'breakdown' => []];
             $key = $companyKey($ct->company_type, $ct->company_id);
             $info['total'] += (float) $ct->amount;
             $info['companies'][$key] = ($info['companies'][$key] ?? 0) + (float) $ct->amount;
+
+            // per company: salary / allowance / deduction totals
+            $b = $info['breakdown'][$key] ?? ['salary' => 0, 'allowance' => 0, 'deduction' => 0];
+            $b['salary']    += (float) $ct->salary_amount;
+            $b['allowance'] += (float) $ct->allowance_amount;
+            $b['deduction'] += (float) $ct->deduction_amount;
+            $info['breakdown'][$key] = $b;
             $salaryInfo[$ct->salary_mid] = $info;
         }
 
@@ -110,6 +121,8 @@ class SalaryConfigReportController extends Controller
                     'total_salary'   => $info ? $info['total'] : null,
                     'company_count'  => $info ? count($info['companies']) : 0,
                     'gross_salary'   => is_null($row->gross_salary) ? null : (float) $row->gross_salary,
+                    // salary / allowance / deduction paid by the selected company
+                    'breakdown'      => $info ? $info['breakdown'][$selectedKey] : null,
                     'status'         => $info ? 'Configured' : 'Not Configured',
                 ];
             })
