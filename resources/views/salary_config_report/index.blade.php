@@ -325,13 +325,6 @@
                     esc(reportCtx.companyName) + '</b>. Net Payable = Salary + Allowance &minus; Deduction. ' +
                     'Amounts are in Bangladeshi Taka (BDT).</div>' +
 
-                '<div class="signs">' +
-                    '<div><span>Prepared By</span></div>' +
-                    '<div><span>Checked By</span></div>' +
-                    '<div><span>HR Department</span></div>' +
-                    '<div><span>Approved By</span></div>' +
-                '</div>' +
-
                 '<div class="doc-foot">This is a system generated report.</div>';
 
             var css = `
@@ -367,9 +360,6 @@
                 .badge.ok { background: #dcfce7; color: #15803d; }
                 .badge.no { background: #fee2e2; color: #b91c1c; }
                 .note { margin-top: 8px; font-size: 9.5px; color: #555; }
-                .signs { display: flex; justify-content: space-between; gap: 40px; margin-top: 55px; page-break-inside: avoid; }
-                .signs div { flex: 1; text-align: center; }
-                .signs span { display: block; border-top: 1px solid #111; padding-top: 4px; font-weight: 600; }
                 .doc-foot { margin-top: 16px; text-align: center; font-size: 9px; color: #666;
                     border-top: 1px solid #ddd; padding-top: 6px; }
             `;
