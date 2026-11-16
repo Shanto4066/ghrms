@@ -89,6 +89,59 @@
             font-weight: 800;
             overflow: hidden;
         }
+
+        /* ---- Birthday / Turning 65 panels (admin dashboard) ---- */
+        .celeb-card { height: 100%; }
+        .celeb-count {
+            min-width: 28px; height: 24px; padding: 0 8px; border-radius: 12px;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: rgba(63, 81, 181, .15); color: #5c6bc0; font-weight: 700; font-size: .8rem;
+        }
+        .celeb-nav {
+            display: flex; align-items: center; justify-content: space-between; gap: 6px;
+            padding: 8px 10px; border-bottom: 1px solid rgba(128, 128, 128, .2);
+        }
+        .celeb-btn { width: 40px; height: 40px; padding: 0; flex-shrink: 0; }
+        .celeb-date { text-align: center; line-height: 1.2; min-width: 0; }
+        .celeb-date-label { display: block; font-weight: 600; font-size: .9rem; }
+        .celeb-today {
+            background: none; border: 0; padding: 2px 4px; font-size: .75rem;
+            color: #408FCA; text-decoration: underline; cursor: pointer;
+        }
+        .celeb-body { max-height: 280px; overflow-y: auto; position: relative; transition: opacity .15s; }
+        .celeb-body.is-loading { opacity: .45; pointer-events: none; }
+        .celeb-item {
+            display: flex; align-items: center; gap: 10px; padding: 8px;
+            border-bottom: 1px solid rgba(128, 128, 128, .15);
+        }
+        .celeb-item:last-child { border-bottom: 0; }
+        .celeb-avatar {
+            width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: .85rem;
+            background: rgba(255, 65, 108, .15); color: #e5476b;
+        }
+        .celeb-avatar--age { background: rgba(255, 193, 7, .18); color: #c99400; }
+        .celeb-info { flex: 1; min-width: 0; }
+        .celeb-name, .celeb-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .celeb-name { font-weight: 600; font-size: .875rem; }
+        .celeb-meta { font-size: .75rem; opacity: .7; }
+        .celeb-badge {
+            flex-shrink: 0; border-radius: 4px; padding: 3px 7px;
+            font-size: .72rem; font-weight: 600; white-space: nowrap;
+        }
+        .celeb-badge--ok { background: rgba(76, 175, 80, .18); color: #43a047; }
+        .celeb-badge--bad { background: rgba(255, 65, 108, .18); color: #e5476b; }
+        .celeb-badge--info { background: rgba(64, 143, 202, .2); color: #408FCA; }
+        .celeb-badge--muted { background: rgba(128, 128, 128, .18); color: #8a8f98; }
+        .celeb-badge--warn { background: rgba(255, 193, 7, .2); color: #c99400; }
+        .celeb-empty { text-align: center; padding: 28px 8px; font-size: .85rem; opacity: .65; }
+        .celeb-empty i { font-size: 1.6rem; margin-bottom: 6px; display: block; }
+        html.dark .celeb-count { color: #9fa8da; }
+        html.dark .celeb-avatar--age, html.dark .celeb-badge--warn { color: #ffd54f; }
+        html.dark .celeb-badge--ok { color: #81c784; }
+        html.dark .celeb-badge--bad, html.dark .celeb-avatar { color: #ff8a9f; }
+        html.dark .celeb-badge--info, html.dark .celeb-today { color: #7cb9e8; }
     </style>
 @endpush
 @section('subhead')
@@ -96,7 +149,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.4.0/fullcalendar.css" />
 @endsection
 
-@if (Auth::user()->role_id == 1)
+{{-- Admin dashboard: System Admin (1), HR Admin (6), Human Resources (7) --}}
+@if (\App\Http\Controllers\HomeController::canSeeDashboard(Auth::user()))
     @section('subcontent')
         <div class="row">
             <!-- <marquee behavior="" class="mt-3" direction="left" scrollamount="4" onmouseover="this.stop();"
@@ -279,9 +333,9 @@
                 </div>
             </div>
 
-            <div class="row mt-3" style="height: 30%;">
+            <div class="row mt-3">
 
-                <div class="col-sm-12 col-md-3 col-lg-3 h-100">
+                <div class="col-sm-12 col-md-6 col-lg-3">
 
                     <div class="card shadow-lg rounded-3 h-100">
                         <div class="card-header">
@@ -297,23 +351,27 @@
 
                 </div>
 
-                <div class="col-sm-12 col-md-3 col-lg-3 h-50">
-                    {{-- <div class="card shadow-lg rounded-3 h-100">
-                        <div class="card-header">
-                            <div class="card-title text-center w3-text-blue-grey text-uppercase">
-                                Location Wise Head
-                            </div>
-                        </div>
-                        <div class="card-body p-1">
-                            <canvas id="hBar" width="150" height="100"></canvas>
-                        </div>
-                    </div> --}}
+                <div class="col-sm-12 col-md-6 col-lg-3 ms-md-auto mt-3 mt-md-0">
+                    @include('home.partials.profile-card')
                 </div>
-                <div class="col-sm-12 col-md-3 col-lg-3 h-100">
+            </div>
 
+            <div class="row mt-3">
+                <div class="col-sm-12 col-md-6">
+                    @include('home.partials.celebration-card', [
+                        'type' => 'birthday',
+                        'title' => 'Birthdays',
+                        'icon' => 'fa-solid fa-cake-candles text-danger',
+                        'people' => $todayBirthdays ?? collect(),
+                    ])
                 </div>
-                <div class="col-sm-12 col-md-3 col-lg-3 h-100">
-
+                <div class="col-sm-12 col-md-6 mt-3 mt-md-0">
+                    @include('home.partials.celebration-card', [
+                        'type' => 'age65',
+                        'title' => 'Turning ' . \App\Http\Controllers\HomeController::RETIREMENT_AGE,
+                        'icon' => 'fa-solid fa-hourglass-half w3-text-amber',
+                        'people' => $todayAge65 ?? collect(),
+                    ])
                 </div>
             </div>
         </div>
@@ -356,67 +414,7 @@
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card shadow-lg rounded-3 dark-bg-dark-2">
-                    <div class="card-body p-1">
-                        <div class="d-flex justify-content-between p-1">
-                            <div class="float-left">
-                                {{-- <b>Hello, {{ $pInfo[0]->f_name ?? 'No Name' }}..</b> <br> --}}
-                                <b>Hello, {{ Auth::user()->emp_detail->f_name ?? 'No Name' }}..</b> <br>
-                                <p>{{ $pInfo[0]->greetings ?? '' }}</p>
-                            </div>
-                            <div class="float-right">
-                                <button type="button" class="btn btn-outline-secondary"><i
-                                        class="fa-regular fa-bell"></i></button>
-                                <button type="button" class="btn btn-outline-secondary"><i
-                                        class="fa-regular fa-comment-dots"></i></button>
-                            </div>
-                        </div>
-
-                        <div class="text-center m-1">
-
-                            @php
-                                $me = Auth::user();
-                                $emp_data = $me->emp_detail;
-                            @endphp
-
-
-                            @if ($emp_data->image_path)
-                                <img src="{{ asset('') . 'public/' . $emp_data->image_path }}" height="100"
-                                    width="100" class="object-fit-cover border rounded mx-auto d-block "
-                                    data-action="zoom" alt="...">
-                            @else
-                                @if ($emp_data->gender == 'MALE')
-                                    <img src="{{ asset('resources/images/appimages/man.png') }}" height="100"
-                                        width="100" class="object-fit-cover border rounded mx-auto d-block "
-                                        data-action="zoom" alt="...">
-                                @elseif($emp_data->gender == 'FEMALE')
-                                    <img src="{{ asset('resources/images/appimages/female.svg') }}" height="100"
-                                        width="100" class="object-fit-cover border rounded mx-auto d-block "
-                                        data-action="zoom" alt="...">
-                                @endif
-                            @endif
-
-                        </div>
-                        <div class="text-center mt-1">
-                            <b>{{ $pInfo[0]->f_name ?? '' }}</b><br>
-                            <p>{{ $pInfo[0]->desig ?? '' }}</p>
-                        </div>
-                        <div class="row text-center mt-5 mb-2">
-                            <div class="col-md-4">
-                                <b class="fw-bold">{{ $pInfo[0]->intime ?? '' }}</b><br>
-                                <p class="fw-normal green_badge">InTime</p>
-                            </div>
-                            <div class="col-md-4">
-                                <b class="fw-bold">{{ $pInfo[0]->outtime ?? '' }}</b><br>
-                                <p class="fw-normal red_badge">OutTime</p>
-                            </div>
-                            <div class="col-md-4">
-                                <b class="fw-bold">{{ $pInfo[0]->working_hour ?? '' }}h</b><br>
-                                <p class="fw-normal purple_badge">Working</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                @include('home.partials.profile-card')
             </div>
 
         </div>
@@ -1011,5 +1009,59 @@
                 confetti.resize();
             });
         });
+    </script>
+    <script>
+        // Birthday / Turning 65 panels: prev / next day navigation.
+        (function() {
+            function shiftDate(ymd, step) {
+                var p = ymd.split('-').map(Number);
+                var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + step));
+                return d.toISOString().slice(0, 10);
+            }
+
+            function syncHeader(card) {
+                var list = card.querySelector('.celeb-list');
+                if (!list) return;
+                card.dataset.date = list.dataset.date;
+                card.querySelector('.celeb-date-label').textContent = list.dataset.label;
+                card.querySelector('.celeb-count').textContent = list.dataset.count;
+                card.querySelector('.celeb-today').classList.toggle('d-none', list.dataset.date === card.dataset.today);
+            }
+
+            function load(card, date) {
+                var body = card.querySelector('.celeb-body');
+                var url = card.dataset.url + '?type=' + encodeURIComponent(card.dataset.type) +
+                    '&date=' + encodeURIComponent(date);
+                body.classList.add('is-loading');
+                fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' })
+                    .then(function(r) {
+                        if (!r.ok) throw new Error('HTTP ' + r.status);
+                        return r.text();
+                    })
+                    .then(function(html) {
+                        body.innerHTML = html;
+                        syncHeader(card);
+                    })
+                    .catch(function() {
+                        body.innerHTML = '<div class="celeb-empty"><i class="fa-solid fa-triangle-exclamation"></i>' +
+                            '<div>Could not load. Try again.</div></div>';
+                    })
+                    .finally(function() {
+                        body.classList.remove('is-loading');
+                    });
+            }
+
+            document.querySelectorAll('.celeb-card').forEach(function(card) {
+                syncHeader(card);
+                card.querySelectorAll('.celeb-btn').forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        load(card, shiftDate(card.dataset.date, Number(btn.dataset.step)));
+                    });
+                });
+                card.querySelector('.celeb-today').addEventListener('click', function() {
+                    load(card, card.dataset.today);
+                });
+            });
+        })();
     </script>
 @endsection
