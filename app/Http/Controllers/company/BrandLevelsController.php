@@ -104,7 +104,11 @@ class BrandLevelsController extends Controller
 
                 company_brand_levels::find($request->id)->update(
                     [
+                        'sbu_id' => $request->sbu_id ?? company_brand_levels::find($request->id)->sbu_id,
                         'brand_name' => $request->brand_name,
+                        'brand_name_bn' => $request->brand_name_bn,
+                        'brand_owner_name' => $request->brand_owner_name,
+                        'brand_owner_name_bn' => $request->brand_owner_name_bn,
                         'brand_code' => $request->brand_code,
                         'brand_business_type' => $request->brand_business_type,
                         'brand_establishment' => $request->brand_establishment,
@@ -131,7 +135,11 @@ class BrandLevelsController extends Controller
         } else {
             company_brand_levels::find($request->id)->update(
                 [
+                    'sbu_id' => $request->sbu_id ?? company_brand_levels::find($request->id)->sbu_id,
                     'brand_name' => $request->brand_name,
+                    'brand_name_bn' => $request->brand_name_bn,
+                    'brand_owner_name' => $request->brand_owner_name,
+                    'brand_owner_name_bn' => $request->brand_owner_name_bn,
                     'brand_code' => $request->brand_code,
                     'brand_business_type' => $request->brand_business_type,
                     'brand_establishment' => $request->brand_establishment,

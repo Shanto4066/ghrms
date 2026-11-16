@@ -1,3 +1,29 @@
+<style>
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        background: transparent;
+        margin: 0 1px;
+        font-size: 12px;
+        transition: background 0.2s, border-color 0.2s;
+        text-decoration: none;
+    }
+
+    .action-btn-edit {
+        border-color: #1cc88a;
+        color: #1cc88a;
+    }
+
+    .action-btn-delete {
+        border-color: #f6c23e;
+        color: #f6c23e;
+    }
+</style>
 {{-- List View for Company BU Level --}}
 <div class="intro-y g-col-12">
     <div class="box">
@@ -26,9 +52,11 @@
                                 <td>—</td>
                                 <td>
                                     <div class="d-flex gap-1">
-                                        <!-- <a href="javascript:;" class="btn btn-sm btn-primary" title="Add"><i data-feather="plus-circle"></i></a> -->
-                                        <a href="javascript:;" class="btn btn-sm btn-success" title="Edit"><i data-feather="edit"></i></a>
-                                        <a href="javascript:;" class="btn btn-sm btn-danger" title="Delete"><i data-feather="trash"></i></a>
+                                        <a href="javascript:;" class="action-btn action-btn-edit" title="Edit"
+                                           onclick='openEditCompanyModal("bu", @json($company_bu_level))'>
+                                            <i class="fa fa-pencil"></i>
+                                        </a>
+                                        <a href="javascript:;" class="action-btn action-btn-delete" title="Delete"><i class="fa-regular fa-trash-can"></i></a>
                                     </div>
                                 </td>
                             </tr>
@@ -46,9 +74,11 @@
                                 <td>{{ $parentBu ? $parentBu->bu_name : '—' }}</td>
                                 <td>
                                     <div class="d-flex gap-1">
-                                        <!-- <a href="javascript:;" class="btn btn-sm btn-primary" title="Add"><i data-feather="plus-circle"></i></a> -->
-                                        <a href="javascript:;" class="btn btn-sm btn-success" title="Edit"><i data-feather="edit"></i></a>
-                                        <a href="javascript:;" class="btn btn-sm btn-danger" title="Delete"><i data-feather="trash"></i></a>
+                                        <a href="javascript:;" class="action-btn action-btn-edit" title="Edit"
+                                           onclick='openEditCompanyModal("sbu", @json($company_sbu_level))'>
+                                            <i class="fa fa-pencil"></i>
+                                        </a>
+                                        <a href="javascript:;" class="action-btn action-btn-delete" title="Delete"><i class="fa-regular fa-trash-can"></i></a>
                                     </div>
                                 </td>
                             </tr>
@@ -66,9 +96,11 @@
                                 <td>{{ $parentSbu ? $parentSbu->sbu_name : '—' }}</td>
                                 <td>
                                     <div class="d-flex gap-1">
-                                        <!-- <a href="javascript:;" class="btn btn-sm btn-primary" title="Add"><i data-feather="plus-circle"></i></a> -->
-                                        <a href="javascript:;" class="btn btn-sm btn-success" title="Edit"><i data-feather="edit"></i></a>
-                                        <a href="javascript:;" class="btn btn-sm btn-danger" title="Delete"><i data-feather="trash"></i></a>
+                                        <a href="javascript:;" class="action-btn action-btn-edit" title="Edit"
+                                           onclick='openEditCompanyModal("bo", @json($company_brand_level))'>
+                                            <i class="fa fa-pencil"></i>
+                                        </a>
+                                        <a href="javascript:;" class="action-btn action-btn-delete" title="Delete"><i class="fa-regular fa-trash-can"></i></a>
                                     </div>
                                 </td>
                             </tr>
@@ -79,3 +111,5 @@
         </div>
     </div>
 </div>
+
+@include('basic_settings.company.edit_company_modal')
