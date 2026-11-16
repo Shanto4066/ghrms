@@ -8,6 +8,16 @@
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
         <h2 class="fs-lg fw-medium me-auto">Company</h2>
+        <div class="w-sm-auto d-flex mb-3">
+            <div class="btn-group" role="group">
+                <button type="button" class="btn btn-sm btn-primary active" id="btnTreeView" onclick="switchView('tree')">
+                    <i data-feather="git-merge" class="w-4 h-4 me-1"></i> Tree View
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="btnListView" onclick="switchView('list')">
+                    <i data-feather="list" class="w-4 h-4 me-1"></i> List View
+                </button>
+            </div>
+        </div>
          <!-- <div class="w-sm-auto d-flex mb-3">
             <button href="javascript:;" onclick="window.location='{{ route('go_buCreate') }}'"
             style="pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }}" class="btn-hover-sm color-3 hvr-grow"><i data-feather="plus" class="w-6 h-6"></i> New</button>
@@ -15,6 +25,7 @@
     </div>
 
 
+    <div id="treeViewContainer">
     <div class="intro-y g-col-12 g-col-lg-6">
         <div class="box">
 
@@ -132,12 +143,36 @@
               </div>
         </div>
     </div>
+    </div>
+
+    <div id="listViewContainer" style="display: none;">
+        @include('basic_settings.company.bulevel_list')
+    </div>
 
 
 @endsection
 
 @section('script')
 <script type="text/javascript">
+
+            function switchView(view) {
+                if (view === 'tree') {
+                    document.getElementById('treeViewContainer').style.display = '';
+                    document.getElementById('listViewContainer').style.display = 'none';
+                    document.getElementById('btnTreeView').classList.add('btn-primary', 'active');
+                    document.getElementById('btnTreeView').classList.remove('btn-outline-primary');
+                    document.getElementById('btnListView').classList.add('btn-outline-primary');
+                    document.getElementById('btnListView').classList.remove('btn-primary', 'active');
+                } else {
+                    document.getElementById('treeViewContainer').style.display = 'none';
+                    document.getElementById('listViewContainer').style.display = '';
+                    document.getElementById('btnListView').classList.add('btn-primary', 'active');
+                    document.getElementById('btnListView').classList.remove('btn-outline-primary');
+                    document.getElementById('btnTreeView').classList.add('btn-outline-primary');
+                    document.getElementById('btnTreeView').classList.remove('btn-primary', 'active');
+                    if (typeof feather !== 'undefined') feather.replace();
+                }
+            }
 
             $(document).ready(function() {
                 $('[data-behavior=accordion]').simpleAccordion({cbOpen:accOpen, cbClose:accClose});
