@@ -470,6 +470,8 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::get('/all-reports', [ReportController::class, 'index'])->name('system.reports.index');
     Route::get('/salary-config-report', [SalaryConfigReportController::class, 'index'])->name('salaryConfig.report');
     Route::get('/salary-config-report/data', [SalaryConfigReportController::class, 'getData'])->name('salaryConfig.report.data');
+    Route::get('/salary-config-report/employee', [SalaryConfigReportController::class, 'employeeIndex'])->name('salaryConfig.employeeReport');
+    Route::get('/salary-config-report/employee/data', [SalaryConfigReportController::class, 'getEmployeeData'])->name('salaryConfig.employeeReport.data');
 
     //help
     Route::get('/all-help-list', [HelpController::class, 'index'])->name('help.index');
