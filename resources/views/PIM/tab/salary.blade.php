@@ -24,6 +24,7 @@
                     <tr>
                         <th>Entry Type</th>
                         <th>Salary</th>
+                        <th>Companies</th>
                         <th>Changed</th>
                         <th>After</th>
                         <th>Status</th>
@@ -39,7 +40,7 @@
     </div>
 </div>
 
- <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="Salary">
+ <!-- <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="Salary">
     <div class="card">
         <div class="card-header">
             <button onclick="SalaryRefresh()"
@@ -67,11 +68,10 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- JS will populate -->
                 </tbody>
             </table>
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
