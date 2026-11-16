@@ -297,8 +297,7 @@
                                     };
 
                                     var body = list.map(function(c, k) {
-                                        return line(k + 1, esc(c.name) + ' <span class="text-muted">(' + esc(c.type) +
-                                            (c.payment_type ? ' · ' + esc(c.payment_type) : '') + ')</span>', c);
+                                        return line(k + 1, esc(c.name), c);
                                     }).join('');
                                     if (list.length > 1) body += line('', 'Total', row, 'co-total');
 
@@ -397,8 +396,7 @@
                 };
 
                 var html = list.map(function(c, k) {
-                    var name = (k + 1) + '. ' + esc(c.name) + ' <span class="sub-inline">(' + esc(c.type) +
-                        (c.payment_type ? ' · ' + esc(c.payment_type) : '') + ')</span>';
+                    var name = (k + 1) + '. ' + esc(c.name);
                     return '<tr' + stripe + '>' + (k === 0 ? empCells : '') + money5(name, c) +
                         (k === 0 ? statusCell : '') + '</tr>';
                 }).join('');
