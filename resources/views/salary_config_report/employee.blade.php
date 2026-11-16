@@ -24,7 +24,8 @@
         }
 
         #ReportTable td.col-pay {
-            min-width: 220px;
+            min-width: 560px;
+            padding: 6px 8px;
         }
 
         .emp-meta {
@@ -32,35 +33,59 @@
             color: #6b7280;
         }
 
-        .pay-co {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
+        .co-count {
+            display: inline-block;
+            min-width: 28px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            background: rgba(52, 50, 143, .1);
+            color: #34328f;
+            font-weight: 700;
+        }
+
+        /* company wise breakdown inside a row */
+        .co-table {
+            width: 100%;
+            border-collapse: collapse;
             font-size: 12px;
-            padding: 3px 0;
         }
 
-        .pay-co + .pay-co {
-            border-top: 1px dashed rgba(0, 0, 0, .12);
+        .co-table th,
+        .co-table td {
+            padding: 4px 8px !important;
+            border: 1px solid rgba(0, 0, 0, .1) !important;
+            background: #fff !important;
+            vertical-align: middle;
         }
 
-        .pay-co .amt {
+        .co-table th {
+            background: rgba(52, 50, 143, .08) !important;
+            color: #34328f;
             font-weight: 600;
             white-space: nowrap;
         }
 
-        .stmt-breakdown td {
+        .co-table .num {
+            text-align: right;
             white-space: nowrap;
-            font-size: 12px;
-            background: transparent !important;
         }
 
-        .stmt-breakdown td + td {
-            padding-left: 12px !important;
+        .co-table .ded {
+            color: #b91c1c;
         }
 
-        .stmt-breakdown tr.net td {
-            border-top: 1px solid rgba(0, 0, 0, .2) !important;
+        .co-table .net {
+            font-weight: 700;
+        }
+
+        .co-table .co-name {
+            white-space: normal;
+            min-width: 170px;
+        }
+
+        .co-table tr.co-total td {
+            background: rgba(52, 50, 143, .08) !important;
+            font-weight: 700;
             color: #34328f;
         }
     </style>
@@ -121,8 +146,8 @@
                     <th class="text-center">Employee</th>
                     <th class="text-center">Company</th>
                     <th class="text-center">Gross Salary</th>
-                    <th class="text-center">Salary Companies</th>
-                    <th class="text-center">Breakdown</th>
+                    <th class="text-center">No. of Companies</th>
+                    <th class="text-center">Company wise Salary Breakdown</th>
                     <th class="text-center">Status</th>
                     <th class="text-center">Action</th>
                 </tr>
@@ -214,35 +239,43 @@
                                 }
                             },
                             {
+                                // how many companies pay this employee
                                 data: 'companies',
-                                className: 'col-pay',
-                                orderable: false,
+                                className: 'text-center',
+                                searchable: false,
                                 render: function(list, type) {
-                                    if (type !== 'display') return list.map(function(c) { return c.name; }).join(' ');
-                                    if (!list.length) return '<div class="text-center">-</div>';
-                                    return list.map(function(c) {
-                                        return '<div class="pay-co"><span>' + esc(c.name) +
-                                            ' <span class="text-muted">(' + esc(c.type) + ')</span></span>' +
-                                            '<span class="amt">' + money(c.net) + '</span></div>';
-                                    }).join('');
+                                    if (type !== 'display') return list.length;
+                                    return list.length ? '<span class="co-count">' + list.length + '</span>' : '-';
                                 }
                             },
                             {
-                                data: 'net',
+                                // one line per paying company with its own breakdown, plus a total line
+                                data: 'companies',
+                                className: 'col-pay',
                                 orderable: false,
-                                searchable: false,
-                                render: function(val, type, row) {
-                                    if (val === null) return '<div class="text-center">-</div>';
-                                    var line = function(label, v, cls) {
-                                        return '<tr class="' + (cls || '') + '"><td class="fw-bold border-0 ps-0 py-1">' + label +
-                                            '</td><td class="fw-bold text-end border-0 pe-0 py-1">' + v + '</td></tr>';
+                                render: function(list, type, row) {
+                                    if (type !== 'display') return list.map(function(c) { return c.name; }).join(' ');
+                                    if (!list.length) return '<div class="text-center text-muted">Salary not configured</div>';
+
+                                    var line = function(name, o, cls) {
+                                        return '<tr class="' + (cls || '') + '">' +
+                                            '<td class="co-name">' + name + '</td>' +
+                                            '<td class="num">' + money(o.salary) + '</td>' +
+                                            '<td class="num">' + money(o.allowance) + '</td>' +
+                                            '<td class="num ded">(' + money(o.deduction) + ')</td>' +
+                                            '<td class="num net">' + money(o.net) + '</td></tr>';
                                     };
-                                    return '<table class="w-100 mb-0 stmt-breakdown">' +
-                                        line('Total Salary', money(row.salary)) +
-                                        line('Total Allowance', money(row.allowance)) +
-                                        line('Total Deduction', '(' + money(row.deduction) + ')') +
-                                        line('Net Payable', money(row.net), 'net') +
-                                        '</table>';
+
+                                    var body = list.map(function(c) {
+                                        return line(esc(c.name) + ' <span class="text-muted">(' + esc(c.type) +
+                                            (c.payment_type ? ' · ' + esc(c.payment_type) : '') + ')</span>', c);
+                                    }).join('');
+                                    if (list.length > 1) body += line('Total', row, 'co-total');
+
+                                    return '<table class="co-table"><thead><tr>' +
+                                        '<th>Company</th><th class="num">Salary</th><th class="num">Allowance</th>' +
+                                        '<th class="num">Deduction</th><th class="num">Net Payable</th>' +
+                                        '</tr></thead><tbody>' + body + '</tbody></table>';
                                 }
                             },
                             {
@@ -316,7 +349,9 @@
                     '<td class="center" rowspan="' + span + '">' + (i + 1) + '</td>' +
                     '<td rowspan="' + span + '"><b>' + esc(r.employee_name) + '</b>' +
                         '<div class="sub">' + esc(r.emp_code || '-') +
-                        (r.designation ? ' · ' + esc(r.designation) : '') + '</div></td>' +
+                        (r.designation ? ' · ' + esc(r.designation) : '') + '</div>' +
+                        (list.length ? '<div class="sub">Paid by <b>' + list.length + '</b> compan' +
+                            (list.length > 1 ? 'ies' : 'y') + '</div>' : '') + '</td>' +
                     '<td rowspan="' + span + '">' + esc(r.company) + '</td>' +
                     '<td class="num" rowspan="' + span + '">' + (r.gross_salary === null ? '-' : money(r.gross_salary)) +
                         (r.effective_from ? '<div class="sub">From ' + esc(r.effective_from) + '</div>' : '') + '</td>';
