@@ -95,7 +95,7 @@ class SalaryConfigReportController extends Controller
             ->leftJoin('salary_ms as smr', 'smr.id', '=', 'sm.salary_mid')
             ->where('e.status', 'Active')
             ->orderBy('e.full_name')
-            ->select('e.full_name', 'e.company_type', 'e.company_id', 'sm.salary_mid', 'smr.gross_salary')
+            ->select('e.emp_code', 'e.full_name', 'e.company_type', 'e.company_id', 'sm.salary_mid', 'smr.gross_salary')
             ->get();
 
         $data = $employees
@@ -112,6 +112,7 @@ class SalaryConfigReportController extends Controller
                 }
 
                 return [
+                    'emp_code'       => $row->emp_code,
                     'employee_name'  => $row->full_name,
                     'company'        => $companyName($row->company_type, $row->company_id),
                     'salary_company' => $info ? $companyName($request->company_type, $request->company_id) : '-',

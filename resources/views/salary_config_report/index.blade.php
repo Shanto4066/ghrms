@@ -271,6 +271,7 @@
             <thead>
                 <tr>
                     <th class="text-center">SL</th>
+                    <th>Emp Code</th>
                     <th>Employee Name</th>
                     <th>Company</th>
                     <th class="num">Gross Salary</th>
@@ -284,6 +285,7 @@
             <tbody></tbody>
             <tfoot>
                 <tr>
+                    <td></td>
                     <td></td>
                     <td>Grand Total</td>
                     <td></td>
@@ -375,9 +377,10 @@
                             data: res.data,
                             pageLength: 50,
                             scrollX: true,
-                            order: [[1, 'asc']],
+                            order: [[2, 'asc']],
                             columns: [
                                 { data: null, orderable: false, searchable: false, className: 'text-center', defaultContent: '' },
+                                { data: 'emp_code', className: 'text-nowrap', defaultContent: '-' },
                                 { data: 'employee_name', className: 'col-name' },
                                 { data: 'company', className: 'col-company' },
                                 amountCol(function(r) { return r.gross_salary; }),
@@ -399,11 +402,11 @@
                             footerCallback: function() {
                                 var api = this.api();
                                 var t = summarize(api.rows({ search: 'applied' }).data().toArray());
-                                $(api.column(3).footer()).html(money(t.gross));
-                                $(api.column(4).footer()).html(money(t.salary));
-                                $(api.column(5).footer()).html(money(t.allowance));
-                                $(api.column(6).footer()).html('(' + money(t.deduction) + ')');
-                                $(api.column(7).footer()).html(money(t.net));
+                                $(api.column(4).footer()).html(money(t.gross));
+                                $(api.column(5).footer()).html(money(t.salary));
+                                $(api.column(6).footer()).html(money(t.allowance));
+                                $(api.column(7).footer()).html('(' + money(t.deduction) + ')');
+                                $(api.column(8).footer()).html(money(t.net));
 
                                 $('#sum-emp').text(t.count);
                                 $('#sum-ok').text(t.configured);
@@ -451,7 +454,7 @@
                 var status = $(this).data('status');
                 $('.st-filter .btn').removeClass('active');
                 $(this).addClass('active');
-                reportCtx.table.column(8)
+                reportCtx.table.column(9)
                     .search(status ? '^' + $.fn.dataTable.util.escapeRegex(status) + '$' : '', true, false)
                     .draw();
             });
@@ -515,6 +518,7 @@
                 var ok = r.status === 'Configured';
                 return '<tr>' +
                     '<td class="center">' + (i + 1) + '</td>' +
+                    '<td class="nowrap">' + esc(r.emp_code || '-') + '</td>' +
                     '<td><b>' + esc(r.employee_name) + '</b></td>' +
                     '<td>' + esc(r.company) + '</td>' +
                     '<td class="num">' + (r.gross_salary === null ? '-' : money(r.gross_salary)) + '</td>' +
@@ -560,8 +564,9 @@
                 '<table class="grid">' +
                     '<thead><tr>' +
                         '<th class="center" style="width:4%">SL</th>' +
-                        '<th style="width:20%">Employee Name</th>' +
-                        '<th style="width:20%">Company</th>' +
+                        '<th style="width:8%">Emp Code</th>' +
+                        '<th style="width:18%">Employee Name</th>' +
+                        '<th style="width:18%">Company</th>' +
                         '<th class="num">Gross Salary</th>' +
                         '<th class="num">Salary</th>' +
                         '<th class="num">Allowance</th>' +
@@ -571,7 +576,7 @@
                     '</tr></thead>' +
                     '<tbody>' + body + '</tbody>' +
                     '<tfoot><tr>' +
-                        '<td colspan="3" class="num">Grand Total</td>' +
+                        '<td colspan="4" class="num">Grand Total</td>' +
                         '<td class="num">' + money(tot.gross) + '</td>' +
                         '<td class="num">' + money(tot.salary) + '</td>' +
                         '<td class="num">' + money(tot.allowance) + '</td>' +
@@ -614,6 +619,7 @@
                 .grid tfoot td { font-weight: 700; background: #e8e8f3; border-top: 2px solid #34328f; color: #34328f; }
                 .num { text-align: right !important; white-space: nowrap; }
                 .center { text-align: center !important; }
+                .nowrap { white-space: nowrap; }
                 .ded { color: #b91c1c; }
                 .net { font-weight: 700; }
                 .badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 9px; font-weight: 600; }
