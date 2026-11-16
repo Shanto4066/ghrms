@@ -152,12 +152,6 @@
                                     className: 'text-center',
                                     render: function(val, type, row) {
                                         var html = val === null ? '-' : Number(val).toLocaleString('en-IN');
-                                        // salary split across companies: show the whole salary too
-                                        if (row.company_count > 1) {
-                                            html += '<br><small class="text-muted">(Total: ' +
-                                                Number(row.total_salary).toLocaleString('en-IN') + ' from ' +
-                                                row.company_count + ' companies)</small>';
-                                        }
                                         if (row.gross_salary !== null) {
                                             html += '<br><small class="text-muted">(G: ' +
                                                 Number(row.gross_salary).toLocaleString('en-IN') + ')</small>';
