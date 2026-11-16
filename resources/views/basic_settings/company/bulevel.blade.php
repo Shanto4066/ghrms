@@ -291,112 +291,149 @@
 
         });
 
+        var storeRoutes = {
+            bu: "{{ route('buStore') }}",
+            sbu: "{{ route('sbuStore') }}",
+            bo: "{{ route('BrandStore') }}"
+        };
+
         var editRoutes = {
             bu: "{{ route('EditSave') }}",
             sbu: "{{ route('sbuEditSave') }}",
             bo: "{{ route('brandeditsave') }}"
         };
 
+        var isEditMode = false;
         var currentEditData = {};
 
+        function openAddCompanyModal() {
+            isEditMode = false;
+            currentEditData = {};
+
+            var form = document.getElementById('editCompanyForm');
+            if (form) form.reset();
+
+            $('#edit_logo_preview').attr('src', "{{ asset('resources/images/appimages/logoplus.png') }}");
+            $('#edit_company_type').val('bu');
+            $('#editCompanyForm button[type="submit"]').text('Save Company');
+
+            applyCompanyType('bu', {}, false);
+
+            $('#editCompanyModal').modal('show');
+        }
+
         function openEditCompanyModal(type, data) {
+            isEditMode = true;
             currentEditData = data || {};
             $('#edit_company_type').val(type);
-            applyCompanyType(type, currentEditData);
+            $('#editCompanyForm button[type="submit"]').text('Save Changes');
+
+            applyCompanyType(type, currentEditData, true);
+
             $('#editCompanyModal').modal('show');
         }
 
         function onCompanyTypeChange(type) {
-            applyCompanyType(type, currentEditData);
+            applyCompanyType(type, currentEditData, isEditMode);
         }
 
-        function applyCompanyType(type, data) {
+        function applyCompanyType(type, data, isEdit) {
+            if (isEdit === undefined) {
+                isEdit = isEditMode;
+            }
             data = data || {};
             var form = document.getElementById('editCompanyForm');
-            if (form && editRoutes[type]) {
-                form.action = editRoutes[type];
+            if (form) {
+                form.action = isEdit ? editRoutes[type] : storeRoutes[type];
             }
 
-            // Reset IDs
-            $('#edit_buID').val(type === 'bu' ? (data.id || '') : '');
-            $('#edit_sbuID').val(type === 'sbu' ? (data.id || '') : '');
-            $('#edit_id').val(type === 'bo' ? (data.id || '') : '');
+            var typeLabels = { bu: 'BU', sbu: 'SBU', bo: 'BO' };
+            var actionLabel = isEdit ? 'Edit ' : 'Add New ';
+            $('#editModalTitle').text(actionLabel + (typeLabels[type] || '') + ' Company');
+
+            // Reset or Set IDs
+            if (isEdit) {
+                $('#edit_buID').val(type === 'bu' ? (data.id || '') : '');
+                $('#edit_sbuID').val(type === 'sbu' ? (data.id || '') : '');
+                $('#edit_id').val(type === 'bo' ? (data.id || '') : '');
+            } else {
+                $('#edit_buID').val(type === 'bu' ? '0' : '');
+                $('#edit_sbuID').val('');
+                $('#edit_id').val('');
+            }
 
             // Hierarchy and Field Name mapping
             if (type === 'bu') {
-                $('#editModalTitle').text('Edit BU Company');
                 $('#parent_bu_wrapper').hide();
                 $('#parent_sbu_wrapper').hide();
                 $('#multi_org_wrapper').show();
 
-                $('#edit_company_name').attr('name', 'bu_name').val(data.bu_name || '');
-                $('#edit_company_name_bn').attr('name', 'bu_name_bn').val(data.bu_name_bn || '');
-                $('#edit_owner_name').attr('name', 'bu_owner_name').val(data.bu_owner_name || '');
-                $('#edit_owner_name_bn').attr('name', 'bu_owner_name_bn').val(data.bu_owner_name_bn || '');
-                $('#edit_code').attr('name', 'bu_code').val(data.bu_code || '');
-                $('#edit_business_type').attr('name', 'bu_business_type').val(data.bu_business_type || '');
-                $('#edit_establishment').attr('name', 'bu_establishment').val(data.bu_establishment || '');
-                $('#edit_phone').attr('name', 'bu_phone').val(data.bu_phone || '');
-                $('#edit_email').attr('name', 'bu_email').val(data.bu_email || '');
-                $('#edit_contact_name').attr('name', 'bu_contact_name').val(data.bu_contact_name || '');
-                $('#edit_contact_designation').attr('name', 'bu_contact_designation').val(data.bu_contact_designation || '');
-                $('#edit_contact_mobile').attr('name', 'bu_contact_mobile').val(data.bu_contact_mobile || '');
-                $('#edit_contact_email').attr('name', 'bu_contact_email').val(data.bu_contact_email || '');
-                $('#edit_full_address').attr('name', 'bu_full_address').val(data.bu_full_address || '');
-                $('#edit_multi_org').attr('name', 'bu_multi_org').val(data.bu_multi_org !== undefined ? data.bu_multi_org : '0');
+                $('#edit_company_name').attr('name', 'bu_name').val(isEdit ? (data.bu_name || '') : '');
+                $('#edit_company_name_bn').attr('name', 'bu_name_bn').val(isEdit ? (data.bu_name_bn || '') : '');
+                $('#edit_owner_name').attr('name', 'bu_owner_name').val(isEdit ? (data.bu_owner_name || '') : '');
+                $('#edit_owner_name_bn').attr('name', 'bu_owner_name_bn').val(isEdit ? (data.bu_owner_name_bn || '') : '');
+                $('#edit_code').attr('name', 'bu_code').val(isEdit ? (data.bu_code || '') : '');
+                $('#edit_business_type').attr('name', 'bu_business_type').val(isEdit ? (data.bu_business_type || '') : '');
+                $('#edit_establishment').attr('name', 'bu_establishment').val(isEdit ? (data.bu_establishment || '') : '');
+                $('#edit_phone').attr('name', 'bu_phone').val(isEdit ? (data.bu_phone || '') : '');
+                $('#edit_email').attr('name', 'bu_email').val(isEdit ? (data.bu_email || '') : '');
+                $('#edit_contact_name').attr('name', 'bu_contact_name').val(isEdit ? (data.bu_contact_name || '') : '');
+                $('#edit_contact_designation').attr('name', 'bu_contact_designation').val(isEdit ? (data.bu_contact_designation || '') : '');
+                $('#edit_contact_mobile').attr('name', 'bu_contact_mobile').val(isEdit ? (data.bu_contact_mobile || '') : '');
+                $('#edit_contact_email').attr('name', 'bu_contact_email').val(isEdit ? (data.bu_contact_email || '') : '');
+                $('#edit_full_address').attr('name', 'bu_full_address').val(isEdit ? (data.bu_full_address || '') : '');
+                $('#edit_multi_org').attr('name', 'bu_multi_org').val(isEdit && data.bu_multi_org !== undefined ? data.bu_multi_org : '0');
 
-                var logoSrc = data.bu_logo_path ? '/' + data.bu_logo_path.replace(/^\/+/, '') : "{{ asset('resources/images/appimages/logoplus.png') }}";
+                var logoSrc = (isEdit && data.bu_logo_path) ? '/' + data.bu_logo_path.replace(/^\/+/, '') : "{{ asset('resources/images/appimages/logoplus.png') }}";
                 $('#edit_logo_preview').attr('src', logoSrc);
 
             } else if (type === 'sbu') {
-                $('#editModalTitle').text('Edit SBU Company');
                 $('#parent_bu_wrapper').show();
                 $('#parent_sbu_wrapper').hide();
                 $('#multi_org_wrapper').show();
 
-                $('#edit_company_name').attr('name', 'sbu_name').val(data.sbu_name || '');
-                $('#edit_company_name_bn').attr('name', 'sbu_name_bn').val(data.sbu_name_bn || '');
-                $('#edit_owner_name').attr('name', 'sbu_owner_name').val(data.sbu_owner_name || '');
-                $('#edit_owner_name_bn').attr('name', 'sbu_owner_name_bn').val(data.sbu_owner_name_bn || '');
-                $('#edit_code').attr('name', 'sbu_code').val(data.sbu_code || '');
-                $('#edit_business_type').attr('name', 'sbu_business_type').val(data.sbu_business_type || '');
-                $('#edit_establishment').attr('name', 'sbu_establishment').val(data.sbu_establishment || '');
-                $('#edit_phone').attr('name', 'sbu_phone').val(data.sbu_phone || '');
-                $('#edit_email').attr('name', 'sbu_email').val(data.sbu_email || '');
-                $('#edit_contact_name').attr('name', 'sbu_contact_name').val(data.sbu_contact_name || '');
-                $('#edit_contact_designation').attr('name', 'sbu_contact_designation').val(data.sbu_contact_designation || '');
-                $('#edit_contact_mobile').attr('name', 'sbu_contact_mobile').val(data.sbu_contact_mobile || '');
-                $('#edit_contact_email').attr('name', 'sbu_contact_email').val(data.sbu_contact_email || '');
-                $('#edit_full_address').attr('name', 'sbu_full_address').val(data.sbu_full_address || '');
-                $('#edit_multi_org').attr('name', 'sbu_multi_org').val(data.sbu_multi_org !== undefined ? data.sbu_multi_org : '0');
+                $('#edit_company_name').attr('name', 'sbu_name').val(isEdit ? (data.sbu_name || '') : '');
+                $('#edit_company_name_bn').attr('name', 'sbu_name_bn').val(isEdit ? (data.sbu_name_bn || '') : '');
+                $('#edit_owner_name').attr('name', 'sbu_owner_name').val(isEdit ? (data.sbu_owner_name || '') : '');
+                $('#edit_owner_name_bn').attr('name', 'sbu_owner_name_bn').val(isEdit ? (data.sbu_owner_name_bn || '') : '');
+                $('#edit_code').attr('name', 'sbu_code').val(isEdit ? (data.sbu_code || '') : '');
+                $('#edit_business_type').attr('name', 'sbu_business_type').val(isEdit ? (data.sbu_business_type || '') : '');
+                $('#edit_establishment').attr('name', 'sbu_establishment').val(isEdit ? (data.sbu_establishment || '') : '');
+                $('#edit_phone').attr('name', 'sbu_phone').val(isEdit ? (data.sbu_phone || '') : '');
+                $('#edit_email').attr('name', 'sbu_email').val(isEdit ? (data.sbu_email || '') : '');
+                $('#edit_contact_name').attr('name', 'sbu_contact_name').val(isEdit ? (data.sbu_contact_name || '') : '');
+                $('#edit_contact_designation').attr('name', 'sbu_contact_designation').val(isEdit ? (data.sbu_contact_designation || '') : '');
+                $('#edit_contact_mobile').attr('name', 'sbu_contact_mobile').val(isEdit ? (data.sbu_contact_mobile || '') : '');
+                $('#edit_contact_email').attr('name', 'sbu_contact_email').val(isEdit ? (data.sbu_contact_email || '') : '');
+                $('#edit_full_address').attr('name', 'sbu_full_address').val(isEdit ? (data.sbu_full_address || '') : '');
+                $('#edit_multi_org').attr('name', 'sbu_multi_org').val(isEdit && data.sbu_multi_org !== undefined ? data.sbu_multi_org : '0');
 
-                $('#edit_parent_bu').val(data.bu_id || '');
+                $('#edit_parent_bu').val(isEdit ? (data.bu_id || '') : '');
 
-                var logoSrc = data.sbu_logo_path ? '/' + data.sbu_logo_path.replace(/^\/+/, '') : "{{ asset('resources/images/appimages/logoplus.png') }}";
+                var logoSrc = (isEdit && data.sbu_logo_path) ? '/' + data.sbu_logo_path.replace(/^\/+/, '') : "{{ asset('resources/images/appimages/logoplus.png') }}";
                 $('#edit_logo_preview').attr('src', logoSrc);
 
             } else if (type === 'bo') {
-                $('#editModalTitle').text('Edit BO Company');
                 $('#parent_bu_wrapper').show();
                 $('#parent_sbu_wrapper').show();
                 $('#multi_org_wrapper').hide();
 
-                $('#edit_company_name').attr('name', 'brand_name').val(data.brand_name || '');
-                $('#edit_company_name_bn').attr('name', 'brand_name_bn').val(data.brand_name_bn || '');
-                $('#edit_owner_name').attr('name', 'brand_owner_name').val(data.brand_owner_name || '');
-                $('#edit_owner_name_bn').attr('name', 'brand_owner_name_bn').val(data.brand_owner_name_bn || '');
-                $('#edit_code').attr('name', 'brand_code').val(data.brand_code || '');
-                $('#edit_business_type').attr('name', 'brand_business_type').val(data.brand_business_type || '');
-                $('#edit_establishment').attr('name', 'brand_establishment').val(data.brand_establishment || '');
-                $('#edit_phone').attr('name', 'brand_phone').val(data.brand_phone || '');
-                $('#edit_email').attr('name', 'brand_email').val(data.brand_email || '');
-                $('#edit_contact_name').attr('name', 'brand_contact_name').val(data.brand_contact_name || '');
-                $('#edit_contact_designation').attr('name', 'brand_contact_designation').val(data.brand_contact_designation || '');
-                $('#edit_contact_mobile').attr('name', 'brand_contact_mobile').val(data.brand_contact_mobile || '');
-                $('#edit_contact_email').attr('name', 'brand_contact_email').val(data.brand_contact_email || '');
-                $('#edit_full_address').attr('name', 'brand_full_address').val(data.brand_full_address || '');
+                $('#edit_company_name').attr('name', 'brand_name').val(isEdit ? (data.brand_name || '') : '');
+                $('#edit_company_name_bn').attr('name', 'brand_name_bn').val(isEdit ? (data.brand_name_bn || '') : '');
+                $('#edit_owner_name').attr('name', 'brand_owner_name').val(isEdit ? (data.brand_owner_name || '') : '');
+                $('#edit_owner_name_bn').attr('name', 'brand_owner_name_bn').val(isEdit ? (data.brand_owner_name_bn || '') : '');
+                $('#edit_code').attr('name', 'brand_code').val(isEdit ? (data.brand_code || '') : '');
+                $('#edit_business_type').attr('name', 'brand_business_type').val(isEdit ? (data.brand_business_type || '') : '');
+                $('#edit_establishment').attr('name', 'brand_establishment').val(isEdit ? (data.brand_establishment || '') : '');
+                $('#edit_phone').attr('name', 'brand_phone').val(isEdit ? (data.brand_phone || '') : '');
+                $('#edit_email').attr('name', 'brand_email').val(isEdit ? (data.brand_email || '') : '');
+                $('#edit_contact_name').attr('name', 'brand_contact_name').val(isEdit ? (data.brand_contact_name || '') : '');
+                $('#edit_contact_designation').attr('name', 'brand_contact_designation').val(isEdit ? (data.brand_contact_designation || '') : '');
+                $('#edit_contact_mobile').attr('name', 'brand_contact_mobile').val(isEdit ? (data.brand_contact_mobile || '') : '');
+                $('#edit_contact_email').attr('name', 'brand_contact_email').val(isEdit ? (data.brand_contact_email || '') : '');
+                $('#edit_full_address').attr('name', 'brand_full_address').val(isEdit ? (data.brand_full_address || '') : '');
 
-                if (data.sbu_id) {
+                if (isEdit && data.sbu_id) {
                     var sbuOption = $('#edit_parent_sbu option[value="' + data.sbu_id + '"]');
                     var parentBuId = sbuOption.attr('data-bu-id');
                     if (parentBuId) {
@@ -410,7 +447,7 @@
                     $('#edit_parent_sbu').val('');
                 }
 
-                var logoSrc = data.brand_logo_path ? '/' + data.brand_logo_path.replace(/^\/+/, '') : "{{ asset('resources/images/appimages/logoplus.png') }}";
+                var logoSrc = (isEdit && data.brand_logo_path) ? '/' + data.brand_logo_path.replace(/^\/+/, '') : "{{ asset('resources/images/appimages/logoplus.png') }}";
                 $('#edit_logo_preview').attr('src', logoSrc);
             }
         }
@@ -574,7 +611,7 @@
                         }
                     });
 
-                    $(window).on('scroll resize', function () {
+                    $(window).add('.modal, .modal-body').on('scroll resize', function () {
                         hide();
                     });
                 } else {

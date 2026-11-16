@@ -1,6 +1,6 @@
 {{-- Edit Company Modal --}}
 <div id="editCompanyModal" class="modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title fw-bold fs-base me-auto" id="editModalTitle">Edit Company</h5>
@@ -152,7 +152,7 @@
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary px-4">Save Changes</button>
+                    <button type="submit" id="editModalSubmitBtn" class="btn btn-primary px-4">Save Changes</button>
                 </div>
             </form>
         </div>

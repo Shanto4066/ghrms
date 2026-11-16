@@ -28,6 +28,12 @@
 <div class="intro-y g-col-12">
     <div class="box">
         <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fs-base fw-bold text-gray-700 m-0">All Companies</h3>
+                <button type="button" class="btn btn-sm btn-primary" onclick="openAddCompanyModal()">
+                    <i class="fa-solid fa-plus me-1"></i> Add Company
+                </button>
+            </div>
             <div class="table-responsive">
                 <table id="buLevelListTable"
                     class="table border table-bordered table-striped table-hover">
