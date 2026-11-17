@@ -79,6 +79,7 @@ class DesignationsController extends Controller
 
             $designations = new designations();
             $designations->desig_name = $request->desig_name;
+            $designations->desig_name_bn = $request->desig_name_bn;
             $designations->attachment_path = '/resources/files/desig/' . $fileName;
             $designations->file_name = $fileName;
             $designations->jd = Purifier::clean($request->get('jd'));
@@ -91,6 +92,7 @@ class DesignationsController extends Controller
         } else {
             $designations = new designations();
             $designations->desig_name = $request->desig_name;
+            $designations->desig_name_bn = $request->desig_name_bn;
             $designations->attachment_path = '';
             $designations->file_name = '';
             $designations->jd = Purifier::clean($request->get('jd'));
@@ -195,6 +197,7 @@ class DesignationsController extends Controller
             //update Desig
             designations::where('id', $desigId)->update([
                 'desig_name' => $desigName,
+                'desig_name_bn' => $request->desig_name_bn,
                 'updated_by' => $updatedby,
                 'jd' => $jd,
                 'attachment_path' => '/resources/files/desig/' . $fileName,
@@ -206,7 +209,7 @@ class DesignationsController extends Controller
             return redirect()->route('desiglist')->with($notify);
         } else {
             //update Desig
-            designations::where('id', $desigId)->update(['desig_name' => $desigName, 'updated_by' => $updatedby, 'jd' => $jd]);
+            designations::where('id', $desigId)->update(['desig_name' => $desigName, 'desig_name_bn'   => $request->desig_name_bn, 'updated_by' => $updatedby, 'jd' => $jd]);
             $notify = ['messege' => 'Successfully Updated.', 'alert-type' => 's'];
 
             return redirect()->route('desiglist')->with($notify);

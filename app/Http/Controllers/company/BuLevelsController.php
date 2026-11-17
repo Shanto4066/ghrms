@@ -151,6 +151,9 @@ class BuLevelsController extends Controller
                 company_bu_levels::find($request->buID)->update(
                     [
                         'bu_name' => $request->bu_name,
+                        'bu_name_bn' => $request->bu_name_bn,
+                        'bu_owner_name' => $request->bu_owner_name,
+                        'bu_owner_name_bn' => $request->bu_owner_name_bn,
                         'bu_code' => $request->bu_code,
                         'bu_business_type' => $request->bu_business_type,
                         'bu_establishment' => $request->bu_establishment,
@@ -202,6 +205,9 @@ class BuLevelsController extends Controller
                 company_bu_levels::find($request->buID)->update(
                     [
                         'bu_name' => $request->bu_name,
+                        'bu_name_bn' => $request->bu_name_bn,
+                        'bu_owner_name' => $request->bu_owner_name,
+                        'bu_owner_name_bn' => $request->bu_owner_name_bn,
                         'bu_code' => $request->bu_code,
                         'bu_business_type' => $request->bu_business_type,
                         'bu_establishment' => $request->bu_establishment,

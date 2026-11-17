@@ -12,11 +12,18 @@
                 <form method="POST" enctype="multipart/form-data" action="{{ route('desig.store') }}">
                     @csrf
                     <div class="row align-items-center">
-                        <div class="mt-3 fw-medium">
+                        <div class="mt-3 fw-medium col-12 col-md-6 col-lg-6">
                             <label for="oEmail">Designation Name</label>
                             <input id="oEmail" name="desig_name" type="text" value="{{ old('desig_name') }}"
                                 onkeyup="this.value = initCap(this.value);" class="form-control"
                                 placeholder="Enter Designation">
+                        </div>
+
+                        <div class="mt-3 fw-medium col-12 col-md-6 col-lg-6">
+                            <label for="desig_name_bn">পদবীর নাম</label>
+                            <input id="desig_name_bn" name="desig_name_bn" type="text"
+                                value="{{ old('desig_name_bn') }}" class="form-control"
+                                placeholder="পদবীর নাম লিখুন">
                         </div>
 
 
@@ -53,10 +60,12 @@
 @endsection
 
 @section('script')
+    <script src="{{ asset('/resources/js/avro-v1.1.4.min.js') }}"></script>
     <script type="text/javascript">
-
+        
         CKEDITOR.replace( 'editor' );
         CKEDITOR.instances.editor.setData( '{!!html_entity_decode(old("jd"))!!}' );
+        
         @if (!empty($errors->all()))
             @foreach ($errors->all() as $eerror)
                 message("{{ $eerror }}", '#FF0000', 'white', 'error', 'error');
@@ -75,5 +84,12 @@
                     break;
             }
         @endif
+
+        document.getElementById('oEmail').addEventListener('input', function () {
+            var englishVal = this.value;
+            if (typeof OmicronLab !== 'undefined' && OmicronLab.Avro && OmicronLab.Avro.Phonetic) {
+                document.getElementById('desig_name_bn').value = OmicronLab.Avro.Phonetic.parse(englishVal);
+            }
+        });
     </script>
 @endsection

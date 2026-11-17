@@ -93,6 +93,26 @@
                 border-style: solid;
             }
 
+            .field-set-personal-info {
+                border-color: #4a6fd65c;
+                border-style: solid;
+            }
+
+            .field-set-company-info {
+                border-color: #a74eff73;
+                border-style: solid;
+            }
+
+            .field-set-identity-info {
+                border-color: #277aee5c;
+                border-style: solid;
+            }
+
+            .field-set-address-info {
+                border-color: #3bfb5d75;
+                border-style: solid;
+            }
+
             .form-check-input[type=radio] {
                 border-color: #000;
             }
@@ -259,6 +279,49 @@
 
             #salary-distribution-table tbody tr:hover {
                 background-color: #f5f5f5;
+            }
+
+            /* Transliteration Suggestion Menu */
+            .translit-suggestions-menu {
+                position: absolute;
+                z-index: 9999;
+                background: #ffffff;
+                border: 1px solid #dcdfe6;
+                border-radius: 6px;
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+                list-style: none;
+                margin: 4px 0 0 0;
+                padding: 4px 0;
+                min-width: 180px;
+                font-size: 14px;
+                display: none;
+            }
+
+            .translit-suggestions-menu li {
+                padding: 7px 12px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                transition: background-color 0.15s ease;
+                color: #2d3748;
+            }
+
+            .translit-suggestions-menu li.active,
+            .translit-suggestions-menu li:hover {
+                background-color: #f0f4ff;
+                color: #34328f;
+                font-weight: 500;
+            }
+
+            .translit-suggestions-menu li .num-key {
+                font-size: 11px;
+                color: #718096;
+                background: #edf2f7;
+                border-radius: 3px;
+                padding: 1px 5px;
+                margin-right: 8px;
+                font-weight: 600;
             }
         </style>
     @endpush
@@ -560,6 +623,21 @@
                 <div class="d-flex align-items-center p-5 border-bottom border-gray-200 dark-border-dark-5 rounded"
                     style="background: #34328f; color: white;">
                     <h2 id="TabFormTitle" class="fw-medium fs-base me-auto">General</h2>
+
+                    <!-- Language Switcher Pill (Consistent with project style) -->
+                    <div id="lang-switcher" class="btn-group rounded-pill p-1 mx-auto" role="group" style="background: rgba(255, 255, 255, 0.18);">
+                        <button type="button" id="btn-sw-en" onclick="switchActiveTabLang('en')"
+                            class="btn btn-sm rounded-pill px-3 fw-medium"
+                            style="background: #ffffff; color: #34328f; transition: all 0.2s;">
+                            English
+                        </button>
+                        <button type="button" id="btn-sw-bn" onclick="switchActiveTabLang('bn')"
+                            class="btn btn-sm rounded-pill px-3 fw-medium"
+                            style="background: transparent; color: #ffffff; transition: all 0.2s;">
+                            বাংলা <span class="badge bg-light text-dark rounded-pill ms-1" id="bnCountBadge">0/9</span>
+                        </button>
+                    </div>
+
                     <div class="form-check form-switch w-full w-sm-auto ms-sm-auto mt-3 mt-sm-0 ps-0">
                         <label class="form-check-label ms-0 ms-sm-2 w3-text-white" for="show-example-2">Employee
                             Status</label>
@@ -586,1178 +664,13 @@
 
                     {{-- general --}}
 
-                    <div class="tab-pane fade show active" id="v-pills-home" role="tabpanel" aria-labelledby="General">
-                        <form action="" id="form_general">
-                            <div class="container-fluid">
-
-                                <div class="row">
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <input type="text" id="f_name" oninput="username()"
-                                                    class="form-control" form="form_general"
-                                                    placeholder="Enter First Name" value="{{ $emp->f_name ?? '' }}"
-                                                    name="f_name" autocomplete="off">
-                                                <label for="f_name">First Name</label>
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                    <input type="hidden" name="id" id="form_general_id"
-                                        form="form_general"value="{{ $emp->id ?? '' }}">
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <input type="text" id="m_name" oninput="username()"
-                                                    class="form-control" form="form_general"
-                                                    placeholder="Enter Middle Name" name="m_name"
-                                                    @isset($emp)
-                                                        value="{{ $emp->m_name }}"
-                                                    @endisset
-                                                    autocomplete="off">
-                                                <label for="m_name">Middle Name</label>
-                                            </div>
-
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <input type="text" form="form_general" id="l_name"
-                                                    oninput="username()" class="form-control"
-                                                    placeholder="Enter Last Name" name="l_name" autocomplete="off"
-                                                    @isset($emp)
-                                                        value="{{ $emp->l_name }}"
-                                                    @endisset>
-                                                <label for="l_name">Last Name</label>
-                                            </div>
-
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <input type="text" form="form_general" id="full_name"
-                                                    class="form-control" readonly placeholder="Enter Full Name"
-                                                    name="full_name" value="{{ $emp->full_name ?? '' }}"
-                                                    autocomplete="off">
-                                                <label for="full_name">Full Name</label>
-                                            </div>
-
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-label-group in-border mt-3">
-                                            <select form="form_general" class="custom-select w-100 form-control select2"
-                                                id="emp_category" name="emp_category">
-                                                <option value="">Choose...</option>
-                                                <option
-                                                    @isset($emp)
-                                                {{ $emp->emp_category == 'Management' ? 'selected' : '' }}
-                                                @endisset
-                                                    value="Management">Management</option>
-                                                <option
-                                                    @isset($emp)
-                                                {{ $emp->emp_category == 'Non Management' ? 'selected' : '' }}
-                                                @endisset
-                                                    value="Non Management">Non Management</option>
-                                            </select>
-                                            <label for="emp_category">Category</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4 mt-3">
-
-                                        <div class="d-flex flex-coloumn flex-sm-row border rounded-2 border-2 p-1">
-                                            <label for="exampleInputEmail1" class="pb-1 fw-medium">Gender: </label>
-                                            &nbsp;
-                                            <div class="form-check me-2">
-                                                <input id="radio-switch-4"
-                                                    @isset($emp) {{ $emp->gender == 'MALE' ? 'checked' : '' }}                                                 @endisset
-                                                    class="form-check-input" type="radio" name="gender"
-                                                    form="form_general" value="MALE">
-                                                <label class="form-check-label" for="radio-switch-4">Male</label>
-                                            </div>
-                                            <div class="form-check me-2">
-                                                <input id="radio-switch-5"
-                                                    @isset($emp) {{ $emp->gender == 'FEMALE' ? 'checked' : '' }}                                                 @endisset
-                                                    form="form_general" class="form-check-input" type="radio"
-                                                    name="gender" value="FEMALE">
-                                                <label class="form-check-label" for="radio-switch-5">Female</label>
-                                            </div>
-                                            <div class="form-check me-2">
-                                                <input id="radio-switch-5"
-                                                    @isset($emp) {{ $emp->gender == 'Other' ? 'checked' : '' }}                                                 @endisset
-                                                    form="form_general" class="form-check-input" type="radio"
-                                                    name="gender" value="Other">
-                                                <label class="form-check-label" for="radio-switch-5">Other</label>
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-                                    <input type="hidden" id="gen_emp_id" value="{{ $emp ? 0 : 1 }}">
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-label-group in-border mt-3">
-                                            <select form="form_general" class="custom-select w-100 form-control select2"
-                                                onchange="getCompany($('#gen_emp_id').val(),this.value)" id="company_type"
-                                                name="company_type">
-                                                <option value="">Choose...</option>
-
-                                                @if (in_array('BU', $allowedCompanyTypes ?? ['BU', 'SBU', 'BO']))
-                                                <option
-                                                    @isset($emp){{ $emp->company_type == 'BU' ? 'selected' : '' }}                                                @endisset
-                                                    value="BU">BU</option>
-                                                @endif
-                                                @if (in_array('SBU', $allowedCompanyTypes ?? ['BU', 'SBU', 'BO']))
-                                                <option
-                                                    @isset($emp){{ $emp->company_type == 'SBU' ? 'selected' : '' }}                                                @endisset
-                                                    value="SBU">SBU</option>
-                                                @endif
-                                                @if (in_array('BO', $allowedCompanyTypes ?? ['BU', 'SBU', 'BO']))
-                                                <option
-                                                    @isset($emp){{ $emp->company_type == 'BO' ? 'selected' : '' }}                                                @endisset
-                                                    value="BO">BO</option>
-                                                @endif
-                                            </select>
-                                            <label for="company_type">Company Type</label>
-                                        </div>
-                                    </div>
-
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-label-group in-border mt-3">
-                                            <select form="form_general" class="custom-select w-100 form-control select2"
-                                                onchange="getMaxEmp($('#gen_emp_id').val(),this.options[this.selectedIndex].getAttribute('data-value'))"
-                                                id="company_id" name="company_id">
-                                                <option selected value="">Choose...</option>
-                                            </select>
-                                            <label for="company_id">Company Name</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-2 ">
-                                        <div class="form-group">
-                                            <div class="form-label-group in-border mt-3">
-                                                <input type="text" form="form_general" id="machine_id"
-                                                    class="form-control" readonly placeholder="Enter Company Name"
-                                                    name="machine_id" value="{{ $emp->machine_id ?? '' }}"
-                                                    autocomplete="off" value="">
-                                                <label for="machine_id">Emp-ID</label>
-                                            </div>
-
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-2">
-                                        <div class="form-group">
-                                            <div class="form-label-group in-border mt-3">
-                                                <input type="text" form="form_general" id="emp_code"
-                                                    class="form-control" placeholder="Enter Company Name" name="emp_code"
-                                                    autocomplete="off" value="{{ $emp->emp_code ?? '' }}">
-                                                <label for="emp_code">Emp Code</label>
-                                            </div>
-
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-label-group in-border mt-3">
-                                            <select form="form_general" class="custom-select w-100 form-control select2"
-                                                id="marital_status" name="marital_status">
-                                                <option selected value="">Choose...</option>
-                                                <option
-                                                    @isset($emp)
-                                                    {{ $emp->marital_status == 'Married' ? 'selected' : '' }}
-                                                    @endisset
-                                                    value="Married">Married</option>
-                                                <option
-                                                    @isset($emp)
-                                                    {{ $emp->marital_status == 'Single' ? 'selected' : '' }}
-                                                @endisset
-                                                    value="Single">Single</option>
-                                                <option
-                                                    @isset($emp)
-                                                    {{ $emp->marital_status == 'Divorce' ? 'selected' : '' }}
-                                                @endisset
-                                                    value="Divorce">Divorce</option>
-                                                <option
-                                                    @isset($emp)
-                                                    {{ $emp->marital_status == 'Widow' ? 'selected' : '' }}
-                                                @endisset
-                                                    value="Widow">Widow</option>
-                                                <option
-                                                    @isset($emp)
-                                                {{ $emp->marital_status == 'Not Disclosed' ? 'selected' : '' }}
-                                                @endisset
-                                                    value="Not Disclosed">Not Disclosed</option>
-                                            </select>
-                                            <label for="marital_status">Marital Status</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-label-group in-border mt-3">
-                                            <select form="form_general" class="custom-select w-100 form-control select2"
-                                                id="blood_group" name="blood_group">
-                                                <option value="">Select Blood Group</option>
-                                                <option
-                                                    @isset($emp) {{ $emp->blood_group == 'A+' ? 'selected' : '' }}                                                    @endisset
-                                                    value="A+">A+
-                                                </option>
-                                                <option
-                                                    @isset($emp) {{ $emp->blood_group == 'A-' ? 'selected' : '' }}                                                    @endisset
-                                                    value="A-">A-
-                                                </option>
-                                                <option
-                                                    @isset($emp) {{ $emp->blood_group == 'B+' ? 'selected' : '' }}                                                    @endisset
-                                                    value="B+">B+
-                                                </option>
-                                                <option
-                                                    @isset($emp) {{ $emp->blood_group == 'B-' ? 'selected' : '' }}                                                    @endisset
-                                                    value="B-">B-
-                                                </option>
-                                                <option
-                                                    @isset($emp) {{ $emp->blood_group == 'O+' ? 'selected' : '' }}                                                    @endisset
-                                                    value="O+">O+
-                                                </option>
-                                                <option
-                                                    @isset($emp) {{ $emp->blood_group == 'O-' ? 'selected' : '' }}                                                    @endisset
-                                                    value="O-">O-
-                                                </option>
-                                                <option
-                                                    @isset($emp) {{ $emp->blood_group == 'AB+' ? 'selected' : '' }}                                                    @endisset
-                                                    value="AB+">
-                                                    AB+</option>
-                                                <option
-                                                    @isset($emp) {{ $emp->blood_group == 'AB-' ? 'selected' : '' }}                                                    @endisset
-                                                    value="AB-">
-                                                    AB-</option>
-                                            </select>
-                                            <label for="blood_group">Blood Group</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-2">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <input type="text" form="form_general" id="dob"
-                                                    class="form-control"
-                                                    @isset($emp)
-                                                    @if ($emp->dob)
-
-                                                    value="{{ date_format(new DateTime($emp->dob), 'd-M-Y') }}"
-                                                    @endif
-                                                    @endisset
-                                                    placeholder="Date Of Birth" name="dob" autocomplete="off">
-
-                                                <label for="dob">DOB</label>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-2">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <input type="text" form="form_general" id="birth_place"
-                                                    class="form-control" placeholder="Enter Birth Place"
-                                                    name="birth_place" autocomplete="off">
-                                                <label for="birth_place">Birth Place</label>
-                                            </div>
-                                        </div>
-
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-label-group in-border mt-3">
-                                            <select class="custom-select w-100 form-control select2" form="form_general"
-                                                id="religion" name="religion">
-
-                                                <option value="" selected>Select Religion</option>
-                                                <option
-                                                    @isset($emp)
-                                                    {{ $emp->religion == 'African Traditional Diasporic' ? 'selected' : '' }}
-                                                @endisset
-                                                    value="African Traditional Diasporic">African Traditional Diasporic
-                                                </option>
-                                                <option
-                                                    @isset($emp)
-                                                {{ $emp->religion == 'Agnostic' ? 'selected' : '' }}
-                                                @endisset
-                                                    value="Agnostic">Agnostic</option>
-                                                <option
-                                                    @isset($emp)
-                                                {{ $emp->religion == 'Atheist' ? 'selected' : '' }}
-                                                @endisset
-                                                    value="Atheist">Atheist</option>
-                                                <option
-                                                    @isset($emp)
-                                                {{ $emp->religion == "Baha'i" ? 'selected' : '' }}
-                                                @endisset
-                                                    value="Baha'i">Baha'i</option>
-                                                <option
-                                                    @isset($emp)
-                                                {{ $emp->religion == 'Buddhism' ? 'selected' : '' }}
-                                                @endisset
-                                                    value="Buddhism">Buddhism</option>
-                                                <option
-                                                    @isset($emp)
-                                                {{ $emp->religion == 'Cao Dai' ? 'selected' : '' }}
-                                                @endisset
-                                                    value="Cao Dai">Cao Dai</option>
-                                                <option
-                                                    @isset($emp)
-                                                {{ $emp->religion == 'Chinese traditional religion' ? 'selected' : '' }}
-                                                @endisset
-                                                    value="Chinese traditional religion">Chinese traditional religion
-                                                </option>
-                                                <option
-                                                    @isset($emp)
-                                                {{ $emp->religion == 'Christianity' ? 'selected' : '' }}
-                                                @endisset
-                                                    value="Christianity">Christianity</option>
-                                                <option
-                                                    @isset($emp)
-                                                {{ $emp->religion == 'Hinduism' ? 'selected' : '' }}
-                                                @endisset
-                                                    value="Hinduism">Hinduism</option>
-                                                <option
-                                                    @isset($emp)
-                                                {{ $emp->religion == 'Islam' ? 'selected' : '' }}
-                                                @endisset
-                                                    value="Islam">Islam</option>
-                                                <option
-                                                    @isset($emp)
-                                                {{ $emp->religion == 'Jainism' ? 'selected' : '' }}
-                                                @endisset
-                                                    value="Jainism">Jainism</option>
-                                                <option
-                                                    @isset($emp) {{ $emp->religion == 'Juche' ? 'selected' : '' }} @endisset
-                                                    value="Juche">Juche</option>
-
-                                                <option
-                                                    @isset($emp) {{ $emp->religion == 'Judaism' ? 'selected' : '' }} @endisset
-                                                    value="Judaism">Judaism</option>
-                                                <option
-                                                    @isset($emp) {{ $emp->religion == 'Neo-Paganism' ? 'selected' : '' }} @endisset
-                                                    value="Neo-Paganism">Neo-Paganism</option>
-                                                <option
-                                                    @isset($emp) {{ $emp->religion == 'Nonreligious' ? 'selected' : '' }} @endisset
-                                                    value="Nonreligious">Nonreligious</option>
-
-                                                <option
-                                                    @isset($emp) {{ $emp->religion == 'Rastafarianism' ? 'selected' : '' }} @endisset
-                                                    value="Rastafarianism">Rastafarianism</option>
-                                                <option
-                                                    @isset($emp) {{ $emp->religion == 'Secular' ? 'selected' : '' }} @endisset
-                                                    value="Secular">Secular</option>
-                                                <option
-                                                    @isset($emp) {{ $emp->religion == 'Shinto' ? 'selected' : '' }} @endisset
-                                                    value="Shinto">Shinto</option>
-                                                <option
-                                                    @isset($emp) {{ $emp->religion == 'Sikhism' ? 'selected' : '' }} @endisset
-                                                    value="Sikhism">Sikhism</option>
-                                                <option
-                                                    @isset($emp) {{ $emp->religion == 'Spiritism' ? 'selected' : '' }} @endisset
-                                                    value="Spiritism">Spiritism</option>
-                                                <option
-                                                    @isset($emp) {{ $emp->religion == 'Tenrikyo' ? 'selected' : '' }} @endisset
-                                                    value="Tenrikyo">Tenrikyo</option>
-                                                <option
-                                                    @isset($emp) {{ $emp->religion == 'Unitarian-Universalism' ? 'selected' : '' }} @endisset
-                                                    value="Unitarian-Universalism">Unitarian-Universalism</option>
-                                                <option
-                                                    @isset($emp) {{ $emp->religion == 'Zoroastrianism' ? 'selected' : '' }} @endisset
-                                                    value="Zoroastrianism">Zoroastrianism</option>
-                                                <option
-                                                    @isset($emp) {{ $emp->religion == 'Primal-indigenous' ? 'selected' : '' }} @endisset
-                                                    value="Primal-indigenous">Primal-indigenous</option>
-                                                <option
-                                                    @isset($emp) {{ $emp->religion == 'Other' ? 'selected' : '' }} @endisset
-                                                    value="Other">Other</option>
-                                            </select>
-                                            <label for="religion">Religion</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <input type="text" id="nationality" form="form_general"
-                                                    class="form-control" placeholder="Nationality"
-                                                    value="{{ $emp->nationality ?? '' }}" name="nationality"
-                                                    autocomplete="off">
-                                                <label for="nationality">Nationality</label>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <input type="text" id="nid" class="form-control"
-                                                    form="form_general" placeholder="National ID"
-                                                    @isset($emp)
-                                                    value="{{ $emp->nid }}"
-                                                    @endisset
-                                                    name="nid" autocomplete="off">
-                                                <label for="nid">National ID</label>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <input type="text" id="tin" class="form-control"
-                                                    form="form_general" placeholder="TIN No." name="tin"
-                                                    value="{{ $emp->tin ?? '' }}" autocomplete="off">
-                                                <label for="tin">TIN No.</label>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <input type="text" id="passrort_no" class="form-control"
-                                                    form="form_general" placeholder="Passport No." name="passrort_no"
-                                                    value="{{ $emp->passrort_no ?? '' }}" autocomplete="off">
-                                                <label for="passrort_no">Passport No.</label>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <input type="text" id="passport_expiry" form="form_general"
-                                                    class="form-control" placeholder="Passport Expiry Date"
-                                                    value="{{ $emp->passport_expiry ?? '' }}" name="passport_expiry"
-                                                    autocomplete="off">
-
-                                                <label for="passport_expiry">Passport Expiry Date</label>
-                                            </div>
-                                        </div>
-
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-label-group in-border mt-3">
-                                            <select class="custom-select w-100 form-control select2" id="shift_id"
-                                                form="form_general" name="shift_id">
-                                                <option value="">Select Shift</option>
-                                                @foreach ($allShifts as $shift)
-                                                    <option
-                                                        @isset($emp)
-                                                        {{ $shift->id == $emp->shift_id ? 'selected' : '' }}
-                                                @endisset
-                                                        value="{{ $shift->id }}">{{ $shift->shift_name }}</option>
-                                                @endforeach
-                                            </select>
-                                            <label for="shift">Shift</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-label-group in-border mt-3">
-                                            <select class="custom-select w-100 form-control select2" id="country"
-                                                form="form_general" name="country">
-                                                <option>Select Country</option>
-                                                {!! Country('BD') !!}
-                                            </select>
-                                            <label for="country">Country</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-2">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <input type="text" id="division" class="form-control"
-                                                    form="form_general" placeholder="Home District" name="division"
-                                                    @isset($emp)
-                                                    value="{{ $emp->division }}"
-                                                    @endisset
-                                                    autocomplete="off">
-                                                <label for="division">Division</label>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-2">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <input type="text" id="district" class="form-control"
-                                                    form="form_general" placeholder="Home District" name="district"
-                                                    @isset($emp)
-                                                    value="{{ $emp->district }}"
-                                                    @endisset
-                                                    autocomplete="off">
-                                                <label for="district">District</label>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-8"></div>
-
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-md-4 col-sm-4 col-lg-4">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <select name="role_id" id="role_id" form="form_general"
-                                                    class="form-control select2">
-                                                    <option value="">Choose...</option>
-                                                    @foreach ($roles as $role)
-                                                        @isset($user_info)
-                                                            <option {{ $role->id == $user_info->role_id ? 'selected' : '' }}
-                                                                value="{{ $role->id }}">{{ ucfirst($role->name_en) }}
-                                                            </option>
-                                                        @else
-                                                            <option value="{{ $role->id }}">{{ ucfirst($role->name_en) }}
-                                                            </option>
-                                                        @endisset
-                                                    @endforeach
-                                                </select>
-                                                <label for="present_address">Role</label>
-
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-4 col-sm-4 col-lg-4">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <textarea name="present_address" form="form_general" class="form-control" id="present_address" cols="3"
-                                                    rows="2"> {{ $emp->present_address ?? '' }}  </textarea>
-                                                <label for="present_address">Present Address</label>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div
-                                        class="col-md-1 col-sm-1 col-lg-1 d-flex justify-content-center align-items-center">
-                                        <button type="button"
-                                            onclick="$('#permanent_address').val($('#present_address').val())"
-                                            class="btn btn-outline-info btn-sm hvr-sweep-to-right">Copy <i class="h-3 w-3"
-                                                data-feather="chevrons-right"></i></button>
-                                    </div>
-
-                                    <div class="col-md-3 col-sm-3 col-lg-3">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <textarea name="permanent_address" form="form_general" class="form-control" id="permanent_address" cols="3"
-                                                    rows="2"> {{ $emp->permanent_address ?? '' }} </textarea>
-                                                <label for="permanent_address">Permanent Addr.</label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="text-end mt-3">
-                                    <button type="button" onclick="FromsCheck()" id="gnr_form"
-                                        class="btn-hover-sm color-5 hvr-grow m-3"><i class="w-5 h-5"></i>
-                                        Save</button>
-                                </div>
-
-                            </div>
-                        </form>
-                    </div>
+                    @include('PIM.tab.general')
 
                     {{-- services --}}
-                    <div class="tab-pane fade" id="v-pills-service" role="tabpanel"
-                        aria-labelledby="v-pills-service-tab">
-                        <form action="" id="form_service" enctype="multipart/form-data">
-                            <div class="container-fluid">
-                                <input type="hidden" name="id" id="form_general_id" form="form_service"
-                                    value="{{ $emp->id ?? '' }}">
-
-                                <div class="row">
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-label-group in-border">
-                                            <select form="form_service" class="custom-select w-100 form-control select2"
-                                                id="designation" name="designation">
-                                                <option value="">Choose...</option>
-                                                @foreach ($designations as $designation)
-                                                    <option
-                                                        @isset($emp)
-                                                    {{ $emp->designation_id == $designation->id ? 'selected' : '' }}
-                                                @endisset
-                                                        value="{{ $designation->id }}">{{ $designation->desig_name }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-
-                                            <label for="designation">Designation</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-label-group in-border">
-                                            <select form="form_service" class="custom-select w-100 form-control select2"
-                                                id="department" name="department">
-                                                <option value="">Choose...</option>
-                                                @foreach ($departments as $department)
-                                                    <option
-                                                        @isset($emp)
-                                                        {{ $emp->department_id == $department->id ? 'selected' : '' }}
-                                                    @endisset
-                                                        value="{{ $department->id }}">{{ $department->depart_name }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                            <label for="department">Department</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-group">
-                                            <div class="form-label-group in-border">
-                                                <input form="form_service" type="text" id="gross"
-                                                    class="form-control" placeholder="Enter Gross" name="gross"
-                                                    value="{{ $emp->gross_salary ?? '' }}" autocomplete="off"
-                                                    {{ $salary_master->count() == 0 ? '' : 'readonly' }}>
-                                                <label for="tt8">Enter Gross</label>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-label-group in-border mt-3">
-                                            <select form="form_service" class="custom-select w-100 form-control select2"
-                                                id="employee_type" name="employee_status">
-                                                <option value="">Choose...</option>
-                                                @foreach ($emp_types as $emp_type)
-                                                    <option
-                                                        @isset($emp)
-                                                        {{ $emp->emp_type == $emp_type->id ? 'selected' : '' }}
-                                                    @endisset
-                                                        value="{{ $emp_type->id }}">
-                                                        {{ ucfirst($emp_type->name) }}</option>
-                                                @endforeach
-
-                                            </select>
-                                            <label for="employee_type">Employee Type</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-2">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <input form="form_service" type="text" id="joining_date"
-                                                    class="form-control" placeholder="Joining Date"
-                                                    value="{{ isset($emp->doj) && $emp->doj ? date_format(new DateTime($emp->doj), 'd-M-Y') : '' }}"
-                                                    name="joining_date" autocomplete="off">
-
-                                                <label for="joining_date">Joining Date</label>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-2">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <input form="form_service" type="text" id="probation"
-                                                    class="form-control" placeholder="Probation (Month)" name="probation"
-                                                    value="{{ $emp->probation_month ?? '' }}" autocomplete="off">
-                                                <label for="tt8">Probation (Month)</label>
-                                            </div>
-
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-2">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <input form="form_service" type="text" id="due_date"
-                                                    class="form-control" readonly placeholder="Due Date"
-                                                    value="{{ !empty($emp->confirmation_due) ? \Carbon\Carbon::parse($emp->confirmation_due)->format('d-M-Y') : '' }}"
-                                                    name="due_date" autocomplete="off">
-
-                                                <label for="due_date">Confirmation Due Date</label>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-2">
-                                        <div class="form-group mt-3">
-                                            <div class="form-label-group in-border">
-                                                <input form="form_service" type="text" id="confirmation_date"
-                                                    value="{{ !empty($emp->confirmation_date) ? \Carbon\Carbon::parse($emp->confirmation_date)->format('d-M-Y') : '' }}"
-                                                    class=" form-control" placeholder="" name="confirmation_date"
-                                                    autocomplete="off">
-
-                                                <label for="confirmation_date">Confirmation Date</label>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-label-group in-border mt-3">
-                                            <select form="form_service" class="custom-select w-100 form-control select2"
-                                                id="line_man" name="line_man">
-                                                <option value="">Choose...</option>
-                                                @foreach ($emps as $empd)
-                                                    <option
-                                                        @isset($emp)
-                                                        {{ $emp->line_manager == $empd->id ? 'selected' : '' }}
-                                                    @endisset
-                                                        value="{{ $empd->id }}">{{ $empd->full_name }}</option>
-                                                @endforeach
-                                            </select>
-                                            <label for="line_man">Line Manager</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-label-group in-border mt-3">
-                                            <select form="form_service" class="custom-select w-100 form-control select2"
-                                                id="hobu" name="hobu">
-                                                <option value="">Choose...</option>
-                                                @foreach ($emps as $empd)
-                                                    <option
-                                                        @isset($emp) {{ $emp->hobu == $empd->id ? 'selected' : '' }} @endisset
-                                                        value="{{ $empd->id }}">{{ $empd->full_name }}</option>
-                                                @endforeach
-                                            </select>
-                                            <label for="hobu">Hobu</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6 col-sm-6 col-lg-4">
-                                        <div class="form-label-group in-border mt-3">
-                                            <select form="form_service" class="custom-select w-100 form-control select2"
-                                                id="office_location" name="office_location">
-                                                <option value="">Choose...</option>
-
-                                                @foreach ($office_locations as $office_location)
-                                                    <option
-                                                        @isset($emp) {{ $emp->office_location == $office_location->id ? 'selected' : '' }} @endisset
-                                                        value="{{ $office_location->id }}">
-                                                        {{ $office_location->branch_name }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                            <label for="office_location">Office Location </label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-12 mt-3">
-                                        <label for="job_description_file"><b>Job Description</b></label>
-
-                                        @if (isset($emp) && $emp->jd_attachment_path)
-                                            <div class="mb-2">
-                                                <a href="{{ route('pim.job-description.download', $emp->id) }}"
-                                                    class="btn btn-outline-primary btn-sm">
-                                                    <i data-feather="download" class="w-4 h-4"></i> Download Job Description
-                                                </a>
-                                                <small class="text-muted ms-2">{{ $emp->jd_file_name }}</small>
-                                            </div>
-                                            <small class="text-muted d-block mb-1">Upload new file to replace</small>
-                                        @endif
-
-                                        <input form="form_service" type="file" id="job_description_file"
-                                            name="job_description_file" class="form-control mt-1"
-                                            accept=".jpg,.jpeg,.png,.gif,.pdf,.doc,.docx" autocomplete="off">
-                                    </div>
-
-                                    <div class="col-md-4 mt-3">
-                                        <label for="has_cof"><b>Has any Chief of Function(CoF)</b></label>
-                                        &nbsp;&nbsp;
-                                        <input class="form-check-input" type="checkbox" id="has_cof"
-                                            {{ isset($emp) && $emp->has_cof == 1 ? 'checked' : '' }} name="has_cof"
-                                            value="1">
-                                    </div>
-
-                                    <div
-                                        class="col-md-6 col-sm-6 col-lg-4 has-cof {{ isset($emp) && $emp->has_cof == 1 ? '' : 'd-none' }} ">
-                                        <div class="form-label-group in-border mt-3">
-                                            <select form="form_service" class="custom-select w-100 form-control select2"
-                                                id="cof" name="cof">
-                                                <option value="">Choose...</option>
-                                                @foreach ($emps as $empd)
-                                                    <option
-                                                        @isset($emp) {{ $emp->cof == $empd->id ? 'selected' : '' }} @endisset
-                                                        value="{{ $empd->id }}">{{ $empd->full_name }}</option>
-                                                @endforeach
-                                            </select>
-                                            <label for="cof">CoF</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="border-top border-theme-2 dark-border-dark-5 mt-2">
-                                        <p class="fw-bolder">Select special employee who can see this user attendance</p>
-                                        <div class="col-md-12 col-sm-12 col-lg-12">
-                                            <div class="form-label-group in-border mt-3">
-                                                <select form="form_service" class="form-control select2"
-                                                    id="special_user" name="special_user[]" multiple="multiple">
-                                                    <option value="">Choose...</option>
-                                                    @foreach ($emps as $empd)
-                                                        <option
-                                                            @foreach ($emp_service_multi as $item)
-                                                            {{ $item->emp_ids == $empd->id ? 'selected' : '' }} @endforeach
-                                                            value="{{ $empd->id }}">{{ $empd->full_name }}
-                                                            ({{ $empd->emp_code }})
-                                                        </option>
-                                                    @endforeach
-                                                </select>
-                                                <label for="office_location">Others Manager</label>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                                <div class="text-end mt-3">
-                                    <button onclick="serviceFormCheck();" type="button" id="serv_form"
-                                        class="btn-hover-sm color-5 hvr-grow m-3"><i class="w-5 h-5"></i>
-                                        Save</button>
-                                </div>
-
-                            </div>
-                        </form>
-                    </div>
+                    @include('PIM.tab.services')
 
                     {{-- education --}}
-                    <div class="tab-pane fade" id="v-pills-education" role="tabpanel"
-                        aria-labelledby="v-pills-education-tab">
-
-                        <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-                            <h2 class="fs-lg fw-medium me-auto"></h2>
-                            <div class="w-sm-auto d-flex mb-3">
-                                <button href="javascript:;" data-bs-toggle="modal" data-bs-target="#new-order-modal"
-                                    class="btn-hover-sm color-5 hvr-grow"><i data-feather="plus" class="w-6 h-6"></i>
-                                    New</button>
-                            </div>
-                        </div>
-
-                        <div class="container">
-                            <div class="container">
-                                <div class="table-responsive">
-                                    <table class="cell-border hover stripe table-sm" id="EntryTable">
-                                        <thead>
-                                            <tr>
-                                                <th class="text-center">#SL</th>
-                                                <th class="text-center">Degree Name</th>
-                                                <th class="text-center">Field Of Study (Major)</th>
-                                                <th class="text-center">Duration</th>
-                                                <th class="text-center">Institute Name</th>
-                                                <th class="text-center">Passing Year</th>
-                                                <th class="text-center">Result</th>
-                                                <th class="text-center">Board</th>
-                                                <th class="text-center">Action</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach ($emp_edus as $empEdu)
-                                                <tr>
-                                                    <td class="text-center">{{ $loop->index + 1 }}</td>
-                                                    <td class="text-center">{{ $empEdu->degree_name }}</td>
-                                                    <td class="text-center">{{ $empEdu->major }}</td>
-                                                    <td class="text-center">{{ $empEdu->duration }}</td>
-                                                    <td class="text-center">{{ $empEdu->institute_name }}</td>
-                                                    <td class="text-center">{{ $empEdu->passing_year }}</td>
-                                                    <td class="text-center">{{ $empEdu->result }}</td>
-                                                    <td class="text-center">{{ $empEdu->board ?? '-' }} </td>
-                                                    <td class="text-center">
-
-                                                        <div class="btn-group" role="group" aria-label="Basic example">
-                                                            {{-- <a href="" class="btn btn-sm btn-info hvr-grow "
-                                                                style="width: 50px;">
-                                                                <i class="ri-profile-line" style="color: #fff;"></i>
-                                                            </a> --}}
-
-                                                            <!-- Button trigger modal -->
-                                                            <button style="width: 50px;" type="button"
-                                                                class="btn btn-sm btn-info hvr-grow "
-                                                                data-bs-toggle="modal"
-                                                                data-bs-target="#previewModal{{ $empEdu->id }}">
-                                                                <i class="ri-profile-line" style="color: #fff;"></i>
-                                                            </button>
-
-                                                            <!-- preview modal -->
-                                                            <div class="modal fade" id="previewModal{{ $empEdu->id }}"
-                                                                tabindex="-1" aria-labelledby="exampleModalLabel"
-                                                                aria-hidden="true">
-                                                                <div class="modal-dialog modal-lg">
-                                                                    <div class="modal-content">
-                                                                        <div class="modal-header">
-                                                                            <h1 class="modal-title fs-5"
-                                                                                id="exampleModalLabel">Preview Certificate
-                                                                            </h1>
-                                                                            <button type="button" class="btn-close"
-                                                                                data-bs-dismiss="modal"
-                                                                                aria-label="Close"></button>
-                                                                        </div>
-                                                                        <div class="modal-body">
-                                                                            <div class="row">
-
-                                                                                <div class="col-md-10 offset-1">
-                                                                                    @if ($empEdu->file_type == 'pdf')
-                                                                                        <embed
-                                                                                            src="{{ asset('public/'.$empEdu->files) }}"
-                                                                                            width="600" height="500"
-                                                                                            alt="pdf" />
-                                                                                    @endif
-                                                                                    <img width="100%" width="100%"
-                                                                                        src="{{ asset('public/'.$empEdu->files) }}"
-                                                                                        alt="">
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="modal-footer">
-                                                                            <button type="button"
-                                                                                class="btn btn-secondary"
-                                                                                data-bs-dismiss="modal">Close</button>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-
-                                                            <style>
-                                                                .modal{
-                                                                    height: 200% !important;
-                                                                }
-                                                            </style>
-
-
-
-                                                            <button style="width: 50px;" type="button"
-                                                                class="btn btn-sm btn-primary hvr-grow"
-                                                                data-bs-toggle="modal"
-                                                                data-bs-target="#editEduModal{{ $empEdu->id }}">
-                                                                <i class="ri-edit-box-line"></i>
-                                                            </button>
-
-                                                            <!-- BEGIN: education Modal -->
-                                                            <div id="editEduModal{{ $empEdu->id }}"
-                                                                class="modal fade w3-animate-zoom" tabindex="-1"
-                                                                aria-hidden="true">
-                                                                <div class="modal-dialog modal-lg">
-                                                                    <div class="modal-content">
-                                                                        <!-- BEGIN: Modal Header -->
-                                                                        <div class="modal-header">
-                                                                            <h2 class="fw-medium fs-base me-auto">Edit
-                                                                                Education Details</h2>
-                                                                        </div>
-                                                                        <!-- END: Modal Header -->
-                                                                        <!-- BEGIN: Modal Body -->
-                                                                        <form action="{{ route('pim-education-store') }}"
-                                                                            method="post" enctype="multipart/form-data">
-                                                                            @csrf
-                                                                            <div class="modal-body">
-                                                                                <input type="hidden" name="emp_mid"
-                                                                                    id="form_education_id"
-                                                                                    @isset($emp) value="{{ $emp->id }}"  @endisset>
-                                                                                <input type="hidden" name="id"
-                                                                                    id=""
-                                                                                    value="{{ $empEdu->id }}">
-                                                                                <input type="hidden" name="updateCheck"
-                                                                                    id="" value="update">
-                                                                                <div class="row">
-                                                                                    <div
-                                                                                        class="col-md-6 col-sm-6 col-lg-4">
-                                                                                        <div class="form-group">
-                                                                                            <div
-                                                                                                class="form-label-group in-border">
-                                                                                                <input type="text"
-                                                                                                    id="degree_name"
-                                                                                                    class="form-control"
-                                                                                                    placeholder="Enter Degree Name"
-                                                                                                    value="{{ $empEdu->degree_name }}"
-                                                                                                    name="degree_name"
-                                                                                                    autocomplete="off">
-                                                                                                <label
-                                                                                                    for="tt8">Degree
-                                                                                                    Name</label>
-                                                                                            </div>
-
-                                                                                        </div>
-                                                                                    </div>
-
-                                                                                    <div
-                                                                                        class="col-md-6 col-sm-6 col-lg-4">
-                                                                                        <div class="form-group">
-                                                                                            <div
-                                                                                                class="form-label-group in-border">
-                                                                                                <input type="text"
-                                                                                                    id="major"
-                                                                                                    class="form-control"
-                                                                                                    placeholder="Enter Field Of Study (Major)"
-                                                                                                    name="major"
-                                                                                                    value="{{ $empEdu->major }}"
-                                                                                                    autocomplete="off">
-                                                                                                <label for="tt8">Field
-                                                                                                    Of Study (Major)</label>
-                                                                                            </div>
-
-                                                                                        </div>
-                                                                                    </div>
-
-                                                                                    <div
-                                                                                        class="col-md-6 col-sm-6 col-lg-4">
-                                                                                        <div class="form-group">
-                                                                                            <div
-                                                                                                class="form-label-group in-border">
-                                                                                                <input type="text"
-                                                                                                    id="edu_duration"
-                                                                                                    class="form-control"
-                                                                                                    placeholder="Enter Duration"
-                                                                                                    name="duration"
-                                                                                                    value="{{ $empEdu->duration }}"
-                                                                                                    autocomplete="off">
-                                                                                                <label
-                                                                                                    for="tt8">Duration</label>
-                                                                                            </div>
-
-                                                                                        </div>
-                                                                                    </div>
-
-                                                                                    <div
-                                                                                        class="col-md-6 col-sm-6 col-lg-4">
-                                                                                        <div class="form-group mt-2">
-                                                                                            <div
-                                                                                                class="form-label-group in-border">
-                                                                                                <input type="text"
-                                                                                                    id="institute_name"
-                                                                                                    class="form-control"
-                                                                                                    placeholder="Enter Institution Name"
-                                                                                                    name="institute_name"
-                                                                                                    value="{{ $empEdu->institute_name }}"
-                                                                                                    autocomplete="off">
-                                                                                                <label
-                                                                                                    for="tt8">Institution
-                                                                                                    Name</label>
-                                                                                            </div>
-
-                                                                                        </div>
-                                                                                    </div>
-
-                                                                                    <div
-                                                                                        class="col-md-6 col-sm-6 col-lg-4">
-                                                                                        <div class="form-group mt-2">
-                                                                                            <div
-                                                                                                class="form-label-group in-border">
-                                                                                                <input type="text"
-                                                                                                    id="passing_year"
-                                                                                                    class="form-control"
-                                                                                                    placeholder="Enter Passing Year"
-                                                                                                    value="{{ $empEdu->passing_year }}"
-                                                                                                    name="passing_year"
-                                                                                                    autocomplete="off">
-                                                                                                <label
-                                                                                                    for="tt8">Passing
-                                                                                                    Year</label>
-                                                                                            </div>
-
-                                                                                        </div>
-                                                                                    </div>
-
-                                                                                    <div
-                                                                                        class="col-md-6 col-sm-6 col-lg-4">
-                                                                                        <div class="form-group mt-2">
-                                                                                            <div
-                                                                                                class="form-label-group in-border">
-                                                                                                <input type="text"
-                                                                                                    id="edu_result"
-                                                                                                    class="form-control"
-                                                                                                    placeholder="Enter Result"
-                                                                                                    name="result"
-                                                                                                    value="{{ $empEdu->result }}"
-                                                                                                    autocomplete="off">
-                                                                                                <label
-                                                                                                    for="tt8">Result</label>
-                                                                                            </div>
-
-                                                                                        </div>
-                                                                                    </div>
-                                                                                    <div
-                                                                                        class="col-md-6 col-sm-6 col-lg-4">
-                                                                                        <div class="form-group mt-2">
-                                                                                            <div
-                                                                                                class="form-label-group in-border">
-                                                                                                <input type="text"
-                                                                                                    id="board"
-                                                                                                    class="form-control"
-                                                                                                    placeholder="Enter Board"
-                                                                                                    name="board"
-                                                                                                    value="{{ $empEdu->board }}"
-                                                                                                    autocomplete="off">
-                                                                                                <label
-                                                                                                    for="tt8">Board</label>
-                                                                                            </div>
-
-                                                                                        </div>
-                                                                                    </div>
-
-                                                                                    <div
-                                                                                        class="col-md-6 col-sm-6 col-lg-4">
-                                                                                        <div class="form-group mt-2">
-                                                                                            <div
-                                                                                                class="form-label-group in-border">
-                                                                                                <input type="file"
-                                                                                                    id="file"
-                                                                                                    class="form-control"
-                                                                                                    placeholder="Enter Certificate Upload"
-                                                                                                    name="file"
-                                                                                                    autocomplete="off">
-                                                                                                <label
-                                                                                                    for="tt8">Certificate
-                                                                                                    Upload</label>
-                                                                                            </div>
-
-                                                                                        </div>
-                                                                                    </div>
-
-                                                                                </div>
-                                                                            </div>
-                                                                            <!-- END: Modal Body -->
-                                                                            <!-- BEGIN: Modal Footer -->
-                                                                            <div class="modal-footer text-end">
-                                                                                <button type="button"
-                                                                                    data-bs-dismiss="modal"
-                                                                                    class="btn-hover-sm color-11 hvr-grow me-5"><i
-                                                                                        data-feather="x"
-                                                                                        class="w-5 h-5"></i>
-                                                                                    Cancel</button>
-                                                                                <button type="submit"
-                                                                                    class="btn-hover-sm color-5 hvr-grow toastrDefaultSuccess"><i
-                                                                                        data-feather="save"
-                                                                                        class="w-5 h-5"></i>
-                                                                                    Save</button>
-                                                                            </div>
-                                                                        </form>
-                                                                        <!-- END: Modal Footer -->
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <!-- END: education Modal -->
-
-                                                            
-                                                            <a href="{{ route('admin.deleteEducation',$empEdu->id) }}" style="width: 50px;" type="button"
-                                                                class="btn btn-sm btn-danger">
-                                                                <i class="ri-delete-bin-6-line  hvr-buzz"></i>
-                                                            </a>
-                                                        </div>
-
-                                                    </td>
-                                                </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
+                    @include('PIM.tab.education')
 
                     @php
                         $total_salary = 0;
@@ -1768,1757 +681,31 @@
                     @endphp
 
                     {{-- Salary --}}
-                    <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="Salary">
-                        <div class="card">
-                            <div class="card-header">
-                                <button onclick="SalaryRefresh()"
-                                    class="btn btn-sm btn-outline-success mr-2 ml-2 intro-y">Refresh</button>
-                                @isset($emp)
-                                    <button onclick="addSalary()" class="btn btn-sm btn-outline-info float-end intro-y"
-                                        data-bs-toggle="modal" data-bs-target="#new-salary-modal">Add New</button>
-                                @endisset
 
-                            </div>
-                            <div class="card-body">
-                                <div class="table-responsive">
-                                <table id="salary-history-table"
-                                    class="table border table-bordered table-striped table-hover">
-                                    <thead>
-                                        <tr>
-                                            <th>Entry Type</th>
-                                            <th>Salary</th>
-                                            <th>Companies</th>
-                                            <th>Changed</th>
-                                            <th>After</th>
-                                            <th>Status</th>
-                                            <th>Effective From</th>
-                                            <th>Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <!-- JS will populate -->
-                                    </tbody>
-                                </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    @include('PIM.tab.salary')
+
+                   
 
                     {{-- contact --}}
-                    <div class="tab-pane fade" id="v-pills-contact" role="tabpanel"
-                        aria-labelledby="v-pills-contact-tab">
-
-                        <form action="" id="form_contact">
-
-                            <fieldset class="field-set-office-contact">
-                                <legend>Office Contact</legend>
-                                <div class="container">
-                                    <div class="row">
-
-                                        <div class="col-md-6 col-sm-6 col-lg-6">
-                                            <div class="form-group mt-3">
-                                                <div class="form-label-group in-border">
-                                                    <input type="text" id="office_mobile" class="form-control"
-                                                        form="form_contact" placeholder="Enter Mobile"
-                                                        @isset($emp_contact)
-                                                            value="{{ $emp_contact->office_mobile }}"
-                                                        @endisset
-                                                        name="office_mobile" autocomplete="off">
-                                                    <label for="office_mobile">Mobile</label>
-                                                </div>
-
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-6 col-sm-6 col-lg-6">
-                                            <div class="form-group mt-3">
-                                                <div class="form-label-group in-border">
-                                                    <input type="text" id="office_email" class="form-control"
-                                                        form="form_contact" disabled placeholder="Enter Email"
-                                                        name="office_email"
-                                                        value="{{ $emp_contact->office_email ?? '' }}"
-                                                        autocomplete="off">
-                                                    <label for="office_email">Email</label>
-                                                </div>
-
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-6 col-sm-6 col-lg-6">
-                                            <div class="form-group mt-3">
-                                                <div class="form-label-group in-border">
-                                                    <input type="text" id="office_ext_no" disabled class="form-control"
-                                                        placeholder="Enter Ext. Number" name="office_extension"
-                                                        value="{{ $emp_contact->office_extension ?? '' }}"
-                                                        form="form_contact" autocomplete="off">
-                                                    <label for="office_ext_no">Ext. Number</label>
-                                                </div>
-
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-6 col-sm-6 col-lg-6">
-                                            <div class="form-group mt-3">
-                                                <div class="form-label-group in-border">
-                                                    <input type="text" disabled id="office_phone" class="form-control"
-                                                        form="form_contact" placeholder="Enter Phone"
-                                                        name="office_phone"
-                                                        value="{{ $emp_contact->office_phone ?? '' }}"
-                                                        autocomplete="off">
-                                                    <label for="office_phone">Phone</label>
-                                                </div>
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </fieldset>
-
-                            <fieldset class="field-set-personal-contact mt-3">
-                                <legend>Personal Contact</legend>
-                                <div class="container">
-                                    <div class="row">
-
-                                        <div class="col-md-6 col-sm-6 col-lg-4">
-                                            <div class="form-group mt-3">
-                                                <div class="form-label-group in-border">
-                                                    <input type="text" id="personal_mobile" form="form_contact"
-                                                        class="form-control" placeholder="Enter Mobile"
-                                                        value="{{ $emp_contact->personal_mobile ?? '' }}"
-                                                        name="personal_mobile" autocomplete="off">
-                                                    <label for="personal_mobile">Mobile</label>
-                                                </div>
-
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-6 col-sm-6 col-lg-4">
-                                            <div class="form-group mt-3">
-                                                <div class="form-label-group in-border">
-                                                    <input type="text" id="personal_email" class="form-control"
-                                                        value="{{ $emp_contact->personal_email ?? '' }}"
-                                                        form="form_contact" placeholder="Enter Email"
-                                                        name="personal_email" autocomplete="off">
-                                                    <label for="personal_email">Email</label>
-                                                </div>
-
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-6 col-sm-6 col-lg-4">
-                                            <div class="form-group mt-3">
-                                                <div class="form-label-group in-border">
-                                                    <input type="text" id="home_phone" class="form-control"
-                                                        form="form_contact" placeholder="Enter Home Phone"
-                                                        value="{{ $emp_contact->home_phone ?? '' }}" name="home_phone"
-                                                        autocomplete="off">
-                                                    <label for="home_phone">Home Phone</label>
-                                                </div>
-
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </fieldset>
-
-                            <fieldset class="field-set-social-media mt-3">
-                                <legend>Social Media</legend>
-                                <div class="container">
-                                    <div class="row">
-
-                                        <div class="col-md-6 col-sm-6 col-lg-6">
-                                            <div class="form-group mt-3">
-                                                <div class="form-label-group in-border">
-                                                    <input type="text" id="linkedIn" class="form-control"
-                                                        form="form_contact" placeholder="Enter LinkedIn"
-                                                        name="linkedin" value="{{ $emp_contact->linkedin ?? '' }}"
-                                                        autocomplete="off">
-                                                    <label for="linkedIn">LinkedIn</label>
-                                                </div>
-
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-6 col-sm-6 col-lg-6">
-                                            <div class="form-group mt-3">
-                                                <div class="form-label-group in-border">
-                                                    <input type="text" id="facebook" class="form-control"
-                                                        form="form_contact" placeholder="Enter Facebook"
-                                                        name="facebook" value="{{ $emp_contact->facebook ?? '' }}"
-                                                        autocomplete="off">
-                                                    <label for="facebook">Facebook</label>
-                                                </div>
-
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </fieldset>
-
-                            <input type="hidden" name="emp_mid" id="form_contact_id" form="form_contact"
-                                value="{{ $emp->id ?? '' }}">
-
-                            <fieldset class="field-set-emergency mt-3">
-                                <legend>Emergency Contact</legend>
-                                <div class="container">
-                                    <div class="row">
-
-                                        <div class="col-md-6 col-sm-6 col-lg-6">
-                                            <div class="form-group mt-3">
-                                                <div class="form-label-group in-border">
-                                                    <input type="text" id="emergency_name" class="form-control"
-                                                        placeholder="Enter Person Name" name="emergency_name"
-                                                        value="{{ $emp_contact->emergency_name ?? '' }}"
-                                                        form="form_contact" autocomplete="off">
-                                                    <label for="emergency_name">Person Name</label>
-                                                </div>
-
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-6 col-sm-6 col-lg-6">
-                                            <div class="form-group mt-3">
-                                                <div class="form-label-group in-border">
-                                                    <input type="text" id="emergency_relation" class="form-control"
-                                                        placeholder="Enter Relationship"
-                                                        value="{{ $emp_contact->emergency_relation ?? '' }}"
-                                                        name="emergency_relation" autocomplete="off">
-                                                    <label for="emergency_relation">Relationship</label>
-                                                </div>
-
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-6 col-sm-6 col-lg-6">
-                                            <div class="form-group mt-3">
-                                                <div class="form-label-group in-border">
-                                                    <input type="text" id="emergency_mobile" class="form-control"
-                                                        value="{{ $emp_contact->emergency_mobile ?? '' }}"
-                                                        placeholder="Enter Mobile" name="emergency_mobile"
-                                                        autocomplete="off">
-                                                    <label for="emergency_mobile">Mobile</label>
-                                                </div>
-
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-6 col-sm-6 col-lg-6">
-                                            <div class="form-group mt-3">
-                                                <div class="form-label-group in-border">
-                                                    <input type="text" id="emergency_phone" class="form-control"
-                                                        value="{{ $emp_contact->emergency_phone ?? '' }}"
-                                                        placeholder="Enter Phone" name="emergency_phone"
-                                                        autocomplete="off">
-                                                    <label for="emergency_phone">Phone</label>
-                                                </div>
-
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-6 col-sm-6 col-lg-12">
-                                            <div class="form-group mt-3">
-                                                <div class="form-label-group in-border">
-                                                    <input type="text" id="emergency_email" class="form-control"
-                                                        value="{{ $emp_contact->emergency_email ?? '' }}"
-                                                        placeholder="Enter Email" name="emergency_email"
-                                                        autocomplete="off">
-                                                    <label for="emergency_email">Email</label>
-                                                </div>
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </fieldset>
-
-                            <div class="text-end mt-3">
-                                <button type="button" onclick="contactFormCheck()" id="cnt_form"
-                                    class="btn-hover-sm color-5 hvr-grow m-3"><i class="w-5 h-5"></i>
-                                    Save</button>
-                            </div>
-
-                        </form>
-
-                    </div>
+                    @include('PIM.tab.contact')
                     {{-- ./end contact --}}
 
                     {{-- trainings --}}
-                    <div class="tab-pane fade" id="v-pills-trainings" role="tabpanel"
-                        aria-labelledby="v-pills-trainings-tab">
-
-                        <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-                            <h2 class="fs-lg fw-medium me-auto"></h2>
-                            <div class="w-sm-auto d-flex mb-3">
-                                <button href="javascript:;" data-bs-toggle="modal"
-                                    data-bs-target="#new-training-modal" class="btn-hover-sm color-5 hvr-grow"><i
-                                        data-feather="plus" class="w-6 h-6"></i>
-                                    New</button>
-                            </div>
-                        </div>
-
-                        <div class="container">
-                            <div class="table-responsive">
-
-                                <table class="cell-border hover stripe table-sm" id="EntryTable">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center">#SL</th>
-                                            <th class="text-center">Training Name</th>
-                                            <th class="text-center">Start Date</th>
-                                            <th class="text-center">End Date</th>
-                                            <th class="text-center">Training Institute</th>
-                                            <th class="text-center">Result</th>
-                                            <th class="text-center">Location</th>
-                                            <th class="text-center">Duration</th>
-                                            <th class="text-center">Effectiveness</th>
-                                            <th class="text-center">Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach ($emp_trainings as $emp_training)
-                                            <tr>
-                                                <td class="text-center">{{ $loop->index + 1 }}</td>
-                                                <td class="text-center">{{ $emp_training->traning_name }}</td>
-                                                <td class="text-center">
-                                                    {{ date_format(new DateTime($emp_training->start_date), 'd-M-Y') }}
-                                                </td>
-                                                <td class="text-center">
-                                                    {{ date_format(new DateTime($emp_training->end_date), 'd-M-Y') }}
-                                                </td>
-                                                <td class="text-center">{{ $emp_training->institute_name }}</td>
-                                                <td class="text-center">{{ $emp_training->result }} </td>
-                                                <td class="text-center">{{ $emp_training->location }} </td>
-                                                <td class="text-center">{{ $emp_training->duration }} </td>
-                                                <td class="text-center">{{ $emp_training->effectiveness }} </td>
-                                                <td class="text-center">
-                                                    <div class="btn-group" role="group" aria-label="Basic example">
-
-                                                        <button style="width: 50px;" type="button"
-                                                            class="btn btn-sm btn-info hvr-grow" data-bs-toggle="modal"
-                                                            data-bs-target="#previewAttachment{{ $emp_training->id }}">
-                                                            <i class="ri-profile-line" style="color: #fff;"></i>
-                                                        </button>
-
-                                                        <!-- Modal -->
-                                                        <div class="modal fade"
-                                                            id="previewAttachment{{ $emp_training->id }}"
-                                                            data-bs-backdrop="static" data-bs-keyboard="false"
-                                                            tabindex="-1" aria-labelledby="staticBackdropLabel"
-                                                            aria-hidden="true">
-                                                            <div class="modal-dialog">
-                                                                <div class="modal-content">
-                                                                    <div class="modal-header">
-                                                                        <h5 class="modal-title"
-                                                                            id="staticBackdropLabel">Preview Attachment
-                                                                        </h5>
-                                                                        <button type="button" class="btn-close"
-                                                                            data-bs-dismiss="modal"
-                                                                            aria-label="Close"></button>
-                                                                    </div>
-                                                                    <div class="modal-body">
-                                                                        <div class="row">
-
-                                                                            <div class="col-md-10 offset-1">
-
-                                                                                <img width="100%" width="100%"
-                                                                                    src="{{ asset('public/'.$emp_training->certificates) }}"
-                                                                                    alt="">
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="modal-footer">
-                                                                        <button type="button" class="btn btn-secondary"
-                                                                            data-bs-dismiss="modal">Close</button>
-
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-
-                                                        <button style="width: 50px;" type="button"
-                                                            class="btn btn-sm btn-primary hvr-grow"
-                                                            data-bs-toggle="modal"
-                                                            data-bs-target="#edit_training{{ $emp_training->id }}">
-                                                            <i class="ri-edit-box-line"></i>
-                                                        </button>
-
-                                                        <!-- Modal -->
-                                                        <div class="modal fade"
-                                                            id="edit_training{{ $emp_training->id }}"
-                                                            data-bs-backdrop="static" data-bs-keyboard="false"
-                                                            tabindex="-1" aria-labelledby="staticBackdropLabel"
-                                                            aria-hidden="true">
-                                                            <div class="modal-dialog modal-lg">
-                                                                <div class="modal-content">
-                                                                    <div class="modal-header">
-                                                                        <h5 class="modal-title"
-                                                                            id="staticBackdropLabel">Edit Training Details
-                                                                        </h5>
-                                                                        <button type="button" class="btn-close"
-                                                                            data-bs-dismiss="modal"
-                                                                            aria-label="Close"></button>
-                                                                    </div>
-                                                                    <form method="post"
-                                                                        action="{{ route('pim-training-store') }}"
-                                                                        enctype="multipart/form-data">
-                                                                        @csrf
-                                                                        <div class="modal-body">
-                                                                            <div class="row">
-                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                    <div class="form-group">
-                                                                                        <div
-                                                                                            class="form-label-group in-border">
-                                                                                            <input type="text"
-                                                                                                id="training_name"
-                                                                                                class="form-control"
-                                                                                                placeholder="Enter Training Name"
-                                                                                                name="traning_name"
-                                                                                                autocomplete="off"
-                                                                                                value="{{ $emp_training->traning_name }}">
-                                                                                            <label for="tt8">Training
-                                                                                                Name</label>
-                                                                                        </div>
-
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                    <div class="form-group">
-                                                                                        <div
-                                                                                            class="form-label-group in-border">
-                                                                                            <input type="text"
-                                                                                                id="start_date"
-                                                                                                class="form-control training_start_date"
-                                                                                                placeholder="Start Date"
-                                                                                                name="start_date"
-                                                                                                autocomplete="off"
-                                                                                                value="{{ $emp_training->start_date }}">
-
-                                                                                            <label for="start_date">Start
-                                                                                                Date</label>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
-
-                                                                                    <div class="form-group">
-                                                                                        <div
-                                                                                            class="form-label-group in-border">
-                                                                                            <input type="text"
-                                                                                                id="end_date"
-                                                                                                class="form-control training_end_date"
-                                                                                                placeholder="End Date"
-                                                                                                name="end_date"
-                                                                                                autocomplete="off"
-                                                                                                value="{{ $emp_training->end_date }}">
-
-                                                                                            <label for="end_date">End
-                                                                                                Date</label>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                    <div class="form-group mt-2">
-                                                                                        <div
-                                                                                            class="form-label-group in-border">
-                                                                                            <input type="text"
-                                                                                                id="tinstitute_name"
-                                                                                                class="form-control"
-                                                                                                placeholder="Enter Where Trained"
-                                                                                                name="institute_name"
-                                                                                                value="{{ $emp_training->institute_name }}"
-                                                                                                autocomplete="off">
-                                                                                            <label for="tt8">Where
-                                                                                                Trained</label>
-                                                                                        </div>
-
-                                                                                    </div>
-                                                                                </div>
-                                                                                <input type="hidden" name="emp_mid"
-                                                                                    id="form_training_id"
-                                                                                    @isset($emp) value="{{ $emp->id }}"  @endisset>
-                                                                                <input type="hidden" name="id"
-                                                                                    id="form_training_id"
-                                                                                    value="{{ $emp_training->id }}">
-
-                                                                                <input type="hidden" name="updateCheck"
-                                                                                    id="form_training_id"
-                                                                                    value="update">
-
-                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                    <div class="form-group mt-2">
-                                                                                        <div
-                                                                                            class="form-label-group in-border">
-                                                                                            <input type="text"
-                                                                                                id="training_duration"
-                                                                                                class="form-control"
-                                                                                                placeholder="Enter Duration"
-                                                                                                value="{{ $emp_training->duration }}"
-                                                                                                name="duration"
-                                                                                                autocomplete="off">
-                                                                                            <label
-                                                                                                for="tt8">Duration</label>
-                                                                                        </div>
-
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                    <div class="form-group mt-2">
-                                                                                        <div
-                                                                                            class="form-label-group in-border">
-                                                                                            <input type="text"
-                                                                                                id="training_result"
-                                                                                                class="form-control"
-                                                                                                placeholder="Enter Result"
-                                                                                                value="{{ $emp_training->result }}"
-                                                                                                name="result"
-                                                                                                autocomplete="off">
-                                                                                            <label
-                                                                                                for="tt8">Result</label>
-                                                                                        </div>
-
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                    <div class="form-group mt-2">
-                                                                                        <div
-                                                                                            class="form-label-group in-border">
-                                                                                            <input type="text"
-                                                                                                id="effectiveness"
-                                                                                                class="form-control"
-                                                                                                placeholder="Enter Effectiveness"
-                                                                                                value="{{ $emp_training->effectiveness }}"
-                                                                                                name="effectiveness"
-                                                                                                autocomplete="off">
-                                                                                            <label
-                                                                                                for="tt8">Effectiveness</label>
-                                                                                        </div>
-
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                    <div class="form-group mt-2">
-                                                                                        <div
-                                                                                            class="form-label-group in-border">
-                                                                                            <input type="text"
-                                                                                                id="location"
-                                                                                                value="{{ $emp_training->location }}"
-                                                                                                class="form-control"
-                                                                                                placeholder="Enter location"
-                                                                                                name="location"
-                                                                                                autocomplete="off">
-                                                                                            <label
-                                                                                                for="tt8">Location</label>
-                                                                                        </div>
-
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                    <div class="form-group mt-2">
-                                                                                        <div
-                                                                                            class="form-label-group in-border">
-                                                                                            <input type="file"
-                                                                                                id="certificate"
-                                                                                                class="form-control"
-                                                                                                placeholder="Enter Certificate Upload"
-                                                                                                name="certificate"
-                                                                                                autocomplete="off">
-                                                                                            <label
-                                                                                                for="tt8">Certificate
-                                                                                                Upload</label>
-                                                                                        </div>
-
-                                                                                    </div>
-                                                                                </div>
-
-                                                                            </div>
-                                                                        </div>
-                                                                        <!-- END: Modal Body -->
-                                                                        <!-- BEGIN: Modal Footer -->
-                                                                        <div class="modal-footer text-end">
-                                                                            <button type="button"
-                                                                                data-bs-dismiss="modal"
-                                                                                class="btn-hover-sm color-11 hvr-grow me-5"><i
-                                                                                    data-feather="x"
-                                                                                    class="w-5 h-5"></i> Cancel</button>
-                                                                            <button type="submit"
-                                                                                class="btn-hover-sm color-5 hvr-grow toastrDefaultSuccess"><i
-                                                                                    data-feather="save"
-                                                                                    class="w-5 h-5"></i> Save</button>
-                                                                        </div>
-                                                                    </form>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-
-                                                        <a href="{{ route('admin.deleteTraining',$emp_training->id) }}" style="width: 50px;"
-                                                            class="btn btn-sm btn-danger hvr-grow">
-                                                            <i class="ri-delete-bin-6-line hvr-buzz"></i>
-                                                        </a>
-                                                    </div>
-
-                                                </td>
-                                            </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                    </div>
+                    @include('PIM.tab.training')
 
                     {{-- employments --}}
-                    <div class="tab-pane fade" id="v-pills-employment" role="tabpanel"
-                        aria-labelledby="v-pills-employment-tab">
-
-                        <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-                            <h2 class="fs-lg fw-medium me-auto"></h2>
-                            <div class="w-sm-auto d-flex mb-3">
-                                <button href="javascript:;" data-bs-toggle="modal"
-                                    data-bs-target="#new-employment-modal" class="btn-hover-sm color-5 hvr-grow"><i
-                                        data-feather="plus" class="w-6 h-6"></i>
-                                    New</button>
-                            </div>
-                        </div>
-                        <div class="container">
-                            <div class="table-responsive">
-
-                                <table class="cell-border hover stripe table-sm" id="EntryTable">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center">#SL</th>
-                                            <th class="text-center">Employer Name</th>
-                                            <th class="text-center">Joined Date</th>
-                                            <th class="text-center">Left Date</th>
-                                            <th class="text-center">Duration</th>
-                                            <th class="text-center">Designation</th>
-                                            <th class="text-center">Salary</th>
-                                            <th class="text-center">Cause Of Leave</th>
-                                            <th class="text-center">Address</th>
-                                            <th class="text-center">Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach ($emp_employments as $employment)
-                                            <tr>
-                                                <td class="text-center">{{ $loop->index + 1 }}</td>
-                                                <td class="text-center">{{ ucfirst($employment->employer_name) }}</td>
-                                                <td class="text-center">
-                                                    {{ date_format(new DateTime($employment->join_date), 'd-M-Y') }}</td>
-                                                <td class="text-center">
-                                                    {{ date_format(new DateTime($employment->left_date), 'd-M-Y') }} </td>
-                                                <td class="text-center">{{ $employment->duration }}</td>
-
-                                                <td class="text-center">{{ ucfirst($employment->designation) }}</td>
-                                                <td class="text-center">{{ $employment->salary }}</td>
-                                                <td class="text-center">{{ $employment->cause_of_leave }}</td>
-                                                <td class="text-center">{{ $employment->company_address }}</td>
-                                                <td class="text-center">
-                                                    <div class="btn-group" role="group" aria-label="Basic example">
-
-                                                        <button style="width: 50px;" type="button"
-                                                            class="btn btn-sm btn-info hvr-grow" data-bs-toggle="modal"
-                                                            data-bs-target="#previewAttachment_emp{{ $employment->id }}">
-                                                            <i class="ri-profile-line" style="color: #fff;"></i>
-                                                        </button>
-
-                                                        <!-- Modal -->
-                                                        <div class="modal fade"
-                                                            id="previewAttachment_emp{{ $employment->id }}"
-                                                            data-bs-backdrop="static" data-bs-keyboard="false"
-                                                            tabindex="-1" aria-labelledby="staticBackdropLabel"
-                                                            aria-hidden="true">
-                                                            <div class="modal-dialog">
-                                                                <div class="modal-content">
-                                                                    <div class="modal-header">
-                                                                        <h5 class="modal-title"
-                                                                            id="staticBackdropLabel">Preview Attachment
-                                                                        </h5>
-                                                                        <button type="button" class="btn-close"
-                                                                            data-bs-dismiss="modal"
-                                                                            aria-label="Close"></button>
-                                                                    </div>
-                                                                    <div class="modal-body">
-                                                                        <div class="row">
-
-                                                                            <div class="col-md-10 offset-1">
-
-                                                                                <img width="100%" width="100%"
-                                                                                    src="{{ asset($employment->attachments) }}"
-                                                                                    alt="">
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="modal-footer">
-                                                                        <button type="button" class="btn btn-secondary"
-                                                                            data-bs-dismiss="modal">Close</button>
-
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-
-                                                        <button style="width: 50px;" type="button"
-                                                            class="btn btn-sm btn-primary hvr-grow"
-                                                            data-bs-toggle="modal"
-                                                            data-bs-target="#edit_employment{{ $employment->id }}">
-                                                            <i class="ri-edit-box-line"></i>
-                                                        </button>
-
-                                                        <!-- Modal -->
-                                                        <div class="modal fade"
-                                                            id="edit_employment{{ $employment->id }}"
-                                                            data-bs-backdrop="static" data-bs-keyboard="false"
-                                                            tabindex="-1" aria-labelledby="staticBackdropLabel"
-                                                            aria-hidden="true">
-                                                            <div class="modal-dialog modal-lg">
-                                                                <div class="modal-content">
-                                                                    <div class="modal-header">
-                                                                        <h5 class="modal-title"
-                                                                            id="staticBackdropLabel">Edit Employment
-                                                                            Details
-                                                                        </h5>
-                                                                        <button type="button" class="btn-close"
-                                                                            data-bs-dismiss="modal"
-                                                                            aria-label="Close"></button>
-                                                                    </div>
-                                                                    <form action="{{ route('pim-employment-store') }}"
-                                                                        method="post" enctype="multipart/form-data">
-                                                                        @csrf
-                                                                        <div class="modal-body">
-                                                                            <div class="row">
-
-                                                                                <input type="hidden" name="emp_mid"
-                                                                                    id="form_emploment_id"
-                                                                                    @isset($emp) value="{{ $emp->id }}"  @endisset>
-
-                                                                                <input type="hidden" name="id"
-                                                                                    id=""
-                                                                                    value="{{ $employment->id }}">
-
-                                                                                <input type="hidden" name="updateCheck"
-                                                                                    id="" value="update">
-
-                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                    <div class="form-group">
-                                                                                        <div
-                                                                                            class="form-label-group in-border">
-                                                                                            <input type="text"
-                                                                                                id="employer_name"
-                                                                                                class="form-control"
-                                                                                                placeholder="Enter Employer Name"
-                                                                                                name="employer_name"
-                                                                                                value="{{ $employment->employer_name }}"
-                                                                                                autocomplete="off">
-                                                                                            <label for="tt8">Employer
-                                                                                                Name</label>
-                                                                                        </div>
-
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                    <div class="form-group">
-                                                                                        <div
-                                                                                            class="form-label-group in-border">
-                                                                                            <input type="text"
-                                                                                                id="join_date"
-                                                                                                class="join_date form-control"
-                                                                                                placeholder="Joined Date"
-                                                                                                name="join_date"
-                                                                                                autocomplete="off"
-                                                                                                value="{{ $employment->join_date }}">
-
-                                                                                            <label
-                                                                                                for="joined_date">Joined
-                                                                                                Date</label>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
-
-                                                                                    <div class="form-group">
-                                                                                        <div
-                                                                                            class="form-label-group in-border">
-                                                                                            <input type="text"
-                                                                                                id="left_date"
-                                                                                                class="left_date form-control"
-                                                                                                placeholder="Left Date"
-                                                                                                name="left_date"
-                                                                                                value="{{ $employment->left_date }}"
-                                                                                                autocomplete="off">
-
-                                                                                            <label for="left_date">Left
-                                                                                                Date</label>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                    <div class="form-group mt-2">
-                                                                                        <div
-                                                                                            class="form-label-group in-border">
-                                                                                            <input type="text"
-                                                                                                id="employment_designation"
-                                                                                                class="form-control"
-                                                                                                placeholder="Enter Designation"
-                                                                                                name="designation"
-                                                                                                value="{{ $employment->designation }}"
-                                                                                                autocomplete="off">
-                                                                                            <label
-                                                                                                for="designation">Designation</label>
-                                                                                        </div>
-
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                    <div class="form-group mt-2">
-                                                                                        <div
-                                                                                            class="form-label-group in-border">
-                                                                                            <input type="text"
-                                                                                                id="employment_salary"
-                                                                                                class="form-control"
-                                                                                                placeholder="Enter salary"
-                                                                                                value="{{ $employment->salary }}"
-                                                                                                name="salary"
-                                                                                                autocomplete="off">
-                                                                                            <label
-                                                                                                for="tt8">Salary</label>
-                                                                                        </div>
-
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                    <div class="form-group mt-2">
-                                                                                        <div
-                                                                                            class="form-label-group in-border">
-                                                                                            <input type="text"
-                                                                                                id="cause_of_leave"
-                                                                                                placeholder="Enter Cause Of Leave"
-                                                                                                class="form-control"
-                                                                                                name="cause_of_leave"
-                                                                                                value="{{ $employment->cause_of_leave }}"
-                                                                                                autocomplete="off">
-                                                                                            <label for="tt8">Cause Of
-                                                                                                Leave</label>
-                                                                                        </div>
-
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="col-md-6 col-sm-6 col-lg-8">
-                                                                                    <div class="form-group mt-2">
-                                                                                        <div
-                                                                                            class="form-label-group in-border">
-                                                                                            <textarea id="company_address" class="form-control" placeholder="Enter Address" name="company_address"
-                                                                                                autocomplete="off" cols="3" rows="2">{{ $employment->company_address }}</textarea>
-                                                                                            <label
-                                                                                                for="company_address">Address</label>
-                                                                                        </div>
-
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                    <div class="form-group mt-2">
-                                                                                        <div
-                                                                                            class="form-label-group in-border">
-                                                                                            <input type="file"
-                                                                                                id="attachment"
-                                                                                                class="form-control"
-                                                                                                name="attachment"
-                                                                                                autocomplete="off">
-                                                                                            <label
-                                                                                                for="tt8">Attachment
-                                                                                                Upload</label>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-
-                                                                            </div>
-                                                                        </div>
-                                                                        <!-- END: Modal Body -->
-                                                                        <!-- BEGIN: Modal Footer -->
-                                                                        <div class="modal-footer text-end">
-                                                                            <button type="button"
-                                                                                data-bs-dismiss="modal"
-                                                                                class="btn-hover-sm color-11 hvr-grow me-5"><i
-                                                                                    data-feather="x"
-                                                                                    class="w-5 h-5"></i> Cancel</button>
-                                                                            <button type="submit"
-                                                                                class="btn-hover-sm color-5 hvr-grow toastrDefaultSuccess"><i
-                                                                                    data-feather="save"
-                                                                                    class="w-5 h-5"></i> Save</button>
-                                                                        </div>
-                                                                    </form>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-
-                                                        {{-- <a href="" class="btn btn-sm btn-danger hvr-grow "
-                                                            style="width: 50px; pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }} "><i
-                                                                class="ri-delete-bin-6-line hvr-buzz"></i>
-                                                        </a> --}}
-                                                    </div>
-
-                                                </td>
-                                            </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                    </div>
+                    @include('PIM.tab.employment')
 
                     {{-- Languages --}}
-                    <div class="tab-pane fade" id="v-pills-languages" role="tabpanel"
-                        aria-labelledby="v-pills-languages-tab">
-                        <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-                            <h2 class="fs-lg fw-medium me-auto"></h2>
-                            <div class="w-sm-auto d-flex mb-3">
-                                <button href="javascript:;" data-bs-toggle="modal"
-                                    data-bs-target="#new-language-modal" class="btn-hover-sm color-5 hvr-grow"><i
-                                        data-feather="plus" class="w-6 h-6"></i>
-                                    New</button>
-                            </div>
-                        </div>
-                        <div class="table-responsive">
-
-                            <table class="cell-border hover stripe table-sm" width="100%" id="EntryTable">
-                                <thead>
-                                    <tr>
-                                        <th class="text-center">#SL</th>
-                                        <th class="text-center">Language</th>
-                                        <th class="text-center">Proficiency</th>
-                                        <th class="text-center">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($emp_languages as $language)
-                                        <tr>
-                                            <td class="text-center">{{ $loop->index + 1 }}</td>
-                                            <td class="text-center">{{ $language->language_name }}</td>
-                                            <td class="text-center">{{ $language->proficiency }}</td>
-
-                                            <td class="text-center">
-                                                <div class="btn-group" role="group" aria-label="Basic example">
-
-                                                    {{-- <a href="" class="btn btn-sm btn-primary hvr-grow "
-                                                        style="width: 50px;"><i class="ri-edit-box-line"></i>
-                                                    </a> --}}
-
-                                                    <button style="width: 50px;" type="button"
-                                                        class="btn btn-sm btn-primary hvr-grow" data-bs-toggle="modal"
-                                                        data-bs-target="#edit-language-modal{{ $language->id }}">
-                                                        <i class="ri-edit-box-line"></i>
-                                                    </button>
-
-                                                    <!-- BEGIN: language Modal -->
-                                                    <div id="edit-language-modal{{ $language->id }}"
-                                                        class="modal fade w3-animate-zoom" aria-hidden="true">
-                                                        <div class="modal-dialog modal-lg">
-                                                            <div class="modal-content">
-                                                                <!-- BEGIN: Modal Header -->
-                                                                <div class="modal-header">
-                                                                    <h2 class="fw-medium fs-base me-auto">Add New Language
-                                                                    </h2>
-                                                                </div>
-                                                                <!-- END: Modal Header -->
-                                                                <form id=""
-                                                                    action="{{ route('pim-language-store') }}"
-                                                                    method="post">
-                                                                    <!-- BEGIN: Modal Body -->
-                                                                    <div class="modal-body">
-                                                                        <div class="row">
-                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                <div class="form-group">
-                                                                                    <div
-                                                                                        class="form-label-group in-border">
-                                                                                        <input type="text"
-                                                                                            id="language_name"
-                                                                                            class="form-control"
-                                                                                            placeholder="Enter Language"
-                                                                                            value="{{ $language->language_name }}"
-                                                                                            name="language_name"
-                                                                                            autocomplete="off">
-                                                                                        <label
-                                                                                            for="tt8">Language</label>
-                                                                                    </div>
-
-                                                                                </div>
-                                                                            </div>
-                                                                            @csrf
-                                                                            <input type="hidden" name="emp_mid"
-                                                                                id="form_language_id"
-                                                                                @isset($emp) value="{{ $emp->id }}"  @endisset>
-                                                                            <input type="hidden" name="id"
-                                                                                id=""
-                                                                                value="{{ $language->id }}">
-                                                                            <input type="hidden" name="updateCheck"
-                                                                                id="" value="update">
-
-                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                <div class="form-group">
-                                                                                    <div
-                                                                                        class="form-label-group in-border">
-                                                                                        <select
-                                                                                            class="custom-select w-100 form-control"
-                                                                                            id="language_proficiency"
-                                                                                            name="proficiency">
-                                                                                            <option value="">
-                                                                                                Choose...</option>
-                                                                                            <option value="Beginner"
-                                                                                                {{ $language->proficiency == 'Beginner' ? 'selected' : '' }}>
-                                                                                                Beginner</option>
-                                                                                            <option
-                                                                                                value="Lower intermediate"
-                                                                                                {{ $language->proficiency == 'Lower intermediate' ? 'selected' : '' }}>
-                                                                                                Lower Intermediate</option>
-                                                                                            <option value="Intermediate"
-                                                                                                {{ $language->proficiency == 'Intermediate' ? 'selected' : '' }}>
-                                                                                                Intermediate</option>
-                                                                                            <option
-                                                                                                value="Upper Intermediate"
-                                                                                                {{ $language->proficiency == 'Upper Intermediate' ? 'selected' : '' }}>
-                                                                                                Upper Intermediate</option>
-                                                                                            <option value="Advanced"
-                                                                                                {{ $language->proficiency == 'Advanced' ? 'selected' : '' }}>
-                                                                                                Advanced</option>
-                                                                                            <option value="Native speaker"
-                                                                                                {{ $language->proficiency == 'Native speaker' ? 'selected' : '' }}>
-                                                                                                Native speaker</option>
-
-                                                                                        </select>
-                                                                                        <label
-                                                                                            for="tt8">Proficiency</label>
-                                                                                    </div>
-
-                                                                                </div>
-                                                                            </div>
-
-                                                                        </div>
-                                                                    </div>
-                                                                    <!-- END: Modal Body -->
-                                                                    <!-- BEGIN: Modal Footer -->
-                                                                    <div class="modal-footer text-end">
-                                                                        <button type="button" data-bs-dismiss="modal"
-                                                                            class="btn-hover-sm color-11 hvr-grow me-5"><i
-                                                                                data-feather="x" class="w-5 h-5"></i>
-                                                                            Cancel</button>
-                                                                        <button type="submit"
-                                                                            class="btn-hover-sm color-5 hvr-grow toastrDefaultSuccess"><i
-                                                                                data-feather="save" class="w-5 h-5"></i>
-                                                                            Save</button>
-                                                                    </div>
-                                                                </form>
-                                                                <!-- END: Modal Footer -->
-
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!-- END: language Modal -->
-
-                                                    {{-- <a href="" class="btn btn-sm btn-danger hvr-grow "
-                                                        style="width: 50px; pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }} "><i
-                                                            class="ri-delete-bin-6-line hvr-buzz"></i>
-                                                    </a> --}}
-                                                </div>
-
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+                    @include('PIM.tab.language')
                     {{-- ./ end language --}}
 
                     {{-- Health --}}
-                    <div class="tab-pane fade" id="v-pills-health" role="tabpanel"
-                        aria-labelledby="v-pills-health-tab">
-
-                        <form action="" id="form_health">
-
-                            <fieldset class="field-set-health-section">
-                                <legend>Health</legend>
-                                <div class="container">
-                                    <div class="overflow-x-auto">
-                                        <table class="table table-bordered">
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <b>
-                                                            Have you been absent from work for illness for more than <br>
-                                                            three
-                                                            days in the last year?
-                                                        </b>
-                                                    </td>
-                                                    <td>
-                                                        <div class="d-flex flex-coloumn flex-sm-row mt-2">
-
-                                                            <div class="form-check me-2">
-                                                                <input id="radio-switch-4" class="form-check-input"
-                                                                    type="radio" name="long_sickleave"
-                                                                    form="form_health" value="Yes"
-                                                                    @isset($emp_health)
-                                                                        {{ $emp_health->long_sickleave == 'Yes' ? 'checked' : '' }}
-                                                                    @endisset>
-                                                                <label class="form-check-label"
-                                                                    for="radio-switch-4">Yes</label>
-                                                            </div>
-                                                            <div class="form-check me-2 mt-2 mt-sm-0">
-                                                                <input id="radio-switch-5" class="form-check-input"
-                                                                    type="radio" name="long_sickleave"
-                                                                    form="form_health" value="No"
-                                                                    @isset($emp_health)
-                                                                    {{ $emp_health->long_sickleave == 'No' ? 'checked' : '' }}
-                                                                @endisset>
-                                                                <label class="form-check-label"
-                                                                    for="radio-switch-5">No</label>
-                                                            </div>
-
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <b>
-                                                            Height:
-                                                        </b>
-                                                    </td>
-                                                    <td>
-                                                        <div class="row">
-                                                            <div class="col-md-3">
-                                                                <div class="form-group">
-                                                                    <div class="form-label-group in-border">
-                                                                        <input type="text" id="feet"
-                                                                            class="form-control" form="form_health"
-                                                                            placeholder="Enter Ft" name="feet"
-                                                                            @isset($emp_health)
-                                                                                value="{{ $emp_health->feet }}"
-                                                                            @endisset
-                                                                            autocomplete="off">
-                                                                        <label for="tt8">Feet</label>
-                                                                    </div>
-
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="col-md-3">
-                                                                <div class="form-group">
-                                                                    <div class="form-label-group in-border">
-                                                                        <input type="text" id="inchi"
-                                                                            form="form_health" class="form-control"
-                                                                            placeholder="Enter Inch" name="inchi"
-                                                                            @isset($emp_health)
-                                                                                value="{{ $emp_health->inchi }}"
-                                                                            @endisset
-                                                                            autocomplete="off">
-                                                                        <label for="tt8">Inch</label>
-                                                                    </div>
-
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-md-3">
-                                                                <div class="form-group">
-                                                                    <div class="form-label-group in-border">
-                                                                        <input type="text" id="cm"
-                                                                            form="form_health" class="form-control"
-                                                                            placeholder="Enter Cm" name="cm"
-                                                                            @isset($emp_health)
-                                                                                value="{{ $emp_health->cm }}"
-                                                                            @endisset
-                                                                            autocomplete="off">
-                                                                        <label for="tt8">Cm</label>
-                                                                    </div>
-
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <b>Any physical disability?</b>
-                                                    </td>
-                                                    <input type="hidden" name="emp_mid" id="form_education_id"
-                                                        form="form_education"
-                                                        @isset($emp) value="{{ $emp->id }}"  @endisset>
-                                                    <td>
-                                                        <div class="d-flex flex-coloumn flex-sm-row mt-2">
-
-                                                            <div class="form-check me-2">
-                                                                <input id="radio-switch-4" class="form-check-input"
-                                                                    type="radio" form="form_health"
-                                                                    name="physical_disability" value="Yes"
-                                                                    @isset($emp_health)
-                                                                    {{ $emp_health->physical_disability == 'Yes' ? 'checked' : '' }}
-                                                                @endisset>
-                                                                <label class="form-check-label"
-                                                                    for="radio-switch-4">Yes</label>
-                                                            </div>
-                                                            <div class="form-check me-2 mt-2 mt-sm-0">
-                                                                <input id="radio-switch-5" class="form-check-input"
-                                                                    type="radio" form="form_health"
-                                                                    name="physical_disability" value="No"
-                                                                    @isset($emp_health)
-                                                                    {{ $emp_health->physical_disability == 'No' ? 'checked' : '' }}
-                                                                @endisset>
-                                                                <label class="form-check-label"
-                                                                    for="radio-switch-5">No</label>
-                                                            </div>
-
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <b>Visible Distinguish Mark?</b>
-                                                    </td>
-                                                    <td>
-                                                        <div class="d-flex flex-coloumn flex-sm-row mt-2">
-
-                                                            <input type="text" class="form-control"
-                                                                name="distinguish_mark" form="form_health"
-                                                                id="distinguish_mark"
-                                                                @isset($emp_health)
-                                                                value="{{ $emp_health->distinguish_mark }}"
-                                                            @endisset>
-
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <b>Date of last illness</b>
-                                                    </td>
-                                                    <td>
-                                                        <input type="text" class="form-control"
-                                                            name="last_illness_date" form="form_health"
-                                                            @isset($emp_health)
-                                                                value="{{ $emp_health->last_illness_date }}"
-                                                            @endisset
-                                                            id="last_illness_date">
-
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>
-                                                        <b>
-                                                            What major illness you have had?
-                                                        </b>
-                                                    </td>
-                                                    <td>
-                                                        <input type="text" class="form-control"
-                                                            placeholder="What major illness you have had"
-                                                            name="major_illness_name"
-                                                            @isset($emp_health)
-                                                            value="{{ $emp_health->major_illness_name }}"
-                                                        @endisset
-                                                            form="form_health" id="major_illness_name">
-
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <b>
-                                                            Nature of illness
-                                                        </b>
-                                                    </td>
-                                                    <td>
-                                                        <input type="text" form="form_health"
-                                                            @isset($emp_health)
-                                                            value="{{ $emp_health->nature_of_illness }}"
-                                                        @endisset
-                                                            placeholder="Nature of illness" class="form-control"
-                                                            name="nature_of_illness">
-
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </fieldset>
-
-                            <fieldset class="field-set-interest-section mt-3">
-                                <legend>Interest</legend>
-                                <div class="container">
-                                    <div class="overflow-x-auto">
-                                        <table class="table table-bordered">
-
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <b>
-                                                            What subjects of interest do you find time for in your <br>
-                                                            leisure
-                                                            ?
-                                                        </b>
-                                                    </td>
-                                                    <td>
-                                                        <input type="text" name="subjects_of_interest"
-                                                            class="form-control" id="subjects_of_interest"
-                                                            form="form_health"
-                                                            @isset($emp_health)
-                                                                value="{{ $emp_health->subjects_of_interest }}"
-                                                            @endisset
-                                                            placeholder="What subjects of interest do you find time for in your leisure">
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <b>
-                                                            Do you play any games?
-                                                        </b>
-                                                    </td>
-                                                    <td>
-                                                        <div class="d-flex flex-coloumn flex-sm-row mt-2">
-
-                                                            <div class="form-check me-2">
-                                                                <input id="radio-switch-4" class="form-check-input"
-                                                                    type="radio" form="form_health"
-                                                                    name="play_games" value="Yes"
-                                                                    @isset($emp_health)
-                                                                    {{ $emp_health->play_games == 'Yes' ? 'checked' : '' }}
-                                                                @endisset>
-                                                                <label class="form-check-label"
-                                                                    for="radio-switch-4">Yes</label>
-                                                            </div>
-                                                            <div class="form-check me-2 mt-2 mt-sm-0">
-                                                                <input id="radio-switch-5" class="form-check-input"
-                                                                    type="radio" form="form_health"
-                                                                    name="play_games" value="No"
-                                                                    @isset($emp_health)
-                                                                    {{ $emp_health->play_games == 'No' ? 'checked' : '' }}
-                                                                @endisset>
-                                                                <label class="form-check-label"
-                                                                    for="radio-switch-5">No</label>
-                                                            </div>
-
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <b>
-                                                            Do you belong to any club?
-                                                        </b>
-                                                    </td>
-                                                    <td>
-                                                        <input type="text" name="belong_to_club"
-                                                            class="form-control" id="belong_to_club"
-                                                            @isset($emp_health)
-                                                                value="{{ $emp_health->belong_to_club }}"
-                                                            @endisset
-                                                            form="form_health" placeholder="Do you belong to any club">
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>
-                                                        <b>
-                                                            Are you taking any course of study in your spare time?
-                                                        </b>
-                                                    </td>
-                                                    <td>
-                                                        <input type="text" name="course_of_study"
-                                                            class="form-control" id="course_of_study"
-                                                            form="form_health"
-                                                            @isset($emp_health)
-                                                                value="{{ $emp_health->course_of_study }}"
-                                                            @endisset
-                                                            placeholder="Are you taking any course of study in your spare time">
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>
-                                                        <b>
-                                                            Were you in any games teams at school or college?
-                                                        </b>
-                                                    </td>
-                                                    <td>
-                                                        <input type="text" name="college_games"
-                                                            class="form-control" id="college_games" form="form_health"
-                                                            @isset($emp_health)
-                                                                value="{{ $emp_health->college_games }}"
-                                                            @endisset
-                                                            placeholder="Were you in any games teams at school or college">
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>
-                                                        <b>
-                                                            Do you own your own home?
-                                                        </b>
-                                                    </td>
-                                                    <td>
-                                                        <input type="text" name="own_home" class="form-control"
-                                                            id="own_home" form="form_health"
-                                                            @isset($emp_health)
-                                                                value="{{ $emp_health->own_home }}"
-                                                            @endisset
-                                                            placeholder="Were you in any games teams at school or college">
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>
-                                                        <b>
-                                                            Did you hold any poisition of reponsibily at school or colleage?
-                                                        </b>
-                                                    </td>
-                                                    <td>
-                                                        <input type="text" name="colleage_reponsibily"
-                                                            class="form-control" id="colleage_reponsibily"
-                                                            form="form_health"
-                                                            @isset($emp_health)
-                                                                value="{{ $emp_health->colleage_reponsibily }}"
-                                                            @endisset
-                                                            placeholder="Did you hold any poisition of reponsibily at school or colleage">
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>
-                                                        <b>
-                                                            Do you have own a car?
-                                                        </b>
-                                                    </td>
-                                                    <td>
-                                                        <div class="d-flex flex-coloumn flex-sm-row mt-2">
-
-                                                            <div class="form-check me-2">
-                                                                <input id="radio-switch-4" class="form-check-input"
-                                                                    type="radio" form="form_health" name="own_car"
-                                                                    value="Yes"
-                                                                    @isset($emp_health)
-                                                                    {{ $emp_health->own_car == 'Yes' ? 'checked' : '' }}
-                                                                @endisset>
-                                                                <label class="form-check-label"
-                                                                    for="radio-switch-4">Yes</label>
-                                                            </div>
-                                                            <div class="form-check me-2 mt-2 mt-sm-0">
-                                                                <input id="radio-switch-5" class="form-check-input"
-                                                                    type="radio" form="form_health" name="own_car"
-                                                                    @isset($emp_health)
-                                                                    {{ $emp_health->own_car == 'No' ? 'checked' : '' }}
-                                                                @endisset
-                                                                    value="No">
-                                                                <label class="form-check-label"
-                                                                    for="radio-switch-5">No</label>
-                                                            </div>
-
-                                                        </div>
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>
-                                                        <b>
-                                                            Licence Number
-                                                        </b>
-                                                    </td>
-                                                    <td>
-                                                        <input type="text" name="licence_number"
-                                                            class="form-control" id="licence_number"
-                                                            @isset($emp_health)
-                                                                value="{{ $emp_health->licence_number }}"
-                                                            @endisset
-                                                            form="form_health" placeholder="Licence Number">
-                                                    </td>
-                                                </tr>
-
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </fieldset>
-                            <input type="hidden" name="emp_mid" id="form_health_id" form="form_health"
-                                value="{{ $emp->id ?? '' }}">
-
-                            <div class="text-end mt-3">
-                                <button type="button" onclick="healthFormCheck()" id="health_forms"
-                                    class="btn-hover-sm color-5 hvr-grow m-3"><i class="w-5 h-5"></i>
-                                    Save</button>
-                            </div>
-                        </form>
-                    </div>
+                    @include('PIM.tab.health')
                     {{-- ./ end Health --}}
 
                     {{-- reference --}}
-                    <div class="tab-pane fade" id="v-pills-referee" role="tabpanel"
-                        aria-labelledby="v-pills-referee-tab">
-
-                        <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-                            <h2 class="fs-lg fw-medium me-auto"></h2>
-                            <div class="w-sm-auto d-flex mb-3">
-                                <button href="javascript:;" data-bs-toggle="modal"
-                                    data-bs-target="#new-reference-modal" class="btn-hover-sm color-5 hvr-grow"><i
-                                        data-feather="plus" class="w-6 h-6"></i>
-                                    New</button>
-                            </div>
-                        </div>
-
-                        <div class="table-responsive">
-
-                            <table class="cell-border hover stripe table-sm" id="EntryTable">
-                                <thead>
-                                    <tr>
-                                        <th class="text-center">#SL</th>
-                                        <th class="text-center">Referee Name</th>
-                                        <th class="text-center">Designation</th>
-                                        <th class="text-center">Organization Name</th>
-                                        <th class="text-center">Relation</th>
-                                        <th class="text-center">Phone</th>
-                                        <th class="text-center">Mobile</th>
-                                        <th class="text-center">Email</th>
-                                        <th class="text-center">Address</th>
-                                        <th class="text-center">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($emp_references as $referee)
-                                        <tr>
-                                            <td class="text-center">{{ $loop->index + 1 }}</td>
-                                            <td class="text-center">{{ ucfirst($referee->reference_name) }}</td>
-                                            <td class="text-center">{{ $referee->designation }}</td>
-                                            <td class="text-center">{{ $referee->organization_name }}</td>
-                                            <td class="text-center">{{ $referee->relation }}</td>
-                                            <td class="text-center">{{ $referee->phone }}</td>
-                                            <td class="text-center">{{ $referee->mobile }}</td>
-                                            <td class="text-center">{{ $referee->email }}</td>
-                                            <td class="text-center">{{ $referee->address }}</td>
-
-                                            <td class="text-center">
-                                                <div class="btn-group" role="group" aria-label="Basic example">
-
-
-                                                    <button style="width: 50px;" type="button"
-                                                        class="btn btn-sm btn-primary hvr-grow" data-bs-toggle="modal"
-                                                        data-bs-target="#edit_refer{{ $referee->id }}">
-                                                        <i class="ri-edit-box-line"></i>
-                                                    </button>
-
-                                                    <!-- Modal -->
-                                                    <div class="modal fade" id="edit_refer{{ $referee->id }}"
-                                                        data-bs-backdrop="static" data-bs-keyboard="false"
-                                                        tabindex="-1" aria-labelledby="staticBackdropLabel"
-                                                        aria-hidden="true">
-                                                        <div class="modal-dialog modal-lg">
-                                                            <div class="modal-content">
-                                                                <div class="modal-header">
-                                                                    <h5 class="modal-title" id="staticBackdropLabel">
-                                                                        Edit Employment Details
-                                                                    </h5>
-                                                                    <button type="button" class="btn-close"
-                                                                        data-bs-dismiss="modal"
-                                                                        aria-label="Close"></button>
-                                                                </div>
-
-
-
-                                                                <form action="{{ route('pim-reference-store') }}"
-                                                                    id="" method="post">
-                                                                    @csrf
-                                                                    <div class="modal-body">
-                                                                        <div class="row">
-                                                                            <input type="hidden" name="emp_mid"
-                                                                                id="form_reference_id"
-                                                                                @isset($emp) value="{{ $emp->id }}"  @endisset>
-
-                                                                            <input type="hidden" name="id"
-                                                                                id=""
-                                                                                value="{{ $referee->id }}">
-
-                                                                            <input type="hidden" name="updateCheck"
-                                                                                id="" value="update">
-
-                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                <div class="form-group">
-                                                                                    <div
-                                                                                        class="form-label-group in-border">
-                                                                                        <input type="text"
-                                                                                            id="reference_name"
-                                                                                            class="form-control"
-                                                                                            placeholder="Enter Referee Name"
-                                                                                            value="{{ $referee->reference_name }}"
-                                                                                            name="reference_name"
-                                                                                            autocomplete="off">
-                                                                                        <label
-                                                                                            for="reference_name">Referee
-                                                                                            Name</label>
-                                                                                    </div>
-
-                                                                                </div>
-                                                                            </div>
-
-                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                <div class="form-group">
-                                                                                    <div
-                                                                                        class="form-label-group in-border">
-                                                                                        <input type="text"
-                                                                                            id="designation_of_referee"
-                                                                                            class="form-control"
-                                                                                            placeholder="Enter Designation"
-                                                                                            name="designation"
-                                                                                            value="{{ $referee->designation }}"
-                                                                                            autocomplete="off">
-                                                                                        <label
-                                                                                            for="designation_of_referee">Designation</label>
-                                                                                    </div>
-
-                                                                                </div>
-                                                                            </div>
-
-                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                <div class="form-group">
-                                                                                    <div
-                                                                                        class="form-label-group in-border">
-                                                                                        <input type="text"
-                                                                                            id="organization_name"
-                                                                                            class="form-control"
-                                                                                            placeholder="Enter Organization"
-                                                                                            value="{{ $referee->organization_name }}"
-                                                                                            name="organization_name"
-                                                                                            autocomplete="off">
-                                                                                        <label
-                                                                                            for="organization_name">Organization</label>
-                                                                                    </div>
-
-                                                                                </div>
-                                                                            </div>
-
-                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                <div class="form-group mt-2">
-                                                                                    <div
-                                                                                        class="form-label-group in-border">
-                                                                                        <input type="text"
-                                                                                            id="relation"
-                                                                                            class="form-control"
-                                                                                            placeholder="Enter Relation"
-                                                                                            name="relation"
-                                                                                            value="{{ $referee->relation }}"
-                                                                                            autocomplete="off">
-                                                                                        <label
-                                                                                            for="relation">Relation</label>
-                                                                                    </div>
-
-                                                                                </div>
-                                                                            </div>
-
-                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                <div class="form-group mt-2">
-                                                                                    <div
-                                                                                        class="form-label-group in-border">
-                                                                                        <input type="text"
-                                                                                            id="phone"
-                                                                                            class="form-control"
-                                                                                            value="{{ $referee->phone }}"
-                                                                                            placeholder="Enter Phone"
-                                                                                            name="phone"
-                                                                                            autocomplete="off">
-                                                                                        <label
-                                                                                            for="tt8">Phone</label>
-                                                                                    </div>
-
-                                                                                </div>
-                                                                            </div>
-
-                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                <div class="form-group mt-2">
-                                                                                    <div
-                                                                                        class="form-label-group in-border">
-                                                                                        <input type="text"
-                                                                                            id="mobile_of_referee"
-                                                                                            class="form-control"
-                                                                                            placeholder="Enter Mobile"
-                                                                                            name="mobile"
-                                                                                            value="{{ $referee->mobile }}"
-                                                                                            autocomplete="off">
-                                                                                        <label
-                                                                                            for="tt8">Mobile</label>
-                                                                                    </div>
-
-                                                                                </div>
-                                                                            </div>
-
-                                                                            <div class="col-md-6 col-sm-6 col-lg-4">
-                                                                                <div class="form-group mt-2">
-                                                                                    <div
-                                                                                        class="form-label-group in-border">
-                                                                                        <input type="text"
-                                                                                            id="email_of_referee"
-                                                                                            class="form-control"
-                                                                                            placeholder="Enter Email"
-                                                                                            name="email"
-                                                                                            value="{{ $referee->email }}"
-                                                                                            autocomplete="off">
-                                                                                        <label
-                                                                                            for="email">Email</label>
-                                                                                    </div>
-
-                                                                                </div>
-                                                                            </div>
-
-                                                                            <div class="col-md-6 col-sm-6 col-lg-8">
-                                                                                <div class="form-group mt-2">
-                                                                                    <div
-                                                                                        class="form-label-group in-border">
-                                                                                        <textarea id="address_of_referee" class="form-control" placeholder="Enter Address" name="address"
-                                                                                            autocomplete="off" cols="3" rows="2">{{ $referee->address }}</textarea>
-                                                                                        <label
-                                                                                            for="tt8">Address</label>
-                                                                                    </div>
-
-                                                                                </div>
-                                                                            </div>
-
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="modal-footer text-end">
-                                                                        <button type="button" data-bs-dismiss="modal"
-                                                                            class="btn-hover-sm color-11 hvr-grow me-5"><i
-                                                                                data-feather="x" class="w-5 h-5"></i>
-                                                                            Cancel</button>
-                                                                        <button type="submit"
-                                                                            class="btn-hover-sm color-5 hvr-grow toastrDefaultSuccess"><i
-                                                                                data-feather="save" class="w-5 h-5"></i>
-                                                                            Save</button>
-                                                                    </div>
-                                                                </form>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                    {{-- <a href="" class="btn btn-sm btn-danger hvr-grow "
-                                                        style="width: 50px; pointer-events:{{ Auth::user()->user_type == 'Operator' ? 'none' : 'painted' }} "><i
-                                                            class="ri-delete-bin-6-line hvr-buzz"></i>
-                                                    </a> --}}
-                                                </div>
-
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+                    @include('PIM.tab.reference')
                     {{-- ./ end reference --}}
                 </div>
 
@@ -4149,8 +1336,6 @@
     </div>
     <!-- END: employment Modal -->
 
-    {{-- ./end modal section --}}
-
     <!-- BEGIN: salary Modal -->
     <div id="new-salary-modal" class="modal fade w3-animate-zoom" tabindex="-1" aria-hidden="true"
         data-bs-backdrop="static" data-bs-keyboard="false">
@@ -4500,10 +1685,15 @@
     </div>
     <!-- ./end Payroll Items Modal for Account No -->
 
+    {{-- ./end modal section --}}
+
+    
+
 @endsection
 
 @section('script')
     <script src="{{ asset('/resources/js/jquery.sweet-modal.min.js') }}"></script>
+    <script src="{{ asset('/resources/js/avro-v1.1.4.min.js') }}"></script>
     <script type="text/javascript">
         var SalaryMid;
         var EmpMid;
@@ -4736,6 +1926,9 @@
             var oTab = $(e.relatedTarget).attr("id") // pactivated tab
             $('#' + pTab).addClass("bg-theme-20 dark-bg-dark-1 fw-medium");
             $('#' + oTab).removeClass("bg-theme-20 dark-bg-dark-1 fw-medium");
+
+            // Dynamic language switcher visibility & badge
+            updateLangSwitcher(pTab);
         });
 
         function readURL(input) {
@@ -4843,6 +2036,23 @@
             }, 3000);
         }
 
+        // Full name debounced refinement via Google Input Tools with Avro fallback
+        var usernameLatestReq = 0;
+        var debouncedRefineFullName = function (fullname) {
+            clearTimeout(window._fnTimer);
+            window._fnTimer = setTimeout(async function () {
+                if (!fullname || !fullname.trim()) return;
+                var req = ++usernameLatestReq;
+                if (typeof transliterateText === 'function') {
+                    var refined = await transliterateText(fullname);
+                    if (req === usernameLatestReq && refined && document.getElementById('full_name_bn')) {
+                        document.getElementById('full_name_bn').value = refined;
+                        $('#full_name_bn').trigger('change');
+                    }
+                }
+            }, 350);
+        };
+
         // name concatenation function
         function username() {
             var f = document.getElementById('f_name').value;
@@ -4850,6 +2060,13 @@
             var l = document.getElementById('l_name').value;
             var fullname = f + ' ' + m + ' ' + l;
             document.getElementById('full_name').value = fullname;
+
+            // Auto-update Bengali Full Name via Avro (instant feedback)
+            if (document.getElementById('full_name_bn')) {
+                document.getElementById('full_name_bn').value = avroTransliterate(fullname);
+            }
+            // Refine Bengali Full Name via Google Input Tools
+            debouncedRefineFullName(fullname);
         }
 
         function getCompany(flag, type) {
@@ -4897,13 +2114,11 @@
                                 var id = res.data[i].id;
                                 var name = res.data[i].name;
                                 var cod = res.data[i].cod;
-
-                                var option = "<option value='" + id + "' data-value='" + cod + "'>" + name +
+                                var name_bn = res.data[i].name_bn || ''; 
+                                var option = "<option value='" + id + "' data-value='" + cod + "' data-bn='" + name_bn + "'>" + name +
                                     " | " +
                                     cod.replace('-', '') + "</option>";
-
                                 $("#company_id").append(option).trigger('change');
-
                             }
 
                             if (pimDefaultCompanyPending) {
@@ -4952,13 +2167,11 @@
                                 var id = res.data[i].id;
                                 var name = res.data[i].name;
                                 var cod = res.data[i].cod;
-
-                                var option = "<option value='" + id + "' data-value='" + cod + "'>" + name +
+                                var name_bn = res.data[i].name_bn || ''; // <--- read name_bn
+                                var option = "<option value='" + id + "' data-value='" + cod + "' data-bn='" + name_bn + "'>" + name +
                                     " | " +
                                     cod.replace('-', '') + "</option>";
-
                                 $("#company_id").append(option).trigger('change');
-
                             }
                         }
 
@@ -5486,7 +2699,9 @@
         function serviceSave() {
 
             var allInputs = $("#form_service").serialize();
+            
             var formData = new FormData(form_service);
+            // console.log(formData);
             formData.append('joining_date', moment($('#joining_date').val()).format("YYYY-MM-DD"));
             formData.append('due_date', moment($('#due_date').val()).format("YYYY-MM-DD"));
             formData.append('confirmation_date', moment($('#confirmation_date').val()).format("YYYY-MM-DD"));
@@ -7230,5 +4445,676 @@
                 $('.has-cof').addClass('d-none');
             }
         });
+
+        // Function to transliterate text using offline Avro Phonetic (fallback & instant response)
+        function avroTransliterate(text) {
+            if (!text) return '';
+            try {
+                if (typeof OmicronLab !== 'undefined' && OmicronLab.Avro && OmicronLab.Avro.Phonetic) {
+                    return OmicronLab.Avro.Phonetic.parse(text);
+                }
+            } catch (e) {
+                console.error("Avro parsing error:", e);
+            }
+            return text;
+        }
+
+        // Google Input Tools Transliteration with Avro Fallback
+        async function transliterateText(text) {
+            if (!text || !text.trim()) return '';
+
+            // If offline, fallback immediately to Avro
+            if (typeof navigator !== 'undefined' && !navigator.onLine) {
+                return avroTransliterate(text);
+            }
+
+            var itc = 'bn-t-i0-und';
+            var url = 'https://inputtools.google.com/request?text=' + encodeURIComponent(text) + '&itc=' + itc + '&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
+
+            var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 2500) : null;
+
+            try {
+                var response = await fetch(url, controller ? { signal: controller.signal } : {});
+                if (timeoutId) clearTimeout(timeoutId);
+
+                if (!response.ok) {
+                    throw new Error('Google Input Tools HTTP ' + response.status);
+                }
+
+                var data = await response.json();
+                if (data && data[0] === 'SUCCESS' && Array.isArray(data[1])) {
+                    var result = data[1].map(function (item) {
+                        return (item[1] && item[1][0]) ? item[1][0] : item[0];
+                    }).join(' ');
+                    return result;
+                } else {
+                    throw new Error('Invalid Google Input Tools response');
+                }
+            } catch (err) {
+                console.warn('Google Input Tools fallback to Avro:', err.message || err);
+                return avroTransliterate(text);
+            }
+        }
+
+        // Bind English input fields using Google Input Tools with instant Avro feedback & debouncing
+        function bindAutoTransliteration(sourceSelector, targetSelector) {
+            var latestRequestId = 0;
+            var debounceTimer;
+
+            $(sourceSelector).on('input', function () {
+                var englishVal = $(this).val();
+                if (!englishVal) {
+                    $(targetSelector).val('');
+                    return;
+                }
+
+                // 1. Instant offline transliteration via Avro for smooth typing feedback
+                var instantVal = avroTransliterate(englishVal);
+                $(targetSelector).val(instantVal);
+
+                // 2. Debounced refinement via Google Input Tools with fallback
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(async function () {
+                    var currentReq = ++latestRequestId;
+                    var refinedVal = await transliterateText(englishVal);
+                    if (currentReq === latestRequestId && refinedVal) {
+                        $(targetSelector).val(refinedVal);
+                        $(targetSelector).trigger('change');
+                    }
+                }, 350);
+            });
+        }
+
+        // Pure Avro transliteration binding (ideal for numeric fields e.g., NID, measurements)
+        function bindAvroAutoTransliteration(sourceSelector, targetSelector) {
+            $(sourceSelector).on('input', function () {
+                var englishVal = $(this).val();
+                var banglaVal = avroTransliterate(englishVal);
+                $(targetSelector).val(banglaVal);
+            });
+        }
+
+        function syncDateToBangla(dateVal) {
+            if (!dateVal) return '';
+            var m = moment(dateVal, ['DD-MMM-YYYY', 'DD-MMM-Y', 'DD-MM-YYYY', 'YYYY-MM-DD']);
+            if (m.isValid()) {
+                return avroTransliterate(m.format('DD-MM-YYYY'));
+            } else {
+                return avroTransliterate(dateVal);
+            }
+        }
+
+        // Fetch up to 5 transliterated suggestions from Google Input Tools with Avro fallback
+        async function getTransliterationSuggestions(word, maxResults = 5) {
+            if (!word || !word.trim()) return [];
+
+            // If offline, fallback to Avro
+            if (typeof navigator !== 'undefined' && !navigator.onLine) {
+                var avroResult = avroTransliterate(word);
+                return avroResult ? [avroResult] : [];
+            }
+
+            var itc = 'bn-t-i0-und';
+            var url = 'https://inputtools.google.com/request?text=' + encodeURIComponent(word) +
+                      '&itc=' + itc + '&num=' + maxResults + '&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
+
+            try {
+                var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                var timer = controller ? setTimeout(function () { controller.abort(); }, 2000) : null;
+
+                var res = await fetch(url, controller ? { signal: controller.signal } : {});
+                if (timer) clearTimeout(timer);
+
+                if (!res.ok) throw new Error("HTTP error " + res.status);
+                var data = await res.json();
+
+                if (data && data[0] === 'SUCCESS' && data[1] && data[1][0] && Array.isArray(data[1][0][1])) {
+                    return data[1][0][1];
+                }
+            } catch (e) {
+                console.warn("Google suggestions failed, using Avro fallback:", e.message || e);
+            }
+
+            var fallback = avroTransliterate(word);
+            return fallback ? [fallback] : [];
+        }
+
+        // Transliteration Dropdown UI Controller
+        var TranslitDropdown = (function () {
+            var $menu = null;
+            var currentInput = null;
+            var activeIndex = 0;
+            var currentSuggestions = [];
+            var wordBoundary = { start: 0, end: 0, word: '' };
+
+            function init() {
+                if ($('#translitMenu').length === 0) {
+                    $menu = $('<ul id="translitMenu" class="translit-suggestions-menu"></ul>').appendTo('body');
+
+                    // Click selection
+                    $menu.on('mousedown', 'li', function (e) {
+                        e.preventDefault();
+                        var idx = $(this).data('index');
+                        selectSuggestion(idx);
+                    });
+
+                    // Dismiss on clicking outside
+                    $(document).on('mousedown', function (e) {
+                        if (!$(e.target).closest('#translitMenu').length && !$(e.target).is(currentInput)) {
+                            hide();
+                        }
+                    });
+
+                    $(window).on('scroll resize', function () {
+                        hide();
+                    });
+                } else {
+                    $menu = $('#translitMenu');
+                }
+            }
+
+            // Extract English characters before the cursor
+            function getCurrentWord(input) {
+                var pos = input.selectionStart || 0;
+                var text = input.value || '';
+                var left = text.slice(0, pos);
+                var match = left.match(/[a-zA-Z0-9]+$/);
+                if (!match) return null;
+
+                return {
+                    word: match[0],
+                    start: pos - match[0].length,
+                    end: pos
+                };
+            }
+
+            function show(input, suggestions, boundary) {
+                if (!suggestions || suggestions.length === 0) {
+                    hide();
+                    return;
+                }
+
+                currentInput = input;
+                currentSuggestions = suggestions;
+                wordBoundary = boundary;
+                activeIndex = 0;
+
+                var html = '';
+                suggestions.forEach(function (sug, idx) {
+                    var num = idx + 1;
+                    html += '<li data-index="' + idx + '" class="' + (idx === 0 ? 'active' : '') + '">' +
+                                '<span><span class="num-key">' + num + '</span>' + $('<div>').text(sug).html() + '</span>' +
+                            '</li>';
+                });
+                $menu.html(html);
+
+                var offset = $(input).offset();
+                $menu.css({
+                    top: offset.top + $(input).outerHeight() + 3,
+                    left: offset.left,
+                    minWidth: Math.max($(input).outerWidth(), 200)
+                }).show();
+            }
+
+            function hide() {
+                if ($menu) $menu.hide();
+                currentInput = null;
+                currentSuggestions = [];
+            }
+
+            function selectSuggestion(index) {
+                if (!currentInput || !currentSuggestions[index]) return;
+                var chosen = currentSuggestions[index];
+
+                var val = currentInput.value;
+                var before = val.substring(0, wordBoundary.start);
+                var after = val.substring(wordBoundary.end);
+                currentInput.value = before + chosen + after;
+
+                var newPos = wordBoundary.start + chosen.length;
+                currentInput.setSelectionRange(newPos, newPos);
+
+                // Update visual references (strictly does not update English input)
+                $(currentInput).trigger('change');
+                if (typeof syncBanglaReferences === 'function') {
+                    syncBanglaReferences();
+                }
+
+                hide();
+            }
+
+            function handleKeyDown(e, input) {
+                if (!$menu || !$menu.is(':visible')) return;
+
+                var key = e.key;
+
+                // Numbers 1-5 selection
+                if (key >= '1' && key <= '5') {
+                    var idx = parseInt(key, 10) - 1;
+                    if (idx < currentSuggestions.length) {
+                        e.preventDefault();
+                        selectSuggestion(idx);
+                        return;
+                    }
+                }
+
+                if (key === 'ArrowDown') {
+                    e.preventDefault();
+                    activeIndex = (activeIndex + 1) % currentSuggestions.length;
+                    $menu.find('li').removeClass('active').eq(activeIndex).addClass('active');
+                } else if (key === 'ArrowUp') {
+                    e.preventDefault();
+                    activeIndex = (activeIndex - 1 + currentSuggestions.length) % currentSuggestions.length;
+                    $menu.find('li').removeClass('active').eq(activeIndex).addClass('active');
+                } else if (key === 'Enter' || key === 'Tab') {
+                    e.preventDefault();
+                    selectSuggestion(activeIndex);
+                } else if (key === 'Escape') {
+                    hide();
+                }
+            }
+
+            return {
+                init: init,
+                show: show,
+                hide: hide,
+                getCurrentWord: getCurrentWord,
+                handleKeyDown: handleKeyDown
+            };
+        })();
+
+        // Attach suggestion dropdown to Bengali input fields
+        function attachBanglaInputSuggestions(selector) {
+            TranslitDropdown.init();
+
+            var debounceTimer;
+
+            $(selector).on('keydown', function (e) {
+                TranslitDropdown.handleKeyDown(e, this);
+            });
+
+            $(selector).on('input', function (e) {
+                var input = this;
+                var boundary = TranslitDropdown.getCurrentWord(input);
+
+                if (!boundary || !boundary.word) {
+                    TranslitDropdown.hide();
+                    return;
+                }
+
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(async function () {
+                    var suggestions = await getTransliterationSuggestions(boundary.word, 5);
+                    // Ensure the input is still focused before showing
+                    if ($(input).is(':focus')) {
+                        TranslitDropdown.show(input, suggestions, boundary);
+                    }
+                }, 200);
+            });
+
+            $(selector).on('blur', function () {
+                setTimeout(function () {
+                    TranslitDropdown.hide();
+                }, 200);
+            });
+        }
+
+        $(document).ready(function () {
+            // Bind the personal fields with Google Input Tools (instant Avro feedback + debounced refinement)
+            bindAutoTransliteration('#father_name', '#father_name_bn');
+            bindAutoTransliteration('#mother_name', '#mother_name_bn');
+            bindAutoTransliteration('#spouse_name', '#spouse_name_bn');
+            bindAutoTransliteration('#present_address', '#present_address_bn');
+            bindAutoTransliteration('#permanent_address', '#permanent_address_bn');
+            bindAvroAutoTransliteration('#nid', '#nid_bn'); // Digits convert via Avro
+            // bindAvroAutoTransliteration('#nid', '#nid_bn');
+
+            // When typed manually:
+        //    $('#dob').on('input change', function () {
+        //         $('#dob_bn').val(syncDateToBangla($(this).val()));
+        //     });
+            // When selected from DateRangePicker calendar:
+           $('input[name="dob"]').on('apply.daterangepicker', function (ev, picker) {
+                $('#dob_bn').val(syncDateToBangla(picker.startDate.format('DD-MM-YYYY')));
+            });
+
+            var bloodGroupMap = {
+                'A+': 'এ+',
+                'A-': 'এ-',
+                'B+': 'বি+',
+                'B-': 'বি-',
+                'O+': 'ও+',
+                'O-': 'ও-',
+                'AB+': 'এবি+',
+                'AB-': 'এবি-'
+            };
+            $('#blood_group').on('change', function () {
+                var enGroup = $(this).val();
+                var bnGroup = bloodGroupMap[enGroup] || '';
+                // Set value and trigger 'change' so Select2 updates its visual label
+                $('#blood_group_bn').val(bnGroup).trigger('change');
+            });
+            // $('#company_id').on('change', function () {
+            //     var bnName = $('#company_id option:selected').data('bn') || '';
+            //     $('#company_name_bn').val(bnName);
+            //     syncBanglaReferences();
+            // });
+
+            $('#company_id').on('change', function () {
+                var bnName = $(this).find('option:selected').data('bn') || '';
+                $('#company_name_bn').val(bnName);
+                syncBanglaReferences();
+            });
+
+            bindAutoTransliteration('#distinguish_mark', '#distinguish_mark_bn');
+
+            // Attach 5-suggestion transliteration dropdown to Bengali text inputs
+            attachBanglaInputSuggestions([
+                '#full_name_bn',
+                '#father_name_bn',
+                '#mother_name_bn',
+                '#spouse_name_bn',
+                '#present_address_bn',
+                '#permanent_address_bn',
+                '#distinguish_mark_bn'
+            ].join(', '));
+            bindAvroAutoTransliteration('#feet', '#feet_bn');
+            bindAvroAutoTransliteration('#inchi', '#inchi_bn');
+            bindAvroAutoTransliteration('#cm', '#cm_bn');
+            // Real-time sync of reference labels and completion counter
+            $('#form_health').on('input change', syncHealthReferences);
+            syncHealthReferences();
+        });
+
+        // $(document).ready(function () {
+        //     // Enable Avro phonetic typing directly inside Bengali inputs
+        //     $('#full_name_bn, #father_name_bn, #mother_name_bn, #spouse_name_bn, #present_address_bn, #permanent_address_bn').avro({
+        //         'bangla': true // Default to Bangla mode
+        //     });
+        // });
+
+        // Function to switch between English and Bengali view
+        function switchGeneralLang(lang) {
+            if (lang === 'bn') {
+                $('#section-general-en').hide();
+                $('#section-general-bn').fadeIn(200);
+
+                // Update Pill Button Styles
+                $('#btn-sw-en').css({ 'background': 'transparent', 'color': '#ffffff' });
+                $('#btn-sw-bn').css({ 'background': '#ffffff', 'color': '#34328f' });
+                $('#bnCountBadge').removeClass('bg-light text-dark').addClass('bg-primary text-white');
+            } else {
+                $('#section-general-bn').hide();
+                $('#section-general-en').fadeIn(200);
+
+                // Update Pill Button Styles
+                $('#btn-sw-bn').css({ 'background': 'transparent', 'color': '#ffffff' });
+                $('#btn-sw-en').css({ 'background': '#ffffff', 'color': '#34328f' });
+                $('#bnCountBadge').removeClass('bg-primary text-white').addClass('bg-light text-dark');
+            }
+            syncBanglaReferences();
+        }
+
+        // Function to update English reference labels and completion counter (0/6)
+        function syncBanglaReferences() {
+            var refMap = {
+                'full_name': $('#full_name').val() || $('#f_name').val(),
+                'father_name': $('#father_name').val(),
+                'mother_name': $('#mother_name').val(),
+                'spouse_name': $('#spouse_name').val(),
+                'dob': $('#dob').val(),                      
+                'nid': $('#nid').val(),                      
+                'blood_group': $('#blood_group').val(),      
+                'present_address': $('#present_address').val(),
+                'permanent_address': $('#permanent_address').val(),
+                'company_name': $('#company_id option:selected').text().split('|')[0] || '',
+            };
+
+            // Update reference previews
+            $.each(refMap, function (key, val) {
+                $('#ref-' + key).text(val ? val.trim() : 'not entered yet');
+            });
+
+            // Update Completion Badge dynamically
+            updateBnCountBadge();
+        }
+
+        // Language switcher for Services tab
+        function switchServiceLang(lang) {
+            if (lang === 'bn') {
+                $('#section-services-en').hide();
+                $('#section-services-bn').fadeIn(200);
+                $('#btn-sw-bn').css({ 'background': '#ffffff', 'color': '#34328f' });
+                $('#btn-sw-en').css({ 'background': 'transparent', 'color': '#ffffff' });
+            } else {
+                $('#section-services-bn').hide();
+                $('#section-services-en').fadeIn(200);
+                $('#btn-sw-en').css({ 'background': '#ffffff', 'color': '#34328f' });
+                $('#btn-sw-bn').css({ 'background': 'transparent', 'color': '#ffffff' });
+            }
+            syncServiceReferences();
+        }
+        // Sync English previews to Bangla section
+        function syncServiceReferences() {
+            // English Designation text
+            var desigText = $('#designation option:selected').text();
+            if ($('#designation').val() === '') desigText = 'not selected yet';
+            $('#ref-service-designation').text(desigText);
+            // English Joining Date
+            var joinDate = $('#joining_date').val();
+            $('#ref-service-joining_date').text(joinDate || 'not selected yet');
+            // Update badge count
+            updateBnCountBadge();
+        }
+        // Auto-convert Joining Date & bind events
+        $(document).ready(function () {
+            // When Joining Date is picked via DateRangePicker
+            $('input[name="joining_date"]').on('apply.daterangepicker', function (ev, picker) {
+                var bnDate = syncDateToBangla(picker.startDate.format('DD-MM-YYYY'));
+                $('#joining_date_bn').val(bnDate); 
+                syncServiceReferences();
+            });
+            // When Designation dropdown changes
+            // $('#designation').on('change', function () {
+            //     var selectedText = $('#designation option:selected').text().trim();
+            //     $('#designation_bn').val(avroTransliterate(selectedText));
+            //     syncServiceReferences();
+            // });
+            $('#designation').on('change', async function () {
+                var bnName = $('#designation option:selected').data('bn');
+                if (bnName) {
+                    $('#designation_bn').val(bnName);
+                } else {
+                    // Instant Avro transliteration + Google Input Tools refinement
+                    var selectedText = $('#designation option:selected').text().trim();
+                    $('#designation_bn').val(avroTransliterate(selectedText));
+                    var refinedDesig = await transliterateText(selectedText);
+                    if (refinedDesig) {
+                        $('#designation_bn').val(refinedDesig);
+                    }
+                }
+                syncServiceReferences();
+            });
+            // Initial sync
+            syncServiceReferences();
+        });
+
+        // ── Tab ↔ Bangla config map ──────────────────────────────
+        // Keys = tab button id attributes (from the left nav pills)
+        // Only tabs that have a Bengali section get an entry here.
+        var tabBanglaConfig = {
+            'General': {
+                bnFields: [
+                    '#full_name_bn', '#father_name_bn', '#mother_name_bn', '#spouse_name_bn', '#company_name_bn',
+                    '#dob_bn', '#nid_bn', '#blood_group_bn',
+                    '#present_address_bn', '#permanent_address_bn'
+                ],
+                switchFn: switchGeneralLang
+            },
+            'service': {
+                bnFields: ['#designation_bn', '#joining_date_bn'],
+                switchFn: switchServiceLang
+            },
+            'Health': {
+                bnFields: ['#feet_bn', '#inchi_bn', '#cm_bn', '#distinguish_mark_bn'],
+                switchFn: switchHealthLang
+            }
+            // Future: just add another entry when a new tab gets Bengali support
+        };
+
+        // Show/hide the language switcher and update badge for the active tab
+        function updateLangSwitcher(tabId) {
+            var config = tabBanglaConfig[tabId];
+
+            if (!config) {
+                // This tab has no Bengali section — hide the switcher
+                $('#lang-switcher').hide();
+                return;
+            }
+
+            // This tab has a Bengali section — show the switcher & reset to English view
+            $('#lang-switcher').show();
+            config.switchFn('en');
+
+            // Update badge
+            updateBnCountBadge();
+        }
+
+        // Dynamic badge count based on the currently active tab
+        function updateBnCountBadge() {
+            var activeTabId = $('#v-pills-tab button.active').attr('id');
+            var config = tabBanglaConfig[activeTabId];
+            if (config) {
+                var total = config.bnFields.length;
+                var filled = config.bnFields.filter(function (id) {
+                    return $(id).val() && $(id).val().trim() !== '';
+                }).length;
+                $('#bnCountBadge').text(filled + '/' + total);
+            }
+        }
+
+        // Config-driven language switcher
+        function switchActiveTabLang(lang) {
+            var activeTabId = $('#v-pills-tab button.active').attr('id');
+            var config = tabBanglaConfig[activeTabId];
+            if (config) {
+                config.switchFn(lang);
+                updateBnCountBadge();
+            }
+        }
+
+        // Sync on page load and on typing
+        $(document).ready(function () {
+            syncBanglaReferences();
+            $('#form_general').on('input change', syncBanglaReferences);
+            // Initialize switcher for default active tab
+            updateLangSwitcher('General');
+        });
+
+        // Language switcher for Health tab
+        function switchHealthLang(lang) {
+            if (lang === 'bn') {
+                $('#section-health-en').hide();
+                $('#section-health-bn').fadeIn(200);
+                $('#btn-sw-bn').css({ 'background': '#ffffff', 'color': '#34328f' });
+                $('#btn-sw-en').css({ 'background': 'transparent', 'color': '#ffffff' });
+            } else {
+                $('#section-health-bn').hide();
+                $('#section-health-en').fadeIn(200);
+                $('#btn-sw-en').css({ 'background': '#ffffff', 'color': '#34328f' });
+                $('#btn-sw-bn').css({ 'background': 'transparent', 'color': '#ffffff' });
+            }
+            syncHealthReferences();
+        }
+
+        // Sync English previews to Bangla Health section
+        // function syncHealthReferences() {
+        //     var feet = $('#feet').val();
+        //     var inchi = $('#inchi').val();
+        //     var heightText = (feet || inchi) ? ((feet ? feet + ' Ft ' : '') + (inchi ? inchi + ' In' : '')) : 'not entered yet';
+        //     $('#ref-health-height').text(heightText);
+
+        //     var mark = $('#distinguish_mark').val();
+        //     $('#ref-health-distinguish-mark').text(mark ? mark.trim() : 'not entered yet');
+
+        //     updateBnCountBadge();
+        // }
+        function syncHealthReferences() {
+            var feet = $('#feet').val();
+            var inchi = $('#inchi').val();
+            var cm = $('#cm').val();
+            
+            var parts = [];
+            if (feet) parts.push(feet + ' Ft');
+            if (inchi) parts.push(inchi + ' In');
+            if (cm) parts.push(cm + ' Cm');
+            
+            var heightText = parts.length > 0 ? parts.join(' ') : 'not entered yet';
+            $('#ref-health-height').text(heightText);
+
+            var mark = $('#distinguish_mark').val();
+            $('#ref-health-distinguish-mark').text(mark ? mark.trim() : 'not entered yet');
+
+            updateBnCountBadge();
+        }
+
+        $(document).ready(function () {
+            // 1. General Tab: Auto-populate empty Bangla fields from English values for legacy records (Instant Avro + Google Input Tools refinement)
+            if (!$('#full_name_bn').val() && $('#full_name').val()) {
+                $('#full_name_bn').val(avroTransliterate($('#full_name').val()));
+                transliterateText($('#full_name').val()).then(function (bn) {
+                    if (bn) $('#full_name_bn').val(bn);
+                });
+            }
+            if (!$('#father_name_bn').val() && $('#father_name').val()) {
+                $('#father_name_bn').val(avroTransliterate($('#father_name').val()));
+                transliterateText($('#father_name').val()).then(function (bn) {
+                    if (bn) $('#father_name_bn').val(bn);
+                });
+            }
+            if (!$('#mother_name_bn').val() && $('#mother_name').val()) {
+                $('#mother_name_bn').val(avroTransliterate($('#mother_name').val()));
+                transliterateText($('#mother_name').val()).then(function (bn) {
+                    if (bn) $('#mother_name_bn').val(bn);
+                });
+            }
+            if (!$('#spouse_name_bn').val() && $('#spouse_name').val()) {
+                $('#spouse_name_bn').val(avroTransliterate($('#spouse_name').val()));
+                transliterateText($('#spouse_name').val()).then(function (bn) {
+                    if (bn) $('#spouse_name_bn').val(bn);
+                });
+            }
+            if (!$('#dob_bn').val() && $('#dob').val()) {
+                $('#dob_bn').val(syncDateToBangla($('#dob').val()));
+            }
+            if (!$('#nid_bn').val() && $('#nid').val()) {
+                $('#nid_bn').val(avroTransliterate($('#nid').val()));
+            }
+            if (!$('#blood_group_bn').val() && $('#blood_group').val()) {
+                var enBg = $('#blood_group').val();
+                var bnBg = bloodGroupMap[enBg] || '';
+                if (bnBg) {
+                    $('#blood_group_bn').val(bnBg).trigger('change');
+                }
+            }
+
+            // 2. Service Tab: Auto-populate empty Bangla fields on edit
+            if (!$('#designation_bn').val()) {
+                var desigBn = $('#designation option:selected').data('bn');
+                if (desigBn) {
+                    $('#designation_bn').val(desigBn);
+                }
+            }
+            if (!$('#joining_date_bn').val() && $('#joining_date').val()) {
+                $('#joining_date_bn').val(syncDateToBangla($('#joining_date').val()));
+            }
+
+            // 3. Sync all English reference previews & badge counts immediately on page load
+            syncBanglaReferences();
+            syncServiceReferences();
+            updateLangSwitcher('General');
+        });
     </script>
+
 @endsection
