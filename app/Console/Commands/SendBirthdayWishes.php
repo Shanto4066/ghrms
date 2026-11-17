@@ -7,6 +7,7 @@ use Carbon\Carbon;
 use App\Models\emp\v_emp_info;
 use Illuminate\Console\Command;
 use App\Mail\BirthdayWishMail;
+use App\Models\BirthdayWishLog;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
@@ -38,13 +39,31 @@ class SendBirthdayWishes extends Command
         foreach ($birthday_employees as $employee) {
             try {
                 Mail::to($staticToEmail)->send(new BirthdayWishMail($employee));
+                $this->logWish($employee->id, $today, 'sent', $staticToEmail);
                 $this->info("Birthday wish sent to {$employee->full_name}");
             } catch (Exception $e) {
+                $this->logWish($employee->id, $today, 'failed', $staticToEmail, $e->getMessage());
                 $this->error("Failed to send birthday wish to {$employee->full_name}: " . $e->getMessage());
                 Log::error("Birthday wish failed for {$employee->full_name}: " . $e->getMessage());
             }
         }
         $this->info('Birthday wishes sent successfully!');
         return 0;
+    }
+
+    /**
+     * Record the outcome for the dashboard. Never let a logging problem
+     * stop the remaining wishes from going out.
+     */
+    private function logWish($empId, Carbon $date, string $status, ?string $sentTo, ?string $error = null): void
+    {
+        try {
+            BirthdayWishLog::updateOrCreate(
+                ['emp_id' => $empId, 'wish_date' => $date->toDateString()],
+                ['status' => $status, 'sent_to' => $sentTo, 'error' => $error ? mb_substr($error, 0, 2000) : null]
+            );
+        } catch (Exception $e) {
+            Log::error("Birthday wish log failed for emp {$empId}: " . $e->getMessage());
+        }
     }
 }

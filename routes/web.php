@@ -123,6 +123,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 
 
     Route::get('/home', [HomeController::class, 'index'])->name('home');
+    Route::get('/home/celebrations', [HomeController::class, 'celebrations'])->name('home.celebrations');
     Route::get('/email', [HomeController::class, 'mails'])->name('email');
     Route::get('/lo', [AuthController::class, 'logout'])->name('lo');
 

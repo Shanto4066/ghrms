@@ -8,12 +8,95 @@ use App\Models\Weekend\Weekend;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use App\Models\BirthdayWishLog;
+use App\Models\emp\v_emp_info;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
+    /** Roles that see the admin dashboard: System Admin, HR Admin, Human Resources. */
+    public const DASHBOARD_ROLES = [1, 6, 7];
+
+    /** Age at which an employee is listed in the "Turning 65" panel. */
+    public const RETIREMENT_AGE = 65;
+
     public function __construct()
     {
         $this->middleware('auth');
+    }
+
+    public static function canSeeDashboard($user): bool
+    {
+        return $user && in_array((int) $user->role_id, self::DASHBOARD_ROLES, true);
+    }
+
+    /**
+     * AJAX: birthday / turning-65 list for one date (prev/next navigation).
+     * GET /home/celebrations?type=birthday|age65&date=Y-m-d
+     */
+    public function celebrations(Request $request)
+    {
+        abort_unless(self::canSeeDashboard(Auth::user()), 403);
+
+        $request->validate([
+            'type' => 'required|in:birthday,age65',
+            'date' => 'required|date_format:Y-m-d',
+        ]);
+
+        $date = Carbon::createFromFormat('Y-m-d', $request->date)->startOfDay();
+
+        return view('home.partials.celebration-list', [
+            'type'   => $request->type,
+            'date'   => $date,
+            'people' => $this->celebrationPeople($request->type, $date),
+        ]);
+    }
+
+    /**
+     * Active employees whose birthday (or 65th birthday) falls on $date.
+     * Birthday rows also carry the wish status from birthday_wish_logs.
+     */
+    private function celebrationPeople(string $type, Carbon $date)
+    {
+        $query = v_emp_info::query()
+            ->join('emps', 'emps.id', '=', 'v_emp_info.id')
+            ->where('v_emp_info.emp_status', 'Active')
+            ->select('v_emp_info.id', 'v_emp_info.emp_code', 'v_emp_info.full_name',
+                'v_emp_info.desig_name', 'v_emp_info.depart_name', 'emps.dob')
+            ->orderBy('v_emp_info.full_name');
+
+        if ($type === 'age65') {
+            $query->whereDate('emps.dob', $date->copy()->subYears(self::RETIREMENT_AGE)->toDateString());
+            return $query->get();
+        }
+
+        // Same month/day match as the birthday:wishes command, so the
+        // dashboard lists exactly who the command would wish.
+        $people = $query->whereMonth('emps.dob', $date->month)
+            ->whereDay('emps.dob', $date->day)
+            ->get();
+
+        $logs = BirthdayWishLog::whereDate('wish_date', $date->toDateString())
+            ->whereIn('emp_id', $people->pluck('id'))
+            ->get()
+            ->keyBy('emp_id');
+
+        // Command runs daily at 01:00, so today counts as pending until then.
+        $isFuture = $date->gt(Carbon::today()) || ($date->isToday() && now()->hour < 1);
+
+        foreach ($people as $person) {
+            $log = $logs->get($person->id);
+            if ($log) {
+                $person->wish_status = $log->status;          // sent | failed
+                $person->wish_time   = $log->updated_at;
+                $person->wish_error  = $log->error;
+            } else {
+                $person->wish_status = $isFuture ? 'scheduled' : 'none';
+            }
+        }
+
+        return $people;
     }
 
     public function index()
@@ -143,7 +226,15 @@ class HomeController extends Controller
             ];
         }
 
-        return view('home.home', compact('topData', 'pieRes', 'pInfo', 'birthday_notifi', 'events'));
+        // Initial (today) lists for the admin dashboard panels.
+        $todayBirthdays = $todayAge65 = null;
+        if (self::canSeeDashboard($current_usr)) {
+            $todayBirthdays = $this->celebrationPeople('birthday', Carbon::today());
+            $todayAge65     = $this->celebrationPeople('age65', Carbon::today());
+        }
+
+        return view('home.home', compact('topData', 'pieRes', 'pInfo', 'birthday_notifi', 'events',
+            'todayBirthdays', 'todayAge65'));
     }
     public function mails()
     {
