@@ -1653,37 +1653,6 @@
 
     <!-- ./end Custom Confirm Modal -->
 
-    <!-- Payroll Items Modal for Account No -->
-    <div class="modal fade" id="payrollItemsModalAccountNo" tabindex="-1" role="dialog"
-        aria-labelledby="payrollItemsModalAccountNoLabel" aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-danger text-white d-flex justify-content-between align-items-center">
-                    <h5 class="modal-title" id="payrollItemsModalAccountNoLabel"><i
-                            class="fa-solid fa-money-bill"></i> Add
-                        Account No</h5>
-                </div>
-                <div class="modal-body">
-                    <table class="table table-bordered" id="payrollItemsTableAccountNo">
-                        <thead>
-                            <tr>
-                                <th>Bank Name</th>
-                                <th>Account No</th>
-                                <th>Add</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- JS will populate -->
-                        </tbody>
-                    </table>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- ./end Payroll Items Modal for Account No -->
 
     {{-- ./end modal section --}}
 
@@ -3584,6 +3553,15 @@
             return parseFloat((val + '').replace(/,/g, '')) || 0;
         }
 
+        // Money display: whole numbers without decimals, fractions with 2 decimals (7,937.50)
+        function formatMoney(val) {
+            var n = parseFloat(val) || 0;
+            n = Math.round(n * 100) / 100;
+            return Number.isInteger(n) ?
+                n.toLocaleString('en-US') :
+                n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        }
+
         // Update the salary distribution progress bar
         function updateSalaryProgressBar() {
             // Get total salary from #breakdown-total-salary (extract number)
@@ -3673,19 +3651,22 @@
                     // First, process type 1 (Salary) and build a map of payroll_item_id to amount
                     var type1AmountMap = {};
                     var salaryTotal = 0;
+
                     data.result.forEach(function(item) {
                         if (item.type == 1) {
                             var amount = '';
 
                             if (item.amount_type === 'Percentage') {
+                                // Keep fraction (2 decimals): items add up to the company amount exactly,
+                                // and items applied on this one (e.g. bonus on Basic) use the exact base.
                                 amount = Math.round((parseFloat(item.percentFlat) / 100) *
-                                    baseAmount);
+                                    baseAmount * 100) / 100;
                             } else {
-                                amount = Math.round(parseFloat(item.percentFlat));
+                                amount = Math.round(parseFloat(item.percentFlat) * 100) / 100;
                             }
                             salaryTotal += parseFloat(amount) || 0;
                             type1AmountMap[item.payroll_item_id] = amount;
-                            var formattedAmount = amount.toLocaleString('en-US');
+                            var formattedAmount = formatMoney(amount);
                             var amountCell = '';
                             amountCell = '<span>' + formattedAmount + '</span>';
                             var rowHtml = '<tr>' +
@@ -3701,7 +3682,7 @@
 
                     // Add total row for salary
                     if (salaryTotal > 0) {
-                        var formattedTotal = salaryTotal.toLocaleString('en-US');
+                        var formattedTotal = formatMoney(salaryTotal);
                         var totalRowHtml = '<tr class="table-info font-weight-bold">' +
                             '<td class="d-none"></td>' +
                             '<td class="pl-1 py-2"><strong>Total</strong></td>' +
@@ -3905,7 +3886,7 @@
                         if (item.type == 1) {
                             var amount = item.amount;
                             salaryTotal += parseFloat(amount) || 0;
-                            var formattedAmount = Number(amount).toLocaleString('en-US');
+                            var formattedAmount = formatMoney(amount);
                             var amountCell = '';
                             amountCell = '<span>' + formattedAmount + '</span>';
                             var rowHtml = '<tr>' +
@@ -3919,7 +3900,7 @@
 
                     // Add total row for salary
                     if (salaryTotal > 0) {
-                        var formattedTotal = salaryTotal.toLocaleString('en-US');
+                        var formattedTotal = formatMoney(salaryTotal);
                         var totalRowHtml = '<tr class="table-info font-weight-bold">' +
                             '<td class="d-none"></td>' +
                             '<td class="pl-1 py-2"><strong>Total</strong></td>' +
@@ -4363,76 +4344,6 @@
         // ---Optionally, restrict input to numbers only---
         $(document).off('input', '.amount-input-field').on('input', '.amount-input-field', function() {
             this.value = this.value.replace(/[^0-9]/g, '');
-        });
-
-        // ---bank-name-select on change---
-        $(document).off('change', '.bank-name-select').on('change', '.bank-name-select', function() {
-            var bank_name = $(this).val();
-            var $row = $(this).closest('tr'); // get the row
-            $('#Salarymessages').html('');
-            //Clear account no input
-            $row.find('.account-no-input').val('');
-            if (bank_name) {
-                $('#Salarymessages').html('Searching For Account No...');
-                $.ajax({
-                    url: route('getSalaryDistributionAccountNo'),
-                    type: 'POST',
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
-                    },
-                    data: {
-                        bank_name: bank_name,
-                        emp_mid: EmpMid
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            $('#Salarymessages').html('');
-                            if (response.account_no.length > 0) {
-                                $('#payrollItemsModalAccountNo').modal('show');
-                                $('#payrollItemsTableAccountNo tbody').empty();
-                                // Store the row in the modal for later use
-                                $('#payrollItemsModalAccountNo').data('targetRow', $row);
-                                response.account_no.forEach(function(item) {
-                                    $('#payrollItemsTableAccountNo tbody').append('<tr><td>' +
-                                        item.bank_name + '</td><td>' + item.account_no +
-                                        '</td><td><button class="btn btn-success btn-sm add-account-no-btn" data-account-no="' +
-                                        item.account_no + '">Add</button></td></tr>');
-                                });
-                            } else {
-                                $('#Salarymessages').addClass('text-danger');
-                                $('#Salarymessages').html(
-                                    'No Account No Found, Please Add Account No Manually');
-                                $row.find('.account-no-input').focus();
-                                setTimeout(function() {
-                                    $('#Salarymessages').html('');
-                                }, 5000);
-                            }
-                        }
-                    },
-                    error: function(xhr) {
-                        var msg = 'Error saving salary distribution.';
-                        if (xhr.responseJSON && xhr.responseJSON.message) {
-                            msg = xhr.responseJSON.message;
-                        }
-                        message(msg, '#FF0000', 'white', 'error', 'Error');
-                    }
-                });
-            } else {
-                console.log('No bank name selected');
-            }
-        });
-
-        $(document).off('click', '.add-account-no-btn').on('click', '.add-account-no-btn', function() {
-            var accountNo = $(this).data('account-no');
-            var $modal = $('#payrollItemsModalAccountNo');
-            var $targetRow = $modal.data('targetRow');
-            if ($targetRow && $targetRow.length) {
-                var $input = $targetRow.find('.account-no-input');
-                if ($input.length) {
-                    $input.val(accountNo);
-                }
-            }
-            $modal.modal('hide');
         });
 
         // This should be outside the above handler:

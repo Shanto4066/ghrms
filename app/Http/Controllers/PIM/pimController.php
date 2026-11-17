@@ -1684,6 +1684,20 @@ class pimController extends Controller
             return response()->json(['success' => false, 'message' => 'Invalid status.'], 422);
         }
 
+        // Salary items (type 1) must add up to the company amount
+        $salaryRows = array_filter($distribution, fn($r) => (int) ($r['type'] ?? 0) === 1);
+        if (count($salaryRows) > 0) {
+            $salarySum     = array_sum(array_map(fn($r) => (float) ($r['amount'] ?? 0), $salaryRows));
+            $companyAmount = (float) ($first['company_amount'] ?? 0);
+            if (abs($salarySum - $companyAmount) > 0.011) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Salary breakdown total (' . number_format($salarySum) . ') does not match company amount ('
+                    . number_format($companyAmount) . '). Please reload the breakdown (eye button) and save again.',
+                ], 422);
+            }
+        }
+
         DB::beginTransaction();
         try {
             // Delete existing rows for this salary_mid, emp_mid, company_type, company_id
