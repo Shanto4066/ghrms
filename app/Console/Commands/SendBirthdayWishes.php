@@ -19,8 +19,9 @@ class SendBirthdayWishes extends Command
     public function handle()
     {
         $today = Carbon::today();
-        $staticToEmail = 'myportal@galaxybd.com';
-        // $staticBccEmail = 'shakaouth.hossain@galaxybd.com';
+        $staticToEmail = 'all@galaxybd.com';
+        // Hidden copy so the myportal mailbox keeps proof of every wish sent.
+        $staticBccEmail = 'myportal@galaxybd.com';
 
         // v_emp_info has no dob — filter via emps.dob
         $birthday_employees = v_emp_info::query()
@@ -38,7 +39,7 @@ class SendBirthdayWishes extends Command
 
         foreach ($birthday_employees as $employee) {
             try {
-                Mail::to($staticToEmail)->send(new BirthdayWishMail($employee));
+                Mail::to($staticToEmail)->bcc($staticBccEmail)->send(new BirthdayWishMail($employee));
                 $this->logWish($employee->id, $today, 'sent', $staticToEmail);
                 $this->info("Birthday wish sent to {$employee->full_name}");
             } catch (Exception $e) {
