@@ -258,13 +258,28 @@ class SideMenu
                 ],
             ],
 
+
             'PIM'           => [
-                'icon'       => 'users',
-                'route_name' => 'pimIndex',
-                'params'     => [
-                    'layout' => 'side-menu',
+                'icon'     => 'users',
+                'title'    => 'PIM',
+                'sub_menu' => [
+                    'Employee' => [
+                        'icon'       => 'users',
+                        'route_name' => 'pimIndex',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Employee',
+                    ],
+                    'Transfer' => [
+                        'icon'       => 'repeat',
+                        'route_name' => 'transfer.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Transfer',
+                    ],
                 ],
-                'title'      => 'PIM',
             ],
 
             'Confirmation'  => [

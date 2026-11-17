@@ -63,7 +63,7 @@ use App\Http\Controllers\Attendance\AttendanceDashboardController;
 use App\Http\Controllers\Attendance\LateAttendanceApplicationController;
 use App\Http\Controllers\Confirmation\ConfirmationController;
 use App\Http\Controllers\Attendance\LateAttendanceApplicationApproveController;
-
+use App\Http\Controllers\Transfer\TransferController;
 
 /*
 |--------------------------------------------------------------------------
@@ -323,6 +323,14 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 
     Route::get('/delete/pim/eduction/{id}', [pimController::class, 'deleteEducation'])->name('admin.deleteEducation');
     Route::get('/delete/pim/training/{id}', [pimController::class, 'deleteTraining'])->name('admin.deleteTraining');
+
+    // Transfer
+    Route::get('/transfer', [TransferController::class, 'index'])->name('transfer.index');
+    Route::get('/transfer/search-employee', [TransferController::class, 'searchEmployee'])->name('transfer.search-employee');
+    Route::post('/transfer/store', [TransferController::class, 'store'])->name('transfer.store');
+    Route::get('/transfer/data', [TransferController::class, 'getData'])->name('transfer.data');
+    Route::post('/transfer/cancel/{id}', [TransferController::class, 'cancel'])->name('transfer.cancel');
+    
     //Salary
     Route::get('/salary-process-index', [SalaryProcessDController::class, 'index'])->name('payroll.salary.process.index');
     Route::post('/SalaryProcess', [SalaryProcessDController::class, 'SalaryProcess'])->name('SalaryProcess');
