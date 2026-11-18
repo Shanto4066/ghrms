@@ -207,6 +207,85 @@
         .select2-container--default .select2-results__option--highlighted div:not(:first-child) {
             color: rgba(255, 255, 255, 0.85) !important;
         }
+
+        /* ===== Salary distribution (card + modal) — theme tokens, follows html.dark ===== */
+        .td-scope {
+            --td-bg:#fff; --td-sub:#f8fafc; --td-line:#e2e8f0; --td-text:#1e293b; --td-muted:#64748b;
+            --td-active:#eef2ff; --td-accent:#4f46e5; --td-ok:#15803d; --td-bad:#b91c1c; --td-warn:#9a3412;
+        }
+        html.dark .td-scope {
+            --td-bg:#1e293b; --td-sub:#172033; --td-line:#334155; --td-text:#e2e8f0; --td-muted:#94a3b8;
+            --td-active:#2e3a6b; --td-accent:#a5b4fc; --td-ok:#4ade80; --td-bad:#fca5a5; --td-warn:#fdba74;
+        }
+        #salaryDistCard { background: var(--td-bg); color: var(--td-text); }
+        .td-card-h { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+        .td-card-title { font-weight:600; font-size:15px; }
+        .td-card-sub { font-size:13px; color:var(--td-muted); margin-top:2px; }
+        .td-card-sub.warn { color:var(--td-warn); }
+        #distCardBody .td-tbl { margin-top:10px; }
+        #distCardBody .table-responsive { margin:0; }
+
+        .td-dialog { max-width:95%; width:95%; margin:1.25rem auto; }
+        .td-content { background:var(--td-bg); color:var(--td-text); border:0; border-radius:12px; overflow:hidden; }
+        .td-head { display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:10px 16px; border-bottom:1px solid var(--td-line); }
+        .td-title { font-weight:600; font-size:16px; }
+        .td-sub { font-size:12px; color:var(--td-muted); }
+        .td-alloc { margin-left:auto; min-width:220px; font-size:12px; color:var(--td-muted); }
+        .td-alloc b { color:var(--td-text); }
+        .td-bar { height:6px; border-radius:3px; background:var(--td-line); margin-top:4px; overflow:hidden; }
+        .td-bar > div { height:100%; width:0; background:var(--td-accent); transition:width .2s; }
+        .td-bar > div.done { background:var(--td-ok); }
+        .td-bar > div.over { background:var(--td-bad); }
+        .td-head .btn-close { margin-left:4px; }
+        html.dark .td-head .btn-close { filter: invert(1); }
+        .td-body { padding:12px 16px; max-height:calc(100vh - 170px); overflow:auto; }
+        .td-section-h { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11px; font-weight:700;
+            text-transform:uppercase; letter-spacing:.04em; color:var(--td-muted); margin:0 0 6px; }
+
+        .td-tbl { width:100%; border-collapse:collapse; font-size:13px; color:var(--td-text); }
+        .td-tbl th { font-size:11px; font-weight:600; text-transform:uppercase; color:var(--td-muted); background:var(--td-sub);
+            padding:5px 8px; border:1px solid var(--td-line); white-space:nowrap; }
+        .td-tbl td { border:1px solid var(--td-line); padding:0 8px; height:32px; vertical-align:middle; }
+        .td-tbl td.td-c { padding:0; }
+        .td-in { width:100%; height:31px; border:0; background:transparent; color:var(--td-text); padding:0 8px;
+            font-size:13px; outline:0; border-radius:0; box-shadow:none; }
+        .td-in:focus { background:var(--td-active); box-shadow:inset 0 0 0 1px var(--td-accent); }
+        select.td-in { cursor:pointer; }
+        .td-in option, .td-in optgroup { background:var(--td-bg); color:var(--td-text); }
+        .td-num { text-align:right; font-variant-numeric:tabular-nums; }
+        #dmCompanies { min-width:820px; }
+        #dmCompanies tbody tr { cursor:pointer; }
+        #dmCompanies tbody tr.active td { background:var(--td-active); }
+        #dmCompanies tbody tr.active td:first-child { box-shadow:inset 3px 0 0 var(--td-accent); }
+        .td-x { border:0; background:transparent; color:var(--td-muted); font-size:18px; line-height:1; width:100%; height:31px; cursor:pointer; }
+        .td-x:hover { color:var(--td-bad); }
+        .td-x:disabled { opacity:.3; cursor:not-allowed; }
+        .td-btn-sm { border:1px solid var(--td-line); background:var(--td-bg); color:var(--td-accent); font-size:12px; font-weight:600;
+            border-radius:6px; padding:4px 10px; text-transform:none; letter-spacing:0; cursor:pointer; }
+
+        .td-items-h { margin-top:14px; }
+        .td-items { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; }
+        @media (max-width: 991px) { .td-items { grid-template-columns:1fr; } }
+        .td-col-h { display:flex; justify-content:space-between; gap:8px; padding:6px 8px; font-size:12px; font-weight:700;
+            border-radius:6px 6px 0 0; color:#fff; }
+        .td-col-h.salary { background:#4f46e5; }
+        .td-col-h.allow  { background:#15803d; }
+        .td-col-h.deduct { background:#b91c1c; }
+        .td-add { width:100%; height:31px; border:1px dashed var(--td-line); border-top:0; background:var(--td-sub);
+            color:var(--td-accent); font-size:12px; padding:0 8px; cursor:pointer; border-radius:0 0 6px 6px; outline:0; }
+        .td-add:disabled { opacity:.5; cursor:not-allowed; }
+        .td-amt { width:120px; }
+        .td-xc { width:32px; }
+        .td-pct { color:var(--td-muted); margin-left:4px; font-size:11px; }
+        .td-ok { color:var(--td-ok); font-size:12px; font-weight:600; white-space:nowrap; }
+        .td-bad { color:var(--td-bad); font-size:12px; font-weight:600; white-space:nowrap; }
+        .td-empty { color:var(--td-muted); font-size:12px; text-align:center; }
+        .td-foot { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 16px; border-top:1px solid var(--td-line); background:var(--td-sub); }
+        .td-error { flex:1 1 240px; color:var(--td-bad); font-size:13px; min-height:18px; }
+        .td-foot .btn-transfer { min-height:36px; }
+        html.dark .td-foot .btn-transfer:not(.td-confirm) { background:var(--td-bg); color:var(--td-text); border-color:var(--td-line); }
+        .td-confirm { background:#15803d !important; color:#fff !important; border:0 !important; }
+        .td-confirm:disabled { opacity:.5; cursor:not-allowed; }
     </style>
 @endsection
 
@@ -312,6 +391,18 @@
                     </div>
                     <div id="detailRows"></div>
                 </div>
+
+                {{-- Salary distribution (shown when salary or company changes) --}}
+                <div class="card-box td-scope" id="salaryDistCard" style="display:none">
+                    <div class="td-card-h">
+                        <div>
+                            <div class="td-card-title">Salary distribution</div>
+                            <div class="td-card-sub" id="distCardSub"></div>
+                        </div>
+                        <button type="button" class="btn-transfer" id="openDistBtn">Configure</button>
+                    </div>
+                    <div id="distCardBody"></div>
+                </div>
             </div>
 
             {{-- Change summary sidebar --}}
@@ -335,6 +426,70 @@
                     </div>
                 </div>
             </aside>
+        </div>
+    </div>
+
+    {{-- Salary distribution modal --}}
+    <div class="modal fade td-scope" id="distModal" tabindex="-1" aria-labelledby="distModalTitle" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog td-dialog">
+            <div class="modal-content td-content">
+                <div class="td-head">
+                    <div>
+                        <div class="td-title" id="distModalTitle">Salary distribution</div>
+                        <div class="td-sub"><span id="dmEmp"></span> · Effective <span id="dmEff"></span> · Entry type: Special Review Transfer</div>
+                    </div>
+                    <div class="td-alloc">
+                        <div>Allocated <b id="dmAllocated">0</b> of <b id="dmGross">0</b> BDT</div>
+                        <div class="td-bar"><div id="dmBar"></div></div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="td-body">
+                    <div class="td-section-h">
+                        <span>Companies</span>
+                        <button type="button" class="td-btn-sm" id="dmAddCompany">+ Add company</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="td-tbl" id="dmCompanies">
+                            <thead>
+                                <tr>
+                                    <th style="width:30%">Company</th>
+                                    <th style="width:11%">Payment</th>
+                                    <th style="width:13%">Bank</th>
+                                    <th>Account no</th>
+                                    <th style="width:13%" class="text-end">Amount</th>
+                                    <th style="width:12%">Breakdown</th>
+                                    <th style="width:32px"></th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                    <div class="td-section-h td-items-h"><span id="dmItemsTitle">Breakdown</span></div>
+                    <div class="td-items" id="dmItems">
+                        <div>
+                            <div class="td-col-h salary"><span>Salary</span><span id="dmSalaryTotal"></span></div>
+                            <table class="td-tbl"><tbody id="dmSalary"></tbody></table>
+                        </div>
+                        <div>
+                            <div class="td-col-h allow"><span>Allowances</span><span id="dmAllowTotal"></span></div>
+                            <table class="td-tbl"><tbody id="dmAllow"></tbody></table>
+                            <select class="td-add" id="dmAddAllow" aria-label="Add allowance"></select>
+                        </div>
+                        <div>
+                            <div class="td-col-h deduct"><span>Deductions</span><span id="dmDeductTotal"></span></div>
+                            <table class="td-tbl"><tbody id="dmDeduct"></tbody></table>
+                            <select class="td-add" id="dmAddDeduct" aria-label="Add deduction"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="td-foot">
+                    <div class="td-error" id="dmError"></div>
+                    <button type="button" class="btn-transfer" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn-transfer td-confirm" id="dmConfirm" disabled>Confirm distribution</button>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -424,6 +579,7 @@ $(document).ready(function(){
         var empId = $(this).data('id');
         selectedEmp = empSearchResults[empId];
         isSaved = false;
+        resetDist();
         showSelectedEmployee();
     });
 
@@ -445,7 +601,8 @@ $(document).ready(function(){
 
     $(document).on('click', '#changeEmpBtn', function(){
         selectedEmp = null; isSaved = false;
-        $('#empInfoCard, #datesCard, #detailsCard').hide();
+        resetDist();
+        $('#empInfoCard, #datesCard, #detailsCard, #salaryDistCard').hide();
         $('#empPickCard').show();
         $('#empSearch').val(''); $('#empResults').html('');
         updateSummary();
@@ -648,8 +805,13 @@ $(document).ready(function(){
                 problem = 'Set the date the portal should apply the transfer.';
             } else if (actM && actM.isBefore(moment(), 'day')) {
                 problem = 'Portal apply date cannot be earlier than today.'; // <-- Add this check
+            } else if (distState() === 'required') {
+                problem = 'Salary or company changes — configure the salary distribution.';
+            } else if (distState() === 'stale') {
+                problem = 'Salary or company changed — review the salary distribution again.';
             }
         }
+        renderDistCard();
         // var immediate = act && act <= today();
         var immediate = actM && actM.isSameOrBefore(moment(), 'day');
 
@@ -746,16 +908,495 @@ $(document).ready(function(){
                     if (el.length) el.val(transferData.details[key]).trigger('change');
                 });
             }
+            initDistFromTransfer();
             updateSummary();
         } else {
             $('#effDate').val(''); 
             $('#actDate').val(''); 
             $('#sameAsEffDate').prop('checked', false);
             isSaved = false;
+            resetDist();
             if(selectedEmp) renderDetailRows();
             updateSummary();
         }
     });
+
+    // ===== SALARY DISTRIBUTION =====
+    // A salary or company change needs a salary distribution (new company policy wise),
+    // confirmed by HR in #distModal. Applied later as salary_ms entry_type 'Special Review Transfer'.
+    var PAYROLL_ITEMS = @json($payrollItems);
+    var BANKS = ['BANK ASIA', 'SCB', 'HSBC'];
+    var POLICY_URL = '{{ route("transfer.company-policy") }}';
+    var CTX_URL = '{{ url("transfer/salary-context") }}/';
+    var policyCache = {};
+    var DIST = { rows: [], basis: null, basisCompany: null };  // confirmed distribution
+    var draft = [];                                             // working copy while modal is open
+    var activeUid = null;
+    var uidSeq = 0;
+
+    function num(v){ var n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isNaN(n) ? 0 : n; }
+    function round2(n){ return Math.round(n * 100) / 100; }
+    function money(n){ return (Number(n) || 0).toLocaleString('en-US', {maximumFractionDigits: 2}); }
+    function esc(s){ return $('<div>').text(s == null ? '' : String(s)).html(); }
+    function findCompany(key){ return DATA.companies.find(function(c){ return c.key === key; }); }
+    function companyName(key){ var c = findCompany(key); return c ? c.name : (key || '—'); }
+    function cloneRows(rows){ return JSON.parse(JSON.stringify(rows)); }
+
+    // What the distribution must cover right now; null when salary and company are unchanged.
+    function distTarget(){
+        if (!selectedEmp) return null;
+        var changes = getChanges();
+        var g = changes.find(function(c){ return c.k === 'gross_salary'; });
+        var co = changes.find(function(c){ return c.k === 'company_id'; });
+        if (!g && !co) return null;
+        var oldKey = selectedEmp.company_type + '_' + selectedEmp.company_id;
+        return {
+            gross: g ? num(g.to) : num(selectedEmp.gross_salary),
+            companyKey: co ? co.to : oldKey,
+            oldKey: oldKey
+        };
+    }
+    function basisKey(t){ return t ? (t.gross + '|' + t.companyKey) : ''; }
+    // 'none' = not needed, 'required' = not configured, 'stale' = salary/company changed after confirm, 'ok'
+    function distState(){
+        var t = distTarget();
+        if (!t) return 'none';
+        if (!DIST.rows.length) return 'required';
+        return DIST.basis === basisKey(t) ? 'ok' : 'stale';
+    }
+
+    function loadPolicy(key){
+        if (policyCache[key]) return policyCache[key];
+        var c = findCompany(key);
+        if (!c) return $.Deferred().reject().promise();
+        var p = $.get(POLICY_URL, {company_type: c.type, company_id: c.id});
+        p.fail(function(){ delete policyCache[key]; });
+        policyCache[key] = p;
+        return p;
+    }
+
+    function itemsFromPolicy(policy){
+        return policy.map(function(p){
+            return {
+                payroll_item_id: +p.payroll_item_id, item_name: p.item_name, type: +p.type,
+                amount_type: p.amount_type, value: num(p.value),
+                applied_on: p.applied_on ? +p.applied_on : null,
+                editable: +p.editable_item === 1, policy: true, manual: false, amount: 0
+            };
+        });
+    }
+    // Saved items (edit mode) + policy meta; saved allowance/deduction amounts are kept as-is.
+    function mergeSaved(saved, policy){
+        var pol = itemsFromPolicy(policy);
+        return saved.map(function(s){
+            var p = pol.find(function(x){ return x.payroll_item_id === +s.payroll_item_id; });
+            var it = p ? $.extend({}, p) : {
+                payroll_item_id: +s.payroll_item_id, item_name: s.item_name, type: +s.type,
+                amount_type: 'Flat', value: num(s.amount), applied_on: null, editable: true, policy: false
+            };
+            it.amount = num(s.amount);
+            it.manual = it.type !== 1;
+            return it;
+        });
+    }
+
+    // Same maths as the PIM salary breakdown: salary items from the company amount,
+    // allowance/deduction from their applied-on salary item (else the company amount).
+    function recalc(r){
+        var base = num(r.amount), byItem = {};
+        var sal = r.items.filter(function(i){ return i.type === 1; });
+        sal.forEach(function(it){
+            it.amount = it.amount_type === 'Percentage' ? round2(it.value / 100 * base) : round2(it.value);
+        });
+        // Percentages adding to 100: push the rounding cent onto the largest item so the total is exact.
+        var pct = sal.reduce(function(a, i){ return a + (i.amount_type === 'Percentage' ? i.value : 0); }, 0);
+        if (sal.length && sal.every(function(i){ return i.amount_type === 'Percentage'; }) && Math.abs(pct - 100) < 0.001) {
+            var sum = sal.reduce(function(a, i){ return a + i.amount; }, 0);
+            var big = sal.reduce(function(a, i){ return i.amount > a.amount ? i : a; });
+            big.amount = round2(big.amount + base - sum);
+        }
+        sal.forEach(function(it){ byItem[it.payroll_item_id] = it.amount; });
+        r.items.forEach(function(it){
+            if (it.type === 1 || it.manual) return;
+            var b = (it.applied_on && byItem[it.applied_on] != null) ? byItem[it.applied_on] : base;
+            it.amount = it.amount_type === 'Percentage' ? Math.round(it.value / 100 * b) : Math.round(it.value);
+        });
+    }
+
+    function newRow(key, amount, pay){
+        return {
+            uid: ++uidSeq, key: key || '', amount: amount || 0,
+            payment_type: (pay && pay.payment_type) || '', bank_name: (pay && pay.bank_name) || '',
+            account_no: (pay && pay.account_no) || '', items: [], loading: false, policyMissing: false
+        };
+    }
+
+    // Fetch the company's policy into the row; ignores late answers for a company the user already changed.
+    function attachPolicy(r, saved){
+        var key = r.key;
+        r.items = []; r.policyMissing = false;
+        if (!key) { r.loading = false; return $.Deferred().resolve().promise(); }
+        r.loading = true;
+        return loadPolicy(key).then(function(policy){
+            if (r.key !== key) return;
+            r.loading = false;
+            r.policyMissing = !policy.some(function(p){ return +p.type === 1; });
+            r.items = saved ? mergeSaved(saved, policy) : itemsFromPolicy(policy);
+            recalc(r);
+        }, function(){
+            if (r.key !== key) return;
+            r.loading = false; r.policyMissing = true;
+        });
+    }
+
+    // Default rows: previous companies + payment info, the employee's old company swapped for the
+    // target company, which takes whatever is left of the gross after the other companies.
+    function buildDefaultRows(t, src, matchKey){
+        if (!src.length) return [newRow(t.companyKey, t.gross)];
+        src = src.map(function(s){ return $.extend({}, s); });
+        var idx = src.findIndex(function(s){ return s.key === matchKey; });
+        src[idx < 0 ? 0 : idx].key = t.companyKey;
+        var merged = [];
+        src.forEach(function(s){
+            var m = merged.find(function(x){ return x.key === s.key; });
+            if (m) m.amount += s.amount; else merged.push(s);
+        });
+        var main = merged.find(function(x){ return x.key === t.companyKey; });
+        var others = merged.reduce(function(a, x){ return x === main ? a : a + x.amount; }, 0);
+        main.amount = Math.max(0, round2(t.gross - others));
+        return merged.map(function(s){ return newRow(s.key, s.amount, s); });
+    }
+    function rowsToSrc(rows){
+        return rows.map(function(r){
+            return {key: r.key, payment_type: r.payment_type, bank_name: r.bank_name, account_no: r.account_no, amount: num(r.amount)};
+        });
+    }
+    function ctxToSrc(ctx){
+        return (ctx.companies || []).map(function(c){
+            return {key: c.company_type + '_' + c.company_id, payment_type: c.payment_type || '', bank_name: c.bank_name || '',
+                account_no: c.account_no || '', amount: num(c.company_amount)};
+        });
+    }
+
+    function salarySum(r){ return r.items.reduce(function(a, i){ return a + (i.type === 1 ? num(i.amount) : 0); }, 0); }
+    function rowError(r){
+        if (!r.key) return 'Select a company for every row.';
+        if (r.loading) return 'Loading payroll policy…';
+        if (r.policyMissing) return 'No active payroll policy for ' + companyName(r.key) + '.';
+        if (num(r.amount) <= 0) return 'Enter an amount for ' + companyName(r.key) + '.';
+        if (Math.abs(salarySum(r) - num(r.amount)) > 1) {
+            return 'Salary items of ' + companyName(r.key) + ' (' + money(salarySum(r)) + ') do not match its amount (' + money(r.amount) + ').';
+        }
+        return '';
+    }
+    function draftError(t){
+        var keys = {};
+        for (var i = 0; i < draft.length; i++) {
+            var e = rowError(draft[i]);
+            if (e) return e;
+            if (keys[draft[i].key]) return companyName(draft[i].key) + ' is added more than once.';
+            keys[draft[i].key] = true;
+        }
+        if (!draft.length) return 'Add at least one company.';
+        var alloc = draft.reduce(function(a, r){ return a + num(r.amount); }, 0);
+        if (Math.abs(alloc - t.gross) > 1) {
+            return 'Allocated ' + money(alloc) + ' of ' + money(t.gross) + ' BDT — difference ' + money(round2(t.gross - alloc)) + '.';
+        }
+        return '';
+    }
+
+    // ----- modal rendering -----
+    function optionList(values, selected, emptyLabel){
+        var o = '<option value="">' + emptyLabel + '</option>';
+        values.forEach(function(v){ o += '<option value="' + esc(v) + '"' + (v === selected ? ' selected' : '') + '>' + esc(v) + '</option>'; });
+        return o;
+    }
+    function companyOptions(selected){
+        var o = '<option value="">Select company</option>';
+        [['BU', 'Business Unit'], ['SBU', 'Strategic Business Unit'], ['BO', 'Brand / Office']].forEach(function(g){
+            o += '<optgroup label="' + g[1] + '">';
+            DATA.companies.forEach(function(c){
+                if (c.type === g[0]) o += '<option value="' + c.key + '"' + (c.key === selected ? ' selected' : '') + '>' + esc(c.name) + '</option>';
+            });
+            o += '</optgroup>';
+        });
+        return o;
+    }
+    function statusHtml(r){
+        if (!r.key) return '<span class="td-empty">—</span>';
+        if (r.loading) return '<span class="td-empty"><i class="fa fa-spinner fa-spin"></i></span>';
+        if (r.policyMissing) return '<span class="td-bad">No policy</span>';
+        var e = rowError(r);
+        return e ? '<span class="td-bad" title="' + esc(e) + '">Check</span>' : '<span class="td-ok">✓ ' + r.items.length + ' items</span>';
+    }
+    function rowHtml(r){
+        var banks = BANKS.slice();
+        if (r.bank_name && banks.indexOf(r.bank_name) < 0) banks.push(r.bank_name);
+        return '<tr data-uid="' + r.uid + '" class="' + (r.uid === activeUid ? 'active' : '') + '">' +
+            '<td class="td-c"><select class="td-in dm-company" aria-label="Company">' + companyOptions(r.key) + '</select></td>' +
+            '<td class="td-c"><select class="td-in dm-pay" aria-label="Payment type">' + optionList(['Bank', 'Cash', 'Cheque'], r.payment_type, '—') + '</select></td>' +
+            '<td class="td-c"><select class="td-in dm-bank" aria-label="Bank">' + optionList(banks, r.bank_name, '—') + '</select></td>' +
+            '<td class="td-c"><input class="td-in dm-acc" aria-label="Account no" placeholder="Account no" value="' + esc(r.account_no) + '"></td>' +
+            '<td class="td-c"><input class="td-in td-num dm-amt" aria-label="Amount" inputmode="decimal" value="' + money(r.amount) + '"></td>' +
+            '<td class="dm-st">' + statusHtml(r) + '</td>' +
+            '<td class="td-c"><button type="button" class="td-x dm-del" title="Remove company" aria-label="Remove company"' + (draft.length < 2 ? ' disabled' : '') + '>&times;</button></td>' +
+        '</tr>';
+    }
+    function renderCompanies(){
+        $('#dmCompanies tbody').html(draft.map(rowHtml).join(''));
+    }
+    function activeRow(){ return draft.find(function(r){ return r.uid === activeUid; }); }
+
+    function fillAddSelect(sel, type, r){
+        var have = r ? r.items.map(function(i){ return i.payroll_item_id; }) : [];
+        var o = '<option value="">+ Add ' + (type === 2 ? 'allowance' : 'deduction') + '</option>';
+        PAYROLL_ITEMS.forEach(function(p){
+            if (+p.type === type && have.indexOf(+p.id) < 0) o += '<option value="' + p.id + '">' + esc(p.item_name) + '</option>';
+        });
+        $(sel).html(o).prop('disabled', !r || !r.key || r.loading || r.policyMissing);
+    }
+
+    function renderItems(){
+        var r = activeRow();
+        var empty = function(msg, cols){ return '<tr><td class="td-empty" colspan="' + cols + '">' + msg + '</td></tr>'; };
+        $('#dmItemsTitle').text(r && r.key ? 'Breakdown — ' + companyName(r.key) : 'Breakdown');
+        if (!r || !r.key || r.loading || r.policyMissing) {
+            var msg = !r || !r.key ? 'Select a company' : r.loading ? 'Loading policy…' : 'No active payroll policy for this company';
+            $('#dmSalary').html(empty(msg, 2)); $('#dmAllow, #dmDeduct').html(empty(msg, 3));
+            $('#dmSalaryTotal, #dmAllowTotal, #dmDeductTotal').text('');
+            fillAddSelect('#dmAddAllow', 2, r); fillAddSelect('#dmAddDeduct', 3, r);
+            return;
+        }
+        var sal = '', al = '', de = '';
+        r.items.forEach(function(it, idx){
+            var label = esc(it.item_name) + (it.policy && it.amount_type === 'Percentage' ? '<span class="td-pct">' + num(it.value) + '%</span>' : '');
+            if (it.type === 1) {
+                sal += '<tr><td>' + label + '</td><td class="td-num td-amt">' + money(it.amount) + '</td></tr>';
+                return;
+            }
+            var amt = it.editable
+                ? '<td class="td-c td-amt"><input class="td-in td-num dm-item-amt" data-idx="' + idx + '" inputmode="decimal" aria-label="' + esc(it.item_name) + ' amount" value="' + money(it.amount) + '"></td>'
+                : '<td class="td-num td-amt">' + money(it.amount) + '</td>';
+            var row = '<tr><td>' + label + '</td>' + amt +
+                '<td class="td-c td-xc"><button type="button" class="td-x dm-item-del" data-idx="' + idx + '" title="Remove" aria-label="Remove ' + esc(it.item_name) + '">&times;</button></td></tr>';
+            if (it.type === 2) al += row; else de += row;
+        });
+        $('#dmSalary').html(sal || empty('No salary items', 2));
+        $('#dmAllow').html(al || empty('No allowances', 3));
+        $('#dmDeduct').html(de || empty('No deductions', 3));
+        fillAddSelect('#dmAddAllow', 2, r); fillAddSelect('#dmAddDeduct', 3, r);
+        renderItemTotals();
+    }
+    function renderItemTotals(){
+        var r = activeRow();
+        if (!r) return;
+        var tot = {1: 0, 2: 0, 3: 0};
+        r.items.forEach(function(i){ tot[i.type] += num(i.amount); });
+        $('#dmSalaryTotal').text(money(tot[1]));
+        $('#dmAllowTotal').text(money(tot[2]));
+        $('#dmDeductTotal').text(money(tot[3]));
+    }
+    function renderTotals(){
+        var t = distTarget();
+        if (!t) return;
+        var alloc = draft.reduce(function(a, r){ return a + num(r.amount); }, 0);
+        $('#dmAllocated').text(money(alloc));
+        $('#dmGross').text(money(t.gross));
+        $('#dmBar').css('width', (t.gross ? Math.min(100, alloc / t.gross * 100) : 0) + '%')
+            .toggleClass('done', Math.abs(alloc - t.gross) <= 1)
+            .toggleClass('over', alloc > t.gross + 1);
+        draft.forEach(function(r){ $('#dmCompanies tr[data-uid="' + r.uid + '"] .dm-st').html(statusHtml(r)); });
+        var err = draftError(t);
+        $('#dmError').text(err);
+        $('#dmConfirm').prop('disabled', !!err);
+    }
+    function renderModal(){ renderCompanies(); renderItems(); renderTotals(); }
+    function refreshRow(r){ if (r.uid === activeUid) renderItems(); renderTotals(); }
+
+    function openDistModal(){
+        var t = distTarget();
+        if (!t) return;
+        $('#dmEmp').text(selectedEmp.full_name);
+        $('#dmEff').text($('#effDate').val() || 'not set');
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('distModal')).show();
+
+        if (DIST.rows.length && DIST.basis === basisKey(t)) {
+            draft = cloneRows(DIST.rows);
+            activeUid = draft[0].uid;
+            renderModal();
+            return;
+        }
+
+        // First time, or salary/company changed since the last confirm: rebuild from the previous rows.
+        var wasConfirmed = DIST.rows.length > 0;
+        draft = []; activeUid = null;
+        renderItems(); renderTotals();
+        $('#dmCompanies tbody').html('<tr><td class="td-empty" colspan="7"><i class="fa fa-spinner fa-spin"></i> Loading current salary…</td></tr>');
+
+        var srcP = wasConfirmed
+            ? $.Deferred().resolve({src: rowsToSrc(DIST.rows), match: DIST.basisCompany}).promise()
+            : $.get(CTX_URL + selectedEmp.id).then(function(ctx){ return {src: ctxToSrc(ctx), match: t.oldKey}; });
+
+        srcP.then(function(s){ return s; }, function(){
+            iziToast.warning({message: 'Could not load the current salary distribution. Starting with the new company only.', position: 'topRight'});
+            return $.Deferred().resolve({src: [], match: null}).promise();
+        }).then(function(s){
+            draft = buildDefaultRows(t, s.src, s.match);
+            activeUid = draft[0].uid;
+            renderModal();
+            if (wasConfirmed) {
+                iziToast.info({message: 'Salary or company changed — the distribution was recalculated. Please review it.', position: 'topRight'});
+            }
+            draft.forEach(function(r){ attachPolicy(r).always(function(){ refreshRow(r); }); });
+        });
+    }
+
+    // ----- modal events -----
+    function rowOf(el){ var uid = +$(el).closest('tr').data('uid'); return draft.find(function(r){ return r.uid === uid; }); }
+
+    $('#distModal').on('click', '#dmCompanies tbody tr[data-uid]', function(){
+        var r = rowOf(this);
+        if (!r || r.uid === activeUid) return;
+        activeUid = r.uid;
+        $('#dmCompanies tbody tr').removeClass('active');
+        $(this).addClass('active');
+        renderItems();
+    });
+    $('#distModal').on('change', '.dm-company', function(){
+        var r = rowOf(this);
+        r.key = $(this).val();
+        attachPolicy(r).always(function(){ refreshRow(r); });
+        refreshRow(r);
+    });
+    $('#distModal').on('change', '.dm-pay', function(){ rowOf(this).payment_type = $(this).val(); });
+    $('#distModal').on('change', '.dm-bank', function(){ rowOf(this).bank_name = $(this).val(); });
+    $('#distModal').on('input', '.dm-acc', function(){ rowOf(this).account_no = $(this).val().trim(); });
+    $('#distModal').on('input', '.dm-amt', function(){
+        var r = rowOf(this);
+        r.amount = num($(this).val());
+        recalc(r);
+        refreshRow(r);
+    });
+    $('#distModal').on('blur', '.dm-amt', function(){ $(this).val(money(rowOf(this).amount)); });
+    $('#distModal').on('click', '.dm-del', function(e){
+        e.stopPropagation();
+        var r = rowOf(this);
+        draft = draft.filter(function(x){ return x !== r; });
+        if (activeUid === r.uid) activeUid = draft.length ? draft[0].uid : null;
+        renderModal();
+    });
+    $('#dmAddCompany').on('click', function(){
+        var t = distTarget();
+        var alloc = draft.reduce(function(a, r){ return a + num(r.amount); }, 0);
+        var r = newRow('', Math.max(0, round2((t ? t.gross : 0) - alloc)));
+        draft.push(r);
+        activeUid = r.uid;
+        renderModal();
+        $('#dmCompanies tr[data-uid="' + r.uid + '"] .dm-company').trigger('focus');
+    });
+    $('#distModal').on('input', '.dm-item-amt', function(){
+        var r = activeRow(), it = r.items[+$(this).data('idx')];
+        it.amount = num($(this).val());
+        it.manual = true;
+        renderItemTotals();
+    });
+    $('#distModal').on('blur', '.dm-item-amt', function(){
+        var r = activeRow(), it = r && r.items[+$(this).data('idx')];
+        if (it) $(this).val(money(it.amount));
+    });
+    $('#distModal').on('click', '.dm-item-del', function(){
+        var r = activeRow();
+        r.items.splice(+$(this).data('idx'), 1);
+        renderItems(); renderTotals();
+    });
+    $('#dmAddAllow, #dmAddDeduct').on('change', function(){
+        var id = +$(this).val(), r = activeRow();
+        if (!id || !r) return;
+        var p = PAYROLL_ITEMS.find(function(x){ return +x.id === id; });
+        r.items.push({payroll_item_id: id, item_name: p.item_name, type: +p.type, amount_type: 'Flat', value: 0,
+            applied_on: null, editable: true, policy: false, manual: true, amount: 0});
+        renderItems(); renderTotals();
+        $('#' + (+p.type === 2 ? 'dmAllow' : 'dmDeduct') + ' .dm-item-amt').last().trigger('focus').trigger('select');
+    });
+    $('#dmConfirm').on('click', function(){
+        var t = distTarget();
+        if (!t || draftError(t)) return;
+        DIST.rows = cloneRows(draft);
+        DIST.basis = basisKey(t);
+        DIST.basisCompany = t.companyKey;
+        isSaved = false;
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('distModal')).hide();
+        updateSummary();
+    });
+    $('#openDistBtn').on('click', openDistModal);
+
+    // ----- card on the page -----
+    function renderDistCard(){
+        var st = distState();
+        if (st === 'none') { $('#salaryDistCard').hide(); return; }
+        $('#salaryDistCard').show();
+        var sub = $('#distCardSub').removeClass('warn');
+        if (st === 'required') {
+            sub.text('Salary or company is changing. Confirm the new company-policy salary distribution before saving.').addClass('warn');
+            $('#openDistBtn').text('Configure');
+            $('#distCardBody').html('');
+            return;
+        }
+        if (st === 'stale') {
+            sub.text('Salary or company changed after you confirmed. Review the distribution again.').addClass('warn');
+            $('#openDistBtn').text('Review');
+        } else {
+            sub.text('Confirmed. Saved as a new active salary (Special Review Transfer) when the transfer applies; the current salary becomes inactive.');
+            $('#openDistBtn').text('Edit');
+        }
+        var html = '<div class="table-responsive"><table class="td-tbl"><thead><tr><th>Company</th><th>Payment</th><th>Bank / Account</th><th class="text-end">Amount</th></tr></thead><tbody>';
+        DIST.rows.forEach(function(r){
+            html += '<tr><td>' + esc(companyName(r.key)) + '</td><td>' + esc(r.payment_type || '—') + '</td>' +
+                '<td>' + esc([r.bank_name, r.account_no].filter(Boolean).join(' · ') || '—') + '</td>' +
+                '<td class="td-num">' + money(r.amount) + '</td></tr>';
+        });
+        html += '</tbody></table></div>';
+        $('#distCardBody').html(html);
+    }
+
+    function distPayload(){
+        return DIST.rows.map(function(r){
+            var c = findCompany(r.key);
+            return {
+                company_type: c.type, company_id: +c.id,
+                payment_type: r.payment_type || null, bank_name: r.bank_name || null, account_no: r.account_no || null,
+                company_amount: num(r.amount),
+                items: r.items.map(function(i){ return {type: i.type, payroll_item_id: i.payroll_item_id, amount: num(i.amount)}; })
+            };
+        });
+    }
+
+    function resetDist(){ DIST = { rows: [], basis: null, basisCompany: null }; }
+
+    // Edit mode: load the transfer's saved distribution as already confirmed.
+    function initDistFromTransfer(){
+        resetDist();
+        if (!transferData || !transferData.distribution || !transferData.distribution.length) return;
+        var t = distTarget();
+        DIST.rows = transferData.distribution.map(function(d){
+            var r = newRow(d.company_type + '_' + d.company_id, num(d.company_amount), d);
+            r.items = d.items.map(function(i){
+                return {payroll_item_id: +i.payroll_item_id, item_name: i.item_name, type: +i.type, amount_type: 'Flat',
+                    value: num(i.amount), applied_on: null, editable: true, policy: false, manual: i.type !== 1, amount: num(i.amount)};
+            });
+            return r;
+        });
+        DIST.basis = basisKey(t);
+        DIST.basisCompany = t ? t.companyKey : null;
+        DIST.rows.forEach(function(r){
+            var saved = r.items;
+            loadPolicy(r.key).then(function(policy){
+                r.policyMissing = !policy.some(function(p){ return +p.type === 1; });
+                r.items = mergeSaved(saved, policy);
+                recalc(r);
+            });
+        });
+    }
 
     // ===== SAVE =====
     $('#saveBtn').click(function(){
@@ -782,6 +1423,7 @@ $(document).ready(function(){
             action_date: $('#actDate').val() ? moment($('#actDate').val(), 'DD-MMM-YYYY').format('YYYY-MM-DD') : '',
             changes: changesPayload
         };
+        if (distState() === 'ok') payload.distribution = distPayload();
 
         var saveUrl = isEditMode && transferData ? ('/transfer/' + transferData.id + '/update') : '{{ route("transfer.store") }}';
 
@@ -811,7 +1453,12 @@ $(document).ready(function(){
                 $('#saveBtn').prop('disabled', false);
                 updateSummary();
                 var msg = 'Failed to save transfer.';
-                if(xhr.responseJSON && xhr.responseJSON.messege) msg = xhr.responseJSON.messege;
+                if(xhr.responseJSON && xhr.responseJSON.errors){
+                    var firstKey = Object.keys(xhr.responseJSON.errors)[0];
+                    if(firstKey) msg = xhr.responseJSON.errors[firstKey][0];
+                } else if(xhr.responseJSON && xhr.responseJSON.messege) {
+                    msg = xhr.responseJSON.messege;
+                }
                 iziToast.error({message: msg, position: 'topRight'});
             }
         });
@@ -905,6 +1552,7 @@ $(document).ready(function(){
                 }
             });
         }
+        initDistFromTransfer();
         updateSummary();
     }
 });

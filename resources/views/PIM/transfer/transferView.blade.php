@@ -227,6 +227,57 @@
             </div>
         @endif
     </div>
+
+    {{-- Salary Distribution --}}
+    @if($distribution->isNotEmpty())
+        <div class="card-box">
+            <p class="section-heading">
+                Salary Distribution
+                <span style="text-transform:none;letter-spacing:0;font-weight:500">
+                    — {{ number_format($distribution->sum('company_amount')) }} BDT ·
+                    {{ $transfer->status === 'Applied' ? 'saved as' : 'will be saved as' }} {{ \App\Models\Transfer\EmpTransfer::SALARY_ENTRY_TYPE }}
+                </span>
+            </p>
+            @foreach($distribution as $row)
+                @php
+                    $byType = collect($row['items'])->groupBy('type');
+                @endphp
+                <div style="margin-bottom:18px">
+                    <div class="d-flex flex-wrap justify-content-between gap-2" style="font-size:14px;margin-bottom:6px">
+                        <span style="font-weight:600;color:#1e293b">{{ $row['company_name'] }}</span>
+                        <span style="color:#64748b">
+                            {{ $row['payment_type'] ?: '—' }}
+                            @if($row['bank_name'] || $row['account_no'])
+                                · {{ collect([$row['bank_name'], $row['account_no']])->filter()->implode(' · ') }}
+                            @endif
+                            · <b style="color:#1e293b">{{ number_format($row['company_amount'], 2) }}</b>
+                        </span>
+                    </div>
+                    <div class="row g-3">
+                        @foreach([1 => 'Salary', 2 => 'Allowances', 3 => 'Deductions'] as $type => $title)
+                            <div class="col-lg-4 col-12">
+                                <div class="table-responsive">
+                                    <table class="change-table">
+                                        <thead><tr><th>{{ $title }}</th><th style="text-align:right">Amount</th></tr></thead>
+                                        <tbody>
+                                            @forelse($byType->get($type, collect()) as $item)
+                                                <tr>
+                                                    <td>{{ $item['item_name'] }}</td>
+                                                    <td style="text-align:right">{{ number_format($item['amount'], 2) }}</td>
+                                                </tr>
+                                            @empty
+                                                <tr><td colspan="2" style="color:#a0aec0">—</td></tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    @endif
 </div>
 @endsection
 

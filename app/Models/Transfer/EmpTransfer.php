@@ -4,6 +4,7 @@ namespace App\Models\Transfer;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use App\Models\emp\Emp;
 use App\Models\User;
 
@@ -30,5 +31,102 @@ class EmpTransfer extends Model
     public function createdByUser()
     {
         return $this->belongsTo(User::class, 'created_by_user_id', 'id');
+    }
+
+    /** Employee fields a transfer is allowed to change. */
+    public const APPLICABLE_FIELDS = [
+        'company_type', 'company_id', 'emp_code',
+        'department_id', 'designation_id',
+        'line_manager', 'hobu', 'shift_id', 'gross_salary',
+    ];
+
+    public function salaryDistributions()
+    {
+        return $this->hasMany(EmpTransferSalaryDistribution::class, 'emp_transfer_id', 'id');
+    }
+
+    /** salary_ms.entry_type written when a transfer configures a new salary. */
+    public const SALARY_ENTRY_TYPE = 'Special Review Transfer';
+
+    /**
+     * Write this transfer's changes to the employee record and mark it Applied.
+     * Caller is responsible for wrapping this in a DB transaction.
+     */
+    public function apply()
+    {
+        $emp = Emp::findOrFail($this->emp_id);
+        foreach ($this->details()->get() as $detail) {
+            if (in_array($detail->field_name, self::APPLICABLE_FIELDS, true)) {
+                $emp->{$detail->field_name} = $detail->to_value;
+            }
+        }
+
+        $distribution = $this->salaryDistributions()->get();
+        if ($distribution->isNotEmpty()) {
+            // Gross = sum of company amounts, so emps, salary_ms and salary_ds always agree.
+            $gross = $distribution->unique(fn($r) => $r->company_type . '_' . $r->company_id)->sum('company_amount');
+            $emp->gross_salary = $gross;
+        }
+
+        // Set explicitly: Emp's CreatedUpdatedBy trait reads auth()->user(), which is null
+        // when the scheduled command (transfer:apply-scheduled) applies the transfer.
+        $emp->updated_by = auth()->id() ?? $this->created_by_user_id;
+        $emp->save();
+
+        if ($distribution->isNotEmpty()) {
+            $this->createSalaryFromDistribution($emp, $distribution, $gross);
+        }
+
+        $this->update(['status' => 'Applied']);
+    }
+
+    /**
+     * New active salary_ms + salary_ds rows from the transfer's distribution; the employee's
+     * previously active salary becomes Inactive (salary_ms.status: 1 Active, 2 Inactive, 3 Hold).
+     * Query builder on purpose: the salary models' CreatedUpdatedBy trait needs a logged-in
+     * user, which the scheduled command does not have.
+     */
+    private function createSalaryFromDistribution(Emp $emp, $distribution, $gross)
+    {
+        $now       = now();
+        $createdBy = $this->created_by_user_id;
+
+        DB::table('salary_ms')
+            ->where('emp_mid', $emp->id)
+            ->where('status', 1)
+            ->update(['status' => 2, 'updated_by' => $createdBy, 'updated_at' => $now]);
+
+        $salaryMid = DB::table('salary_ms')->insertGetId([
+            'emp_mid'        => $emp->id,
+            'full_name'      => $emp->full_name,
+            'gross_salary'   => $gross,
+            'effective_from' => $this->effective_date,
+            'entry_type'     => self::SALARY_ENTRY_TYPE,
+            'status'         => 1,
+            'created_by'     => $createdBy,
+            'created_at'     => $now,
+            'updated_at'     => $now,
+        ]);
+
+        $rows = $distribution->map(fn($d) => [
+            'salary_mid'      => $salaryMid,
+            'emp_mid'         => $emp->id,
+            'company_type'    => $d->company_type,
+            'company_id'      => $d->company_id,
+            'payment_type'    => $d->payment_type,
+            'bank_name'       => $d->bank_name,
+            'account_no'      => $d->account_no,
+            'type'            => $d->type,
+            'payroll_item_id' => $d->payroll_item_id,
+            'effective_from'  => $this->effective_date,
+            'status'          => 1,
+            'amount'          => $d->amount,
+            'company_amount'  => $d->company_amount,
+            'created_by'      => $createdBy,
+            'created_at'      => $now,
+            'updated_at'      => $now,
+        ])->all();
+
+        DB::table('salary_ds')->insert($rows);
     }
 }

@@ -49,6 +49,12 @@ class Kernel extends ConsoleKernel
         // Run late status update daily at 11:00 PM
         $schedule->command('attendance:update-late-status')->dailyAt('23:00');
 
+        // Apply scheduled employee transfers whose portal apply date has arrived
+        $schedule->command('transfer:apply-scheduled')
+            ->dailyAt('00:05')
+            ->withoutOverlapping()
+            ->appendOutputTo(storage_path('logs/transfer-apply.log'));
+
         // Optional: Run a cleanup command to remove old log files
         $schedule->command('logs:cleanup --days=30')->dailyAt('02:00');
     }

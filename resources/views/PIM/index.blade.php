@@ -208,25 +208,149 @@
         @endif
 
         <style>
-            .action-btn {
+            /* Row action buttons: soft filled circles (same look as bahon-new DataTable actions).
+               Scoped to the table id: public/resources/css/app.css loads later and also styles .action-btn. */
+            #salary-history-table .action-group {
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+            }
+
+            #salary-history-table .action-btn {
+                --ab-bg: #f1f5f9; --ab-fg: #475569; --ab-hover: #cbd5e1;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                width: 28px;
-                height: 28px;
+                width: 26px;
+                height: 26px;
+                margin: 0;
                 border-radius: 50%;
-                border: 2px solid transparent;
-                background: transparent;
-                margin: 0 1px;
+                border: 0;
+                background: var(--ab-bg);
+                color: var(--ab-fg);
                 font-size: 12px;
-                transition: background 0.2s, border-color 0.2s;
+                line-height: 1;
+                transition: background-color .15s ease, color .15s ease;
                 text-decoration: none;
+                cursor: pointer;
             }
 
-            .action-btn-view {
-                border-color: #4e73df;
-                color: #4e73df;
+            #salary-history-table .action-btn:hover,
+            #salary-history-table .action-btn:focus-visible {
+                background: var(--ab-hover);
+                color: var(--ab-fg);
+                text-decoration: none;
+                outline: none;
             }
+
+            #salary-history-table .action-btn-statement { --ab-bg: #f3e8ff; --ab-fg: #7e22ce; --ab-hover: #d8b4fe; }
+            #salary-history-table .action-btn-view      { --ab-bg: #e0e7ff; --ab-fg: #4338ca; --ab-hover: #a5b4fc; }
+            #salary-history-table .action-btn-edit      { --ab-bg: #dbeafe; --ab-fg: #1d4ed8; --ab-hover: #93c5fd; }
+            #salary-history-table .action-btn-delete    { --ab-bg: #fee2e2; --ab-fg: #ef4444; --ab-hover: #fca5a5; }
+
+            html.dark #salary-history-table .action-btn-statement { --ab-bg: rgba(88, 28, 135, .5);  --ab-fg: #c084fc; --ab-hover: rgba(107, 33, 168, .7); }
+            html.dark #salary-history-table .action-btn-view      { --ab-bg: rgba(49, 46, 129, .5);  --ab-fg: #818cf8; --ab-hover: rgba(55, 48, 163, .7); }
+            html.dark #salary-history-table .action-btn-edit      { --ab-bg: rgba(30, 58, 138, .5);  --ab-fg: #60a5fa; --ab-hover: rgba(30, 64, 175, .7); }
+            html.dark #salary-history-table .action-btn-delete    { --ab-bg: rgba(127, 29, 29, .5);  --ab-fg: #f87171; --ab-hover: rgba(153, 27, 27, .7); }
+
+            /* ===== Salary breakdown modal: compact, slim fields, no row gaps; theme tokens follow html.dark ===== */
+            .sbd-scope {
+                --sbd-bg: #fff; --sbd-sub: #f8fafc; --sbd-line: #e2e8f0; --sbd-text: #1e293b; --sbd-muted: #64748b;
+                --sbd-active: #eef2ff; --sbd-accent: #4f46e5; --sbd-ok: #15803d; --sbd-bad: #b91c1c;
+            }
+            html.dark .sbd-scope {
+                --sbd-bg: #1e293b; --sbd-sub: #172033; --sbd-line: #334155; --sbd-text: #e2e8f0; --sbd-muted: #94a3b8;
+                --sbd-active: #2e3a6b; --sbd-accent: #a5b4fc; --sbd-ok: #4ade80; --sbd-bad: #fca5a5;
+            }
+            #salary-breakdown-modal .sbd-dialog { max-width: 95%; width: 95%; margin: 1.25rem auto; }
+            #salary-breakdown-modal .sbd-content { background: var(--sbd-bg); color: var(--sbd-text); border: 0; border-radius: 12px; overflow: hidden; }
+
+            #salary-breakdown-modal .sbd-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--sbd-line); }
+            #salary-breakdown-modal .sbd-head-main { min-width: 0; }
+            #salary-breakdown-modal .sbd-title { font-size: 16px; font-weight: 600; margin: 0; color: var(--sbd-text); }
+            #salary-breakdown-modal .sbd-sub { font-size: 12px; color: var(--sbd-muted); }
+            #salary-breakdown-modal .sbd-dot { margin: 0 4px; }
+            #salary-breakdown-modal .sbd-spinner { color: var(--sbd-accent); }
+            #salary-breakdown-modal .sbd-alloc { margin-left: auto; min-width: 220px; font-size: 12px; color: var(--sbd-muted); }
+            #salary-breakdown-modal .sbd-progress { height: 6px; margin-top: 4px; border-radius: 3px; background: var(--sbd-line); }
+            #salary-breakdown-modal .sbd-progress .progress-bar { background: var(--sbd-accent); font-size: 0; transition: width .2s; }
+            #salary-breakdown-modal .sbd-progress .progress-bar[style*="width: 100%"] { background: var(--sbd-ok); }
+            #salary-breakdown-modal .sbd-progress .progress-bar.sbd-over { background: var(--sbd-bad); }
+            #salary-breakdown-modal .sbd-head .btn-close { margin-left: 4px; }
+            html.dark #salary-breakdown-modal .sbd-head .btn-close { filter: invert(1); }
+
+            #salary-breakdown-modal .sbd-body { padding: 12px 16px; max-height: calc(100vh - 170px); overflow: auto; }
+            #salary-breakdown-modal .sbd-msg:empty { display: none; }
+            #salary-breakdown-modal .sbd-msg { font-size: 13px; font-weight: 600; color: var(--sbd-ok); margin-bottom: 8px; text-align: center; }
+
+            #salary-breakdown-modal .sbd-card { border: 0; border-radius: 0; background: transparent; box-shadow: none; margin: 0; }
+            #salary-breakdown-modal .sbd-card > .card-body { padding: 0; }
+            #salary-breakdown-modal .sbd-section-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 0 6px;
+                background: transparent; border: 0; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--sbd-muted); }
+            #salary-breakdown-modal .sbd-items { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: 12px; margin-top: 14px; }
+            @media (max-width: 991px) { #salary-breakdown-modal .sbd-items { grid-template-columns: 1fr; } }
+            #salary-breakdown-modal .sbd-col-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 8px; min-height: 0;
+                border: 0; border-radius: 6px 6px 0 0; font-size: 12px; font-weight: 700; color: #fff; }
+            #salary-breakdown-modal .sbd-col-h.salary { background: #4f46e5; }
+            #salary-breakdown-modal .sbd-col-h.allow { background: #15803d; }
+            #salary-breakdown-modal .sbd-col-h.deduct { background: #b91c1c; }
+
+            #salary-breakdown-modal .sbd-btn-sm { border: 1px solid var(--sbd-line); background: var(--sbd-bg); color: var(--sbd-accent); font-size: 12px; font-weight: 600;
+                border-radius: 6px; padding: 3px 10px; text-transform: none; letter-spacing: 0; }
+            #salary-breakdown-modal .sbd-btn-xs { border: 1px solid rgba(255, 255, 255, .6); background: transparent; color: #fff; font-size: 11px; font-weight: 600;
+                border-radius: 5px; padding: 1px 8px; line-height: 18px; }
+            #salary-breakdown-modal .sbd-btn-xs:hover { background: rgba(255, 255, 255, .15); }
+
+            /* Tables: 32px rows, borderless inputs filling the cell */
+            #salary-breakdown-modal .sbd-tbl { --bs-table-bg: transparent; --bs-table-color: var(--sbd-text); --bs-table-striped-bg: transparent;
+                --bs-table-hover-bg: transparent; color: var(--sbd-text); border-collapse: collapse; font-size: 13px; }
+            #salary-breakdown-modal .sbd-tbl > :not(caption) > * > * { padding: 0 8px; height: 32px; vertical-align: middle; border: 1px solid var(--sbd-line);
+                background: transparent; box-shadow: none; }
+            #salary-breakdown-modal .sbd-tbl > thead > tr > th { height: auto; padding: 5px 8px; background: var(--sbd-sub); font-size: 11px; font-weight: 600;
+                text-transform: uppercase; color: var(--sbd-muted); white-space: nowrap; }
+            #salary-breakdown-modal .sbd-tbl > thead > tr:empty { display: none; }
+            #salary-breakdown-modal .sbd-tbl > tbody > tr > td.m-0.p-0,
+            #salary-breakdown-modal .sbd-tbl > tbody > tr > td.p-0 { padding: 0; }
+            #salary-breakdown-modal .sbd-tbl .form-control,
+            #salary-breakdown-modal .sbd-tbl .amount-input { height: 31px; min-height: 0; border: 0; border-radius: 0; background: transparent; color: var(--sbd-text);
+                box-shadow: none; padding: 0 8px; font-size: 13px; }
+            #salary-breakdown-modal .sbd-tbl .company-amount-input,
+            #salary-breakdown-modal .sbd-tbl .amount-input { text-align: right; font-variant-numeric: tabular-nums; }
+            #salary-breakdown-modal .sbd-tbl .form-control:focus { background: var(--sbd-active); box-shadow: inset 0 0 0 1px var(--sbd-accent); }
+            #salary-breakdown-modal .sbd-tbl select.form-control option { background: var(--sbd-bg); color: var(--sbd-text); }
+            #salary-breakdown-modal .sbd-tbl .select2-container .select2-selection--single { height: 31px; border: 0; border-radius: 0; background: transparent; }
+            #salary-breakdown-modal .sbd-tbl .select2-container .select2-selection__rendered { line-height: 31px; padding-left: 8px; font-size: 13px; color: var(--sbd-text); }
+            #salary-breakdown-modal .sbd-tbl .select2-container .select2-selection__arrow { height: 31px; }
+            #salary-breakdown-modal .sbd-tbl tr.table-info > td { background: var(--sbd-sub); font-weight: 700; }
+            #salary-breakdown-modal .sbd-tbl .effective-from-span { font-size: 12px; white-space: nowrap; }
+            #salary-breakdown-modal .sbd-tbl .delete-policy-row { font-size: 13px; }
+            #salary-breakdown-modal .sbd-tbl td.delete-col { width: 32px; padding: 0; }
+
+            /* Selected company row (JS sets inline light colours; override for both themes) */
+            #salary-breakdown-modal #company-distribution-table tbody tr { cursor: pointer; }
+            #salary-breakdown-modal tr.active-policy-row { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+            #salary-breakdown-modal tr.active-policy-row > td { background: var(--sbd-active) !important; }
+            #salary-breakdown-modal tr.active-policy-row > td:nth-child(2) { box-shadow: inset 3px 0 0 var(--sbd-accent) !important; }
+
+            /* Company row actions: small soft circles (same as salary history) */
+            #salary-breakdown-modal .sbd-tbl td:last-child .btn.btn-sm { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+                padding: 0; margin: 0 1px; border: 0; border-radius: 50%; font-size: 11px; line-height: 1; box-shadow: none; }
+            #salary-breakdown-modal .sbd-tbl .btn.show-policy-distribution { background: #dcfce7; color: #15803d; }
+            #salary-breakdown-modal .sbd-tbl .btn.show-policy-distribution:hover { background: #86efac; color: #15803d; }
+            #salary-breakdown-modal .sbd-tbl .btn.show-company-distribution { background: #e0e7ff; color: #4338ca; }
+            #salary-breakdown-modal .sbd-tbl .btn.show-company-distribution:hover { background: #a5b4fc; color: #4338ca; }
+            #salary-breakdown-modal .sbd-tbl .btn.delete-company-row { background: #fee2e2; color: #ef4444; }
+            #salary-breakdown-modal .sbd-tbl .btn.delete-company-row:hover { background: #fca5a5; color: #ef4444; }
+            html.dark #salary-breakdown-modal .sbd-tbl .btn.show-policy-distribution { background: rgba(20, 83, 45, .5); color: #4ade80; }
+            html.dark #salary-breakdown-modal .sbd-tbl .btn.show-company-distribution { background: rgba(49, 46, 129, .5); color: #818cf8; }
+            html.dark #salary-breakdown-modal .sbd-tbl .btn.delete-company-row { background: rgba(127, 29, 29, .5); color: #f87171; }
+
+            #salary-breakdown-modal .sbd-foot:not(.d-none) { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 16px;
+                border-top: 1px solid var(--sbd-line); background: var(--sbd-sub); }
+            #salary-breakdown-modal .sbd-btn { min-height: 34px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--sbd-line); background: var(--sbd-bg);
+                color: var(--sbd-text); font-size: 13px; font-weight: 600; }
+            #salary-breakdown-modal .sbd-btn-primary { background: #15803d; border-color: #15803d; color: #fff; }
+            #salary-breakdown-modal .sbd-btn-primary:hover { background: #166534; }
 
             /* Salary history: undo the page-wide fixed layout so columns size to their content */
             #salary-history-table {
@@ -245,26 +369,6 @@
 
             #salary-history-table td:last-child {
                 width: 1%;
-            }
-
-            .action-btn-statement {
-                border-color: #36b9cc;
-                color: #36b9cc;
-            }
-
-            .action-btn-edit {
-                border-color: #1cc88a;
-                color: #1cc88a;
-            }
-
-            .action-btn-delete {
-                border-color: #f6c23e;
-                color: #f6c23e;
-            }
-
-            .action-btn:hover {
-                background: #f8f9fc;
-                text-decoration: none;
             }
 
 
@@ -1423,143 +1527,100 @@
     <!-- END: salary Modal -->
 
     <!-- BEGIN: Salary Breakdown Modal -->
-    <div id="salary-breakdown-modal" class="modal fade w3-animate-zoom" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-fullscreen-lg-down" style="max-width: 95%; width: 95%;">
-            <div class="modal-content">
-                <div class="modal-header">
+    {{-- Compact layout (same look as the transfer salary-distribution modal). JS relies on: the ids,
+         ".card:first .table tbody" for company rows, ".closest('.card')" / ".card-body" and ".progress". --}}
+    <div id="salary-breakdown-modal" class="modal fade sbd-scope" tabindex="-1" aria-hidden="true" aria-labelledby="breakdown-emp-name">
+        <div class="modal-dialog sbd-dialog">
+            <div class="modal-content sbd-content">
+                <div class="sbd-head">
+                    <div class="sbd-head-main">
+                        <h2 class="sbd-title" id="breakdown-emp-name">EMPLOYEE NAME</h2>
+                        <div class="sbd-sub">
+                            <span id="breakdown-total-salary">TOTAL SALARY</span>
+                            <span class="sbd-dot">·</span>
+                            <span id="breakdown-effective-from">EFFECTIVE FROM</span>
+                        </div>
+                    </div>
+                    <div class="spinner-border spinner-border-sm sbd-spinner" id="salary-distribution-spinner" role="status"></div>
+                    <div class="sbd-alloc">
+                        <div id="progress-bar-label"></div>
+                        <div class="progress sbd-progress">
+                            <div id="salary-distribution-progress" class="progress-bar" role="progressbar"
+                                style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+                        </div>
+                    </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body">
-                    <div class="d-flex justify-content-between align-items-center my-5">
-                        <div>
-                            <h2 class="fw-bold mb-1" style="font-size: 1.5rem;" id="breakdown-emp-name">EMPLOYEE NAME
-                            </h2>
-                            <h3 class="mb-1" id="breakdown-total-salary">TOTAL SALARY</h3>
-                            <h3 class="mb-1" id="breakdown-effective-from">EFFECTIVE FROM</h3>
-                        </div>
-                        <div>
-                            <div class="spinner-border" id="salary-distribution-spinner" role="status">
-                            </div>
-                        </div>
-                        <div>
-                            <!-- Progress Bar -->
-                            <div class="progress mt-3" style="height: 24px; background: #e9ecef;">
-                                <div id="salary-distribution-progress" class="progress-bar progress-bar-striped"
-                                    role="progressbar"
-                                    style="width: 0%; transition: width 0.7s cubic-bezier(0.4,0,0.2,1); font-weight: bold; font-size: 1rem; color: #DDA94B;"
-                                    aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
-                            </div>
-                            <div class="small mt-1" id="progress-bar-label"></div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="text-center text-success fw-bold" id="Salarymessages"></div>
-                            <div class="card border-primary">
-                                <div
-                                    class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
-                                    <span class="fw-bold">Salary</span>
-                                    <button class="btn btn-outline-light btn-sm" id="add_company_item">Add
-                                        Company</button>
-                                </div>
-                                <div class="card-body p-2">
 
-                                    <table class="table table-bordered mb-0" id="company-distribution-table">
-                                        <thead>
-                                            <tr>
-                                                <th class="m-0 p-0" width="7%">Company Type</th>
-                                                <th class="m-0 p-0" width="20%">Company</th>
-                                                <th class="m-0 p-0" width="10%">Payment Type</th>
-                                                <th class="m-0 p-0" width="10%">Bank Name</th>
-                                                <th class="m-0 p-0" width="16%">Account No</th>
-                                                <th class="m-0 p-0" width="10%">Amount</th>
-                                                <th class="m-0 p-0" width="8%">Status</th>
-                                                <th class="m-0 p-0 text-center" width="10%">Action</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
+                <div class="sbd-body">
+                    <div class="sbd-msg" id="Salarymessages"></div>
 
-                                        </tbody>
-                                    </table>
-                                </div>
+                    <div class="card sbd-card">
+                        <div class="card-header sbd-section-h">
+                            <span>Companies</span>
+                            <button type="button" class="sbd-btn-sm" id="add_company_item">+ Add company</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table sbd-tbl mb-0" id="company-distribution-table">
+                                    <thead>
+                                        <tr>
+                                            <th width="9%">Company Type</th>
+                                            <th width="22%">Company</th>
+                                            <th width="10%">Payment Type</th>
+                                            <th width="11%">Bank Name</th>
+                                            <th width="16%">Account No</th>
+                                            <th width="11%" class="text-end">Amount</th>
+                                            <th width="9%">Status</th>
+                                            <th width="11%" class="text-center">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
-                    <div class="row mt-5">
-                        <div class="col-md-3">
-                            <div class="card border-primary">
-                                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center"
-                                    style="min-height: 44px !important;">
-                                    <span class="fw-bold">Salary</span>
-                                    {{-- <button class="btn btn-outline-light btn-sm d-none" id="add-allofdsfwance-btn">Add</button> --}}
-                                </div>
-                                <div class="card-body p-2">
-                                    <table class="table table-bordered mb-0" id="salary-distribution-table">
-                                        <thead>
-                                            <tr>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <!-- Dynamic rows will be added here -->
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-5">
-                            <div class="card border-success">
-                                <div
-                                    class="card-header bg-success text-white d-flex justify-content-between align-items-center">
-                                    <span class="fw-bold">Allowances</span>
-                                    <button class="btn btn-outline-light btn-sm" onclick="addAllowance()"
-                                        id="add-allowance-btn">Add</button>
-                                </div>
-                                <div class="card-body p-2">
-                                    <table class="table table-bordered mb-0" id="Allowance-distribution-table"
-                                        style="table-layout:fixed;width:100%;">
-                                        <thead>
-                                            <tr>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <!-- Dynamic rows will be added here -->
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card border-danger">
-                                <div
-                                    class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
-                                    <span class="fw-bold">Deductions</span>
-                                    <button class="btn btn-outline-light btn-sm" onclick="addDeduction()"
-                                        id="add-deduction-btn">Add</button>
-                                </div>
-                                <div class="card-body p-2">
-                                    <table class="table table-bordered mb-0" id="Deduction-distribution-table"
-                                        style="table-layout:fixed;width:100%;">
-                                        <thead>
-                                            <tr>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <!-- Dynamic rows will be added here -->
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
 
-                    </div>
-                    <div class="d-none clearfix float-end mt-5" id="salary-breakdown-modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" onclick="saveSalaryDistribution()" class="btn btn-primary">Save
-                            changes</button>
+                    <div class="sbd-items">
+                        <div class="card sbd-card">
+                            <div class="card-header sbd-col-h salary"><span>Salary</span></div>
+                            <div class="card-body">
+                                <table class="table sbd-tbl mb-0" id="salary-distribution-table">
+                                    <thead><tr></tr></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card sbd-card">
+                            <div class="card-header sbd-col-h allow">
+                                <span>Allowances</span>
+                                <button type="button" class="sbd-btn-xs" onclick="addAllowance()" id="add-allowance-btn">+ Add</button>
+                            </div>
+                            <div class="card-body">
+                                <table class="table sbd-tbl mb-0" id="Allowance-distribution-table" style="table-layout:fixed;width:100%;">
+                                    <thead><tr></tr></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card sbd-card">
+                            <div class="card-header sbd-col-h deduct">
+                                <span>Deductions</span>
+                                <button type="button" class="sbd-btn-xs" onclick="addDeduction()" id="add-deduction-btn">+ Add</button>
+                            </div>
+                            <div class="card-body">
+                                <table class="table sbd-tbl mb-0" id="Deduction-distribution-table" style="table-layout:fixed;width:100%;">
+                                    <thead><tr></tr></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="modal-footer">
 
+                <div class="sbd-foot d-none" id="salary-breakdown-modal-footer">
+                    <button type="button" class="sbd-btn" data-bs-dismiss="modal">Close</button>
+                    <button type="button" onclick="saveSalaryDistribution()" class="sbd-btn sbd-btn-primary">Save changes</button>
                 </div>
             </div>
         </div>
@@ -2942,27 +3003,33 @@
                             '<td>' + (sm.diff_months || '') + '</td>' +
                             '<td>' + statusBadge + '</td>' +
                             '<td>' + effectiveFrom + '</td>' +
-                            '<td>' +
-                            '<a href="#" class="action-btn action-btn-statement" title="Statement" onclick="salaryStatement(event,' +
+                            '<td><div class="action-group">' +
+                            '<a href="#" class="action-btn action-btn-statement" data-tippy-content="Statement" aria-label="Statement" onclick="salaryStatement(event,' +
                             sm.id + ',' + empId + ')"><i class="fa-regular fa-file-lines"></i></a>' +
                             '<a href="#" class="action-btn action-btn-view" onclick="prepareSalary(' +
                             sm.id + ',' + empId + ',' + empName + ',' + sm.gross_salary +
                             ',\'' + effectiveFrom +
-                            '\')" title="Configure Salary"><i class="fa-solid fa-gear"></i></a>' +
+                            '\')" data-tippy-content="Configure Salary" aria-label="Configure Salary"><i class="fa-solid fa-gear"></i></a>' +
                             ((sm.status == 1 || sm.status == 3) ?
-                                '<a href="#" class="action-btn action-btn-edit" title="Edit" onclick="editSalary(' +
+                                '<a href="#" class="action-btn action-btn-edit" data-tippy-content="Edit" aria-label="Edit" onclick="editSalary(' +
                                 sm.id + ',' + sm.gross_salary + ',\'' + sm.entry_type + '\',\'' + sm
-                                .effective_from + '\',' + sm.status + ')"><i class="fa fa-pencil"></i></a>' :
+                                .effective_from + '\',' + sm.status + ')"><i class="fa-regular fa-pen-to-square"></i></a>' :
                                 ''
                             ) +
                             (sm.status == 1 ?
-                                '<a href="#" class="action-btn action-btn-delete" title="Delete"><i class="fa-regular fa-trash-can"></i></a>' :
+                                '<a href="#" class="action-btn action-btn-delete" data-tippy-content="Delete" aria-label="Delete"><i class="fa-regular fa-trash-can"></i></a>' :
                                 ''
                             ) +
-                            '</td>' +
+                            '</div></td>' +
                             '</tr>';
                     });
                     $('#salary-history-table tbody').html(tbody);
+
+                    tippy('#salary-history-table .action-btn', {
+                        theme: 'custom',
+                        animation: 'scale',
+                        placement: 'top'
+                    });
 
                     // Company names tooltip (built with textContent so names are never parsed as HTML)
                     tippy('#salary-history-table .company-names-tip', {
@@ -3169,8 +3236,8 @@
 
             // Set modal header
             $('#breakdown-emp-name').text(empName);
-            $('#breakdown-total-salary').text('TOTAL SALARY ' + number_format(gross_salary) + ' BDT');
-            $('#breakdown-effective-from').text('EFFECTIVE FROM ' + date_format(effective_from));
+            $('#breakdown-total-salary').text('Total salary ' + number_format(gross_salary) + ' BDT');
+            $('#breakdown-effective-from').text('Effective from ' + date_format(effective_from));
             // Show modal immediately
             $('#salary-breakdown-modal').modal('show');
             // Hide table/progress bar UI, show spinner
@@ -3336,6 +3403,20 @@
                 </td>`;
         }
 
+        // Tippy tooltips (same theme as the salary history) for every [data-tippy-content]
+        // in the breakdown modal that does not have one yet; safe to call after each render.
+        function initBreakdownTips() {
+            document.querySelectorAll('#salary-breakdown-modal [data-tippy-content]').forEach(function(el) {
+                if (!el._tippy) {
+                    tippy(el, {
+                        theme: 'custom',
+                        animation: 'scale',
+                        placement: 'top'
+                    });
+                }
+            });
+        }
+
         // Add new company row
         function addCompanyRow(prefill) {
             const rowId = 'company-row-' + Date.now() + Math.floor(Math.random() * 1000);
@@ -3381,13 +3462,13 @@
                     </td>
                     ${companyStatusCell(prefill ? prefill.status : 1)}
                     <td class="m-0 p-0 text-center">
-                        <button type="button" class="btn btn-success btn-sm show-policy-distribution" data-row="${rowId}" title="Show Policy Distribution" data-tippy-content="Show Policy Distribution">
+                        <button type="button" class="btn btn-success btn-sm show-policy-distribution" data-row="${rowId}" aria-label="Show Policy Distribution" data-tippy-content="Show Policy Distribution">
                             <i class="fa fa-eye"></i>
                         </button>
-                        <button type="button" class="btn btn-primary btn-sm show-company-distribution" data-row="${rowId}" title="Show Existing Distribution" data-tippy-content="Show Existing Distribution">
+                        <button type="button" class="btn btn-primary btn-sm show-company-distribution" data-row="${rowId}" aria-label="Show Existing Distribution" data-tippy-content="Show Existing Distribution">
                             <i class="fa-solid fa-binoculars"></i>
                         </button>
-                        <button type="button" class="btn btn-danger btn-sm delete-company-row" data-row="${rowId}" title="Delete" data-tippy-content="Delete Row">
+                        <button type="button" class="btn btn-danger btn-sm delete-company-row" data-row="${rowId}" aria-label="Delete Row" data-tippy-content="Delete Row">
                             <i class="fa fa-trash"></i>
                         </button>
                     </td>
@@ -3397,6 +3478,7 @@
 
             // Initialize Select2 for the new row
             initializeSelect2ForCompanyRow(rowId);
+            initBreakdownTips();
 
             // If prefill data is provided, set the values
             if (prefill) {
@@ -3584,6 +3666,7 @@
             $bar.attr('aria-valuemax', totalSalary);
             $bar.css('width', percent + '%');
             $bar.text(percent + '%');
+            $bar.toggleClass('sbd-over', sum > totalSalary + 1);
             // Show label
             $('#progress-bar-label').text('Distributed: ' + sum.toLocaleString() + ' / ' + totalSalary.toLocaleString() +
                 ' BDT');
@@ -3720,7 +3803,7 @@
                             }
                             // Add delete button
                             var deleteBtn =
-                                '<div class="d-flex justify-content-center align-items-center h-100 w-100 cursor-pointer"><i class="fa-regular fa-trash-can text-danger delete-policy-row"></i></div>';
+                                '<div class="d-flex justify-content-center align-items-center h-100 w-100 cursor-pointer"><i class="fa-regular fa-trash-can text-danger delete-policy-row" data-tippy-content="Remove item" aria-label="Remove item"></i></div>';
                             // Get effective_from date from #breakdown-effective-from
                             var effText = $('#breakdown-effective-from').text();
                             var effDate = '';
@@ -3797,9 +3880,7 @@
                                 $row.remove();
                             });
                         });
-                    tippy('.delete-policy-row', {
-                        placement: 'top'
-                    });
+                    initBreakdownTips();
                 },
                 error: function() {
                     $('#salary-distribution-spinner').hide();
@@ -3842,7 +3923,7 @@
             }
 
             var deleteBtn =
-                '<div class="d-flex justify-content-center align-items-center h-100 w-100 cursor-pointer"><i class="fa-regular fa-trash-can text-danger delete-policy-row"></i></div>';
+                '<div class="d-flex justify-content-center align-items-center h-100 w-100 cursor-pointer"><i class="fa-regular fa-trash-can text-danger delete-policy-row" data-tippy-content="Remove item" aria-label="Remove item"></i></div>';
             $('#salary-distribution-spinner').show();
             $.ajax({
                 url: route('showSaveSalaryDistribution'),
@@ -3977,9 +4058,7 @@
                                 $row.remove();
                             });
                         });
-                    tippy('.delete-policy-row', {
-                        placement: 'top'
-                    });
+                    initBreakdownTips();
 
                     //distribute data to Deduction-distribution-table
                     response.salary_ds.forEach(function(item) {
@@ -4046,9 +4125,7 @@
                                 $row.remove();
                             });
                         });
-                    tippy('.delete-policy-row', {
-                        placement: 'top'
-                    });
+                    initBreakdownTips();
 
                     // Hide spinner, fade in UI
                     $('#salary-distribution-spinner').fadeOut(200, function() {
@@ -4210,7 +4287,7 @@
             if (!item) return;
 
             var deleteBtn =
-                '<div class="d-flex justify-content-center align-items-center h-100 w-100 cursor-pointer"><i class="fa-regular fa-trash-can text-danger delete-policy-row"></i></div>';
+                '<div class="d-flex justify-content-center align-items-center h-100 w-100 cursor-pointer"><i class="fa-regular fa-trash-can text-danger delete-policy-row" data-tippy-content="Remove item" aria-label="Remove item"></i></div>';
 
             var dateId = 'eff-date-' + Math.random().toString(36).substr(2, 9);
             var dateSpan = '<span class="effective-from-span cursor-pointer" id="' + dateId + '">' + EffectiveDate +
@@ -4225,6 +4302,7 @@
                 <td class="delete-col">${deleteBtn}</td>
             </tr>`;
             $('#Allowance-distribution-table tbody').append(newRow);
+            initBreakdownTips();
 
             // Initialize daterangepicker after row is added
             setTimeout(function() {
@@ -4287,7 +4365,7 @@
             if (!item) return;
 
             var deleteBtn =
-                '<div class="d-flex justify-content-center align-items-center h-100 w-100 cursor-pointer"><i class="fa-regular fa-trash-can text-danger delete-policy-row"></i></div>';
+                '<div class="d-flex justify-content-center align-items-center h-100 w-100 cursor-pointer"><i class="fa-regular fa-trash-can text-danger delete-policy-row" data-tippy-content="Remove item" aria-label="Remove item"></i></div>';
 
             var dateId = 'eff-date-' + Math.random().toString(36).substr(2, 9);
             var dateSpan = '<span class="effective-from-span cursor-pointer" id="' + dateId + '">' + EffectiveDate +
@@ -4302,6 +4380,7 @@
                 <td class="delete-col">${deleteBtn}</td>
             </tr>`;
             $('#Deduction-distribution-table tbody').append(newRow);
+            initBreakdownTips();
 
             // Initialize daterangepicker after row is added
             setTimeout(function() {

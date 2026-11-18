@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Transfer\EmpTransfer;
 use App\Models\Transfer\EmpTransferDetail;
+use App\Models\Transfer\EmpTransferSalaryDistribution;
 use App\Models\emp\Emp;
 use App\Models\departments;
 use App\Models\designations;
@@ -63,6 +64,7 @@ class TransferController extends Controller
             'action_date'    => Carbon::parse($transfer->action_date)->format('d-M-Y'),
             'employee'       => $employeeData,
             'details'        => $existingDetails,
+            'distribution'   => $this->groupedDistribution($transfer),
         ];
 
         return view('PIM.transfer.transferNew', array_merge($formData, [
@@ -73,15 +75,11 @@ class TransferController extends Controller
 
     public function update(Request $request, $id)
     {
-        $request->validate([
-            'emp_id'         => 'required|exists:emps,id',
-            'effective_date' => 'required|date',
-            'action_date'    => 'required|date',
-            'changes'        => 'required|array|min:1',
-            'changes.*.field_name' => 'required|string',
-            'changes.*.from_value' => 'nullable|string',
-            'changes.*.to_value'   => 'required|string',
-        ]);
+        $this->validateTransfer($request);
+
+        if ($error = $this->distributionError($request)) {
+            return response()->json(['messege' => $error, 'types' => 'e'], 422);
+        }
 
         try {
             DB::beginTransaction();
@@ -112,10 +110,11 @@ class TransferController extends Controller
                     'to_value'        => $change['to_value'],
                 ]);
             }
+            $this->saveDistribution($transfer, $request);
 
             // If action_date is today or in the past, apply the transfer immediately
             if (Carbon::parse($request->action_date)->lte(Carbon::today())) {
-                $this->applyTransfer($transfer);
+                $transfer->apply();
             }
 
             DB::commit();
@@ -170,7 +169,16 @@ class TransferController extends Controller
                 ];
             });
 
+        // Allowance (2) / Deduction (3) items HR can add to a salary distribution
+        $payrollItems = DB::table('payroll_items')
+            ->where('status', 1)
+            ->whereIn('type', [2, 3])
+            ->select('id', 'item_name', 'type')
+            ->orderBy('item_name')
+            ->get();
+
         return compact(
+            'payrollItems',
             'departments',
             'designations',
             'shifts',
@@ -232,15 +240,11 @@ class TransferController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'emp_id'         => 'required|exists:emps,id',
-            'effective_date' => 'required|date',
-            'action_date'    => 'required|date',
-            'changes'        => 'required|array|min:1',
-            'changes.*.field_name' => 'required|string',
-            'changes.*.from_value' => 'nullable|string',
-            'changes.*.to_value'   => 'required|string',
-        ]);
+        $this->validateTransfer($request);
+
+        if ($error = $this->distributionError($request)) {
+            return response()->json(['messege' => $error, 'types' => 'e'], 422);
+        }
         try {
             DB::beginTransaction();
             $transfer = EmpTransfer::create([
@@ -258,9 +262,10 @@ class TransferController extends Controller
                     'to_value'        => $change['to_value'],
                 ]);
             }
+            $this->saveDistribution($transfer, $request);
             // If action_date is today or in the past, apply the transfer immediately
             if (Carbon::parse($request->action_date)->lte(Carbon::today())) {
-                $this->applyTransfer($transfer);
+                $transfer->apply();
             }
             DB::commit();
             return response()->json([
@@ -275,23 +280,6 @@ class TransferController extends Controller
                 'types'   => 'e',
             ]);
         }
-    }
-
-    private function applyTransfer(EmpTransfer $transfer)
-    {
-        $emp = Emp::findOrFail($transfer->emp_id);
-        foreach ($transfer->details as $detail) {
-            $field = $detail->field_name;
-            if (in_array($field, [
-                'company_type', 'company_id', 'emp_code',
-                'department_id', 'designation_id',
-                'line_manager', 'hobu', 'shift_id', 'gross_salary',
-            ])) {
-                $emp->{$field} = $detail->to_value;
-            }
-        }
-        $emp->save();
-        $transfer->update(['status' => 'Applied']);
     }
 
     // public function getData(Request $request)
@@ -536,11 +524,216 @@ class TransferController extends Controller
 
         $employeeData = $employee ? $this->formatEmployee($employee) : null;
 
+        $distribution = collect($this->groupedDistribution($transfer))->map(function ($row) use ($resolveCompany) {
+            $row['company_name'] = $resolveCompany($row['company_id'], $row['company_type']);
+            return $row;
+        });
+
         return view('PIM.transfer.transferView', compact(
             'transfer',
             'employeeData',
             'companyName',
-            'changes'
+            'changes',
+            'distribution'
         ));
+    }
+
+    // ===== SALARY DISTRIBUTION =====
+
+    private function validateTransfer(Request $request)
+    {
+        $request->validate([
+            'emp_id'         => 'required|exists:emps,id',
+            'effective_date' => 'required|date',
+            'action_date'    => 'required|date|after_or_equal:today',
+            'changes'        => 'required|array|min:1',
+            'changes.*.field_name' => 'required|string',
+            'changes.*.from_value' => 'nullable|string',
+            'changes.*.to_value'   => 'required|string',
+            'distribution'                   => 'nullable|array',
+            'distribution.*.company_type'    => 'required|in:BU,SBU,BO',
+            'distribution.*.company_id'      => 'required|integer',
+            'distribution.*.payment_type'    => 'nullable|in:Cash,Cheque,Bank',
+            'distribution.*.bank_name'       => 'nullable|string|max:100',
+            'distribution.*.account_no'      => 'nullable|string|max:100',
+            'distribution.*.company_amount'  => 'required|numeric|min:1',
+            'distribution.*.items'           => 'required|array|min:1',
+            'distribution.*.items.*.type'    => 'required|in:1,2,3',
+            'distribution.*.items.*.payroll_item_id' => 'required|integer|exists:payroll_items,id',
+            'distribution.*.items.*.amount'  => 'required|numeric|min:0',
+        ], [
+            'action_date.after_or_equal' => 'Portal apply date cannot be earlier than today.',
+        ]);
+    }
+
+    /** A salary or company change must come with a salary distribution for HR to confirm. */
+    private function needsDistribution(Request $request)
+    {
+        return collect($request->changes)->contains(
+            fn($c) => in_array($c['field_name'] ?? '', ['gross_salary', 'company_id'], true)
+        );
+    }
+
+    /** Returns an error message when the distribution is missing or does not add up, null when valid. */
+    private function distributionError(Request $request)
+    {
+        if (!$this->needsDistribution($request)) {
+            return null;
+        }
+
+        $distribution = $request->input('distribution', []);
+        if (empty($distribution)) {
+            return 'Salary distribution is required when salary or company changes.';
+        }
+
+        $grossChange = collect($request->changes)->firstWhere('field_name', 'gross_salary');
+        $gross = $grossChange
+            ? (float) $grossChange['to_value']
+            : (float) Emp::where('id', $request->emp_id)->value('gross_salary');
+
+        $seen  = [];
+        $total = 0;
+        foreach ($distribution as $row) {
+            $key = $row['company_type'] . '_' . $row['company_id'];
+            if (isset($seen[$key])) {
+                return 'A company appears more than once in the salary distribution.';
+            }
+            $seen[$key] = true;
+
+            $companyAmount = (float) $row['company_amount'];
+            $total += $companyAmount;
+
+            $salaryItems = collect($row['items'])->filter(fn($i) => (int) $i['type'] === 1);
+            $salarySum = $salaryItems->sum(fn($i) => (float) $i['amount']);
+            if ($salaryItems->isEmpty() || abs($salarySum - $companyAmount) > 1) {
+                return 'Salary items of every company must add up to that company\'s amount ('
+                    . number_format($companyAmount) . ').';
+            }
+        }
+
+        if (abs($total - $gross) > 1) {
+            return 'Salary distribution total (' . number_format($total) . ') must equal gross salary ('
+                . number_format($gross) . ').';
+        }
+
+        return null;
+    }
+
+    /** Replaces the transfer's stored distribution with the one in the request (flat, one row per item). */
+    private function saveDistribution(EmpTransfer $transfer, Request $request)
+    {
+        $transfer->salaryDistributions()->delete();
+        if (!$this->needsDistribution($request)) {
+            return;
+        }
+
+        foreach ($request->input('distribution', []) as $row) {
+            foreach ($row['items'] as $item) {
+                EmpTransferSalaryDistribution::create([
+                    'emp_transfer_id' => $transfer->id,
+                    'company_type'    => $row['company_type'],
+                    'company_id'      => $row['company_id'],
+                    'payment_type'    => $row['payment_type'] ?? null,
+                    'bank_name'       => $row['bank_name'] ?? null,
+                    'account_no'      => $row['account_no'] ?? null,
+                    'company_amount'  => $row['company_amount'],
+                    'type'            => $item['type'],
+                    'payroll_item_id' => $item['payroll_item_id'],
+                    'amount'          => $item['amount'],
+                ]);
+            }
+        }
+    }
+
+    /** Stored distribution grouped per company, with item names. */
+    private function groupedDistribution(EmpTransfer $transfer)
+    {
+        $rows = $transfer->salaryDistributions()->orderBy('id')->get();
+        if ($rows->isEmpty()) {
+            return [];
+        }
+        $itemNames = DB::table('payroll_items')->whereIn('id', $rows->pluck('payroll_item_id'))->pluck('item_name', 'id');
+
+        return $rows->groupBy(fn($r) => $r->company_type . '_' . $r->company_id)->map(function ($items) use ($itemNames) {
+            $first = $items->first();
+            return [
+                'company_type'   => $first->company_type,
+                'company_id'     => $first->company_id,
+                'payment_type'   => $first->payment_type,
+                'bank_name'      => $first->bank_name,
+                'account_no'     => $first->account_no,
+                'company_amount' => (float) $first->company_amount,
+                'items'          => $items->map(fn($i) => [
+                    'type'            => (int) $i->type,
+                    'payroll_item_id' => $i->payroll_item_id,
+                    'item_name'       => $itemNames[$i->payroll_item_id] ?? ('#' . $i->payroll_item_id),
+                    'amount'          => (float) $i->amount,
+                ])->values(),
+            ];
+        })->values()->all();
+    }
+
+    /** Employee's current active salary distribution (company + payment info), used to prefill the transfer. */
+    public function salaryContext($empId)
+    {
+        $emp = Emp::findOrFail($empId);
+
+        $active = DB::table('salary_ms')
+            ->where('emp_mid', $emp->id)
+            ->where('status', 1)
+            ->orderByDesc('effective_from')
+            ->orderByDesc('id')
+            ->first();
+
+        $companies = collect();
+        if ($active) {
+            $companies = DB::table('salary_ds')
+                ->where('salary_mid', $active->id)
+                ->where('emp_mid', $emp->id)
+                ->whereNotNull('company_type')
+                ->whereNotNull('company_id')
+                ->select('company_type', 'company_id', 'payment_type', 'bank_name', 'account_no', 'company_amount')
+                ->orderBy('id')
+                ->get()
+                ->unique(fn($r) => $r->company_type . '_' . $r->company_id)
+                ->values();
+        }
+
+        return response()->json([
+            'gross_salary' => (float) $emp->gross_salary,
+            'companies'    => $companies,
+        ]);
+    }
+
+    /** Payroll policy items of one company (Salary / Allowance / Deduction). */
+    public function companyPolicy(Request $request)
+    {
+        $request->validate([
+            'company_type' => 'required|in:BU,SBU,BO',
+            'company_id'   => 'required|integer',
+        ]);
+
+        $items = DB::table('payroll_masters as pm')
+            ->join('payroll_details as pd', 'pm.id', '=', 'pd.payroll_master_id')
+            ->join('payroll_items as pi', 'pi.id', '=', 'pd.payroll_item_id')
+            ->where('pm.company_type', $request->company_type)
+            ->where('pm.company_id', $request->company_id)
+            ->where('pm.status', 1)
+            ->select(
+                'pd.type',
+                'pd.payroll_item_id',
+                'pi.item_name',
+                'pd.amount_type',
+                DB::raw("IF(pd.amount_type = 'Percentage', pd.percent, pd.flat) as value"),
+                'pd.editable_item',
+                'pd.applied_on'
+            )
+            ->orderBy('pd.type')
+            ->orderBy('pd.id')
+            ->get()
+            ->unique('payroll_item_id')
+            ->values();
+
+        return response()->json($items);
     }
 }
