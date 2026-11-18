@@ -27,48 +27,150 @@ class TransferController extends Controller
 
     public function create()
     {
+        $formData = $this->getFormData();
+        $transfer = null;
+        return view('PIM.transfer.transferNew', array_merge($formData, compact('transfer')));
+    }
+
+    public function edit($id)
+    {
+        $transfer = EmpTransfer::with(['employee.designation', 'employee.department', 'employee.lineManager', 'employee.hobuDetail', 'details'])->findOrFail($id);
+
+        if ($transfer->status !== 'Scheduled') {
+            return redirect()->route('transfer.index')->with('error', 'Only scheduled transfers can be edited.');
+        }
+
+        $formData = $this->getFormData();
+        $employee = $transfer->employee;
+        $employeeData = $employee ? $this->formatEmployee($employee) : null;
+
+        // Map existing changes by field_name for form pre-population
+        $existingDetails = [];
+        $compTypeDetail = $transfer->details->firstWhere('field_name', 'company_type');
+        $compTypeVal = $compTypeDetail ? $compTypeDetail->to_value : ($employee ? $employee->company_type : '');
+
+        foreach ($transfer->details as $d) {
+            if ($d->field_name === 'company_id') {
+                $existingDetails['company_id'] = ($compTypeVal ? $compTypeVal . '_' : '') . $d->to_value;
+            } elseif ($d->field_name !== 'company_type') {
+                $existingDetails[$d->field_name] = $d->to_value;
+            }
+        }
+
+        $transferData = [
+            'id'             => $transfer->id,
+            'effective_date' => Carbon::parse($transfer->effective_date)->format('d-M-Y'),
+            'action_date'    => Carbon::parse($transfer->action_date)->format('d-M-Y'),
+            'employee'       => $employeeData,
+            'details'        => $existingDetails,
+        ];
+
+        return view('PIM.transfer.transferNew', array_merge($formData, [
+            'transfer'     => $transfer,
+            'transferData' => $transferData,
+        ]));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'emp_id'         => 'required|exists:emps,id',
+            'effective_date' => 'required|date',
+            'action_date'    => 'required|date',
+            'changes'        => 'required|array|min:1',
+            'changes.*.field_name' => 'required|string',
+            'changes.*.from_value' => 'nullable|string',
+            'changes.*.to_value'   => 'required|string',
+        ]);
+
+        try {
+            DB::beginTransaction();
+
+            $transfer = EmpTransfer::findOrFail($id);
+
+            if ($transfer->status !== 'Scheduled') {
+                return response()->json([
+                    'messege' => 'Only scheduled transfers can be edited.',
+                    'types'   => 'e',
+                ]);
+            }
+
+            // Update transfer header
+            $transfer->update([
+                'effective_date' => $request->effective_date,
+                'action_date'    => $request->action_date,
+                'status'         => Carbon::parse($request->action_date)->lte(Carbon::today()) ? 'Applied' : 'Scheduled',
+            ]);
+
+            // Recreate transfer details
+            $transfer->details()->delete();
+            foreach ($request->changes as $change) {
+                EmpTransferDetail::create([
+                    'emp_transfer_id' => $transfer->id,
+                    'field_name'      => $change['field_name'],
+                    'from_value'      => $change['from_value'] ?? null,
+                    'to_value'        => $change['to_value'],
+                ]);
+            }
+
+            // If action_date is today or in the past, apply the transfer immediately
+            if (Carbon::parse($request->action_date)->lte(Carbon::today())) {
+                $this->applyTransfer($transfer);
+            }
+
+            DB::commit();
+
+            return response()->json([
+                'messege' => 'Transfer updated successfully.',
+                'types'   => 's',
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Transfer update error: ' . $e->getMessage());
+            return response()->json([
+                'messege' => 'Failed to update transfer.',
+                'types'   => 'e',
+            ]);
+        }
+    }
+
+    private function getFormData()
+    {
         $departments  = departments::all();
         $designations = designations::all();
         $shifts       = add_shifts::all();
-        // Get all companies from all three levels
         $buCompanies    = company_bu_levels::all();
         $sbuCompanies   = company_sbu_levels::all();
         $brandCompanies = company_brand_levels::all();
 
-        // Company lookup maps for quick name resolution
         $buMap    = $buCompanies->pluck('bu_name', 'id');
         $sbuMap   = $sbuCompanies->pluck('sbu_name', 'id');
         $brandMap = $brandCompanies->pluck('brand_name', 'id');
 
         $allEmployees = Emp::where('status', 'Active')
-        ->with(['designation', 'department'])
-        ->orderBy('full_name')
-        ->get()
-        ->map(function ($e) use ($buMap, $sbuMap, $brandMap) {
-            $companyName = '';
-            if ($e->company_type === 'BU') {
-                $companyName = $buMap[$e->company_id] ?? '';
-            } elseif ($e->company_type === 'SBU') {
-                $companyName = $sbuMap[$e->company_id] ?? '';
-            } elseif ($e->company_type === 'BO') {
-                $companyName = $brandMap[$e->company_id] ?? '';
-            }
-            return [
-                'id'          => $e->id,
-                'name'        => $e->full_name,
-                'emp_code'    => $e->emp_code,
-                'designation' => $e->designation->desig_name ?? '',
-                'department'  => $e->department->depart_name ?? '',
-                'company'     => $companyName,
-            ];
-        });
+            ->with(['designation', 'department'])
+            ->orderBy('full_name')
+            ->get()
+            ->map(function ($e) use ($buMap, $sbuMap, $brandMap) {
+                $companyName = '';
+                if ($e->company_type === 'BU') {
+                    $companyName = $buMap[$e->company_id] ?? '';
+                } elseif ($e->company_type === 'SBU') {
+                    $companyName = $sbuMap[$e->company_id] ?? '';
+                } elseif ($e->company_type === 'BO') {
+                    $companyName = $brandMap[$e->company_id] ?? '';
+                }
+                return [
+                    'id'          => $e->id,
+                    'name'        => $e->full_name,
+                    'emp_code'    => $e->emp_code,
+                    'designation' => $e->designation->desig_name ?? '',
+                    'department'  => $e->department->depart_name ?? '',
+                    'company'     => $companyName,
+                ];
+            });
 
-        // $allEmployees = Emp::where('status', 'Active')
-        //     ->orderBy('full_name')
-        //     ->select('id', 'full_name', 'emp_code')
-        //     ->get();
-
-        return view('PIM.transfer.transferNew', compact(
+        return compact(
             'departments',
             'designations',
             'shifts',
@@ -76,7 +178,39 @@ class TransferController extends Controller
             'sbuCompanies',
             'brandCompanies',
             'allEmployees'
-        ));
+        );
+    }
+
+    private function formatEmployee($emp)
+    {
+        $companyName = '';
+        if ($emp->company_type == 'BU') {
+            $company = company_bu_levels::find($emp->company_id);
+            $companyName = $company ? $company->bu_name : '';
+        } elseif ($emp->company_type == 'SBU') {
+            $company = company_sbu_levels::find($emp->company_id);
+            $companyName = $company ? $company->sbu_name : '';
+        } elseif ($emp->company_type == 'BO') {
+            $company = company_brand_levels::find($emp->company_id);
+            $companyName = $company ? $company->brand_name : '';
+        }
+        return [
+            'id'                => $emp->id,
+            'full_name'         => $emp->full_name,
+            'emp_code'          => $emp->emp_code,
+            'designation'       => $emp->designation ? $emp->designation->desig_name : '',
+            'department'        => $emp->department ? $emp->department->depart_name : '',
+            'company_name'      => $companyName,
+            'company_type'      => $emp->company_type,
+            'company_id'        => $emp->company_id,
+            'line_manager'      => $emp->line_manager,
+            'line_manager_name' => $emp->lineManager ? $emp->lineManager->full_name : '',
+            'hobu'              => $emp->hobu,
+            'hobu_name'         => $emp->hobuDetail ? $emp->hobuDetail->full_name : '', 
+            'shift_id'          => $emp->shift_id,
+            'gross_salary'      => $emp->gross_salary,
+            'doj'               => $emp->doj,
+        ];
     }
 
     public function searchEmployee(Request $request)
@@ -91,35 +225,7 @@ class TransferController extends Controller
             ->limit(10)
             ->get();
         $results = $employees->map(function ($emp) {
-            // Resolve company name based on company_type
-            $companyName = '';
-            if ($emp->company_type == 'BU') {
-                $company = company_bu_levels::find($emp->company_id);
-                $companyName = $company ? $company->bu_name : '';
-            } elseif ($emp->company_type == 'SBU') {
-                $company = company_sbu_levels::find($emp->company_id);
-                $companyName = $company ? $company->sbu_name : '';
-            } elseif ($emp->company_type == 'BO') {
-                $company = company_brand_levels::find($emp->company_id);
-                $companyName = $company ? $company->brand_name : '';
-            }
-            return [
-                'id'           => $emp->id,
-                'full_name'    => $emp->full_name,
-                'emp_code'     => $emp->emp_code,
-                'designation'  => $emp->designation ? $emp->designation->desig_name : '',
-                'department'   => $emp->department ? $emp->department->depart_name : '',
-                'company_name' => $companyName,
-                'company_type' => $emp->company_type,
-                'company_id'   => $emp->company_id,
-                'line_manager' => $emp->line_manager,
-                'line_manager_name' => $emp->lineManager ? $emp->lineManager->full_name : '',
-                'hobu'         => $emp->hobu,
-                'hobu_name'         => $emp->hobuDetail ? $emp->hobuDetail->full_name : '', 
-                'shift_id'     => $emp->shift_id,
-                'gross_salary' => $emp->gross_salary,
-                'doj'          => $emp->doj,
-            ];
+            return $this->formatEmployee($emp);
         });
         return response()->json($results);
     }

@@ -217,9 +217,9 @@
     <div class="page-header">
         <div>
             <div style="font-size:13px;color:rgba(255,255,255,.7);margin-bottom:4px">
-                <a href="{{ route('transfer.index') }}" style="color:rgba(255,255,255,.8);text-decoration:none;">PIM / Transfer</a> / New
+                <a href="{{ route('transfer.index') }}" style="color:rgba(255,255,255,.8);text-decoration:none;">PIM / Transfer</a> / {{ isset($transfer) ? 'Edit' : 'New' }}
             </div>
-            <h2>New Employee Transfer</h2>
+            <h2>{{ isset($transfer) ? 'Edit Scheduled Transfer' : 'New Employee Transfer' }}</h2>
         </div>
         <div>
             <a href="{{ route('transfer.index') }}" class="btn-transfer" style="background:rgba(255,255,255,0.9);color:#4a5568;">
@@ -228,13 +228,13 @@
         </div>
     </div>
 
-    {{-- ===== NEW TRANSFER VIEW ===== --}}
+    {{-- ===== NEW / EDIT TRANSFER VIEW ===== --}}
     <div id="viewNew">
         <div class="cols-layout">
             <div class="col-left">
 
                 {{-- Employee search --}}
-                <div class="card-box" id="empPickCard">
+                <div class="card-box" id="empPickCard" style="{{ isset($transfer) ? 'display:none;' : '' }}">
                     <label style="font-weight:600;margin-bottom:8px;display:block">Who is being transferred?</label>
                     <div class="search-box">
                         <i data-feather="search" style="width:16px;color:#a0aec0"></i>
@@ -337,6 +337,8 @@ $(document).ready(function(){
     var CSRF = '{{ csrf_token() }}';
     var selectedEmp = null;
     var isSaved = false;
+    var isEditMode = {{ isset($transfer) ? 'true' : 'false' }};
+    var transferData = @json($transferData ?? null);
 
     if (typeof feather !== 'undefined') {
         feather.replace();
@@ -420,12 +422,13 @@ $(document).ready(function(){
         if(!selectedEmp) return;
         $('#empPickCard').hide();
         $('#empInfoCard, #datesCard, #detailsCard').show();
+        var changeEmpHtml = isEditMode ? '' : '<button type="button" class="btn-transfer" id="changeEmpBtn">Change employee</button>';
         $('#empInfo').html(
             '<div class="emp-avatar" style="width:50px;height:50px;font-size:18px">'+initials(selectedEmp.full_name)+'</div>' +
             '<div style="flex:1"><div style="font-size:18px;font-weight:600">'+selectedEmp.full_name+'</div>' +
             '<div style="color:#667eea;font-size:14px">'+selectedEmp.emp_code+' | '+selectedEmp.company_name+'</div>' +
             '<div style="color:#718096;font-size:14px">'+selectedEmp.designation+' - '+selectedEmp.department+'</div></div>' +
-            '<button type="button" class="btn-transfer" id="changeEmpBtn">Change employee</button>'
+            changeEmpHtml
         );
         renderDetailRows();
         updateSummary();
@@ -660,7 +663,8 @@ $(document).ready(function(){
 
         if(problem){ $('#problemMsg').text(problem).show(); } else { $('#problemMsg').hide(); }
 
-        $('#saveBtn').text(immediate ? 'Save and apply now' : 'Schedule transfer');
+        var saveBtnText = immediate ? 'Save and apply now' : (isEditMode ? 'Update transfer' : 'Schedule transfer');
+        $('#saveBtn').text(saveBtnText);
         $('#saveBtn').prop('disabled', !selectedEmp || !changes.length || !!problem || isSaved);
 
         if(isSaved){
@@ -717,12 +721,31 @@ $(document).ready(function(){
     });
 
     $('#resetBtn').click(function(){
-        $('#effDate').val(''); 
-        $('#actDate').val(''); 
-        $('#sameAsEffDate').prop('checked', false);
-        isSaved = false;
-        if(selectedEmp) renderDetailRows();
-        updateSummary();
+        if (isEditMode && transferData) {
+            $('#effDate').val(transferData.effective_date).trigger('change');
+            $('#actDate').val(transferData.action_date).trigger('change');
+            if (transferData.effective_date && transferData.effective_date === transferData.action_date) {
+                $('#sameAsEffDate').prop('checked', true);
+            } else {
+                $('#sameAsEffDate').prop('checked', false);
+            }
+            isSaved = false;
+            renderDetailRows();
+            if (transferData.details) {
+                Object.keys(transferData.details).forEach(function(key){
+                    var el = $('#to-' + key);
+                    if (el.length) el.val(transferData.details[key]).trigger('change');
+                });
+            }
+            updateSummary();
+        } else {
+            $('#effDate').val(''); 
+            $('#actDate').val(''); 
+            $('#sameAsEffDate').prop('checked', false);
+            isSaved = false;
+            if(selectedEmp) renderDetailRows();
+            updateSummary();
+        }
     });
 
     // ===== SAVE =====
@@ -751,10 +774,12 @@ $(document).ready(function(){
             changes: changesPayload
         };
 
+        var saveUrl = isEditMode && transferData ? ('/transfer/' + transferData.id + '/update') : '{{ route("transfer.store") }}';
+
         $('#saveBtn').prop('disabled', true).text('Saving...');
 
         $.ajax({
-            url: '{{ route("transfer.store") }}',
+            url: saveUrl,
             type: 'POST',
             data: JSON.stringify(payload),
             contentType: 'application/json',
@@ -845,6 +870,34 @@ $(document).ready(function(){
     //         });
     //     }
     // });
+
+    // ===== INITIALIZE EDIT MODE IF APPLICABLE =====
+    if (isEditMode && transferData && transferData.employee) {
+        selectedEmp = transferData.employee;
+        showSelectedEmployee();
+
+        // Populate dates
+        if (transferData.effective_date) {
+            $('#effDate').val(transferData.effective_date).trigger('change');
+        }
+        if (transferData.action_date) {
+            $('#actDate').val(transferData.action_date).trigger('change');
+        }
+        if (transferData.effective_date && transferData.effective_date === transferData.action_date) {
+            $('#sameAsEffDate').prop('checked', true);
+        }
+
+        // Populate existing transfer details
+        if (transferData.details) {
+            Object.keys(transferData.details).forEach(function(key){
+                var el = $('#to-' + key);
+                if (el.length) {
+                    el.val(transferData.details[key]).trigger('change');
+                }
+            });
+        }
+        updateSummary();
+    }
 });
 
 </script>

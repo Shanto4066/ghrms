@@ -322,7 +322,7 @@ $(document).ready(function(){
                         var actions = '<div class="d-flex justify-content-center gap-1">';
                         if (d.status === 'Scheduled') {
                             // Edit action
-                            actions += '<a href="javascript:;" class="action-btn action-btn-edit edit-btn" data-id="' + d.id + '" title="Edit">' +
+                            actions += '<a href="/transfer/' + d.id + '/edit" class="action-btn action-btn-edit edit-btn" data-id="' + d.id + '" title="Edit">' +
                                         '<i class="fa fa-pencil"></i>' +
                                     '</a>';
                             // Cancel action
@@ -346,10 +346,9 @@ $(document).ready(function(){
     }
 
     // Edit click handler
-    $(document).on('click', '.edit-btn', function(){
+    $(document).on('click', '.edit-btn', function(e){
         var id = $(this).data('id');
-        // Open edit modal or navigate to edit route, e.g.:
-        // window.location.href = '/transfer/' + id + '/edit';
+        window.location.href = '/transfer/' + id + '/edit';
     });
     // View click handler
     $(document).on('click', '.view-btn', function(){
