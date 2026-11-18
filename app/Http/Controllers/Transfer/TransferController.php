@@ -453,4 +453,94 @@ class TransferController extends Controller
         }
         return response()->json(['code' => $nextCode]);
     }
+
+    public function show($id)
+    {
+        $transfer = EmpTransfer::with([
+            'employee.designation',
+            'employee.department',
+            'employee.lineManager',
+            'employee.hobuDetail',
+            'details',
+            'createdByUser',
+        ])->findOrFail($id);
+
+        $employee = $transfer->employee;
+
+        // Company lookup maps
+        $buCompanies    = company_bu_levels::pluck('bu_name', 'id')->toArray();
+        $sbuCompanies   = company_sbu_levels::pluck('sbu_name', 'id')->toArray();
+        $brandCompanies = company_brand_levels::pluck('brand_name', 'id')->toArray();
+        $departments    = departments::pluck('depart_name', 'id')->toArray();
+        $designations   = designations::pluck('desig_name', 'id')->toArray();
+        $employees      = Emp::pluck('full_name', 'id')->toArray();
+
+        $resolveCompany = function ($id, $type = null) use ($buCompanies, $sbuCompanies, $brandCompanies) {
+            if (!$id) return '—';
+            if ($type === 'BU')  return $buCompanies[$id]  ?? $id;
+            if ($type === 'SBU') return $sbuCompanies[$id] ?? $id;
+            if ($type === 'BO')  return $brandCompanies[$id] ?? $id;
+            return $buCompanies[$id] ?? $sbuCompanies[$id] ?? $brandCompanies[$id] ?? $id;
+        };
+
+        // Current employee company name
+        $companyName = $employee ? $resolveCompany($employee->company_id, $employee->company_type) : '—';
+
+        // Resolve each change detail into human-readable format
+        $typeDetail = $transfer->details->firstWhere('field_name', 'company_type');
+        $fromType   = $typeDetail ? $typeDetail->from_value : ($employee ? $employee->company_type : null);
+        $toType     = $typeDetail ? $typeDetail->to_value   : null;
+
+        $changes = $transfer->details->map(function ($d) use (
+            $resolveCompany, $fromType, $toType, $departments, $designations, $employees
+        ) {
+            if ($d->field_name === 'company_type') return null;
+
+            $fieldLabels = [
+                'company_id'     => 'Company',
+                'emp_code'       => 'Employee Code',
+                'department_id'  => 'Department',
+                'designation_id' => 'Designation',
+                'line_manager'   => 'Line Manager',
+                'hobu'           => 'Head of BU',
+                'shift_id'       => 'Shift',
+                'gross_salary'   => 'Salary (BDT)',
+            ];
+            $label = $fieldLabels[$d->field_name] ?? ucwords(str_replace('_', ' ', $d->field_name));
+
+            switch ($d->field_name) {
+                case 'company_id':
+                    $from = $resolveCompany($d->from_value, $fromType);
+                    $to   = $resolveCompany($d->to_value, $toType);
+                    break;
+                case 'department_id':
+                    $from = $departments[$d->from_value] ?? ($d->from_value ?? '—');
+                    $to   = $departments[$d->to_value]   ?? $d->to_value;
+                    break;
+                case 'designation_id':
+                    $from = $designations[$d->from_value] ?? ($d->from_value ?? '—');
+                    $to   = $designations[$d->to_value]   ?? $d->to_value;
+                    break;
+                case 'line_manager':
+                case 'hobu':
+                    $from = $employees[$d->from_value] ?? ($d->from_value ?? '—');
+                    $to   = $employees[$d->to_value]   ?? $d->to_value;
+                    break;
+                default:
+                    $from = $d->from_value ?? '—';
+                    $to   = $d->to_value;
+            }
+
+            return compact('label', 'from', 'to');
+        })->filter()->values();
+
+        $employeeData = $employee ? $this->formatEmployee($employee) : null;
+
+        return view('PIM.transfer.transferView', compact(
+            'transfer',
+            'employeeData',
+            'companyName',
+            'changes'
+        ));
+    }
 }

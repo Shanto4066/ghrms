@@ -331,7 +331,7 @@ $(document).ready(function(){
                                     '</a>';
                         } else if (d.status === 'Applied' || d.status === 'Cancelled') {
                             // View action
-                            actions += '<a href="javascript:;" class="action-btn action-btn-view view-btn" data-id="' + d.id + '" title="View">' +
+                            actions += '<a href="/transfer/' + d.id + '/view" class="action-btn action-btn-view view-btn" data-id="' + d.id + '" title="View">' +
                                         '<i class="fa-regular fa-eye"></i>' +
                                     '</a>';
                         }
@@ -354,7 +354,7 @@ $(document).ready(function(){
     $(document).on('click', '.view-btn', function(){
         var id = $(this).data('id');
         // Open view modal or navigate to view/details route, e.g.:
-        // window.location.href = '/transfer/' + id;
+        window.location.href = '/transfer/' + id + '/view';
     });
 
     // Cancel handler
