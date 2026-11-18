@@ -55,7 +55,7 @@
                         <td bgcolor="#f8f9fa" style="padding:20px; text-align:left; color:#666666; font-size:14px;">
                             Best regards,<br>
                             Human Resources Department<br>
-                            Galaxy Group<br>
+                            Galaxy Bangladesh<br>
                             myportal.galaxybd.com [HRM ERP]
                         </td>
                     </tr>

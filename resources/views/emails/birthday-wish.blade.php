@@ -43,7 +43,7 @@
                         <td align="left" bgcolor="#f8f9fa" style="padding:20px; font-family:Arial,sans-serif; color:#666; font-size:14px;">
                             Warm wishes,<br>
                             Human Resources Department<br>
-                            Galaxy Group<br>
+                            Galaxy Bangladesh<br>
                             myportal.galaxybd.com [HRM ERP]
                         </td>
                     </tr>

@@ -22,9 +22,9 @@ class BirthdayWishMail extends Mailable
     public function build()
     {
 
+        // Recipients (To: all@, Bcc: myportal@) are set by the birthday:wishes command.
         return $this->subject('Happy Birthday 🎉.' . $this->employee->full_name)
-                    ->view('emails.birthday-wish', ['employee' => $this->employee])
-                    ->cc(['all@galaxybd.com']);
+                    ->view('emails.birthday-wish', ['employee' => $this->employee]);
     }
 }
 // $imagePath = !empty($this->employee->image_path) && file_exists(public_path('public/' . $this->employee->image_path))
