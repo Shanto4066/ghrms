@@ -330,7 +330,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::post('/transfer/store', [TransferController::class, 'store'])->name('transfer.store');
     Route::get('/transfer/data', [TransferController::class, 'getData'])->name('transfer.data');
     Route::post('/transfer/cancel/{id}', [TransferController::class, 'cancel'])->name('transfer.cancel');
-    
+    Route::get('/transfer/get-next-emp-code', [TransferController::class, 'getNextEmpCode'])->name('transfer.get-next-emp-code');
     //Salary
     Route::get('/salary-process-index', [SalaryProcessDController::class, 'index'])->name('payroll.salary.process.index');
     Route::post('/SalaryProcess', [SalaryProcessDController::class, 'SalaryProcess'])->name('SalaryProcess');

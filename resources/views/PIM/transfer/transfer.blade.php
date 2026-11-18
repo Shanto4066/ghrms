@@ -51,10 +51,25 @@
         .col-right { flex: 1 1 300px; min-width: 280px; }
 
         .detail-grid { overflow-x: auto; }
-        .detail-row {
+        /* .detail-row {
             display: grid; grid-template-columns: 150px 1fr 1.15fr 84px;
             gap: 12px; align-items: center; padding: 10px 16px;
             border-top: 1px solid #edf2f7;
+        } */
+        .detail-row {
+            display: grid;
+            /* Use minmax(0, ...) so content length CANNOT expand columns */
+            grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1.2fr) 80px;
+            gap: 12px;
+            align-items: center;
+            padding: 10px 16px;
+            border-top: 1px solid #edf2f7;
+        }
+
+        
+        .detail-row > * {
+            min-width: 0 !important;
+            overflow: hidden;
         }
         .detail-row.hd {
             border-top: 0; font-size: 12px; font-weight: 600;
@@ -109,6 +124,160 @@
         #transferTable td {
             vertical-align: middle;
         }
+
+        /* PIM List matching DataTable border & row styles */
+        #transferTable.table {
+            border-collapse: collapse !important;
+            border: 1px solid #e2e8f0 !important;
+        }
+
+        #transferTable.table-bordered th,
+        #transferTable.table-bordered td {
+            border: 1px solid #e2e8f0 !important;
+            vertical-align: middle;
+            padding: 10px 14px;
+        }
+
+        /* Header style */
+        #transferTable thead th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+            font-size: 13px;
+            border-bottom: 2px solid #cbd5e1 !important;
+        }
+
+        /* Alternating zebra row colors */
+        #transferTable.table-striped tbody tr:nth-of-type(odd) {
+            background-color: #f8fafc;
+        }
+
+        #transferTable.table-striped tbody tr:nth-of-type(even) {
+            background-color: #ffffff;
+        }
+
+        /* Row hover effect */
+        #transferTable.table-hover tbody tr:hover {
+            background-color: #f1f5f9 !important;
+        }
+
+        /* What changes column wrap */
+        #transferTable td.changes-col {
+            white-space: normal !important;
+            word-wrap: break-word;
+            word-break: break-word;
+            min-width: 220px;
+            max-width: 380px;
+        }
+
+        /* Select2 Custom Styling
+        .select2-container {
+            width: 100% !important;
+        }
+        .select2-container--default .select2-selection--single {
+            height: 42px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            font-size: 14px;
+        }
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            color: #1e293b;
+            padding-left: 12px;
+            line-height: normal;
+        }
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 40px;
+            right: 8px;
+        }
+        .select2-dropdown {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            font-size: 14px;
+        } */
+
+        /* Select2 Custom Styling */
+        .select2-container {
+            width: 100% !important;
+        }
+        .select2-container--default .select2-selection--single {
+            height: 42px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            font-size: 14px;
+            position: relative; /* required for absolute positioning */
+        }
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            color: #1e293b;
+            padding-left: 12px;
+            padding-right: 55px; /* Leave space so long text doesn't overlap cross and arrow */
+            line-height: normal;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            width: 100%;
+        }
+
+        /* 1. Move Cross Icon to the right */
+        .select2-container--default .select2-selection--single .select2-selection__clear {
+            position: absolute !important;
+            right: 28px !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            float: none !important;
+            margin: 0 !important;
+            font-size: 16px;
+            color: #94a3b8;
+            cursor: pointer;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            line-height: 1;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__clear:hover {
+            color: #ef4444; /* turns red on hover */
+        }
+
+        /* 2. Add the "|" separator between cross and dropdown arrow */
+        .select2-container--default .select2-selection--single .select2-selection__clear::after {
+            content: "|";
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 300;
+            cursor: default;
+            pointer-events: none;
+            margin-left: 4px;
+        }
+
+        /* Dropdown arrow on far right */
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 40px;
+            right: 8px;
+            position: absolute;
+            top: 0;
+        }
+
+        .select2-dropdown {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            font-size: 14px;
+        }
+
+        /* .detail-row {
+            transition: background-color 0.15s ease;
+        }
+        .detail-row.changed { 
+            background: #fff7ed !important; 
+        } */
     </style>
 @endsection
 
@@ -121,14 +290,14 @@
             <div style="font-size:13px;color:rgba(255,255,255,.7);margin-bottom:4px">PIM / Transfer</div>
             <h2>Employee Transfer</h2>
         </div>
-        <div class="tab-btns">
+        <!-- <div class="tab-btns">
             <button class="active" id="tabNew">New transfer</button>
             <button id="tabList">Scheduled &amp; history</button>
-        </div>
+        </div> -->
     </div>
 
     {{-- ===== NEW TRANSFER VIEW ===== --}}
-    <div id="viewNew">
+    <!-- <div id="viewNew">
         <div class="cols-layout">
             <div class="col-left">
 
@@ -206,11 +375,11 @@
                 </div>
             </aside>
         </div>
-    </div>
+    </div> -->
 
     {{-- ===== SCHEDULED & HISTORY VIEW ===== --}}
-    <div id="viewList" style="display:none">
-        <div class="card-box" style="margin-bottom:15px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+    <div id="viewList">
+        <!-- <div class="card-box" style="margin-bottom:15px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
             <select class="form-control" id="filterStatus" style="flex:1 1 150px;width:auto">
                 <option value="">All statuses</option>
                 <option>Scheduled</option>
@@ -219,8 +388,8 @@
             </select>
             <input class="form-control" id="filterSearch" type="text" placeholder="Search name or code" style="flex:2 1 220px;width:auto">
             <button type="button" class="btn-transfer primary" id="listNewBtn" style="width:auto;min-height:40px;border-radius:8px;font-size:14px;padding:0 18px">+ New transfer</button>
-        </div>
-        <div class="card-box" style="overflow-x:auto">
+        </div> -->
+        <!-- <div class="card-box" style="overflow-x:auto">
             <table class="table table-bordered" id="transferTable" style="width:100%">
                 <thead>
                     <tr>
@@ -234,8 +403,149 @@
                 </thead>
                 <tbody></tbody>
             </table>
+        </div> -->
+        <div class="card-box" style="margin-bottom:15px;">
+            <div class="row align-items-center">
+                <div class="col-md-4 col-12">
+                    <select class="form-control" id="filterStatus">
+                        <option value="">All statuses</option>
+                        <option>Scheduled</option>
+                        <option>Applied</option>
+                        <option>Cancelled</option>
+                    </select>
+                </div>
+                {{-- Button aligned to the right --}}
+                <div class="col-md-8 col-12 text-end mt-2 mt-md-0">
+                    <button type="button" class="btn-transfer primary" id="listNewBtn" style="width:auto;min-height:40px;border-radius:8px;font-size:14px;padding:0 18px">+ New transfer</button>
+                </div>
+            </div>
+        </div>
+        <div class="card-box p-5">
+            <div class="table-responsive">
+                <table id="transferTable" width="100%" class="table table-responsive border table-bordered table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th class="all">Employee</th>
+                            <th>What changes</th>
+                            <th>Effective</th>
+                            <th>Applied in portal</th>
+                            <th>Status</th>
+                            <th class="all" style="width: 90px; text-align: center;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
         </div>
     </div>
+
+    <!-- BEGIN: New Transfer Modal -->
+    <div class="modal fade" id="newTransferModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable" style="max-width: 1100px; width: 95%;">
+            <div class="modal-content" style="border-radius: 14px; overflow: hidden; border: none;">
+                <div class="modal-header" style="background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 16px 24px;">
+                    <div>
+                        <h5 class="modal-title" style="font-weight: 600; font-size: 18px; margin: 0; color: #1e293b;">New Employee Transfer</h5>
+                        <div style="font-size: 13px; color: #64748b;">Initiate or schedule an employee transfer</div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" style="background: #f8fafc; padding: 20px;">
+                    <div id="viewNew">
+                        <div class="cols-layout">
+                            <div class="col-left">
+
+                                {{-- Employee search --}}
+                                <div class="card-box" id="empPickCard">
+                                    <label style="font-weight:600;margin-bottom:8px;display:block">Who is being transferred?</label>
+                                    <div class="search-box">
+                                        <i data-feather="search" style="width:16px;color:#a0aec0"></i>
+                                        <input type="text" id="empSearch" placeholder="Search by name or employee code" autocomplete="off">
+                                    </div>
+                                    <div id="empResults"></div>
+                                </div>
+
+                                {{-- Selected employee card --}}
+                                <div class="card-box" id="empInfoCard" style="display:none">
+                                    <div id="empInfo" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px"></div>
+                                </div>
+
+                                {{-- Dates --}}
+                                <div class="card-box" id="datesCard" style="display:none">
+                                    <div style="display:flex;flex-wrap:wrap;gap:16px">
+                                        <div style="flex:1 1 150px">
+                                            <label class="form-label" style="font-size:13px;font-weight:500;color:#718096">Transaction date</label>
+                                            <div class="form-control" id="txnDate" style="background:#f8fafc;border:0;color:#718096"></div>
+                                        </div>
+                                        <div style="flex:1 1 190px">
+                                            <label class="form-label" for="effDate" style="font-size:13px;font-weight:500;color:#718096">Transfer effective date</label>
+                                            <input class="form-control" id="effDate" type="date">
+                                        </div>
+                                        <div style="flex:2 1 300px">
+                                            <label class="form-label" for="actDate" style="font-size:13px;font-weight:500;color:#718096">Apply in portal on</label>
+                                            <div style="display:flex;flex-wrap:wrap;gap:8px">
+                                                <input class="form-control" id="actDate" type="date" style="flex:1 1 150px;width:auto">
+                                                <!-- <button type="button" class="btn-transfer" id="actToday">Today</button> -->
+                                                <button type="button" class="btn-transfer" id="actSame">Same as effective date</button>
+                                            </div>
+                                            <div id="actHint" style="font-size:12px;color:#a0aec0;margin-top:4px"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {{-- Transfer details grid --}}
+                                <div class="card-box" id="detailsCard" style="display:none">
+                                    <div class="detail-grid">
+                                        <div class="detail-row hd">
+                                            <span>Field</span>
+                                            <span>From (current)</span>
+                                            <span style="color:#667eea">To (leave as-is to keep)</span>
+                                            <span></span>
+                                        </div>
+                                        <div id="detailRows"></div>
+                                    </div>
+                                </div>
+                                <!-- <div class="card-box" id="detailsCard" style="display:none">
+                                    <div class="detail-grid">
+                                        <div class="row align-items-center py-2 px-3 border-bottom" style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: #718096;">
+                                            <div class="col-4">Field</div>
+                                            <div class="col-4">From (current)</div>
+                                            <div class="col-4" style="color:#667eea">To (leave as-is to keep)</div>
+                                            <div class="d-none d-md-block text-center"></div>
+                                        </div>
+                                        <div id="detailRows"></div>
+                                    </div>
+                                </div> -->
+                            </div>
+
+                            {{-- Change summary sidebar --}}
+                            <aside class="col-right">
+                                <div class="card-box">
+                                    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px">
+                                        <h5 style="margin:0;font-weight:600">Change summary</h5>
+                                        <span class="badge-status badge-applied" id="changeCount">0 changes</span>
+                                    </div>
+                                    <div id="savedMsg" style="display:none;padding:12px;border-radius:10px;background:#dcfce7;color:#14532d;font-size:13px;margin-bottom:10px"></div>
+                                    <p id="emptyMsg" style="font-size:14px;color:#a0aec0">Pick an employee and change at least one field. Each change shows here before you save.</p>
+                                    <div id="changesList"></div>
+                                    <div style="padding-top:8px;border-top:1px solid #edf2f7;margin-top:8px">
+                                        <div class="kv"><span>Effective</span><span id="effLabel">Not set</span></div>
+                                        <div class="kv"><span>Applied in portal</span><span id="actLabel">Not set</span></div>
+                                    </div>
+                                    <p id="problemMsg" style="display:none;padding:10px;border-radius:8px;background:#fff7ed;color:#9a3412;font-size:13px;margin-top:8px"></p>
+                                    <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+                                        <button type="button" class="btn-transfer primary" id="saveBtn" disabled>Schedule transfer</button>
+                                        <button type="button" class="btn-transfer plain" id="resetBtn">Clear form</button>
+                                    </div>
+                                </div>
+                            </aside>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END: New Transfer Modal -->
 </div>
 @endsection
 
@@ -266,13 +576,13 @@ $(document).ready(function(){
         shifts: @json($shifts->map(fn($s) => ['id' => $s->id, 'name' => $s->name ?? $s->shift_name ?? $s->id])),
         companies: [
             @foreach($buCompanies as $c)
-                {key: 'BU_{{ $c->id }}', id: '{{ $c->id }}', name: '{{ addslashes($c->bu_name) }}', type: 'BU'},
+                {key: 'BU_{{ $c->id }}', id: '{{ $c->id }}', name: '{{ addslashes($c->bu_name) }}', type: 'BU', code: '{{ $c->bu_code }}'},
             @endforeach
             @foreach($sbuCompanies as $c)
-                {key: 'SBU_{{ $c->id }}', id: '{{ $c->id }}', name: '{{ addslashes($c->sbu_name) }}', type: 'SBU'},
+                {key: 'SBU_{{ $c->id }}', id: '{{ $c->id }}', name: '{{ addslashes($c->sbu_name) }}', type: 'SBU', code: '{{ $c->sbu_code }}'},
             @endforeach
             @foreach($brandCompanies as $c)
-                {key: 'BO_{{ $c->id }}', id: '{{ $c->id }}', name: '{{ addslashes($c->brand_name) }}', type: 'BO'},
+                {key: 'BO_{{ $c->id }}', id: '{{ $c->id }}', name: '{{ addslashes($c->brand_name) }}', type: 'BO', code: '{{ $c->brand_code }}'},
             @endforeach
         ],
         employees: @json($allEmployees->map(fn($e) => ['id' => $e->id, 'name' => $e->full_name . ' (' . $e->emp_code . ')']))
@@ -293,9 +603,22 @@ $(document).ready(function(){
     $('#txnDate').text(fmtDate(today()) + ' (auto)');
 
     // ===== TABS =====
-    $('#tabNew').click(function(){ $('#viewNew').show(); $('#viewList').hide(); $(this).addClass('active'); $('#tabList').removeClass('active'); });
-    $('#tabList').click(function(){ $('#viewList').show(); $('#viewNew').hide(); $(this).addClass('active'); $('#tabNew').removeClass('active'); loadHistory(); });
-    $('#listNewBtn').click(function(){ $('#tabNew').click(); });
+    // $('#tabNew').click(function(){ $('#viewNew').show(); $('#viewList').hide(); $(this).addClass('active'); $('#tabList').removeClass('active'); });
+    // $('#tabList').click(function(){ $('#viewList').show(); $('#viewNew').hide(); $(this).addClass('active'); $('#tabNew').removeClass('active'); loadHistory(); });
+    // $('#listNewBtn').click(function(){ $('#tabNew').click(); });
+
+    // 1. Load history table immediately on page load
+    loadHistory();
+    // 2. Open modal when "+ New transfer" button is clicked
+    $('#listNewBtn').click(function(){
+        $('#newTransferModal').modal('show');
+    });
+    // 3. Re-render Feather icons whenever the modal opens
+    $('#newTransferModal').on('shown.bs.modal', function(){
+        if (typeof feather !== 'undefined') {
+            feather.replace();
+        }
+    });
 
     // ===== EMPLOYEE SEARCH =====
     var searchTimer;
@@ -385,7 +708,7 @@ $(document).ready(function(){
 
             var ctl;
             if(f.type === 'select' && f.data){
-                ctl = '<select class="form-control to-field" id="to-'+f.k+'" data-field="'+f.k+'">' +
+                ctl = '<select class="form-control to-field select2-transfer" id="to-'+f.k+'" data-field="'+f.k+'">' +
                     '<option value="">No change</option>';
                 DATA[f.data].forEach(function(opt){
                     var optVal = (f.k === 'company_id' && opt.key) ? opt.key : opt.id;
@@ -399,11 +722,28 @@ $(document).ready(function(){
             html += '<div class="detail-row" id="row-'+f.k+'"><label>'+f.label+'</label>' +
                 '<span class="cur">'+curDisplay+'</span>'+ctl+
                 '<span><span class="badge-status badge-scheduled" id="flag-'+f.k+'" style="display:none">Changed</span></span></div>';
+            // html += '<div class="row align-items-center detail-row py-2 px-3 border-top" id="row-'+f.k+'">' +
+            //     '<div class="col-md-2 col-12"><label class="mb-0 fw-medium" style="font-size:14px;">'+f.label+'</label></div>' +
+            //     '<div class="col-md-4 col-12 text-truncate"><span class="cur" style="font-size:14px; color:#718096;">'+curDisplay+'</span></div>' +
+            //     '<div class="col-md-5 col-10" style="min-width:0;">' + ctl + '</div>' +
+            //     '<div class="col-md-1 col-2 text-center"><span class="badge-status badge-scheduled" id="flag-'+f.k+'" style="display:none">Changed</span></div>' +
+            // '</div>';
         });
         $('#detailRows').html(html);
 
+        $('.select2-transfer').select2({
+            dropdownParent: $('#newTransferModal'),
+            width: '100%',
+            placeholder: 'No change',
+            allowClear: true
+        });
+
         // Bind change events
-        $('.to-field').on('input change', function(){ isSaved = false; updateSummary(); });
+        // $('.to-field').on('input change', function(){ isSaved = false; updateSummary(); });
+        $('.to-field').on('input change', function(){ 
+            isSaved = false; 
+            updateSummary(); 
+        });
     }
 
     // ===== SUMMARY & VALIDATION =====
@@ -457,7 +797,7 @@ $(document).ready(function(){
     //     });
     //     return out;
     // }
-        function getChanges(){
+    function getChanges(){
         if(!selectedEmp) return [];
         var out = [];
         FIELDS.forEach(function(f){
@@ -585,10 +925,28 @@ $(document).ready(function(){
             contentType: 'application/json',
             headers: {'X-CSRF-TOKEN': CSRF},
             success: function(res){
+                // if(res.types === 's'){
+                //     isSaved = true;
+                //     updateSummary();
+                //     iziToast.success({message: res.messege, position: 'topRight'});
+                // } else {
+                //     iziToast.error({message: res.messege, position: 'topRight'});
+                // }
+
                 if(res.types === 's'){
                     isSaved = true;
                     updateSummary();
                     iziToast.success({message: res.messege, position: 'topRight'});
+                    // Reload the history table
+                    if (historyTable) {
+                        historyTable.ajax.reload();
+                    }
+                    // Close modal and reset form after 1.2s
+                    setTimeout(function(){
+                        $('#newTransferModal').modal('hide');
+                        $('#resetBtn').click();
+                        $('#changeEmpBtn').click();
+                    }, 1200);
                 } else {
                     iziToast.error({message: res.messege, position: 'topRight'});
                 }
@@ -652,6 +1010,11 @@ $(document).ready(function(){
                         if(d.status==='Scheduled') {
                             return '<button class="btn-transfer danger cancel-btn" data-id="'+d.id+'">Cancel</button>';
                         }
+                        // if(d.status === 'Scheduled') {
+                        //     return '<button type="button" class="btn-hover-sm color-11 hvr-grow cancel-btn" data-id="' + d.id + '" style="font-size:12px; padding:4px 10px;">' +
+                        //                '<i class="fa fa-times me-1"></i>' +
+                        //            '</button>';
+                        // }
                         return '<span style="color:#a0aec0">—</span>';
                     }
                 }
@@ -680,12 +1043,56 @@ $(document).ready(function(){
         });
     });
 
-    // Status filter
-    $('#filterStatus').change(function(){
-        if(historyTable) historyTable.column(4).search($(this).val()).draw();
+    
+    // Make Status Filter searchable
+    $('#filterStatus').select2({
+        placeholder: "All statuses",
+        allowClear: true,
+        width: '100%'
     });
+    // Make sure change event triggers DataTables filter
+    $('#filterStatus').on('change', function(){
+        if(historyTable) {
+            historyTable.column(4).search($(this).val()).draw();
+        }
+    });
+    // $('#filterStatus').change(function(){
+    //     if(historyTable) historyTable.column(4).search($(this).val()).draw();
+    // });
     $('#filterSearch').on('input', function(){
         if(historyTable) historyTable.search($(this).val()).draw();
+    });
+
+    // Auto-generate employee code when Company is changed
+    $(document).on('change', '#to-company_id', function() {
+        var selectedKey = $(this).val(); 
+        var curCompanyKey = selectedEmp ? (selectedEmp.company_type + '_' + selectedEmp.company_id) : '';
+
+        // If company is unselected or set back to original, clear the new code
+        if (!selectedKey || selectedKey === curCompanyKey) {
+            $('#to-emp_code').val('').trigger('input');
+            return;
+        }
+
+        var company = DATA.companies.find(function(c) { return c.key === selectedKey; });
+        // console.log('Selected company:', company);
+        if (company) {
+            $.ajax({
+                url: '{{ route("transfer.get-next-emp-code") }}',
+                type: 'GET',
+                data: {
+                    company_type: company.type,
+                    company_id: company.id,
+                    code: company.code
+                },
+                success: function(res) {
+                    if (res && res.code) {
+                        // Populate employee code and trigger input to update summary
+                        $('#to-emp_code').val(res.code).trigger('input');
+                    }
+                }
+            });
+        }
     });
 });
 </script>

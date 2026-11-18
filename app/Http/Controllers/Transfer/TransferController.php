@@ -292,4 +292,25 @@ class TransferController extends Controller
             'types'   => 's',
         ]);
     }
+
+    public function getNextEmpCode(Request $request)
+    {
+        $companyType = $request->company_type;
+        $companyId   = $request->company_id;
+        $prefix      = trim(str_replace('-', '', $request->code ?? ''));
+        // 1. Count employees in the selected company
+        $count = Emp::where('company_type', $companyType)
+                    ->where('company_id', $companyId)
+                    ->count();
+        // 2. Format with 3-digit padding (e.g. GBX + 005 = GBX005)
+        $nextNumber = str_pad($count + 1, 3, '0', STR_PAD_LEFT);
+        $nextCode   = $prefix . $nextNumber;
+        // 3. Prevent duplicate code in database if numbers were skipped/deleted
+        while (Emp::where('emp_code', $nextCode)->exists()) {
+            $count++;
+            $nextNumber = str_pad($count + 1, 3, '0', STR_PAD_LEFT);
+            $nextCode   = $prefix . $nextNumber;
+        }
+        return response()->json(['code' => $nextCode]);
+    }
 }
