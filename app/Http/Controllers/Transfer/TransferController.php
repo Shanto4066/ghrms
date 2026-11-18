@@ -22,6 +22,11 @@ class TransferController extends Controller
 {
     public function index()
     {
+        return view('PIM.transfer.transfer');
+    }
+
+    public function create()
+    {
         $departments  = departments::all();
         $designations = designations::all();
         $shifts       = add_shifts::all();
@@ -30,11 +35,40 @@ class TransferController extends Controller
         $sbuCompanies   = company_sbu_levels::all();
         $brandCompanies = company_brand_levels::all();
 
+        // Company lookup maps for quick name resolution
+        $buMap    = $buCompanies->pluck('bu_name', 'id');
+        $sbuMap   = $sbuCompanies->pluck('sbu_name', 'id');
+        $brandMap = $brandCompanies->pluck('brand_name', 'id');
+
         $allEmployees = Emp::where('status', 'Active')
-            ->orderBy('full_name')
-            ->select('id', 'full_name', 'emp_code')
-            ->get();
-        return view('PIM.transfer.transfer', compact(
+        ->with(['designation', 'department'])
+        ->orderBy('full_name')
+        ->get()
+        ->map(function ($e) use ($buMap, $sbuMap, $brandMap) {
+            $companyName = '';
+            if ($e->company_type === 'BU') {
+                $companyName = $buMap[$e->company_id] ?? '';
+            } elseif ($e->company_type === 'SBU') {
+                $companyName = $sbuMap[$e->company_id] ?? '';
+            } elseif ($e->company_type === 'BO') {
+                $companyName = $brandMap[$e->company_id] ?? '';
+            }
+            return [
+                'id'          => $e->id,
+                'name'        => $e->full_name,
+                'emp_code'    => $e->emp_code,
+                'designation' => $e->designation->desig_name ?? '',
+                'department'  => $e->department->depart_name ?? '',
+                'company'     => $companyName,
+            ];
+        });
+
+        // $allEmployees = Emp::where('status', 'Active')
+        //     ->orderBy('full_name')
+        //     ->select('id', 'full_name', 'emp_code')
+        //     ->get();
+
+        return view('PIM.transfer.transferNew', compact(
             'departments',
             'designations',
             'shifts',

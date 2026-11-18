@@ -326,6 +326,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 
     // Transfer
     Route::get('/transfer', [TransferController::class, 'index'])->name('transfer.index');
+    Route::get('/transfer/create', [TransferController::class, 'create'])->name('transfer.create');
     Route::get('/transfer/search-employee', [TransferController::class, 'searchEmployee'])->name('transfer.search-employee');
     Route::post('/transfer/store', [TransferController::class, 'store'])->name('transfer.store');
     Route::get('/transfer/data', [TransferController::class, 'getData'])->name('transfer.data');
