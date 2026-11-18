@@ -254,6 +254,56 @@
             </div>
         </div>
     </div>
+
+    {{-- Cancel Confirmation Modal --}}
+    <div class="modal fade" id="cancelConfirmModal" tabindex="-1" aria-labelledby="cancelModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+            <div class="modal-content" style="border-radius: 14px; border: none; overflow: hidden;">
+
+                {{-- Colored top bar --}}
+                <div style="height: 5px; background: linear-gradient(90deg, #ef4444, #fca5a5);"></div>
+
+                <div class="modal-body" style="padding: 28px 28px 10px;">
+                    <div style="display:flex; align-items:flex-start; gap: 14px;">
+                        {{-- Warning icon circle --}}
+                        <div style="
+                            min-width: 44px; height: 44px; border-radius: 50%;
+                            background: #fef2f2; color: #ef4444;
+                            display: flex; align-items: center; justify-content: center;
+                            font-size: 20px;">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <div>
+                            <h5 id="cancelModalLabel" style="font-weight:700; color:#1e293b; margin-bottom:6px;">
+                                Cancel this transfer?
+                            </h5>
+                            <p style="font-size:14px; color:#64748b; margin:0; line-height:1.6;">
+                                This will cancel the scheduled transfer for
+                                <strong id="cancelEmpName">this employee</strong>.
+                                This action cannot be undone.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer" style="border: none; padding: 16px 28px 24px; gap: 10px;">
+                    <button type="button" class="btn btn-light"
+                        style="border-radius:8px; font-weight:600; padding: 8px 20px;"
+                        data-bs-dismiss="modal">
+                        No, keep it
+                    </button>
+                    <button type="button" id="confirmCancelBtn"
+                        style="
+                            border-radius:8px; font-weight:600; padding: 8px 20px;
+                            background: #ef4444; color: #fff; border: none;
+                            cursor: pointer;">
+                        Yes, cancel transfer
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
 </div>
 @endsection
 
@@ -357,21 +407,61 @@ $(document).ready(function(){
         window.location.href = '/transfer/' + id + '/view';
     });
 
+    var pendingCancelId = null;
     // Cancel handler
-    $(document).on('click', '.cancel-btn', function(){
-        var id = $(this).data('id');
-        if(!confirm('Are you sure you want to cancel this transfer?')) return;
+    // $(document).on('click', '.cancel-btn', function(){
+    //     var id = $(this).data('id');
+    //     if(!confirm('Are you sure you want to cancel this transfer?')) return;
+    //     $.ajax({
+    //         url: '/transfer/cancel/'+id,
+    //         type: 'POST',
+    //         headers: {'X-CSRF-TOKEN': CSRF},
+    //         success: function(res){
+    //             if(res.types === 's'){
+    //                 iziToast.success({message: res.messege, position: 'topRight'});
+    //                 historyTable.ajax.reload();
+    //             } else {
+    //                 iziToast.error({message: res.messege, position: 'topRight'});
+    //             }
+    //         }
+    //     });
+    // });
+
+   $(document).on('click', '.cancel-btn', function(){
+        var id   = $(this).data('id');
+        var name = $(this).closest('tr').find('td:first-child div:first-child').text().trim();
+        pendingCancelId = id;
+        // Update the employee name in the modal message
+        $('#cancelEmpName').text(name || 'this employee');
+        // Show the Bootstrap modal
+        var modal = new bootstrap.Modal(document.getElementById('cancelConfirmModal'));
+        modal.show();
+    });
+    $('#confirmCancelBtn').on('click', function(){
+        if (!pendingCancelId) return;
+        var id = pendingCancelId;
+        // Disable button to prevent double-click
+        $('#confirmCancelBtn').prop('disabled', true).text('Cancelling...');
         $.ajax({
-            url: '/transfer/cancel/'+id,
+            url: '/transfer/cancel/' + id,
             type: 'POST',
             headers: {'X-CSRF-TOKEN': CSRF},
             success: function(res){
+                bootstrap.Modal.getInstance(document.getElementById('cancelConfirmModal')).hide();
+                pendingCancelId = null;
+                $('#confirmCancelBtn').prop('disabled', false).text('Yes, cancel transfer');
                 if(res.types === 's'){
                     iziToast.success({message: res.messege, position: 'topRight'});
                     historyTable.ajax.reload();
                 } else {
                     iziToast.error({message: res.messege, position: 'topRight'});
                 }
+            },
+            error: function(){
+                bootstrap.Modal.getInstance(document.getElementById('cancelConfirmModal')).hide();
+                pendingCancelId = null;
+                $('#confirmCancelBtn').prop('disabled', false).text('Yes, cancel transfer');
+                iziToast.error({message: 'Something went wrong. Please try again.', position: 'topRight'});
             }
         });
     });
