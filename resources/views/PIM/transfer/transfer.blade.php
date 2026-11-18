@@ -203,6 +203,34 @@
             font-size: 15px !important;
             line-height: 1;
         }
+
+        .transfer-btn {
+            min-width: 130px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #fff;
+            transition: transform 0.2s ease;
+        }
+
+        .transfer-btn:hover,
+        .transfer-btn:focus {
+            color: #fff !important;
+            text-decoration: none;
+        }
+
+        .loading-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #718096;
+        }
+
+        .loading-state i {
+            font-size: 36px;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
         
     </style>
 @endsection
@@ -211,12 +239,28 @@
 <div class="transfer-container">
 
     {{-- Header --}}
-    <div class="page-header">
+    <!-- <div class="page-header">
         <div>
             <div style="font-size:13px;color:rgba(255,255,255,.7);margin-bottom:4px">PIM / Transfer</div>
             <h2>Employee Transfer</h2>
         </div>
+    </div> -->
+
+    <div class="intro-y d-flex flex-column flex-sm-row align-items-center mb-4">
+        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Employee Transfer List</h2>
+        <div class="w-sm-auto d-flex">
+            <a href="{{ route('transfer.create') }}"
+                class="btn-hover-sm color-5 hvr-grow transfer-btn"
+                id="listNewBtn">
+                    + New transfer
+            </a>
+        </div>
+
     </div>
+
+    <!-- <div class="intro-y d-flex flex-column flex-sm-row align-items-center mb-4">
+        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Employee Transfer List</h2>
+    </div> -->
 
     {{-- ===== SCHEDULED & HISTORY VIEW ===== --}}
     <div id="viewList">
@@ -231,9 +275,9 @@
                     </select>
                 </div>
                 {{-- Button aligned to the right --}}
-                <div class="col-md-8 col-12 text-end mt-2 mt-md-0">
+                <!-- <div class="col-md-8 col-12 text-end mt-2 mt-md-0">
                     <a href="{{ route('transfer.create') }}" class="btn-transfer primary" id="listNewBtn">+ New transfer</a>
-                </div>
+                </div> -->
             </div>
         </div>
         <div class="card-box p-5">
@@ -326,18 +370,25 @@ $(document).ready(function(){
                     data: null, 
                     className: 'all',
                     responsivePriority: 2,
+                    orderable: false, 
                     render: function(d){ 
-                        var codeAndCompany = d.emp_code ? d.emp_code : '';
-                        if (d.company_name) {
-                            codeAndCompany += ' | ' + d.company_name;
-                        }
-                        return '<div style="font-weight:600; font-size:14px;">' + (d.emp_name || '—') + '</div>' +
-                               '<div style="font-size:12px; color:#667eea; margin-top:2px;">' + codeAndCompany + '</div>'; 
+                        // var codeAndCompany = d.emp_code ? d.emp_code : '';
+                        // if (d.company_name) {
+                        //     codeAndCompany += ' | ' + d.company_name;
+                        // }
+                        // return '<div style="font-weight:600; font-size:14px;">' + (d.emp_name || '—') + '</div>' +
+                        //        '<div style="font-size:12px; color:#667eea; margin-top:2px;">' + codeAndCompany + '</div>'; 
+
+                        var nameHtml    = '<div style="font-weight:600; font-size:14px;">' + (d.emp_name || '—') + '</div>';
+                        var codeHtml    = d.emp_code ? '<div style="font-size:12px; color:#667eea; margin-top:2px;">' + d.emp_code + '</div>' : '';
+                        var companyHtml = d.company_name ? '<div style="font-size:12px; color:#64748b; margin-top:2px;">' + d.company_name + '</div>' : '';
+                        return nameHtml + codeHtml + companyHtml;
                     }
                 },
                 {
                     data: 'changes',
                     className: 'changes-col',
+                    orderable: false, 
                     render: function(data){
                         if (!data) return '<span style="color:#a0aec0">—</span>';
                         // Split comma-separated changes and show each on its own line:
@@ -351,6 +402,7 @@ $(document).ready(function(){
                 {data: 'action_date'},
                 {
                     data: null, 
+                    orderable: false, 
                     render: function(d){
                         var cls = d.status==='Scheduled'?'badge-scheduled':d.status==='Applied'?'badge-applied':'badge-cancelled';
                         return '<span class="badge-status '+cls+'">'+d.status+'</span>';
@@ -391,7 +443,12 @@ $(document).ready(function(){
                 }
             ],
             order: [[2, 'desc']],
-            responsive: true
+            responsive: true,
+            language: {
+                zeroRecords: '<div class="loading-state"><i class="fa fa-searchfa fa-inbox fa-3x mb-3 opacity-50"></i><div>No employees found</div></div>',
+                loadingRecords: '<div class="loading-state"><i class="fa fa-spinner fa-spin"></i><div>Loading employees...</div></div>',
+                processing: '<div class="loading-state"><i class="fa fa-spinner fa-spin"></i><div>Processing...</div></div>'
+            },
         });
     }
 

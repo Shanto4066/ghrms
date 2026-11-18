@@ -74,7 +74,10 @@
         .change-table tbody tr:hover { background: #f8fafc; }
 
         .from-val {
-            color: #64748b; text-decoration: line-through; font-size: 13px;
+            color: #64748b; 
+            text-decoration: 
+            /* line-through;  */
+            font-size: 13px;
         }
         .arrow {
             color: #cbd5e1; font-size: 13px; padding: 0 6px;
@@ -98,7 +101,18 @@
 <div class="transfer-container">
 
     {{-- Page Header --}}
-    <div class="page-header">
+     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mb-4">
+        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Transfer Details</h2>
+        <div class="w-sm-auto d-flex">
+            <a href="{{ route('transfer.index') }}"
+                class="btn-transfer"
+                style="background:rgba(255,255,255,0.9);color:#4a5568;"
+                id="listNewBtn">
+                    <i data-feather="arrow-left" style="width:16px;"></i> Back to list
+            </a>
+        </div>
+    </div>
+    <!-- <div class="page-header">
         <div>
             <div style="font-size:13px;color:rgba(255,255,255,.7);margin-bottom:4px">
                 <a href="{{ route('transfer.index') }}" style="color:rgba(255,255,255,.8);text-decoration:none;">PIM / Transfer</a> / View
@@ -110,7 +124,7 @@
                 <i data-feather="arrow-left" style="width:16px;"></i> Back to list
             </a>
         </div>
-    </div>
+    </div> -->
 
     {{-- Employee + Status Overview --}}
     <div class="card-box">

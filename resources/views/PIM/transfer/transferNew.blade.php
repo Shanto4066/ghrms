@@ -214,7 +214,16 @@
 <div class="transfer-container">
 
     {{-- Header --}}
-    <div class="page-header">
+     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mb-4">
+        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">{{ isset($transfer) ? 'Edit Scheduled Transfer' : 'New Employee Transfer' }}</h2>
+        <a href="{{ route('transfer.index') }}"
+            class="btn-transfer"
+            style="background:rgba(255,255,255,0.9);color:#4a5568;"
+            id="listNewBtn">
+                <i data-feather="arrow-left" style="width:16px;"></i> Back to list
+        </a>
+    </div>
+    <!-- <div class="page-header">
         <div>
             <div style="font-size:13px;color:rgba(255,255,255,.7);margin-bottom:4px">
                 <a href="{{ route('transfer.index') }}" style="color:rgba(255,255,255,.8);text-decoration:none;">PIM / Transfer</a> / {{ isset($transfer) ? 'Edit' : 'New' }}
@@ -226,7 +235,7 @@
                 <i data-feather="arrow-left" style="width:16px;"></i> Back to list
             </a>
         </div>
-    </div>
+    </div> -->
 
     {{-- ===== NEW / EDIT TRANSFER VIEW ===== --}}
     <div id="viewNew">
@@ -386,7 +395,7 @@ $(document).ready(function(){
         return n.trim().split(/\s+/).map(function(p){ return p[0]; }).slice(0, 2).join('').toUpperCase();
     }
 
-    $('#txnDate').text(fmtDate(today()) + ' (auto)');
+    $('#txnDate').text(fmtDate(today()));
 
     // ===== EMPLOYEE SEARCH =====
     var searchTimer;
