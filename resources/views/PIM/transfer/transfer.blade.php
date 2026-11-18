@@ -154,6 +154,56 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             font-size: 14px;
         }
+
+        /* Circular Action Buttons */
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px !important;
+            height: 28px !important;
+            border-radius: 50%;
+            border: 1.5px solid transparent;
+            background: transparent;
+            margin: 0 1px;
+            /* font-size: 15px; */
+            line-height: 1;
+            transition: all 0.2s ease-in-out;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .action-btn-edit {
+            border-color: #1cc88a !important;
+            color: #1cc88a !important;
+        }
+        .action-btn-edit:hover {
+            background-color: #1cc88a !important;
+            color: #fff !important;
+        }
+
+        .action-btn-view {
+            border-color: #3b82f6 !important;
+            color: #3b82f6 !important;
+        }
+        .action-btn-view:hover {
+            background-color: #3b82f6 !important;
+            color: #fff !important;
+        }
+
+        .action-btn-cancel {
+            border-color: #ef4444 !important;
+            color: #ef4444 !important;
+        }
+        .action-btn-cancel:hover {
+            background-color: #ef4444 !important;
+            color: #fff !important;
+        }
+        .action-btn i {
+            font-size: 15px !important;
+            line-height: 1;
+        }
+        
     </style>
 @endsection
 
@@ -261,11 +311,32 @@ $(document).ready(function(){
                     className: 'all text-center',
                     responsivePriority: 1, // Highest priority: never hidden
                     orderable: false,
+                    // render: function(d){
+                    //     if(d.status==='Scheduled') {
+                    //         return '<button class="btn-transfer danger cancel-btn" data-id="'+d.id+'">Cancel</button>';
+                    //     }
+                    //     return '<span style="color:#a0aec0">—</span>';
+                    // }
+
                     render: function(d){
-                        if(d.status==='Scheduled') {
-                            return '<button class="btn-transfer danger cancel-btn" data-id="'+d.id+'">Cancel</button>';
+                        var actions = '<div class="d-flex justify-content-center gap-1">';
+                        if (d.status === 'Scheduled') {
+                            // Edit action
+                            actions += '<a href="javascript:;" class="action-btn action-btn-edit edit-btn" data-id="' + d.id + '" title="Edit">' +
+                                        '<i class="fa fa-pencil"></i>' +
+                                    '</a>';
+                            // Cancel action
+                            actions += '<a href="javascript:;" class="action-btn action-btn-cancel cancel-btn" data-id="' + d.id + '" title="Cancel">' +
+                                        '<i class="fa-solid fa-ban"></i>' +
+                                    '</a>';
+                        } else if (d.status === 'Applied' || d.status === 'Cancelled') {
+                            // View action
+                            actions += '<a href="javascript:;" class="action-btn action-btn-view view-btn" data-id="' + d.id + '" title="View">' +
+                                        '<i class="fa-regular fa-eye"></i>' +
+                                    '</a>';
                         }
-                        return '<span style="color:#a0aec0">—</span>';
+                        actions += '</div>';
+                        return actions;
                     }
                 }
             ],
@@ -273,6 +344,19 @@ $(document).ready(function(){
             responsive: true
         });
     }
+
+    // Edit click handler
+    $(document).on('click', '.edit-btn', function(){
+        var id = $(this).data('id');
+        // Open edit modal or navigate to edit route, e.g.:
+        // window.location.href = '/transfer/' + id + '/edit';
+    });
+    // View click handler
+    $(document).on('click', '.view-btn', function(){
+        var id = $(this).data('id');
+        // Open view modal or navigate to view/details route, e.g.:
+        // window.location.href = '/transfer/' + id;
+    });
 
     // Cancel handler
     $(document).on('click', '.cancel-btn', function(){
