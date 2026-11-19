@@ -323,6 +323,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 
     Route::get('/delete/pim/eduction/{id}', [pimController::class, 'deleteEducation'])->name('admin.deleteEducation');
     Route::get('/delete/pim/training/{id}', [pimController::class, 'deleteTraining'])->name('admin.deleteTraining');
+    Route::get('/pim-service-book/{emp}', [pimController::class, 'serviceBookReport'])->name('pim.service-book');
 
     // Transfer
     Route::get('/transfer', [TransferController::class, 'index'])->name('transfer.index');

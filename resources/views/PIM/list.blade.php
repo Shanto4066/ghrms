@@ -129,6 +129,45 @@
             </table>
         </div>
     </div>
+
+    {{-- ══ Service Book Report Modal ══ --}}
+    <div class="modal fade" id="serviceBookModal" tabindex="-1" aria-labelledby="serviceBookModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header py-2 px-4" style="background:#064e3b;">
+                    <h6 class="modal-title text-white fw-bold" id="serviceBookModalLabel">
+                        <i class="fa-regular fa-file-lines me-2"></i>Service Book Report
+                    </h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0" style="background:#e7e5dc;">
+                    {{-- Loading spinner shown while iframe loads --}}
+                    <div id="reportLoadingSpinner" class="text-center py-5">
+                        <div class="spinner-border text-success" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <div class="mt-2 text-muted small">Generating report&hellip;</div>
+                    </div>
+                    <iframe
+                        id="serviceBookFrame"
+                        src=""
+                        style="width:100%; height:85vh; border:none; display:none;"
+                        onload="onReportFrameLoad()"
+                    ></iframe>
+                </div>
+                <div class="modal-footer py-2">
+                    <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">
+                        <i class="fa fa-times me-1"></i>Close
+                    </button>
+                    <button type="button" class="btn btn-sm btn-success" onclick="printServiceBook()">
+                        <i class="fa fa-print me-1"></i>Print
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{-- ══ End Service Book Modal ══ --}}
+
 @endsection
 @section('script')
     <script type="text/javascript">
@@ -412,6 +451,10 @@
                             idd + ',2)" ><i class="fa fa-user text-white"></i></button></div>';
                         html +=
                             '<div><a href="#" class="btn btn-sm btn-info hvr-grow m-1" ><i class="fa fa-flag text-white"></i></a></div>';
+
+                        html +=
+                            '<div><button class="btn btn-sm btn-dark hvr-grow m-1" title="Report" onclick="callReport(' +
+                            idd + ')"><i class="fa-regular fa-file-lines"></i></button></div>';
                         html += '</div>';
                         return html;
 
@@ -618,5 +661,36 @@
             }
 
         }
+
+        // ── Service Book Report ──────────────────────────────
+        function callReport(empId) {
+            // Reset iframe & show spinner
+            var frame = document.getElementById('serviceBookFrame');
+            frame.style.display = 'none';
+            document.getElementById('reportLoadingSpinner').style.display = 'block';
+            frame.src = '';
+
+            // Open modal first (better UX — user sees it opening)
+            var modal = new bootstrap.Modal(document.getElementById('serviceBookModal'));
+            modal.show();
+
+            // Then load the report URL into the iframe
+            frame.src = "{{ route('pim.service-book', '') }}/" + empId;
+        }
+
+        function onReportFrameLoad() {
+            // Hide spinner, show iframe when loaded
+            document.getElementById('reportLoadingSpinner').style.display = 'none';
+            document.getElementById('serviceBookFrame').style.display = 'block';
+        }
+
+        function printServiceBook() {
+            var frame = document.getElementById('serviceBookFrame');
+            if (frame.src && frame.src !== window.location.href) {
+                frame.contentWindow.focus();
+                frame.contentWindow.print();
+            }
+        }
+        // ────────────────────────────────────────────────────
     </script>
 @endsection
