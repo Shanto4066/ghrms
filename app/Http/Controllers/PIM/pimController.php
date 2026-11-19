@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\PIM;
 
 use App\Http\Controllers\Controller;
@@ -98,7 +99,7 @@ class pimController extends Controller
             if ($companyData) {
                 $company_name      = $companyData->bu_name ?? null;
                 $company_name_bn   = $companyData->bu_name_bn ?? $company_name;
-                $company_address   = $companyData->bu_full_address ?? null;
+                $company_address   = $companyData->bu_full_address_bn ?? null;
                 $authority_name    = $companyData->bu_owner_name ?? null;
                 $authority_name_bn = $companyData->bu_owner_name_bn ?? $authority_name;
             }
@@ -107,7 +108,7 @@ class pimController extends Controller
             if ($companyData) {
                 $company_name      = $companyData->sbu_name ?? null;
                 $company_name_bn   = $companyData->sbu_name_bn ?? $company_name;
-                $company_address   = $companyData->sbu_full_address ?? null;
+                $company_address   = $companyData->sbu_full_address_bn ?? null;
                 $authority_name    = $companyData->sbu_owner_name ?? null;
                 $authority_name_bn = $companyData->sbu_owner_name_bn ?? $authority_name;
             }
@@ -116,7 +117,7 @@ class pimController extends Controller
             if ($companyData) {
                 $company_name      = $companyData->brand_name ?? null;
                 $company_name_bn   = $companyData->brand_name_bn ?? $company_name;
-                $company_address   = $companyData->brand_full_address ?? null;
+                $company_address   = $companyData->brand_full_address_bn ?? null;
                 $authority_name    = $companyData->brand_owner_name ?? null;
                 $authority_name_bn = $companyData->brand_owner_name_bn ?? $authority_name;
             }
@@ -754,9 +755,9 @@ class pimController extends Controller
         $emps->doj             = $request->joining_date;
         $emps->doj_bn          = $request->joining_date_bn;
         $emps->probation_month = $request->probation;                 // 6 month
-                                                                      // $emps->confirmation_due = $request->due_date;
+        // $emps->confirmation_due = $request->due_date;
         $emps->confirmation_due = $new_date;                          // auto
-                                                                      // $emps->confirmation_date = $request->confirmation_due; // auto
+        // $emps->confirmation_date = $request->confirmation_due; // auto
         $emps->confirmation_date = $request->confirmation_date ?? ''; // auto
         $emps->line_manager      = $request->line_man;
         $emps->hobu              = $request->hobu;
@@ -1608,7 +1609,6 @@ class pimController extends Controller
             $emps->jd_file_name       = $originalName;
             // dd($emps);
             $emps->save();
-
         }
 
         return redirect()->back();
@@ -1837,7 +1837,7 @@ class pimController extends Controller
                 return response()->json([
                     'success' => false,
                     'message' => 'Salary breakdown total (' . number_format($salarySum) . ') does not match company amount ('
-                    . number_format($companyAmount) . '). Please reload the breakdown (eye button) and save again.',
+                        . number_format($companyAmount) . '). Please reload the breakdown (eye button) and save again.',
                 ], 422);
             }
         }
