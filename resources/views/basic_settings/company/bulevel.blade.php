@@ -411,6 +411,7 @@
                 $('#edit_contact_mobile').attr('name', 'bu_contact_mobile').val(isEdit ? (data.bu_contact_mobile || '') : '');
                 $('#edit_contact_email').attr('name', 'bu_contact_email').val(isEdit ? (data.bu_contact_email || '') : '');
                 $('#edit_full_address').attr('name', 'bu_full_address').val(isEdit ? (data.bu_full_address || '') : '');
+                $('#edit_full_address_bn').attr('name', 'bu_full_address_bn').val(isEdit ? (data.bu_full_address_bn || '') : '');
                 $('#edit_multi_org').attr('name', 'bu_multi_org').val(isEdit && data.bu_multi_org !== undefined ? data.bu_multi_org : '0');
 
                 var logoSrc = (isEdit && data.bu_logo_path) ? '/' + data.bu_logo_path.replace(/^\/+/, '') : "{{ asset('resources/images/appimages/logoplus.png') }}";
@@ -435,6 +436,7 @@
                 $('#edit_contact_mobile').attr('name', 'sbu_contact_mobile').val(isEdit ? (data.sbu_contact_mobile || '') : '');
                 $('#edit_contact_email').attr('name', 'sbu_contact_email').val(isEdit ? (data.sbu_contact_email || '') : '');
                 $('#edit_full_address').attr('name', 'sbu_full_address').val(isEdit ? (data.sbu_full_address || '') : '');
+                $('#edit_full_address_bn').attr('name', 'sbu_full_address_bn').val(isEdit ? (data.sbu_full_address_bn || '') : '');
                 $('#edit_multi_org').attr('name', 'sbu_multi_org').val(isEdit && data.sbu_multi_org !== undefined ? data.sbu_multi_org : '0');
 
                 $('#edit_parent_bu').val(isEdit ? (data.bu_id || '') : '');
@@ -461,6 +463,7 @@
                 $('#edit_contact_mobile').attr('name', 'brand_contact_mobile').val(isEdit ? (data.brand_contact_mobile || '') : '');
                 $('#edit_contact_email').attr('name', 'brand_contact_email').val(isEdit ? (data.brand_contact_email || '') : '');
                 $('#edit_full_address').attr('name', 'brand_full_address').val(isEdit ? (data.brand_full_address || '') : '');
+                $('#edit_full_address_bn').attr('name', 'brand_full_address_bn').val(isEdit ? (data.brand_full_address_bn || '') : '');
 
                 if (isEdit && data.sbu_id) {
                     var sbuOption = $('#edit_parent_sbu option[value="' + data.sbu_id + '"]');
@@ -790,9 +793,10 @@
             // Auto-transliterate English to Bangla fields
             bindAutoTransliteration('#edit_company_name', '#edit_company_name_bn');
             bindAutoTransliteration('#edit_owner_name', '#edit_owner_name_bn');
+            bindAutoTransliteration('#edit_full_address', '#edit_full_address_bn');
 
             // Interactive 5-suggestion dropdown when typing directly in Bangla fields
-            attachBanglaInputSuggestions('#edit_company_name_bn, #edit_owner_name_bn');
+            attachBanglaInputSuggestions('#edit_company_name_bn, #edit_owner_name_bn, #edit_full_address_bn');
         });
 
         @if (!empty($errors->all()))
