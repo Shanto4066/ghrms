@@ -57,12 +57,13 @@
         <h2 class="fs-lg fw-medium me-auto">Company</h2>
         <div class="w-sm-auto d-flex mb-3">
             <div class="btn-group" role="group">
-                <button type="button" class="btn btn-sm btn-primary active" id="btnTreeView" onclick="switchView('tree')">
-                    <i data-feather="git-merge" class="w-4 h-4 me-1"></i> Tree View
-                </button>
-                <button type="button" class="btn btn-sm btn-outline-primary" id="btnListView" onclick="switchView('list')">
+                <button type="button" class="btn btn-sm btn-primary active" id="btnListView" onclick="switchView('list')">
                     <i data-feather="list" class="w-4 h-4 me-1"></i> List View
                 </button>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="btnTreeView" onclick="switchView('tree')">
+                    <i data-feather="git-merge" class="w-4 h-4 me-1"></i> Tree View
+                </button>
+                
             </div>
         </div>
          <!-- <div class="w-sm-auto d-flex mb-3">
@@ -72,7 +73,7 @@
     </div>
 
 
-    <div id="treeViewContainer">
+    <div id="treeViewContainer" style="display: none;">
     <div class="intro-y g-col-12 g-col-lg-6">
         <div class="box">
 
@@ -192,7 +193,7 @@
     </div>
     </div>
 
-    <div id="listViewContainer" style="display: none;">
+    <div id="listViewContainer">
         @include('basic_settings.company.bulevel_list')
     </div>
 
