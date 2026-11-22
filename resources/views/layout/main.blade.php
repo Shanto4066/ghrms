@@ -70,6 +70,7 @@
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
         <script src="https://unpkg.com/@popperjs/core@2"></script>
         <script src="https://unpkg.com/tippy.js@6"></script>
+        <script src="{{ asset('resources/js/app-tooltip.js') }}"></script>
         <script>
             document.addEventListener("DOMContentLoaded", function() {
                 if (window.feather) {

@@ -2983,17 +2983,10 @@
                     });
                     $('#salary-history-table tbody').html(tbody);
 
-                    tippy('#salary-history-table .action-btn', {
-                        theme: 'custom',
-                        animation: 'scale',
-                        placement: 'top'
-                    });
+                    initTooltips('#salary-history-table');
 
                     // Company names tooltip (built with textContent so names are never parsed as HTML)
                     tippy('#salary-history-table .company-names-tip', {
-                        theme: 'custom',
-                        animation: 'scale',
-                        placement: 'top',
                         content: function(ref) {
                             var names = [];
                             try {
@@ -3299,27 +3292,7 @@
                                     .toLocaleString());
                                 updateSalaryProgressBar();
                                 // Initialize Tippy tooltips for action buttons in this row
-
-
-
-                                tippy(`#${rowId} .show-company-distribution`, {
-                                    theme: 'custom',
-                                    animation: 'scale',
-                                    content: 'Show Existing Distribution',
-                                    placement: 'top'
-                                });
-                                tippy(`#${rowId} .show-policy-distribution`, {
-                                    theme: 'custom',
-                                    animation: 'scale',
-                                    content: 'Show Policy Distribution',
-                                    placement: 'top'
-                                });
-                                tippy(`#${rowId} .delete-company-row`, {
-                                    theme: 'custom',
-                                    animation: 'scale',
-                                    content: 'Delete Row',
-                                    placement: 'top'
-                                });
+                                initTooltips(`#${rowId}`);
                             }, 200);
                         });
 
@@ -3364,15 +3337,7 @@
         // Tippy tooltips (same theme as the salary history) for every [data-tippy-content]
         // in the breakdown modal that does not have one yet; safe to call after each render.
         function initBreakdownTips() {
-            document.querySelectorAll('#salary-breakdown-modal [data-tippy-content]').forEach(function(el) {
-                if (!el._tippy) {
-                    tippy(el, {
-                        theme: 'custom',
-                        animation: 'scale',
-                        placement: 'top'
-                    });
-                }
-            });
+            initTooltips('#salary-breakdown-modal');
         }
 
         // Add new company row
