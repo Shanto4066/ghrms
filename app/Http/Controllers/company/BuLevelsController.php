@@ -294,4 +294,30 @@ class BuLevelsController extends Controller
             return back()->with($notify);
         }
     }
+
+    public function updateStatus(Request $request)
+    {
+        $request->validate([
+            'company_type' => 'required|in:bu,sbu,bo',
+            'company_id'   => 'required|integer',
+            'status'       => 'required|in:Active,Inactive',
+        ]);
+
+        switch ($request->company_type) {
+            case 'bu':
+                company_bu_levels::where('id', $request->company_id)->update(['status' => $request->status]);
+                break;
+            case 'sbu':
+                company_sbu_levels::where('id', $request->company_id)->update(['status' => $request->status]);
+                break;
+            case 'bo':
+                company_brand_levels::where('id', $request->company_id)->update(['status' => $request->status]);
+                break;
+        }
+
+        return redirect()->route('go_bulevel')->with([
+            'messege' => 'Company status updated successfully.',
+            'alert-type' => 's'
+        ]);
+    }
 }

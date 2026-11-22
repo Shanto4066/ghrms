@@ -29,6 +29,7 @@ class company_brand_levels extends Model
         'brand_contact_email',
         'brand_full_address',
         'brand_full_address_bn',
-        'brand_logo_path'
+        'brand_logo_path',
+        'status'
     ];
 }

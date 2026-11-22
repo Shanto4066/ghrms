@@ -30,6 +30,7 @@ class company_sbu_levels extends Model
         'sbu_full_address',
         'sbu_full_address_bn',
         'sbu_logo_path',
-        'sbu_multi_org'
+        'sbu_multi_org',
+        'status'
     ];
 }

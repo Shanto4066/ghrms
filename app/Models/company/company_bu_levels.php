@@ -29,6 +29,7 @@ class company_bu_levels extends Model
         'bu_full_address',
         'bu_full_address_bn',
         'bu_logo_path',
-        'bu_multi_org'
+        'bu_multi_org',
+        'status'
     ];
 }

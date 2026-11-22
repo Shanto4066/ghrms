@@ -307,7 +307,7 @@
                 ordering: true,
                 columnDefs: [{
                     orderable: false,
-                    targets: [2,3,4,5] // Disables ordering on the Action column (index 4)
+                    targets: [2,3,4,5,6] // Disables ordering on the Action column (index 4)
                 }],
                 lengthMenu: [
                     [10, 25, 50, -1],
@@ -361,6 +361,14 @@
             applyCompanyType(type, currentEditData, true);
 
             $('#editCompanyModal').modal('show');
+        }
+
+        function openStatusModal(type, id, companyName, currentStatus) {
+            $('#status_company_type').val(type);
+            $('#status_company_id').val(id);
+            $('#status_company_name').text(companyName);
+            $('#status_select').val(currentStatus || 'Active');
+            $('#companyStatusModal').modal('show');
         }
 
         function onCompanyTypeChange(type) {
