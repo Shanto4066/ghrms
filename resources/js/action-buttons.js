@@ -61,7 +61,7 @@
         if (!options) return '';
         var typeDef = buttonRegistry[options.type] || {};
 
-        var className = 'action-btn ' + (options.className || typeDef.className || '');
+        var className = ['action-btn', typeDef.className, options.className].filter(Boolean).join(' ');
         var icon = options.icon || typeDef.icon || 'fa-solid fa-circle';
         var tooltip = options.tooltip || typeDef.defaultTooltip || '';
         var href = options.href || '#';
@@ -97,12 +97,97 @@
         buttonRegistry[name] = config;
     }
 
+    /**
+     * Global Confirmation Modal Helper
+     *
+     * @param {Object} options
+     * @param {string} [options.title='Are you sure?']
+     * @param {string} [options.message='Do you really want to proceed?']
+     * @param {string|boolean} [options.subMessage='This action cannot be undone.']
+     * @param {string} [options.confirmText='Yes, proceed']
+     * @param {string} [options.cancelText='No, keep it']
+     * @param {string} [options.type='danger'] - 'danger' | 'warning' | 'primary'
+     * @param {function(modal, submitBtn)} options.onConfirm - Callback triggered on confirm click
+     */
+    function showConfirmModal(options) {
+        options = options || {};
+        var modalEl = document.getElementById('commonConfirmModal');
+        if (!modalEl || typeof bootstrap === 'undefined') return;
+
+        var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+
+        // Dynamic Elements
+        var titleEl = document.getElementById('commonConfirmTitle');
+        var msgEl = document.getElementById('commonConfirmMessage');
+        var subMsgEl = document.getElementById('commonConfirmSubMessage');
+        var cancelBtn = document.getElementById('commonConfirmCancelBtn');
+        var submitText = document.getElementById('commonConfirmSubmitText');
+        var submitBtn = document.getElementById('commonConfirmSubmitBtn');
+        var barEl = document.getElementById('commonConfirmBar');
+        var iconWrap = document.getElementById('commonConfirmIconWrap');
+        var iconEl = document.getElementById('commonConfirmIcon');
+
+        if (titleEl) titleEl.textContent = options.title || 'Are you sure?';
+        if (msgEl) msgEl.innerHTML = options.message || 'Do you really want to proceed?';
+
+        if (subMsgEl) {
+            if (options.subMessage === false) {
+                subMsgEl.style.display = 'none';
+            } else {
+                subMsgEl.textContent = options.subMessage || 'This action cannot be undone.';
+                subMsgEl.style.display = '';
+            }
+        }
+
+        if (cancelBtn) cancelBtn.textContent = options.cancelText || 'No, keep it';
+        if (submitText) submitText.textContent = options.confirmText || 'Yes, proceed';
+
+        // Color theme
+        var type = options.type || 'danger';
+        var themeColors = {
+            danger: { bar: 'linear-gradient(90deg, #ef4444, #fca5a5)', bg: '#fef2f2', fg: '#ef4444', btn: '#ef4444', icon: 'fa-solid fa-triangle-exclamation' },
+            warning: { bar: 'linear-gradient(90deg, #f59e0b, #fde68a)', bg: '#fffbeb', fg: '#f59e0b', btn: '#f59e0b', icon: 'fa-solid fa-circle-exclamation' },
+            primary: { bar: 'linear-gradient(90deg, #3b82f6, #93c5fd)', bg: '#eff6ff', fg: '#3b82f6', btn: '#3b82f6', icon: 'fa-solid fa-circle-question' }
+        };
+        var currentTheme = themeColors[type] || themeColors.danger;
+
+        if (barEl) barEl.style.background = currentTheme.bar;
+        if (iconWrap) {
+            iconWrap.style.background = currentTheme.bg;
+            iconWrap.style.color = currentTheme.fg;
+        }
+        if (iconEl) iconEl.className = options.icon || currentTheme.icon;
+        if (submitBtn) {
+            submitBtn.style.background = currentTheme.btn;
+            submitBtn.disabled = false;
+        }
+
+        // Replace button with clone to clear any previous event listeners safely
+        if (submitBtn) {
+            var newSubmitBtn = submitBtn.cloneNode(true);
+            submitBtn.parentNode.replaceChild(newSubmitBtn, submitBtn);
+
+            newSubmitBtn.addEventListener('click', function () {
+                if (typeof options.onConfirm === 'function') {
+                    options.onConfirm(modal, newSubmitBtn);
+                } else {
+                    modal.hide();
+                }
+            });
+        }
+
+        modal.show();
+    }
+
     // Export globally
     window.ActionButton = {
         create: renderButton,
         group: renderGroup,
         register: registerType,
-        types: buttonRegistry
+        types: buttonRegistry,
+        confirm: showConfirmModal
     };
+
+    window.showConfirmModal = showConfirmModal;
 
 })(window);

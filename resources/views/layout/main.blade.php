@@ -8,6 +8,7 @@
         <div id="loading-overlay">
             <div class="loading-icon"></div>
         </div>
+        @include('common.confirm-modal')
         <!-- BEGIN: JS Assets-->
         @routes
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
