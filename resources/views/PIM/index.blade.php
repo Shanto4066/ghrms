@@ -208,51 +208,6 @@
         @endif
 
         <style>
-            /* Row action buttons: soft filled circles (same look as bahon-new DataTable actions).
-               Scoped to the table id: public/resources/css/app.css loads later and also styles .action-btn. */
-            #salary-history-table .action-group {
-                display: inline-flex;
-                align-items: center;
-                gap: 4px;
-            }
-
-            #salary-history-table .action-btn {
-                --ab-bg: #f1f5f9; --ab-fg: #475569; --ab-hover: #cbd5e1;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                width: 26px;
-                height: 26px;
-                margin: 0;
-                border-radius: 50%;
-                border: 0;
-                background: var(--ab-bg);
-                color: var(--ab-fg);
-                font-size: 12px;
-                line-height: 1;
-                transition: background-color .15s ease, color .15s ease;
-                text-decoration: none;
-                cursor: pointer;
-            }
-
-            #salary-history-table .action-btn:hover,
-            #salary-history-table .action-btn:focus-visible {
-                background: var(--ab-hover);
-                color: var(--ab-fg);
-                text-decoration: none;
-                outline: none;
-            }
-
-            #salary-history-table .action-btn-statement { --ab-bg: #f3e8ff; --ab-fg: #7e22ce; --ab-hover: #d8b4fe; }
-            #salary-history-table .action-btn-view      { --ab-bg: #e0e7ff; --ab-fg: #4338ca; --ab-hover: #a5b4fc; }
-            #salary-history-table .action-btn-edit      { --ab-bg: #dbeafe; --ab-fg: #1d4ed8; --ab-hover: #93c5fd; }
-            #salary-history-table .action-btn-delete    { --ab-bg: #fee2e2; --ab-fg: #ef4444; --ab-hover: #fca5a5; }
-
-            html.dark #salary-history-table .action-btn-statement { --ab-bg: rgba(88, 28, 135, .5);  --ab-fg: #c084fc; --ab-hover: rgba(107, 33, 168, .7); }
-            html.dark #salary-history-table .action-btn-view      { --ab-bg: rgba(49, 46, 129, .5);  --ab-fg: #818cf8; --ab-hover: rgba(55, 48, 163, .7); }
-            html.dark #salary-history-table .action-btn-edit      { --ab-bg: rgba(30, 58, 138, .5);  --ab-fg: #60a5fa; --ab-hover: rgba(30, 64, 175, .7); }
-            html.dark #salary-history-table .action-btn-delete    { --ab-bg: rgba(127, 29, 29, .5);  --ab-fg: #f87171; --ab-hover: rgba(153, 27, 27, .7); }
-
             /* ===== Salary breakdown modal: compact, slim fields, no row gaps; theme tokens follow html.dark ===== */
             .sbd-scope {
                 --sbd-bg: #fff; --sbd-sub: #f8fafc; --sbd-line: #e2e8f0; --sbd-text: #1e293b; --sbd-muted: #64748b;
@@ -2948,6 +2903,13 @@
                                 '<span class="badge bg-danger">Inactive</span>');
                         var effectiveFrom = sm.effective_from ? moment(sm.effective_from).format(
                             'DD-MMM-YYYY') : '';
+                        var actionBtns = ActionButton.group([
+                            { type: 'statement', tooltip: 'Statement', onClick: 'salaryStatement(event,' + sm.id + ',' + empId + ')' },
+                            { type: 'config', tooltip: 'Configure Salary', onClick: 'prepareSalary(' + sm.id + ',' + empId + ',' + empName + ',' + sm.gross_salary + ',\'' + effectiveFrom + '\')' },
+                            (sm.status == 1 || sm.status == 3) ? { type: 'edit', tooltip: 'Edit', onClick: 'editSalary(' + sm.id + ',' + sm.gross_salary + ',\'' + sm.entry_type + '\',\'' + sm.effective_from + '\',' + sm.status + ')' } : null,
+                            (sm.status == 1) ? { type: 'delete', tooltip: 'Delete' } : null
+                        ]);
+
                         tbody += '<tr style="display:none">' +
                             '<td>' + (sm.entry_type || '') + '</td>' +
                             '<td>' + (number_format(sm.gross_salary) || '') + '</td>' +
@@ -2961,24 +2923,7 @@
                             '<td>' + (sm.diff_months || '') + '</td>' +
                             '<td>' + statusBadge + '</td>' +
                             '<td>' + effectiveFrom + '</td>' +
-                            '<td><div class="action-group">' +
-                            '<a href="#" class="action-btn action-btn-statement" data-tippy-content="Statement" aria-label="Statement" onclick="salaryStatement(event,' +
-                            sm.id + ',' + empId + ')"><i class="fa-regular fa-file-lines"></i></a>' +
-                            '<a href="#" class="action-btn action-btn-view" onclick="prepareSalary(' +
-                            sm.id + ',' + empId + ',' + empName + ',' + sm.gross_salary +
-                            ',\'' + effectiveFrom +
-                            '\')" data-tippy-content="Configure Salary" aria-label="Configure Salary"><i class="fa-solid fa-gear"></i></a>' +
-                            ((sm.status == 1 || sm.status == 3) ?
-                                '<a href="#" class="action-btn action-btn-edit" data-tippy-content="Edit" aria-label="Edit" onclick="editSalary(' +
-                                sm.id + ',' + sm.gross_salary + ',\'' + sm.entry_type + '\',\'' + sm
-                                .effective_from + '\',' + sm.status + ')"><i class="fa-regular fa-pen-to-square"></i></a>' :
-                                ''
-                            ) +
-                            (sm.status == 1 ?
-                                '<a href="#" class="action-btn action-btn-delete" data-tippy-content="Delete" aria-label="Delete"><i class="fa-regular fa-trash-can"></i></a>' :
-                                ''
-                            ) +
-                            '</div></td>' +
+                            '<td>' + actionBtns + '</td>' +
                             '</tr>';
                     });
                     $('#salary-history-table tbody').html(tbody);

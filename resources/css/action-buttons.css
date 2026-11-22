@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Global Action Buttons (Soft filled circular buttons)
+   ========================================================================== */
+.action-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.action-btn {
+    --ab-bg: #f1f5f9;
+    --ab-fg: #475569;
+    --ab-hover: #cbd5e1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    border-radius: 50%;
+    border: 0;
+    background: var(--ab-bg);
+    color: var(--ab-fg);
+    font-size: 12px;
+    line-height: 1;
+    transition: background-color .15s ease, color .15s ease, transform .1s ease;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.action-btn:hover,
+.action-btn:focus-visible {
+    background: var(--ab-hover);
+    color: var(--ab-fg);
+    text-decoration: none;
+    outline: none;
+    transform: scale(1.08);
+}
+
+/* --- Color Variants --- */
+.action-btn-statement { --ab-bg: #f3e8ff; --ab-fg: #7e22ce; --ab-hover: #d8b4fe; } /* Purple */
+.action-btn-view      { --ab-bg: #e0e7ff; --ab-fg: #4338ca; --ab-hover: #a5b4fc; } /* Indigo */
+.action-btn-edit      { --ab-bg: #dbeafe; --ab-fg: #1d4ed8; --ab-hover: #93c5fd; } /* Blue */
+.action-btn-delete    { --ab-bg: #fee2e2; --ab-fg: #ef4444; --ab-hover: #fca5a5; } /* Red */
+.action-btn-success   { --ab-bg: #dcfce7; --ab-fg: #15803d; --ab-hover: #86efac; } /* Green */
+.action-btn-warning   { --ab-bg: #fef3c7; --ab-fg: #b45309; --ab-hover: #fde68a; } /* Amber */
+.action-btn-status    { --ab-bg: #e0f2fe; --ab-fg: #0284c7; --ab-hover: #7dd3fc; } /* Sky */
+
+/* --- Dark Mode Support --- */
+html.dark .action-btn-statement { --ab-bg: rgba(88, 28, 135, .5);  --ab-fg: #c084fc; --ab-hover: rgba(107, 33, 168, .7); }
+html.dark .action-btn-view      { --ab-bg: rgba(49, 46, 129, .5);  --ab-fg: #818cf8; --ab-hover: rgba(55, 48, 163, .7); }
+html.dark .action-btn-edit      { --ab-bg: rgba(30, 58, 138, .5);  --ab-fg: #60a5fa; --ab-hover: rgba(30, 64, 175, .7); }
+html.dark .action-btn-delete    { --ab-bg: rgba(127, 29, 29, .5);  --ab-fg: #f87171; --ab-hover: rgba(153, 27, 27, .7); }
+html.dark .action-btn-success   { --ab-bg: rgba(20, 83, 45, .5);   --ab-fg: #4ade80; --ab-hover: rgba(22, 101, 52, .7); }
+html.dark .action-btn-warning   { --ab-bg: rgba(120, 53, 15, .5);  --ab-fg: #fcd34d; --ab-hover: rgba(146, 64, 14, .7); }
+html.dark .action-btn-status    { --ab-bg: rgba(12, 74, 110, .5);  --ab-fg: #38bdf8; --ab-hover: rgba(3, 105, 161, .7); }

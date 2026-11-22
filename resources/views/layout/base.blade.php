@@ -326,6 +326,7 @@
     </style>
     @stack('css')
     <link rel="stylesheet" href="{{ asset('resources/css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('resources/css/action-buttons.css') }}">
 </head>
 <!-- END: Head -->
 

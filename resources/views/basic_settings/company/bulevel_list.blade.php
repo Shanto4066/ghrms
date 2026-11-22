@@ -1,37 +1,3 @@
-<style>
-    .action-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        border: 2px solid transparent;
-        background: transparent;
-        margin: 0 1px;
-        font-size: 12px;
-        transition: background 0.2s, border-color 0.2s;
-        text-decoration: none;
-    }
-
-    .action-btn-edit {
-        border-color: #1cc88a;
-        color: #1cc88a;
-    }
-
-    .action-btn-delete {
-        border-color: #f6c23e;
-        color: #f6c23e;
-    }
-    .action-btn-status {
-    border-color: #3b82f6;
-    color: #3b82f6;
-    }
-    .action-btn-status:hover {
-        background: #3b82f6;
-        color: #fff;
-    }
-</style>
 {{-- List View for Company Level --}}
 <div class="intro-y g-col-12">
     <div class="box">
@@ -80,17 +46,21 @@
                                     </span>
                                 </td>
                                 <td>
-                                    <div class="d-flex gap-1">
-                                        <!-- Status Change Action Button -->
-                                        <a href="javascript:;" class="action-btn action-btn-edit" title="Edit"
+                                    <div class="action-group">
+                                        <!-- Edit Button -->
+                                        <a href="javascript:;" class="action-btn action-btn-edit" data-tippy-content="Edit Company"
                                            onclick='openEditCompanyModal("bu", @json($company_bu_level))'>
-                                            <i class="fa fa-pencil"></i>
+                                            <i class="fa-regular fa-pen-to-square"></i>
                                         </a>
-                                        <a href="javascript:;" class="action-btn action-btn-status" title="Change Status"
-                                        onclick='openStatusModal("bu", {{ $company_bu_level->id }}, "{{ $company_bu_level->bu_name }}", "{{ $company_bu_level->status ?? 'Active' }}")'>
-                                            <i class="fa fa-toggle-on"></i>
+                                        <!-- Status Change Action Button -->
+                                        <a href="javascript:;" class="action-btn action-btn-status" data-tippy-content="Change Status"
+                                           onclick='openStatusModal("bu", {{ $company_bu_level->id }}, "{{ $company_bu_level->bu_name }}", "{{ $company_bu_level->status ?? 'Active' }}")'>
+                                            <i class="fa-solid fa-toggle-on"></i>
                                         </a>
-                                        <a href="javascript:;" class="action-btn action-btn-delete" title="Delete"><i class="fa-regular fa-trash-can"></i></a>
+                                        <!-- Delete Button -->
+                                        <a href="javascript:;" class="action-btn action-btn-delete" data-tippy-content="Delete Company">
+                                            <i class="fa-regular fa-trash-can"></i>
+                                        </a>
                                     </div>
                                 </td>
                                 
@@ -120,16 +90,16 @@
                                     </span>
                                 </td>
                                 <td>
-                                    <div class="d-flex gap-1">
-                                        <a href="javascript:;" class="action-btn action-btn-edit" title="Edit"
+                                    <div class="action-group">
+                                        <a href="javascript:;" class="action-btn action-btn-edit" data-tippy-content="Edit Company"
                                            onclick='openEditCompanyModal("sbu", @json($company_sbu_level))'>
-                                            <i class="fa fa-pencil"></i>
+                                            <i class="fa-regular fa-pen-to-square"></i>
                                         </a>
-                                        <a href="javascript:;" class="action-btn action-btn-status" title="Change Status"
+                                        <a href="javascript:;" class="action-btn action-btn-status" data-tippy-content="Change Status"
                                             onclick='openStatusModal("sbu", {{ $company_sbu_level->id }}, "{{ $company_sbu_level->sbu_name }}", "{{ $company_sbu_level->status ?? 'Active' }}")'>
-                                                <i class="fa fa-toggle-on"></i>
+                                                <i class="fa-solid fa-toggle-on"></i>
                                         </a>
-                                        <a href="javascript:;" class="action-btn action-btn-delete" title="Delete"><i class="fa-regular fa-trash-can"></i></a>
+                                        <a href="javascript:;" class="action-btn action-btn-delete" data-tippy-content="Delete Company"><i class="fa-regular fa-trash-can"></i></a>
                                     </div>
                                 </td>
                                 
