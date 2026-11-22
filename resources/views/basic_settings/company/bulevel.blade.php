@@ -19,8 +19,21 @@
             margin: 4px 0 0 0;
             padding: 4px 0;
             min-width: 180px;
+            max-height: 180px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: thin;
             font-size: 14px;
             display: none;
+        }
+
+        .translit-suggestions-menu::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .translit-suggestions-menu::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 3px;
         }
 
         .translit-suggestions-menu li {
@@ -699,7 +712,7 @@
                     top: offset.top + $(input).outerHeight() + 3,
                     left: offset.left,
                     minWidth: Math.max($(input).outerWidth(), 200)
-                }).show();
+                }).scrollTop(0).show();
             }
 
             function hide() {
@@ -729,7 +742,7 @@
 
                 var key = e.key;
 
-                if (key >= '1' && key <= '5') {
+                if (key >= '1' && key <= '9') {
                     var idx = parseInt(key, 10) - 1;
                     if (idx < currentSuggestions.length) {
                         e.preventDefault();
@@ -741,11 +754,17 @@
                 if (key === 'ArrowDown') {
                     e.preventDefault();
                     activeIndex = (activeIndex + 1) % currentSuggestions.length;
-                    $menu.find('li').removeClass('active').eq(activeIndex).addClass('active');
+                    var $active = $menu.find('li').removeClass('active').eq(activeIndex).addClass('active');
+                    if ($active.length && $active[0].scrollIntoView) {
+                        $active[0].scrollIntoView({ block: 'nearest' });
+                    }
                 } else if (key === 'ArrowUp') {
                     e.preventDefault();
                     activeIndex = (activeIndex - 1 + currentSuggestions.length) % currentSuggestions.length;
-                    $menu.find('li').removeClass('active').eq(activeIndex).addClass('active');
+                    var $active = $menu.find('li').removeClass('active').eq(activeIndex).addClass('active');
+                    if ($active.length && $active[0].scrollIntoView) {
+                        $active[0].scrollIntoView({ block: 'nearest' });
+                    }
                 } else if (key === 'Enter' || key === 'Tab') {
                     e.preventDefault();
                     selectSuggestion(activeIndex);
@@ -784,7 +803,7 @@
 
                 clearTimeout(debounceTimer);
                 debounceTimer = setTimeout(async function () {
-                    var suggestions = await getTransliterationSuggestions(boundary.word, 5);
+                    var suggestions = await getTransliterationSuggestions(boundary.word, 10);
                     if ($(input).is(':focus')) {
                         TranslitDropdown.show(input, suggestions, boundary);
                     }
