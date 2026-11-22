@@ -13,8 +13,8 @@
                     @csrf
                     <div class="row align-items-center">
                         <div class="mt-3 fw-medium col-12 col-md-6 col-lg-6">
-                            <label for="oEmail">Designation Name</label>
-                            <input id="oEmail" name="desig_name" type="text" value="{{ old('desig_name') }}"
+                            <label for="desig_name">Designation Name</label>
+                            <input id="desig_name" name="desig_name" type="text" value="{{ old('desig_name') }}"
                                 onkeyup="this.value = initCap(this.value);" class="form-control"
                                 placeholder="Enter Designation">
                         </div>
@@ -28,7 +28,7 @@
 
 
                         <div class="mt-3 fw-medium">
-                            <label for="oEmail">Write Job Descriptions</label>
+                            <label for="editor">Write Job Descriptions</label>
                             <textarea class="form-control"  name="jd" id="editor">
 
                             </textarea>
@@ -61,6 +61,7 @@
 
 @section('script')
     <script src="{{ asset('/resources/js/avro-v1.1.4.min.js') }}"></script>
+    <script src="{{ asset('/resources/js/bangla-transliteration.js') }}"></script>
     <script type="text/javascript">
         
         CKEDITOR.replace( 'editor' );
@@ -85,11 +86,12 @@
             }
         @endif
 
-        document.getElementById('oEmail').addEventListener('input', function () {
-            var englishVal = this.value;
-            if (typeof OmicronLab !== 'undefined' && OmicronLab.Avro && OmicronLab.Avro.Phonetic) {
-                document.getElementById('desig_name_bn').value = OmicronLab.Avro.Phonetic.parse(englishVal);
-            }
+        $(document).ready(function () {
+            // Live English-to-Bangla transliteration with Google Input Tools refinement
+            bindAutoTransliteration('#desig_name', '#desig_name_bn');
+
+            // Floating Bangla suggestion dropdown for direct typing
+            attachBanglaInputSuggestions('#desig_name_bn');
         });
     </script>
 @endsection

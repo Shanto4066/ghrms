@@ -27,19 +27,26 @@
                     </div>
                     <!-- END: Modal Header -->
                     <!-- BEGIN: Modal Body -->
-                    <div class="modal-body grid grid-cols-12 gap-4 gap-y-3">
-                        <div class="g-col-12 mt-10 fw-medium">
-                            <label for="depart_name" > Enter Designation</label>
+                    <div class="modal-body">
+                        <div class="mt-2 fw-medium">
+                            <label for="desig_name">Designation Name</label>
                             <input type="text" form="editDesigForm" onkeyup="this.value = initCap(this.value);"
-                                class="form-control flex-1 text-center" name="desig_name" id="desig_name"
-                                placeholder="Enter Department name" value="{{ old('desig_name') }}">
+                                class="form-control flex-1" name="desig_name" id="desig_name"
+                                placeholder="Enter Designation" value="{{ old('desig_name') }}">
 
-                                <input type="text" hidden form="editDesigForm" onkeyup="this.value = initCap(this.value);"
+                            <input type="text" hidden form="editDesigForm"
                                 class="form-control flex-1 text-center" name="desigId" id="desigId"
                                 placeholder="id" value="{{ old('id') }}">
 
                             <input type="text" hidden form="editDesigForm" class="form-control flex-1 text-center"
                                 name="created_by" id="created_by" value="{{ Auth::user()->name }}">
+                        </div>
+
+                        <div class="mt-3 fw-medium">
+                            <label for="modal_desig_name_bn">পদবীর নাম</label>
+                            <input type="text" form="editDesigForm"
+                                class="form-control flex-1" name="desig_name_bn" id="modal_desig_name_bn"
+                                placeholder="পদবীর নাম লিখুন" value="{{ old('desig_name_bn') }}">
                         </div>
                     </div>
                     <!-- END: Modal Body -->
@@ -75,7 +82,12 @@
                 @foreach ($designations as $designation)
                     <tr>
                         <td class="text-center">{{ $loop->iteration++ }}</td>
-                        <td id="dname" style="cursor: pointer" onclick="edit_model('{{ $designation->desig_name }}','{{ $designation->id}}');" class="text-left">{{ $designation->desig_name }}</td>
+                        <td style="cursor: pointer" onclick="edit_model('{{ addslashes($designation->desig_name) }}', '{{ $designation->id }}', '{{ addslashes($designation->desig_name_bn ?? '') }}');" class="text-left">
+                            <div class="fw-medium">{{ $designation->desig_name }}</div>
+                            @if (!empty($designation->desig_name_bn))
+                                <div class="text-muted fs-xs">{{ $designation->desig_name_bn }}</div>
+                            @endif
+                        </td>
                         <td class="text-center">
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="checkbox" onchange="aChange('{{ $designation->id}}');" role="switch" id="isactive"
@@ -107,14 +119,18 @@
 @endsection
 
 @section('script')
-
+    <script src="{{ asset('/resources/js/avro-v1.1.4.min.js') }}"></script>
+    <script src="{{ asset('/resources/js/bangla-transliteration.js') }}"></script>
     <script type="text/javascript">
 
         $.switcher();
 
-        function edit_model( name,idd ){
-            document.getElementById("desig_name").value= name;
-            document.getElementById("desigId").value= idd;
+        function edit_model( name, idd, name_bn ){
+            document.getElementById("desig_name").value = name;
+            document.getElementById("desigId").value = idd;
+            if (document.getElementById("modal_desig_name_bn")) {
+                document.getElementById("modal_desig_name_bn").value = name_bn || '';
+            }
             $('#desig_modal').modal('show');
         }
 
@@ -123,6 +139,8 @@
         }
 
         $(document).ready(function() {
+            bindAutoTransliteration('#desig_name', '#modal_desig_name_bn');
+            attachBanglaInputSuggestions('#modal_desig_name_bn');
 
             $(function() {
                 $("#EntryTable").DataTable({

@@ -36,6 +36,11 @@ class DesignationsController extends Controller
 
         return Datatables::of($data)
             ->addIndexColumn()
+            ->editColumn('desig_name', function ($data) {
+                $bn = $data->desig_name_bn ? '<div class="text-muted fs-xs">' . e($data->desig_name_bn) . '</div>' : '';
+
+                return '<div class="fw-medium">' . e($data->desig_name) . '</div>' . $bn;
+            })
             ->editColumn('created_at', function ($data) {
                 $formatedDate = Carbon::createFromFormat('Y-m-d H:i:s', $data->created_at)->format('d-M-Y h:i A');
 
@@ -52,7 +57,7 @@ class DesignationsController extends Controller
 
                 return $updateButton . ' ' . $deleteButton;
             })
-            ->rawColumns(['action'])->make(true);
+            ->rawColumns(['action', 'desig_name'])->make(true);
     }
 
     public function Createdesig()
@@ -68,6 +73,7 @@ class DesignationsController extends Controller
                 'max:100',
                 RoleScope::uniqueWithinRoleScope('designations', 'desig_name', Auth::user()->role_id),
             ],
+            'desig_name_bn' => 'nullable|max:255',
             'attachment_path' => 'max:1024',
         ]);
 
@@ -147,7 +153,12 @@ class DesignationsController extends Controller
         $desigName = $request->input('desig_name');
         $updatedby = $request->input('created_by');
 
-        designations::where('id', $desigId)->update(['desig_name' => $desigName, 'updated_by' => $updatedby]);
+        $updateData = ['desig_name' => $desigName, 'updated_by' => $updatedby];
+        if ($request->has('desig_name_bn')) {
+            $updateData['desig_name_bn'] = $request->input('desig_name_bn');
+        }
+
+        designations::where('id', $desigId)->update($updateData);
         $notify = ['messege' => 'Successfully Updated.', 'alert-type' => 's'];
 
         return back()->with($notify);
@@ -170,6 +181,7 @@ class DesignationsController extends Controller
                         (int) $desigId
                     ),
                 ],
+                'desig_name_bn' => 'nullable|max:255',
                 'attachment_path' => 'max:1024',
             ],
             [
