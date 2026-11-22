@@ -47,15 +47,15 @@ class DesignationsController extends Controller
                 return $formatedDate;
             })
             ->addColumn('action', function ($row) {
+                $editUrl = route('edit_desig', [$row->id]);
+                $delUrl = route('del_desig', [$row->id]);
+                $isOperator = Auth::user()->user_type == 'Operator';
+                $disabledStyle = $isOperator ? 'style="pointer-events: none; opacity: 0.5;"' : '';
 
-                // Update Button
-                $updateButton = "<a href='{{ route('edit_desig', [$row->id]) }}' class='btn btn-sm btn-primary hvr-grow m-1' style='width: 80px;'><i class='ri-arrow-up-line'></i> | EDIT</a>";
-
-                // Delete Button
-                $deleteButton = "<a href='{{ route('del_desig', [$row->id]) }}' class='btn btn-sm btn-danger hvr-grow m-1' style='width: 80px; pointer-events:{{ Auth::user()->user_type=='Operator' ? 'none':'painted' }} '><i
-                    class='ri-delete-bin-6-line hvr-buzz'></i> |Del</a>";
-
-                return $updateButton . ' ' . $deleteButton;
+                return '<div class="action-group justify-content-center">' .
+                    '<a href="' . $editUrl . '" class="action-btn action-btn-edit" data-tippy-content="Edit Designation" aria-label="Edit Designation"><i class="fa-regular fa-pen-to-square"></i></a>' .
+                    '<a href="' . $delUrl . '" class="action-btn action-btn-delete" data-tippy-content="Delete Designation" aria-label="Delete Designation" ' . $disabledStyle . '><i class="fa-regular fa-trash-can"></i></a>' .
+                    '</div>';
             })
             ->rawColumns(['action', 'desig_name'])->make(true);
     }

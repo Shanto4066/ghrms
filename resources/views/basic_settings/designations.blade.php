@@ -98,17 +98,22 @@
                         <td class="text-center"><a href="{{ route('desig.downdesig', $designation->file_name) }}">{{ $designation->file_name }}</a></td>
                         <td class="text-center">{{ $designation->created_by ?: 'Manuall' }}</td>
                         <td class="text-center">{{ $designation->created_at->format('d-M-Y h:i A') }}</td>
-                        <td>
-                            <div class="row d-flex justify-content-center">
-
+                        <td class="text-center">
+                            <div class="action-group justify-content-center">
                                 <a href="{{ route('edit_desig', [$designation->id]) }}"
-                                    class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px;"><i class="ri-arrow-up-line"></i> | EDIT</a>
+                                    class="action-btn action-btn-edit"
+                                    data-tippy-content="Edit Designation"
+                                    aria-label="Edit Designation">
+                                    <i class="fa-regular fa-pen-to-square"></i>
+                                </a>
 
                                 <a href="{{ route('del_desig', [$designation->id]) }}"
-                                    class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px; pointer-events:{{ Auth::user()->user_type=='Operator' ? 'none':'painted' }} "><i
-                                        class="ri-delete-bin-6-line hvr-buzz"></i> |
-                                    Del</a>
-
+                                    class="action-btn action-btn-delete"
+                                    data-tippy-content="Delete Designation"
+                                    aria-label="Delete Designation"
+                                    style="{{ Auth::user()->user_type == 'Operator' ? 'pointer-events: none; opacity: 0.5;' : '' }}">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </a>
                             </div>
                         </td>
                     </tr>
@@ -142,27 +147,29 @@
             bindAutoTransliteration('#desig_name', '#modal_desig_name_bn');
             attachBanglaInputSuggestions('#modal_desig_name_bn');
 
-            $(function() {
-                $("#EntryTable").DataTable({
-                    "responsive": true,
-                    "lengthChange": true,
-                    "autoWidth": false,
-                    "pageLength": 10,
-                    "paging": true,
-                    "ordering": true,
-                    buttons: ["pdf", "print", "excel"],
-                    columnDefs: [{
-                        orderable: false,
-                        targets: [5,2]
-                    }],
-                    lengthMenu: [
-                        [10, 25, 50, -1],
-                        [10, 25, 50, 'All'],
-                    ],
-
-                });
-
+            var table = $("#EntryTable").DataTable({
+                "responsive": true,
+                "lengthChange": true,
+                "autoWidth": false,
+                "pageLength": 10,
+                "paging": true,
+                "ordering": true,
+                buttons: ["pdf", "print", "excel"],
+                columnDefs: [{
+                    orderable: false,
+                    targets: [5,2]
+                }],
+                lengthMenu: [
+                    [10, 25, 50, -1],
+                    [10, 25, 50, 'All'],
+                ],
             });
+
+            // Re-initialize tooltips whenever DataTables redraws (page change, search, sort)
+            $('#EntryTable').on('draw.dt', function () {
+                initTooltips('#EntryTable');
+            });
+            initTooltips('#EntryTable');
 
 
             const element1 = document.querySelectorAll('#isactive');
