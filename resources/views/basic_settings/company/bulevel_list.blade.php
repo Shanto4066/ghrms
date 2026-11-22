@@ -24,14 +24,14 @@
         color: #f6c23e;
     }
 </style>
-{{-- List View for Company BU Level --}}
+{{-- List View for Company Level --}}
 <div class="intro-y g-col-12">
     <div class="box">
         <div class="card-body">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h3 class="fs-base fw-bold text-gray-700 m-0">All Companies</h3>
                 <button type="button" class="btn btn-sm btn-primary" onclick="openAddCompanyModal()">
-                    <i class="fa-solid fa-plus me-1"></i> Add Company
+                    <i class="fa-solid fa-plus me-1"></i> New Company
                 </button>
             </div>
             <div class="table-responsive">
@@ -43,6 +43,7 @@
                             <th>Company Name</th>
                             <th>Company Type</th>
                             <th>Parent</th>
+                            <th>Short Code</th>
                             <th>Action</th>
                         </tr>
                     </thead>
@@ -62,6 +63,8 @@
                                 </td>
                                 <td><span class="badge bg-primary">BU</span></td>
                                 <td>—</td>
+
+                                <td>{{ $company_bu_level->bu_code ?? '—' }}</td>
                                 <td>
                                     <div class="d-flex gap-1">
                                         <a href="javascript:;" class="action-btn action-btn-edit" title="Edit"
@@ -71,6 +74,7 @@
                                         <a href="javascript:;" class="action-btn action-btn-delete" title="Delete"><i class="fa-regular fa-trash-can"></i></a>
                                     </div>
                                 </td>
+                                
                             </tr>
                         @endforeach
 
@@ -90,6 +94,7 @@
                                 </td>
                                 <td><span class="badge bg-success">SBU</span></td>
                                 <td>{{ $parentBu ? $parentBu->bu_name : '—' }}</td>
+                                <td>{{ $company_sbu_level->sbu_code ?? '—' }}</td>
                                 <td>
                                     <div class="d-flex gap-1">
                                         <a href="javascript:;" class="action-btn action-btn-edit" title="Edit"
@@ -99,6 +104,7 @@
                                         <a href="javascript:;" class="action-btn action-btn-delete" title="Delete"><i class="fa-regular fa-trash-can"></i></a>
                                     </div>
                                 </td>
+                                
                             </tr>
                         @endforeach
 
@@ -118,6 +124,7 @@
                                 </td>
                                 <td><span class="badge bg-warning">BO</span></td>
                                 <td>{{ $parentSbu ? $parentSbu->sbu_name : '—' }}</td>
+                                <td>{{ $company_brand_level->brand_code ?? '—' }}</td>
                                 <td>
                                     <div class="d-flex gap-1">
                                         <a href="javascript:;" class="action-btn action-btn-edit" title="Edit"
@@ -127,6 +134,7 @@
                                         <a href="javascript:;" class="action-btn action-btn-delete" title="Delete"><i class="fa-regular fa-trash-can"></i></a>
                                     </div>
                                 </td>
+                                
                             </tr>
                         @endforeach
                     </tbody>

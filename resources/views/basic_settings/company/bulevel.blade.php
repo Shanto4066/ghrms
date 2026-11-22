@@ -307,7 +307,7 @@
                 ordering: true,
                 columnDefs: [{
                     orderable: false,
-                    targets: [2,3,4] // Disables ordering on the Action column (index 4)
+                    targets: [2,3,4,5] // Disables ordering on the Action column (index 4)
                 }],
                 lengthMenu: [
                     [10, 25, 50, -1],
