@@ -232,6 +232,8 @@
                             &nbsp; Search</button>
                         <button type="button" class="btn btn-outline-primary text-nowrap ms-2" id="print" disabled
                             title="Search first to print the report"><i class="fa fa-print"></i> &nbsp; Print</button>
+                        <button type="button" class="btn btn-outline-success text-nowrap ms-2" id="excel" disabled
+                            title="Search first to download the report"><i class="fa fa-file-excel"></i> &nbsp; Excel</button>
                     </div>
                 </div>
             </div>
@@ -439,6 +441,19 @@
                             companyName: $('#company_id option:selected').text(),
                         };
                         $('#print').prop('disabled', false).attr('title', 'Print report');
+
+                        // hidden DataTables Excel button, triggered by #excel
+                        new $.fn.dataTable.Buttons(table, {
+                            buttons: [{
+                                extend: 'excelHtml5',
+                                footer: true,
+                                title: 'Company Wise Salary Configuration Report',
+                                filename: function() { return excelFileName(); },
+                                messageTop: function() { return excelMessageTop(); },
+                                customizeData: excelCustomizeData,
+                            }]
+                        });
+                        $('#excel').prop('disabled', false).attr('title', 'Download report as Excel');
                     },
                     error: function() {
                         message('Failed to load report', '#FF0000', 'white', 'error', 'Error');
@@ -447,6 +462,15 @@
             });
 
             $('#print').on('click', printReport);
+
+            $('#excel').on('click', function() {
+                if (!reportCtx) return;
+                if (!reportCtx.table.rows({ search: 'applied' }).count()) {
+                    message('No data to export', '#FF0000', 'white', 'error', 'Error');
+                    return;
+                }
+                reportCtx.table.button('.buttons-excel').trigger();
+            });
 
             // Status filter: exact match on the Status column (cards, totals and print follow it)
             $('.st-filter').on('click', '.btn', function() {
@@ -489,6 +513,52 @@
                 t.net += rowNet(r);
             });
             return t;
+        }
+
+        // ---------- Excel export (rows in the current sort / search / status filter order) ----------
+        // amounts as "1,234.00" so the Excel export writes real numbers with a #,##0.00 format
+        function xlNum(n) {
+            return n === null || n === undefined ? '-' :
+                Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function excelFileName() {
+            var d = new Date();
+            var stamp = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+            var name = String(reportCtx.companyName || '').replace(/[\\\/:*?"<>|]+/g, '').trim();
+            return 'Salary_Config_Report_' + (name ? name.replace(/\s+/g, '_') + '_' : '') + stamp;
+        }
+
+        function excelMessageTop() {
+            var parts = ['Company: ' + reportCtx.companyName, 'Company Type: ' + reportCtx.companyType];
+            var statusFilter = $('.st-filter .btn.active').data('status');
+            var search = reportCtx.table.search();
+            if (statusFilter) parts.push('Status: ' + statusFilter);
+            if (search) parts.push('Filter: ' + search);
+            return parts.join('   |   ');
+        }
+
+        // rebuild body / footer from the row data: plain numbers instead of rendered HTML
+        function excelCustomizeData(data) {
+            var rows = reportCtx.table.rows({ search: 'applied', order: 'applied' }).data().toArray();
+            data.body = rows.map(function(r, i) {
+                var b = r.breakdown;
+                return [
+                    String(i + 1),
+                    r.emp_code || '-',
+                    r.employee_name || '',
+                    r.company || '',
+                    xlNum(r.gross_salary),
+                    xlNum(b ? b.salary : null),
+                    xlNum(b ? b.allowance : null),
+                    xlNum(b ? b.deduction : null),
+                    xlNum(rowNet(r)),
+                    r.status,
+                ];
+            });
+            var t = summarize(rows);
+            data.footer = ['', '', 'Grand Total', '', xlNum(t.gross), xlNum(t.salary), xlNum(t.allowance),
+                xlNum(t.deduction), xlNum(t.net), ''];
         }
 
         // Print the report (rows in the current sort / search order) as an A4 landscape document
