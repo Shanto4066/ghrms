@@ -511,8 +511,41 @@
                         $medAmt = $medical ? '৳ ' . $en2bn(number_format($medical->amount)) : '-';
                         $convAmt = $conveyance ? '৳ ' . $en2bn(number_format($conveyance->amount)) : '-';
 
+                        // $inc = $row->increment_amount ?? 0;
+                        // $incDesc = $globalIdx == 0 ? ($row->entry_type == 'initial' ? 'প্রারম্ভিক নিয়োগ' : ($row->entry_type ?: 'যোগদানকালীন মজুরি')) : ($inc > 0 ? 'বার্ষিক ইনক্রিমেন্ট: ' . $en2bn(number_format($inc)) : ($row->entry_type ?: '-'));
+                        // $grossAmt = $row->gross_salary ? '৳ ' . $en2bn(number_format($row->gross_salary)) : '-';
+
                         $inc = $row->increment_amount ?? 0;
-                        $incDesc = $globalIdx == 0 ? ($row->entry_type == 'initial' ? 'প্রারম্ভিক নিয়োগ' : ($row->entry_type ?: 'যোগদানকালীন মজুরি')) : ($inc > 0 ? 'বার্ষিক ইনক্রিমেন্ট: ' . $en2bn(number_format($inc)) : ($row->entry_type ?: '-'));
+
+                        // 1. Normalize entry_type: trim whitespace and convert to lowercase
+                        $normalizedType = strtolower(trim($row->entry_type ?? ''));
+
+                        // 2. Case-insensitive mapping table (handles both 'increment' and 'increament' spellings)
+                        $entryTypeMap = [
+                            'initial'                 => 'প্রারম্ভিক নিয়োগ',
+                            'yearly increment'        => 'বার্ষিক ইনক্রিমেন্ট',
+                            'yearly increament'       => 'বার্ষিক ইনক্রিমেন্ট',
+                            'special review'          => 'বিশেষ বিবেচনা',
+                            'confirmation increment'  => 'স্থায়ীকরণ ইনক্রিমেন্ট',
+                            'confirmation increament' => 'স্থায়ীকরণ ইনক্রিমেন্ট',
+                        ];
+
+                        // 3. Resolve Bangla label or fallback to original text
+                        $typeBn = $entryTypeMap[$normalizedType] ?? ($row->entry_type ?: '-');
+
+                        // 4. Construct description based on row position and increment amount
+                        if ($globalIdx == 0) {
+                            // First record (joining/initial entry)
+                            $incDesc = ($typeBn === '-' || empty($row->entry_type)) ? 'যোগদানকালীন মজুরি' : $typeBn;
+                        } else {
+                            // Subsequent records: show Bangla type along with increment amount (if > 0)
+                            if ($inc > 0) {
+                                $incDesc = $typeBn . ': ' . $en2bn(number_format($inc));
+                            } else {
+                                $incDesc = $typeBn;
+                            }
+                        }
+
                         $grossAmt = $row->gross_salary ? '৳ ' . $en2bn(number_format($row->gross_salary)) : '-';
                     @endphp
                     <tr>
@@ -573,16 +606,18 @@
                         $tDate = $leave->to_date ? $formatDateBn($leave->to_date) : '-';
                         $days = $leave->days_count ? $en2bn($leave->days_count) : '-';
                         $desc = $fDate . ' হইতে ' . $tDate . ' (' . $days . ' দিন)';
-                        if (!empty($leave->leave_name)) {
+                        /* if (!empty($leave->leave_name)) {
                             $desc .= ' - ' . $leave->leave_name;
-                        }
+                        }*/
                     @endphp
                     <tr>
                         <td class="c">{{ $desc }}</td>
                         <td class="c"><b>-</b></td>
                         <td class="c">প্রযোজ্য নহে</td>
-                        <td class="c" style="color: #57534e">[স্বাক্ষরিত]</td>
-                        <td class="c" style="color: #57534e">[টিপসহি]</td>
+                        <!-- <td class="c" style="color: #57534e">[স্বাক্ষরিত]</td>
+                        <td class="c" style="color: #57534e">[টিপসহি]</td> -->
+                        <td></td>
+                        <td></td>
                     </tr>
                 @empty
                     <!-- <tr>
