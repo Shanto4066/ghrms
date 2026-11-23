@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\PIM;
 
 use App\Http\Controllers\Controller;
@@ -38,6 +39,150 @@ use Yajra\DataTables\DataTables;
 
 class pimController extends Controller
 {
+    /**
+     * Service Book Report — printable A4 view for a single employee (Bangla format).
+     */
+    public function serviceBookReport($emp)
+    {
+        // Core employee record with relationships
+        $employee = Emp::with([
+            'designation',
+            'department',
+            'employmentType',
+            'contact_info',
+            'edu_infos',
+            'edu_trainings',
+        ])->findOrFail($emp);
+
+        $health     = emp_health::where('emp_mid', $emp)->first();
+        $references = emp_reference::where('emp_mid', $emp)->get();
+
+        // Salary history ordered chronologically
+        $salaryHistory = DB::table('salary_ms')
+            ->selectRaw('
+                id,
+                emp_mid,
+                entry_type,
+                gross_salary,
+                status,
+                effective_from,
+                gross_salary - COALESCE(
+                    LAG(gross_salary) OVER (PARTITION BY emp_mid ORDER BY effective_from),
+                    gross_salary
+                ) AS increment_amount,
+                f_month_to_year(TIMESTAMPDIFF(MONTH,
+                    LAG(effective_from) OVER (PARTITION BY emp_mid ORDER BY effective_from),
+                    effective_from
+                )) AS period_served
+            ')
+            ->where('emp_mid', $emp)
+            ->orderBy('effective_from')
+            ->get();
+
+        // Salary breakdown by salary_ms id
+        $salaryDetails = DB::table('salary_ds as ds')
+            ->join('payroll_items as pi', 'pi.id', '=', 'ds.payroll_item_id')
+            ->where('ds.emp_mid', $emp)
+            ->select('ds.salary_mid', 'ds.type', 'ds.amount', 'pi.item_name')
+            ->get()
+            ->groupBy('salary_mid');
+
+        // Company Information
+        $company_name      = null;
+        $company_name_bn   = null;
+        $company_address   = null;
+        $authority_name    = null;
+        $authority_name_bn = null;
+
+        if ($employee->company_type === 'BU') {
+            $companyData = DB::table('company_bu_levels')->where('id', $employee->company_id)->where('status', 'Active')->first();
+            if ($companyData) {
+                $company_name      = $companyData->bu_name ?? null;
+                $company_name_bn   = $companyData->bu_name_bn ?? $company_name;
+                $company_address   = $companyData->bu_full_address_bn ?? null;
+                $authority_name    = $companyData->bu_owner_name ?? null;
+                $authority_name_bn = $companyData->bu_owner_name_bn ?? $authority_name;
+            }
+        } elseif ($employee->company_type === 'SBU') {
+            $companyData = DB::table('company_sbu_levels')->where('id', $employee->company_id)->where('status', 'Active')->first();
+            if ($companyData) {
+                $company_name      = $companyData->sbu_name ?? null;
+                $company_name_bn   = $companyData->sbu_name_bn ?? $company_name;
+                $company_address   = $companyData->sbu_full_address_bn ?? null;
+                $authority_name    = $companyData->sbu_owner_name ?? null;
+                $authority_name_bn = $companyData->sbu_owner_name_bn ?? $authority_name;
+            }
+        } elseif ($employee->company_type === 'BO') {
+            $companyData = DB::table('company_brand_levels')->where('id', $employee->company_id)->where('status', 'Active')->first();
+            if ($companyData) {
+                $company_name      = $companyData->brand_name ?? null;
+                $company_name_bn   = $companyData->brand_name_bn ?? $company_name;
+                $company_address   = $companyData->brand_full_address_bn ?? null;
+                $authority_name    = $companyData->brand_owner_name ?? null;
+                $authority_name_bn = $companyData->brand_owner_name_bn ?? $authority_name;
+            }
+        }
+
+        // Leave records (approved)
+        $leaves = DB::table('leaves as l')
+            ->leftJoin('leave_types as lt', 'lt.id', '=', 'l.leave_type_id')
+            ->where('l.emp_mid', $emp)
+            ->where('l.status', 4) // Approved
+            ->orderByDesc('l.from_date')
+            ->limit(10)
+            ->select('l.*', 'lt.leave_name')
+            ->get();
+
+        // Conduct / Appraisal records
+        $conducts   = collect();
+        $appraisals = DB::table('emp_appraisal_scores')
+            ->where('emp_mid', $emp)
+            ->orderByDesc('year')
+            ->limit(5)
+            ->get();
+
+        foreach ($appraisals as $appr) {
+            $note = $appr->final_note ?: ($appr->hr_recommendation ?: ($appr->lm_recommendation ?: 'কাজে সন্তোষজনক পারফরম্যান্স ও মূল্যায়ন।'));
+            $conducts->push([
+                'date'      => $appr->year,
+                'note'      => $note,
+                'signed_by' => 'এইচআর ম্যানেজার',
+            ]);
+        }
+
+        $penalties = DB::table('penalties')
+            ->where('emp_mid', $emp)
+            ->orderByDesc('penalty_date')
+            ->limit(5)
+            ->get();
+
+        foreach ($penalties as $pen) {
+            $conducts->push([
+                'date'      => $pen->penalty_date,
+                'note'      => 'শাস্তিমূলক ব্যবস্থা: ' . ($pen->reason ?: $pen->penalty_type),
+                'signed_by' => 'এইচআর ম্যানেজার',
+            ]);
+        }
+
+        $logoUrl = asset('resources/images/Government_Seal_of_Bangladesh.svg');
+
+        return view('PIM.report', compact(
+            'employee',
+            'health',
+            'references',
+            'salaryHistory',
+            'salaryDetails',
+            'company_name',
+            'company_name_bn',
+            'company_address',
+            'authority_name',
+            'authority_name_bn',
+            'leaves',
+            'conducts',
+            'logoUrl'
+        ));
+    }
+
     public function indexNew(Request $request)
     {
 
@@ -74,10 +219,10 @@ class pimController extends Controller
 
         $pimDefaults = PimScope::defaultsForNewEmployee($loggedInRoleId);
 
-        $BUs = DB::table('company_bu_levels')->select('id', 'bu_name')->get();
+        $BUs = DB::table('company_bu_levels')->where('status', 'Active')->select('id', 'bu_name')->get();
 
-        $SBUs = DB::table('company_sbu_levels')->select('id', 'bu_id', 'sbu_name')->get();
-        $BOs  = DB::table('company_brand_levels')->select('id', 'sbu_id', 'brand_name')->get();
+        $SBUs = DB::table('company_sbu_levels')->where('status', 'Active')->select('id', 'bu_id', 'sbu_name')->get();
+        $BOs  = DB::table('company_brand_levels')->where('status', 'Active')->select('id', 'sbu_id', 'brand_name')->get();
 
         // dd($BUs, $SBUs, $BOs);
 
@@ -610,9 +755,9 @@ class pimController extends Controller
         $emps->doj             = $request->joining_date;
         $emps->doj_bn          = $request->joining_date_bn;
         $emps->probation_month = $request->probation;                 // 6 month
-                                                                      // $emps->confirmation_due = $request->due_date;
+        // $emps->confirmation_due = $request->due_date;
         $emps->confirmation_due = $new_date;                          // auto
-                                                                      // $emps->confirmation_date = $request->confirmation_due; // auto
+        // $emps->confirmation_date = $request->confirmation_due; // auto
         $emps->confirmation_date = $request->confirmation_date ?? ''; // auto
         $emps->line_manager      = $request->line_man;
         $emps->hobu              = $request->hobu;
@@ -727,9 +872,9 @@ class pimController extends Controller
     public function salaryCreate($emp_id)
     {
         $emp    = Emp::where('id', $emp_id)->first();
-        $bus    = DB::table('company_bu_levels')->select('id', 'bu_name')->get();
-        $sbus   = DB::table('company_sbu_levels')->select('id', 'sbu_name', 'bu_id')->get();
-        $brands = DB::table('company_brand_levels')->select('id', 'brand_name', 'sbu_id')->get();
+        $bus    = DB::table('company_bu_levels')->where('status', 'Active')->select('id', 'bu_name')->get();
+        $sbus   = DB::table('company_sbu_levels')->where('status', 'Active')->select('id', 'sbu_name', 'bu_id')->get();
+        $brands = DB::table('company_brand_levels')->where('status', 'Active')->select('id', 'brand_name', 'sbu_id')->get();
         $emp    = DB::table('v_emp_info')->where('id', $emp_id)->first();
 
         // First get the latest salary_ms record for this employee
@@ -1159,17 +1304,17 @@ class pimController extends Controller
         $roleId = Auth::user()->role_id;
 
         if ($request->pType == 'BU') {
-            $BU = company_bu_levels::select('id', 'bu_name as name', 'bu_code as cod', 'bu_name_bn as name_bn')->get();
+            $BU = company_bu_levels::where('status', 'Active')->select('id', 'bu_name as name', 'bu_code as cod', 'bu_name_bn as name_bn')->get();
             $BU = PimScope::filterCompanies($BU, 'BU', $roleId);
 
             return response()->json(['data' => $BU, $mid]);
         } elseif ($request->pType == 'SBU') {
-            $SBU = company_sbu_levels::select('id', 'sbu_name as name', 'sbu_code as cod', 'sbu_name_bn as name_bn')->get();
+            $SBU = company_sbu_levels::where('status', 'Active')->select('id', 'sbu_name as name', 'sbu_code as cod', 'sbu_name_bn as name_bn')->get();
             $SBU = PimScope::filterCompanies($SBU, 'SBU', $roleId);
 
             return response()->json(['data' => $SBU, $mid]);
         } elseif ($request->pType == 'BO') {
-            $BRAND = company_brand_levels::select('id', 'brand_name as name', 'brand_code as cod', 'brand_name_bn as name_bn')->get();
+            $BRAND = company_brand_levels::where('status', 'Active')->select('id', 'brand_name as name', 'brand_code as cod', 'brand_name_bn as name_bn')->get();
             $BRAND = PimScope::filterCompanies($BRAND, 'BO', $roleId);
 
             return response()->json(['data' => $BRAND, $mid]);
@@ -1464,7 +1609,6 @@ class pimController extends Controller
             $emps->jd_file_name       = $originalName;
             // dd($emps);
             $emps->save();
-
         }
 
         return redirect()->back();
@@ -1693,7 +1837,7 @@ class pimController extends Controller
                 return response()->json([
                     'success' => false,
                     'message' => 'Salary breakdown total (' . number_format($salarySum) . ') does not match company amount ('
-                    . number_format($companyAmount) . '). Please reload the breakdown (eye button) and save again.',
+                        . number_format($companyAmount) . '). Please reload the breakdown (eye button) and save again.',
                 ], 422);
             }
         }

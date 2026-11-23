@@ -8,6 +8,7 @@
         <div id="loading-overlay">
             <div class="loading-icon"></div>
         </div>
+        @include('common.confirm-modal')
         <!-- BEGIN: JS Assets-->
         @routes
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
@@ -70,6 +71,8 @@
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
         <script src="https://unpkg.com/@popperjs/core@2"></script>
         <script src="https://unpkg.com/tippy.js@6"></script>
+        <script src="{{ asset('resources/js/app-tooltip.js') }}"></script>
+        <script src="{{ asset('resources/js/action-buttons.js') }}"></script>
         <script>
             document.addEventListener("DOMContentLoaded", function() {
                 if (window.feather) {

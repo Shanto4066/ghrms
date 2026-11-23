@@ -27,19 +27,26 @@
                     </div>
                     <!-- END: Modal Header -->
                     <!-- BEGIN: Modal Body -->
-                    <div class="modal-body grid grid-cols-12 gap-4 gap-y-3">
-                        <div class="g-col-12 mt-10 fw-medium">
-                            <label for="depart_name" > Enter Designation</label>
+                    <div class="modal-body">
+                        <div class="mt-2 fw-medium">
+                            <label for="desig_name">Designation Name</label>
                             <input type="text" form="editDesigForm" onkeyup="this.value = initCap(this.value);"
-                                class="form-control flex-1 text-center" name="desig_name" id="desig_name"
-                                placeholder="Enter Department name" value="{{ old('desig_name') }}">
+                                class="form-control flex-1" name="desig_name" id="desig_name"
+                                placeholder="Enter Designation" value="{{ old('desig_name') }}">
 
-                                <input type="text" hidden form="editDesigForm" onkeyup="this.value = initCap(this.value);"
+                            <input type="text" hidden form="editDesigForm"
                                 class="form-control flex-1 text-center" name="desigId" id="desigId"
                                 placeholder="id" value="{{ old('id') }}">
 
                             <input type="text" hidden form="editDesigForm" class="form-control flex-1 text-center"
                                 name="created_by" id="created_by" value="{{ Auth::user()->name }}">
+                        </div>
+
+                        <div class="mt-3 fw-medium">
+                            <label for="modal_desig_name_bn">পদবীর নাম</label>
+                            <input type="text" form="editDesigForm"
+                                class="form-control flex-1" name="desig_name_bn" id="modal_desig_name_bn"
+                                placeholder="পদবীর নাম লিখুন" value="{{ old('desig_name_bn') }}">
                         </div>
                     </div>
                     <!-- END: Modal Body -->
@@ -75,7 +82,12 @@
                 @foreach ($designations as $designation)
                     <tr>
                         <td class="text-center">{{ $loop->iteration++ }}</td>
-                        <td id="dname" style="cursor: pointer" onclick="edit_model('{{ $designation->desig_name }}','{{ $designation->id}}');" class="text-left">{{ $designation->desig_name }}</td>
+                        <td style="cursor: pointer" onclick="edit_model('{{ addslashes($designation->desig_name) }}', '{{ $designation->id }}', '{{ addslashes($designation->desig_name_bn ?? '') }}');" class="text-left">
+                            <div class="fw-medium">{{ $designation->desig_name }}</div>
+                            @if (!empty($designation->desig_name_bn))
+                                <div class="text-muted fs-xs">{{ $designation->desig_name_bn }}</div>
+                            @endif
+                        </td>
                         <td class="text-center">
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="checkbox" onchange="aChange('{{ $designation->id}}');" role="switch" id="isactive"
@@ -86,17 +98,22 @@
                         <td class="text-center"><a href="{{ route('desig.downdesig', $designation->file_name) }}">{{ $designation->file_name }}</a></td>
                         <td class="text-center">{{ $designation->created_by ?: 'Manuall' }}</td>
                         <td class="text-center">{{ $designation->created_at->format('d-M-Y h:i A') }}</td>
-                        <td>
-                            <div class="row d-flex justify-content-center">
-
+                        <td class="text-center">
+                            <div class="action-group justify-content-center">
                                 <a href="{{ route('edit_desig', [$designation->id]) }}"
-                                    class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px;"><i class="ri-arrow-up-line"></i> | EDIT</a>
+                                    class="action-btn action-btn-edit"
+                                    data-tippy-content="Edit Designation"
+                                    aria-label="Edit Designation">
+                                    <i class="fa-regular fa-pen-to-square"></i>
+                                </a>
 
                                 <a href="{{ route('del_desig', [$designation->id]) }}"
-                                    class="btn btn-sm btn-danger hvr-grow m-1" style="width: 80px; pointer-events:{{ Auth::user()->user_type=='Operator' ? 'none':'painted' }} "><i
-                                        class="ri-delete-bin-6-line hvr-buzz"></i> |
-                                    Del</a>
-
+                                    class="action-btn action-btn-delete"
+                                    data-tippy-content="Delete Designation"
+                                    aria-label="Delete Designation"
+                                    style="{{ Auth::user()->user_type == 'Operator' ? 'pointer-events: none; opacity: 0.5;' : '' }}">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </a>
                             </div>
                         </td>
                     </tr>
@@ -107,14 +124,18 @@
 @endsection
 
 @section('script')
-
+    <script src="{{ asset('/resources/js/avro-v1.1.4.min.js') }}"></script>
+    <script src="{{ asset('/resources/js/bangla-transliteration.js') }}"></script>
     <script type="text/javascript">
 
         $.switcher();
 
-        function edit_model( name,idd ){
-            document.getElementById("desig_name").value= name;
-            document.getElementById("desigId").value= idd;
+        function edit_model( name, idd, name_bn ){
+            document.getElementById("desig_name").value = name;
+            document.getElementById("desigId").value = idd;
+            if (document.getElementById("modal_desig_name_bn")) {
+                document.getElementById("modal_desig_name_bn").value = name_bn || '';
+            }
             $('#desig_modal').modal('show');
         }
 
@@ -123,28 +144,32 @@
         }
 
         $(document).ready(function() {
+            bindAutoTransliteration('#desig_name', '#modal_desig_name_bn');
+            attachBanglaInputSuggestions('#modal_desig_name_bn');
 
-            $(function() {
-                $("#EntryTable").DataTable({
-                    "responsive": true,
-                    "lengthChange": true,
-                    "autoWidth": false,
-                    "pageLength": 10,
-                    "paging": true,
-                    "ordering": true,
-                    buttons: ["pdf", "print", "excel"],
-                    columnDefs: [{
-                        orderable: false,
-                        targets: [5,2]
-                    }],
-                    lengthMenu: [
-                        [10, 25, 50, -1],
-                        [10, 25, 50, 'All'],
-                    ],
-
-                });
-
+            var table = $("#EntryTable").DataTable({
+                "responsive": true,
+                "lengthChange": true,
+                "autoWidth": false,
+                "pageLength": 10,
+                "paging": true,
+                "ordering": true,
+                buttons: ["pdf", "print", "excel"],
+                columnDefs: [{
+                    orderable: false,
+                    targets: [5,2]
+                }],
+                lengthMenu: [
+                    [10, 25, 50, -1],
+                    [10, 25, 50, 'All'],
+                ],
             });
+
+            // Re-initialize tooltips whenever DataTables redraws (page change, search, sort)
+            $('#EntryTable').on('draw.dt', function () {
+                initTooltips('#EntryTable');
+            });
+            initTooltips('#EntryTable');
 
 
             const element1 = document.querySelectorAll('#isactive');

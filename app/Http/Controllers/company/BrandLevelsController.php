@@ -119,6 +119,7 @@ class BrandLevelsController extends Controller
                         'brand_contact_mobile' => $request->brand_contact_mobile,
                         'brand_contact_email' => $request->brand_contact_email,
                         'brand_full_address' => $request->brand_full_address,
+                        'brand_full_address_bn' => $request->brand_full_address_bn,
                         'brand_logo_path' => '/resources/images/companylogo/'.$image_name,
                     ]
                 );
@@ -150,6 +151,7 @@ class BrandLevelsController extends Controller
                     'brand_contact_mobile' => $request->brand_contact_mobile,
                     'brand_contact_email' => $request->brand_contact_email,
                     'brand_full_address' => $request->brand_full_address,
+                    'brand_full_address_bn' => $request->brand_full_address_bn,
                 ]
             );
             $notify = ['messege' => 'Data Updated successfully', 'alert-type' => 's'];

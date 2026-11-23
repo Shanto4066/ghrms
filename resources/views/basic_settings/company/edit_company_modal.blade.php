@@ -139,12 +139,27 @@
                     </div>
 
                     <!-- Address Information -->
-                    <div class="border border-1 rounded p-3">
+                    <!-- <div class="border border-1 rounded p-3">
                         <h6 class="fw-bold mb-3 text-primary">Address</h6>
                         <div class="row g-3">
                             <div class="col-12">
                                 <label class="form-label fw-medium">Full Address</label>
                                 <input type="text" id="edit_full_address" name="full_address" class="form-control" placeholder="Company Full Address">
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <!-- Address Information -->
+                    <div class="border border-1 rounded p-3">
+                        <h6 class="fw-bold mb-3 text-primary">Address</h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-medium">Full Address</label>
+                                <input type="text" id="edit_full_address" name="full_address" class="form-control" placeholder="Company Full Address" autocomplete="off">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-medium">পূর্ণ ঠিকানা</label>
+                                <input type="text" id="edit_full_address_bn" name="full_address_bn" class="form-control" placeholder="কোম্পানির পূর্ণ ঠিকানা লিখুন" autocomplete="off">
                             </div>
                         </div>
                     </div>

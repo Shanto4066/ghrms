@@ -208,51 +208,6 @@
         @endif
 
         <style>
-            /* Row action buttons: soft filled circles (same look as bahon-new DataTable actions).
-               Scoped to the table id: public/resources/css/app.css loads later and also styles .action-btn. */
-            #salary-history-table .action-group {
-                display: inline-flex;
-                align-items: center;
-                gap: 4px;
-            }
-
-            #salary-history-table .action-btn {
-                --ab-bg: #f1f5f9; --ab-fg: #475569; --ab-hover: #cbd5e1;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                width: 26px;
-                height: 26px;
-                margin: 0;
-                border-radius: 50%;
-                border: 0;
-                background: var(--ab-bg);
-                color: var(--ab-fg);
-                font-size: 12px;
-                line-height: 1;
-                transition: background-color .15s ease, color .15s ease;
-                text-decoration: none;
-                cursor: pointer;
-            }
-
-            #salary-history-table .action-btn:hover,
-            #salary-history-table .action-btn:focus-visible {
-                background: var(--ab-hover);
-                color: var(--ab-fg);
-                text-decoration: none;
-                outline: none;
-            }
-
-            #salary-history-table .action-btn-statement { --ab-bg: #f3e8ff; --ab-fg: #7e22ce; --ab-hover: #d8b4fe; }
-            #salary-history-table .action-btn-view      { --ab-bg: #e0e7ff; --ab-fg: #4338ca; --ab-hover: #a5b4fc; }
-            #salary-history-table .action-btn-edit      { --ab-bg: #dbeafe; --ab-fg: #1d4ed8; --ab-hover: #93c5fd; }
-            #salary-history-table .action-btn-delete    { --ab-bg: #fee2e2; --ab-fg: #ef4444; --ab-hover: #fca5a5; }
-
-            html.dark #salary-history-table .action-btn-statement { --ab-bg: rgba(88, 28, 135, .5);  --ab-fg: #c084fc; --ab-hover: rgba(107, 33, 168, .7); }
-            html.dark #salary-history-table .action-btn-view      { --ab-bg: rgba(49, 46, 129, .5);  --ab-fg: #818cf8; --ab-hover: rgba(55, 48, 163, .7); }
-            html.dark #salary-history-table .action-btn-edit      { --ab-bg: rgba(30, 58, 138, .5);  --ab-fg: #60a5fa; --ab-hover: rgba(30, 64, 175, .7); }
-            html.dark #salary-history-table .action-btn-delete    { --ab-bg: rgba(127, 29, 29, .5);  --ab-fg: #f87171; --ab-hover: rgba(153, 27, 27, .7); }
-
             /* ===== Salary breakdown modal: compact, slim fields, no row gaps; theme tokens follow html.dark ===== */
             .sbd-scope {
                 --sbd-bg: #fff; --sbd-sub: #f8fafc; --sbd-line: #e2e8f0; --sbd-text: #1e293b; --sbd-muted: #64748b;
@@ -383,49 +338,6 @@
 
             #salary-distribution-table tbody tr:hover {
                 background-color: #f5f5f5;
-            }
-
-            /* Transliteration Suggestion Menu */
-            .translit-suggestions-menu {
-                position: absolute;
-                z-index: 9999;
-                background: #ffffff;
-                border: 1px solid #dcdfe6;
-                border-radius: 6px;
-                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-                list-style: none;
-                margin: 4px 0 0 0;
-                padding: 4px 0;
-                min-width: 180px;
-                font-size: 14px;
-                display: none;
-            }
-
-            .translit-suggestions-menu li {
-                padding: 7px 12px;
-                cursor: pointer;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                transition: background-color 0.15s ease;
-                color: #2d3748;
-            }
-
-            .translit-suggestions-menu li.active,
-            .translit-suggestions-menu li:hover {
-                background-color: #f0f4ff;
-                color: #34328f;
-                font-weight: 500;
-            }
-
-            .translit-suggestions-menu li .num-key {
-                font-size: 11px;
-                color: #718096;
-                background: #edf2f7;
-                border-radius: 3px;
-                padding: 1px 5px;
-                margin-right: 8px;
-                font-weight: 600;
             }
         </style>
     @endpush
@@ -1724,6 +1636,7 @@
 @section('script')
     <script src="{{ asset('/resources/js/jquery.sweet-modal.min.js') }}"></script>
     <script src="{{ asset('/resources/js/avro-v1.1.4.min.js') }}"></script>
+    <script src="{{ asset('/resources/js/bangla-transliteration.js') }}"></script>
     <script type="text/javascript">
         var SalaryMid;
         var EmpMid;
@@ -2990,6 +2903,13 @@
                                 '<span class="badge bg-danger">Inactive</span>');
                         var effectiveFrom = sm.effective_from ? moment(sm.effective_from).format(
                             'DD-MMM-YYYY') : '';
+                        var actionBtns = ActionButton.group([
+                            { type: 'statement', tooltip: 'Statement', onClick: 'salaryStatement(event,' + sm.id + ',' + empId + ')' },
+                            { type: 'config', tooltip: 'Configure Salary', onClick: 'prepareSalary(' + sm.id + ',' + empId + ',' + empName + ',' + sm.gross_salary + ',\'' + effectiveFrom + '\')' },
+                            (sm.status == 1 || sm.status == 3) ? { type: 'edit', tooltip: 'Edit', onClick: 'editSalary(' + sm.id + ',' + sm.gross_salary + ',\'' + sm.entry_type + '\',\'' + sm.effective_from + '\',' + sm.status + ')' } : null,
+                            (sm.status == 1) ? { type: 'delete', tooltip: 'Delete' } : null
+                        ]);
+
                         tbody += '<tr style="display:none">' +
                             '<td>' + (sm.entry_type || '') + '</td>' +
                             '<td>' + (number_format(sm.gross_salary) || '') + '</td>' +
@@ -3003,39 +2923,15 @@
                             '<td>' + (sm.diff_months || '') + '</td>' +
                             '<td>' + statusBadge + '</td>' +
                             '<td>' + effectiveFrom + '</td>' +
-                            '<td><div class="action-group">' +
-                            '<a href="#" class="action-btn action-btn-statement" data-tippy-content="Statement" aria-label="Statement" onclick="salaryStatement(event,' +
-                            sm.id + ',' + empId + ')"><i class="fa-regular fa-file-lines"></i></a>' +
-                            '<a href="#" class="action-btn action-btn-view" onclick="prepareSalary(' +
-                            sm.id + ',' + empId + ',' + empName + ',' + sm.gross_salary +
-                            ',\'' + effectiveFrom +
-                            '\')" data-tippy-content="Configure Salary" aria-label="Configure Salary"><i class="fa-solid fa-gear"></i></a>' +
-                            ((sm.status == 1 || sm.status == 3) ?
-                                '<a href="#" class="action-btn action-btn-edit" data-tippy-content="Edit" aria-label="Edit" onclick="editSalary(' +
-                                sm.id + ',' + sm.gross_salary + ',\'' + sm.entry_type + '\',\'' + sm
-                                .effective_from + '\',' + sm.status + ')"><i class="fa-regular fa-pen-to-square"></i></a>' :
-                                ''
-                            ) +
-                            (sm.status == 1 ?
-                                '<a href="#" class="action-btn action-btn-delete" data-tippy-content="Delete" aria-label="Delete"><i class="fa-regular fa-trash-can"></i></a>' :
-                                ''
-                            ) +
-                            '</div></td>' +
+                            '<td>' + actionBtns + '</td>' +
                             '</tr>';
                     });
                     $('#salary-history-table tbody').html(tbody);
 
-                    tippy('#salary-history-table .action-btn', {
-                        theme: 'custom',
-                        animation: 'scale',
-                        placement: 'top'
-                    });
+                    initTooltips('#salary-history-table');
 
                     // Company names tooltip (built with textContent so names are never parsed as HTML)
                     tippy('#salary-history-table .company-names-tip', {
-                        theme: 'custom',
-                        animation: 'scale',
-                        placement: 'top',
                         content: function(ref) {
                             var names = [];
                             try {
@@ -3341,27 +3237,7 @@
                                     .toLocaleString());
                                 updateSalaryProgressBar();
                                 // Initialize Tippy tooltips for action buttons in this row
-
-
-
-                                tippy(`#${rowId} .show-company-distribution`, {
-                                    theme: 'custom',
-                                    animation: 'scale',
-                                    content: 'Show Existing Distribution',
-                                    placement: 'top'
-                                });
-                                tippy(`#${rowId} .show-policy-distribution`, {
-                                    theme: 'custom',
-                                    animation: 'scale',
-                                    content: 'Show Policy Distribution',
-                                    placement: 'top'
-                                });
-                                tippy(`#${rowId} .delete-company-row`, {
-                                    theme: 'custom',
-                                    animation: 'scale',
-                                    content: 'Delete Row',
-                                    placement: 'top'
-                                });
+                                initTooltips(`#${rowId}`);
                             }, 200);
                         });
 
@@ -3406,15 +3282,7 @@
         // Tippy tooltips (same theme as the salary history) for every [data-tippy-content]
         // in the breakdown modal that does not have one yet; safe to call after each render.
         function initBreakdownTips() {
-            document.querySelectorAll('#salary-breakdown-modal [data-tippy-content]').forEach(function(el) {
-                if (!el._tippy) {
-                    tippy(el, {
-                        theme: 'custom',
-                        animation: 'scale',
-                        placement: 'top'
-                    });
-                }
-            });
+            initTooltips('#salary-breakdown-modal');
         }
 
         // Add new company row
@@ -4435,320 +4303,6 @@
                 $('.has-cof').addClass('d-none');
             }
         });
-
-        // Function to transliterate text using offline Avro Phonetic (fallback & instant response)
-        function avroTransliterate(text) {
-            if (!text) return '';
-            try {
-                if (typeof OmicronLab !== 'undefined' && OmicronLab.Avro && OmicronLab.Avro.Phonetic) {
-                    return OmicronLab.Avro.Phonetic.parse(text);
-                }
-            } catch (e) {
-                console.error("Avro parsing error:", e);
-            }
-            return text;
-        }
-
-        // Google Input Tools Transliteration with Avro Fallback
-        async function transliterateText(text) {
-            if (!text || !text.trim()) return '';
-
-            // If offline, fallback immediately to Avro
-            if (typeof navigator !== 'undefined' && !navigator.onLine) {
-                return avroTransliterate(text);
-            }
-
-            var itc = 'bn-t-i0-und';
-            var url = 'https://inputtools.google.com/request?text=' + encodeURIComponent(text) + '&itc=' + itc + '&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
-
-            var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-            var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 2500) : null;
-
-            try {
-                var response = await fetch(url, controller ? { signal: controller.signal } : {});
-                if (timeoutId) clearTimeout(timeoutId);
-
-                if (!response.ok) {
-                    throw new Error('Google Input Tools HTTP ' + response.status);
-                }
-
-                var data = await response.json();
-                if (data && data[0] === 'SUCCESS' && Array.isArray(data[1])) {
-                    var result = data[1].map(function (item) {
-                        return (item[1] && item[1][0]) ? item[1][0] : item[0];
-                    }).join(' ');
-                    return result;
-                } else {
-                    throw new Error('Invalid Google Input Tools response');
-                }
-            } catch (err) {
-                console.warn('Google Input Tools fallback to Avro:', err.message || err);
-                return avroTransliterate(text);
-            }
-        }
-
-        // Bind English input fields using Google Input Tools with instant Avro feedback & debouncing
-        function bindAutoTransliteration(sourceSelector, targetSelector) {
-            var latestRequestId = 0;
-            var debounceTimer;
-
-            $(sourceSelector).on('input', function () {
-                var englishVal = $(this).val();
-                if (!englishVal) {
-                    $(targetSelector).val('');
-                    return;
-                }
-
-                // 1. Instant offline transliteration via Avro for smooth typing feedback
-                var instantVal = avroTransliterate(englishVal);
-                $(targetSelector).val(instantVal);
-
-                // 2. Debounced refinement via Google Input Tools with fallback
-                clearTimeout(debounceTimer);
-                debounceTimer = setTimeout(async function () {
-                    var currentReq = ++latestRequestId;
-                    var refinedVal = await transliterateText(englishVal);
-                    if (currentReq === latestRequestId && refinedVal) {
-                        $(targetSelector).val(refinedVal);
-                        $(targetSelector).trigger('change');
-                    }
-                }, 350);
-            });
-        }
-
-        // Pure Avro transliteration binding (ideal for numeric fields e.g., NID, measurements)
-        function bindAvroAutoTransliteration(sourceSelector, targetSelector) {
-            $(sourceSelector).on('input', function () {
-                var englishVal = $(this).val();
-                var banglaVal = avroTransliterate(englishVal);
-                $(targetSelector).val(banglaVal);
-            });
-        }
-
-        function syncDateToBangla(dateVal) {
-            if (!dateVal) return '';
-            var m = moment(dateVal, ['DD-MMM-YYYY', 'DD-MMM-Y', 'DD-MM-YYYY', 'YYYY-MM-DD']);
-            if (m.isValid()) {
-                return avroTransliterate(m.format('DD-MM-YYYY'));
-            } else {
-                return avroTransliterate(dateVal);
-            }
-        }
-
-        // Fetch up to 5 transliterated suggestions from Google Input Tools with Avro fallback
-        async function getTransliterationSuggestions(word, maxResults = 5) {
-            if (!word || !word.trim()) return [];
-
-            // If offline, fallback to Avro
-            if (typeof navigator !== 'undefined' && !navigator.onLine) {
-                var avroResult = avroTransliterate(word);
-                return avroResult ? [avroResult] : [];
-            }
-
-            var itc = 'bn-t-i0-und';
-            var url = 'https://inputtools.google.com/request?text=' + encodeURIComponent(word) +
-                      '&itc=' + itc + '&num=' + maxResults + '&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
-
-            try {
-                var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                var timer = controller ? setTimeout(function () { controller.abort(); }, 2000) : null;
-
-                var res = await fetch(url, controller ? { signal: controller.signal } : {});
-                if (timer) clearTimeout(timer);
-
-                if (!res.ok) throw new Error("HTTP error " + res.status);
-                var data = await res.json();
-
-                if (data && data[0] === 'SUCCESS' && data[1] && data[1][0] && Array.isArray(data[1][0][1])) {
-                    return data[1][0][1];
-                }
-            } catch (e) {
-                console.warn("Google suggestions failed, using Avro fallback:", e.message || e);
-            }
-
-            var fallback = avroTransliterate(word);
-            return fallback ? [fallback] : [];
-        }
-
-        // Transliteration Dropdown UI Controller
-        var TranslitDropdown = (function () {
-            var $menu = null;
-            var currentInput = null;
-            var activeIndex = 0;
-            var currentSuggestions = [];
-            var wordBoundary = { start: 0, end: 0, word: '' };
-
-            function init() {
-                if ($('#translitMenu').length === 0) {
-                    $menu = $('<ul id="translitMenu" class="translit-suggestions-menu"></ul>').appendTo('body');
-
-                    // Click selection
-                    $menu.on('mousedown', 'li', function (e) {
-                        e.preventDefault();
-                        var idx = $(this).data('index');
-                        selectSuggestion(idx);
-                    });
-
-                    // Dismiss on clicking outside
-                    $(document).on('mousedown', function (e) {
-                        if (!$(e.target).closest('#translitMenu').length && !$(e.target).is(currentInput)) {
-                            hide();
-                        }
-                    });
-
-                    $(window).on('scroll resize', function () {
-                        hide();
-                    });
-                } else {
-                    $menu = $('#translitMenu');
-                }
-            }
-
-            // Extract English characters before the cursor
-            function getCurrentWord(input) {
-                var pos = input.selectionStart || 0;
-                var text = input.value || '';
-                var left = text.slice(0, pos);
-                var match = left.match(/[a-zA-Z0-9]+$/);
-                if (!match) return null;
-
-                return {
-                    word: match[0],
-                    start: pos - match[0].length,
-                    end: pos
-                };
-            }
-
-            function show(input, suggestions, boundary) {
-                if (!suggestions || suggestions.length === 0) {
-                    hide();
-                    return;
-                }
-
-                currentInput = input;
-                currentSuggestions = suggestions;
-                wordBoundary = boundary;
-                activeIndex = 0;
-
-                var html = '';
-                suggestions.forEach(function (sug, idx) {
-                    var num = idx + 1;
-                    html += '<li data-index="' + idx + '" class="' + (idx === 0 ? 'active' : '') + '">' +
-                                '<span><span class="num-key">' + num + '</span>' + $('<div>').text(sug).html() + '</span>' +
-                            '</li>';
-                });
-                $menu.html(html);
-
-                var offset = $(input).offset();
-                $menu.css({
-                    top: offset.top + $(input).outerHeight() + 3,
-                    left: offset.left,
-                    minWidth: Math.max($(input).outerWidth(), 200)
-                }).show();
-            }
-
-            function hide() {
-                if ($menu) $menu.hide();
-                currentInput = null;
-                currentSuggestions = [];
-            }
-
-            function selectSuggestion(index) {
-                if (!currentInput || !currentSuggestions[index]) return;
-                var chosen = currentSuggestions[index];
-
-                var val = currentInput.value;
-                var before = val.substring(0, wordBoundary.start);
-                var after = val.substring(wordBoundary.end);
-                currentInput.value = before + chosen + after;
-
-                var newPos = wordBoundary.start + chosen.length;
-                currentInput.setSelectionRange(newPos, newPos);
-
-                // Update visual references (strictly does not update English input)
-                $(currentInput).trigger('change');
-                if (typeof syncBanglaReferences === 'function') {
-                    syncBanglaReferences();
-                }
-
-                hide();
-            }
-
-            function handleKeyDown(e, input) {
-                if (!$menu || !$menu.is(':visible')) return;
-
-                var key = e.key;
-
-                // Numbers 1-5 selection
-                if (key >= '1' && key <= '5') {
-                    var idx = parseInt(key, 10) - 1;
-                    if (idx < currentSuggestions.length) {
-                        e.preventDefault();
-                        selectSuggestion(idx);
-                        return;
-                    }
-                }
-
-                if (key === 'ArrowDown') {
-                    e.preventDefault();
-                    activeIndex = (activeIndex + 1) % currentSuggestions.length;
-                    $menu.find('li').removeClass('active').eq(activeIndex).addClass('active');
-                } else if (key === 'ArrowUp') {
-                    e.preventDefault();
-                    activeIndex = (activeIndex - 1 + currentSuggestions.length) % currentSuggestions.length;
-                    $menu.find('li').removeClass('active').eq(activeIndex).addClass('active');
-                } else if (key === 'Enter' || key === 'Tab') {
-                    e.preventDefault();
-                    selectSuggestion(activeIndex);
-                } else if (key === 'Escape') {
-                    hide();
-                }
-            }
-
-            return {
-                init: init,
-                show: show,
-                hide: hide,
-                getCurrentWord: getCurrentWord,
-                handleKeyDown: handleKeyDown
-            };
-        })();
-
-        // Attach suggestion dropdown to Bengali input fields
-        function attachBanglaInputSuggestions(selector) {
-            TranslitDropdown.init();
-
-            var debounceTimer;
-
-            $(selector).on('keydown', function (e) {
-                TranslitDropdown.handleKeyDown(e, this);
-            });
-
-            $(selector).on('input', function (e) {
-                var input = this;
-                var boundary = TranslitDropdown.getCurrentWord(input);
-
-                if (!boundary || !boundary.word) {
-                    TranslitDropdown.hide();
-                    return;
-                }
-
-                clearTimeout(debounceTimer);
-                debounceTimer = setTimeout(async function () {
-                    var suggestions = await getTransliterationSuggestions(boundary.word, 5);
-                    // Ensure the input is still focused before showing
-                    if ($(input).is(':focus')) {
-                        TranslitDropdown.show(input, suggestions, boundary);
-                    }
-                }, 200);
-            });
-
-            $(selector).on('blur', function () {
-                setTimeout(function () {
-                    TranslitDropdown.hide();
-                }, 200);
-            });
-        }
 
         $(document).ready(function () {
             // Bind the personal fields with Google Input Tools (instant Avro feedback + debounced refinement)

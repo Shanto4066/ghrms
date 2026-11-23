@@ -118,6 +118,7 @@ class SbuLevelsController extends Controller
                         'sbu_contact_mobile' => $request->sbu_contact_mobile,
                         'sbu_contact_email' => $request->sbu_contact_email,
                         'sbu_full_address' => $request->sbu_full_address,
+                        'sbu_full_address_bn' => $request->sbu_full_address_bn,
                         'sbu_multi_org' => $request->sbu_multi_org,
                         'sbu_logo_path' => '/resources/images/companylogo/'.$image_name,
                     ]
@@ -150,6 +151,7 @@ class SbuLevelsController extends Controller
                     'sbu_contact_mobile' => $request->sbu_contact_mobile,
                     'sbu_contact_email' => $request->sbu_contact_email,
                     'sbu_full_address' => $request->sbu_full_address,
+                    'sbu_full_address_bn' => $request->sbu_full_address_bn,
                     'sbu_multi_org' => $request->sbu_multi_org,
                 ]
             );

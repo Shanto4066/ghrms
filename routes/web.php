@@ -258,6 +258,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::get('/buLevelEdit/{id}', [BuLevelsController::class, 'buLevelEdit'])->name('buLevelEdit');
     Route::post('/EditSave', [BuLevelsController::class, 'EditSave'])->name('EditSave');
     Route::get('/del_bu/{id}', [BuLevelsController::class, 'del_bu'])->name('del_bu');
+    Route::post('/company/status-update', [BuLevelsController::class, 'updateStatus'])->name('company.statusUpdate');
 
     // SBU
     Route::get('/sbulevel', [SbuLevelsController::class, 'index'])->name('sbulevel');
@@ -323,6 +324,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 
     Route::get('/delete/pim/eduction/{id}', [pimController::class, 'deleteEducation'])->name('admin.deleteEducation');
     Route::get('/delete/pim/training/{id}', [pimController::class, 'deleteTraining'])->name('admin.deleteTraining');
+    Route::get('/pim-service-book/{emp}', [pimController::class, 'serviceBookReport'])->name('pim.service-book');
 
     // Transfer
     Route::get('/transfer', [TransferController::class, 'index'])->name('transfer.index');

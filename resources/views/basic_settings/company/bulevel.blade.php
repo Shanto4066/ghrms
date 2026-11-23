@@ -5,64 +5,18 @@
     <title>BU Level</title>
 @endsection
 
-@push('css')
-    <style>
-        /* Transliteration Suggestion Menu */
-        .translit-suggestions-menu {
-            position: absolute;
-            z-index: 1065 !important;
-            background: #ffffff;
-            border: 1px solid #dcdfe6;
-            border-radius: 6px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-            list-style: none;
-            margin: 4px 0 0 0;
-            padding: 4px 0;
-            min-width: 180px;
-            font-size: 14px;
-            display: none;
-        }
-
-        .translit-suggestions-menu li {
-            padding: 7px 12px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            transition: background-color 0.15s ease;
-            color: #2d3748;
-        }
-
-        .translit-suggestions-menu li.active,
-        .translit-suggestions-menu li:hover {
-            background-color: #f0f4ff;
-            color: #34328f;
-            font-weight: 500;
-        }
-
-        .translit-suggestions-menu li .num-key {
-            font-size: 11px;
-            color: #718096;
-            background: #edf2f7;
-            border-radius: 3px;
-            padding: 1px 5px;
-            margin-right: 8px;
-            font-weight: 600;
-        }
-    </style>
-@endpush
-
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
         <h2 class="fs-lg fw-medium me-auto">Company</h2>
         <div class="w-sm-auto d-flex mb-3">
             <div class="btn-group" role="group">
-                <button type="button" class="btn btn-sm btn-primary active" id="btnTreeView" onclick="switchView('tree')">
-                    <i data-feather="git-merge" class="w-4 h-4 me-1"></i> Tree View
-                </button>
-                <button type="button" class="btn btn-sm btn-outline-primary" id="btnListView" onclick="switchView('list')">
+                <button type="button" class="btn btn-sm btn-primary active" id="btnListView" onclick="switchView('list')">
                     <i data-feather="list" class="w-4 h-4 me-1"></i> List View
                 </button>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="btnTreeView" onclick="switchView('tree')">
+                    <i data-feather="git-merge" class="w-4 h-4 me-1"></i> Tree View
+                </button>
+                
             </div>
         </div>
          <!-- <div class="w-sm-auto d-flex mb-3">
@@ -72,7 +26,7 @@
     </div>
 
 
-    <div id="treeViewContainer">
+    <div id="treeViewContainer" style="display: none;">
     <div class="intro-y g-col-12 g-col-lg-6">
         <div class="box">
 
@@ -192,7 +146,7 @@
     </div>
     </div>
 
-    <div id="listViewContainer" style="display: none;">
+    <div id="listViewContainer">
         @include('basic_settings.company.bulevel_list')
     </div>
 
@@ -201,6 +155,7 @@
 
 @section('script')
 <script src="{{ asset('/resources/js/avro-v1.1.4.min.js') }}"></script>
+<script src="{{ asset('/resources/js/bangla-transliteration.js') }}"></script>
 <script type="text/javascript">
 
             function switchView(view) {
@@ -306,7 +261,7 @@
                 ordering: true,
                 columnDefs: [{
                     orderable: false,
-                    targets: [2,3,4] // Disables ordering on the Action column (index 4)
+                    targets: [2,3,4,5,6] // Disables ordering on the Action column (index 4)
                 }],
                 lengthMenu: [
                     [10, 25, 50, -1],
@@ -362,6 +317,14 @@
             $('#editCompanyModal').modal('show');
         }
 
+        function openStatusModal(type, id, companyName, currentStatus) {
+            $('#status_company_type').val(type);
+            $('#status_company_id').val(id);
+            $('#status_company_name').text(companyName);
+            $('#status_select').val(currentStatus || 'Active');
+            $('#companyStatusModal').modal('show');
+        }
+
         function onCompanyTypeChange(type) {
             applyCompanyType(type, currentEditData, isEditMode);
         }
@@ -411,6 +374,7 @@
                 $('#edit_contact_mobile').attr('name', 'bu_contact_mobile').val(isEdit ? (data.bu_contact_mobile || '') : '');
                 $('#edit_contact_email').attr('name', 'bu_contact_email').val(isEdit ? (data.bu_contact_email || '') : '');
                 $('#edit_full_address').attr('name', 'bu_full_address').val(isEdit ? (data.bu_full_address || '') : '');
+                $('#edit_full_address_bn').attr('name', 'bu_full_address_bn').val(isEdit ? (data.bu_full_address_bn || '') : '');
                 $('#edit_multi_org').attr('name', 'bu_multi_org').val(isEdit && data.bu_multi_org !== undefined ? data.bu_multi_org : '0');
 
                 var logoSrc = (isEdit && data.bu_logo_path) ? '/' + data.bu_logo_path.replace(/^\/+/, '') : "{{ asset('resources/images/appimages/logoplus.png') }}";
@@ -435,6 +399,7 @@
                 $('#edit_contact_mobile').attr('name', 'sbu_contact_mobile').val(isEdit ? (data.sbu_contact_mobile || '') : '');
                 $('#edit_contact_email').attr('name', 'sbu_contact_email').val(isEdit ? (data.sbu_contact_email || '') : '');
                 $('#edit_full_address').attr('name', 'sbu_full_address').val(isEdit ? (data.sbu_full_address || '') : '');
+                $('#edit_full_address_bn').attr('name', 'sbu_full_address_bn').val(isEdit ? (data.sbu_full_address_bn || '') : '');
                 $('#edit_multi_org').attr('name', 'sbu_multi_org').val(isEdit && data.sbu_multi_org !== undefined ? data.sbu_multi_org : '0');
 
                 $('#edit_parent_bu').val(isEdit ? (data.bu_id || '') : '');
@@ -461,6 +426,7 @@
                 $('#edit_contact_mobile').attr('name', 'brand_contact_mobile').val(isEdit ? (data.brand_contact_mobile || '') : '');
                 $('#edit_contact_email').attr('name', 'brand_contact_email').val(isEdit ? (data.brand_contact_email || '') : '');
                 $('#edit_full_address').attr('name', 'brand_full_address').val(isEdit ? (data.brand_full_address || '') : '');
+                $('#edit_full_address_bn').attr('name', 'brand_full_address_bn').val(isEdit ? (data.brand_full_address_bn || '') : '');
 
                 if (isEdit && data.sbu_id) {
                     var sbuOption = $('#edit_parent_sbu option[value="' + data.sbu_id + '"]');
@@ -509,290 +475,14 @@
             }
         }
 
-        // 1. Offline Avro Phonetic parser (instant zero-lag typing)
-        function avroTransliterate(text) {
-            if (!text) return '';
-            try {
-                if (typeof OmicronLab !== 'undefined' && OmicronLab.Avro && OmicronLab.Avro.Phonetic) {
-                    return OmicronLab.Avro.Phonetic.parse(text);
-                }
-            } catch (e) {
-                console.error("Avro parsing error:", e);
-            }
-            return text;
-        }
-
-        // 2. Google Input Tools Transliteration with Avro Fallback
-        async function transliterateText(text) {
-            if (!text || !text.trim()) return '';
-
-            if (typeof navigator !== 'undefined' && !navigator.onLine) {
-                return avroTransliterate(text);
-            }
-
-            var itc = 'bn-t-i0-und';
-            var url = 'https://inputtools.google.com/request?text=' + encodeURIComponent(text) +
-                      '&itc=' + itc + '&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
-
-            var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-            var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 2500) : null;
-
-            try {
-                var response = await fetch(url, controller ? { signal: controller.signal } : {});
-                if (timeoutId) clearTimeout(timeoutId);
-
-                if (!response.ok) throw new Error('HTTP ' + response.status);
-
-                var data = await response.json();
-                if (data && data[0] === 'SUCCESS' && Array.isArray(data[1])) {
-                    return data[1].map(function (item) {
-                        return (item[1] && item[1][0]) ? item[1][0] : item[0];
-                    }).join(' ');
-                } else {
-                    throw new Error('Invalid response');
-                }
-            } catch (err) {
-                return avroTransliterate(text);
-            }
-        }
-
-        // 3. Auto-transliteration from English to Bangla (Instant Avro + Debounced Google Refinement)
-        function bindAutoTransliteration(sourceSelector, targetSelector) {
-            var latestRequestId = 0;
-            var debounceTimer;
-
-            $(sourceSelector).on('input', function () {
-                var englishVal = $(this).val();
-                if (!englishVal) {
-                    $(targetSelector).val('');
-                    return;
-                }
-
-                var instantVal = avroTransliterate(englishVal);
-                $(targetSelector).val(instantVal);
-
-                clearTimeout(debounceTimer);
-                debounceTimer = setTimeout(async function () {
-                    var currentReq = ++latestRequestId;
-                    var refinedVal = await transliterateText(englishVal);
-                    if (currentReq === latestRequestId && refinedVal) {
-                        $(targetSelector).val(refinedVal);
-                        $(targetSelector).trigger('change');
-                    }
-                }, 350);
-            });
-        }
-
-        // 4. Fetch up to 5 alternative suggestions from Google Input Tools
-        async function getTransliterationSuggestions(word, maxResults) {
-            maxResults = maxResults || 5;
-            if (!word || !word.trim()) return [];
-
-            if (typeof navigator !== 'undefined' && !navigator.onLine) {
-                var avroResult = avroTransliterate(word);
-                return avroResult ? [avroResult] : [];
-            }
-
-            var itc = 'bn-t-i0-und';
-            var url = 'https://inputtools.google.com/request?text=' + encodeURIComponent(word) +
-                      '&itc=' + itc + '&num=' + maxResults + '&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
-
-            try {
-                var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                var timer = controller ? setTimeout(function () { controller.abort(); }, 2000) : null;
-
-                var res = await fetch(url, controller ? { signal: controller.signal } : {});
-                if (timer) clearTimeout(timer);
-
-                if (!res.ok) throw new Error("HTTP error " + res.status);
-                var data = await res.json();
-
-                if (data && data[0] === 'SUCCESS' && data[1] && data[1][0] && Array.isArray(data[1][0][1])) {
-                    return data[1][0][1];
-                }
-            } catch (e) {}
-
-            var fallback = avroTransliterate(word);
-            return fallback ? [fallback] : [];
-        }
-
-        // 5. Floating Suggestion Dropdown UI Controller
-        var TranslitDropdown = (function () {
-            var $menu = null;
-            var currentInput = null;
-            var activeIndex = 0;
-            var currentSuggestions = [];
-            var wordBoundary = { start: 0, end: 0, word: '' };
-
-            function init() {
-                if ($('#translitMenu').length === 0) {
-                    $menu = $('<ul id="translitMenu" class="translit-suggestions-menu"></ul>').appendTo('body');
-
-                    $menu.on('mousedown', 'li', function (e) {
-                        e.preventDefault();
-                        var idx = $(this).data('index');
-                        selectSuggestion(idx);
-                    });
-
-                    $(document).on('mousedown', function (e) {
-                        if (!$(e.target).closest('#translitMenu').length && !$(e.target).is(currentInput)) {
-                            hide();
-                        }
-                    });
-
-                    $(window).add('.modal, .modal-body').on('scroll resize', function () {
-                        hide();
-                    });
-                } else {
-                    $menu = $('#translitMenu');
-                }
-            }
-
-            function getCurrentWord(input) {
-                var pos = input.selectionStart || 0;
-                var text = input.value || '';
-                var left = text.slice(0, pos);
-                var match = left.match(/[a-zA-Z0-9]+$/);
-                if (!match) return null;
-
-                return {
-                    word: match[0],
-                    start: pos - match[0].length,
-                    end: pos
-                };
-            }
-
-            function show(input, suggestions, boundary) {
-                if (!suggestions || suggestions.length === 0) {
-                    hide();
-                    return;
-                }
-
-                currentInput = input;
-                currentSuggestions = suggestions;
-                wordBoundary = boundary;
-                activeIndex = 0;
-
-                var html = '';
-                suggestions.forEach(function (sug, idx) {
-                    var num = idx + 1;
-                    html += '<li data-index="' + idx + '" class="' + (idx === 0 ? 'active' : '') + '">' +
-                                '<span><span class="num-key">' + num + '</span>' + $('<div>').text(sug).html() + '</span>' +
-                            '</li>';
-                });
-                $menu.html(html);
-
-                var offset = $(input).offset();
-                $menu.css({
-                    top: offset.top + $(input).outerHeight() + 3,
-                    left: offset.left,
-                    minWidth: Math.max($(input).outerWidth(), 200)
-                }).show();
-            }
-
-            function hide() {
-                if ($menu) $menu.hide();
-                currentInput = null;
-                currentSuggestions = [];
-            }
-
-            function selectSuggestion(index) {
-                if (!currentInput || !currentSuggestions[index]) return;
-                var chosen = currentSuggestions[index];
-
-                var val = currentInput.value;
-                var before = val.substring(0, wordBoundary.start);
-                var after = val.substring(wordBoundary.end);
-                currentInput.value = before + chosen + after;
-
-                var newPos = wordBoundary.start + chosen.length;
-                currentInput.setSelectionRange(newPos, newPos);
-
-                $(currentInput).trigger('change');
-                hide();
-            }
-
-            function handleKeyDown(e, input) {
-                if (!$menu || !$menu.is(':visible')) return;
-
-                var key = e.key;
-
-                if (key >= '1' && key <= '5') {
-                    var idx = parseInt(key, 10) - 1;
-                    if (idx < currentSuggestions.length) {
-                        e.preventDefault();
-                        selectSuggestion(idx);
-                        return;
-                    }
-                }
-
-                if (key === 'ArrowDown') {
-                    e.preventDefault();
-                    activeIndex = (activeIndex + 1) % currentSuggestions.length;
-                    $menu.find('li').removeClass('active').eq(activeIndex).addClass('active');
-                } else if (key === 'ArrowUp') {
-                    e.preventDefault();
-                    activeIndex = (activeIndex - 1 + currentSuggestions.length) % currentSuggestions.length;
-                    $menu.find('li').removeClass('active').eq(activeIndex).addClass('active');
-                } else if (key === 'Enter' || key === 'Tab') {
-                    e.preventDefault();
-                    selectSuggestion(activeIndex);
-                } else if (key === 'Escape') {
-                    hide();
-                }
-            }
-
-            return {
-                init: init,
-                show: show,
-                hide: hide,
-                getCurrentWord: getCurrentWord,
-                handleKeyDown: handleKeyDown
-            };
-        })();
-
-        // 6. Attach suggestion dropdown to Bengali input fields
-        function attachBanglaInputSuggestions(selector) {
-            TranslitDropdown.init();
-
-            var debounceTimer;
-
-            $(selector).on('keydown', function (e) {
-                TranslitDropdown.handleKeyDown(e, this);
-            });
-
-            $(selector).on('input', function () {
-                var input = this;
-                var boundary = TranslitDropdown.getCurrentWord(input);
-
-                if (!boundary || !boundary.word) {
-                    TranslitDropdown.hide();
-                    return;
-                }
-
-                clearTimeout(debounceTimer);
-                debounceTimer = setTimeout(async function () {
-                    var suggestions = await getTransliterationSuggestions(boundary.word, 5);
-                    if ($(input).is(':focus')) {
-                        TranslitDropdown.show(input, suggestions, boundary);
-                    }
-                }, 180);
-            });
-
-            $(selector).on('blur', function () {
-                setTimeout(function () {
-                    TranslitDropdown.hide();
-                }, 200);
-            });
-        }
-
         $(document).ready(function () {
             // Auto-transliterate English to Bangla fields
             bindAutoTransliteration('#edit_company_name', '#edit_company_name_bn');
             bindAutoTransliteration('#edit_owner_name', '#edit_owner_name_bn');
+            bindAutoTransliteration('#edit_full_address', '#edit_full_address_bn');
 
-            // Interactive 5-suggestion dropdown when typing directly in Bangla fields
-            attachBanglaInputSuggestions('#edit_company_name_bn, #edit_owner_name_bn');
+            // Interactive suggestion dropdown when typing directly in Bangla fields
+            attachBanglaInputSuggestions('#edit_company_name_bn, #edit_owner_name_bn, #edit_full_address_bn');
         });
 
         @if (!empty($errors->all()))

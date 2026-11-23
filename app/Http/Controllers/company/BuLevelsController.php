@@ -76,11 +76,11 @@ class BuLevelsController extends Controller
                         $constraint->aspectRatio();
                     });
 
-                    $image_name = str_replace(' ', '', (now()->format('dmY-').time())).'.'.$request_image->getClientOriginalExtension();
+                    $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->getClientOriginalExtension();
                     // dd($image_path.$image_name);
-                    $image->save($image_path.$image_name);
+                    $image->save($image_path . $image_name);
 
-                    $request->merge(['bu_logo_path' => '/resources/images/companylogo/'.$image_name]);
+                    $request->merge(['bu_logo_path' => '/resources/images/companylogo/' . $image_name]);
 
                     if (company_bu_levels::create($request->all())) {
                         $notify = ['messege' => 'Image uploaded and save successfully.', 'alert-type' => 's'];
@@ -105,7 +105,7 @@ class BuLevelsController extends Controller
                 $request_image = $request->file('buLogo');
 
                 $empdata = company_bu_levels::find($request->buID);
-                $filePath = public_path().$empdata->bu_logo_path;
+                $filePath = public_path() . $empdata->bu_logo_path;
                 File::delete($filePath);
                 try {
 
@@ -116,17 +116,20 @@ class BuLevelsController extends Controller
                         File::makeDirectory($image_path);
                     }
 
-                    $image_name = str_replace(' ', '', (now()->format('dmY-').time())).'.'.$request_image->getClientOriginalExtension();
+                    $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->getClientOriginalExtension();
 
                     $image->resize(null, 512, function ($constraint) {
                         $constraint->aspectRatio();
                     });
 
-                    $image->save($image_path.$image_name);
+                    $image->save($image_path . $image_name);
 
                     company_bu_levels::find($request->buID)->update(
                         [
                             'bu_name' => $request->bu_name,
+                            'bu_name_bn' => $request->bu_name_bn,
+                            'bu_owner_name' => $request->bu_owner_name,
+                            'bu_owner_name_bn' => $request->bu_owner_name_bn,
                             'bu_code' => $request->bu_code,
                             'bu_business_type' => $request->bu_business_type,
                             'bu_establishment' => $request->bu_establishment,
@@ -137,8 +140,9 @@ class BuLevelsController extends Controller
                             'bu_contact_mobile' => $request->bu_contact_mobile,
                             'bu_contact_email' => $request->bu_contact_email,
                             'bu_full_address' => $request->bu_full_address,
+                            'bu_full_address_bn' => $request->bu_full_address_bn,
                             'bu_multi_org' => $request->bu_multi_org,
-                            'bu_logo_path' => $image_path.$image_name,
+                            'bu_logo_path' => $image_path . $image_name,
                         ]
                     );
                 } catch (Exception $e) {
@@ -164,6 +168,7 @@ class BuLevelsController extends Controller
                         'bu_contact_mobile' => $request->bu_contact_mobile,
                         'bu_contact_email' => $request->bu_contact_email,
                         'bu_full_address' => $request->bu_full_address,
+                        'bu_full_address_bn' => $request->bu_full_address_bn,
                         'bu_multi_org' => $request->bu_multi_org,
                     ]
                 );
@@ -182,7 +187,7 @@ class BuLevelsController extends Controller
             $request_image = $request->file('buLogo');
 
             $empdata = company_bu_levels::find($request->buID);
-            $filePath = public_path().$empdata->bu_logo_path;
+            $filePath = public_path() . $empdata->bu_logo_path;
             File::delete($filePath);
 
             try {
@@ -194,13 +199,13 @@ class BuLevelsController extends Controller
                     File::makeDirectory($image_path);
                 }
 
-                $image_name = str_replace(' ', '', (now()->format('dmY-').time())).'.'.$request_image->getClientOriginalExtension();
+                $image_name = str_replace(' ', '', (now()->format('dmY-') . time())) . '.' . $request_image->getClientOriginalExtension();
 
                 $image->resize(null, 512, function ($constraint) {
                     $constraint->aspectRatio();
                 });
 
-                $image->save($image_path.$image_name);
+                $image->save($image_path . $image_name);
 
                 company_bu_levels::find($request->buID)->update(
                     [
@@ -218,8 +223,9 @@ class BuLevelsController extends Controller
                         'bu_contact_mobile' => $request->bu_contact_mobile,
                         'bu_contact_email' => $request->bu_contact_email,
                         'bu_full_address' => $request->bu_full_address,
+                        'bu_full_address_bn' => $request->bu_full_address_bn,
                         'bu_multi_org' => $request->bu_multi_org,
-                        'bu_logo_path' => '/resources/images/companylogo/'.$image_name,
+                        'bu_logo_path' => '/resources/images/companylogo/' . $image_name,
                     ]
                 );
             } catch (Exception $e) {
@@ -231,11 +237,13 @@ class BuLevelsController extends Controller
             $notify = ['messege' => 'Data Updated successfully', 'alert-type' => 's'];
 
             return redirect()->route('go_bulevel')->with($notify);
-
         } else {
             company_bu_levels::find($request->buID)->update(
                 [
                     'bu_name' => $request->bu_name,
+                    'bu_name_bn' => $request->bu_name_bn,
+                    'bu_owner_name' => $request->bu_owner_name,
+                    'bu_owner_name_bn' => $request->bu_owner_name_bn,
                     'bu_code' => $request->bu_code,
                     'bu_business_type' => $request->bu_business_type,
                     'bu_establishment' => $request->bu_establishment,
@@ -246,6 +254,7 @@ class BuLevelsController extends Controller
                     'bu_contact_mobile' => $request->bu_contact_mobile,
                     'bu_contact_email' => $request->bu_contact_email,
                     'bu_full_address' => $request->bu_full_address,
+                    'bu_full_address_bn' => $request->bu_full_address_bn,
                     'bu_multi_org' => $request->bu_multi_org,
                 ]
             );
@@ -253,7 +262,6 @@ class BuLevelsController extends Controller
 
             return redirect()->route('go_bulevel')->with($notify);
         }
-
     }
 
     public function del_bu($id)
@@ -263,14 +271,14 @@ class BuLevelsController extends Controller
 
         //delete main file
         if ($empdata->bu_logo_path) {
-            $filePath = public_path().$empdata->bu_logo_path;
+            $filePath = public_path() . $empdata->bu_logo_path;
             File::delete($filePath);
         }
 
         //delete all image from sbu
         foreach ($sbudata as $sbu) {
             if ($sbu->sbu_logo_path) {
-                $filePath = public_path().$sbu->sbu_logo_path;
+                $filePath = public_path() . $sbu->sbu_logo_path;
                 File::delete($filePath);
             }
         }
@@ -285,6 +293,31 @@ class BuLevelsController extends Controller
 
             return back()->with($notify);
         }
+    }
 
+    public function updateStatus(Request $request)
+    {
+        $request->validate([
+            'company_type' => 'required|in:bu,sbu,bo',
+            'company_id'   => 'required|integer',
+            'status'       => 'required|in:Active,Inactive',
+        ]);
+
+        switch ($request->company_type) {
+            case 'bu':
+                company_bu_levels::where('id', $request->company_id)->update(['status' => $request->status]);
+                break;
+            case 'sbu':
+                company_sbu_levels::where('id', $request->company_id)->update(['status' => $request->status]);
+                break;
+            case 'bo':
+                company_brand_levels::where('id', $request->company_id)->update(['status' => $request->status]);
+                break;
+        }
+
+        return redirect()->route('go_bulevel')->with([
+            'messege' => 'Company status updated successfully.',
+            'alert-type' => 's'
+        ]);
     }
 }
