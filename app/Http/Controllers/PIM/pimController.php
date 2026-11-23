@@ -166,7 +166,7 @@ class pimController extends Controller
 
         $logoUrl = asset('resources/images/Government_Seal_of_Bangladesh.svg');
 
-        return view('PIM.report', compact(
+        return view('PIM.serviceBook', compact(
             'employee',
             'health',
             'references',
