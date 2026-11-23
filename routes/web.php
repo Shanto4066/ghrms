@@ -64,6 +64,8 @@ use App\Http\Controllers\Attendance\LateAttendanceApplicationController;
 use App\Http\Controllers\Confirmation\ConfirmationController;
 use App\Http\Controllers\Attendance\LateAttendanceApplicationApproveController;
 use App\Http\Controllers\Transfer\TransferController;
+use App\Http\Controllers\Policy\MyPolicyController;
+use App\Http\Controllers\Policy\PolicyAdminController;
 
 /*
 |--------------------------------------------------------------------------
@@ -339,6 +341,31 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::get('/transfer/{id}/view', [TransferController::class, 'show'])->name('transfer.show');
     Route::get('/transfer/salary-context/{emp}', [TransferController::class, 'salaryContext'])->name('transfer.salary-context');
     Route::get('/transfer/company-policy', [TransferController::class, 'companyPolicy'])->name('transfer.company-policy');
+
+    // Policy & Advisory — employee side (route names policy.my.* stay open while acceptance is pending)
+    Route::get('/policy/pending', [MyPolicyController::class, 'pending'])->name('policy.my.pending');
+    Route::get('/policy/my', [MyPolicyController::class, 'index'])->name('policy.my.index');
+    Route::get('/policy/my/{policy}', [MyPolicyController::class, 'show'])->name('policy.my.show');
+    Route::post('/policy/my/{policy}/accept', [MyPolicyController::class, 'accept'])->name('policy.my.accept');
+    Route::get('/policy/my/{policy}/attachment', [MyPolicyController::class, 'attachment'])->name('policy.my.attachment');
+    Route::get('/policy/my/{policy}/form', [MyPolicyController::class, 'form'])->name('policy.my.form');
+
+    // Policy & Advisory — admin side
+    Route::get('/policy/manage', [PolicyAdminController::class, 'index'])->name('policy.admin.index');
+    Route::get('/policy/manage/create', [PolicyAdminController::class, 'create'])->name('policy.admin.create');
+    Route::post('/policy/manage', [PolicyAdminController::class, 'store'])->name('policy.admin.store');
+    Route::get('/policy/manage/{policy}', [PolicyAdminController::class, 'show'])->name('policy.admin.show');
+    Route::get('/policy/manage/{policy}/edit', [PolicyAdminController::class, 'edit'])->name('policy.admin.edit');
+    Route::post('/policy/manage/{policy}/update', [PolicyAdminController::class, 'update'])->name('policy.admin.update');
+    Route::post('/policy/manage/{policy}/status', [PolicyAdminController::class, 'status'])->name('policy.admin.status');
+    Route::post('/policy/manage/{policy}/delete', [PolicyAdminController::class, 'destroy'])->name('policy.admin.destroy');
+    Route::get('/policy/manage/{policy}/employees', [PolicyAdminController::class, 'employees'])->name('policy.admin.employees');
+    Route::post('/policy/manage/{policy}/employees/{emp}/accept', [PolicyAdminController::class, 'manualAccept'])->whereNumber('emp')->name('policy.admin.manual-accept');
+    Route::post('/policy/manage/{policy}/employees/{emp}/revoke', [PolicyAdminController::class, 'revoke'])->whereNumber('emp')->name('policy.admin.revoke');
+    Route::post('/policy/manage/{policy}/revoke-all', [PolicyAdminController::class, 'revokeAll'])->name('policy.admin.revoke-all');
+    Route::get('/policy/manage/{policy}/form/{emp?}', [PolicyAdminController::class, 'form'])->whereNumber('emp')->name('policy.admin.form');
+    Route::get('/policy/manage/{policy}/attachment', [PolicyAdminController::class, 'attachment'])->name('policy.admin.attachment');
+
     //Salary
     Route::get('/salary-process-index', [SalaryProcessDController::class, 'index'])->name('payroll.salary.process.index');
     Route::post('/SalaryProcess', [SalaryProcessDController::class, 'SalaryProcess'])->name('SalaryProcess');
