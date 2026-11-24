@@ -13,10 +13,10 @@ $uri = urldecode(
 // built-in PHP web server. This provides a convenient way to test a Laravel
 // application without having installed a "real" web server software here.
 //
-// Production serves this app from the project root (root index.php + .htaccess),
-// so asset URLs like /resources/js/x.js and /public/... resolve against the
-// project root. Mirror that locally so `php artisan serve` loads the same files
-// instead of the stale, gitignored copy under public/resources.
+// Tracked JS/CSS lives in resources/js and resources/css; the deploy workflow
+// copies them into public/resources (gitignored) on the live server. Serve the
+// tracked files from the project root locally so `php artisan serve` loads the
+// same versions instead of the stale local copy under public/resources.
 $rootFile = realpath(__DIR__.$uri);
 $isSafe = $rootFile !== false
     && is_file($rootFile)
