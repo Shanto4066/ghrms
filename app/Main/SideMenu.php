@@ -676,6 +676,29 @@ class SideMenu
                 ],
             ],
 
+            'Policy_Advisory' => [
+                'icon'     => 'shield',
+                'title'    => 'Policy & Advisory',
+                'sub_menu' => [
+                    'my_policies'     => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'policy.my.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'My Policies',
+                    ],
+                    'manage_policies' => [
+                        'icon'       => 'airplay',
+                        'route_name' => 'policy.admin.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Manage Policies',
+                    ],
+                ],
+            ],
+
             'Reports'       => [
                 'icon'       => 'clipboard',
                 'route_name' => 'system.reports.index',
