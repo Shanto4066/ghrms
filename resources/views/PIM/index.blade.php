@@ -358,7 +358,7 @@
                         <a href="" onclick="document.getElementById('upload').click(); return false">
                             <div class="w-32 h-32 flex-none image-fit position-relative">
                                 <img alt="Rubick" id="blah"
-                                    onerror="this.src={{ asset('resources/images/appimages/camera.png') }}"
+                                    onerror="this.onerror=null;this.src='{{ asset('resources/images/appimages/camera.png') }}'"
                                     class="rounded-circle border border-info p-1"
                                     @isset($emp)
 
