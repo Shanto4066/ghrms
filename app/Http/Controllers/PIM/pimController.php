@@ -83,7 +83,13 @@ class pimController extends Controller
         $salaryDetails = DB::table('salary_ds as ds')
             ->join('payroll_items as pi', 'pi.id', '=', 'ds.payroll_item_id')
             ->where('ds.emp_mid', $emp)
-            ->select('ds.salary_mid', 'ds.type', 'ds.amount', 'pi.item_name')
+            ->select(
+                'ds.salary_mid',
+                'ds.type',
+                'pi.item_name',
+                DB::raw('SUM(ds.amount) as amount')
+            )
+            ->groupBy('ds.salary_mid', 'ds.type', 'ds.payroll_item_id', 'pi.item_name')
             ->get()
             ->groupBy('salary_mid');
 

@@ -616,8 +616,8 @@
         </tr>
         @endfor
     </table>
-    <div class="p1-sign-footer">
-        <span><em>{{ $empName }}</em></span>
+    <div class="sign">
+        <span>{{ $empName }}</span>
         <span>পৃষ্ঠা {{ $en2bn($pgNum) }}</span>
     </div>
 </section>
@@ -642,31 +642,95 @@
     <h2>তৃতীয় অংশ: চাকরির রেকর্ড, মজুরি ও ভাতা ({{ $partLabel }})</h2>
     <div class="wide"><table>
         <tr>
-            <th>বর্তমান পদে যোগদানের তারিখ<small>(১)</small></th>
-            <th>পদবী ও কার্ড নং<small>(২)</small></th>
-            <th class="c">মূল মজুরি<small>(৩)</small></th>
-            <th class="c">বাড়িভাড়া<small>(৪)</small></th>
-            <th class="c">চিকিৎসা ভাতা<small>(৫)</small></th>
-            <th class="c">যাতায়াত<small>(৬)</small></th>
-            <th class="c">অন্যান্য ভাতা<small>(৭)</small></th>
-            <th class="c">মোট প্রভিডেন্ড ফান্ড<small>(৮)</small></th>
-            <th class="c">শ্রমিকের প্রদেয় চাঁদা<small>(৯)</small></th>
-            <th class="c">মালিকের প্রদেয় চাঁদা<small>(১০)</small></th>
-            <th class="c">মালিকের স্বাক্ষর<small>(১১)</small></th>
-            <th class="c">শ্রমিকের স্বাক্ষর/টিপসই<small>(১২)</small></th>
+            <th class="c" rowspan="2" >বর্তমান পদে যোগদানের তারিখ<small>(১)</small></th>
+            <th class="c" rowspan="2">পদবী ও কার্ড নং<small>(২)</small></th>
+            <th class="c" colspan="4">মাসিক মজুরির হার <br>(টাকা)</br><small>(৩)</small></th>
+            <!-- <th class="c">মূল মজুরি<small>(৩)</small></th> -->
+            <th class="c" rowspan="2">অন্যান্য ভাতা<small>(৪)</small></th>
+            <th class="c" rowspan="2">মোট প্রভিডেন্ড ফান্ড<small>(৫)</small></th>
+            <th class="c" rowspan="2">শ্রমিকের প্রদেয় চাঁদা<small>(৬)</small></th>
+            <th class="c" rowspan="2">মালিকের প্রদেয় চাঁদা<small>(৭)</small></th>
+            <th class="c" rowspan="2">মালিকের স্বাক্ষর<small>(৮)</small></th>
+            <th class="c" rowspan="2">শ্রমিকের স্বাক্ষর/টিপসই<small>(৯)</small></th>
+        </tr>
+        <tr>
+            <th class="c">মূল মজুরি</th>
+            <th class="c">বাড়িভাড়া</th>
+            <th class="c">চিকিৎসা</th>
+            <th class="c">বোনাস (যদি থাকে)</th>
         </tr>
         @foreach ($chunk as $row)
         @php
-            $items      = $salaryDetails->get($row->id, collect());
-            $basic      = $items->first(fn($i) => $i->type == 1 || stripos($i->item_name, 'basic') !== false || mb_stripos($i->item_name, 'মূল') !== false);
-            $house      = $items->first(fn($i) => stripos($i->item_name, 'house') !== false || stripos($i->item_name, 'rent') !== false || mb_stripos($i->item_name, 'বাড়ি') !== false);
-            $medical    = $items->first(fn($i) => stripos($i->item_name, 'medical') !== false || mb_stripos($i->item_name, 'চিকিৎসা') !== false);
-            $conveyance = $items->first(fn($i) => stripos($i->item_name, 'conveyance') !== false || stripos($i->item_name, 'transport') !== false || mb_stripos($i->item_name, 'যাতায়াত') !== false);
+            $items = $salaryDetails->get($row->id, collect());
 
-            $basicAmt = $basic      ? $en2bn(number_format($basic->amount, 0))      : '—';
-            $houseAmt = $house      ? $en2bn(number_format($house->amount, 0))       : '—';
-            $medAmt   = $medical    ? $en2bn(number_format($medical->amount, 0))     : '—';
-            $convAmt  = $conveyance ? $en2bn(number_format($conveyance->amount, 0))  : '—';
+            // 1. Basic Salary (মূল মজুরি) - Sum across all companies
+            $basicSum = $items->filter(fn($i) => 
+                stripos($i->item_name, 'basic') !== false || 
+                mb_stripos($i->item_name, 'মূল') !== false
+            )->sum('amount');
+
+            // 2. House Rent (বাড়িভাড়া) - Sum across all companies
+            $houseSum = $items->filter(fn($i) => 
+                stripos($i->item_name, 'house') !== false || 
+                stripos($i->item_name, 'rent') !== false || 
+                mb_stripos($i->item_name, 'বাড়ি') !== false
+            )->sum('amount');
+
+            // 3. Medical Allowance (চিকিৎসা) - Sum across all companies
+            $medSum = $items->filter(fn($i) => 
+                stripos($i->item_name, 'medical') !== false || 
+                mb_stripos($i->item_name, 'চিকিৎসা') !== false
+            )->sum('amount');
+
+            // 4. Bonus / Conveyance (বোনাস / যাতায়াত) - Sum across all companies
+            /*$bonusSum = $items->filter(fn($i) => 
+                stripos($i->item_name, 'bonus') !== false || 
+                mb_stripos($i->item_name, 'বোনাস') !== false ||
+                stripos($i->item_name, 'conveyance') !== false || 
+                stripos($i->item_name, 'transport') !== false || 
+                mb_stripos($i->item_name, 'যাতায়াত') !== false
+            )->sum('amount');*/
+
+            // 5. Other Allowances (অন্যান্য ভাতা - কলাম ৪): Type 2 (Allowance) or other non-core allowance items
+            $otherAllowanceSum = $items->filter(function($i) {
+                if ((int)$i->type === 2) return true;
+                $name = $i->item_name;
+                $isCore = (
+                    stripos($name, 'basic') !== false || mb_stripos($name, 'মূল') !== false ||
+                    stripos($name, 'house') !== false || stripos($name, 'rent') !== false || mb_stripos($name, 'বাড়ি') !== false ||
+                    stripos($name, 'medical') !== false || mb_stripos($name, 'চিকিৎসা') !== false ||
+                    stripos($name, 'bonus') !== false || mb_stripos($name, 'বোনাস') !== false
+                    
+                );
+                return !$isCore && (int)$i->type !== 3;
+            })->sum('amount');
+
+            // 6. Provident Fund (প্রভিডেন্ড ফান্ড - কলাম ৫, ৬, ৭)
+            $workerPfSum = $items->filter(fn($i) => 
+                (int)$i->type === 3 && (
+                    stripos($i->item_name, 'pf') !== false || 
+                    stripos($i->item_name, 'provident') !== false || 
+                    mb_stripos($i->item_name, 'ভবিষ্য') !== false || 
+                    mb_stripos($i->item_name, 'তহবিল') !== false
+                )
+            )->sum('amount');
+
+            $employerPfSum = $workerPfSum;
+            $totalPfSum    = $workerPfSum + $employerPfSum;
+
+            // Sum of ALL deduction types across all companies (PF, AIT, Loan, Others, etc.)
+            $allDeductionsSum = $items->filter(fn($i) => (int)$i->type === 3)->sum('amount');
+
+            // Formatted amounts in Bengali
+            $basicAmt   = $basicSum > 0          ? $en2bn(number_format($basicSum, 0))          : '—';
+            $houseAmt   = $houseSum > 0          ? $en2bn(number_format($houseSum, 0))          : '—';
+            $medAmt     = $medSum > 0            ? $en2bn(number_format($medSum, 0))            : '—';
+            // $bonusAmt   = $bonusSum > 0          ? $en2bn(number_format($bonusSum, 0))          : '—';
+            $allowAmt   = $otherAllowanceSum > 0 ? $en2bn(number_format($otherAllowanceSum, 0)) : '—';
+            $totalPf    = $totalPfSum > 0        ? $en2bn(number_format($totalPfSum, 0))        : '—';
+            $workerPf   = $workerPfSum > 0       ? $en2bn(number_format($workerPfSum, 0))       : '—';
+            $employerPf = $employerPfSum > 0     ? $en2bn(number_format($employerPfSum, 0))     : '—';
+            $allDeductions = $allDeductionsSum > 0 ? $en2bn(number_format($allDeductionsSum, 0)) : '—';
 
             $effDate      = $row->effective_from ? $formatDateBn($row->effective_from) : '—';
             $desigAndCard = $desigBn . ' / ' . $en2bn($cardNo);
@@ -677,11 +741,11 @@
             <td class="c">{{ $basicAmt }}</td>
             <td class="c">{{ $houseAmt }}</td>
             <td class="c">{{ $medAmt }}</td>
-            <td class="c">{{ $convAmt }}</td>
             <td class="c">—</td>
-            <td class="c">—</td>
-            <td class="c">—</td>
-            <td class="c">—</td>
+            <td class="c">{{ $allowAmt }}</td>
+            <td class="c">{{ $totalPf }}</td>
+            <td class="c">{{ $allDeductions }}</td>
+            <td class="c">{{ $employerPf }}</td>
             <td class="c">&nbsp;</td>
             <td class="c">&nbsp;</td>
         </tr>
@@ -704,7 +768,7 @@
         @endfor
     </table></div>
     <div class="sign">
-        <span><em>{{ $empName }}</em></span>
+        <span>{{ $empName }}</span>
         <span>পৃষ্ঠা {{ $en2bn($pgNum) }}</span>
     </div>
 </section>
@@ -772,7 +836,7 @@
         @endfor
     </table></div>
     <div class="sign">
-        <span><em>{{ $empName }}</em></span>
+        <span>{{ $empName }}</span>
         <span>পৃষ্ঠা {{ $en2bn($pgNum) }}</span>
     </div>
 </section>
@@ -823,7 +887,7 @@
     <p class="note">অসদাচরণের অভিযোগ প্রমাণিত না হওয়া পর্যন্ত লেখা যাবে না [বিধি ২১(২)]।</p>
     @endif
     <div class="sign">
-        <span><em>{{ $empName }}</em></span>
+        <span>{{ $empName }}</span>
         <span>পৃষ্ঠা {{ $en2bn($pgNum) }}</span>
     </div>
 </section>
