@@ -467,8 +467,9 @@ class LeaveEntitlementController extends Controller
         $to          = $request->to;
         $employee_id = $request->employee_id;
         $leavetypes  = LeaveEntitlement::where('emp_mid', $employee_id)
-                    ->where('from_date', $from)
-                    ->where('to_date', $to)
+                    // entitlement period overlaps the selected range
+                    ->whereDate('from_date', '<=', $to)
+                    ->whereDate('to_date', '>=', $from)
                     ->leftJoin('leave_types', 'leave_entitlements.leave_type_id', '=', 'leave_types.id')
                     ->select('leave_types.leave_name as leave_name','leave_types.id as leave_type_id','leave_entitlements.id as ent_id')
                     ->get();
