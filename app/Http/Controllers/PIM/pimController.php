@@ -129,16 +129,40 @@ class pimController extends Controller
             }
         }
 
-        // Leave records (approved)
-        $leaves = DB::table('leaves as l')
-            ->leftJoin('leave_types as lt', 'lt.id', '=', 'l.leave_type_id')
-            ->where('l.emp_mid', $emp)
-            ->where('l.status', 4) // Approved
-            ->orderByDesc('l.from_date')
-            ->limit(10)
-            ->select('l.*', 'lt.leave_name')
-            ->get();
+        // Leave records
+        // $leaves = DB::table('leaves as l')
+        //     ->leftJoin('leave_types as lt', 'lt.id', '=', 'l.leave_type_id')
+        //     ->where('l.emp_mid', $emp)
+        //     ->where('l.status', 4) // Approved
+        //     ->orderByDesc('l.from_date')
+        //     ->limit(10)
+        //     ->select('l.*', 'lt.leave_name')
+        //     ->get();
 
+        $leavePeriods = DB::table('leave_periods')
+            ->orderBy('from_date', 'asc')
+            ->get();
+        $leaveBalances = DB::table('leave_balance')
+            ->where('emp_id', $emp)
+            ->get()
+            ->groupBy('year');
+        $yearlyLeaveRecords = collect();
+        foreach ($leavePeriods as $period) {
+            $year = date('Y', strtotime($period->from_date));
+            $balances = $leaveBalances->get($year, collect());
+            // Loop through whatever leave types this employee has for this period
+            foreach ($balances as $b) {
+                $yearlyLeaveRecords->push((object) [
+                    'from_date'  => $period->from_date,
+                    'to_date'    => $period->to_date,
+                    'year'       => $year,
+                    'leave_name' => $b->leave_name,
+                    'allocation' => $b->allocation,
+                    'used'       => $b->used,
+                    'balance'    => $b->balance,
+                ]);
+            }
+        }
         // Conduct / Appraisal records
         $conducts   = collect();
         $appraisals = DB::table('emp_appraisal_scores')
@@ -183,9 +207,9 @@ class pimController extends Controller
             'company_address',
             'authority_name',
             'authority_name_bn',
-            'leaves',
+            'yearlyLeaveRecords',
             'conducts',
-            'logoUrl'
+            'logoUrl',
         ));
     }
 

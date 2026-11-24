@@ -52,7 +52,7 @@
         pointer-events: none;
     }
     .cover h1 {
-        font-size: 2.4rem;
+        font-size: 2rem;
         margin: 0.4rem 0;
     }
     .cover .meta {
@@ -66,7 +66,7 @@
     }
     .sub {
         opacity: 0.85;
-        font-size: 0.9rem;
+        font-size: 0.78rem;
     }
     .hd {
         font-size: 0.78rem;
@@ -417,7 +417,12 @@
     $wagesPageCount  = max(4, $salaryChunks->count());
 
     // Leave chunks
-    $leaveChunks    = $leaves->count() > 0 ? $leaves->chunk($RPP) : collect();
+    // $leaveChunks    = $leaves->count() > 0 ? $leaves->chunk($RPP) : collect();
+    // $leavePageCount = max(4, $leaveChunks->count());
+
+    $leaveChunks    = isset($yearlyLeaveRecords) && $yearlyLeaveRecords->count() > 0 
+        ? $yearlyLeaveRecords->chunk($RPP) 
+        : collect();
     $leavePageCount = max(4, $leaveChunks->count());
 
     // Conduct chunks
@@ -589,7 +594,7 @@
             <th class="c">যোগদানের তারিখ<small>(৩)</small></th>
             <th class="c">চাকরি ত্যাগ/অবসানের তারিখ<small>(৪)</small></th>
             <th class="c">ত্যাগ/অবসানের ধরণ/কারণ<small>(৫)</small></th>
-            <th class="c">মালিকের স্বাক্ষর<small>(৬)</small></th>
+            <th class="c">মালিকের/ প্রাধিকার প্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৬)</small></th>
             <th class="c">শ্রমিকের স্বাক্ষর/টিপসই<small>(৭)</small></th>
         </tr>
         @foreach ($chunk as $row)
@@ -650,7 +655,7 @@
             <th class="c" rowspan="2">মোট প্রভিডেন্ড ফান্ড<small>(৫)</small></th>
             <th class="c" rowspan="2">শ্রমিকের প্রদেয় চাঁদা<small>(৬)</small></th>
             <th class="c" rowspan="2">মালিকের প্রদেয় চাঁদা<small>(৭)</small></th>
-            <th class="c" rowspan="2">মালিকের স্বাক্ষর<small>(৮)</small></th>
+            <th class="c" rowspan="2">মালিকের/ প্রাধিকার প্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৮)</small></th>
             <th class="c" rowspan="2">শ্রমিকের স্বাক্ষর/টিপসই<small>(৯)</small></th>
         </tr>
         <tr>
@@ -793,32 +798,34 @@
     <h2>চতুর্থ অংশ: ভোগকৃত ছুটির বিবরণ ({{ $partLabel }})</h2>
     <div class="wide"><table>
         <tr>
-            <th>হইতে<small>(১)</small></th>
-            <th>পর্যন্ত<small>(২)</small></th>
+            <th class="c">হইতে<small>(১)</small></th>
+            <th class="c">পর্যন্ত<small>(২)</small></th>
             <th class="c">মোট<small>(৩)</small></th>
             <th class="c">অভোগকৃত পাওনা<small>(৪)</small></th>
             <th class="c">নগদায়ন (দিন)<small>(৫)</small></th>
-            <th>নগদায়নের তারিখ<small>(৬)</small></th>
+            <th class="c">নগদায়নের তারিখ<small>(৬)</small></th>
             <th class="c">অবশিষ্ট পাওনা<small>(৭)</small></th>
-            <th class="c">মালিকের স্বাক্ষর<small>(৮)</small></th>
+            <th class="c">মালিকের/ প্রাধিকার প্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৮)</small></th>
             <th class="c">শ্রমিকের স্বাক্ষর/টিপসই<small>(৯)</small></th>
         </tr>
-        @foreach ($chunk as $leave)
+        @foreach ($chunk as $row)
         @php
-            $fDate = $leave->from_date ? $formatDateBn($leave->from_date) : '—';
-            $tDate = $leave->to_date   ? $formatDateBn($leave->to_date)   : '—';
-            $days  = $leave->days_count ? $en2bn($leave->days_count)      : '—';
+            $fDate   = $row->from_date ? $formatDateBn($row->from_date) : '—';
+            $tDate   = $row->to_date   ? $formatDateBn($row->to_date)   : '—';
+            $alloc   = $en2bn($row->allocation);
+            $used    = $en2bn($row->used);
+            $balance = $en2bn($row->balance);
         @endphp
         <tr>
             <td>{{ $fDate }}</td>
             <td>{{ $tDate }}</td>
-            <td class="c">{{ $days }}</td>
+            <td class="c">{{ $row->leave_name }} ({{ $alloc }})</td>
+            <td class="c">{{ $used }}</td>
             <td class="c">—</td>
             <td class="c">—</td>
-            <td>—</td>
-            <td class="c">—</td>
-            <td class="c"></td>
-            <td class="c"></td>
+            <td class="c">{{ $balance }}</td>
+            <td class="c">&nbsp;</td>
+            <td class="c">&nbsp;</td>
         </tr>
         @endforeach
         @for ($e = 0; $e < $emptyRows; $e++)
@@ -863,7 +870,7 @@
         <tr>
             <th>তারিখ<small>(১)</small></th>
             <th>আচরণ সম্পর্কিত বিবরণ<small>(২)</small></th>
-            <th class="c">মালিক/ক্ষমতাপ্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৩)</small></th>
+            <th class="c">মালিকের/ প্রাধিকার প্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৩)</small></th>
             <th class="c">শ্রমিকের টিপসই<small>(৪)</small></th>
         </tr>
         @foreach ($chunk as $conduct)
@@ -915,7 +922,7 @@
 ═══════════════════════════════════════════════ --}}
 <section class="page cover">
     <p class="sub">পেছনের মলাট</p>
-    <h2 style="font-size:1.1rem">হারানো বই পাওয়া গেলে ফেরত দিন:</h2>
+    <h2 style="font-size:1rem; color: #f3f6f3;">হারানো বই পাওয়া গেলে ফেরত দিন:</h2>
     <div class="meta">
         <p>{{ $compDisplay }}, মানবসম্পদ বিভাগ</p>
         <p>বই নং: <span class="num">{{ $bookNo }}</span></p>
