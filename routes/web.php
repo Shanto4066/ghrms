@@ -354,6 +354,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::get('/policy/manage', [PolicyAdminController::class, 'index'])->name('policy.admin.index');
     Route::get('/policy/manage/create', [PolicyAdminController::class, 'create'])->name('policy.admin.create');
     Route::post('/policy/manage', [PolicyAdminController::class, 'store'])->name('policy.admin.store');
+    Route::get('/policy/manage/employee-search', [PolicyAdminController::class, 'employeeSearch'])->name('policy.admin.employee-search');
     Route::get('/policy/manage/{policy}', [PolicyAdminController::class, 'show'])->name('policy.admin.show');
     Route::get('/policy/manage/{policy}/edit', [PolicyAdminController::class, 'edit'])->name('policy.admin.edit');
     Route::post('/policy/manage/{policy}/update', [PolicyAdminController::class, 'update'])->name('policy.admin.update');
@@ -364,6 +365,10 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::post('/policy/manage/{policy}/employees/{emp}/revoke', [PolicyAdminController::class, 'revoke'])->whereNumber('emp')->name('policy.admin.revoke');
     Route::post('/policy/manage/{policy}/revoke-all', [PolicyAdminController::class, 'revokeAll'])->name('policy.admin.revoke-all');
     Route::get('/policy/manage/{policy}/form/{emp?}', [PolicyAdminController::class, 'form'])->whereNumber('emp')->name('policy.admin.form');
+    Route::get('/policy/manage/{policy}/view', [PolicyAdminController::class, 'view'])->name('policy.admin.view');
+    Route::post('/policy/manage/{policy}/bulk/prepare', [PolicyAdminController::class, 'bulkPrepare'])->name('policy.admin.bulk.prepare');
+    Route::post('/policy/manage/{policy}/bulk/{token}/chunk', [PolicyAdminController::class, 'bulkChunk'])->name('policy.admin.bulk.chunk');
+    Route::get('/policy/manage/{policy}/bulk/{token}/pdf', [PolicyAdminController::class, 'bulkPdf'])->name('policy.admin.bulk.pdf');
     Route::get('/policy/manage/{policy}/attachment', [PolicyAdminController::class, 'attachment'])->name('policy.admin.attachment');
 
     //Salary

@@ -16,13 +16,6 @@
         .pa-scope .nav-tabs .nav-link { color: var(--pa-muted); font-weight: 600; }
         .pa-scope .nav-tabs .nav-link.active { color: var(--pa-text); background: var(--pa-surface); border-color: var(--pa-soft-border) var(--pa-soft-border) transparent; }
         .pa-scope .nav-tabs { border-color: var(--pa-soft-border); }
-        .pa-confirm { --pc: #dc2626; --pc-soft: #fef2f2; background: var(--pa-surface); color: var(--pa-text); border: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,.15); }
-        .pa-confirm.is-warning { --pc: #d97706; --pc-soft: #fffbeb; }
-        .pa-confirm.is-primary { --pc: #2563eb; --pc-soft: #eff6ff; }
-        html.dark .pa-confirm { --pc-soft: rgba(255,255,255,.08); }
-        .pa-confirm-bar { height: 5px; background: var(--pc); }
-        .pa-confirm-icon { flex: 0 0 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; background: var(--pc-soft); color: var(--pc); }
-        .pa-confirm-ok, .pa-confirm-ok:hover { background: var(--pc); border-color: var(--pc); color: #fff; }
         html.dark #manualModal .modal-content { background: #1e293b; color: #e2e8f0; }
         html.dark #manualModal .form-control { background: #0f172a; color: #e2e8f0; border-color: #334155; }
         html.dark #manualModal .btn-close { filter: invert(1); }
@@ -184,25 +177,7 @@
 </div>
 
 {{-- Confirmation (revoke, revoke all, publish, archive, delete) --}}
-<div class="modal fade pa-scope" id="paConfirmModal" tabindex="-1" aria-labelledby="paConfirmTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" style="max-width:440px">
-        <div class="modal-content pa-confirm is-danger">
-            <div class="pa-confirm-bar"></div>
-            <div class="modal-body d-flex gap-3" style="padding:24px 24px 10px">
-                <div class="pa-confirm-icon"><i id="paConfirmIcon" class="fa-solid fa-triangle-exclamation"></i></div>
-                <div class="flex-grow-1">
-                    <h5 class="fw-bold mb-1" id="paConfirmTitle" style="font-size:16px">Are you sure?</h5>
-                    <p class="mb-0" id="paConfirmMessage" style="font-size:14px;line-height:1.6"></p>
-                    <p class="mb-0 mt-2 text-muted" id="paConfirmSub" style="font-size:13px"></p>
-                </div>
-            </div>
-            <div class="modal-footer border-0 gap-2" style="padding:12px 24px 22px">
-                <button type="button" class="pa-btn" id="paConfirmCancel" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="pa-btn pa-confirm-ok" id="paConfirmOk"><span>Yes, continue</span></button>
-            </div>
-        </div>
-    </div>
-</div>
+@include('policy.partials.confirm-modal')
 
 {{-- Manual accept --}}
 <div class="modal fade" id="manualModal" tabindex="-1" aria-labelledby="manualModalTitle" aria-hidden="true">
@@ -227,6 +202,7 @@
 @endsection
 
 @section('script')
+@include('policy.partials.confirm-js')
 <script>
 $(function () {
     var isPublished = @json($policy->status === 'Published');
@@ -343,41 +319,7 @@ $(function () {
             .always(function () { btn.prop('disabled', false); });
     });
 
-    /**
-     * Ask in this page's own confirmation modal (#paConfirmModal), then run `action`.
-     * `action(done)` must call done() when finished so the modal closes.
-     */
-    var confirmEl = document.getElementById('paConfirmModal');
-    document.body.appendChild(confirmEl); // keep the fixed modal out of themed wrappers
-    var confirmModal = bootstrap.Modal.getOrCreateInstance(confirmEl);
-    var confirmAction = null;
-    var themes = {
-        danger:  { icon: 'fa-solid fa-triangle-exclamation', cls: 'is-danger' },
-        warning: { icon: 'fa-solid fa-circle-exclamation',   cls: 'is-warning' },
-        primary: { icon: 'fa-solid fa-circle-question',      cls: 'is-primary' }
-    };
-
-    function askThen(opts, action) {
-        var t = themes[opts.type] || themes.danger;
-        $(confirmEl).find('.pa-confirm').removeClass('is-danger is-warning is-primary').addClass(t.cls);
-        $('#paConfirmIcon').attr('class', opts.icon || t.icon);
-        $('#paConfirmTitle').text(opts.title || 'Are you sure?');
-        $('#paConfirmMessage').html(opts.message || '');
-        $('#paConfirmSub').text(opts.subMessage || '').toggle(!!opts.subMessage);
-        $('#paConfirmCancel').text(opts.cancelText || 'Cancel');
-        $('#paConfirmOk').prop('disabled', false).find('span').text(opts.confirmText || 'Yes, continue');
-        confirmEl.dataset.busy = opts.busyText || 'Please wait...';
-        confirmAction = action;
-        confirmModal.show();
-    }
-
-    $('#paConfirmOk').on('click', function () {
-        if (!confirmAction) return;
-        var run = confirmAction;
-        confirmAction = null;
-        $(this).prop('disabled', true).find('span').text(confirmEl.dataset.busy);
-        run(function () { confirmModal.hide(); });
-    });
+    var askThen = function (opts, action) { window.paAsk(opts, action); };
 
     $('#empTable').on('click', '.js-revoke', function () {
         var id = $(this).data('id');
@@ -416,25 +358,6 @@ $(function () {
                 .done(function (res) { notify('success', res.message); table.ajax.reload(null, false); })
                 .fail(function (xhr) { notify('error', (xhr.responseJSON && xhr.responseJSON.message) || 'Could not revoke.'); btn.prop('disabled', false); })
                 .always(done);
-        });
-    });
-
-    // Publish / Archive / Delete forms: confirm in the same modal, then submit natively.
-    $('.js-confirm-form').on('submit', function (e) {
-        var form = this;
-        if (form.dataset.confirmed === '1') return;
-        e.preventDefault();
-        askThen({
-            type: form.dataset.type || 'danger',
-            title: form.dataset.title,
-            message: form.dataset.message,
-            subMessage: form.dataset.sub || false,
-            cancelText: 'Cancel',
-            confirmText: form.dataset.ok || 'Yes, continue',
-            busyText: 'Please wait...'
-        }, function () {
-            form.dataset.confirmed = '1';
-            form.submit();
         });
     });
 

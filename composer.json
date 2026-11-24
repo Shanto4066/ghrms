@@ -21,6 +21,8 @@
         "mews/purifier": "^3.4",
         "phpoffice/phpspreadsheet": "^1.29",
         "pusher/pusher-php-server": "^7.2",
+        "setasign/fpdf": "^1.9",
+        "setasign/fpdi": "^2.6",
         "tightenco/ziggy": "^1.8",
         "yajra/laravel-datatables-oracle": "^10.4"
     },
