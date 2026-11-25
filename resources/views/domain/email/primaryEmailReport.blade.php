@@ -208,10 +208,6 @@
                         targets: '_all',
                     }],
                     columns: [{
-                            title: 'SL#',
-                            data: 'DT_RowIndex',
-                        },
-                        {
                             title: 'Employee ID',
                             data: 'emp_code',
                             render: function(data) {

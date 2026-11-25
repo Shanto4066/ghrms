@@ -123,10 +123,9 @@
     <table class="grid">
         <thead>
             <tr>
-                <th class="center" style="width: 5%">SL</th>
-                <th style="width: 9%">Employee ID</th>
-                <th style="width: 18%">Employee</th>
-                <th style="width: 20%">Primary Email</th>
+                <th style="width: 10%">Employee ID</th>
+                <th style="width: 20%">Employee</th>
+                <th style="width: 22%">Primary Email</th>
                 <th style="width: 18%">Company</th>
                 <th style="width: 15%">Department</th>
                 <th style="width: 15%">Designation</th>
@@ -135,7 +134,6 @@
         <tbody>
             @forelse ($data as $i => $row)
                 <tr>
-                    <td class="center">{{ $i + 1 }}</td>
                     <td>{{ $row->emp_code ?: '-' }}</td>
                     <td><b>{{ $row->full_name }}</b></td>
                     <td>
@@ -151,7 +149,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="7" class="center">No employees found.</td>
+                    <td colspan="6" class="center">No employees found.</td>
                 </tr>
             @endforelse
         </tbody>
