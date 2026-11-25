@@ -521,6 +521,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::get('/salary-config-report/data', [SalaryConfigReportController::class, 'getData'])->name('salaryConfig.report.data');
     Route::get('/salary-config-draft-payroll', [SalaryConfigReportController::class, 'draftIndex'])->name('salaryConfig.draftReport');
     Route::get('/salary-config-draft-payroll/data', [SalaryConfigReportController::class, 'getDraftData'])->name('salaryConfig.draftReport.data');
+    Route::get('/salary-config-draft-payroll-employee', [SalaryConfigReportController::class, 'draftEmployeeIndex'])->name('salaryConfig.draftReportEmployee');
     Route::get('/salary-config-report/employee', [SalaryConfigReportController::class, 'employeeIndex'])->name('salaryConfig.employeeReport');
     Route::get('/salary-config-report/employee/data', [SalaryConfigReportController::class, 'getEmployeeData'])->name('salaryConfig.employeeReport.data');
 

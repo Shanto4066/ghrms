@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>Company wise Draft Payroll</title>
+    <title>{{ $title }}</title>
 
     <style>
         .select2 {
@@ -207,7 +207,7 @@
 
 @section('subcontent')
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
-        <h2 class="fs-lg fw-medium me-auto">Company wise Draft Payroll</h2>
+        <h2 class="fs-lg fw-medium me-auto">{{ $title }}</h2>
     </div>
 
     <div class="intro-y box mb-2">
@@ -250,7 +250,7 @@
             <div class="rpt-head">
                 <div>
                     <div class="rpt-org" id="rpt-org"></div>
-                    <div class="rpt-title">COMPANY WISE DRAFT PAYROLL</div>
+                    <div class="rpt-title">{{ strtoupper($title) }}</div>
                 </div>
                 <div class="rpt-ref">Company Type: <b id="rpt-type"></b></div>
             </div>
@@ -269,9 +269,13 @@
 
         <div class="rpt-note" id="rpt-note" style="display: none;">
             Only employees with a configured salary are shown.
-            One line per paying company: when the salary is split, the other companies' lines are shown in
-            <i style="color:#8a8aa0">grey italic</i> under the selected company's line.
-            Summary cards and Grand Total are for the selected company only.
+            @if ($perEmployee)
+                One line per paying company: when the salary is split, the other companies' lines are shown in
+                <i style="color:#8a8aa0">grey italic</i> under the selected company's line.
+                Summary cards and Grand Total are for the selected company only.
+            @else
+                Amounts are the part of the salary paid by the selected company.
+            @endif
             Net Payable = Salary + Allowance &minus; Deduction. Amounts are in BDT. Hover an amount to see its policy
             (percentage / flat).
         </div>
@@ -292,8 +296,13 @@
             { type: 3, name: 'Deduction', key: 'deduction' },
         ];
 
-        // fixed columns before the per company amount columns: SL, Emp Code, Name, Company, Gross, Paying Company
-        var FIXED = 6;
+        // Per Employee report: every paying company of an employee gets a line (with Gross / Paying Company columns);
+        // otherwise only the selected company's part of the salary is shown
+        const PER_EMPLOYEE = @json((bool) $perEmployee);
+        const TITLE = @json($title);
+
+        // fixed columns before the amount columns: SL, Emp Code, Name, Company (+ Gross, Paying Company)
+        var FIXED = PER_EMPLOYEE ? 6 : 4;
 
         $(document).ready(function() {
             $('.select2').select2();
@@ -331,6 +340,7 @@
                     data: {
                         company_type: company_type,
                         company_id: company_id,
+                        only_selected: PER_EMPLOYEE ? 0 : 1,
                     },
                     success: function(res) {
                         if ($.fn.DataTable.isDataTable('#ReportTable')) {
@@ -385,6 +395,7 @@
                             { data: 'emp_code', className: 'text-nowrap', defaultContent: '-' },
                             { data: 'employee_name', className: 'col-name' },
                             { data: 'company', className: 'col-company' },
+                        ].concat(!PER_EMPLOYEE ? [] : [
                             amountCol(function(r) { return r.gross_salary; }),
                             {
                                 data: null,
@@ -398,7 +409,7 @@
                                     });
                                 }
                             },
-                        ].concat(lineCols.map(stackCol));
+                        ]).concat(lineCols.map(stackCol));
 
                         var table = $('#ReportTable').DataTable({
                             data: res.data,
@@ -411,7 +422,7 @@
                                 var api = this.api();
                                 var rows = api.rows({ search: 'applied' }).data().toArray();
                                 var t = summarize(rows);
-                                $(api.column(4).footer()).html(money(t.gross));
+                                if (PER_EMPLOYEE) $(api.column(4).footer()).html(money(t.gross));
                                 lineCols.forEach(function(lc, i) {
                                     $(api.column(FIXED + i).footer()).html(fmtAmt(sumSelected(rows, lc), lc.ded));
                                 });
@@ -450,7 +461,7 @@
                             buttons: [{
                                 extend: 'excelHtml5',
                                 footer: true,
-                                title: 'Company Wise Draft Payroll',
+                                title: TITLE,
                                 filename: function() { return excelFileName(); },
                                 messageTop: function() { return excelMessageTop(); },
                                 customizeData: excelCustomizeData,
@@ -515,8 +526,8 @@
         }
 
         function tableHead(groups) {
-            var fixed = ['<th class="text-center">SL</th>', '<th>Emp Code</th>', '<th>Employee Name</th>',
-                '<th>Company</th>', '<th class="num">Gross Salary</th>', '<th>Paying Company</th>'];
+            var fixed = ['<th class="text-center">SL</th>', '<th>Emp Code</th>', '<th>Employee Name</th>', '<th>Company</th>']
+                .concat(PER_EMPLOYEE ? ['<th class="num">Gross Salary</th>', '<th>Paying Company</th>'] : []);
             var top = fixed.map(function(th) { return th.replace('<th', '<th rowspan="2"'); }).join('');
             var sub = '';
             groups.forEach(function(g) {
@@ -531,7 +542,8 @@
         }
 
         function tableFoot(lineCols) {
-            var tds = '<td></td><td></td><td>Grand Total</td><td></td><td class="num"></td><td></td>';
+            var tds = '<td></td><td></td><td>Grand Total</td><td></td>' +
+                (PER_EMPLOYEE ? '<td class="num"></td><td></td>' : '');
             lineCols.forEach(function(lc) { tds += '<td class="num' + (lc.ded ? ' ded' : '') + '"></td>'; });
             return '<tfoot><tr>' + tds + '</tr></tfoot>';
         }
@@ -603,7 +615,7 @@
             var d = new Date();
             var stamp = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
             var name = String(reportCtx.companyName || '').replace(/[\\\/:*?"<>|]+/g, '').trim();
-            return 'Draft_Payroll_' + (name ? name.replace(/\s+/g, '_') + '_' : '') + stamp;
+            return (PER_EMPLOYEE ? 'Draft_Payroll_Per_Employee_' : 'Draft_Payroll_') + (name ? name.replace(/\s+/g, '_') + '_' : '') + stamp;
         }
 
         function excelMessageTop() {
@@ -617,7 +629,8 @@
         function excelCustomizeData(data) {
             var rows = reportCtx.table.rows({ search: 'applied', order: 'applied' }).data().toArray();
             var lineCols = reportCtx.lineCols;
-            data.header = ['SL', 'Emp Code', 'Employee Name', 'Company', 'Gross Salary', 'Paying Company']
+            data.header = ['SL', 'Emp Code', 'Employee Name', 'Company']
+                .concat(PER_EMPLOYEE ? ['Gross Salary', 'Paying Company'] : [])
                 .concat(lineCols.map(function(lc) { return lc.title; }));
             data.body = [];
             rows.forEach(function(r, i) {
@@ -629,15 +642,15 @@
                         first ? (r.emp_code || '-') : '',
                         first ? (r.employee_name || '') : '',
                         first ? (r.company || '') : '',
-                        first ? xlNum(r.gross_salary) : '',
-                        c ? c.name : '-',
-                    ].concat(lineCols.map(function(lc) {
-                        return c ? xlNum(lc.get(c)) : '-';
-                    })));
+                    ].concat(PER_EMPLOYEE ? [first ? xlNum(r.gross_salary) : '', c ? c.name : '-'] : [])
+                        .concat(lineCols.map(function(lc) {
+                            return c ? xlNum(lc.get(c)) : '-';
+                        })));
                 });
             });
             var t = summarize(rows);
-            data.footer = ['', '', 'Grand Total (' + reportCtx.companyName + ')', '', xlNum(t.gross), '']
+            data.footer = ['', '', 'Grand Total (' + reportCtx.companyName + ')', '']
+                .concat(PER_EMPLOYEE ? [xlNum(t.gross), ''] : [])
                 .concat(lineCols.map(function(lc) { return xlNum(sumSelected(rows, lc)); }));
         }
 
@@ -661,7 +674,7 @@
                 var cls = i % 2 ? ' class="alt"' : '';
                 return cos.map(function(c, n) {
                     var other = c && !c.selected ? ' other' : '';
-                    var lines = '<td class="co' + other + '">' + (c ? esc(c.name) : '-') + '</td>' +
+                    var lines = (PER_EMPLOYEE ? '<td class="co' + other + '">' + (c ? esc(c.name) : '-') + '</td>' : '') +
                         lineCols.map(function(lc) {
                             var v = c ? lc.get(c) : null;
                             return '<td class="num' + other + (lc.ded && v ? ' ded' : '') + (lc.gtot ? ' gtot' : '') +
@@ -673,14 +686,16 @@
                         '<td class="nowrap"' + span + '>' + esc(r.emp_code || '-') + '</td>' +
                         '<td' + span + '><b>' + esc(r.employee_name) + '</b></td>' +
                         '<td' + span + '>' + esc(r.company) + '</td>' +
-                        '<td class="num"' + span + '>' + (r.gross_salary === null ? '-' : money(r.gross_salary)) + '</td>' +
+                        (PER_EMPLOYEE ? '<td class="num"' + span + '>' +
+                            (r.gross_salary === null ? '-' : money(r.gross_salary)) + '</td>' : '') +
                         lines +
                         '</tr>';
                 }).join('');
             }).join('');
 
             var head = tableHead(reportCtx.groups);
-            var foot = '<tfoot><tr><td colspan="5" class="num">Grand Total</td><td></td>' +
+            var foot = '<tfoot><tr><td colspan="' + (PER_EMPLOYEE ? 5 : 4) + '" class="num">Grand Total</td>' +
+                (PER_EMPLOYEE ? '<td></td>' : '') +
                 lineCols.map(function(lc) {
                     return '<td class="num' + (lc.ded ? ' ded' : '') + '">' + fmtAmt(sumSelected(rows, lc), lc.ded) + '</td>';
                 }).join('') + '</tr></tfoot>';
@@ -694,7 +709,7 @@
                 '<div class="doc-head">' +
                     '<div>' +
                         '<div class="org">' + esc(reportCtx.companyName) + '</div>' +
-                        '<div class="title">COMPANY WISE DRAFT PAYROLL</div>' +
+                        '<div class="title">' + esc(TITLE.toUpperCase()) + '</div>' +
                     '</div>' +
                     '<div class="doc-ref">' +
                         '<div>Company Type: <b>' + esc(reportCtx.companyType) + '</b></div>' +
@@ -713,8 +728,10 @@
 
                 '<table class="grid">' + head + '<tbody>' + body + '</tbody>' + foot + '</table>' +
 
-                '<div class="note">One row per paying company; other companies paying part of the salary are shown in ' +
-                    '<i>grey italic</i>. Summary and Grand Total are for <b>' + esc(reportCtx.companyName) + '</b> only. ' +
+                '<div class="note">' + (PER_EMPLOYEE
+                    ? 'One row per paying company; other companies paying part of the salary are shown in ' +
+                        '<i>grey italic</i>. Summary and Grand Total are for <b>' + esc(reportCtx.companyName) + '</b> only. '
+                    : 'Amounts are the part of the salary paid by <b>' + esc(reportCtx.companyName) + '</b>. ') +
                     'Net Payable = Salary + Allowance &minus; Deduction. Amounts are in Bangladeshi Taka (BDT).</div>' +
 
                 '<div class="doc-foot">This is a system generated report.</div>';
@@ -762,7 +779,7 @@
             document.body.appendChild(frame);
             var doc = frame.contentWindow.document;
             doc.open();
-            doc.write('<!doctype html><html><head><meta charset="utf-8"><title>Draft Payroll - ' +
+            doc.write('<!doctype html><html><head><meta charset="utf-8"><title>' + esc(TITLE) + ' - ' +
                 esc(reportCtx.companyName) + '</title><style>' + css + '</style></head><body>' + html +
                 '</body></html>');
             doc.close();

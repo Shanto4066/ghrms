@@ -50,6 +50,20 @@ class SalaryConfigReportController extends Controller
      */
     public function draftIndex()
     {
+        return $this->draftView(false);
+    }
+
+    /**
+     * Company wise Draft Payroll Per Employee: same sheet, but every company paying
+     * part of an employee's salary gets its own line.
+     */
+    public function draftEmployeeIndex()
+    {
+        return $this->draftView(true);
+    }
+
+    private function draftView(bool $perEmployee)
+    {
         $BU = DB::table('company_bu_levels')
             ->select('id', 'bu_name as text')->get();
 
@@ -59,7 +73,9 @@ class SalaryConfigReportController extends Controller
         $BRAND = DB::table('company_brand_levels')
             ->select('id', 'brand_name as text')->get();
 
-        return view('salary_config_report.draft', compact('BU', 'SBU', 'BRAND'));
+        $title = $perEmployee ? 'Company wise Draft Payroll Per Employee' : 'Company wise Draft Payroll';
+
+        return view('salary_config_report.draft', compact('BU', 'SBU', 'BRAND', 'perEmployee', 'title'));
     }
 
     /**
@@ -71,8 +87,11 @@ class SalaryConfigReportController extends Controller
     {
         $request->validate([
             'company_type' => 'required|in:BU,SBU,BO',
-            'company_id'   => 'required|integer',
+            'company_id'    => 'required|integer',
+            'only_selected' => 'nullable|boolean',
         ]);
+        // only_selected: leave out the other companies paying part of the salary
+        $onlySelected = $request->boolean('only_selected');
 
         // configured salaries only
         $rows = $this->companyRows($request)->filter(fn ($r) => $r['salary_mid'])->values();
@@ -94,6 +113,9 @@ class SalaryConfigReportController extends Controller
             ->whereIn('d.salary_mid', $salaryMids)
             ->where('d.status', 1)
             ->whereIn('d.type', [1, 2, 3])
+            ->when($onlySelected, fn ($q) => $q
+                ->where('d.company_type', $request->company_type)
+                ->where('d.company_id', $request->company_id))
             ->orderBy('d.type')
             ->orderBy('d.payroll_item_id')
             ->select(
