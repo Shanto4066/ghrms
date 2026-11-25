@@ -74,7 +74,8 @@ class SalaryConfigReportController extends Controller
             'company_id'   => 'required|integer',
         ]);
 
-        $rows = $this->companyRows($request);
+        // configured salaries only
+        $rows = $this->companyRows($request)->filter(fn ($r) => $r['salary_mid'])->values();
 
         $companyNames = [
             'BU'  => DB::table('company_bu_levels')->pluck('bu_name', 'id'),

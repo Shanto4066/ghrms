@@ -42,7 +42,7 @@
 
         .rpt-cards {
             display: grid;
-            grid-template-columns: repeat(7, minmax(0, 1fr));
+            grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 8px;
             margin-bottom: 16px;
         }
@@ -88,7 +88,7 @@
 
         @media (max-width: 1200px) {
             .rpt-cards {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
+                grid-template-columns: repeat(3, minmax(0, 1fr));
             }
         }
 
@@ -197,44 +197,6 @@
             white-space: nowrap;
         }
 
-        .st-badge {
-            display: inline-block;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 11px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .st-badge.ok {
-            background: #dcfce7;
-            color: #15803d;
-        }
-
-        .st-badge.no {
-            background: #fee2e2;
-            color: #b91c1c;
-        }
-
-        .st-filter {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 12px;
-        }
-
-        .st-filter .btn {
-            font-size: 12px;
-            padding: 4px 12px;
-        }
-
-        .st-filter .btn.active {
-            background: #34328f;
-            border-color: #34328f;
-            color: #fff;
-        }
-
         .rpt-note {
             font-size: 12px;
             color: #666;
@@ -295,19 +257,10 @@
 
             <div class="rpt-cards">
                 <div><span>Employees</span><b id="sum-emp">0</b></div>
-                <div><span>Configured</span><b class="c-ok" id="sum-ok">0</b></div>
-                <div><span>Not Configured</span><b class="c-no" id="sum-no">0</b></div>
                 <div><span>Total Salary</span><b id="sum-salary">0.00</b></div>
                 <div><span>Total Allowance</span><b id="sum-allowance">0.00</b></div>
                 <div><span>Total Deduction</span><b class="c-no" id="sum-deduction">(0.00)</b></div>
                 <div class="hl"><span>Net Payable</span><b id="sum-net">0.00</b></div>
-            </div>
-
-            <div class="st-filter">
-                <span class="fw-medium me-1"><i class="fa fa-filter"></i> Status:</span>
-                <button type="button" class="btn btn-outline-secondary active" data-status="">All</button>
-                <button type="button" class="btn btn-outline-secondary" data-status="Configured">Configured</button>
-                <button type="button" class="btn btn-outline-secondary" data-status="Not Configured">Not Configured</button>
             </div>
         </div>
 
@@ -315,6 +268,7 @@
         <table class="table table-bordered table-hover" id="ReportTable" width="100%"></table>
 
         <div class="rpt-note" id="rpt-note" style="display: none;">
+            Only employees with a configured salary are shown.
             One line per paying company: when the salary is split, the other companies' lines are shown in
             <i style="color:#8a8aa0">grey italic</i> under the selected company's line.
             Summary cards and Grand Total are for the selected company only.
@@ -444,15 +398,7 @@
                                     });
                                 }
                             },
-                        ].concat(lineCols.map(stackCol)).concat([{
-                            data: 'status',
-                            className: 'text-center',
-                            render: function(val, type) {
-                                if (type !== 'display') return val;
-                                var cls = val === 'Configured' ? 'ok' : 'no';
-                                return '<span class="st-badge ' + cls + '">' + val + '</span>';
-                            }
-                        }]);
+                        ].concat(lineCols.map(stackCol));
 
                         var table = $('#ReportTable').DataTable({
                             data: res.data,
@@ -471,17 +417,12 @@
                                 });
 
                                 $('#sum-emp').text(t.count);
-                                $('#sum-ok').text(t.configured);
-                                $('#sum-no').text(t.count - t.configured);
                                 $('#sum-salary').text(money(t.salary));
                                 $('#sum-allowance').text(money(t.allowance));
                                 $('#sum-deduction').text('(' + money(t.deduction) + ')');
                                 $('#sum-net').text(money(t.net));
                             },
                         });
-
-                        // new data starts with the status filter on "All"
-                        $('.st-filter .btn').removeClass('active').filter('[data-status=""]').addClass('active');
 
                         $('#rpt-org').text($('#company_id option:selected').text());
                         $('#rpt-type').text(company_type);
@@ -499,7 +440,6 @@
                             table: table,
                             groups: groups,
                             lineCols: lineCols,
-                            statusCol: FIXED + lineCols.length,
                             companyType: company_type,
                             companyName: $('#company_id option:selected').text(),
                         };
@@ -533,17 +473,6 @@
                     return;
                 }
                 reportCtx.table.button('.buttons-excel').trigger();
-            });
-
-            // Status filter: exact match on the Status column (cards, totals and print follow it)
-            $('.st-filter').on('click', '.btn', function() {
-                if (!reportCtx) return;
-                var status = $(this).data('status');
-                $('.st-filter .btn').removeClass('active');
-                $(this).addClass('active');
-                reportCtx.table.column(reportCtx.statusCol)
-                    .search(status ? '^' + $.fn.dataTable.util.escapeRegex(status) + '$' : '', true, false)
-                    .draw();
             });
         });
 
@@ -595,14 +524,14 @@
                 g.items.forEach(function(it) { sub += '<th class="num">' + esc(it.name) + '</th>'; });
                 sub += '<th class="num">Total ' + esc(g.name) + '</th>';
             });
-            top += '<th rowspan="2" class="num">Net Payable</th><th rowspan="2" class="text-center">Status</th>';
+            top += '<th rowspan="2" class="num">Net Payable</th>';
             return '<thead><tr>' + top + '</tr><tr>' + sub + '</tr></thead>';
         }
 
         function tableFoot(lineCols) {
             var tds = '<td></td><td></td><td>Grand Total</td><td></td><td class="num"></td><td></td>';
             lineCols.forEach(function(lc) { tds += '<td class="num' + (lc.ded ? ' ded' : '') + '"></td>'; });
-            return '<tfoot><tr>' + tds + '<td></td></tr></tfoot>';
+            return '<tfoot><tr>' + tds + '</tr></tfoot>';
         }
 
         function selectedCo(r) {
@@ -661,7 +590,7 @@
             return t;
         }
 
-        // ---------- Excel export (rows in the current sort / search / status filter order) ----------
+        // ---------- Excel export (rows in the current sort / search order) ----------
         // amounts as "1,234.00" so the Excel export writes real numbers with a #,##0.00 format
         function xlNum(n) {
             return n === null || n === undefined ? '-' :
@@ -677,9 +606,7 @@
 
         function excelMessageTop() {
             var parts = ['Company: ' + reportCtx.companyName, 'Company Type: ' + reportCtx.companyType];
-            var statusFilter = $('.st-filter .btn.active').data('status');
             var search = reportCtx.table.search();
-            if (statusFilter) parts.push('Status: ' + statusFilter);
             if (search) parts.push('Filter: ' + search);
             return parts.join('   |   ');
         }
@@ -689,8 +616,7 @@
             var rows = reportCtx.table.rows({ search: 'applied', order: 'applied' }).data().toArray();
             var lineCols = reportCtx.lineCols;
             data.header = ['SL', 'Emp Code', 'Employee Name', 'Company', 'Gross Salary', 'Paying Company']
-                .concat(lineCols.map(function(lc) { return lc.title; }))
-                .concat(['Status']);
+                .concat(lineCols.map(function(lc) { return lc.title; }));
             data.body = [];
             rows.forEach(function(r, i) {
                 var cos = r.companies && r.companies.length ? r.companies : [null];
@@ -705,13 +631,12 @@
                         c ? c.name : '-',
                     ].concat(lineCols.map(function(lc) {
                         return c ? xlNum(lc.get(c)) : '-';
-                    })).concat([first ? r.status : '']));
+                    })));
                 });
             });
             var t = summarize(rows);
             data.footer = ['', '', 'Grand Total (' + reportCtx.companyName + ')', '', xlNum(t.gross), '']
-                .concat(lineCols.map(function(lc) { return xlNum(sumSelected(rows, lc)); }))
-                .concat(['']);
+                .concat(lineCols.map(function(lc) { return xlNum(sumSelected(rows, lc)); }));
         }
 
         // Print the report (rows in the current sort / search order) as an A4 landscape document
@@ -731,7 +656,6 @@
             var body = rows.map(function(r, i) {
                 var cos = r.companies && r.companies.length ? r.companies : [null];
                 var span = cos.length > 1 ? ' rowspan="' + cos.length + '"' : '';
-                var ok = r.status === 'Configured';
                 var cls = i % 2 ? ' class="alt"' : '';
                 return cos.map(function(c, n) {
                     var other = c && !c.selected ? ' other' : '';
@@ -749,8 +673,6 @@
                         '<td' + span + '>' + esc(r.company) + '</td>' +
                         '<td class="num"' + span + '>' + (r.gross_salary === null ? '-' : money(r.gross_salary)) + '</td>' +
                         lines +
-                        '<td class="center"' + span + '><span class="badge ' + (ok ? 'ok' : 'no') + '">' +
-                        esc(r.status) + '</span></td>' +
                         '</tr>';
                 }).join('');
             }).join('');
@@ -759,10 +681,9 @@
             var foot = '<tfoot><tr><td colspan="5" class="num">Grand Total</td><td></td>' +
                 lineCols.map(function(lc) {
                     return '<td class="num' + (lc.ded ? ' ded' : '') + '">' + fmtAmt(sumSelected(rows, lc), lc.ded) + '</td>';
-                }).join('') + '<td></td></tr></tfoot>';
+                }).join('') + '</tr></tfoot>';
 
             var search = reportCtx.table.search();
-            var statusFilter = $('.st-filter .btn.active').data('status');
             var printed = new Date().toLocaleString('en-GB', {
                 day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true
             });
@@ -775,7 +696,6 @@
                     '</div>' +
                     '<div class="doc-ref">' +
                         '<div>Company Type: <b>' + esc(reportCtx.companyType) + '</b></div>' +
-                        (statusFilter ? '<div>Status: <b>' + esc(statusFilter) + '</b></div>' : '') +
                         (search ? '<div>Filter: <b>' + esc(search) + '</b></div>' : '') +
                         '<div>Printed: ' + esc(printed) + '</div>' +
                     '</div>' +
@@ -783,8 +703,6 @@
 
                 '<div class="cards">' +
                     '<div><span>Employees</span><b>' + t.count + '</b></div>' +
-                    '<div><span>Configured</span><b class="c-ok">' + t.configured + '</b></div>' +
-                    '<div><span>Not Configured</span><b class="c-no">' + (t.count - t.configured) + '</b></div>' +
                     '<div><span>Total Salary</span><b>' + money(t.salary) + '</b></div>' +
                     '<div><span>Total Allowance</span><b>' + money(t.allowance) + '</b></div>' +
                     '<div><span>Total Deduction</span><b class="c-no">(' + money(t.deduction) + ')</b></div>' +
@@ -832,9 +750,6 @@
                 .other { color: #8a8aa0 !important; font-style: italic; }
                 .ded { color: #b91c1c; }
                 .net { font-weight: 700; }
-                .badge { display: inline-block; padding: 1px 5px; border-radius: 3px; font-size: 8px; font-weight: 600; white-space: nowrap; }
-                .badge.ok { background: #dcfce7; color: #15803d; }
-                .badge.no { background: #fee2e2; color: #b91c1c; }
                 .note { margin-top: 8px; font-size: 9px; color: #555; }
                 .doc-foot { margin-top: 16px; text-align: center; font-size: 9px; color: #666;
                     border-top: 1px solid #ddd; padding-top: 6px; }
