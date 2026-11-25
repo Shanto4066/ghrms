@@ -53,12 +53,12 @@
             height: 58px;
             border-radius: 50%;
             /* background: linear-gradient(135deg, #a855f7, #6366f1); */
-            background: #ececec;
+            background: #e4e3fb;
             display: grid;
             place-items: center;
             font-weight: 700;
             font-size: 20px;
-            color: #000;
+            color: #667eea;
             flex-shrink: 0;
             overflow: hidden;
             border: 2px solid rgba(255, 255, 255, 0.3);

@@ -457,7 +457,7 @@
                             idd + ')"><i class="fa-regular fa-file-lines"></i></button></div>';
 
                         html +=
-                            '<div><a href="{{ url("/pim-history") }}/' + row.id + '" class="btn btn-sm btn-secondary hvr-grow m-1" title="Employee History"><i class="fa fa-history"></i></a></div>';
+                            '<div><a href="{{ url("/pim-history") }}/' + row.id + '" class="btn btn-sm hvr-grow m-1" style="background-color: #228B22; title="Employee History"><i class="fa fa-history text-white"></i></a></div>';
                         html += '</div>';
                         return html;
 
