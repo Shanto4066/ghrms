@@ -31,7 +31,7 @@ class EmailAssignController extends Controller
             ->join('users', 'email_assigns.created_by', '=', 'users.id')
             ->join('emails', 'email_assigns.email', '=', 'emails.id')
             ->join('v_emp_info', 'email_assigns.emp_mid', '=', 'v_emp_info.id')
-            ->selectRaw('email_assigns.*,emails.email as email_name,users.name as createdBy,email_assigns.id as idd,v_emp_info.full_name as full_name,v_emp_info.desig_name as desig_name,v_emp_info.company as company_name,v_emp_info.depart_name as depart_name,emp_name(email_assigns.email_assigned_by) as assignedBy,v_emp_info.office_location');
+            ->selectRaw('email_assigns.*,emails.email as email_name,users.name as createdBy,email_assigns.id as idd,v_emp_info.full_name as full_name,v_emp_info.desig_name as desig_name,v_emp_info.company as company_name,v_emp_info.depart_name as depart_name,emp_name(email_assigns.email_assigned_by) as assignedBy,v_emp_info.office_location,(select ec.office_email from emp_contacts ec where ec.emp_mid = email_assigns.emp_mid order by ec.id desc limit 1) as office_contact_email');
         // ->groupBy('email_assigns.email')
         return DataTables::of($data)
             ->addIndexColumn()
@@ -86,6 +86,11 @@ class EmailAssignController extends Controller
                 }
             }
             if ($request->use_as_office_email == 'on') {
+                // Only one primary email per employee
+                EmailAssign::where('emp_mid', $request->employee_id)
+                    ->where('id', '!=', $assEmail->id)
+                    ->update(['use_as_office_email' => 0]);
+
                 if ($emp_cont) {
                     $emp_cont->office_email = $emaild->email;
                     $emp_cont->save();
@@ -128,6 +133,11 @@ class EmailAssignController extends Controller
                 }
             }
             if ($request->use_as_office_email == 'on') {
+                // Only one primary email per employee
+                EmailAssign::where('emp_mid', $request->employee_id)
+                    ->where('id', '!=', $assEmail->id)
+                    ->update(['use_as_office_email' => 0]);
+
                 if ($emp_cont) {
                     $emp_cont->office_email = $emaild->email;
                     $emp_cont->save();
@@ -179,15 +189,14 @@ class EmailAssignController extends Controller
     public function findUserAssignOrNor(Request $request)
     {
 
-        $assEmail = EmailAssign::where('emp_mid', $request->eid)->get();
-        $count    = 0;
-        foreach ($assEmail as $assEm) {
-            if ($assEm->use_as_office_email) {
-                $count++;
-            }
-        }
+        $count = EmailAssign::where('emp_mid', $request->eid)
+            ->where('use_as_office_email', 1)
+            ->when($request->exclude_id > 0, function ($q) use ($request) {
+                $q->where('id', '!=', $request->exclude_id);
+            })
+            ->count();
         if ($count > 0) {
-            return response()->json(['count' => $count, 'types' => 'e', 'messege' => 'Employee has a office email already. If you want change then checked "Use as office email" option.']);
+            return response()->json(['count' => $count, 'types' => 'e', 'messege' => 'Employee has a office email already. If you want change then checked "Use as Primary Email" option.']);
         } else {
             return response()->json(['count' => $count, 'types' => 's']);
         }
