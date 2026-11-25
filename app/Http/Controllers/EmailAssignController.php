@@ -210,7 +210,7 @@ class EmailAssignController extends Controller
         }
 
         if ($count > 0) {
-            return response()->json(['count' => $count, 'types' => 'e', 'messege' => 'Employee has a office email already. If you want change then checked "Use as Primary Email" option.']);
+            return response()->json(['count' => $count, 'types' => 'e', 'primary_email' => $officeEmail, 'messege' => 'Employee has a office email already. If you want change then checked "Use as Primary Email" option.']);
         } else {
             return response()->json(['count' => $count, 'types' => 's']);
         }

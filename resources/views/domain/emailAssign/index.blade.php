@@ -923,9 +923,12 @@
                 },
                 success: function(res) {
                     if (res.count > 0) {
-                        $msg.text('Note:Already a primary mail assigned. If you want to replace, click on Yes.');
+                        var current = $('<span>').text(res.primary_email || '').html();
+                        $msg.html('<i class="fa fa-circle-info me-1"></i>' +
+                            '<b>' + current + '</b> is currently the primary email. ' +
+                            'To replace it with this one, click on Yes.');
                     } else {
-                        $msg.text('Note:Assign this mail for primary contact, click Yes.');
+                        $msg.html('<i class="fa fa-circle-info me-1"></i>Assign this mail for primary contact, click Yes.');
                     }
                     $msg.show();
                 }
