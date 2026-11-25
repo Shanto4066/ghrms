@@ -34,6 +34,10 @@
                                         <a href="{{ route('emailAssign.Inventoryreport') }}" style="font-size: 15px;">-
                                             Email Inventory Summary</a>
                                     </li>
+                                    <li class="">
+                                        <a href="{{ route('emailAssign.primaryEmailReport') }}" style="font-size: 15px;">-
+                                            Employee Primary Contact Email </a>
+                                    </li>
                                 </ul>
                             </div>
                         </div>

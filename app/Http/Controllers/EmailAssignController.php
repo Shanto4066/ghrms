@@ -310,6 +310,79 @@ class EmailAssignController extends Controller
 
     }
 
+    public function primaryEmailReport()
+    {
+        $BU = DB::table('company_bu_levels as tbu')
+            ->select('tbu.id', 'tbu.bu_name as text')->get();
+
+        $SBU = DB::table('company_sbu_levels as tbu')
+            ->select('tbu.id', 'tbu.sbu_name as text')->get();
+
+        $BRAND = DB::table('company_brand_levels as tbu')
+            ->select('tbu.id', 'tbu.brand_name as text')->get();
+
+        return view('domain.email.primaryEmailReport', compact('BU', 'SBU', 'BRAND'));
+    }
+
+    // Primary email = employee's PIM office contact email
+    private function primaryEmailReportQuery(Request $request)
+    {
+        $companyTypes = $request->company_type == 'BO' ? ['BO', 'BRAND'] : [$request->company_type];
+        $emailStatus  = $request->input('email_status');
+
+        return DB::table('v_emp_info as info')
+            ->whereIn('info.company_type', $companyTypes)
+            ->where('info.company_id', $request->company_id)
+            ->where('info.emp_status', 'Active')
+            ->when($emailStatus === 'assigned', function ($q) {
+                $q->whereRaw("TRIM(COALESCE(info.office_email, '')) <> ''");
+            })
+            ->when($emailStatus === 'not_assigned', function ($q) {
+                $q->whereRaw("TRIM(COALESCE(info.office_email, '')) = ''");
+            })
+            ->select('info.id', 'info.emp_code', 'info.full_name', 'info.company', 'info.office_email',
+                'info.depart_name', 'info.desig_name')
+            ->orderBy('info.department_id', 'asc')
+            ->orderBy('info.full_name', 'asc');
+    }
+
+    public function getPrimaryEmailReport(Request $request)
+    {
+        $data = $this->primaryEmailReportQuery($request)->get();
+
+        return DataTables::of($data)->addIndexColumn()->make(true);
+    }
+
+    public function primaryEmailReportPdf(Request $request)
+    {
+        $request->validate([
+            'company_type' => 'required|in:BU,SBU,BO',
+            'company_id'   => 'required|integer',
+        ]);
+
+        $query = $this->primaryEmailReportQuery($request);
+
+        // Apply the table's search box so the PDF matches what's on screen
+        $search = trim((string) $request->input('search'));
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                foreach (['full_name', 'emp_code', 'company', 'office_email', 'depart_name', 'desig_name'] as $col) {
+                    $q->orWhere('info.' . $col, 'like', '%' . $search . '%');
+                }
+            });
+        }
+
+        $data     = $query->get();
+        $com_name = $data->first()->company ?? $request->input('com_name', '');
+        $com_type = $request->company_type;
+        $date     = date('d-M-Y');
+        $status_label = ['assigned' => 'Assigned', 'not_assigned' => 'Not Assigned'][$request->input('email_status')] ?? '';
+
+        $pdf = PDF::loadView('domain.email.primaryEmailReportPdf', compact('data', 'com_name', 'com_type', 'date', 'search', 'status_label'));
+
+        return $pdf->download('primary_contact_email_' . trim(preg_replace('/[^A-Za-z0-9]+/', '_', $com_name), '_') . '_' . date('d-m-Y') . '.pdf');
+    }
+
     public function pdfReports(Request $request)
     {
         // dd($request->company_type);
