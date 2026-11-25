@@ -269,6 +269,9 @@
         .page:last-child {
             break-after: auto;
         }
+        .wide {
+            overflow: visible; /* Prevents print engine from drawing scrollbars */
+        }
         * {
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
@@ -278,12 +281,12 @@
             margin: 0;
         }
     }
-    @media (max-width: 560px) {
+    @media screen and (max-width: 560px) {
         .page {
             padding: 10mm 5mm;
         }
         table {
-            font-size: 0.66rem;
+            font-size: 0.4rem;
         }
         .wide {
             overflow-x: auto;
