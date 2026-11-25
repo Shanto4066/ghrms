@@ -63,8 +63,9 @@ class SalaryConfigReportController extends Controller
     }
 
     /**
-     * Company wise report rows plus, per employee, the payroll items paid by the
-     * selected company (type, item, policy amount type / percentage or flat, amount).
+     * Company wise report rows plus, per employee, the item wise salary of every
+     * company paying part of it (the selected company first), and the item columns
+     * of the horizontal payroll sheet.
      */
     public function getDraftData(Request $request)
     {
@@ -75,70 +76,106 @@ class SalaryConfigReportController extends Controller
 
         $rows = $this->companyRows($request);
 
-        // active salary items paid by the selected company
+        $companyNames = [
+            'BU'  => DB::table('company_bu_levels')->pluck('bu_name', 'id'),
+            'SBU' => DB::table('company_sbu_levels')->pluck('sbu_name', 'id'),
+            'BO'  => DB::table('company_brand_levels')->pluck('brand_name', 'id'),
+        ];
+        $companyKey  = fn ($type, $id) => strtoupper(trim((string) $type)) . '|' . (int) $id;
+        $selectedKey = $companyKey($request->company_type, $request->company_id);
+
+        // active salary items of these employees, all paying companies
         // type 1 = salary, 2 = allowance, 3 = deduction
         $salaryMids = $rows->pluck('salary_mid')->filter()->values();
         $items = $salaryMids->isEmpty() ? collect() : DB::table('salary_ds as d')
             ->leftJoin('payroll_items as pi', 'pi.id', '=', 'd.payroll_item_id')
             ->whereIn('d.salary_mid', $salaryMids)
             ->where('d.status', 1)
-            ->where('d.company_type', $request->company_type)
-            ->where('d.company_id', $request->company_id)
+            ->whereIn('d.type', [1, 2, 3])
             ->orderBy('d.type')
             ->orderBy('d.payroll_item_id')
-            ->select('d.salary_mid', 'd.type', 'd.payroll_item_id', 'd.amount', 'pi.item_name')
-            ->get()
-            ->groupBy('salary_mid');
+            ->select('d.salary_mid', 'd.company_type', 'd.company_id', 'd.type', 'd.payroll_item_id', 'd.amount', 'pi.item_name')
+            ->get();
 
-        // payroll policies of the selected company, newest first;
+        // sheet columns: items with an amount somewhere in the report, by type then item
+        $columns = $items
+            ->filter(fn ($it) => (float) $it->amount != 0)
+            ->unique(fn ($it) => $it->type . '_' . $it->payroll_item_id)
+            ->sortBy(fn ($it) => sprintf('%d|%010d', $it->type, $it->payroll_item_id))
+            ->map(fn ($it) => [
+                'key'  => $it->type . '_' . $it->payroll_item_id,
+                'type' => (int) $it->type,
+                'name' => $it->item_name ?? '#' . $it->payroll_item_id,
+            ])
+            ->values();
+
+        // payroll policies of the paying companies, newest first;
         // one line per item, "All grades" (grade_id 0) wins over grade-specific lines
-        $masters = DB::table('payroll_masters')
-            ->where('company_type', $request->company_type)
-            ->where('company_id', $request->company_id)
+        $masters = $items->isEmpty() ? collect() : DB::table('payroll_masters')
+            ->whereIn('company_id', $items->pluck('company_id')->unique()->values())
             ->orderByDesc('effective_date')
-            ->get(['id', 'effective_date']);
+            ->get(['id', 'company_type', 'company_id', 'effective_date'])
+            ->groupBy(fn ($m) => $companyKey($m->company_type, $m->company_id));
         $policies = $masters->isEmpty() ? collect() : DB::table('payroll_details')
-            ->whereIn('payroll_master_id', $masters->pluck('id'))
+            ->whereIn('payroll_master_id', $masters->flatten()->pluck('id'))
             ->orderBy('grade_id')
             ->get()
             ->groupBy('payroll_master_id')
             ->map(fn ($g) => $g->unique('payroll_item_id')->keyBy('payroll_item_id'));
 
-        $typeNames = [1 => 'Salary', 2 => 'Allowance', 3 => 'Deduction'];
+        $items = $items->groupBy('salary_mid');
 
-        $data = $rows->map(function ($row) use ($items, $masters, $policies, $typeNames) {
-            $rowItems = [];
-            if ($row['salary_mid']) {
-                // policy in force on the salary's effective date; fall back to the latest one
-                $pm = $masters->first(fn ($m) => $row['effective_from'] && $m->effective_date <= $row['effective_from'])
-                    ?? $masters->first();
-                $policy = $pm ? $policies->get($pm->id, collect()) : collect();
+        $data = $rows->map(function ($row) use ($items, $masters, $policies, $companyNames, $companyKey, $selectedKey) {
+            $companies = collect($items->get($row['salary_mid'], []))
+                ->groupBy(fn ($it) => $companyKey($it->company_type, $it->company_id))
+                ->map(function ($its, $key) use ($row, $masters, $policies, $companyNames, $selectedKey) {
+                    $first = $its->first();
 
-                $rowItems = collect($items->get($row['salary_mid'], []))->map(function ($it) use ($policy, $typeNames) {
-                    $p = $policy->get($it->payroll_item_id);
+                    // policy in force on the salary's effective date; fall back to the latest one
+                    $pms = $masters->get($key, collect());
+                    $pm = $pms->first(fn ($m) => $row['effective_from'] && $m->effective_date <= $row['effective_from'])
+                        ?? $pms->first();
+                    $policy = $pm ? $policies->get($pm->id, collect()) : collect();
+
+                    $amounts = [];
+                    foreach ($its as $it) {
+                        $p = $policy->get($it->payroll_item_id);
+                        $k = $it->type . '_' . $it->payroll_item_id;
+                        $amounts[$k] = [
+                            'amount' => ($amounts[$k]['amount'] ?? 0) + (float) $it->amount,
+                            'policy' => $p
+                                ? ($p->amount_type == 'Percentage'
+                                    ? number_format((float) $p->percent, 2) . '%'
+                                    : 'BDT ' . number_format((float) $p->flat, 2))
+                                : '',
+                        ];
+                    }
+
+                    $salary    = (float) $its->where('type', 1)->sum('amount');
+                    $allowance = (float) $its->where('type', 2)->sum('amount');
+                    $deduction = (float) $its->where('type', 3)->sum('amount');
 
                     return [
-                        'type'        => (int) $it->type,
-                        'type_name'   => $typeNames[(int) $it->type] ?? 'Other',
-                        'item_name'   => $it->item_name ?? '#' . $it->payroll_item_id,
-                        'amount_type' => $p->amount_type ?? null,
-                        'policy'      => $p
-                            ? ($p->amount_type == 'Percentage'
-                                ? number_format((float) $p->percent, 2) . '%'
-                                : 'BDT ' . number_format((float) $p->flat, 2))
-                            : '-',
-                        'amount'      => (float) $it->amount,
+                        'name'      => $companyNames[strtoupper(trim((string) $first->company_type))][(int) $first->company_id] ?? '-',
+                        'type'      => $first->company_type,
+                        'selected'  => $key === $selectedKey,
+                        'amounts'   => (object) $amounts,
+                        'salary'    => $salary,
+                        'allowance' => $allowance,
+                        'deduction' => $deduction,
+                        'net'       => $salary + $allowance - $deduction,
                     ];
-                })->values()->all();
-            }
+                })
+                ->sortByDesc('selected')
+                ->values();
 
-            $row['items'] = $rowItems;
+            $row['companies'] = $companies;
             unset($row['salary_mid'], $row['effective_from']);
 
             return $row;
         });
 
-        return response()->json(['data' => $data]);
+        return response()->json(['data' => $data, 'columns' => $columns]);
     }
 
     /**
