@@ -202,6 +202,67 @@
             color: #666;
             margin-top: 8px;
         }
+
+        #ReportTable td.col-desig {
+            min-width: 150px;
+        }
+
+        /* payroll item code legend above the sheet */
+        .code-legend {
+            border: 1px solid #d4d4e2;
+            border-left: 4px solid #34328f;
+            border-radius: 6px;
+            background: #fafafd;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+        }
+
+        .code-legend .lg-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #34328f;
+            margin-bottom: 6px;
+        }
+
+        .code-legend .lg-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding: 3px 0;
+        }
+
+        .code-legend .lg-row + .lg-row {
+            border-top: 1px dashed #e0e0ec;
+        }
+
+        .code-legend .lg-type {
+            flex: 0 0 80px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .code-legend .lg-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 18px;
+            font-size: 12px;
+        }
+
+        .code-legend .lg-code {
+            display: inline-block;
+            min-width: 34px;
+            padding: 0 6px;
+            margin-right: 5px;
+            border-radius: 3px;
+            background: #34328f;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+        }
     </style>
 @endsection
 
@@ -265,6 +326,9 @@
         </div>
 
         {{-- header / footer are built after a search: one column per payroll item --}}
+        {{-- payroll item code => full name, filled after a search (Company wise Draft Payroll) --}}
+        <div class="code-legend" id="code-legend" style="display: none;"></div>
+
         <table class="table table-bordered table-hover" id="ReportTable" width="100%"></table>
 
         <div class="rpt-note" id="rpt-note" style="display: none;">
@@ -301,8 +365,9 @@
         const PER_EMPLOYEE = @json((bool) $perEmployee);
         const TITLE = @json($title);
 
-        // fixed columns before the amount columns: SL, Emp Code, Name, Company (+ Gross, Paying Company)
-        var FIXED = PER_EMPLOYEE ? 6 : 4;
+        // fixed columns before the amount columns: SL, Emp Code, Name, Company,
+        // then Gross + Paying Company (Per Employee) or Designation
+        var FIXED = PER_EMPLOYEE ? 6 : 5;
 
         $(document).ready(function() {
             $('.select2').select2();
@@ -350,6 +415,8 @@
                         var groups = makeGroups(res.columns || []);
                         var lineCols = makeLineCols(groups);
                         $('#ReportTable').empty().html(tableHead(groups) + '<tbody></tbody>' + tableFoot(lineCols));
+                        var legend = PER_EMPLOYEE ? '' : legendHtml(groups);
+                        $('#code-legend').html(legend).toggle(!!legend);
 
                         // employee level money cell: number for sorting, formatted text for display
                         var amountCol = function(get) {
@@ -395,7 +462,9 @@
                             { data: 'emp_code', className: 'text-nowrap', defaultContent: '-' },
                             { data: 'employee_name', className: 'col-name' },
                             { data: 'company', className: 'col-company' },
-                        ].concat(!PER_EMPLOYEE ? [] : [
+                        ].concat(!PER_EMPLOYEE ? [
+                            { data: 'designation', className: 'col-desig', defaultContent: '-' },
+                        ] : [
                             amountCol(function(r) { return r.gross_salary; }),
                             {
                                 data: null,
@@ -527,7 +596,7 @@
 
         function tableHead(groups) {
             var fixed = ['<th class="text-center">SL</th>', '<th>Emp Code</th>', '<th>Employee Name</th>', '<th>Company</th>']
-                .concat(PER_EMPLOYEE ? ['<th class="num">Gross Salary</th>', '<th>Paying Company</th>'] : []);
+                .concat(PER_EMPLOYEE ? ['<th class="num">Gross Salary</th>', '<th>Paying Company</th>'] : ['<th>Designation</th>']);
             var top = fixed.map(function(th) { return th.replace('<th', '<th rowspan="2"'); }).join('');
             var sub = '';
             groups.forEach(function(g) {
@@ -543,9 +612,22 @@
 
         function tableFoot(lineCols) {
             var tds = '<td></td><td></td><td>Grand Total</td><td></td>' +
-                (PER_EMPLOYEE ? '<td class="num"></td><td></td>' : '');
+                (PER_EMPLOYEE ? '<td class="num"></td><td></td>' : '<td></td>');
             lineCols.forEach(function(lc) { tds += '<td class="num' + (lc.ded ? ' ded' : '') + '"></td>'; });
             return '<tfoot><tr>' + tds + '</tr></tfoot>';
+        }
+
+        // code => full name of every item column, one line per payroll type (screen and print)
+        function legendHtml(groups) {
+            var rows = groups.map(function(g) {
+                var items = g.items.filter(function(it) { return it.full_name && it.full_name !== it.name; });
+                if (!items.length) return '';
+                return '<div class="lg-row"><div class="lg-type">' + esc(g.name) + '</div><div class="lg-items">' +
+                    items.map(function(it) {
+                        return '<span><span class="lg-code">' + esc(it.name) + '</span>' + esc(it.full_name) + '</span>';
+                    }).join('') + '</div></div>';
+            }).join('');
+            return rows ? '<div class="lg-title">Payroll Item Codes</div>' + rows : '';
         }
 
         function selectedCo(r) {
@@ -630,7 +712,7 @@
             var rows = reportCtx.table.rows({ search: 'applied', order: 'applied' }).data().toArray();
             var lineCols = reportCtx.lineCols;
             data.header = ['SL', 'Emp Code', 'Employee Name', 'Company']
-                .concat(PER_EMPLOYEE ? ['Gross Salary', 'Paying Company'] : [])
+                .concat(PER_EMPLOYEE ? ['Gross Salary', 'Paying Company'] : ['Designation'])
                 .concat(lineCols.map(function(lc) { return lc.title; }));
             data.body = [];
             rows.forEach(function(r, i) {
@@ -642,7 +724,9 @@
                         first ? (r.emp_code || '-') : '',
                         first ? (r.employee_name || '') : '',
                         first ? (r.company || '') : '',
-                    ].concat(PER_EMPLOYEE ? [first ? xlNum(r.gross_salary) : '', c ? c.name : '-'] : [])
+                    ].concat(PER_EMPLOYEE
+                        ? [first ? xlNum(r.gross_salary) : '', c ? c.name : '-']
+                        : [first ? (r.designation || '-') : ''])
                         .concat(lineCols.map(function(lc) {
                             return c ? xlNum(lc.get(c)) : '-';
                         })));
@@ -650,7 +734,7 @@
             });
             var t = summarize(rows);
             data.footer = ['', '', 'Grand Total (' + reportCtx.companyName + ')', '']
-                .concat(PER_EMPLOYEE ? [xlNum(t.gross), ''] : [])
+                .concat(PER_EMPLOYEE ? [xlNum(t.gross), ''] : [''])
                 .concat(lineCols.map(function(lc) { return xlNum(sumSelected(rows, lc)); }));
         }
 
@@ -687,14 +771,15 @@
                         '<td' + span + '><b>' + esc(r.employee_name) + '</b></td>' +
                         '<td' + span + '>' + esc(r.company) + '</td>' +
                         (PER_EMPLOYEE ? '<td class="num"' + span + '>' +
-                            (r.gross_salary === null ? '-' : money(r.gross_salary)) + '</td>' : '') +
+                            (r.gross_salary === null ? '-' : money(r.gross_salary)) + '</td>'
+                            : '<td' + span + '>' + esc(r.designation || '-') + '</td>') +
                         lines +
                         '</tr>';
                 }).join('');
             }).join('');
 
             var head = tableHead(reportCtx.groups);
-            var foot = '<tfoot><tr><td colspan="' + (PER_EMPLOYEE ? 5 : 4) + '" class="num">Grand Total</td>' +
+            var foot = '<tfoot><tr><td colspan="5" class="num">Grand Total</td>' +
                 (PER_EMPLOYEE ? '<td></td>' : '') +
                 lineCols.map(function(lc) {
                     return '<td class="num' + (lc.ded ? ' ded' : '') + '">' + fmtAmt(sumSelected(rows, lc), lc.ded) + '</td>';
@@ -725,6 +810,8 @@
                     '<div><span>Total Deduction</span><b class="c-no">(' + money(t.deduction) + ')</b></div>' +
                     '<div class="hl"><span>Net Payable</span><b>' + money(t.net) + '</b></div>' +
                 '</div>' +
+
+                (PER_EMPLOYEE ? '' : '<div class="code-legend">' + legendHtml(reportCtx.groups) + '</div>') +
 
                 '<table class="grid">' + head + '<tbody>' + body + '</tbody>' + foot + '</table>' +
 
@@ -770,6 +857,16 @@
                 .ded { color: #b91c1c; }
                 .net { font-weight: 700; }
                 .note { margin-top: 8px; font-size: 9px; color: #555; }
+                .code-legend { border: 1px solid #c9c9d6; border-left: 3px solid #34328f; border-radius: 4px;
+                    padding: 5px 8px; margin-bottom: 8px; font-size: 8.5px; }
+                .code-legend:empty { display: none; }
+                .lg-title { font-size: 8px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+                    color: #34328f; margin-bottom: 3px; }
+                .lg-row { display: flex; gap: 8px; padding: 1px 0; }
+                .lg-type { flex: 0 0 55px; font-weight: 600; color: #555; }
+                .lg-items { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+                .lg-code { display: inline-block; padding: 0 4px; margin-right: 3px; border-radius: 2px;
+                    background: #34328f; color: #fff; font-weight: 700; }
                 .doc-foot { margin-top: 16px; text-align: center; font-size: 9px; color: #666;
                     border-top: 1px solid #ddd; padding-top: 6px; }
             `;

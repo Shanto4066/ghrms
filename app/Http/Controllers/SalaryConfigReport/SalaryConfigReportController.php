@@ -276,9 +276,19 @@ class SalaryConfigReportController extends Controller
         $employees = DB::table('emps as e')
             ->leftJoinSub($activeSalaryM, 'sm', 'sm.emp_mid', '=', 'e.id')
             ->leftJoin('salary_ms as smr', 'smr.id', '=', 'sm.salary_mid')
+            ->leftJoin('designations as dg', 'dg.id', '=', 'e.designation_id')
             ->where('e.status', 'Active')
             ->orderBy('e.full_name')
-            ->select('e.emp_code', 'e.full_name', 'e.company_type', 'e.company_id', 'sm.salary_mid', 'smr.gross_salary', 'smr.effective_from')
+            ->select(
+                'e.emp_code',
+                'e.full_name',
+                'dg.desig_name',
+                'e.company_type',
+                'e.company_id',
+                'sm.salary_mid',
+                'smr.gross_salary',
+                'smr.effective_from'
+            )
             ->get();
 
         return $employees
@@ -299,6 +309,7 @@ class SalaryConfigReportController extends Controller
                     'effective_from' => $row->effective_from,
                     'emp_code'       => $row->emp_code,
                     'employee_name'  => $row->full_name,
+                    'designation'    => $row->desig_name,
                     'company'        => $companyName($row->company_type, $row->company_id),
                     'salary_company' => $info ? $companyName($request->company_type, $request->company_id) : '-',
                     // part of the salary paid by the selected company
