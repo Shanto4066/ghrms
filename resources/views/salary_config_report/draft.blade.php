@@ -207,6 +207,15 @@
             min-width: 150px;
         }
 
+        /* serial number under each amount column header */
+        .col-no {
+            display: block;
+            font-size: 11px;
+            font-weight: 400;
+            opacity: .8;
+            margin-top: 1px;
+        }
+
         /* payroll item code legend above the sheet */
         .code-legend {
             border: 1px solid #d4d4e2;
@@ -367,7 +376,7 @@
 
         // fixed columns before the amount columns: SL, Emp Code, Name, Company,
         // then Gross + Paying Company (Per Employee) or Designation
-        var FIXED = PER_EMPLOYEE ? 6 : 5;
+        var FIXED = 6;
 
         $(document).ready(function() {
             $('.select2').select2();
@@ -464,6 +473,11 @@
                             { data: 'company', className: 'col-company' },
                         ].concat(!PER_EMPLOYEE ? [
                             { data: 'designation', className: 'col-desig', defaultContent: '-' },
+                            {
+                                data: null,
+                                className: 'text-center text-nowrap',
+                                render: function(val, type, row) { return payMode(row); }
+                            },
                         ] : [
                             amountCol(function(r) { return r.gross_salary; }),
                             {
@@ -596,15 +610,19 @@
 
         function tableHead(groups) {
             var fixed = ['<th class="text-center">SL</th>', '<th>Emp Code</th>', '<th>Employee Name</th>', '<th>Company</th>']
-                .concat(PER_EMPLOYEE ? ['<th class="num">Gross Salary</th>', '<th>Paying Company</th>'] : ['<th>Designation</th>']);
+                .concat(PER_EMPLOYEE ? ['<th class="num">Gross Salary</th>', '<th>Paying Company</th>']
+                    : ['<th>Designation</th>', '<th class="text-center">Pay Mode</th>']);
+            // Payroll info: amount columns numbered 1, 2, 3 ... (Net Payable not numbered)
+            var no = 0;
+            var colNo = function() { return PER_EMPLOYEE ? '' : '<span class="col-no">' + (++no) + '</span>'; };
             var top = fixed.map(function(th) { return th.replace('<th', '<th rowspan="2"'); }).join('');
             var sub = '';
             groups.forEach(function(g) {
                 top += '<th class="grp" colspan="' + (g.items.length + 1) + '">' + esc(g.name) + '</th>';
                 g.items.forEach(function(it) {
-                    sub += '<th class="num" title="' + esc(it.full_name || it.name) + '">' + esc(it.name) + '</th>';
+                    sub += '<th class="num" title="' + esc(it.full_name || it.name) + '">' + esc(it.name) + colNo() + '</th>';
                 });
-                sub += '<th class="num">Total ' + esc(g.name) + '</th>';
+                sub += '<th class="num">Total ' + esc(g.name) + colNo() + '</th>';
             });
             top += '<th rowspan="2" class="num">Net Payable</th>';
             return '<thead><tr>' + top + '</tr><tr>' + sub + '</tr></thead>';
@@ -612,7 +630,7 @@
 
         function tableFoot(lineCols) {
             var tds = '<td></td><td></td><td>Grand Total</td><td></td>' +
-                (PER_EMPLOYEE ? '<td class="num"></td><td></td>' : '<td></td>');
+                (PER_EMPLOYEE ? '<td class="num"></td><td></td>' : '<td></td><td></td>');
             lineCols.forEach(function(lc) { tds += '<td class="num' + (lc.ded ? ' ded' : '') + '"></td>'; });
             return '<tfoot><tr>' + tds + '</tr></tfoot>';
         }
@@ -632,6 +650,12 @@
 
         function selectedCo(r) {
             return (r.companies || []).filter(function(c) { return c.selected; })[0] || null;
+        }
+
+        // pay mode of the selected company's part (Cash / Bank / Cheque)
+        function payMode(r) {
+            var s = selectedCo(r);
+            return s && s.pay_mode ? s.pay_mode : '-';
         }
 
         // cell content: one line per paying company (selected company first)
@@ -697,7 +721,7 @@
             var d = new Date();
             var stamp = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
             var name = String(reportCtx.companyName || '').replace(/[\\\/:*?"<>|]+/g, '').trim();
-            return (PER_EMPLOYEE ? 'Draft_Payroll_Per_Employee_' : 'Draft_Payroll_') + (name ? name.replace(/\s+/g, '_') + '_' : '') + stamp;
+            return (PER_EMPLOYEE ? 'Draft_Payroll_Per_Employee_' : 'Payroll_Info_') + (name ? name.replace(/\s+/g, '_') + '_' : '') + stamp;
         }
 
         function excelMessageTop() {
@@ -712,7 +736,7 @@
             var rows = reportCtx.table.rows({ search: 'applied', order: 'applied' }).data().toArray();
             var lineCols = reportCtx.lineCols;
             data.header = ['SL', 'Emp Code', 'Employee Name', 'Company']
-                .concat(PER_EMPLOYEE ? ['Gross Salary', 'Paying Company'] : ['Designation'])
+                .concat(PER_EMPLOYEE ? ['Gross Salary', 'Paying Company'] : ['Designation', 'Pay Mode'])
                 .concat(lineCols.map(function(lc) { return lc.title; }));
             data.body = [];
             rows.forEach(function(r, i) {
@@ -726,7 +750,7 @@
                         first ? (r.company || '') : '',
                     ].concat(PER_EMPLOYEE
                         ? [first ? xlNum(r.gross_salary) : '', c ? c.name : '-']
-                        : [first ? (r.designation || '-') : ''])
+                        : [first ? (r.designation || '-') : '', first ? payMode(r) : ''])
                         .concat(lineCols.map(function(lc) {
                             return c ? xlNum(lc.get(c)) : '-';
                         })));
@@ -734,7 +758,7 @@
             });
             var t = summarize(rows);
             data.footer = ['', '', 'Grand Total (' + reportCtx.companyName + ')', '']
-                .concat(PER_EMPLOYEE ? [xlNum(t.gross), ''] : [''])
+                .concat(PER_EMPLOYEE ? [xlNum(t.gross), ''] : ['', ''])
                 .concat(lineCols.map(function(lc) { return xlNum(sumSelected(rows, lc)); }));
         }
 
@@ -772,15 +796,15 @@
                         '<td' + span + '>' + esc(r.company) + '</td>' +
                         (PER_EMPLOYEE ? '<td class="num"' + span + '>' +
                             (r.gross_salary === null ? '-' : money(r.gross_salary)) + '</td>'
-                            : '<td' + span + '>' + esc(r.designation || '-') + '</td>') +
+                            : '<td' + span + '>' + esc(r.designation || '-') + '</td>' +
+                              '<td class="center nowrap"' + span + '>' + esc(payMode(r)) + '</td>') +
                         lines +
                         '</tr>';
                 }).join('');
             }).join('');
 
             var head = tableHead(reportCtx.groups);
-            var foot = '<tfoot><tr><td colspan="5" class="num">Grand Total</td>' +
-                (PER_EMPLOYEE ? '<td></td>' : '') +
+            var foot = '<tfoot><tr><td colspan="' + FIXED + '" class="num">Grand Total</td>' +
                 lineCols.map(function(lc) {
                     return '<td class="num' + (lc.ded ? ' ded' : '') + '">' + fmtAmt(sumSelected(rows, lc), lc.ded) + '</td>';
                 }).join('') + '</tr></tfoot>';
@@ -865,6 +889,7 @@
                 .lg-row { display: flex; gap: 8px; padding: 1px 0; }
                 .lg-type { flex: 0 0 55px; font-weight: 600; color: #555; }
                 .lg-items { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+                .col-no { display: block; font-weight: 400; opacity: .85; }
                 .lg-code { display: inline-block; padding: 0 4px; margin-right: 3px; border-radius: 2px;
                     background: #34328f; color: #fff; font-weight: 700; }
                 .doc-foot { margin-top: 16px; text-align: center; font-size: 9px; color: #666;

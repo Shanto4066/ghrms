@@ -73,7 +73,7 @@ class SalaryConfigReportController extends Controller
         $BRAND = DB::table('company_brand_levels')
             ->select('id', 'brand_name as text')->get();
 
-        $title = $perEmployee ? 'Company wise Draft Payroll Per Employee' : 'Company wise Draft Payroll';
+        $title = $perEmployee ? 'Company wise Draft Payroll Per Employee' : 'Company wise Payroll info';
 
         return view('salary_config_report.draft', compact('BU', 'SBU', 'BRAND', 'perEmployee', 'title'));
     }
@@ -125,6 +125,7 @@ class SalaryConfigReportController extends Controller
                 'd.type',
                 'd.payroll_item_id',
                 'd.amount',
+                'd.payment_type',
                 'pi.item_name',
                 'pi.code as short_name' // short form of the item (BS, HRA, ...) for the sheet header
             )
@@ -192,6 +193,8 @@ class SalaryConfigReportController extends Controller
 
                     return [
                         'name'      => $companyNames[strtoupper(trim((string) $first->company_type))][(int) $first->company_id] ?? '-',
+                        // pay mode of this company's part: Cash / Bank / Cheque
+                        'pay_mode'  => $its->pluck('payment_type')->filter()->first(),
                         'type'      => $first->company_type,
                         'selected'  => $key === $selectedKey,
                         'amounts'   => (object) $amounts,

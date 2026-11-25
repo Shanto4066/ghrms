@@ -109,7 +109,7 @@
                                         <a href="{{ route('salaryConfig.report') }}" style="font-size: 14px;">- Company wise Report</a>
                                     </li>
                                     <li class="">
-                                        <a href="{{ route('salaryConfig.draftReport') }}" style="font-size: 14px;">- Company wise Draft Payroll</a>
+                                        <a href="{{ route('salaryConfig.draftReport') }}" style="font-size: 14px;">- Company wise Payroll info</a>
                                     </li>
                                     <!-- <li class="">
                                         <a href="{{ route('salaryConfig.draftReportEmployee') }}" style="font-size: 14px;">- Company wise Draft Payroll Per Employee</a>
