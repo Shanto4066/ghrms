@@ -738,7 +738,10 @@
                             var web = "'" + row.web + "'";
                             var mobile = "'" + row.mobile + "'";
                             var subscribe_all = "'" + row.subscribe_all + "'";
-                            var use_as_office_email = "'" + row.use_as_office_email + "'";
+                            // Primary = matches the employee's PIM office contact email (not the legacy flag)
+                            var isPrimary = (row.office_contact_email || '').trim().toLowerCase() !== '' &&
+                                (row.office_contact_email || '').trim().toLowerCase() === (row.email_name || '').trim().toLowerCase();
+                            var use_as_office_email = "'" + (isPrimary ? 1 : 0) + "'";
                             var html = '';
                             html += '<div class="row align-items-center">';
 

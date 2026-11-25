@@ -189,12 +189,26 @@ class EmailAssignController extends Controller
     public function findUserAssignOrNor(Request $request)
     {
 
-        $count = EmailAssign::where('emp_mid', $request->eid)
-            ->where('use_as_office_email', 1)
-            ->when($request->exclude_id > 0, function ($q) use ($request) {
-                $q->where('id', '!=', $request->exclude_id);
-            })
-            ->count();
+        // Source of truth for "primary" is the PIM office contact email,
+        // not the use_as_office_email flag (legacy data has multiple flags).
+        $officeEmail = trim((string) emp_contact::where('emp_mid', $request->eid)
+            ->orderBy('id', 'desc')
+            ->value('office_email'));
+
+        $count = $officeEmail !== '' ? 1 : 0;
+
+        // When editing, if the row being edited IS the primary email, it doesn't count as "another" primary
+        if ($count && $request->exclude_id > 0) {
+            $editingEmail = DB::table('email_assigns')
+                ->join('emails', 'email_assigns.email', '=', 'emails.id')
+                ->where('email_assigns.id', $request->exclude_id)
+                ->value('emails.email');
+
+            if (strcasecmp(trim((string) $editingEmail), $officeEmail) === 0) {
+                $count = 0;
+            }
+        }
+
         if ($count > 0) {
             return response()->json(['count' => $count, 'types' => 'e', 'messege' => 'Employee has a office email already. If you want change then checked "Use as Primary Email" option.']);
         } else {
