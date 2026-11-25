@@ -216,61 +216,29 @@
             margin-top: 1px;
         }
 
-        /* payroll item code legend above the sheet */
+        /* payroll item code legend above the sheet: one slim line */
         .code-legend {
-            border: 1px solid #d4d4e2;
-            border-left: 4px solid #34328f;
-            border-radius: 6px;
-            background: #fafafd;
-            padding: 10px 14px;
-            margin-bottom: 14px;
+            font-size: 11.5px;
+            line-height: 1.5;
+            color: #555;
+            border-left: 3px solid #34328f;
+            padding: 2px 0 2px 8px;
+            margin-bottom: 10px;
         }
 
         .code-legend .lg-title {
-            font-size: 11px;
             font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
             color: #34328f;
-            margin-bottom: 6px;
-        }
-
-        .code-legend .lg-row {
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-            padding: 3px 0;
-        }
-
-        .code-legend .lg-row + .lg-row {
-            border-top: 1px dashed #e0e0ec;
-        }
-
-        .code-legend .lg-type {
-            flex: 0 0 80px;
-            font-size: 12px;
-            font-weight: 600;
-            color: #555;
-        }
-
-        .code-legend .lg-items {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px 18px;
-            font-size: 12px;
         }
 
         .code-legend .lg-code {
-            display: inline-block;
-            min-width: 34px;
-            padding: 0 6px;
-            margin-right: 5px;
-            border-radius: 3px;
-            background: #34328f;
-            color: #fff;
-            font-size: 11px;
             font-weight: 700;
-            text-align: center;
+            color: #222;
+        }
+
+        .code-legend .lg-sep {
+            color: #b4b4c8;
+            margin: 0 5px;
         }
     </style>
 @endsection
@@ -635,17 +603,18 @@
             return '<tfoot><tr>' + tds + '</tr></tfoot>';
         }
 
-        // code => full name of every item column, one line per payroll type (screen and print)
+        // one line "Payroll Item Codes: BS=Basic Salary | HRA=House Rent Allowance | ..." (screen and print)
         function legendHtml(groups) {
-            var rows = groups.map(function(g) {
-                var items = g.items.filter(function(it) { return it.full_name && it.full_name !== it.name; });
-                if (!items.length) return '';
-                return '<div class="lg-row"><div class="lg-type">' + esc(g.name) + '</div><div class="lg-items">' +
-                    items.map(function(it) {
-                        return '<span><span class="lg-code">' + esc(it.name) + '</span>' + esc(it.full_name) + '</span>';
-                    }).join('') + '</div></div>';
-            }).join('');
-            return rows ? '<div class="lg-title">Payroll Item Codes</div>' + rows : '';
+            var parts = [];
+            groups.forEach(function(g) {
+                g.items.forEach(function(it) {
+                    if (!it.full_name || it.full_name === it.name) return;
+                    parts.push('<span class="lg-code">' + esc(it.name) + '</span>=' + esc(it.full_name));
+                });
+            });
+            return parts.length
+                ? '<span class="lg-title">Payroll Item Codes:</span> ' + parts.join('<span class="lg-sep">|</span>')
+                : '';
         }
 
         function selectedCo(r) {
@@ -881,17 +850,13 @@
                 .ded { color: #b91c1c; }
                 .net { font-weight: 700; }
                 .note { margin-top: 8px; font-size: 9px; color: #555; }
-                .code-legend { border: 1px solid #c9c9d6; border-left: 3px solid #34328f; border-radius: 4px;
-                    padding: 5px 8px; margin-bottom: 8px; font-size: 8.5px; }
+                .code-legend { font-size: 8.5px; color: #444; border-left: 2px solid #34328f;
+                    padding: 1px 0 1px 6px; margin-bottom: 6px; }
                 .code-legend:empty { display: none; }
-                .lg-title { font-size: 8px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
-                    color: #34328f; margin-bottom: 3px; }
-                .lg-row { display: flex; gap: 8px; padding: 1px 0; }
-                .lg-type { flex: 0 0 55px; font-weight: 600; color: #555; }
-                .lg-items { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+                .lg-title { font-weight: 700; color: #34328f; }
+                .lg-code { font-weight: 700; color: #111; }
+                .lg-sep { color: #aaa; margin: 0 4px; }
                 .col-no { display: block; font-weight: 400; opacity: .85; }
-                .lg-code { display: inline-block; padding: 0 4px; margin-right: 3px; border-radius: 2px;
-                    background: #34328f; color: #fff; font-weight: 700; }
                 .doc-foot { margin-top: 16px; text-align: center; font-size: 9px; color: #666;
                     border-top: 1px solid #ddd; padding-top: 6px; }
             `;
