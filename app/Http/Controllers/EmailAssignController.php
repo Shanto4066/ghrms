@@ -327,12 +327,19 @@ class EmailAssignController extends Controller
     // Primary email = employee's PIM office contact email
     private function primaryEmailReportQuery(Request $request)
     {
-        $companyTypes = $request->company_type == 'BO' ? ['BO', 'BRAND'] : [$request->company_type];
+        // company_type 'all' = every company; company_id 'all' = every company of the chosen type
+        $companyType  = $request->input('company_type');
+        $companyId    = $request->input('company_id');
+        $companyTypes = $companyType == 'BO' ? ['BO', 'BRAND'] : [$companyType];
         $emailStatus  = $request->input('email_status');
 
         return DB::table('v_emp_info as info')
-            ->whereIn('info.company_type', $companyTypes)
-            ->where('info.company_id', $request->company_id)
+            ->when($companyType !== 'all', function ($q) use ($companyTypes, $companyId) {
+                $q->whereIn('info.company_type', $companyTypes);
+                if ($companyId !== 'all') {
+                    $q->where('info.company_id', $companyId);
+                }
+            })
             ->where('info.emp_status', 'Active')
             ->when($emailStatus === 'assigned', function ($q) {
                 $q->whereRaw("TRIM(COALESCE(info.office_email, '')) <> ''");
@@ -342,6 +349,7 @@ class EmailAssignController extends Controller
             })
             ->select('info.id', 'info.emp_code', 'info.full_name', 'info.company', 'info.office_email',
                 'info.depart_name', 'info.desig_name')
+            ->orderBy('info.company', 'asc')
             ->orderBy('info.department_id', 'asc')
             ->orderBy('info.full_name', 'asc');
     }
@@ -356,8 +364,8 @@ class EmailAssignController extends Controller
     public function primaryEmailReportPdf(Request $request)
     {
         $request->validate([
-            'company_type' => 'required|in:BU,SBU,BO',
-            'company_id'   => 'required|integer',
+            'company_type' => 'required|in:BU,SBU,BO,all',
+            'company_id'   => ['required_unless:company_type,all', 'nullable', 'regex:/^(all|\d+)$/'],
         ]);
 
         $query = $this->primaryEmailReportQuery($request);
@@ -373,8 +381,15 @@ class EmailAssignController extends Controller
         }
 
         $data     = $query->get();
-        $com_name = $data->first()->company ?? $request->input('com_name', '');
         $com_type = $request->company_type;
+        if ($com_type === 'all') {
+            $com_name = 'All Companies';
+            $com_type = 'All';
+        } elseif ($request->company_id === 'all') {
+            $com_name = 'All ' . $com_type;
+        } else {
+            $com_name = $data->first()->company ?? $request->input('com_name', '');
+        }
         $date     = date('d-M-Y');
         $status_label = ['assigned' => 'Assigned', 'not_assigned' => 'Not Assigned'][$request->input('email_status')] ?? '';
 

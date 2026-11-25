@@ -124,24 +124,20 @@
         <thead>
             <tr>
                 <th class="center" style="width: 5%">SL</th>
-                <th style="width: 22%">Employee</th>
-                <th style="width: 20%">Company</th>
-                <th style="width: 21%">Primary Email</th>
-                <th style="width: 16%">Department</th>
-                <th style="width: 16%">Designation</th>
+                <th style="width: 9%">Employee ID</th>
+                <th style="width: 18%">Employee</th>
+                <th style="width: 20%">Primary Email</th>
+                <th style="width: 18%">Company</th>
+                <th style="width: 15%">Department</th>
+                <th style="width: 15%">Designation</th>
             </tr>
         </thead>
         <tbody>
             @forelse ($data as $i => $row)
                 <tr>
                     <td class="center">{{ $i + 1 }}</td>
-                    <td>
-                        <b>{{ $row->full_name }}</b>
-                        @if ($row->emp_code)
-                            <br><span class="muted">{{ $row->emp_code }}</span>
-                        @endif
-                    </td>
-                    <td>{{ $row->company }}</td>
+                    <td>{{ $row->emp_code ?: '-' }}</td>
+                    <td><b>{{ $row->full_name }}</b></td>
                     <td>
                         @if (trim((string) $row->office_email) !== '')
                             {{ $row->office_email }}
@@ -149,12 +145,13 @@
                             <span class="missing">Not assigned</span>
                         @endif
                     </td>
+                    <td>{{ $row->company }}</td>
                     <td>{{ $row->depart_name ?: '-' }}</td>
                     <td>{{ $row->desig_name ?: '-' }}</td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6" class="center">No employees found.</td>
+                    <td colspan="7" class="center">No employees found.</td>
                 </tr>
             @endforelse
         </tbody>

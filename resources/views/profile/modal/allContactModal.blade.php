@@ -12,27 +12,28 @@
                 <!-- BEGIN: Modal Body -->
                 <div class="modal-body">
                     <!-- Office Contact -->
-                    <h5 class="text-primary mb-3"><i class="fa fa-briefcase me-2"></i>Office Contact</h5>
+                    <h5 class="text-primary mb-1"><i class="fa fa-briefcase me-2"></i>Office Contact</h5>
+                    <p class="text-muted mb-3" style="font-size: 12px;"><i class="fa fa-lock me-1"></i>Office contact is managed by the organization and cannot be changed here.</p>
                     <div class="row mb-4">
                         <div class="col-md-4 mb-3">
                             <label for="office_mobile" class="form-label">Office Mobile</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fa fa-mobile-alt"></i></span>
-                                <input type="text" class="form-control" maxlength="11" form="allContactForm" name="office_mobile" id="office_mobile" placeholder="Enter Mobile" value="{{ $emp->contact_info->office_mobile ?? '' }}">
+                                <input type="text" class="form-control bg-light" id="office_mobile" placeholder="Not assigned" value="{{ $emp->contact_info->office_mobile ?? '' }}" readonly tabindex="-1">
                             </div>
                         </div>
                         <div class="col-md-5 mb-4">
                             <label for="office_email" class="form-label">Office Email</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fa fa-envelope"></i></span>
-                                <input type="email" class="form-control" form="allContactForm" name="office_email" id="office_email" placeholder="Enter Email" value="{{ $emp->contact_info->office_email ?? '' }}">
+                                <input type="email" class="form-control bg-light" id="office_email" placeholder="Not assigned" value="{{ $emp->contact_info->office_email ?? '' }}" readonly tabindex="-1">
                             </div>
                         </div>
                         <div class="col-md-3 mb-3">
                             <label for="office_extension" class="form-label">Office Extension</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fa fa-tty"></i></span>
-                                <input type="text" class="form-control" form="allContactForm" name="office_extension" id="office_extension" placeholder="Enter Extension" value="{{ $emp->contact_info->office_extension ?? '' }}">
+                                <input type="text" class="form-control bg-light" id="office_extension" placeholder="Not assigned" value="{{ $emp->contact_info->office_extension ?? '' }}" readonly tabindex="-1">
                             </div>
                         </div>
                     </div>

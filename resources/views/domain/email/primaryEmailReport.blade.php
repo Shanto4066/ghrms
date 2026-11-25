@@ -24,6 +24,7 @@
                         <label for="company_type"><b>Company Type</b></label>
                         <select name="company_type" class="form-control form-control-sm select2 mt-1" id="company_type">
                             <option value="">Select one</option>
+                            <option value="all">All Companies</option>
                             <option value="BU">BU</option>
                             <option value="SBU">SBU</option>
                             <option value="BO">BO</option>
@@ -86,22 +87,32 @@
 
             $('#company_type').on('change', function() {
                 var type = $(this).val();
-                $('#company_id').empty();
-                if (!companies[type]) {
-                    $('#company_id').append('<option value="">Select company type</option>').trigger('change');
+                var $company = $('#company_id');
+                $company.empty().prop('disabled', false);
+
+                if (type === 'all') {
+                    // every company of every type: nothing to pick
+                    $company.append('<option value="all">All Companies</option>')
+                        .prop('disabled', true).trigger('change');
                     return;
                 }
-                $('#company_id').select2({
+                if (!companies[type]) {
+                    $company.append('<option value="">Select company type</option>').trigger('change');
+                    return;
+                }
+                $company.select2({
                     placeholder: '=Select ' + type + '=',
-                    data: companies[type].map(function(item) {
+                    data: [{
+                        id: 'all',
+                        text: 'All ' + type
+                    }].concat(companies[type].map(function(item) {
                         return {
                             id: item.id,
                             text: item.text
                         };
-                    }),
-                    allowClear: true,
+                    })),
                 });
-                $('#company_id').val('').trigger('change');
+                $company.val('all').trigger('change');
             });
 
             // Server-generated PDF for the last searched company (+ table search text)
@@ -132,7 +143,7 @@
 
             $('#search').on('click', function() {
                 var company_type = $('#company_type').val();
-                var company_id = $('#company_id').val();
+                var company_id = company_type === 'all' ? 'all' : $('#company_id').val();
                 var email_status = $('#email_status').val();
                 var statusLabel = email_status ? $('#email_status option:selected').text() : '';
 
@@ -145,7 +156,8 @@
                     return false;
                 }
 
-                var companyName = $('#company_id option:selected').text();
+                var companyName = company_type === 'all' ? 'All Companies' : $('#company_id option:selected').text();
+                var companyTypeLabel = company_type === 'all' ? 'Company' : company_type;
                 $('#excel, #pdf').prop('disabled', true).attr('title', 'Search first to download the report');
 
                 var table = $('#EntryTable').DataTable({
@@ -155,7 +167,7 @@
                             buttons: [{
                                 extend: 'excelHtml5',
                                 title: 'Employee Primary Contact Email',
-                                messageTop: company_type + ': ' + companyName +
+                                messageTop: companyTypeLabel + ': ' + companyName +
                                     (statusLabel ? '  |  Email Status: ' + statusLabel : ''),
                                 filename: function() {
                                     return 'primary_contact_email_' +
@@ -200,24 +212,17 @@
                             data: 'DT_RowIndex',
                         },
                         {
-                            title: 'Employee',
-                            data: 'full_name',
-                            render: function(data, type, row) {
-                                if (type === 'export') {
-                                    return (row.full_name || '') + (row.emp_code ? ' (' + row.emp_code + ')' : '');
-                                }
-                                var html = '<span class="text-capitalize">' + esc(row.full_name) + '</span>';
-                                if (row.emp_code) {
-                                    html += '<br><small class="text-muted">' + esc(row.emp_code) + '</small>';
-                                }
-                                return html;
+                            title: 'Employee ID',
+                            data: 'emp_code',
+                            render: function(data) {
+                                return esc(data);
                             }
                         },
                         {
-                            title: 'Company',
-                            data: 'company',
+                            title: 'Employee',
+                            data: 'full_name',
                             render: function(data) {
-                                return esc(data);
+                                return '<span class="text-capitalize">' + esc(data) + '</span>';
                             }
                         },
                         {
@@ -228,6 +233,13 @@
                                     return type === 'export' ? 'Not assigned' :
                                         '<span class="text-danger"><small>Not assigned</small></span>';
                                 }
+                                return esc(data);
+                            }
+                        },
+                        {
+                            title: 'Company',
+                            data: 'company',
+                            render: function(data) {
                                 return esc(data);
                             }
                         },
