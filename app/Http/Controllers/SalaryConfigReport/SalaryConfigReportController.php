@@ -88,6 +88,7 @@ class SalaryConfigReportController extends Controller
         // active salary items of these employees, all paying companies
         // type 1 = salary, 2 = allowance, 3 = deduction
         $salaryMids = $rows->pluck('salary_mid')->filter()->values();
+
         $items = $salaryMids->isEmpty() ? collect() : DB::table('salary_ds as d')
             ->leftJoin('payroll_items as pi', 'pi.id', '=', 'd.payroll_item_id')
             ->whereIn('d.salary_mid', $salaryMids)
@@ -95,7 +96,16 @@ class SalaryConfigReportController extends Controller
             ->whereIn('d.type', [1, 2, 3])
             ->orderBy('d.type')
             ->orderBy('d.payroll_item_id')
-            ->select('d.salary_mid', 'd.company_type', 'd.company_id', 'd.type', 'd.payroll_item_id', 'd.amount', 'pi.item_name')
+            ->select(
+                'd.salary_mid',
+                'd.company_type',
+                'd.company_id',
+                'd.type',
+                'd.payroll_item_id',
+                'd.amount',
+                'pi.item_name',
+                'pi.code as short_name' // short form of the item (BS, HRA, ...) for the sheet header
+            )
             ->get();
 
         // sheet columns: items with an amount somewhere in the report, by type then item
@@ -105,8 +115,10 @@ class SalaryConfigReportController extends Controller
             ->sortBy(fn ($it) => sprintf('%d|%010d', $it->type, $it->payroll_item_id))
             ->map(fn ($it) => [
                 'key'  => $it->type . '_' . $it->payroll_item_id,
-                'type' => (int) $it->type,
-                'name' => $it->item_name ?? '#' . $it->payroll_item_id,
+                'type'      => (int) $it->type,
+                'name'      => trim((string) $it->short_name) !== '' ? trim($it->short_name)
+                    : ($it->item_name ?? '#' . $it->payroll_item_id),
+                'full_name' => $it->item_name ?? '#' . $it->payroll_item_id,
             ])
             ->values();
 

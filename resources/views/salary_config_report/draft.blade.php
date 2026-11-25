@@ -521,7 +521,9 @@
             var sub = '';
             groups.forEach(function(g) {
                 top += '<th class="grp" colspan="' + (g.items.length + 1) + '">' + esc(g.name) + '</th>';
-                g.items.forEach(function(it) { sub += '<th class="num">' + esc(it.name) + '</th>'; });
+                g.items.forEach(function(it) {
+                    sub += '<th class="num" title="' + esc(it.full_name || it.name) + '">' + esc(it.name) + '</th>';
+                });
                 sub += '<th class="num">Total ' + esc(g.name) + '</th>';
             });
             top += '<th rowspan="2" class="num">Net Payable</th>';
