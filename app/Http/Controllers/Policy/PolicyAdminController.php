@@ -10,7 +10,11 @@ use App\Models\role\RolePermission;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Barryvdh\DomPDF\Facade\Pdf;
+use setasign\Fpdi\Fpdi;
 
 /** Admin side: create/release policies and track who has accepted them. */
 class PolicyAdminController extends Controller
@@ -60,6 +64,7 @@ class PolicyAdminController extends Controller
         }
 
         return view('policy.admin.index', [
+            'companies'      => $this->companyOptions(),
             'policies'       => $policies,
             'ackCounts'      => $ackCounts,
             'totalEmployees' => $totalEmployees,
@@ -295,7 +300,205 @@ class PolicyAdminController extends Controller
             abort_unless($employee, 404);
         }
 
-        return $this->formPdf($policy, $employee);
+        return $this->formPdf($policy, $employee, request()->boolean('inline'));
+    }
+
+    /** HTML of the document as employees see it, for the "View" modal. */
+    public function view(Policy $policy)
+    {
+        return view('policy.admin.view-fragment', compact('policy'));
+    }
+
+    /** Active employees matching a name or ID, for the single-employee picker. */
+    public function employeeSearch(Request $request)
+    {
+        $q = trim((string) $request->query('q', ''));
+        if (mb_strlen($q) < 2) {
+            return response()->json(['data' => []]);
+        }
+
+        $like = '%' . addcslashes($q, '\\%_') . '%';
+
+        $rows = DB::table('emps as e')
+            ->whereIn('e.id', Policy::activeEmployeesQuery()->select('e.id'))
+            ->leftJoin('departments as d', 'd.id', '=', 'e.department_id')
+            ->where(fn ($w) => $w->where('e.full_name', 'like', $like)->orWhere('e.emp_code', 'like', $like))
+            ->orderBy('e.full_name')
+            ->limit(15)
+            ->get(['e.id', 'e.emp_code', 'e.full_name', 'e.company_type', 'e.company_id', 'd.depart_name']);
+
+        $names = $this->companyNames();
+
+        return response()->json(['data' => $rows->map(fn ($r) => [
+            'id'         => $r->id,
+            'code'       => $r->emp_code,
+            'name'       => $r->full_name,
+            'company'    => $names[$r->company_type][$r->company_id] ?? '',
+            'department' => $r->depart_name,
+        ])]);
+    }
+
+    // ---------------------------------------------------------------------
+    // Bulk PDF: prepare the employee list, generate in small batches (so web
+    // time/memory limits are never hit), then merge everything into one PDF (one form after another, page by page).
+    // ---------------------------------------------------------------------
+
+    private const BULK_CHUNK = 15;
+
+    public function bulkPrepare(Request $request, Policy $policy)
+    {
+        $data = $request->validate([
+            'scope'   => 'required|in:all,company',
+            'company' => 'required_if:scope,company|nullable|string|max:20',
+        ]);
+
+        $query = DB::table('emps as e')->whereIn('e.id', Policy::activeEmployeesQuery()->select('e.id'));
+        $label = 'all-employees';
+
+        if ($data['scope'] === 'company') {
+            [$type, $id] = array_pad(explode(':', (string) $data['company'], 2), 2, null);
+            abort_unless(in_array($type, ['BU', 'SBU', 'BO'], true) && ctype_digit((string) $id), 422, 'Please choose a company.');
+
+            $query->where('e.company_type', $type)->where('e.company_id', (int) $id);
+            $label = Str::slug($this->companyNames()[$type][(int) $id] ?? 'company') ?: 'company';
+        }
+
+        $ids = $query->orderBy('e.emp_code')->pluck('e.id')->map(fn ($v) => (int) $v)->all();
+        abort_unless($ids, 422, 'There are no active employees in this selection.');
+
+        $this->cleanOldBulkDirs();
+
+        $token = bin2hex(random_bytes(16));
+        File::makeDirectory($this->bulkDir($token), 0775, true);
+        file_put_contents($this->bulkDir($token) . '/meta.json', json_encode([
+            'policy_id' => $policy->id,
+            'user_id'   => Auth::id(),
+            'label'     => $label,
+            'ids'       => $ids,
+        ]));
+
+        return response()->json(['token' => $token, 'total' => count($ids), 'chunk' => self::BULK_CHUNK]);
+    }
+
+    public function bulkChunk(Request $request, Policy $policy, string $token)
+    {
+        $meta   = $this->bulkMeta($policy, $token);
+        $offset = max(0, (int) $request->input('offset', 0));
+        $ids    = array_slice($meta['ids'], $offset, self::BULK_CHUNK);
+
+        @set_time_limit(120);
+
+        $acks = PolicyAcknowledgement::with('acknowledgedBy:id,name')
+            ->where('policy_id', $policy->id)->whereIn('emp_id', $ids)->get()->keyBy('emp_id');
+
+        $entries = [];
+        foreach ($ids as $id) {
+            $employee = $this->employeeDetails((int) $id);
+            if ($employee) {
+                $entries[] = ['employee' => $employee, 'ack' => $acks->get((int) $id)];
+            }
+        }
+
+        if ($entries) {
+            // One small PDF per batch; they are joined into the final file afterwards.
+            $pdf = Pdf::loadView('policy.pdf.bulk', compact('policy', 'entries'))->setPaper('a4', 'portrait');
+            file_put_contents($this->bulkDir($token) . sprintf('/part-%06d.pdf', $offset), $pdf->output());
+        }
+
+        $next = $offset + count($ids);
+
+        return response()->json(['next' => $next, 'total' => count($meta['ids']), 'done' => $next >= count($meta['ids'])]);
+    }
+
+    /** Joins the generated batches into one PDF: every employee's form, one after another. */
+    public function bulkPdf(Policy $policy, string $token)
+    {
+        $meta  = $this->bulkMeta($policy, $token);
+        $dir   = $this->bulkDir($token);
+        $parts = glob($dir . '/part-*.pdf') ?: [];
+        abort_unless($parts, 404, 'Nothing was generated. Please start again.');
+        sort($parts);
+
+        @set_time_limit(180);
+
+        $fpdi = new Fpdi();
+        $fpdi->SetAutoPageBreak(false);
+        foreach ($parts as $part) {
+            $count = $fpdi->setSourceFile($part);
+            for ($i = 1; $i <= $count; $i++) {
+                $tpl  = $fpdi->importPage($i);
+                $size = $fpdi->getTemplateSize($tpl);
+                $fpdi->AddPage($size['orientation'], [$size['width'], $size['height']]);
+                $fpdi->useTemplate($tpl);
+            }
+        }
+
+        $file = $dir . '/merged.pdf';
+        $fpdi->Output('F', $file);
+        unset($fpdi);
+
+        $name = Str::slug($policy->title) . '-v' . $policy->version . '-' . $meta['label'] . '.pdf';
+
+        return response()->streamDownload(function () use ($file, $dir) {
+            readfile($file);
+            File::deleteDirectory($dir);
+        }, $name, ['Content-Type' => 'application/pdf', 'Content-Length' => filesize($file)]);
+    }
+
+    private function bulkDir(string $token): string
+    {
+        return storage_path('app/policy_bulk/' . $token);
+    }
+
+    /** Validate the token and return its saved selection; it belongs to one admin and one policy. */
+    private function bulkMeta(Policy $policy, string $token): array
+    {
+        abort_unless(preg_match('/^[a-f0-9]{32}$/', $token) === 1, 404);
+
+        $path = $this->bulkDir($token) . '/meta.json';
+        abort_unless(is_file($path), 404, 'This download has expired. Please start again.');
+
+        $meta = json_decode((string) file_get_contents($path), true);
+        abort_unless(($meta['policy_id'] ?? null) === $policy->id && ($meta['user_id'] ?? null) === Auth::id(), 403);
+
+        return $meta;
+    }
+
+    private function cleanOldBulkDirs(): void
+    {
+        foreach (glob(storage_path('app/policy_bulk/*'), GLOB_ONLYDIR) ?: [] as $dir) {
+            if (filemtime($dir) < time() - 86400) {
+                File::deleteDirectory($dir);
+            }
+        }
+    }
+
+    /** @return array<string, array<int, string>> company names keyed by type, then id */
+    private function companyNames(): array
+    {
+        return [
+            'BU'  => DB::table('company_bu_levels')->pluck('bu_name', 'id')->all(),
+            'SBU' => DB::table('company_sbu_levels')->pluck('sbu_name', 'id')->all(),
+            'BO'  => DB::table('company_brand_levels')->pluck('brand_name', 'id')->all(),
+        ];
+    }
+
+    /** Companies that have active employees, for the "By company" picker. */
+    private function companyOptions()
+    {
+        $names = $this->companyNames();
+
+        return Policy::activeEmployeesQuery()
+            ->select('e.company_type', 'e.company_id', DB::raw('COUNT(DISTINCT e.id) as total'))
+            ->groupBy('e.company_type', 'e.company_id')
+            ->get()
+            ->map(fn ($r) => [
+                'value' => $r->company_type . ':' . $r->company_id,
+                'name'  => $names[$r->company_type][$r->company_id] ?? 'Unknown company',
+                'total' => (int) $r->total,
+            ])
+            ->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)
+            ->values();
     }
 
     public function attachment(Policy $policy)

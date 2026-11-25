@@ -223,10 +223,25 @@
             leaveType(picker.startDate.format('DD-MMM-YYYY'), picker.endDate.format('DD-MMM-YYYY'));
         });
 
+        // reload leave types when employee changes after dates were picked
+        $('#employee').on('change', function() {
+            var f = $('#from_date_multi').val();
+            var t = $('#to_date_multi').val();
+            if (f && t) {
+                leaveType(f, t);
+            } else {
+                $("#leave_entitlement_id").empty().append("<option value=''>Select One</option>");
+            }
+        });
+
         function leaveType(from, to) {
             var from = moment(from, 'DD-MMM-YYYY').format('YYYY-MM-DD');
             var to = moment(to, 'DD-MMM-YYYY').format('YYYY-MM-DD');
             var employee_id = $("#employee").val();
+            if (!employee_id) {
+                $("#leave_entitlement_id").empty().append("<option value=''>Select One</option>");
+                return;
+            }
             $.ajax({
                 url: "{{ route('get.leaveType') }}",
                 type: 'GET',

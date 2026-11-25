@@ -58,29 +58,27 @@ trait PolicyDocuments
      * Two-page form (staff copy + office copy) in the advisory's original layout.
      * When the employee has already accepted, the acknowledgment block carries that record.
      */
-    protected function formPdf(Policy $policy, ?array $employee)
+    protected function formPdf(Policy $policy, ?array $employee, bool $inline = false)
     {
         $ack = $employee
             ? PolicyAcknowledgement::with('acknowledgedBy:id,name')
                 ->where('policy_id', $policy->id)->where('emp_id', $employee['id'])->first()
             : null;
 
-        $logo = $this->logoDataUri();
-        $pdf  = Pdf::loadView('policy.pdf.form', compact('policy', 'employee', 'logo', 'ack'))
-            ->setPaper('a4', 'portrait');
-
+        $pdf  = $this->buildFormPdf($policy, $employee, $ack);
         $name = Str::slug($policy->title) . '-v' . $policy->version
             . ($employee ? '-' . Str::slug($employee['code'] ?: $employee['id']) : '-blank')
             . ($ack ? '-accepted' : '') . '.pdf';
 
-        return $pdf->download($name);
+        // inline = shown in the browser's PDF viewer (Preview); otherwise saved as a file.
+        return $inline ? $pdf->stream($name) : $pdf->download($name);
     }
 
-    protected function logoDataUri(): ?string
+    /** The dompdf object for one form; $ack is the employee's acceptance record, if any. */
+    protected function buildFormPdf(Policy $policy, ?array $employee, ?PolicyAcknowledgement $ack)
     {
-        $path = base_path('resources/images/appimages/galaxy_policy_logo.png');
-
-        return is_file($path) ? 'data:image/png;base64,' . base64_encode(file_get_contents($path)) : null;
+        return Pdf::loadView('policy.pdf.form', compact('policy', 'employee', 'ack'))
+            ->setPaper('a4', 'portrait');
     }
 
     protected function attachmentResponse(Policy $policy)

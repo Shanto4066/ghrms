@@ -14,6 +14,17 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v3
 
+      # Live serves from public/, so /resources/js/x.js is read from
+      # public/resources/js/x.js. That folder is gitignored, so copy the
+      # tracked JS/CSS into it before upload. app.js/bootstrap.js are build
+      # sources (webpack/vite), keep the compiled copies already on the server.
+      - name: Sync resources/js & css into public/resources
+        run: |
+          mkdir -p public/resources/js public/resources/css
+          rsync -a --exclude 'app.js' --exclude 'bootstrap.js' resources/js/ public/resources/js/
+          rsync -a resources/css/ public/resources/css/
+          ls public/resources/js | wc -l
+
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@4.3.0
         with:
