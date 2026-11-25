@@ -24,6 +24,7 @@ use App\Models\role\Role;
 use App\Models\Salarys\salary_ds;
 use App\Models\Salarys\salary_ms;
 use App\Models\User;
+use App\Services\EmployeeHistoryService;
 use App\Support\PimScope;
 use Carbon\Carbon;
 use Exception;
@@ -563,6 +564,7 @@ class pimController extends Controller
         );
 
         if ($emps->exists()) {
+            $oldEmpAttributes = $existingEmp ? $existingEmp->getAttributes() : [];
 
             if ($request->hasFile('CropImage')) {
                 $emps = Emp::find($rowId);
@@ -643,6 +645,11 @@ class pimController extends Controller
                     $new_user->save();
                 }
 
+                $updatedEmp = Emp::find($rowId);
+                if ($updatedEmp) {
+                    EmployeeHistoryService::recordEdit($updatedEmp, $oldEmpAttributes, $updatedEmp->getAttributes(), $request->reason ?? null);
+                }
+
                 return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $rowId]);
             } else {
 
@@ -706,6 +713,12 @@ class pimController extends Controller
                     $new_user->official_mobile = $new_user->official_mobile ?? null;
                     $new_user->save();
                 }
+
+                $updatedEmp = Emp::find($rowId);
+                if ($updatedEmp) {
+                    EmployeeHistoryService::recordEdit($updatedEmp, $oldEmpAttributes, $updatedEmp->getAttributes(), $request->reason ?? null);
+                }
+
                 return response()->json(['messege' => 'Successfully Updated.', 'types' => 's', 'emp_table_id' => $rowId]);
             }
         } else {
@@ -738,6 +751,8 @@ class pimController extends Controller
                     $new_user->personal_mobile = null;
                     $new_user->official_mobile = null;
                     $new_user->save();
+
+                    EmployeeHistoryService::recordJoin($data, $request->reason ?? null);
                 }
 
                 return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'emp_table_id' => $data->id]);
@@ -759,6 +774,8 @@ class pimController extends Controller
                     $new_user->personal_mobile = null;
                     $new_user->official_mobile = null;
                     $new_user->save();
+
+                    EmployeeHistoryService::recordJoin($data, $request->reason ?? null);
                 }
 
                 return response()->json(['messege' => 'Successfully Saved.', 'types' => 's', 'emp_table_id' => $data->id]);
@@ -778,6 +795,7 @@ class pimController extends Controller
         $rowId = $request->id;
 
         $emps                  = Emp::where(['id' => $rowId])->first();
+        $oldServiceAttributes  = $emps ? $emps->getAttributes() : [];
         $emps->designation_id  = $request->designation;
         $emps->department_id   = $request->department;
         $emps->gross_salary    = $request->gross;
@@ -840,6 +858,11 @@ class pimController extends Controller
         }
 
         $emps->save();
+
+        $updatedEmp = Emp::find($rowId);
+        if ($updatedEmp) {
+            EmployeeHistoryService::recordEdit($updatedEmp, $oldServiceAttributes, $updatedEmp->getAttributes(), $request->reason ?? null);
+        }
 
         $salary_master = salary_ms::where('emp_mid', $rowId)->where('entry_type', 'Initial')->first();
 

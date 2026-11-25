@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use App\Models\emp\Emp;
 use App\Models\User;
+use App\Services\EmployeeHistoryService;
 
 class EmpTransfer extends Model
 {
@@ -76,6 +77,24 @@ class EmpTransfer extends Model
         if ($distribution->isNotEmpty()) {
             $this->createSalaryFromDistribution($emp, $distribution, $gross);
         }
+
+        $transferDetails = [];
+        foreach ($this->details()->get() as $detail) {
+            $transferDetails[] = [
+                'field_name' => $detail->field_name,
+                'from_value' => $detail->from_value,
+                'to_value'   => $detail->to_value,
+            ];
+        }
+
+        EmployeeHistoryService::recordTransfer(
+            $emp,
+            $transferDetails,
+            'Transfer applied to employee record',
+            $this->effective_date,
+            $this->id,
+            auth()->id() ?? $this->created_by_user_id
+        );
 
         $this->update(['status' => 'Applied']);
     }

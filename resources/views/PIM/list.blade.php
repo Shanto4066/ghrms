@@ -455,6 +455,9 @@
                         html +=
                             '<div><button class="btn btn-sm btn-dark hvr-grow m-1" title="Report" onclick="callReport(' +
                             idd + ')"><i class="fa-regular fa-file-lines"></i></button></div>';
+
+                        html +=
+                            '<div><a href="{{ url("/pim-history") }}/' + row.id + '" class="btn btn-sm btn-secondary hvr-grow m-1" title="Employee History"><i class="fa fa-history"></i></a></div>';
                         html += '</div>';
                         return html;
 
