@@ -199,63 +199,48 @@
             margin-top: 8px;
         }
 
-        /* expand / collapse the salary breakdown of a row */
-        #ReportTable td.col-toggle {
-            width: 28px;
-            text-align: center;
-            cursor: pointer;
-            color: #34328f;
+        /* item wise salary breakdown inside one column */
+        #ReportTable td.col-brk {
+            min-width: 300px;
+            padding: 4px 8px;
         }
 
-        #ReportTable tr.shown td.col-toggle i {
-            transform: rotate(90deg);
-        }
-
-        #ReportTable td.col-toggle i {
-            transition: transform .15s;
-        }
-
-        /* salary breakdown (child row), same layout as the salary statement */
-        #ReportTable tr.brk-row > td {
-            background: #fff !important;
-            padding: 8px 12px 14px 40px;
-        }
-
-        .brk-items {
+        .brk-cell {
             width: 100%;
             border-collapse: collapse;
-            font-size: 12.5px;
+            font-size: 12px;
         }
 
-        .brk-items th,
-        .brk-items td {
-            padding: 7px 10px;
-            border-bottom: 1px solid #e5e5ee;
-            text-align: left;
-            vertical-align: middle;
-            background: #fff !important;
+        .brk-cell td {
+            padding: 1px 4px;
+            border: 0 !important;
+            background: transparent !important;
+            vertical-align: top;
         }
 
-        .brk-items thead th {
+        .brk-cell tr.grp td {
             font-weight: 700;
-            border-bottom: 2px solid #d4d4e2;
-        }
-
-        .brk-items td.type-cell {
-            border-right: 1px solid #e5e5ee;
-        }
-
-        .brk-items .num {
-            text-align: right !important;
-        }
-
-        .brk-items tfoot td {
-            font-weight: 700;
-        }
-
-        .brk-items tfoot tr.net-row td {
             color: #34328f;
-            border-top: 2px solid #34328f;
+            border-top: 1px solid #e0e0ec !important;
+            padding-top: 3px;
+        }
+
+        .brk-cell tr.grp:first-child td {
+            border-top: 0 !important;
+        }
+
+        .brk-cell td.itm {
+            padding-left: 12px;
+        }
+
+        .brk-cell td.pol {
+            color: #777;
+            white-space: nowrap;
+        }
+
+        .brk-cell .num {
+            text-align: right !important;
+            white-space: nowrap;
         }
 
         .brk-empty {
@@ -330,23 +315,18 @@
                 <button type="button" class="btn btn-outline-secondary active" data-status="">All</button>
                 <button type="button" class="btn btn-outline-secondary" data-status="Configured">Configured</button>
                 <button type="button" class="btn btn-outline-secondary" data-status="Not Configured">Not Configured</button>
-                <button type="button" class="btn btn-outline-primary ms-auto" id="toggle-all" data-open="0">
-                    <i class="fa fa-plus-square"></i> &nbsp;Expand All</button>
             </div>
         </div>
 
         <table class="table table-bordered table-hover" id="ReportTable" width="100%">
             <thead>
                 <tr>
-                    <th></th>
                     <th class="text-center">SL</th>
                     <th>Emp Code</th>
                     <th>Employee Name</th>
                     <th>Company</th>
                     <th class="num">Gross Salary</th>
-                    <th class="num">Salary</th>
-                    <th class="num">Allowance</th>
-                    <th class="num">Deduction</th>
+                    <th>Salary Breakdown</th>
                     <th class="num">Net Payable</th>
                     <th class="text-center">Status</th>
                 </tr>
@@ -356,13 +336,10 @@
                 <tr>
                     <td></td>
                     <td></td>
-                    <td></td>
                     <td>Grand Total</td>
                     <td></td>
                     <td class="num"></td>
-                    <td class="num"></td>
-                    <td class="num"></td>
-                    <td class="num ded"></td>
+                    <td></td>
                     <td class="num"></td>
                     <td></td>
                 </tr>
@@ -370,8 +347,7 @@
         </table>
 
         <div class="rpt-note" id="rpt-note" style="display: none;">
-            Click <i class="fa fa-chevron-right"></i> on a row to see the item wise salary breakdown.
-            Salary, Allowance and Deduction are the amounts paid by the selected company.
+            Salary Breakdown shows the payroll items paid by the selected company (items with 0 amount are not shown).
             Net Payable = Salary + Allowance &minus; Deduction. Amounts are in BDT. Totals follow the search box filter.
         </div>
     </div>
@@ -440,31 +416,26 @@
                                 }
                             };
                         };
-                        var part = function(key) {
-                            return function(row) { return row.breakdown ? row.breakdown[key] : null; };
-                        };
-
                         var table = $('#ReportTable').DataTable({
                             data: res.data,
                             pageLength: 50,
                             scrollX: true,
-                            order: [[3, 'asc']],
+                            order: [[2, 'asc']],
                             columns: [
-                                {
-                                    data: null,
-                                    orderable: false,
-                                    searchable: false,
-                                    className: 'col-toggle',
-                                    defaultContent: '<i class="fa fa-chevron-right"></i>',
-                                },
                                 { data: null, orderable: false, searchable: false, className: 'text-center', defaultContent: '' },
                                 { data: 'emp_code', className: 'text-nowrap', defaultContent: '-' },
                                 { data: 'employee_name', className: 'col-name' },
                                 { data: 'company', className: 'col-company' },
                                 amountCol(function(r) { return r.gross_salary; }),
-                                amountCol(part('salary')),
-                                amountCol(part('allowance')),
-                                amountCol(part('deduction'), 'ded', function(s) { return '(' + s + ')'; }),
+                                {
+                                    data: null,
+                                    orderable: false,
+                                    searchable: false,
+                                    className: 'col-brk',
+                                    render: function(val, type, row) {
+                                        return type === 'display' ? breakdownCell(row) : '';
+                                    }
+                                },
                                 amountCol(rowNet, 'net'),
                                 {
                                     data: 'status',
@@ -480,11 +451,8 @@
                             footerCallback: function() {
                                 var api = this.api();
                                 var t = summarize(api.rows({ search: 'applied' }).data().toArray());
-                                $(api.column(5).footer()).html(money(t.gross));
-                                $(api.column(6).footer()).html(money(t.salary));
-                                $(api.column(7).footer()).html(money(t.allowance));
-                                $(api.column(8).footer()).html('(' + money(t.deduction) + ')');
-                                $(api.column(9).footer()).html(money(t.net));
+                                $(api.column(4).footer()).html(money(t.gross));
+                                $(api.column(6).footer()).html(money(t.net));
 
                                 $('#sum-emp').text(t.count);
                                 $('#sum-ok').text(t.configured);
@@ -498,9 +466,6 @@
 
                         // new data starts with the status filter on "All"
                         $('.st-filter .btn[data-status]').removeClass('active').filter('[data-status=""]').addClass('active');
-                        setToggleAll(false);
-                        // Expand All works per page: reset the button when the page changes
-                        table.on('page.dt length.dt', function() { setToggleAll(false); });
 
                         $('#rpt-org').text($('#company_id option:selected').text());
                         $('#rpt-type').text(company_type);
@@ -508,7 +473,7 @@
 
                         // serial number follows the current sort/search order
                         table.on('order.dt search.dt', function() {
-                            table.column(1, { search: 'applied', order: 'applied' }).nodes().each(function(cell, i) {
+                            table.column(0, { search: 'applied', order: 'applied' }).nodes().each(function(cell, i) {
                                 cell.innerHTML = i + 1;
                             });
                         }).draw();
@@ -530,6 +495,13 @@
                                 filename: function() { return excelFileName(); },
                                 messageTop: function() { return excelMessageTop(); },
                                 customizeData: excelCustomizeData,
+                                // wrap the multi-line Salary Breakdown cells (column F, below the header)
+                                customize: function(xlsx) {
+                                    var sheet = xlsx.xl.worksheets['sheet1.xml'];
+                                    $('row c[r^="F"]', sheet).each(function() {
+                                        if (parseInt($(this).attr('r').slice(1), 10) > 3) $(this).attr('s', '55');
+                                    });
+                                },
                             }]
                         });
                         $('#excel').prop('disabled', false).attr('title', 'Download report as Excel');
@@ -557,58 +529,18 @@
                 var status = $(this).data('status');
                 $('.st-filter .btn[data-status]').removeClass('active');
                 $(this).addClass('active');
-                reportCtx.table.column(10)
+                reportCtx.table.column(7)
                     .search(status ? '^' + $.fn.dataTable.util.escapeRegex(status) + '$' : '', true, false)
                     .draw();
-            });
-
-            // open / close the salary breakdown of one employee
-            $('#ReportTable tbody').on('click', 'td.col-toggle', function() {
-                if (!reportCtx) return;
-                var tr = $(this).closest('tr');
-                var row = reportCtx.table.row(tr);
-                if (!row.data()) return;
-                showBreakdown(row, tr, !row.child.isShown());
-            });
-
-            // open / close the breakdown of every row on the current page
-            $('#toggle-all').on('click', function() {
-                if (!reportCtx) return;
-                var open = $(this).data('open') != 1;
-                reportCtx.table.rows({ page: 'current' }).every(function() {
-                    showBreakdown(this, $(this.node()), open);
-                });
-                setToggleAll(open);
             });
         });
 
         var reportCtx = null;
 
-        function showBreakdown(row, tr, open) {
-            if (open) {
-                row.child(itemsTable(row.data()), 'brk-row').show();
-                tr.addClass('shown');
-            } else {
-                row.child.hide();
-                tr.removeClass('shown');
-            }
-        }
-
-        function setToggleAll(open) {
-            $('#toggle-all').data('open', open ? 1 : 0)
-                .html(open ? '<i class="fa fa-minus-square"></i> &nbsp;Collapse All' :
-                    '<i class="fa fa-plus-square"></i> &nbsp;Expand All');
-        }
-
-        // item wise breakdown table of one employee (screen and print)
-        function itemsTable(r) {
-            if (!r.items || !r.items.length) {
-                return '<div class="brk-empty">Salary is not configured for this company.</div>';
-            }
-
-            // group by payroll type (Salary, Allowance, Deduction) keeping the server order
+        // group items by payroll type (Salary, Allowance, Deduction), keeping the server order
+        function groupItems(items) {
             var groups = [];
-            r.items.forEach(function(it) {
+            items.forEach(function(it) {
                 var g = groups.length ? groups[groups.length - 1] : null;
                 if (!g || g.type !== it.type) {
                     g = { type: it.type, name: it.type_name, items: [] };
@@ -616,41 +548,48 @@
                 }
                 g.items.push(it);
             });
+            return groups;
+        }
 
-            var body = groups.map(function(g) {
-                return g.items.map(function(it, k) {
-                    return '<tr>' +
-                        (k === 0 ? '<td rowspan="' + g.items.length + '" class="type-cell">' + esc(g.name) + '</td>' : '') +
-                        '<td>' + esc(it.item_name) + '</td>' +
-                        '<td>' + esc(it.amount_type || '-') + '</td>' +
-                        '<td>' + esc(it.policy) + '</td>' +
-                        '<td class="num">' + money(it.amount) + '</td>' +
-                        '</tr>';
+        function groupTotal(r, type) {
+            var b = r.breakdown || {};
+            return type === 1 ? b.salary : (type === 2 ? b.allowance : (type === 3 ? b.deduction : 0));
+        }
+
+        // salary breakdown column (screen and print): each payroll type with its total,
+        // then its items with policy and amount; items with 0 amount are left out
+        function breakdownCell(r) {
+            if (!r.items || !r.items.length) {
+                return '<span class="brk-empty">Not configured</span>';
+            }
+            return '<table class="brk-cell">' + groupItems(r.items).map(function(g) {
+                var ded = g.type === 3;
+                var amt = function(v) { return ded ? '(' + money(v) + ')' : money(v); };
+                var cls = 'num' + (ded ? ' ded' : '');
+                var lines = g.items.filter(function(it) { return Number(it.amount) !== 0; }).map(function(it) {
+                    return '<tr><td class="itm">' + esc(it.item_name) + '</td>' +
+                        '<td class="pol">' + esc(it.policy) + '</td>' +
+                        '<td class="' + cls + '">' + amt(it.amount) + '</td></tr>';
                 }).join('');
-            }).join('');
+                return '<tr class="grp"><td colspan="2">' + esc(g.name) + '</td>' +
+                    '<td class="' + cls + '">' + amt(groupTotal(r, g.type) || 0) + '</td></tr>' + lines;
+            }).join('') + '</table>';
+        }
 
-            var b = r.breakdown || { salary: 0, allowance: 0, deduction: 0 };
-            var foot = function(label, val, cls) {
-                return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td colspan="4" class="num">' + label +
-                    '</td><td class="num">' + val + '</td></tr>';
-            };
-
-            return '<table class="brk-items">' +
-                '<thead><tr>' +
-                    '<th style="width:16%">Payroll Type</th>' +
-                    '<th>Payroll Item</th>' +
-                    '<th style="width:16%">Amount Type</th>' +
-                    '<th style="width:16%">Percentage / Flat</th>' +
-                    '<th class="num" style="width:16%">Amount (BDT)</th>' +
-                '</tr></thead>' +
-                '<tbody>' + body + '</tbody>' +
-                '<tfoot>' +
-                    foot('Total Salary', money(b.salary)) +
-                    foot('Total Allowance', money(b.allowance)) +
-                    foot('Total Deduction', '(' + money(b.deduction) + ')') +
-                    foot('Net Payable', money(rowNet(r)), 'net-row') +
-                '</tfoot>' +
-            '</table>';
+        // same breakdown as plain text lines, for the Excel cell
+        function breakdownText(r) {
+            if (!r.items || !r.items.length) return 'Not configured';
+            var lines = [];
+            groupItems(r.items).forEach(function(g) {
+                var ded = g.type === 3;
+                var amt = function(v) { return ded ? '(' + xlNum(v) + ')' : xlNum(v); };
+                lines.push(g.name + ': ' + amt(groupTotal(r, g.type) || 0));
+                g.items.forEach(function(it) {
+                    if (Number(it.amount) === 0) return;
+                    lines.push('   ' + it.item_name + ' (' + it.policy + '): ' + amt(it.amount));
+                });
+            });
+            return lines.join('\n');
         }
 
         function esc(s) {
@@ -705,30 +644,23 @@
             return parts.join('   |   ');
         }
 
-        // one line per payroll item, then the employee's totals; plain numbers instead of rendered HTML
+        // rebuild body / footer from the row data: plain numbers, breakdown as text lines in one cell
         function excelCustomizeData(data) {
             var rows = reportCtx.table.rows({ search: 'applied', order: 'applied' }).data().toArray();
-            data.header = ['SL', 'Emp Code', 'Employee Name', 'Company', 'Payroll Type', 'Payroll Item',
-                'Amount Type', 'Percentage / Flat', 'Amount (BDT)', 'Status'];
-            data.body = [];
-            rows.forEach(function(r, i) {
-                var who = [String(i + 1), r.emp_code || '-', r.employee_name || '', r.company || ''];
-                if (!r.items || !r.items.length) {
-                    data.body.push(who.concat(['-', '-', '-', '-', '-', r.status]));
-                    return;
-                }
-                r.items.forEach(function(it) {
-                    data.body.push(who.concat([it.type_name, it.item_name, it.amount_type || '-', it.policy,
-                        xlNum(it.amount), r.status]));
-                });
-                var b = r.breakdown;
-                data.body.push(who.concat(['', 'Total Salary', '', '', xlNum(b.salary), '']));
-                data.body.push(who.concat(['', 'Total Allowance', '', '', xlNum(b.allowance), '']));
-                data.body.push(who.concat(['', 'Total Deduction', '', '', xlNum(b.deduction), '']));
-                data.body.push(who.concat(['', 'Net Payable', '', '', xlNum(rowNet(r)), '']));
+            data.body = rows.map(function(r, i) {
+                return [
+                    String(i + 1),
+                    r.emp_code || '-',
+                    r.employee_name || '',
+                    r.company || '',
+                    xlNum(r.gross_salary),
+                    breakdownText(r),
+                    xlNum(rowNet(r)),
+                    r.status,
+                ];
             });
             var t = summarize(rows);
-            data.footer = ['', '', 'Grand Total', '', '', 'Net Payable', '', '', xlNum(t.net), ''];
+            data.footer = ['', '', 'Grand Total', '', xlNum(t.gross), '', xlNum(t.net), ''];
         }
 
         // Print the report (rows in the current sort / search order) as an A4 landscape document
@@ -756,22 +688,16 @@
                 if (r.gross_salary !== null) tot.gross += r.gross_salary;
 
                 var ok = r.status === 'Configured';
-                // employee summary line, then the item wise breakdown under it
-                return '<div class="emp-block">' +
-                    '<table class="grid"><tbody><tr>' +
-                    '<td class="center" style="width:4%">' + (i + 1) + '</td>' +
-                    '<td class="nowrap" style="width:8%">' + esc(r.emp_code || '-') + '</td>' +
-                    '<td style="width:18%"><b>' + esc(r.employee_name) + '</b></td>' +
-                    '<td style="width:18%">' + esc(r.company) + '</td>' +
+                return '<tr>' +
+                    '<td class="center">' + (i + 1) + '</td>' +
+                    '<td class="nowrap">' + esc(r.emp_code || '-') + '</td>' +
+                    '<td><b>' + esc(r.employee_name) + '</b></td>' +
+                    '<td>' + esc(r.company) + '</td>' +
                     '<td class="num">' + (r.gross_salary === null ? '-' : money(r.gross_salary)) + '</td>' +
-                    '<td class="num">' + (b ? money(b.salary) : '-') + '</td>' +
-                    '<td class="num">' + (b ? money(b.allowance) : '-') + '</td>' +
-                    '<td class="num ded">' + (b ? '(' + money(b.deduction) + ')' : '-') + '</td>' +
+                    '<td class="brk">' + breakdownCell(r) + '</td>' +
                     '<td class="num net">' + (b ? money(net) : '-') + '</td>' +
-                    '<td class="center" style="width:10%"><span class="badge ' + (ok ? 'ok' : 'no') + '">' + esc(r.status) + '</span></td>' +
-                    '</tr></tbody></table>' +
-                    '<div class="brk">' + itemsTable(r) + '</div>' +
-                    '</div>';
+                    '<td class="center"><span class="badge ' + (ok ? 'ok' : 'no') + '">' + esc(r.status) + '</span></td>' +
+                    '</tr>';
             }).join('');
 
             var notConfigured = rows.length - configured;
@@ -809,32 +735,26 @@
                     '<thead><tr>' +
                         '<th class="center" style="width:4%">SL</th>' +
                         '<th style="width:8%">Emp Code</th>' +
-                        '<th style="width:18%">Employee Name</th>' +
-                        '<th style="width:18%">Company</th>' +
-                        '<th class="num">Gross Salary</th>' +
-                        '<th class="num">Salary</th>' +
-                        '<th class="num">Allowance</th>' +
-                        '<th class="num">Deduction</th>' +
-                        '<th class="num">Net Payable</th>' +
-                        '<th class="center" style="width:10%">Status</th>' +
+                        '<th style="width:15%">Employee Name</th>' +
+                        '<th style="width:15%">Company</th>' +
+                        '<th class="num" style="width:9%">Gross Salary</th>' +
+                        '<th>Salary Breakdown</th>' +
+                        '<th class="num" style="width:9%">Net Payable</th>' +
+                        '<th class="center" style="width:9%">Status</th>' +
                     '</tr></thead>' +
-                '</table>' +
-                body +
-                '<table class="grid">' +
+                    '<tbody>' + body + '</tbody>' +
                     '<tfoot><tr>' +
-                        '<td colspan="4" class="num" style="width:48%">Grand Total</td>' +
+                        '<td colspan="4" class="num">Grand Total</td>' +
                         '<td class="num">' + money(tot.gross) + '</td>' +
-                        '<td class="num">' + money(tot.salary) + '</td>' +
-                        '<td class="num">' + money(tot.allowance) + '</td>' +
-                        '<td class="num ded">(' + money(tot.deduction) + ')</td>' +
+                        '<td></td>' +
                         '<td class="num net">' + money(tot.net) + '</td>' +
-                        '<td style="width:10%"></td>' +
+                        '<td></td>' +
                     '</tr></tfoot>' +
                 '</table>' +
 
-                '<div class="note">Salary, Allowance and Deduction are the amounts paid by <b>' +
-                    esc(reportCtx.companyName) + '</b>. Net Payable = Salary + Allowance &minus; Deduction. ' +
-                    'Amounts are in Bangladeshi Taka (BDT).</div>' +
+                '<div class="note">Salary Breakdown shows the payroll items paid by <b>' +
+                    esc(reportCtx.companyName) + '</b> (items with 0 amount are not shown). ' +
+                    'Net Payable = Salary + Allowance &minus; Deduction. Amounts are in Bangladeshi Taka (BDT).</div>' +
 
                 '<div class="doc-foot">This is a system generated report.</div>';
 
@@ -872,16 +792,13 @@
                 .badge.ok { background: #dcfce7; color: #15803d; }
                 .badge.no { background: #fee2e2; color: #b91c1c; }
                 .note { margin-top: 8px; font-size: 9.5px; color: #555; }
-                .grid { table-layout: fixed; }
-                .emp-block { page-break-inside: avoid; margin-top: -1px; }
-                .emp-block .grid td { background: #f0f0f8; }
-                .brk { padding: 4px 8px 10px 40px; border: 1px solid #c9c9d6; border-top: 0; }
-                .brk-items { width: 100%; border-collapse: collapse; font-size: 9.5px; }
-                .brk-items th, .brk-items td { padding: 3px 6px; border-bottom: 1px solid #e5e5ee; text-align: left; }
-                .brk-items thead th { font-weight: 700; border-bottom: 1.5px solid #c9c9d6; }
-                .brk-items td.type-cell { border-right: 1px solid #e5e5ee; }
-                .brk-items tfoot td { font-weight: 700; }
-                .brk-items tfoot tr.net-row td { color: #34328f; border-top: 1.5px solid #34328f; }
+                .grid td.brk { padding: 3px 5px; vertical-align: top; }
+                .grid .brk-cell { width: 100%; border-collapse: collapse; font-size: 9.5px; }
+                .grid .brk-cell td { padding: 0 3px; border: 0; background: transparent; vertical-align: top; }
+                .grid .brk-cell tr.grp td { font-weight: 700; color: #34328f; border-top: 1px solid #e0e0ec; padding-top: 2px; }
+                .grid .brk-cell tr.grp:first-child td { border-top: 0; }
+                .grid .brk-cell td.itm { padding-left: 10px; }
+                .grid .brk-cell td.pol { color: #777; white-space: nowrap; }
                 .brk-empty { font-size: 9.5px; color: #b91c1c; }
                 .doc-foot { margin-top: 16px; text-align: center; font-size: 9px; color: #666;
                     border-top: 1px solid #ddd; padding-top: 6px; }
