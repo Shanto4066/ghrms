@@ -498,9 +498,6 @@ class pimController extends Controller
             ->where('company_type', $companyType)
             ->where('company_id', $companyId)
             ->where('status', 1)
-            ->when($request->effective_from, function ($q, $date) {
-                return $q->where('effective_date', '<=', $date);
-            })
             ->orderByDesc('effective_date')
             ->get();
             
