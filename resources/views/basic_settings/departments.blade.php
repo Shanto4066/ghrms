@@ -29,11 +29,15 @@
                     <div class="modal-body grid grid-cols-12 gap-4 gap-y-3">
                         <div class="g-col-12 mt-10">
                             <label for="depart_name"> Enter Department Name</label>
-                            <input type="text" form="myform" onkeyup="this.value = initCap(this.value);"
+                            <!-- 
+                            onkeyup="this.value = initCap(this.value);"
+onkeyup="this.value = initCap(this.value);"
+                            -->
+                            <input type="text" form="myform" 
                                 class="form-control flex-1 text-center" name="depart_name" id="depart_name"
                                 placeholder="Enter Department name" value="{{ old('depart_name') }}">
 
-                            <input type="text" hidden form="myform" onkeyup="this.value = initCap(this.value);"
+                            <input type="text" hidden form="myform" 
                                 class="form-control flex-1 text-center" name="id" id="id" placeholder="id"
                                 value="{{ old('id') }}">
                         </div>

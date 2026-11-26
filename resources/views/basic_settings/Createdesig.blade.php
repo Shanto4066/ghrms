@@ -15,8 +15,9 @@
                         <div class="mt-3 fw-medium col-12 col-md-6 col-lg-6">
                             <label for="desig_name">Designation Name</label>
                             <input id="desig_name" name="desig_name" type="text" value="{{ old('desig_name') }}"
-                                onkeyup="this.value = initCap(this.value);" class="form-control"
+                                 class="form-control"
                                 placeholder="Enter Designation">
+                                <!-- onkeyup="this.value = initCap(this.value);" -->
                         </div>
 
                         <div class="mt-3 fw-medium col-12 col-md-6 col-lg-6">
