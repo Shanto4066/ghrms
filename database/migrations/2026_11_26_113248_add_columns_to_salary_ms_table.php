@@ -14,12 +14,16 @@ return new class extends Migration
     public function up()
     {
         Schema::table('salary_ms', function (Blueprint $table) {
-            $table->string('emp_code')->nullable()->after('emp_mid');
-            $table->string('full_name')->nullable()->after('emp_code');
-            $table->unsignedInteger('designation_id')->nullable()->after('full_name');
-            
-            $table->foreign('designation_id')->references('id')->on('designations')->onDelete('set null');
-            
+            if (!Schema::hasColumn('salary_ms', 'emp_code')) {
+                $table->string('emp_code')->nullable()->after('emp_mid');
+            }
+            if (!Schema::hasColumn('salary_ms', 'full_name')) {
+                $table->string('full_name')->nullable()->after('emp_code');
+            }
+            if (!Schema::hasColumn('salary_ms', 'designation_id')) {
+                $table->unsignedInteger('designation_id')->nullable()->after('full_name');
+                $table->foreign('designation_id')->references('id')->on('designations')->onDelete('set null');
+            }
         });
     }
 

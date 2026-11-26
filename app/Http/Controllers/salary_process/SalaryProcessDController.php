@@ -613,7 +613,7 @@ class SalaryProcessDController extends Controller
         $payrollItems = DB::table('salary_process_d as spd')
             ->join('payroll_items as pi', 'spd.payroll_item_id', '=', 'pi.id')
             ->where('spd.salary_process_m_id', $id)
-            ->select('pi.id', 'pi.item_name', 'pi.type as item_type')
+            ->select('pi.id', 'pi.code', 'pi.item_name', 'pi.type as item_type')
             ->distinct()
             ->orderBy('pi.type')
             ->orderBy('pi.item_name')
@@ -690,220 +690,11 @@ class SalaryProcessDController extends Controller
             ['abbr' => 'PM', 'full_name' => 'Pay Mode'],
         ];
 
-        // Custom mapping for common payroll items
-        $customAbbrMap = [
-            'Provident Fund' => 'PF',
-            'House Rent' => 'HR',
-            'Medical' => 'MA',
-            'Conveyance' => 'CA',
-            'Mobile' => 'Mobile',
-            'Night Shift Premium' => 'NSP',
-            'Sales Conveyance' => 'SC',
-            'Drop & Pick' => 'DP',
-            'Mobile Ceiling' => 'MC',
-            'Car' => 'Car',
-            'Laundry' => 'Laun',
-            'AIT' => 'AIT',
-            'Basic' => 'Basic',
-            'Transport' => 'Trans',
-            'Food' => 'Food',
-            'Entertainment' => 'Ent',
-            'Education' => 'Edu',
-            'Children Education' => 'CE',
-            'Medical Allowance' => 'MA',
-            'House Rent Allowance' => 'HRA',
-            'Conveyance Allowance' => 'CA',
-            'Transport Allowance' => 'TA',
-            'Food Allowance' => 'FA',
-            'Entertainment Allowance' => 'EA',
-            'Education Allowance' => 'EA',
-            'Children Education Allowance' => 'CEA',
-            'Night Shift Allowance' => 'NSA',
-            'Overtime' => 'OT',
-            'Bonus' => 'Bonus',
-            'Increment' => 'Inc',
-            'Arrears' => 'AR',
-            'Advance' => 'Adv',
-            'Loan' => 'Loan',
-            'Tax' => 'Tax',
-            'Insurance' => 'Ins',
-            'Pension' => 'PN',
-            'Gratuity' => 'GR',
-            'Leave Encashment' => 'LE',
-            'Performance Bonus' => 'PB',
-            'Festival Bonus' => 'FB',
-            'Eid Bonus' => 'EB',
-            'Puja Bonus' => 'PB',
-            'Christmas Bonus' => 'CB',
-            'New Year Bonus' => 'NYB',
-            'Annual Bonus' => 'AB',
-            'Profit Sharing' => 'PS',
-            'Commission' => 'Comm',
-            'Incentive' => 'Inc',
-            'Sales Commission' => 'SC',
-            'Performance Incentive' => 'PI',
-            'Target Achievement' => 'TA',
-            'Sales Target' => 'ST',
-            'Production Bonus' => 'PB',
-            'Quality Bonus' => 'QB',
-            'Safety Bonus' => 'SB',
-            'Attendance Bonus' => 'AB',
-            'Long Service' => 'LS',
-            'Retirement' => 'Ret',
-            'Severance' => 'Sev',
-            'Redundancy' => 'Red',
-            'Termination' => 'Term',
-            'Resignation' => 'Res',
-            'Death Benefit' => 'DB',
-            'Disability' => 'Dis',
-            'Maternity' => 'Mat',
-            'Paternity' => 'Pat',
-            'Sick Leave' => 'SL',
-            'Casual Leave' => 'CL',
-            'Annual Leave' => 'AL',
-            'Compensatory Off' => 'CO',
-            'Work From Home' => 'WFH',
-            'Remote Work' => 'RW',
-            'Travel Allowance' => 'TA',
-            'Daily Allowance' => 'DA',
-            'Subsistence Allowance' => 'SA',
-            'Project Allowance' => 'PA',
-            'Field Allowance' => 'FA',
-            'Hardship Allowance' => 'HA',
-            'Risk Allowance' => 'RA',
-            'Danger Allowance' => 'DA',
-            'Hazard Allowance' => 'HA',
-            'Special Allowance' => 'SA',
-            'Personal Allowance' => 'PA',
-            'Professional Allowance' => 'PA',
-            'Technical Allowance' => 'TA',
-            'Academic Allowance' => 'AA',
-            'Research Allowance' => 'RA',
-            'Publication Allowance' => 'PA',
-            'Conference Allowance' => 'CA',
-            'Training Allowance' => 'TA',
-            'Development Allowance' => 'DA',
-            'Skill Allowance' => 'SA',
-            'Language Allowance' => 'LA',
-            'Computer Allowance' => 'CA',
-            'Internet Allowance' => 'IA',
-            'Phone Allowance' => 'PA',
-            'Mobile Allowance' => 'MA',
-            'Fuel Allowance' => 'FA',
-            'Maintenance Allowance' => 'MA',
-            'Repair Allowance' => 'RA',
-            'Service Allowance' => 'SA',
-            'Utility Allowance' => 'UA',
-            'Electricity Allowance' => 'EA',
-            'Gas Allowance' => 'GA',
-            'Water Allowance' => 'WA',
-            'Cleaning Allowance' => 'CA',
-            'Security Allowance' => 'SA',
-            'Driver Allowance' => 'DA',
-            'Cook Allowance' => 'CA',
-            'Gardener Allowance' => 'GA',
-            'Servant Allowance' => 'SA',
-            'Maid Allowance' => 'MA',
-            'Nanny Allowance' => 'NA',
-            'Childcare Allowance' => 'CA',
-            'Elderly Care Allowance' => 'ECA',
-            'Pet Care Allowance' => 'PCA',
-            'Petrol Allowance' => 'PA',
-            'Diesel Allowance' => 'DA',
-            'CNG Allowance' => 'CA',
-            'LPG Allowance' => 'LA',
-            'Oil Allowance' => 'OA',
-            'Lubricant Allowance' => 'LA',
-            'Spare Parts Allowance' => 'SPA',
-            'Tire Allowance' => 'TA',
-            'Battery Allowance' => 'BA',
-            'Insurance Allowance' => 'IA',
-            'Registration Allowance' => 'RA',
-            'Fitness Allowance' => 'FA',
-            'Pollution Allowance' => 'PA',
-            'Road Tax Allowance' => 'RTA',
-            'Toll Allowance' => 'TA',
-            'Parking Allowance' => 'PA',
-            'Garage Allowance' => 'GA',
-            'Workshop Allowance' => 'WA',
-            'Service Center Allowance' => 'SCA',
-            'Mechanic Allowance' => 'MA',
-            'Technician Allowance' => 'TA',
-            'Electrician Allowance' => 'EA',
-            'Plumber Allowance' => 'PA',
-            'Carpenter Allowance' => 'CA',
-            'Painter Allowance' => 'PA',
-            'Mason Allowance' => 'MA',
-            'Labor Allowance' => 'LA',
-            'Helper Allowance' => 'HA',
-            'Peon Allowance' => 'PA',
-            'Guard Allowance' => 'GA',
-            'Watchman Allowance' => 'WA',
-            'Security Guard Allowance' => 'SGA',
-            'Receptionist Allowance' => 'RA',
-            'Secretary Allowance' => 'SA',
-            'Assistant Allowance' => 'AA',
-            'Coordinator Allowance' => 'CA',
-            'Supervisor Allowance' => 'SA',
-            'Manager Allowance' => 'MA',
-            'Director Allowance' => 'DA',
-            'CEO Allowance' => 'CA',
-            'CFO Allowance' => 'CFOA',
-            'CTO Allowance' => 'CTOA',
-            'COO Allowance' => 'COOA',
-            'CMO Allowance' => 'CMOA',
-            'CHRO Allowance' => 'CHROA',
-            'CLO Allowance' => 'CLOA',
-            'CSO Allowance' => 'CSOA',
-            'CIO Allowance' => 'CIOA',
-            'CISO Allowance' => 'CISOA',
-            'CDO Allowance' => 'CDOA',
-            'CPO Allowance' => 'CPOA',
-            'CCO Allowance' => 'CCOA',
-            'CRO Allowance' => 'CROA',
-            'CQO Allowance' => 'CQOA',
-            'CKO Allowance' => 'CKOA',
-            'CPO Allowance' => 'CPOA',
-            'CBO Allowance' => 'CBOA',
-            'CGO Allowance' => 'CGOA',
-            'CWO Allowance' => 'CWOA',
-            'CZO Allowance' => 'CZOA',
-        ];
-
-        // Generate abbreviations for payroll items
-        $payrollAbbreviations = $payrollItems->map(function($item) use ($customAbbrMap) {
-            $name = $item->item_name;
-
-            // Check if we have a custom mapping for this item
-            if (isset($customAbbrMap[$name])) {
-                $abbr = $customAbbrMap[$name];
-            } else {
-                // Fallback to automatic abbreviation generation
-                $words = preg_split('/\s+/', $name);
-                if (count($words) === 1) {
-                    // Use first 4 letters for single word
-                    $abbr = ucfirst(substr($words[0], 0, 4));
-                } else {
-                    // Use initials for multi-word
-                    $abbr = '';
-                    foreach ($words as $w) {
-                        $abbr .= strtoupper($w[0]);
-                    }
-                }
-            }
-
-            // Special case for AIT
-            $fullName = $name;
-            if ($name === 'AIT') {
-                $fullName = 'Advance Income Tax';
-            }
-            if ($name === 'PF') {
-                $fullName = 'Provident Fund';
-            }
-
+        // Abbreviations for payroll items: use payroll_items.code
+        $payrollAbbreviations = $payrollItems->map(function ($item) {
             return [
-                'abbr' => $abbr,
-                'full_name' => $fullName
+                'abbr' => $item->code ?: $item->item_name,
+                'full_name' => $item->item_name,
             ];
         })->values()->all();
 
@@ -922,6 +713,18 @@ class SalaryProcessDController extends Controller
         );
 
         $reportHeading = $heading;
+
+        if (request()->boolean('pdf')) {
+            $isPdf = true;
+            $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView(
+                'salary_process.paybill-report',
+                compact('salaryProcessM', 'companyInfo', 'employees', 'payrollItems', 'allAbbreviations', 'reportHeading', 'isPdf')
+            )->setPaper('a4', 'landscape');
+
+            $fileName = \Illuminate\Support\Str::slug($reportHeading ?: 'pay-bill-' . $salaryProcessM->process_date) . '.pdf';
+
+            return $pdf->download($fileName);
+        }
 
         return view('salary_process.paybill-report', compact('salaryProcessM', 'companyInfo', 'employees', 'payrollItems', 'allAbbreviations', 'reportHeading'));
     }

@@ -239,35 +239,62 @@
 
             .page {
                 page-break-after: always;
+                padding-right: 14px;
+            }
+
+            /* keep the last vertical border from being clipped at the paper edge */
+            .salary-table {
+                width: calc(100% - 2px);
+                margin-right: 2px;
+            }
+
+            .salary-table th:last-child,
+            .salary-table td:last-child {
+                border-right: 1px solid #bdbdbd !important;
             }
         }
 
-        .print-button {
+        .report-actions {
             position: fixed;
-            top: 20px;
-            right: 20px;
+            top: 12px;
+            right: 16px;
+            display: flex;
+            gap: 6px;
+            z-index: 1000;
+        }
+
+        .print-button {
+            display: inline-block;
+            text-decoration: none;
             background-color: #2563eb;
-            color: white;
+            color: #fff;
             border: none;
-            padding: 12px 24px;
-            border-radius: 6px;
+            padding: 3px 10px;
+            border-radius: 4px;
             cursor: pointer;
-            font-size: 14px;
+            font-size: 11px;
+            line-height: 1.4;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             font-weight: 500;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            transition: all 0.2s ease;
+            transition: background-color 0.15s ease;
         }
 
         .print-button:hover {
             background-color: #1d4ed8;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-            transform: translateY(-1px);
+        }
+
+        .pdf-button {
+            background-color: #dc2626;
+        }
+
+        .pdf-button:hover {
+            background-color: #b91c1c;
         }
 
         @media print {
+            .report-actions,
             .print-button {
-                display: none;
+                display: none !important;
             }
         }
 
@@ -297,6 +324,48 @@
             margin-bottom: 2px;
             margin-top: 8px;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .header-layout {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 4px;
+        }
+
+        .header-layout td {
+            vertical-align: top;
+            border: none;
+            padding: 0;
+        }
+
+        .header-left {
+            width: 34%;
+            padding-right: 12px !important;
+        }
+
+        .header-right {
+            width: 66%;
+        }
+
+        .header-right .abbreviations {
+            margin: 0;
+            border-left: 1px solid #e0e0e0;
+            padding-left: 10px;
+        }
+
+        .header-right .abbreviations h4 {
+            font-size: 8px;
+            margin-bottom: 1px;
+        }
+
+        .header-right .abbreviations p {
+            font-size: 7px;
+            line-height: 1.35;
+            color: #535151;
+        }
+
+        .header {
+            padding-bottom: 0;
         }
 
         .abbreviations {
@@ -348,12 +417,36 @@
             /* Red border */
         }
     </style>
+    @if (!empty($isPdf))
+        <style>
+            @page { size: A4 landscape; margin: 8mm 6mm 8mm 6mm; }
+            body { font-family: DejaVu Sans, Helvetica, Arial, sans-serif; }
+            .page { min-height: 0; padding: 0; width: auto; }
+            .container { padding: 0; max-width: none; }
+            .salary-table { width: 100%; margin-bottom: 0; table-layout: auto; }
+            .salary-table th, .salary-table td { padding: 3px 2px; font-size: 7px; }
+            .header-right .abbreviations p { font-size: 6px; }
+            .company-name { font-size: 16px; }
+            .print-info-table { text-align: right; }
+            .footer { position: static; display: block; margin-top: 22px; left: auto; right: auto; bottom: auto; white-space: nowrap; }
+            .approval-line { display: inline-block; width: 14%; margin-right: 0.8%; font-size: 7px; padding-top: 4px; }
+            .page-number { display: none; }
+        </style>
+    @endif
 </head>
 
 <body>
-    <button class="print-button no-print" onclick="window.print()">
-        <i class="fa fa-print"></i> Print Report
-    </button>
+    @unless (!empty($isPdf))
+        <div class="report-actions">
+            <button type="button" class="print-button" onclick="window.print()">
+                Print
+            </button>
+            <a class="print-button pdf-button"
+                href="{{ request()->fullUrlWithQuery(['pdf' => 1]) }}">
+                PDF
+            </a>
+        </div>
+    @endunless
 
     @php
         $itemsPerPage = 17;
@@ -392,34 +485,39 @@
     @for ($page = 1; $page <= $totalPages; $page++)
         <div class="page">
             <div class="container">
-                <!-- Header -->
-                <div class="header">
-                    <div class="company-name">
-                        {{ $companyInfo ? $companyInfo->bu_name ?? ($companyInfo->sbu_name ?? $companyInfo->brand_name) : 'Company Name' }}
-                    </div>
-                    <div class="document-title">
-                        {{ $reportHeading ?? 'Pay Bill - ' . \Carbon\Carbon::parse($salaryProcessM->process_date)->format('M-Y') }}
-                    </div>
-                    <div class="address-row">
-                        <div class="company-address">
-                            {{ $companyInfo ? Str::title($companyInfo->bu_full_address ?? ($companyInfo->sbu_full_address ?? $companyInfo->brand_full_address)) : 'Company Address' }}
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Abbreviations -->
-                <div class="abbreviations">
-                    <h4>Abbreviations:</h4>
-                    <p>
-                        @foreach ($allAbbreviations as $abbr)
-                            <strong>{{ $abbr['abbr'] }}</strong>=<span>{{ $abbr['full_name'] }}</span>
-                            @if (!$loop->last)
-                                |
-                            @endif
-                        @endforeach
-                    </p>
-                    {{-- {{ dd($allAbbreviations) }} --}}
-                </div>
+                <!-- Header: title (left) + abbreviations (right) -->
+                <table class="header-layout">
+                    <tr>
+                        <td class="header-left">
+                            <div class="header">
+                                <div class="company-name">
+                                    {{ $companyInfo ? $companyInfo->bu_name ?? ($companyInfo->sbu_name ?? $companyInfo->brand_name) : 'Company Name' }}
+                                </div>
+                                <div class="document-title">
+                                    {{ $reportHeading ?? 'Pay Bill - ' . \Carbon\Carbon::parse($salaryProcessM->process_date)->format('M-Y') }}
+                                </div>
+                                <div class="address-row">
+                                    <div class="company-address">
+                                        {{ $companyInfo ? Str::title($companyInfo->bu_full_address ?? ($companyInfo->sbu_full_address ?? $companyInfo->brand_full_address)) : 'Company Address' }}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="header-right">
+                            <div class="abbreviations">
+                                <h4>Abbreviations:</h4>
+                                <p>
+                                    @foreach ($allAbbreviations as $abbr)
+                                        <strong>{{ $abbr['abbr'] }}</strong>=<span>{{ $abbr['full_name'] }}</span>
+                                        @if (!$loop->last)
+                                            |
+                                        @endif
+                                    @endforeach
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
 
                 <div class="print-info-table">
                     Print Date: {{ \Carbon\Carbon::now()->format('l F d Y g:i A') }}
@@ -459,12 +557,12 @@
 
                             <!-- Salary item columns -->
                             @foreach ($payrollItems->where('item_type', 1) as $item)
-                                <th>{{ $item->item_name }}</th>
+                                <th title="{{ $item->item_name }}">{{ $item->code ?: $item->item_name }}</th>
                             @endforeach
 
                             <!-- Allowance item columns -->
                             @foreach ($payrollItems->where('item_type', 2) as $item)
-                                <th>{{ $item->item_name }}</th>
+                                <th title="{{ $item->item_name }}">{{ $item->code ?: $item->item_name }}</th>
                             @endforeach
 
                             <!-- Total Receivable -->
@@ -472,7 +570,7 @@
 
                             <!-- Deduction item columns -->
                             @foreach ($payrollItems->where('item_type', 3) as $item)
-                                <th>{{ $item->item_name }}</th>
+                                <th title="{{ $item->item_name }}">{{ $item->code ?: $item->item_name }}</th>
                             @endforeach
 
                             <!-- Total Deduction -->
