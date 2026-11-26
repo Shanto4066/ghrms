@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use App\Models\emp\Emp;
 use App\Models\User;
+use App\Services\EmployeeHistoryService;
+use App\Services\ServiceBookSalaryService;
 
 class EmpTransfer extends Model
 {
@@ -77,6 +79,24 @@ class EmpTransfer extends Model
             $this->createSalaryFromDistribution($emp, $distribution, $gross);
         }
 
+        $transferDetails = [];
+        foreach ($this->details()->get() as $detail) {
+            $transferDetails[] = [
+                'field_name' => $detail->field_name,
+                'from_value' => $detail->from_value,
+                'to_value'   => $detail->to_value,
+            ];
+        }
+
+        EmployeeHistoryService::recordTransfer(
+            $emp,
+            $transferDetails,
+            'Transfer applied to employee record',
+            $this->effective_date,
+            $this->id,
+            auth()->id() ?? $this->created_by_user_id
+        );
+
         $this->update(['status' => 'Applied']);
     }
 
@@ -98,6 +118,8 @@ class EmpTransfer extends Model
 
         $salaryMid = DB::table('salary_ms')->insertGetId([
             'emp_mid'        => $emp->id,
+            'emp_code'       => $emp->emp_code,       
+            'designation_id' => $emp->designation_id,
             'full_name'      => $emp->full_name,
             'gross_salary'   => $gross,
             'effective_from' => $this->effective_date,
@@ -128,5 +150,14 @@ class EmpTransfer extends Model
         ])->all();
 
         DB::table('salary_ds')->insert($rows);
+        // Populate service_book_salary_ds based on current company policy
+        ServiceBookSalaryService::populateForSalaryMaster(
+            $salaryMid,
+            $emp,
+            (float) $gross,
+            $this->effective_date,
+            $createdBy,
+            1
+        );
     }
 }

@@ -15,7 +15,7 @@ class salary_ms extends Model
 
     protected $table = 'salary_ms';
 
-    protected $fillable = ['emp_mid', 'entry_type', 'gross_salary', 'status', 'effective_from', 'created_by', 'updated_by'];
+    protected $fillable = ['emp_mid', 'emp_code', 'full_name', 'designation_id', 'entry_type', 'gross_salary', 'status', 'effective_from', 'created_by', 'updated_by'];
 
     function createdBy()
     {

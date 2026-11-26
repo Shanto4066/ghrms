@@ -208,6 +208,8 @@ class TransferController extends Controller
             'emp_code'          => $emp->emp_code,
             'designation'       => $emp->designation ? $emp->designation->desig_name : '',
             'department'        => $emp->department ? $emp->department->depart_name : '',
+            'department_id'     => $emp->department_id,
+            'designation_id'    => $emp->designation_id,
             'company_name'      => $companyName,
             'company_type'      => $emp->company_type,
             'company_id'        => $emp->company_id,

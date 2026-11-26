@@ -100,4 +100,9 @@ class Emp extends Model
     {
         return $this->belongsTo(Branch::class,'office_location','id');
     }
+
+    public function histories()
+    {
+        return $this->hasMany(EmpHistory::class, 'emp_id', 'id')->orderBy('id', 'desc');
+    }
 }
