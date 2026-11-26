@@ -342,9 +342,12 @@
         const PER_EMPLOYEE = @json((bool) $perEmployee);
         const TITLE = @json($title);
 
-        // fixed columns before the amount columns: SL, Emp Code, Name, Company,
-        // then Gross + Paying Company (Per Employee) or Designation
-        var FIXED = 6;
+        // Company column only on the Per Employee report; the Company wise report does not need it (owner)
+        const SHOW_COMPANY = PER_EMPLOYEE;
+
+        // fixed columns before the amount columns: SL, Emp Code, Name, (Company,)
+        // then Gross + Paying Company (Per Employee) or Designation + Pay Mode
+        var FIXED = SHOW_COMPANY ? 6 : 5;
 
         $(document).ready(function() {
             $('.select2').select2();
@@ -438,8 +441,7 @@
                             { data: null, orderable: false, searchable: false, className: 'text-center', defaultContent: '' },
                             { data: 'emp_code', className: 'text-nowrap', defaultContent: '-' },
                             { data: 'employee_name', className: 'col-name' },
-                            { data: 'company', className: 'col-company' },
-                        ].concat(!PER_EMPLOYEE ? [
+                        ].concat(SHOW_COMPANY ? [{ data: 'company', className: 'col-company' }] : []).concat(!PER_EMPLOYEE ? [
                             { data: 'designation', className: 'col-desig', defaultContent: '-' },
                             {
                                 data: null,
@@ -577,7 +579,8 @@
         }
 
         function tableHead(groups) {
-            var fixed = ['<th class="text-center">SL</th>', '<th>Emp Code</th>', '<th>Employee Name</th>', '<th>Company</th>']
+            var fixed = ['<th class="text-center">SL</th>', '<th>Emp Code</th>', '<th>Employee Name</th>']
+                .concat(SHOW_COMPANY ? ['<th>Company</th>'] : [])
                 .concat(PER_EMPLOYEE ? ['<th class="num">Gross Salary</th>', '<th>Paying Company</th>']
                     : ['<th>Designation</th>', '<th class="text-center">Pay Mode</th>']);
             // Payroll info: amount columns numbered 1, 2, 3 ... (Net Payable not numbered)
@@ -597,7 +600,7 @@
         }
 
         function tableFoot(lineCols) {
-            var tds = '<td></td><td></td><td>Grand Total</td><td></td>' +
+            var tds = '<td></td><td></td><td>Grand Total</td>' + (SHOW_COMPANY ? '<td></td>' : '') +
                 (PER_EMPLOYEE ? '<td class="num"></td><td></td>' : '<td></td><td></td>');
             lineCols.forEach(function(lc) { tds += '<td class="num' + (lc.ded ? ' ded' : '') + '"></td>'; });
             return '<tfoot><tr>' + tds + '</tr></tfoot>';
@@ -704,7 +707,7 @@
         function excelCustomizeData(data) {
             var rows = reportCtx.table.rows({ search: 'applied', order: 'applied' }).data().toArray();
             var lineCols = reportCtx.lineCols;
-            data.header = ['SL', 'Emp Code', 'Employee Name', 'Company']
+            data.header = ['SL', 'Emp Code', 'Employee Name'].concat(SHOW_COMPANY ? ['Company'] : [])
                 .concat(PER_EMPLOYEE ? ['Gross Salary', 'Paying Company'] : ['Designation', 'Pay Mode'])
                 .concat(lineCols.map(function(lc) { return lc.title; }));
             data.body = [];
@@ -716,8 +719,7 @@
                         first ? String(i + 1) : '',
                         first ? (r.emp_code || '-') : '',
                         first ? (r.employee_name || '') : '',
-                        first ? (r.company || '') : '',
-                    ].concat(PER_EMPLOYEE
+                    ].concat(SHOW_COMPANY ? [first ? (r.company || '') : ''] : []).concat(PER_EMPLOYEE
                         ? [first ? xlNum(r.gross_salary) : '', c ? c.name : '-']
                         : [first ? (r.designation || '-') : '', first ? payMode(r) : ''])
                         .concat(lineCols.map(function(lc) {
@@ -726,7 +728,7 @@
                 });
             });
             var t = summarize(rows);
-            data.footer = ['', '', 'Grand Total (' + reportCtx.companyName + ')', '']
+            data.footer = ['', '', 'Grand Total (' + reportCtx.companyName + ')'].concat(SHOW_COMPANY ? [''] : [])
                 .concat(PER_EMPLOYEE ? [xlNum(t.gross), ''] : ['', ''])
                 .concat(lineCols.map(function(lc) { return xlNum(sumSelected(rows, lc)); }));
         }
@@ -762,7 +764,7 @@
                         '<td class="center"' + span + '>' + (i + 1) + '</td>' +
                         '<td class="nowrap"' + span + '>' + esc(r.emp_code || '-') + '</td>' +
                         '<td' + span + '><b>' + esc(r.employee_name) + '</b></td>' +
-                        '<td' + span + '>' + esc(r.company) + '</td>' +
+                        (SHOW_COMPANY ? '<td' + span + '>' + esc(r.company) + '</td>' : '') +
                         (PER_EMPLOYEE ? '<td class="num"' + span + '>' +
                             (r.gross_salary === null ? '-' : money(r.gross_salary)) + '</td>'
                             : '<td' + span + '>' + esc(r.designation || '-') + '</td>' +
