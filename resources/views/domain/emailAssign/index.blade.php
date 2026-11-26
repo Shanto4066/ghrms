@@ -199,16 +199,18 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-6 col-sm-6 col-lg-6 mt-2" style="padding-left: 8px;">
-                                                <p class="text-bold" style="padding-left: 8px;"><b>Use as Office Email</b>
+                                            <div class="col-md-12 col-sm-12 col-lg-12 mt-2" style="padding-left: 8px;">
+                                                <p class="text-bold" style="padding-left: 8px;"><b>Use as Primary Email</b>
                                                 </p>
                                                 <div class="row" style="padding-left: 8px;">
                                                     <div class="col-md-12">
                                                         <input id="use_as_office_email" form="myform"
                                                             class="form-check-input1" type="checkbox"
-                                                            name="use_as_office_email" checked>
+                                                            name="use_as_office_email">
                                                         <label class="form-check-label"
                                                             for="use_as_office_email">Yes</label>
+                                                        <div id="primary_email_msg" class="mt-1"
+                                                            style="color: #dc2626; font-size: 12px; display: none;"></div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -397,7 +399,9 @@
             $('#display_name').val('');
             $('#assign_date').val();
 
-            $('#use_as_office_email').prop('checked', true);
+            $('#use_as_office_email').prop('checked', false);
+            $('#assign_id').val(0);
+            $('#primary_email_msg').hide().text('');
 
             $('.employee_id').addClass('findUserAssignOrNor');
         }
@@ -544,16 +548,14 @@
                             $('#email_assign_modal').modal('hide');
 
                             document.getElementById('myform').reset();
+                            $('#assign_id').val(0);
+                            $('#use_as_office_email').prop('checked', false);
+                            $('#primary_email_msg').hide().text('');
 
                             $('.select2').val(null).trigger('change');
-                            if (res.state == 'new') {
-                                $('#EntryTable').DataTable().ajax.reload(function(settings, json) {});
 
-                            } else {
-
-                                $('#EntryTable').DataTable().reload(null, true);
-                                // window.location.href = "/email-assign-list/";
-                            }
+                            // Reload rows so edit buttons carry fresh data (keep current page)
+                            $('#EntryTable').DataTable().ajax.reload(null, false);
                         }
                     }
                 });
@@ -617,6 +619,12 @@
                         render: function(data, type, row) {
                             var html = '';
                             html += row.email_name;
+                            var officeEmail = (row.office_contact_email || '').trim().toLowerCase();
+                            var thisEmail = (row.email_name || '').trim().toLowerCase();
+                            if (officeEmail !== '' && officeEmail === thisEmail) {
+                                html += '<br><span class="badge bg-primary mt-1" title="Office contact email in PIM">' +
+                                    '<i class="fa fa-star"></i> Primary</span>';
+                            }
                             return html;
                         }
 
@@ -730,7 +738,10 @@
                             var web = "'" + row.web + "'";
                             var mobile = "'" + row.mobile + "'";
                             var subscribe_all = "'" + row.subscribe_all + "'";
-                            var use_as_office_email = "'" + row.use_as_office_email + "'";
+                            // Primary = matches the employee's PIM office contact email (not the legacy flag)
+                            var isPrimary = (row.office_contact_email || '').trim().toLowerCase() !== '' &&
+                                (row.office_contact_email || '').trim().toLowerCase() === (row.email_name || '').trim().toLowerCase();
+                            var use_as_office_email = "'" + (isPrimary ? 1 : 0) + "'";
                             var html = '';
                             html += '<div class="row align-items-center">';
 
@@ -843,6 +854,8 @@
                 $('#use_as_office_email').prop('checked', false);
             }
 
+            checkPrimaryEmail(employee_id, idd);
+
 
         }
 
@@ -893,25 +906,37 @@
         }
 
 
-        $(document).on('change', '.findUserAssignOrNor', function() {
-            var eid = $(this).val();
+        // Show a red hint under "Use as Primary Email" depending on whether
+        // the employee already has a primary email (excluding the row being edited).
+        function checkPrimaryEmail(eid, excludeId) {
+            var $msg = $('#primary_email_msg');
+            if (!eid) {
+                $msg.hide().text('');
+                return;
+            }
             $.ajax({
                 type: 'GET',
                 url: "{{ route('emailAssign.findUserAssignOrNor') }}",
                 data: {
-                    'eid': eid
+                    'eid': eid,
+                    'exclude_id': excludeId || ''
                 },
                 success: function(res) {
-                    console.log(res);
-
-                    if (res.types == 'e') {
-                        message(res.messege, '#DC5F00', 'white', 'warning', 'warning');
+                    if (res.count > 0) {
+                        var current = $('<span>').text(res.primary_email || '').html();
+                        $msg.html('<i class="fa fa-circle-info me-1"></i>' +
+                            '<b>' + current + '</b> is currently the primary email. ' +
+                            'To replace it with this one, click on Yes.');
                     } else {
-                        $('#display_name').val(res.display_name);
-                        $('#email').val(res.email).change();
+                        $msg.html('<i class="fa fa-circle-info me-1"></i>Assign this mail for primary contact, click Yes.');
                     }
+                    $msg.show();
                 }
             });
+        }
+
+        $(document).on('change', '.findUserAssignOrNor', function() {
+            checkPrimaryEmail($(this).val(), $('#assign_id').val());
         });
     </script>
 @endsection

@@ -1673,10 +1673,18 @@ class pimController extends Controller
 
         $contactSave = emp_contact::where('emp_mid', $emp_id)->first();
 
+        // Employees may edit only their own personal / social / emergency contact.
+        // Office mobile, email, extension and phone are managed by the organization.
+        $data = $request->only([
+            'personal_mobile', 'personal_email', 'home_phone',
+            'linkedin', 'facebook',
+            'emergency_name', 'emergency_relation', 'emergency_mobile', 'emergency_phone', 'emergency_email',
+        ]);
+
         if ($contactSave) {
-            $contactSave->update($request->all());
+            $contactSave->update($data);
         } else {
-            emp_contact::create($request->all());
+            emp_contact::create($data + ['emp_mid' => $emp_id]);
         }
 
         return response()->json(['messege' => 'Successfully Saved.', 'types' => 's']);

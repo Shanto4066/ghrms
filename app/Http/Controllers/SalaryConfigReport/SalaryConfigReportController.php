@@ -36,6 +36,192 @@ class SalaryConfigReportController extends Controller
             'company_id'   => 'required|integer',
         ]);
 
+        $data = $this->companyRows($request)->map(function ($row) {
+            unset($row['salary_mid'], $row['effective_from']);
+            return $row;
+        });
+
+        return response()->json(['data' => $data]);
+    }
+
+    /**
+     * Company wise Draft Payroll page: same filters as the Company wise Report,
+     * each employee row opens the item wise salary breakdown.
+     */
+    public function draftIndex()
+    {
+        return $this->draftView(false);
+    }
+
+    /**
+     * Company wise Draft Payroll Per Employee: same sheet, but every company paying
+     * part of an employee's salary gets its own line.
+     */
+    public function draftEmployeeIndex()
+    {
+        return $this->draftView(true);
+    }
+
+    private function draftView(bool $perEmployee)
+    {
+        $BU = DB::table('company_bu_levels')
+            ->select('id', 'bu_name as text')->get();
+
+        $SBU = DB::table('company_sbu_levels')
+            ->select('id', 'sbu_name as text')->get();
+
+        $BRAND = DB::table('company_brand_levels')
+            ->select('id', 'brand_name as text')->get();
+
+        $title = $perEmployee ? 'Company wise Draft Payroll Per Employee' : 'Company wise Payroll info';
+
+        return view('salary_config_report.draft', compact('BU', 'SBU', 'BRAND', 'perEmployee', 'title'));
+    }
+
+    /**
+     * Company wise report rows plus, per employee, the item wise salary of every
+     * company paying part of it (the selected company first), and the item columns
+     * of the horizontal payroll sheet.
+     */
+    public function getDraftData(Request $request)
+    {
+        $request->validate([
+            'company_type' => 'required|in:BU,SBU,BO',
+            'company_id'    => 'required|integer',
+            'only_selected' => 'nullable|boolean',
+        ]);
+        // only_selected: leave out the other companies paying part of the salary
+        $onlySelected = $request->boolean('only_selected');
+
+        // configured salaries only
+        $rows = $this->companyRows($request)->filter(fn ($r) => $r['salary_mid'])->values();
+
+        $companyNames = [
+            'BU'  => DB::table('company_bu_levels')->pluck('bu_name', 'id'),
+            'SBU' => DB::table('company_sbu_levels')->pluck('sbu_name', 'id'),
+            'BO'  => DB::table('company_brand_levels')->pluck('brand_name', 'id'),
+        ];
+        $companyKey  = fn ($type, $id) => strtoupper(trim((string) $type)) . '|' . (int) $id;
+        $selectedKey = $companyKey($request->company_type, $request->company_id);
+
+        // active salary items of these employees, all paying companies
+        // type 1 = salary, 2 = allowance, 3 = deduction
+        $salaryMids = $rows->pluck('salary_mid')->filter()->values();
+
+        $items = $salaryMids->isEmpty() ? collect() : DB::table('salary_ds as d')
+            ->leftJoin('payroll_items as pi', 'pi.id', '=', 'd.payroll_item_id')
+            ->whereIn('d.salary_mid', $salaryMids)
+            ->where('d.status', 1)
+            ->whereIn('d.type', [1, 2, 3])
+            ->when($onlySelected, fn ($q) => $q
+                ->where('d.company_type', $request->company_type)
+                ->where('d.company_id', $request->company_id))
+            ->orderBy('d.type')
+            ->orderBy('d.payroll_item_id')
+            ->select(
+                'd.salary_mid',
+                'd.company_type',
+                'd.company_id',
+                'd.type',
+                'd.payroll_item_id',
+                'd.amount',
+                'd.payment_type',
+                'pi.item_name',
+                'pi.code as short_name' // short form of the item (BS, HRA, ...) for the sheet header
+            )
+            ->get();
+
+        // sheet columns: items with an amount somewhere in the report, by type then item
+        $columns = $items
+            ->filter(fn ($it) => (float) $it->amount != 0)
+            ->unique(fn ($it) => $it->type . '_' . $it->payroll_item_id)
+            ->sortBy(fn ($it) => sprintf('%d|%010d', $it->type, $it->payroll_item_id))
+            ->map(fn ($it) => [
+                'key'  => $it->type . '_' . $it->payroll_item_id,
+                'type'      => (int) $it->type,
+                'name'      => trim((string) $it->short_name) !== '' ? trim($it->short_name)
+                    : ($it->item_name ?? '#' . $it->payroll_item_id),
+                'full_name' => $it->item_name ?? '#' . $it->payroll_item_id,
+            ])
+            ->values();
+
+        // payroll policies of the paying companies, newest first;
+        // one line per item, "All grades" (grade_id 0) wins over grade-specific lines
+        $masters = $items->isEmpty() ? collect() : DB::table('payroll_masters')
+            ->whereIn('company_id', $items->pluck('company_id')->unique()->values())
+            ->orderByDesc('effective_date')
+            ->get(['id', 'company_type', 'company_id', 'effective_date'])
+            ->groupBy(fn ($m) => $companyKey($m->company_type, $m->company_id));
+        $policies = $masters->isEmpty() ? collect() : DB::table('payroll_details')
+            ->whereIn('payroll_master_id', $masters->flatten()->pluck('id'))
+            ->orderBy('grade_id')
+            ->get()
+            ->groupBy('payroll_master_id')
+            ->map(fn ($g) => $g->unique('payroll_item_id')->keyBy('payroll_item_id'));
+
+        $items = $items->groupBy('salary_mid');
+
+        $data = $rows->map(function ($row) use ($items, $masters, $policies, $companyNames, $companyKey, $selectedKey) {
+            $companies = collect($items->get($row['salary_mid'], []))
+                ->groupBy(fn ($it) => $companyKey($it->company_type, $it->company_id))
+                ->map(function ($its, $key) use ($row, $masters, $policies, $companyNames, $selectedKey) {
+                    $first = $its->first();
+
+                    // policy in force on the salary's effective date; fall back to the latest one
+                    $pms = $masters->get($key, collect());
+                    $pm = $pms->first(fn ($m) => $row['effective_from'] && $m->effective_date <= $row['effective_from'])
+                        ?? $pms->first();
+                    $policy = $pm ? $policies->get($pm->id, collect()) : collect();
+
+                    $amounts = [];
+                    foreach ($its as $it) {
+                        $p = $policy->get($it->payroll_item_id);
+                        $k = $it->type . '_' . $it->payroll_item_id;
+                        $amounts[$k] = [
+                            'amount' => ($amounts[$k]['amount'] ?? 0) + (float) $it->amount,
+                            'policy' => $p
+                                ? ($p->amount_type == 'Percentage'
+                                    ? number_format((float) $p->percent, 2) . '%'
+                                    : 'BDT ' . number_format((float) $p->flat, 2))
+                                : '',
+                        ];
+                    }
+
+                    $salary    = (float) $its->where('type', 1)->sum('amount');
+                    $allowance = (float) $its->where('type', 2)->sum('amount');
+                    $deduction = (float) $its->where('type', 3)->sum('amount');
+
+                    return [
+                        'name'      => $companyNames[strtoupper(trim((string) $first->company_type))][(int) $first->company_id] ?? '-',
+                        // pay mode of this company's part: Cash / Bank / Cheque
+                        'pay_mode'  => $its->pluck('payment_type')->filter()->first(),
+                        'type'      => $first->company_type,
+                        'selected'  => $key === $selectedKey,
+                        'amounts'   => (object) $amounts,
+                        'salary'    => $salary,
+                        'allowance' => $allowance,
+                        'deduction' => $deduction,
+                        'net'       => $salary + $allowance - $deduction,
+                    ];
+                })
+                ->sortByDesc('selected')
+                ->values();
+
+            $row['companies'] = $companies;
+            unset($row['salary_mid'], $row['effective_from']);
+
+            return $row;
+        });
+
+        return response()->json(['data' => $data, 'columns' => $columns]);
+    }
+
+    /**
+     * Active employees whose salary is (partly) paid by the selected company,
+     * with the selected company's salary / allowance / deduction totals.
+     */
+    private function companyRows(Request $request)
+    {
         // company name lookup by type => [id => name]
         $companyNames = [
             'BU'  => DB::table('company_bu_levels')->pluck('bu_name', 'id'),
@@ -93,12 +279,22 @@ class SalaryConfigReportController extends Controller
         $employees = DB::table('emps as e')
             ->leftJoinSub($activeSalaryM, 'sm', 'sm.emp_mid', '=', 'e.id')
             ->leftJoin('salary_ms as smr', 'smr.id', '=', 'sm.salary_mid')
+            ->leftJoin('designations as dg', 'dg.id', '=', 'e.designation_id')
             ->where('e.status', 'Active')
             ->orderBy('e.full_name')
-            ->select('e.emp_code', 'e.full_name', 'e.company_type', 'e.company_id', 'sm.salary_mid', 'smr.gross_salary')
+            ->select(
+                'e.emp_code',
+                'e.full_name',
+                'dg.desig_name',
+                'e.company_type',
+                'e.company_id',
+                'sm.salary_mid',
+                'smr.gross_salary',
+                'smr.effective_from'
+            )
             ->get();
 
-        $data = $employees
+        return $employees
             ->map(function ($row) use ($salaryInfo, $companyName, $companyKey, $selectedKey, $request) {
                 $info = $row->salary_mid ? ($salaryInfo[$row->salary_mid] ?? null) : null;
 
@@ -112,8 +308,11 @@ class SalaryConfigReportController extends Controller
                 }
 
                 return [
+                    'salary_mid'     => $info ? $row->salary_mid : null,
+                    'effective_from' => $row->effective_from,
                     'emp_code'       => $row->emp_code,
                     'employee_name'  => $row->full_name,
+                    'designation'    => $row->desig_name,
                     'company'        => $companyName($row->company_type, $row->company_id),
                     'salary_company' => $info ? $companyName($request->company_type, $request->company_id) : '-',
                     // part of the salary paid by the selected company
@@ -129,8 +328,6 @@ class SalaryConfigReportController extends Controller
             })
             ->filter()
             ->values();
-
-        return response()->json(['data' => $data]);
     }
 
     /**

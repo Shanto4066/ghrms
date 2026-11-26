@@ -520,6 +520,9 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::get('/all-reports', [ReportController::class, 'index'])->name('system.reports.index');
     Route::get('/salary-config-report', [SalaryConfigReportController::class, 'index'])->name('salaryConfig.report');
     Route::get('/salary-config-report/data', [SalaryConfigReportController::class, 'getData'])->name('salaryConfig.report.data');
+    Route::get('/salary-config-draft-payroll', [SalaryConfigReportController::class, 'draftIndex'])->name('salaryConfig.draftReport');
+    Route::get('/salary-config-draft-payroll/data', [SalaryConfigReportController::class, 'getDraftData'])->name('salaryConfig.draftReport.data');
+    Route::get('/salary-config-draft-payroll-employee', [SalaryConfigReportController::class, 'draftEmployeeIndex'])->name('salaryConfig.draftReportEmployee');
     Route::get('/salary-config-report/employee', [SalaryConfigReportController::class, 'employeeIndex'])->name('salaryConfig.employeeReport');
     Route::get('/salary-config-report/employee/data', [SalaryConfigReportController::class, 'getEmployeeData'])->name('salaryConfig.employeeReport.data');
 
@@ -564,6 +567,9 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::post('/domain-email-assign-report', [EmailAssignController::class, 'doaminEmailAssign'])->name('doaminEmailAssign.pdfReport');
     Route::get('/get-email-report', [EmailAssignController::class, 'getreport'])->name('emailAssign.get-report');
     Route::post('/get-email-report-pdfs', [EmailAssignController::class, 'pdfReports'])->name('emailAssign.pdfReport');
+    Route::get('/primary-email-report', [EmailAssignController::class, 'primaryEmailReport'])->name('emailAssign.primaryEmailReport');
+    Route::get('/get-primary-email-report', [EmailAssignController::class, 'getPrimaryEmailReport'])->name('emailAssign.getPrimaryEmailReport');
+    Route::get('/primary-email-report-pdf', [EmailAssignController::class, 'primaryEmailReportPdf'])->name('emailAssign.primaryEmailReportPdf');
 
     // phone & extension part
     Route::get('/phone-extension-list', [PhoneExtController::class, 'index'])->name('phone.index');
