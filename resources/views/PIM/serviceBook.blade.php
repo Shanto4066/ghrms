@@ -674,29 +674,33 @@
             // 1. Basic Salary (মূল মজুরি) - Sum across all companies
             $basicSum = $items->filter(fn($i) => 
                 stripos($i->item_name, 'basic') !== false || 
-                mb_stripos($i->item_name, 'মূল') !== false
+                mb_stripos($i->item_name, 'মূল') !== false ||
+                (isset($i->code) && strtoupper($i->code) === 'BS')
             )->sum('amount');
 
             // 2. House Rent (বাড়িভাড়া) - Sum across all companies
             $houseSum = $items->filter(fn($i) => 
                 stripos($i->item_name, 'house') !== false || 
                 stripos($i->item_name, 'rent') !== false || 
-                mb_stripos($i->item_name, 'বাড়ি') !== false
+                mb_stripos($i->item_name, 'বাড়ি') !== false ||
+                (isset($i->code) && strtoupper($i->code) === 'HRA')
             )->sum('amount');
 
             // 3. Medical Allowance (চিকিৎসা) - Sum across all companies
             $medSum = $items->filter(fn($i) => 
                 stripos($i->item_name, 'medical') !== false || 
-                mb_stripos($i->item_name, 'চিকিৎসা') !== false
+                mb_stripos($i->item_name, 'চিকিৎসা') !== false ||
+                (isset($i->code) && strtoupper($i->code) === 'MA')
             )->sum('amount');
 
             // 4. Bonus / Conveyance (বোনাস / যাতায়াত) - Sum across all companies
-            /*$bonusSum = $items->filter(fn($i) => 
+            /* $bonusSum = $items->filter(fn($i) => 
                 stripos($i->item_name, 'bonus') !== false || 
                 mb_stripos($i->item_name, 'বোনাস') !== false ||
                 stripos($i->item_name, 'conveyance') !== false || 
                 stripos($i->item_name, 'transport') !== false || 
-                mb_stripos($i->item_name, 'যাতায়াত') !== false
+                mb_stripos($i->item_name, 'যাতায়াত') !== false ||
+                (isset($i->code) && in_array(strtoupper($i->code), ['CA', 'BONUS']))
             )->sum('amount');*/
 
             // 5. Other Allowances (অন্যান্য ভাতা - কলাম ৪): Type 2 (Allowance) or other non-core allowance items
@@ -730,18 +734,20 @@
             $allDeductionsSum = $items->filter(fn($i) => (int)$i->type === 3)->sum('amount');
 
             // Formatted amounts in Bengali
-            $basicAmt   = $basicSum > 0          ? $en2bn(number_format($basicSum, 0))          : '—';
-            $houseAmt   = $houseSum > 0          ? $en2bn(number_format($houseSum, 0))          : '—';
-            $medAmt     = $medSum > 0            ? $en2bn(number_format($medSum, 0))            : '—';
-            // $bonusAmt   = $bonusSum > 0          ? $en2bn(number_format($bonusSum, 0))          : '—';
-            $allowAmt   = $otherAllowanceSum > 0 ? $en2bn(number_format($otherAllowanceSum, 0)) : '—';
-            $totalPf    = $totalPfSum > 0        ? $en2bn(number_format($totalPfSum, 0))        : '—';
-            $workerPf   = $workerPfSum > 0       ? $en2bn(number_format($workerPfSum, 0))       : '—';
-            $employerPf = $employerPfSum > 0     ? $en2bn(number_format($employerPfSum, 0))     : '—';
-            $allDeductions = $allDeductionsSum > 0 ? $en2bn(number_format($allDeductionsSum, 0)) : '—';
+            $basicAmt      = $basicSum > 0          ? $en2bn(number_format($basicSum, 0))          : '—';
+            $houseAmt      = $houseSum > 0          ? $en2bn(number_format($houseSum, 0))          : '—';
+            $medAmt        = $medSum > 0            ? $en2bn(number_format($medSum, 0))            : '—';
+            // $bonusAmt      = $bonusSum > 0          ? $en2bn(number_format($bonusSum, 0))          : '—';
+            $allowAmt      = $otherAllowanceSum > 0 ? $en2bn(number_format($otherAllowanceSum, 0)) : '—';
+            $totalPf       = $totalPfSum > 0        ? $en2bn(number_format($totalPfSum, 0))        : '—';
+            $workerPf      = $workerPfSum > 0       ? $en2bn(number_format($workerPfSum, 0))       : '—';
+            $employerPf    = $employerPfSum > 0     ? $en2bn(number_format($employerPfSum, 0))     : '—';
+            $allDeductions = $allDeductionsSum > 0  ? $en2bn(number_format($allDeductionsSum, 0))  : '—';
 
-            $effDate      = $row->effective_from ? $formatDateBn($row->effective_from) : '—';
-            $desigAndCard = $desigBn . ' / ' . $en2bn($cardNo);
+            $effDate       = $row->effective_from ? $formatDateBn($row->effective_from) : '—';
+            $rowDesigBn    = !empty($row->desig_name_bn) ? $row->desig_name_bn : (!empty($row->desig_name) ? $row->desig_name : $desigBn);
+            $rowCardNo     = !empty($row->emp_code) ? $row->emp_code : $cardNo;
+            $desigAndCard  = $rowDesigBn . ' / ' . $en2bn($rowCardNo);
         @endphp
         <tr>
             <td>{{ $effDate }}</td>
