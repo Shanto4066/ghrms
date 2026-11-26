@@ -80,6 +80,20 @@
                                             <div class="col-md-12 col-sm-12 col-lg-12">
                                                 <div class="form-group mt-2">
                                                     <div class="form-label-group in-border">
+                                                        <select class="form-control domain_owner select2" name="domain_owner"
+                                                            form="myform" id="domain_owner">
+                                                            <option value="">Select One</option>
+                                                            <option value="Galaxy">Galaxy</option>
+                                                            <option value="Principal">Principal</option>
+                                                        </select>
+                                                        <label for="domain_owner">Domain Owner</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-12 col-sm-12 col-lg-12">
+                                                <div class="form-group mt-2">
+                                                    <div class="form-label-group in-border">
                                                         <input type="text" form="myform" form="myform"
                                                             class="form-control" name="domain_name" id="domain_name"
                                                             placeholder="Domain Name">
@@ -253,6 +267,7 @@
                 <tr class="intro-y-">
                     <th>SL#</th>
                     <th>Domain Name</th>
+                    <th>Domain Owner</th>
                     <th>Registration Date</th>
                     <th>Expiry Date</th>
                     <th>Last Update Date</th>
@@ -277,6 +292,9 @@
         $(document).ready(function() {
             $('.select2').select2();
             $("#status").select2({
+                dropdownParent: $("#domain_modal")
+            });
+            $("#domain_owner").select2({
                 dropdownParent: $("#domain_modal")
             });
         });
@@ -334,6 +352,7 @@
 
         function modalClose() {
             $('#status option:first').prop('selected', true).trigger("change"); // reset dropdown value
+            $('#domain_owner').val('').trigger("change");
             document.getElementById('myform').reset();
 
         }
@@ -344,8 +363,14 @@
             var exp_date = $("#exp_date").val();
             var last_updated = $("#last_updated").val();
             var domain_name = $("#domain_name").val();
+            var domain_owner = $("#domain_owner").val();
 
             var status = $("#status").val();
+            if (domain_owner == '') {
+                message('Domain Owner Can Not Be Empty!', '#FF0000', 'white', 'error', 'Error');
+                $("#domain_owner").select2('open');
+                return false;
+            }
             if (domain_name == '') {
                 message('Domain Name Field is Empty!', '#FF0000', 'white', 'error', 'Error');
                 document.getElementById("domain_name").focus();
@@ -430,6 +455,8 @@
                             $('#domain_modal').modal('hide');
 
                             document.getElementById('myform').reset();
+                            $('#domain_owner').val('').trigger("change");
+                            $('#domain_id').val(0);
 
                             $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
                                 $.switcher();
@@ -465,6 +492,18 @@
 
                     },
                     {
+                        data: 'domain_owner',
+                        name: 'domain_owner',
+                        render: function(data, type, row) {
+                            if (data == 'Galaxy') {
+                                return '<span class="py-1 px-2 rounded-pill fs-xs bg-primary text-white fw-medium">Galaxy</span>';
+                            } else if (data == 'Principal') {
+                                return '<span class="py-1 px-2 rounded-pill fs-xs w3-purple text-white fw-medium">Principal</span>';
+                            }
+                            return '-';
+                        }
+                    },
+                    {
                         data: 'reg_date',
                         render: function(data,type, row) {
 
@@ -494,7 +533,7 @@
                         render: function(data,type, row) {
 
                                 var html = '';
-                                html += row.createdBy;
+                                html += row.createdBy ?? '-';
                                 html += '<br> <br>';
                                 html +="<span class='w3-text-blue'>";
                                 html += moment(row.created_at).format("DD-MMM-YYYY h:mm:ss a");
@@ -537,6 +576,7 @@
                             var last_updated = "'" + row.last_updated + "'";
                             var doamin_name = "'" + row.domain_name + "'";
                             var status = "'" + row.status + "'";
+                            var domain_owner = "'" + (row.domain_owner ?? '') + "'";
 
                             var created_at = "'" + row.created_at + "'";
 
@@ -547,7 +587,7 @@
                                 html +=
                                     '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1 w3-text-white" style="width: 30px" onclick="edit(' +
                                     idd + ',' + reg_date + ',' + exp_date + ',' + last_updated +
-                                    ',' + doamin_name + ',' + status + ',' + created_at +
+                                    ',' + doamin_name + ',' + status + ',' + created_at + ',' + domain_owner +
                                     ');">';
                                 html += '<i class="fa fa-edit"></i> </button>';
 
@@ -565,7 +605,7 @@
             });
         });
 
-        function edit(idd, reg_date, exp_date, last_updated, doamin_name, status, created_at) {
+        function edit(idd, reg_date, exp_date, last_updated, doamin_name, status, created_at, domain_owner) {
 
 
             $('#domain_modal').modal('show');
@@ -575,6 +615,7 @@
 
             $('#domain_name').val(doamin_name);
             $('#domain_id').val(idd);
+            $('#domain_owner').val(domain_owner).trigger('change');
 
             $('.status').val(status).change();
             $('#reg_date').val(moment(reg_date).format("DD-MMM-YYYY"));

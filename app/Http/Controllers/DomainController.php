@@ -17,7 +17,7 @@ class DomainController extends Controller
     public function getDate(Request $request)
     {
         $data = DB::table('domains')
-            ->join('users', 'domains.created_by', '=', 'users.id')
+            ->leftJoin('users', 'domains.created_by', '=', 'users.id')
             ->select('domains.*', 'users.name as createdBy', 'domains.id as idd');
 
         return DataTables::of($data)
@@ -30,7 +30,7 @@ class DomainController extends Controller
 
         if ($request->domain_id > 0) {
             $validator = validator($request->all(),
-                ['domain_name' => 'required'],
+                ['domain_name' => 'required', 'domain_owner' => 'required|in:Galaxy,Principal'],
                 ['reg_date' => 'required'],
                 ['exp_date' => 'required'],
                 ['last_updated' => 'required'],
@@ -41,6 +41,7 @@ class DomainController extends Controller
                 return response()->json(['messege' => $validator->errors()->all(), 'types' => 'e']);
             }
             $domain               = Domain::find($request->domain_id);
+            $domain->domain_owner  = $request->domain_owner;
             $domain->domain_name  = $request->domain_name;
             $domain->reg_date     = $request->reg_date;
             $domain->exp_date     = $request->exp_date;
@@ -52,7 +53,7 @@ class DomainController extends Controller
             return response()->json(['messege' => 'Leave application updated successfully.', 'types' => 's']);
         } else {
             $validator = validator($request->all(),
-                ['domain_name' => 'required|unique:domains'],
+                ['domain_name' => 'required|unique:domains', 'domain_owner' => 'required|in:Galaxy,Principal'],
                 ['reg_date' => 'required'],
                 ['exp_date' => 'required'],
                 ['last_updated' => 'required'],
@@ -65,6 +66,7 @@ class DomainController extends Controller
 
             $domain = new Domain;
 
+            $domain->domain_owner  = $request->domain_owner;
             $domain->domain_name  = $request->domain_name;
             $domain->reg_date     = $request->reg_date;
             $domain->exp_date     = $request->exp_date;

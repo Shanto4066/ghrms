@@ -18,7 +18,7 @@ class EmailAssignController extends Controller
 {
     public function index()
     {
-        $emails      = Email::where('status', 'Active')->orWhere('status', 'Suspend')->get();
+        $emails      = Email::with('domain')->where('status', 'Active')->orWhere('status', 'Suspend')->get();
         $emps        = Emp::where('status', 'Active')->orWhere('status', 'Inactive')->get();
         $assignedEmp = Emp::where('status', 'Active')->where('department_id', '11')->get();
 
@@ -30,8 +30,9 @@ class EmailAssignController extends Controller
         $data = DB::table('email_assigns')
             ->join('users', 'email_assigns.created_by', '=', 'users.id')
             ->join('emails', 'email_assigns.email', '=', 'emails.id')
+            ->leftJoin('domains', 'emails.doamin', '=', 'domains.id')
             ->join('v_emp_info', 'email_assigns.emp_mid', '=', 'v_emp_info.id')
-            ->selectRaw('email_assigns.*,emails.email as email_name,users.name as createdBy,email_assigns.id as idd,v_emp_info.full_name as full_name,v_emp_info.desig_name as desig_name,v_emp_info.company as company_name,v_emp_info.depart_name as depart_name,emp_name(email_assigns.email_assigned_by) as assignedBy,v_emp_info.office_location,(select ec.office_email from emp_contacts ec where ec.emp_mid = email_assigns.emp_mid order by ec.id desc limit 1) as office_contact_email');
+            ->selectRaw('email_assigns.*,emails.email as email_name,domains.domain_owner as domain_owner,users.name as createdBy,email_assigns.id as idd,v_emp_info.full_name as full_name,v_emp_info.desig_name as desig_name,v_emp_info.company as company_name,v_emp_info.depart_name as depart_name,emp_name(email_assigns.email_assigned_by) as assignedBy,v_emp_info.office_location,(select ec.office_email from emp_contacts ec where ec.emp_mid = email_assigns.emp_mid order by ec.id desc limit 1) as office_contact_email');
         // ->groupBy('email_assigns.email')
         return DataTables::of($data)
             ->addIndexColumn()

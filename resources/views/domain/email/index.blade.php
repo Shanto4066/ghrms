@@ -97,11 +97,17 @@
                                                             form="myform" id="domain">
                                                             <option value="" selected>Select One</option>
                                                             @foreach ($domains as $domain)
-                                                                <option value="{{ $domain->id }}">
+                                                                <option value="{{ $domain->id }}"
+                                                                    data-owner="{{ $domain->domain_owner }}">
                                                                     {{ $domain->domain_name }}</option>
                                                             @endforeach
                                                         </select>
                                                         <label for="domain">Domain</label>
+                                                    </div>
+                                                    <div id="domain_owner_info" class="fs-xs w3-text-blue"
+                                                        style="display: none; margin: 6px 0 14px 4px;">
+                                                        <i class="fa fa-info-circle me-1"></i>
+                                                        This domain owner is <b id="domain_owner_name"></b>
                                                     </div>
                                                 </div>
                                             </div>
@@ -222,6 +228,17 @@
             $("#email_created_by").select2({
                 dropdownParent: $("#domain_modal")
             });
+
+            // Show domain owner (Galaxy / Principal) under the Domain dropdown
+            $('#domain').on('change', function() {
+                var owner = $(this).find('option:selected').data('owner');
+                if (owner) {
+                    $('#domain_owner_name').text(owner);
+                    $('#domain_owner_info').show();
+                } else {
+                    $('#domain_owner_info').hide();
+                }
+            });
         });
 
 
@@ -242,15 +259,25 @@
 
 
         //Call New Form
+        // Clear every field of the email form (text, date, hidden id, dropdowns)
+        function resetEmailForm() {
+            document.getElementById('myform').reset();
+            $('#email').val('');
+            $('#email_create_date').val('');
+            $('#email_id').val(0);
+            $('#status option:first').prop('selected', true).trigger("change"); // reset dropdown value
+            $('#domain option:first').prop('selected', true).trigger("change"); // reset dropdown value
+            $('#email_created_by option:first').prop('selected', true).trigger("change"); // reset dropdown value
+            $('.l_type').text('New Email');
+        }
+
         function new_button() {
-            $("#email_id").val('');
+            resetEmailForm();
             $('#domain_modal').modal('show');
         }
 
         function modalClose() {
-            $('#status option:first').prop('selected', true).trigger("change"); // reset dropdown value
-            $('#domain option:first').prop('selected', true).trigger("change"); // reset dropdown value
-            $('#email_created_by option:first').prop('selected', true).trigger("change"); // reset dropdown value
+            resetEmailForm();
         }
 
         function FromsCheck() {
@@ -322,17 +349,10 @@
                         } else {
 
                             message(res.messege, '#29912b', 'white', 'error', 'Success');
-                            $('#status option:first').prop('selected', true).trigger(
-                                "change"); // reset dropdown value
 
                             $('#domain_modal').modal('hide');
+                            resetEmailForm();
 
-                            document.getElementById('myform').reset();
-                            // $('.select2').val(null).trigger('change');
-                            $('#domain option:first').prop('selected', true).trigger(
-                                "change");
-                            $('#email_created_by option:first').prop('selected', true).trigger(
-                                "change");
                             $('#EntryTable').DataTable().ajax.reload(function(settings, json) {
                                 $.switcher();
                             });
@@ -364,6 +384,12 @@
                         render: function(data, type, row) {
                             var html = '';
                             html += row.email;
+                            if (row.domain_owner) {
+                                var ownerClass = row.domain_owner == 'Principal' ? 'w3-text-purple' : 'w3-text-blue';
+                                html += '<br> <br>';
+                                html += '<span class="' + ownerClass + '">Owner: <b>' +
+                                    row.domain_owner + '</b></span>';
+                            }
                             // html += '<br>';
                             // html += '<span class="w3-text-blue">' + row.domain_name + '</span>';
 
@@ -501,10 +527,9 @@
 
 
 
+            resetEmailForm();
+            $('.l_type').text('Edit Email');
             $('#domain_modal').modal('show');
-            // from_date
-
-
 
             $('#email').val(email);
             $('#email_id').val(idd);

@@ -105,11 +105,17 @@
                                                             form="myform" id="email">
                                                             <option value="" selected>Select One</option>
                                                             @foreach ($emails as $email)
-                                                                <option value="{{ $email->id }}">
+                                                                <option value="{{ $email->id }}"
+                                                                    data-owner="{{ optional($email->domain)->domain_owner }}">
                                                                     {{ $email->email }}</option>
                                                             @endforeach
                                                         </select>
                                                         <label for="email">Email</label>
+                                                    </div>
+                                                    <div id="domain_owner_info" class="fs-xs w3-text-blue"
+                                                        style="display: none; margin: 6px 0 14px 4px;">
+                                                        <i class="fa fa-info-circle me-1"></i>
+                                                        This domain email owner is <b id="domain_owner_name"></b>
                                                     </div>
                                                 </div>
                                             </div>
@@ -373,6 +379,17 @@
             $(".estatus").select2({
                 dropdownParent: $("#email_assign_change_modal")
             });
+
+            // Show domain owner (Galaxy / Principal) under the Email dropdown
+            $('#email').on('change', function() {
+                var owner = $(this).find('option:selected').data('owner');
+                if (owner) {
+                    $('#domain_owner_name').text(owner);
+                    $('#domain_owner_info').show();
+                } else {
+                    $('#domain_owner_info').hide();
+                }
+            });
         });
 
         $('#assign_date').daterangepicker({
@@ -619,6 +636,12 @@
                         render: function(data, type, row) {
                             var html = '';
                             html += row.email_name;
+                            if (row.domain_owner) {
+                                var ownerClass = row.domain_owner == 'Principal' ? 'w3-text-purple' : 'w3-text-blue';
+                                html += '<br>';
+                                html += '<small class="' + ownerClass + '">Owner: <b>' + row.domain_owner +
+                                    '</b></small>';
+                            }
                             var officeEmail = (row.office_contact_email || '').trim().toLowerCase();
                             var thisEmail = (row.email_name || '').trim().toLowerCase();
                             if (officeEmail !== '' && officeEmail === thisEmail) {

@@ -96,6 +96,7 @@ class EmailController extends Controller
         emails.*,
         emails.id as idd,
         domains.domain_name as domain_name,
+        domains.domain_owner as domain_owner,
         users.name as createdBy,
         COUNT(DISTINCT email_assigns.id) as assigned,
         CASE
@@ -104,7 +105,7 @@ class EmailController extends Controller
             ELSE COALESCE(latest_assign.status, "Open")
         END as assigned_status
     ')
-            ->groupBy('emails.id', 'domains.domain_name', 'users.name', 'latest_assign.status')
+            ->groupBy('emails.id', 'domains.domain_name', 'domains.domain_owner', 'users.name', 'latest_assign.status')
             ->orderBy('emails.id', 'desc');
 
         return DataTables::of($data)->addIndexColumn()
