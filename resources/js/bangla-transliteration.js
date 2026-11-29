@@ -90,7 +90,7 @@
 
         var itc = 'bn-t-i0-und';
         var url = 'https://inputtools.google.com/request?text=' + encodeURIComponent(text) +
-                  '&itc=' + itc + '&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
+            '&itc=' + itc + '&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
 
         var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
         var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 2500) : null;
@@ -146,10 +146,20 @@
     }
 
     // 5. Pure Avro transliteration binding (ideal for numeric fields e.g., NID, measurements)
+    // function bindAvroAutoTransliteration(sourceSelector, targetSelector) {
+    //     $(sourceSelector).on('input', function () {
+    //         var englishVal = $(this).val();
+    //         var banglaVal = avroTransliterate(englishVal);
+    //         $(targetSelector).val(banglaVal);
+    //         $(targetSelector).trigger('change');
+    //     });
+    // }
+
     function bindAvroAutoTransliteration(sourceSelector, targetSelector) {
         $(sourceSelector).on('input', function () {
             var englishVal = $(this).val();
-            var banglaVal = avroTransliterate(englishVal);
+            // Replace Bengali Daari (।) with decimal dot (.) for numeric fields
+            var banglaVal = avroTransliterate(englishVal).replace(/।/g, '.');
             $(targetSelector).val(banglaVal);
             $(targetSelector).trigger('change');
         });
@@ -179,7 +189,7 @@
 
         var itc = 'bn-t-i0-und';
         var url = 'https://inputtools.google.com/request?text=' + encodeURIComponent(word) +
-                  '&itc=' + itc + '&num=' + maxResults + '&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
+            '&itc=' + itc + '&num=' + maxResults + '&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
 
         try {
             var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -194,7 +204,7 @@
             if (data && data[0] === 'SUCCESS' && data[1] && data[1][0] && Array.isArray(data[1][0][1])) {
                 return data[1][0][1];
             }
-        } catch (e) {}
+        } catch (e) { }
 
         var fallback = avroTransliterate(word);
         return fallback ? [fallback] : [];
@@ -263,8 +273,8 @@
             suggestions.forEach(function (sug, idx) {
                 var num = idx + 1;
                 html += '<li data-index="' + idx + '" class="' + (idx === 0 ? 'active' : '') + '">' +
-                            '<span><span class="num-key">' + num + '</span>' + $('<div>').text(sug).html() + '</span>' +
-                        '</li>';
+                    '<span><span class="num-key">' + num + '</span>' + $('<div>').text(sug).html() + '</span>' +
+                    '</li>';
             });
             $menu.html(html);
 

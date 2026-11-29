@@ -155,13 +155,32 @@
                         onload="onReportFrameLoad()"
                     ></iframe>
                 </div>
-                <div class="modal-footer py-2">
-                    <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">
-                        <i class="fa fa-times me-1"></i>Close
-                    </button>
-                    <button type="button" class="btn btn-sm btn-success" onclick="printServiceBook()">
-                        <i class="fa fa-print me-1"></i>Print
-                    </button>
+                <div class="modal-footer py-2 d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    {{-- Format selector --}}
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="text-muted small fw-semibold me-1">
+                            <i class="fa fa-file-alt me-1"></i>Format:
+                        </span>
+                        <div class="btn-group" role="group" aria-label="Page format">
+                            <input type="radio" class="btn-check" name="sbFormat" id="sbFormatA4" value="a4" checked>
+                            <label class="btn btn-outline-secondary btn-sm" for="sbFormatA4">
+                                <i class="fa fa-file me-1"></i>A4
+                            </label>
+                            <input type="radio" class="btn-check" name="sbFormat" id="sbFormatA5" value="a5">
+                            <label class="btn btn-outline-secondary btn-sm" for="sbFormatA5">
+                                <i class="fa fa-file me-1"></i>A5
+                            </label>
+                        </div>
+                    </div>
+                    {{-- Action buttons --}}
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">
+                            <i class="fa fa-times me-1"></i>Close
+                        </button>
+                        <button type="button" class="btn btn-sm btn-success" onclick="printServiceBook()">
+                            <i class="fa fa-print me-1"></i>Print
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -666,7 +685,11 @@
         }
 
         // ── Service Book Report ──────────────────────────────
+        var _sbEmpId = null; // remember current employee
+
         function callReport(empId) {
+            _sbEmpId = empId;
+
             // Reset iframe & show spinner
             var frame = document.getElementById('serviceBookFrame');
             frame.style.display = 'none';
@@ -677,9 +700,31 @@
             var modal = new bootstrap.Modal(document.getElementById('serviceBookModal'));
             modal.show();
 
-            // Then load the report URL into the iframe
-            frame.src = "{{ route('pim.service-book', '') }}/" + empId;
+            // Load with currently selected format (default A4)
+            _loadServiceBookFrame(empId);
         }
+
+        function _selectedFormat() {
+            var checked = document.querySelector('input[name="sbFormat"]:checked');
+            return checked ? checked.value : 'a4';
+        }
+
+        function _loadServiceBookFrame(empId) {
+            var format = _selectedFormat();
+            var frame  = document.getElementById('serviceBookFrame');
+            frame.style.display = 'none';
+            document.getElementById('reportLoadingSpinner').style.display = 'block';
+            frame.src = "{{ route('pim.service-book', '') }}/" + empId + "?format=" + format;
+        }
+
+        // Reload preview when format radio changes
+        document.querySelectorAll('input[name="sbFormat"]').forEach(function(radio) {
+            radio.addEventListener('change', function() {
+                if (_sbEmpId) {
+                    _loadServiceBookFrame(_sbEmpId);
+                }
+            });
+        });
 
         function onReportFrameLoad() {
             // Hide spinner, show iframe when loaded

@@ -199,10 +199,29 @@
         font-size: 0.78rem;
         color: var(--ink);
     }
+    .page[data-sb-section] {
+        height: 210mm;
+        min-height: 210mm;
+        max-height: 210mm;
+        overflow: hidden;
+    }
+    .page[data-sb-section] .hd,
+    .page[data-sb-section] h2,
+    .page[data-sb-section] .note,
+    .page[data-sb-section] .sign {
+        flex-shrink: 0;
+    }
+    .page[data-sb-section] .wide {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+        margin-bottom: 6px;
+    }
     table {
         width: 100%;
         border-collapse: collapse;
         font-size: 0.5rem;
+        table-layout: fixed;
     }
     th,
     td {
@@ -210,6 +229,8 @@
         padding: 4px 3px;
         vertical-align: top;
         text-align: left;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
     }
     th {
         background: var(--soft);
@@ -252,15 +273,59 @@
     .center {
         text-align: center;
     }
+    #sb-overflow-warning {
+        display: none;
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 148mm;
+        max-width: 100%;
+        margin: 0 auto 14px;
+        background: #fef3c7;
+        color: #78350f;
+        border: 1px solid #f59e0b;
+        border-left: 4px solid #d97706;
+        border-radius: 4px;
+        padding: 10px 14px;
+        z-index: 9999;
+        font-size: 0.76rem;
+        line-height: 1.45;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+    #sb-overflow-warning .sb-warn-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 4px;
+    }
+    #sb-overflow-warning .sb-warn-close {
+        background: none;
+        border: 0;
+        color: #78350f;
+        font-size: 1rem;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0 4px;
+    }
+    #sb-overflow-warning ul {
+        margin: 4px 0 6px 18px;
+        padding: 0;
+    }
     @media print {
         body {
             background: none;
             padding: 0;
         }
+        #sb-overflow-warning {
+            display: none !important;
+        }
         .page {
             margin: 0;
             box-shadow: none;
             break-after: page;
+            page-break-after: always;
             width: 148mm;
             height: 210mm;
             min-height: 0;
@@ -268,9 +333,11 @@
         }
         .page:last-child {
             break-after: auto;
+            page-break-after: auto;
         }
-        .wide {
-            overflow: visible; /* Prevents print engine from drawing scrollbars */
+        .wide,
+        .page[data-sb-section] .wide {
+            overflow: hidden;
         }
         * {
             -webkit-print-color-adjust: exact;
@@ -288,14 +355,25 @@
         table {
             font-size: 0.4rem;
         }
-        .wide {
+        .wide,
+        .page[data-sb-section] .wide {
             overflow-x: auto;
+            overflow-y: hidden;
         }
     }
 </style>
 
 </head>
 <body>
+
+<div id="sb-overflow-warning" role="alert">
+    <div class="sb-warn-head">
+        <strong>⚠ সার্ভিস বুক সতর্কতা (Section Capacity Notice):</strong>
+        <button type="button" class="sb-warn-close" aria-label="Close" onclick="this.closest('#sb-overflow-warning').style.display='none'">&times;</button>
+    </div>
+    <ul id="sb-overflow-msg"></ul>
+    <small>নির্ধারিত পৃষ্ঠার সীমা অতিক্রম করা যাবে না। অনুগ্রহ করে মূল তথ্য যাচাই করুন।</small>
+</div>
 
 @php
     // ═══════════════════════════════════════════════
@@ -344,27 +422,53 @@
     $eduStr = '—';
     if ($employee->edu_infos && $employee->edu_infos->count() > 0) {
         $highest = $employee->edu_infos->sortByDesc('passing_year')->first();
-        if ($highest && !empty($highest->degree_name)) {
+        /* if ($highest && !empty($highest->degree_name)) {
             $eduStr = $highest->degree_name . (!empty($highest->major) ? ' (' . $highest->major . ')' : '');
+        }*/
+
+        if ($highest) {
+            $degreeName = !empty($highest->degree_name_bn)
+                ? $highest->degree_name_bn
+                : $highest->degree_name;
+
+            $major = !empty($highest->major_bn)
+                ? $highest->major_bn
+                : $highest->major;
+
+            if (!empty($degreeName)) {
+                $eduStr = $degreeName . (!empty($major) ? ' (' . $major . ')' : '');
+            }
         }
     }
 
     // Training
     $trainingStr = '—';
-    if ($employee->edu_trainings && $employee->edu_trainings->count() > 0) {
+    /* if ($employee->edu_trainings && $employee->edu_trainings->count() > 0) {
         $names = $employee->edu_trainings->pluck('traning_name')->filter()->toArray();
         if (count($names) > 0) $trainingStr = implode(', ', $names);
+    }*/
+
+    if ($employee->edu_trainings && $employee->edu_trainings->count() > 0) {
+        $names = $employee->edu_trainings->map(function ($training) {
+            return !empty($training->traning_name_bn)
+                ? $training->traning_name_bn
+                : $training->traning_name;
+        })->filter()->toArray();
+
+        if (count($names) > 0) {
+            $trainingStr = implode(', ', $names);
+        }
     }
 
     // Height
     $heightStr = '—';
+    
     if ($health) {
-        $feet  = floatval(preg_replace('/[^0-9.]/', '', (string)($health->feet ?? 0)));
-        $inchi = floatval(preg_replace('/[^0-9.]/', '', (string)($health->inchi ?? 0)));
-        $cm    = floatval(preg_replace('/[^0-9.]/', '', (string)($health->cm ?? 0)));
-        $totalCm = $cm;
-        if ($feet > 0 || $inchi > 0) $totalCm += round(($feet * 30.48) + ($inchi * 2.54), 2);
-        if ($totalCm > 0) $heightStr = $en2bn($totalCm);
+        $cmValue = !empty($health->cm_bn) ? $health->cm_bn : $health->cm;
+
+        if (!empty($cmValue)) {
+            $heightStr = $cmValue;
+        }
     }
 
     // Company
@@ -397,40 +501,14 @@
     $cardNo  = $employee->emp_code ?: ($employee->machine_id ?: '—');
 
     // ═══════════════════════════════════════════════
-    //  CHUNKING & PAGE CALCULATIONS
+    //  FIXED PAGE ALLOCATIONS & FLAT DATA PREPARATION
     //  Fixed 16-page booklet: Pg1 identity, Pg2-5 owner,
     //  Pg6-9 wages, Pg10-13 leave, Pg14-16 conduct
     // ═══════════════════════════════════════════════
-    $RPP = 10; // Rows Per Page (matches physical form)
-
-    // Owner data (single current company entry)
-    $ownerRows = collect([
-        (object)[
-            'serial'    => 1,
-            'company'   => $compFull,
-            'authority' => $authorityDisplay,
-            'join_date' => $dojText,
-        ]
-    ]);
-    $ownerChunks    = $ownerRows->chunk($RPP);
-    $ownerPageCount = max(4, $ownerChunks->count());
-
-    // Salary chunks
-    $salaryChunks    = $salaryHistory->count() > 0 ? $salaryHistory->chunk($RPP) : collect();
-    $wagesPageCount  = max(4, $salaryChunks->count());
-
-    // Leave chunks
-    // $leaveChunks    = $leaves->count() > 0 ? $leaves->chunk($RPP) : collect();
-    // $leavePageCount = max(4, $leaveChunks->count());
-
-    $leaveChunks    = isset($yearlyLeaveRecords) && $yearlyLeaveRecords->count() > 0 
-        ? $yearlyLeaveRecords->chunk($RPP) 
-        : collect();
-    $leavePageCount = max(4, $leaveChunks->count());
-
-    // Conduct chunks
-    $conductChunks    = $conducts->count() > 0 ? $conducts->chunk($RPP) : collect();
-    $conductPageCount = max(3, $conductChunks->count());
+    $ownerPageCount   = 4;
+    $wagesPageCount   = 4;
+    $leavePageCount   = 4;
+    $conductPageCount = 3;
 
     // Page number offsets
     $ownerStart   = 2;
@@ -438,7 +516,141 @@
     $leaveStart   = $wagesStart + $wagesPageCount;
     $conductStart = $leaveStart + $leavePageCount;
     $totalPages   = $conductStart + $conductPageCount - 1;
+
+    // 1. Owner data (single current company entry)
+    $ownerRows = collect([
+        [
+            'company'   => $compFull,
+            'authority' => $authorityDisplay,
+            'join_date' => $dojText,
+            'end_date'  => '-',
+            'reason'    => '-',
+        ]
+    ]);
+
+    // 2. Wages & Allowances data
+    $wagesRows = collect();
+    foreach ($salaryHistory as $row) {
+        $items = $salaryDetails->get($row->id, collect());
+
+        // 1. Basic Salary (মূল মজুরি)
+        $basicSum = $items->filter(fn($i) =>
+            stripos($i->item_name, 'basic') !== false ||
+            mb_stripos($i->item_name, 'মূল') !== false ||
+            (isset($i->code) && strtoupper($i->code) === 'BS')
+        )->sum('amount');
+
+        // 2. House Rent (বাড়িভাড়া)
+        $houseSum = $items->filter(fn($i) =>
+            stripos($i->item_name, 'house') !== false ||
+            stripos($i->item_name, 'rent') !== false ||
+            mb_stripos($i->item_name, 'বাড়ি') !== false ||
+            (isset($i->code) && strtoupper($i->code) === 'HRA')
+        )->sum('amount');
+
+        // 3. Medical Allowance (চিকিৎসা)
+        $medSum = $items->filter(fn($i) =>
+            stripos($i->item_name, 'medical') !== false ||
+            mb_stripos($i->item_name, 'চিকিৎসা') !== false ||
+            (isset($i->code) && strtoupper($i->code) === 'MA')
+        )->sum('amount');
+
+        // 5. Other Allowances (অন্যান্য ভাতা - কলাম ৪)
+        $otherAllowanceSum = $items->filter(function ($i) {
+            if ((int)$i->type === 2) return true;
+            $name = $i->item_name;
+            $isCore = (
+                stripos($name, 'basic') !== false || mb_stripos($name, 'মূল') !== false ||
+                stripos($name, 'house') !== false || stripos($name, 'rent') !== false || mb_stripos($name, 'বাড়ি') !== false ||
+                stripos($name, 'medical') !== false || mb_stripos($name, 'চিকিৎসা') !== false ||
+                stripos($name, 'bonus') !== false || mb_stripos($name, 'বোনাস') !== false
+            );
+            return !$isCore && (int)$i->type !== 3;
+        })->sum('amount');
+
+        // 6. Provident Fund (প্রভিডেন্ড ফান্ড - কলাম ৫, ৬, ৭)
+        $workerPfSum = $items->filter(fn($i) =>
+            (int)$i->type === 3 && (
+                stripos($i->item_name, 'pf') !== false ||
+                stripos($i->item_name, 'provident') !== false ||
+                mb_stripos($i->item_name, 'ভবিষ্য') !== false ||
+                mb_stripos($i->item_name, 'তহবিল') !== false
+            )
+        )->sum('amount');
+
+        $employerPfSum    = $workerPfSum;
+        $totalPfSum       = $workerPfSum + $employerPfSum;
+        $allDeductionsSum = $items->filter(fn($i) => (int)$i->type === 3)->sum('amount');
+
+        $basicAmt      = $basicSum > 0          ? $en2bn(number_format($basicSum, 0))          : '—';
+        $houseAmt      = $houseSum > 0          ? $en2bn(number_format($houseSum, 0))          : '—';
+        $medAmt        = $medSum > 0            ? $en2bn(number_format($medSum, 0))            : '—';
+        $allowAmt      = $otherAllowanceSum > 0 ? $en2bn(number_format($otherAllowanceSum, 0)) : '—';
+        $totalPf       = $totalPfSum > 0        ? $en2bn(number_format($totalPfSum, 0))        : '—';
+        $employerPf    = $employerPfSum > 0     ? $en2bn(number_format($employerPfSum, 0))     : '—';
+        $allDeductions = $allDeductionsSum > 0  ? $en2bn(number_format($allDeductionsSum, 0))  : '—';
+
+        $effDate      = $row->effective_from ? $formatDateBn($row->effective_from) : '—';
+        $rowDesigBn   = !empty($row->desig_name_bn) ? $row->desig_name_bn : (!empty($row->desig_name) ? $row->desig_name : $desigBn);
+        $rowCardNo    = !empty($row->emp_code) ? $row->emp_code : $cardNo;
+        $desigAndCard = $rowDesigBn . ' / ' . $en2bn($rowCardNo);
+
+        $wagesRows->push([
+            'effDate'       => $effDate,
+            'desigAndCard'  => $desigAndCard,
+            'basicAmt'      => $basicAmt,
+            'houseAmt'      => $houseAmt,
+            'medAmt'        => $medAmt,
+            'bonus'         => '—',
+            'allowAmt'      => $allowAmt,
+            'totalPf'       => $totalPf,
+            'allDeductions' => $allDeductions,
+            'employerPf'    => $employerPf,
+        ]);
+    }
+
+    // 3. Leave data
+    $leaveRows = collect();
+    if (isset($yearlyLeaveRecords) && $yearlyLeaveRecords->count() > 0) {
+        foreach ($yearlyLeaveRecords as $row) {
+            $fDate   = $row->from_date ? $formatDateBn($row->from_date) : '—';
+            $tDate   = $row->to_date   ? $formatDateBn($row->to_date)   : '—';
+            $alloc   = $en2bn($row->allocation);
+            $balance = $en2bn($row->balance);
+
+            $leaveRows->push([
+                'from_date'   => $fDate,
+                'to_date'     => $tDate,
+                'total'       => ($row->leave_name_bn ?: $row->leave_name) . ' (' . $alloc . ')',
+                'unavailed'   => $balance,
+                'encash_days' => '—',
+                'encash_date' => '—',
+                'remaining'   => $balance,
+            ]);
+        }
+    }
+
+    // 4. Conduct data
+    $conductRows = collect();
+    if (isset($conducts) && $conducts->count() > 0) {
+        foreach ($conducts as $conduct) {
+            $conductRows->push([
+                'date'      => $formatDateBn($conduct['date']),
+                'note'      => $conduct['note'],
+                'signed_by' => $conduct['signed_by'],
+            ]);
+        }
+    }
+
+    $sbData = [
+        'owner'   => $ownerRows->values(),
+        'wages'   => $wagesRows->values(),
+        'leave'   => $leaveRows->values(),
+        'conduct' => $conductRows->values(),
+    ];
 @endphp
+
+<script id="sb-data" type="application/json">@json($sbData)</script>
 
 
 {{-- ═══════════════════════════════════════════════
@@ -574,56 +786,42 @@
 
 
 {{-- ═══════════════════════════════════════════════
-     PAGES 2–5: দ্বিতীয় অংশ — মালিক ও চাকরি
+     PAGES 2–5: দ্বিতীয় অংশ — মালিক ও চাকরি (Fixed 4 pages)
 ═══════════════════════════════════════════════ --}}
 @for ($p = 0; $p < $ownerPageCount; $p++)
 @php
     $pgNum     = $ownerStart + $p;
     $partLabel = $en2bn($p + 1) . '/' . $en2bn($ownerPageCount);
-    $chunk     = $ownerChunks->get($p, collect());
-    $emptyRows = $RPP - $chunk->count();
 @endphp
-<section class="page">
+<section class="page" data-sb-section="owner" data-sb-page-index="{{ $p }}" data-sb-section-total="{{ $ownerPageCount }}">
     <div class="hd">
         <span>সার্ভিস বই · ফরম-৭</span>
         <span>বই নং: <span class="num">{{ $bookNo }}</span></span>
     </div>
     <h2>দ্বিতীয় অংশ: মালিক ও চাকরি ({{ $partLabel }})</h2>
-    <table>
-        <tr>
-            <!-- <th class="c" style="width:8%">ক্রম<small>(১)</small></th> -->
-            <th class="c">প্রতিষ্ঠানের নাম ও ঠিকানা<small>(১)</small></th>
-            <th class="c">মালিক/ব্যবস্থাপনা কর্তৃপক্ষের নাম<small>(২)</small></th>
-            <th class="c">যোগদানের তারিখ<small>(৩)</small></th>
-            <th class="c">চাকরি ত্যাগ/অবসানের তারিখ<small>(৪)</small></th>
-            <th class="c">ত্যাগ/অবসানের ধরণ/কারণ<small>(৫)</small></th>
-            <th class="c">মালিকের/ প্রাধিকার প্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৬)</small></th>
-            <th class="c">শ্রমিকের স্বাক্ষর/টিপসই<small>(৭)</small></th>
-        </tr>
-        @foreach ($chunk as $row)
-        <tr>
-            <!-- <td class="c">{{ $en2bn($row->serial) }}</td> -->
-            <td>{{ $row->company }}</td>
-            <td>{{ $row->authority }}</td>
-            <td>{{ $row->join_date }}</td>
-            <td>-</td>
-            <td>-</td>
-            <td>&nbsp;</td>
-            <td>&nbsp;</td>
-        </tr>
-        @endforeach
-        @for ($e = 0; $e < $emptyRows; $e++)
-        <tr>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-        </tr>
-        @endfor
-    </table>
+    <div class="wide"><table>
+        <colgroup>
+            <col style="width:24%">
+            <col style="width:18%">
+            <col style="width:12%">
+            <col style="width:12%">
+            <col style="width:12%">
+            <col style="width:11%">
+            <col style="width:11%">
+        </colgroup>
+        <thead>
+            <tr>
+                <th class="c">প্রতিষ্ঠানের নাম ও ঠিকানা<small>(১)</small></th>
+                <th class="c">মালিক/ব্যবস্থাপনা কর্তৃপক্ষের নাম<small>(২)</small></th>
+                <th class="c">যোগদানের তারিখ<small>(৩)</small></th>
+                <th class="c">চাকরি ত্যাগ/অবসানের তারিখ<small>(৪)</small></th>
+                <th class="c">ত্যাগ/অবসানের ধরণ/কারণ<small>(৫)</small></th>
+                <th class="c">মালিকের/ প্রাধিকার প্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৬)</small></th>
+                <th class="c">শ্রমিকের স্বাক্ষর/টিপসই<small>(৭)</small></th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table></div>
     <div class="sign">
         <span>{{ $empName }}</span>
         <span>পৃষ্ঠা {{ $en2bn($pgNum) }}</span>
@@ -633,153 +831,54 @@
 
 
 {{-- ═══════════════════════════════════════════════
-     PAGES 6–9: তৃতীয় অংশ — চাকরির রেকর্ড, মজুরি ও ভাতা
+     PAGES 6–9: তৃতীয় অংশ — চাকরির রেকর্ড, মজুরি ও ভাতা (Fixed 4 pages)
 ═══════════════════════════════════════════════ --}}
 @for ($p = 0; $p < $wagesPageCount; $p++)
 @php
     $pgNum     = $wagesStart + $p;
     $partLabel = $en2bn($p + 1) . '/' . $en2bn($wagesPageCount);
-    $chunk     = $salaryChunks->get($p, collect());
-    $emptyRows = $RPP - $chunk->count();
 @endphp
-<section class="page">
+<section class="page" data-sb-section="wages" data-sb-page-index="{{ $p }}" data-sb-section-total="{{ $wagesPageCount }}">
     <div class="hd">
         <span>সার্ভিস বই · ফরম-৭</span>
         <span>বই নং: <span class="num">{{ $bookNo }}</span></span>
     </div>
     <h2>তৃতীয় অংশ: চাকরির রেকর্ড, মজুরি ও ভাতা ({{ $partLabel }})</h2>
     <div class="wide"><table>
-        <tr>
-            <th class="c" rowspan="2" >বর্তমান পদে যোগদানের তারিখ<small>(১)</small></th>
-            <th class="c" rowspan="2">পদবী ও কার্ড নং<small>(২)</small></th>
-            <th class="c" colspan="4">মাসিক মজুরির হার <br>(টাকা)</br><small>(৩)</small></th>
-            <!-- <th class="c">মূল মজুরি<small>(৩)</small></th> -->
-            <th class="c" rowspan="2">অন্যান্য ভাতা<small>(৪)</small></th>
-            <th class="c" rowspan="2">মোট প্রভিডেন্ড ফান্ড<small>(৫)</small></th>
-            <th class="c" rowspan="2">শ্রমিকের প্রদেয় চাঁদা<small>(৬)</small></th>
-            <th class="c" rowspan="2">মালিকের প্রদেয় চাঁদা<small>(৭)</small></th>
-            <th class="c" rowspan="2">মালিকের/ প্রাধিকার প্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৮)</small></th>
-            <th class="c" rowspan="2">শ্রমিকের স্বাক্ষর/টিপসই<small>(৯)</small></th>
-        </tr>
-        <tr>
-            <th class="c">মূল মজুরি</th>
-            <th class="c">বাড়িভাড়া</th>
-            <th class="c">চিকিৎসা</th>
-            <th class="c">বোনাস (যদি থাকে)</th>
-        </tr>
-        @foreach ($chunk as $row)
-        @php
-            $items = $salaryDetails->get($row->id, collect());
-
-            // 1. Basic Salary (মূল মজুরি) - Sum across all companies
-            $basicSum = $items->filter(fn($i) => 
-                stripos($i->item_name, 'basic') !== false || 
-                mb_stripos($i->item_name, 'মূল') !== false ||
-                (isset($i->code) && strtoupper($i->code) === 'BS')
-            )->sum('amount');
-
-            // 2. House Rent (বাড়িভাড়া) - Sum across all companies
-            $houseSum = $items->filter(fn($i) => 
-                stripos($i->item_name, 'house') !== false || 
-                stripos($i->item_name, 'rent') !== false || 
-                mb_stripos($i->item_name, 'বাড়ি') !== false ||
-                (isset($i->code) && strtoupper($i->code) === 'HRA')
-            )->sum('amount');
-
-            // 3. Medical Allowance (চিকিৎসা) - Sum across all companies
-            $medSum = $items->filter(fn($i) => 
-                stripos($i->item_name, 'medical') !== false || 
-                mb_stripos($i->item_name, 'চিকিৎসা') !== false ||
-                (isset($i->code) && strtoupper($i->code) === 'MA')
-            )->sum('amount');
-
-            // 4. Bonus / Conveyance (বোনাস / যাতায়াত) - Sum across all companies
-            /* $bonusSum = $items->filter(fn($i) => 
-                stripos($i->item_name, 'bonus') !== false || 
-                mb_stripos($i->item_name, 'বোনাস') !== false ||
-                stripos($i->item_name, 'conveyance') !== false || 
-                stripos($i->item_name, 'transport') !== false || 
-                mb_stripos($i->item_name, 'যাতায়াত') !== false ||
-                (isset($i->code) && in_array(strtoupper($i->code), ['CA', 'BONUS']))
-            )->sum('amount');*/
-
-            // 5. Other Allowances (অন্যান্য ভাতা - কলাম ৪): Type 2 (Allowance) or other non-core allowance items
-            $otherAllowanceSum = $items->filter(function($i) {
-                if ((int)$i->type === 2) return true;
-                $name = $i->item_name;
-                $isCore = (
-                    stripos($name, 'basic') !== false || mb_stripos($name, 'মূল') !== false ||
-                    stripos($name, 'house') !== false || stripos($name, 'rent') !== false || mb_stripos($name, 'বাড়ি') !== false ||
-                    stripos($name, 'medical') !== false || mb_stripos($name, 'চিকিৎসা') !== false ||
-                    stripos($name, 'bonus') !== false || mb_stripos($name, 'বোনাস') !== false
-                    
-                );
-                return !$isCore && (int)$i->type !== 3;
-            })->sum('amount');
-
-            // 6. Provident Fund (প্রভিডেন্ড ফান্ড - কলাম ৫, ৬, ৭)
-            $workerPfSum = $items->filter(fn($i) => 
-                (int)$i->type === 3 && (
-                    stripos($i->item_name, 'pf') !== false || 
-                    stripos($i->item_name, 'provident') !== false || 
-                    mb_stripos($i->item_name, 'ভবিষ্য') !== false || 
-                    mb_stripos($i->item_name, 'তহবিল') !== false
-                )
-            )->sum('amount');
-
-            $employerPfSum = $workerPfSum;
-            $totalPfSum    = $workerPfSum + $employerPfSum;
-
-            // Sum of ALL deduction types across all companies (PF, AIT, Loan, Others, etc.)
-            $allDeductionsSum = $items->filter(fn($i) => (int)$i->type === 3)->sum('amount');
-
-            // Formatted amounts in Bengali
-            $basicAmt      = $basicSum > 0          ? $en2bn(number_format($basicSum, 0))          : '—';
-            $houseAmt      = $houseSum > 0          ? $en2bn(number_format($houseSum, 0))          : '—';
-            $medAmt        = $medSum > 0            ? $en2bn(number_format($medSum, 0))            : '—';
-            // $bonusAmt      = $bonusSum > 0          ? $en2bn(number_format($bonusSum, 0))          : '—';
-            $allowAmt      = $otherAllowanceSum > 0 ? $en2bn(number_format($otherAllowanceSum, 0)) : '—';
-            $totalPf       = $totalPfSum > 0        ? $en2bn(number_format($totalPfSum, 0))        : '—';
-            $workerPf      = $workerPfSum > 0       ? $en2bn(number_format($workerPfSum, 0))       : '—';
-            $employerPf    = $employerPfSum > 0     ? $en2bn(number_format($employerPfSum, 0))     : '—';
-            $allDeductions = $allDeductionsSum > 0  ? $en2bn(number_format($allDeductionsSum, 0))  : '—';
-
-            $effDate       = $row->effective_from ? $formatDateBn($row->effective_from) : '—';
-            $rowDesigBn    = !empty($row->desig_name_bn) ? $row->desig_name_bn : (!empty($row->desig_name) ? $row->desig_name : $desigBn);
-            $rowCardNo     = !empty($row->emp_code) ? $row->emp_code : $cardNo;
-            $desigAndCard  = $rowDesigBn . ' / ' . $en2bn($rowCardNo);
-        @endphp
-        <tr>
-            <td>{{ $effDate }}</td>
-            <td>{{ $desigAndCard }}</td>
-            <td class="c">{{ $basicAmt }}</td>
-            <td class="c">{{ $houseAmt }}</td>
-            <td class="c">{{ $medAmt }}</td>
-            <td class="c">—</td>
-            <td class="c">{{ $allowAmt }}</td>
-            <td class="c">{{ $totalPf }}</td>
-            <td class="c">{{ $allDeductions }}</td>
-            <td class="c">{{ $employerPf }}</td>
-            <td class="c">&nbsp;</td>
-            <td class="c">&nbsp;</td>
-        </tr>
-        @endforeach
-        @for ($e = 0; $e < $emptyRows; $e++)
-        <tr>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-        </tr>
-        @endfor
+        <colgroup>
+            <col style="width:11%">
+            <col style="width:15%">
+            <col style="width:7.5%">
+            <col style="width:7.5%">
+            <col style="width:7.5%">
+            <col style="width:7.5%">
+            <col style="width:7.5%">
+            <col style="width:7.5%">
+            <col style="width:7.5%">
+            <col style="width:7.5%">
+            <col style="width:7%">
+            <col style="width:7%">
+        </colgroup>
+        <thead>
+            <tr>
+                <th class="c" rowspan="2">বর্তমান পদে যোগদানের তারিখ<small>(১)</small></th>
+                <th class="c" rowspan="2">পদবী ও কার্ড নং<small>(২)</small></th>
+                <th class="c" colspan="4">মাসিক মজুরির হার <br>(টাকা)<small>(৩)</small></th>
+                <th class="c" rowspan="2">অন্যান্য ভাতা<small>(৪)</small></th>
+                <th class="c" rowspan="2">মোট প্রভিডেন্ড ফান্ড<small>(৫)</small></th>
+                <th class="c" rowspan="2">শ্রমিকের প্রদেয় চাঁদা<small>(৬)</small></th>
+                <th class="c" rowspan="2">মালিকের প্রদেয় চাঁদা<small>(৭)</small></th>
+                <th class="c" rowspan="2">মালিকের/ প্রাধিকার প্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৮)</small></th>
+                <th class="c" rowspan="2">শ্রমিকের স্বাক্ষর/টিপসই<small>(৯)</small></th>
+            </tr>
+            <tr>
+                <th class="c">মূল মজুরি</th>
+                <th class="c">বাড়ি ভাড়া</th>
+                <th class="c">চিকিৎসা</th>
+                <th class="c">বোনাস (যদি থাকে)</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
     </table></div>
     <div class="sign">
         <span>{{ $empName }}</span>
@@ -790,66 +889,45 @@
 
 
 {{-- ═══════════════════════════════════════════════
-     PAGES 10–13: চতুর্থ অংশ — ভোগকৃত ছুটির বিবরণ
+     PAGES 10–13: চতুর্থ অংশ — ভোগকৃত ছুটির বিবরণ (Fixed 4 pages)
 ═══════════════════════════════════════════════ --}}
 @for ($p = 0; $p < $leavePageCount; $p++)
 @php
     $pgNum     = $leaveStart + $p;
     $partLabel = $en2bn($p + 1) . '/' . $en2bn($leavePageCount);
-    $chunk     = $leaveChunks->get($p, collect());
-    $emptyRows = $RPP - $chunk->count();
 @endphp
-<section class="page">
+<section class="page" data-sb-section="leave" data-sb-page-index="{{ $p }}" data-sb-section-total="{{ $leavePageCount }}">
     <div class="hd">
         <span>সার্ভিস বই · ফরম-৭</span>
         <span>বই নং: <span class="num">{{ $bookNo }}</span></span>
     </div>
     <h2>চতুর্থ অংশ: ভোগকৃত ছুটির বিবরণ ({{ $partLabel }})</h2>
     <div class="wide"><table>
-        <tr>
-            <th class="c">হইতে<small>(১)</small></th>
-            <th class="c">পর্যন্ত<small>(২)</small></th>
-            <th class="c">মোট<small>(৩)</small></th>
-            <th class="c">অভোগকৃত পাওনা<small>(৪)</small></th>
-            <th class="c">নগদায়ন (দিন)<small>(৫)</small></th>
-            <th class="c">নগদায়নের তারিখ<small>(৬)</small></th>
-            <th class="c">অবশিষ্ট পাওনা<small>(৭)</small></th>
-            <th class="c">মালিকের/ প্রাধিকার প্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৮)</small></th>
-            <th class="c">শ্রমিকের স্বাক্ষর/টিপসই<small>(৯)</small></th>
-        </tr>
-        @foreach ($chunk as $row)
-        @php
-            $fDate   = $row->from_date ? $formatDateBn($row->from_date) : '—';
-            $tDate   = $row->to_date   ? $formatDateBn($row->to_date)   : '—';
-            $alloc   = $en2bn($row->allocation);
-            $used    = $en2bn($row->used);
-            $balance = $en2bn($row->balance);
-        @endphp
-        <tr>
-            <td>{{ $fDate }}</td>
-            <td>{{ $tDate }}</td>
-            <td class="c">{{ $row->leave_name }} ({{ $alloc }})</td>
-            <td class="c">{{ $used }}</td>
-            <td class="c">—</td>
-            <td class="c">—</td>
-            <td class="c">{{ $balance }}</td>
-            <td class="c">&nbsp;</td>
-            <td class="c">&nbsp;</td>
-        </tr>
-        @endforeach
-        @for ($e = 0; $e < $emptyRows; $e++)
-        <tr>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-        </tr>
-        @endfor
+        <colgroup>
+            <col style="width:11%">
+            <col style="width:11%">
+            <col style="width:18%">
+            <col style="width:10%">
+            <col style="width:10%">
+            <col style="width:10%">
+            <col style="width:10%">
+            <col style="width:10%">
+            <col style="width:10%">
+        </colgroup>
+        <thead>
+            <tr>
+                <th class="c">হইতে<small>(১)</small></th>
+                <th class="c">পর্যন্ত<small>(২)</small></th>
+                <th class="c">মোট<small>(৩)</small></th>
+                <th class="c">অভোগকৃত পাওনা<small>(৪)</small></th>
+                <th class="c">নগদায়ন (দিন)<small>(৫)</small></th>
+                <th class="c">নগদায়নের তারিখ<small>(৬)</small></th>
+                <th class="c">অবশিষ্ট পাওনা<small>(৭)</small></th>
+                <th class="c">মালিকের/ প্রাধিকার প্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৮)</small></th>
+                <th class="c">শ্রমিকের স্বাক্ষর/টিপসই<small>(৯)</small></th>
+            </tr>
+        </thead>
+        <tbody></tbody>
     </table></div>
     <div class="sign">
         <span>{{ $empName }}</span>
@@ -860,45 +938,36 @@
 
 
 {{-- ═══════════════════════════════════════════════
-     PAGES 14–16: পঞ্চম অংশ — শ্রমিকের আচরণের রেকর্ড
+     PAGES 14–16: পঞ্চম অংশ — শ্রমিকের আচরণের রেকর্ড (Fixed 3 pages)
 ═══════════════════════════════════════════════ --}}
 @for ($p = 0; $p < $conductPageCount; $p++)
 @php
     $pgNum     = $conductStart + $p;
     $partLabel = $en2bn($p + 1) . '/' . $en2bn($conductPageCount);
-    $chunk     = $conductChunks->get($p, collect());
-    $emptyRows = $RPP - $chunk->count();
 @endphp
-<section class="page">
+<section class="page" data-sb-section="conduct" data-sb-page-index="{{ $p }}" data-sb-section-total="{{ $conductPageCount }}">
     <div class="hd">
         <span>সার্ভিস বই · ফরম-৭</span>
         <span>বই নং: <span class="num">{{ $bookNo }}</span></span>
     </div>
     <h2>পঞ্চম অংশ: শ্রমিকের আচরণের রেকর্ড ({{ $partLabel }})</h2>
-    <table>
-        <tr>
-            <th>তারিখ<small>(১)</small></th>
-            <th>আচরণ সম্পর্কিত বিবরণ<small>(২)</small></th>
-            <th class="c">মালিকের/ প্রাধিকার প্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৩)</small></th>
-            <th class="c">শ্রমিকের টিপসই<small>(৪)</small></th>
-        </tr>
-        @foreach ($chunk as $conduct)
-        <tr>
-            <td>{{ $formatDateBn($conduct['date']) }}</td>
-            <td>{{ $conduct['note'] }}</td>
-            <td class="c">{{ $conduct['signed_by'] }}</td>
-            <td class="c"></td>
-        </tr>
-        @endforeach
-        @for ($e = 0; $e < $emptyRows; $e++)
-        <tr>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-            <td>&nbsp;<br>&nbsp;</td>
-        </tr>
-        @endfor
-    </table>
+    <div class="wide"><table>
+        <colgroup>
+            <col style="width:15%">
+            <col style="width:51%">
+            <col style="width:19%">
+            <col style="width:15%">
+        </colgroup>
+        <thead>
+            <tr>
+                <th>তারিখ<small>(১)</small></th>
+                <th>আচরণ সম্পর্কিত বিবরণ<small>(২)</small></th>
+                <th class="c">মালিকের/ প্রাধিকার প্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৩)</small></th>
+                <th class="c">শ্রমিকের টিপসই<small>(৪)</small></th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table></div>
     @if ($p === 0)
     <p class="note">অসদাচরণের অভিযোগ প্রমাণিত না হওয়া পর্যন্ত লেখা যাবে না [বিধি ২১(২)]।</p>
     @endif
@@ -937,6 +1006,368 @@
         <p>বই নং: <span class="num">{{ $bookNo }}</span></p>
     </div>
 </section>
+
+
+{{-- ═══════════════════════════════════════════════
+     ROW TEMPLATES (DATA + BLANK PER SECTION)
+═══════════════════════════════════════════════ --}}
+<template id="tmpl-owner-row">
+    <tr data-sb-row="data">
+        <td class="sb-company"></td>
+        <td class="sb-authority"></td>
+        <td class="sb-join-date"></td>
+        <td class="sb-end-date">-</td>
+        <td class="sb-reason">-</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+    </tr>
+</template>
+<template id="tmpl-owner-blank">
+    <tr data-sb-row="blank">
+        <td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
+        <td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
+    </tr>
+</template>
+
+<template id="tmpl-wages-row">
+    <tr data-sb-row="data">
+        <td class="sb-effDate"></td>
+        <td class="sb-desig"></td>
+        <td class="c sb-basic"></td>
+        <td class="c sb-house"></td>
+        <td class="c sb-medical"></td>
+        <td class="c sb-bonus">—</td>
+        <td class="c sb-allowance"></td>
+        <td class="c sb-pf-total"></td>
+        <td class="c sb-deductions"></td>
+        <td class="c sb-pf-employer"></td>
+        <td class="c">&nbsp;</td>
+        <td class="c">&nbsp;</td>
+    </tr>
+</template>
+<template id="tmpl-wages-blank">
+    <tr data-sb-row="blank">
+        <td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
+        <td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
+        <td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
+    </tr>
+</template>
+
+<template id="tmpl-leave-row">
+    <tr data-sb-row="data">
+        <td class="sb-from-date"></td>
+        <td class="sb-to-date"></td>
+        <td class="c sb-total"></td>
+        <td class="c sb-unavailed"></td>
+        <td class="c sb-encash-days">—</td>
+        <td class="c sb-encash-date">—</td>
+        <td class="c sb-remaining"></td>
+        <td class="c">&nbsp;</td>
+        <td class="c">&nbsp;</td>
+    </tr>
+</template>
+<template id="tmpl-leave-blank">
+    <tr data-sb-row="blank">
+        <td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
+        <td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
+        <td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
+    </tr>
+</template>
+
+<template id="tmpl-conduct-row">
+    <tr data-sb-row="data">
+        <td class="sb-date"></td>
+        <td class="sb-note"></td>
+        <td class="c sb-signed-by"></td>
+        <td class="c">&nbsp;</td>
+    </tr>
+</template>
+<template id="tmpl-conduct-blank">
+    <tr data-sb-row="blank">
+        <td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
+    </tr>
+</template>
+
+<script>
+(function () {
+    var TARGET_BLANK_H = 28; // Target empty row height in px for A5
+    var MIN_BLANK_H    = 22; // Minimum comfortable empty row height in px
+
+    var SECTION_LABELS = {
+        owner:   'দ্বিতীয় অংশ (মালিক ও চাকরি)',
+        wages:   'তৃতীয় অংশ (চাকরির রেকর্ড, মজুরি ও ভাতা)',
+        leave:   'চতুর্থ অংশ (ভোগকৃত ছুটির বিবরণ)',
+        conduct: 'পঞ্চম অংশ (শ্রমিকের আচরণের রেকর্ড)'
+    };
+
+    function toBn(val) {
+        var digits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return String(val).replace(/\d/g, function (d) { return digits[d]; });
+    }
+
+    function setCell(tr, selector, value) {
+        var el = tr.querySelector(selector);
+        if (el) {
+            el.textContent = (value !== null && value !== undefined && value !== '') ? String(value) : '—';
+        }
+    }
+
+    function buildDataRow(sectionKey, item) {
+        var tmpl = document.getElementById('tmpl-' + sectionKey + '-row');
+        var frag = tmpl.content.cloneNode(true);
+        var tr   = frag.querySelector('tr');
+
+        if (sectionKey === 'owner') {
+            setCell(tr, '.sb-company',   item.company);
+            setCell(tr, '.sb-authority', item.authority);
+            setCell(tr, '.sb-join-date', item.join_date);
+            setCell(tr, '.sb-end-date',  item.end_date || '-');
+            setCell(tr, '.sb-reason',    item.reason || '-');
+        } else if (sectionKey === 'wages') {
+            setCell(tr, '.sb-effDate',     item.effDate);
+            setCell(tr, '.sb-desig',       item.desigAndCard);
+            setCell(tr, '.sb-basic',       item.basicAmt);
+            setCell(tr, '.sb-house',       item.houseAmt);
+            setCell(tr, '.sb-medical',     item.medAmt);
+            setCell(tr, '.sb-bonus',       item.bonus || '—');
+            setCell(tr, '.sb-allowance',   item.allowAmt);
+            setCell(tr, '.sb-pf-total',    item.totalPf);
+            setCell(tr, '.sb-deductions',  item.allDeductions);
+            setCell(tr, '.sb-pf-employer', item.employerPf);
+        } else if (sectionKey === 'leave') {
+            setCell(tr, '.sb-from-date',   item.from_date);
+            setCell(tr, '.sb-to-date',     item.to_date);
+            setCell(tr, '.sb-total',       item.total);
+            setCell(tr, '.sb-unavailed',   item.unavailed);
+            setCell(tr, '.sb-encash-days', item.encash_days || '—');
+            setCell(tr, '.sb-encash-date', item.encash_date || '—');
+            setCell(tr, '.sb-remaining',   item.remaining);
+        } else if (sectionKey === 'conduct') {
+            setCell(tr, '.sb-date',      item.date);
+            setCell(tr, '.sb-note',      item.note);
+            setCell(tr, '.sb-signed-by', item.signed_by);
+        }
+
+        return tr;
+    }
+
+    function fillEmptyRows(table, tbody, blankTmpl, maxTableH) {
+        var usedTableH = table.offsetHeight;
+        var remainingH = maxTableH - usedTableH;
+        if (remainingH < MIN_BLANK_H) {
+            return 0;
+        }
+
+        var blankCount = Math.max(1, Math.round(remainingH / TARGET_BLANK_H));
+        while (blankCount > 1 && Math.floor(remainingH / blankCount) < MIN_BLANK_H) {
+            blankCount--;
+        }
+
+        var baseH     = Math.floor(remainingH / blankCount);
+        var remainder = remainingH - (baseH * blankCount);
+        var addedRows = [];
+
+        for (var b = 0; b < blankCount; b++) {
+            var frag    = blankTmpl.content.cloneNode(true);
+            var blankTr = frag.querySelector('tr');
+            var h       = baseH + (b < remainder ? 1 : 0);
+            blankTr.style.height = h + 'px';
+            tbody.appendChild(blankTr);
+            addedRows.push({ tr: blankTr, h: h });
+        }
+
+        // First try trimming 1px from individual blank rows if border rounding slightly exceeds maxTableH
+        for (var i = addedRows.length - 1; i >= 0 && table.offsetHeight > maxTableH; i--) {
+            while (addedRows[i].h > MIN_BLANK_H && table.offsetHeight > maxTableH) {
+                addedRows[i].h -= 1;
+                addedRows[i].tr.style.height = addedRows[i].h + 'px';
+            }
+        }
+
+        // Fallback safety guard: drop trailing blank row(s) if table still exceeds maxTableH
+        while (table.offsetHeight > maxTableH && addedRows.length > 0) {
+            var last = addedRows.pop();
+            if (last.tr.parentNode === tbody) {
+                tbody.removeChild(last.tr);
+            }
+        }
+
+        return addedRows.length;
+    }
+
+    function renderAllSections() {
+        var dataEl = document.getElementById('sb-data');
+        if (!dataEl) return;
+
+        var data;
+        try {
+            data = JSON.parse(dataEl.textContent);
+        } catch (e) {
+            return;
+        }
+
+        var warnings = [];
+
+        ['owner', 'wages', 'leave', 'conduct'].forEach(function (secKey) {
+            var items     = Array.isArray(data[secKey]) ? data[secKey] : [];
+            var pages     = Array.prototype.slice.call(
+                document.querySelectorAll('section.page[data-sb-section="' + secKey + '"]')
+            );
+            var blankTmpl = document.getElementById('tmpl-' + secKey + '-blank');
+            if (!pages.length || !blankTmpl) return;
+
+            var itemIdx            = 0;
+            var totalDataFit       = 0;
+            var lastUsedPageIdx    = -1;
+            var lastPageBlankCount = 0;
+
+            pages.forEach(function (page, pIdx) {
+                var wide  = page.querySelector('.wide');
+                var table = wide ? wide.querySelector('table') : null;
+                var tbody = table ? table.querySelector('tbody') : null;
+                if (!wide || !table || !tbody) return;
+
+                tbody.innerHTML = '';
+
+                // Leave 2px safety margin so bottom border never clips or touches footer
+                var maxTableH = Math.floor(wide.clientHeight - 14);
+                if (maxTableH <= 0) return;
+
+                // 1. Place data rows at their natural ("necessary") content size
+                while (itemIdx < items.length) {
+                    var tr = buildDataRow(secKey, items[itemIdx]);
+                    tbody.appendChild(tr);
+
+                    if (table.offsetHeight > maxTableH) {
+                        if (tbody.children.length === 1) {
+                            // Single row alone is taller than available area; keep on this page
+                            itemIdx++;
+                            totalDataFit++;
+                            lastUsedPageIdx = pIdx;
+                        } else {
+                            // Move this row to the next page of this section
+                            tbody.removeChild(tr);
+                        }
+                        break;
+                    }
+
+                    itemIdx++;
+                    totalDataFit++;
+                    lastUsedPageIdx = pIdx;
+                }
+
+                // 2. Fill remaining available space with empty rows
+                var blanksAdded = fillEmptyRows(table, tbody, blankTmpl, maxTableH);
+                if (pIdx === pages.length - 1) {
+                    lastPageBlankCount = blanksAdded;
+                }
+            });
+
+            // 3. Detect overflow or near-capacity on dedicated section pages
+            var secLabel = SECTION_LABELS[secKey] || secKey;
+            if (itemIdx < items.length) {
+                var overflow = items.length - itemIdx;
+                warnings.push({
+                    type: 'overflow',
+                    text: secLabel + ': মোট ' + toBn(items.length) + ' টি রেকর্ডের মধ্যে ' +
+                          toBn(pages.length) + ' পৃষ্ঠায় ' + toBn(totalDataFit) +
+                          ' টি ধরেছে (অতিরিক্ত ' + toBn(overflow) + ' টি রেকর্ড প্রদর্শন করা যায়নি)।'
+                });
+            } else if (items.length > 0 && lastUsedPageIdx === pages.length - 1 && lastPageBlankCount <= 2) {
+                warnings.push({
+                    type: 'near-limit',
+                    text: secLabel + ': এই সেকশনের শেষ পৃষ্ঠায় পৌঁছেছে — ' +
+                          toBn(pages.length) + ' পৃষ্ঠায় ' + toBn(totalDataFit) +
+                          ' টি রেকর্ড বসেছে, মাত্র ' + toBn(lastPageBlankCount) + ' টি খালি সারি বাকি আছে।'
+                });
+            }
+        });
+
+        var warnBox  = document.getElementById('sb-overflow-warning');
+        var warnList = document.getElementById('sb-overflow-msg');
+        if (warnBox && warnList) {
+            warnList.innerHTML = '';
+            if (warnings.length > 0) {
+                warnings.forEach(function (w) {
+                    var li = document.createElement('li');
+                    li.textContent = w.text;
+                    warnList.appendChild(li);
+                });
+                warnBox.style.display = 'block';
+            } else {
+                warnBox.style.display = 'none';
+            }
+        }
+    }
+
+    var lastW = 0;
+    var lastH = 0;
+    var renderedOnce = false;
+
+    function tryRender(force) {
+        var samplePage = document.querySelector('section.page[data-sb-section]');
+        if (!samplePage) return false;
+
+        var w = samplePage.clientWidth;
+        var h = samplePage.clientHeight;
+        // Wait while page is inside a hidden container (e.g. display:none iframe before onload)
+        if (w <= 0 || h <= 0) return false;
+
+        if (!force && renderedOnce && w === lastW && h === lastH) {
+            return true;
+        }
+
+        lastW = w;
+        lastH = h;
+        renderedOnce = true;
+        renderAllSections();
+        return true;
+    }
+
+    function waitUntilVisible(attemptsLeft) {
+        if (tryRender(false) || attemptsLeft <= 0) return;
+        requestAnimationFrame(function () {
+            waitUntilVisible(attemptsLeft - 1);
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+            if (!tryRender(false)) waitUntilVisible(240);
+        });
+    } else {
+        if (!tryRender(false)) waitUntilVisible(240);
+    }
+
+    window.addEventListener('load', function () {
+        tryRender(true);
+    });
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+            tryRender(true);
+        });
+    }
+
+    window.addEventListener('resize', function () {
+        tryRender(true);
+    });
+
+    window.addEventListener('beforeprint', function () {
+        tryRender(true);
+    });
+
+    if (typeof ResizeObserver !== 'undefined') {
+        var observedPage = document.querySelector('section.page[data-sb-section]');
+        if (observedPage) {
+            var ro = new ResizeObserver(function () {
+                tryRender(true);
+            });
+            ro.observe(observedPage);
+        }
+    }
+})();
+</script>
 
 </body>
 </html>

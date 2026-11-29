@@ -44,8 +44,9 @@ class pimController extends Controller
     /**
      * Service Book Report — printable A4 view for a single employee (Bangla format).
      */
-    public function serviceBookReport($emp)
+    public function serviceBookReport($emp, \Illuminate\Http\Request $request)
     {
+        $format = strtolower($request->query('format', 'a4')); // 'a4' or 'a5'
         // Core employee record with relationships
         $employee = Emp::with([
             'designation',
@@ -187,6 +188,7 @@ class pimController extends Controller
                     'to_date'    => $period->to_date,
                     'year'       => $year,
                     'leave_name' => $b->leave_name,
+                    'leave_name_bn' => $b->leave_name_bn ?? null,
                     'allocation' => $b->allocation,
                     'used'       => $b->used,
                     'balance'    => $b->balance,
@@ -226,7 +228,9 @@ class pimController extends Controller
 
         $logoUrl = asset('resources/images/Government_Seal_of_Bangladesh.svg');
 
-        return view('PIM.serviceBook', compact(
+        $viewName = ($format === 'a5') ? 'PIM.serviceBook' : 'PIM.serviceBookA4';
+
+        return view($viewName, compact(
             'employee',
             'health',
             'references',
@@ -500,19 +504,19 @@ class pimController extends Controller
             ->where('status', 1)
             ->orderByDesc('effective_date')
             ->get();
-            
-            // ?? DB::table('payroll_masters')
-            // ->where('company_type', $companyType)
-            // ->where('company_id', $companyId)
-            // ->where('status', 1)
-            // ->orderByDesc('effective_date')
-            // ->first();
+
+        // ?? DB::table('payroll_masters')
+        // ->where('company_type', $companyType)
+        // ->where('company_id', $companyId)
+        // ->where('status', 1)
+        // ->orderByDesc('effective_date')
+        // ->first();
         // dd($payrollMaster);
         $policyDetails = $payrollMaster
             ? DB::table('payroll_details')
-                ->whereIn('payroll_master_id', $payrollMaster->pluck('id'))
-                ->where('status', 1)
-                ->get()
+            ->whereIn('payroll_master_id', $payrollMaster->pluck('id'))
+            ->where('status', 1)
+            ->get()
             : collect();
         // dd($policyDetails);
 
@@ -552,7 +556,7 @@ class pimController extends Controller
             $salary_master->designation_id = $emp->designation_id ?? null;
 
             $grossChanged = $isNew || ((float) $salary_master->gross_salary !== (float) $request->gross_salary);
-            
+
             $salary_master->gross_salary   = $request->gross_salary;
             $salary_master->entry_type     = $request->entry_type;
             $salary_master->effective_from = $request->effective_from;
@@ -1837,9 +1841,16 @@ class pimController extends Controller
         // Employees may edit only their own personal / social / emergency contact.
         // Office mobile, email, extension and phone are managed by the organization.
         $data = $request->only([
-            'personal_mobile', 'personal_email', 'home_phone',
-            'linkedin', 'facebook',
-            'emergency_name', 'emergency_relation', 'emergency_mobile', 'emergency_phone', 'emergency_email',
+            'personal_mobile',
+            'personal_email',
+            'home_phone',
+            'linkedin',
+            'facebook',
+            'emergency_name',
+            'emergency_relation',
+            'emergency_mobile',
+            'emergency_phone',
+            'emergency_email',
         ]);
 
         if ($contactSave) {

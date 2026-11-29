@@ -30,13 +30,33 @@
                         @foreach ($emp_edus as $empEdu)
                             <tr>
                                 <td class="text-center">{{ $loop->index + 1 }}</td>
-                                <td class="text-center">{{ $empEdu->degree_name }}</td>
-                                <td class="text-center">{{ $empEdu->major }}</td>
+                                <td class="text-center">
+                                    <div>{{ $empEdu->degree_name }}</div>
+                                    @if (!empty($empEdu->degree_name_bn))
+                                        <div class="text-muted fs-xs">{{ $empEdu->degree_name_bn }}</div>
+                                    @endif
+                                </td>
+                                <td class="text-center">
+                                    <div>{{ $empEdu->major }}</div>
+                                    @if (!empty($empEdu->major_bn))
+                                        <div class="text-muted fs-xs">{{ $empEdu->major_bn }}</div>
+                                    @endif
+                                </td>
                                 <td class="text-center">{{ $empEdu->duration }}</td>
-                                <td class="text-center">{{ $empEdu->institute_name }}</td>
+                                <td class="text-center">
+                                    <div>{{ $empEdu->institute_name }}</div>
+                                    @if (!empty($empEdu->institute_name_bn))
+                                        <div class="text-muted fs-xs">{{ $empEdu->institute_name_bn }}</div>
+                                    @endif
+                                </td>
                                 <td class="text-center">{{ $empEdu->passing_year }}</td>
                                 <td class="text-center">{{ $empEdu->result }}</td>
-                                <td class="text-center">{{ $empEdu->board ?? '-' }} </td>
+                                <td class="text-center">
+                                    <div>{{ $empEdu->board ?? '-' }}</div>
+                                    @if (!empty($empEdu->board_bn))
+                                        <div class="text-muted fs-xs">{{ $empEdu->board_bn }}</div>
+                                    @endif
+                                </td>
                                 <td class="text-center">
 
                                     <div class="btn-group" role="group" aria-label="Basic example">
@@ -139,14 +159,15 @@
                                                                         <div
                                                                             class="form-label-group in-border">
                                                                             <input type="text"
-                                                                                id="degree_name"
+                                                                                id="edit_degree_name_{{ $empEdu->id }}"
                                                                                 class="form-control"
                                                                                 placeholder="Enter Degree Name"
                                                                                 value="{{ $empEdu->degree_name }}"
                                                                                 name="degree_name"
+                                                                                data-translit-to="#edit_degree_name_bn_{{ $empEdu->id }}"
                                                                                 autocomplete="off">
                                                                             <label
-                                                                                for="tt8">Degree
+                                                                                for="edit_degree_name_{{ $empEdu->id }}">Degree
                                                                                 Name</label>
                                                                         </div>
 
@@ -159,13 +180,14 @@
                                                                         <div
                                                                             class="form-label-group in-border">
                                                                             <input type="text"
-                                                                                id="major"
+                                                                                id="edit_major_{{ $empEdu->id }}"
                                                                                 class="form-control"
                                                                                 placeholder="Enter Field Of Study (Major)"
                                                                                 name="major"
                                                                                 value="{{ $empEdu->major }}"
+                                                                                data-translit-to="#edit_major_bn_{{ $empEdu->id }}"
                                                                                 autocomplete="off">
-                                                                            <label for="tt8">Field
+                                                                            <label for="edit_major_{{ $empEdu->id }}">Field
                                                                                 Of Study (Major)</label>
                                                                         </div>
 
@@ -178,14 +200,14 @@
                                                                         <div
                                                                             class="form-label-group in-border">
                                                                             <input type="text"
-                                                                                id="edu_duration"
+                                                                                id="edit_edu_duration_{{ $empEdu->id }}"
                                                                                 class="form-control"
                                                                                 placeholder="Enter Duration"
                                                                                 name="duration"
                                                                                 value="{{ $empEdu->duration }}"
                                                                                 autocomplete="off">
                                                                             <label
-                                                                                for="tt8">Duration</label>
+                                                                                for="edit_edu_duration_{{ $empEdu->id }}">Duration</label>
                                                                         </div>
 
                                                                     </div>
@@ -197,14 +219,15 @@
                                                                         <div
                                                                             class="form-label-group in-border">
                                                                             <input type="text"
-                                                                                id="institute_name"
+                                                                                id="edit_institute_name_{{ $empEdu->id }}"
                                                                                 class="form-control"
                                                                                 placeholder="Enter Institution Name"
                                                                                 name="institute_name"
                                                                                 value="{{ $empEdu->institute_name }}"
+                                                                                data-translit-to="#edit_institute_name_bn_{{ $empEdu->id }}"
                                                                                 autocomplete="off">
                                                                             <label
-                                                                                for="tt8">Institution
+                                                                                for="edit_institute_name_{{ $empEdu->id }}">Institution
                                                                                 Name</label>
                                                                         </div>
 
@@ -217,14 +240,14 @@
                                                                         <div
                                                                             class="form-label-group in-border">
                                                                             <input type="text"
-                                                                                id="passing_year"
+                                                                                id="edit_passing_year_{{ $empEdu->id }}"
                                                                                 class="form-control"
                                                                                 placeholder="Enter Passing Year"
                                                                                 value="{{ $empEdu->passing_year }}"
                                                                                 name="passing_year"
                                                                                 autocomplete="off">
                                                                             <label
-                                                                                for="tt8">Passing
+                                                                                for="edit_passing_year_{{ $empEdu->id }}">Passing
                                                                                 Year</label>
                                                                         </div>
 
@@ -237,14 +260,14 @@
                                                                         <div
                                                                             class="form-label-group in-border">
                                                                             <input type="text"
-                                                                                id="edu_result"
+                                                                                id="edit_edu_result_{{ $empEdu->id }}"
                                                                                 class="form-control"
                                                                                 placeholder="Enter Result"
                                                                                 name="result"
                                                                                 value="{{ $empEdu->result }}"
                                                                                 autocomplete="off">
                                                                             <label
-                                                                                for="tt8">Result</label>
+                                                                                for="edit_edu_result_{{ $empEdu->id }}">Result</label>
                                                                         </div>
 
                                                                     </div>
@@ -255,14 +278,15 @@
                                                                         <div
                                                                             class="form-label-group in-border">
                                                                             <input type="text"
-                                                                                id="board"
+                                                                                id="edit_board_{{ $empEdu->id }}"
                                                                                 class="form-control"
                                                                                 placeholder="Enter Board"
                                                                                 name="board"
                                                                                 value="{{ $empEdu->board }}"
+                                                                                data-translit-to="#edit_board_bn_{{ $empEdu->id }}"
                                                                                 autocomplete="off">
                                                                             <label
-                                                                                for="tt8">Board</label>
+                                                                                for="edit_board_{{ $empEdu->id }}">Board</label>
                                                                         </div>
 
                                                                     </div>
@@ -274,16 +298,97 @@
                                                                         <div
                                                                             class="form-label-group in-border">
                                                                             <input type="file"
-                                                                                id="file"
+                                                                                id="edit_edu_file_{{ $empEdu->id }}"
                                                                                 class="form-control"
                                                                                 placeholder="Enter Certificate Upload"
                                                                                 name="file"
                                                                                 autocomplete="off">
                                                                             <label
-                                                                                for="tt8">Certificate
+                                                                                for="edit_edu_file_{{ $empEdu->id }}">Certificate
                                                                                 Upload</label>
                                                                         </div>
 
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="col-12 mt-3">
+                                                                    <hr class="my-2">
+                                                                    <h6 class="fw-bold mb-2">বাংলা তথ্য</h6>
+                                                                </div>
+
+                                                                <div
+                                                                    class="col-md-6 col-sm-6 col-lg-4">
+                                                                    <div class="form-group mt-2">
+                                                                        <div
+                                                                            class="form-label-group in-border">
+                                                                            <input type="text"
+                                                                                id="edit_degree_name_bn_{{ $empEdu->id }}"
+                                                                                class="form-control"
+                                                                                placeholder="ডিগ্রির নাম লিখুন"
+                                                                                value="{{ $empEdu->degree_name_bn }}"
+                                                                                name="degree_name_bn"
+                                                                                data-translit-suggest
+                                                                                autocomplete="off">
+                                                                            <label
+                                                                                for="edit_degree_name_bn_{{ $empEdu->id }}">ডিগ্রির নাম</label>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div
+                                                                    class="col-md-6 col-sm-6 col-lg-4">
+                                                                    <div class="form-group mt-2">
+                                                                        <div
+                                                                            class="form-label-group in-border">
+                                                                            <input type="text"
+                                                                                id="edit_major_bn_{{ $empEdu->id }}"
+                                                                                class="form-control"
+                                                                                placeholder="অধ্যয়নের বিষয় লিখুন"
+                                                                                value="{{ $empEdu->major_bn }}"
+                                                                                name="major_bn"
+                                                                                data-translit-suggest
+                                                                                autocomplete="off">
+                                                                            <label
+                                                                                for="edit_major_bn_{{ $empEdu->id }}">অধ্যয়নের বিষয় (মেজর)</label>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div
+                                                                    class="col-md-6 col-sm-6 col-lg-4">
+                                                                    <div class="form-group mt-2">
+                                                                        <div
+                                                                            class="form-label-group in-border">
+                                                                            <input type="text"
+                                                                                id="edit_institute_name_bn_{{ $empEdu->id }}"
+                                                                                class="form-control"
+                                                                                placeholder="প্রতিষ্ঠানের নাম লিখুন"
+                                                                                value="{{ $empEdu->institute_name_bn }}"
+                                                                                name="institute_name_bn"
+                                                                                data-translit-suggest
+                                                                                autocomplete="off">
+                                                                            <label
+                                                                                for="edit_institute_name_bn_{{ $empEdu->id }}">প্রতিষ্ঠানের নাম</label>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div
+                                                                    class="col-md-6 col-sm-6 col-lg-4">
+                                                                    <div class="form-group mt-2">
+                                                                        <div
+                                                                            class="form-label-group in-border">
+                                                                            <input type="text"
+                                                                                id="edit_board_bn_{{ $empEdu->id }}"
+                                                                                class="form-control"
+                                                                                placeholder="বোর্ডের নাম লিখুন"
+                                                                                value="{{ $empEdu->board_bn }}"
+                                                                                name="board_bn"
+                                                                                data-translit-suggest
+                                                                                autocomplete="off">
+                                                                            <label
+                                                                                for="edit_board_bn_{{ $empEdu->id }}">বোর্ড</label>
+                                                                        </div>
                                                                     </div>
                                                                 </div>
 
