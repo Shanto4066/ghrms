@@ -908,8 +908,8 @@
                                                                 <input type="text" id="degree_name"
                                                                     class="form-control" form="form_education"
                                                                     placeholder="Enter Degree Name" name="degree_name"
-                                                                    autocomplete="off">
-                                                                <label for="tt8">Degree Name</label>
+                                                                    data-translit-to="#degree_name_bn" autocomplete="off">
+                                                                <label for="degree_name">Degree Name</label>
                                                             </div>
 
                                                         </div>
@@ -921,8 +921,9 @@
                                                                 <input type="text" form="form_education"
                                                                     id="major" class="form-control"
                                                                     placeholder="Enter Field Of Study (Major)"
-                                                                    name="major" autocomplete="off">
-                                                                <label for="tt8">Field Of Study (Major)</label>
+                                                                    name="major" data-translit-to="#major_bn"
+                                                                    autocomplete="off">
+                                                                <label for="major">Field Of Study (Major)</label>
                                                             </div>
 
                                                         </div>
@@ -935,7 +936,7 @@
                                                                     id="edu_duration" class="form-control"
                                                                     placeholder="Enter Duration" name="duration"
                                                                     autocomplete="off">
-                                                                <label for="tt8">Duration</label>
+                                                                <label for="edu_duration">Duration</label>
                                                             </div>
 
                                                         </div>
@@ -947,8 +948,10 @@
                                                                 <input type="text" form="form_education"
                                                                     id="institute_name" class="form-control"
                                                                     placeholder="Enter Institution Name"
-                                                                    name="institute_name" autocomplete="off">
-                                                                <label for="tt8">Institution Name</label>
+                                                                    name="institute_name"
+                                                                    data-translit-to="#institute_name_bn"
+                                                                    autocomplete="off">
+                                                                <label for="institute_name">Institution Name</label>
                                                             </div>
 
                                                         </div>
@@ -961,7 +964,7 @@
                                                                     id="passing_year" class="form-control"
                                                                     placeholder="Enter Passing Year" name="passing_year"
                                                                     autocomplete="off">
-                                                                <label for="tt8">Passing Year</label>
+                                                                <label for="passing_year">Passing Year</label>
                                                             </div>
 
                                                         </div>
@@ -974,7 +977,7 @@
                                                                     id="edu_result" class="form-control"
                                                                     placeholder="Enter Result" name="result"
                                                                     autocomplete="off">
-                                                                <label for="tt8">Result</label>
+                                                                <label for="edu_result">Result</label>
                                                             </div>
 
                                                         </div>
@@ -984,9 +987,9 @@
                                                             <div class="form-label-group in-border">
                                                                 <input type="text" form="form_education"
                                                                     id="board" class="form-control"
-                                                                    placeholder="Enter Result" name="board"
-                                                                    autocomplete="off">
-                                                                <label for="tt8">Board</label>
+                                                                    placeholder="Enter Board" name="board"
+                                                                    data-translit-to="#board_bn" autocomplete="off">
+                                                                <label for="board">Board</label>
                                                             </div>
 
                                                         </div>
@@ -999,9 +1002,63 @@
                                                                     id="file" class="form-control"
                                                                     placeholder="Enter Certificate Upload" name="file"
                                                                     autocomplete="off">
-                                                                <label for="tt8">Certificate Upload</label>
+                                                                <label for="file">Certificate Upload</label>
                                                             </div>
 
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-12 mt-3">
+                                                        <hr class="my-2">
+                                                        <h6 class="fw-bold mb-2 text-primary">বাংলা তথ্য</h6>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" form="form_education"
+                                                                    id="degree_name_bn" class="form-control"
+                                                                    placeholder="ডিগ্রির নাম লিখুন" name="degree_name_bn"
+                                                                    data-translit-suggest autocomplete="off">
+                                                                <label for="degree_name_bn">ডিগ্রির নাম</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" form="form_education"
+                                                                    id="major_bn" class="form-control"
+                                                                    placeholder="অধ্যয়নের বিষয় লিখুন" name="major_bn"
+                                                                    data-translit-suggest autocomplete="off">
+                                                                <label for="major_bn">অধ্যয়নের বিষয় (মেজর)</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" form="form_education"
+                                                                    id="institute_name_bn" class="form-control"
+                                                                    placeholder="প্রতিষ্ঠানের নাম লিখুন"
+                                                                    name="institute_name_bn" data-translit-suggest
+                                                                    autocomplete="off">
+                                                                <label for="institute_name_bn">প্রতিষ্ঠানের নাম</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-4">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" form="form_education"
+                                                                    id="board_bn" class="form-control"
+                                                                    placeholder="বোর্ডের নাম লিখুন" name="board_bn"
+                                                                    data-translit-suggest autocomplete="off">
+                                                                <label for="board_bn">বোর্ড</label>
+                                                            </div>
                                                         </div>
                                                     </div>
 
@@ -1133,13 +1190,14 @@
                                                                                         <div
                                                                                             class="form-label-group in-border">
                                                                                             <input type="text"
-                                                                                                id="degree_name"
+                                                                                                id="edit_degree_name_{{ $edu->id }}"
                                                                                                 class="form-control"
                                                                                                 placeholder="Enter Degree Name"
                                                                                                 value="{{ $edu->degree_name }}"
                                                                                                 name="degree_name"
+                                                                                                data-translit-to="#edit_degree_name_bn_{{ $edu->id }}"
                                                                                                 autocomplete="off">
-                                                                                            <label for="tt8">Degree
+                                                                                            <label for="edit_degree_name_{{ $edu->id }}">Degree
                                                                                                 Name</label>
                                                                                         </div>
 
@@ -1151,13 +1209,14 @@
                                                                                         <div
                                                                                             class="form-label-group in-border">
                                                                                             <input type="text"
-                                                                                                id="major"
+                                                                                                id="edit_major_{{ $edu->id }}"
                                                                                                 class="form-control"
                                                                                                 placeholder="Enter Field Of Study (Major)"
                                                                                                 name="major"
                                                                                                 value="{{ $edu->major }}"
+                                                                                                data-translit-to="#edit_major_bn_{{ $edu->id }}"
                                                                                                 autocomplete="off">
-                                                                                            <label for="tt8">Field
+                                                                                            <label for="edit_major_{{ $edu->id }}">Field
                                                                                                 Of Study (Major)</label>
                                                                                         </div>
 
@@ -1169,14 +1228,14 @@
                                                                                         <div
                                                                                             class="form-label-group in-border">
                                                                                             <input type="text"
-                                                                                                id="edu_duration"
+                                                                                                id="edit_edu_duration_{{ $edu->id }}"
                                                                                                 class="form-control"
                                                                                                 placeholder="Enter Duration"
                                                                                                 name="duration"
                                                                                                 value="{{ $edu->duration }}"
                                                                                                 autocomplete="off">
                                                                                             <label
-                                                                                                for="tt8">Duration</label>
+                                                                                                for="edit_edu_duration_{{ $edu->id }}">Duration</label>
                                                                                         </div>
 
                                                                                     </div>
@@ -1187,14 +1246,15 @@
                                                                                         <div
                                                                                             class="form-label-group in-border">
                                                                                             <input type="text"
-                                                                                                id="institute_name"
+                                                                                                id="edit_institute_name_{{ $edu->id }}"
                                                                                                 class="form-control"
                                                                                                 placeholder="Enter Institution Name"
                                                                                                 name="institute_name"
                                                                                                 value="{{ $edu->institute_name }}"
+                                                                                                data-translit-to="#edit_institute_name_bn_{{ $edu->id }}"
                                                                                                 autocomplete="off">
                                                                                             <label
-                                                                                                for="tt8">Institution
+                                                                                                for="edit_institute_name_{{ $edu->id }}">Institution
                                                                                                 Name</label>
                                                                                         </div>
 
@@ -1206,13 +1266,13 @@
                                                                                         <div
                                                                                             class="form-label-group in-border">
                                                                                             <input type="text"
-                                                                                                id="passing_year"
+                                                                                                id="edit_passing_year_{{ $edu->id }}"
                                                                                                 class="form-control"
                                                                                                 placeholder="Enter Passing Year"
                                                                                                 value="{{ $edu->passing_year }}"
                                                                                                 name="passing_year"
                                                                                                 autocomplete="off">
-                                                                                            <label for="tt8">Passing
+                                                                                            <label for="edit_passing_year_{{ $edu->id }}">Passing
                                                                                                 Year</label>
                                                                                         </div>
 
@@ -1224,14 +1284,14 @@
                                                                                         <div
                                                                                             class="form-label-group in-border">
                                                                                             <input type="text"
-                                                                                                id="edu_result"
+                                                                                                id="edit_edu_result_{{ $edu->id }}"
                                                                                                 class="form-control"
                                                                                                 placeholder="Enter Result"
                                                                                                 name="result"
                                                                                                 value="{{ $edu->result }}"
                                                                                                 autocomplete="off">
                                                                                             <label
-                                                                                                for="tt8">Result</label>
+                                                                                                for="edit_edu_result_{{ $edu->id }}">Result</label>
                                                                                         </div>
 
                                                                                     </div>
@@ -1241,14 +1301,15 @@
                                                                                         <div
                                                                                             class="form-label-group in-border">
                                                                                             <input type="text"
-                                                                                                id="board"
+                                                                                                id="edit_board_{{ $edu->id }}"
                                                                                                 class="form-control"
                                                                                                 placeholder="Enter Board"
                                                                                                 name="board"
                                                                                                 value="{{ $edu->board }}"
+                                                                                                data-translit-to="#edit_board_bn_{{ $edu->id }}"
                                                                                                 autocomplete="off">
                                                                                             <label
-                                                                                                for="tt8">Board</label>
+                                                                                                for="edit_board_{{ $edu->id }}">Board</label>
                                                                                         </div>
 
                                                                                     </div>
@@ -1259,16 +1320,85 @@
                                                                                         <div
                                                                                             class="form-label-group in-border">
                                                                                             <input type="file"
-                                                                                                id="file"
+                                                                                                id="edit_edu_file_{{ $edu->id }}"
                                                                                                 class="form-control"
                                                                                                 placeholder="Enter Certificate Upload"
                                                                                                 name="file"
                                                                                                 autocomplete="off">
                                                                                             <label
-                                                                                                for="tt8">Certificate
+                                                                                                for="edit_edu_file_{{ $edu->id }}">Certificate
                                                                                                 Upload</label>
                                                                                         </div>
 
+                                                                                    </div>
+                                                                                </div>
+
+                                                                                <div class="col-12 mt-3">
+                                                                                    <hr class="my-2">
+                                                                                    <h6 class="fw-bold mb-2 text-primary">বাংলা তথ্য</h6>
+                                                                                </div>
+
+                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                    <div class="form-group mt-2">
+                                                                                        <div class="form-label-group in-border">
+                                                                                            <input type="text"
+                                                                                                id="edit_degree_name_bn_{{ $edu->id }}"
+                                                                                                class="form-control"
+                                                                                                placeholder="ডিগ্রির নাম লিখুন"
+                                                                                                value="{{ $edu->degree_name_bn }}"
+                                                                                                name="degree_name_bn"
+                                                                                                data-translit-suggest
+                                                                                                autocomplete="off">
+                                                                                            <label for="edit_degree_name_bn_{{ $edu->id }}">ডিগ্রির নাম</label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+
+                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                    <div class="form-group mt-2">
+                                                                                        <div class="form-label-group in-border">
+                                                                                            <input type="text"
+                                                                                                id="edit_major_bn_{{ $edu->id }}"
+                                                                                                class="form-control"
+                                                                                                placeholder="অধ্যয়নের বিষয় লিখুন"
+                                                                                                value="{{ $edu->major_bn }}"
+                                                                                                name="major_bn"
+                                                                                                data-translit-suggest
+                                                                                                autocomplete="off">
+                                                                                            <label for="edit_major_bn_{{ $edu->id }}">অধ্যয়নের বিষয় (মেজর)</label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+
+                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                    <div class="form-group mt-2">
+                                                                                        <div class="form-label-group in-border">
+                                                                                            <input type="text"
+                                                                                                id="edit_institute_name_bn_{{ $edu->id }}"
+                                                                                                class="form-control"
+                                                                                                placeholder="প্রতিষ্ঠানের নাম লিখুন"
+                                                                                                value="{{ $edu->institute_name_bn }}"
+                                                                                                name="institute_name_bn"
+                                                                                                data-translit-suggest
+                                                                                                autocomplete="off">
+                                                                                            <label for="edit_institute_name_bn_{{ $edu->id }}">প্রতিষ্ঠানের নাম</label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+
+                                                                                <div class="col-md-6 col-sm-6 col-lg-4">
+                                                                                    <div class="form-group mt-2">
+                                                                                        <div class="form-label-group in-border">
+                                                                                            <input type="text"
+                                                                                                id="edit_board_bn_{{ $edu->id }}"
+                                                                                                class="form-control"
+                                                                                                placeholder="বোর্ডের নাম লিখুন"
+                                                                                                value="{{ $edu->board_bn }}"
+                                                                                                name="board_bn"
+                                                                                                data-translit-suggest
+                                                                                                autocomplete="off">
+                                                                                            <label for="edit_board_bn_{{ $edu->id }}">বোর্ড</label>
+                                                                                        </div>
                                                                                     </div>
                                                                                 </div>
 
@@ -1817,6 +1947,8 @@
 @endsection
 
 @section('script')
+    <script src="{{ asset('/resources/js/avro-v1.1.4.min.js') }}"></script>
+    <script src="{{ asset('/resources/js/bangla-transliteration.js') }}"></script>
     <script type="text/javascript">
         var cropImage;
 
@@ -2427,6 +2559,53 @@
         }
 
         var eduValue = $("#form_education").serialize();
+
+        // Bind auto-transliteration for the "Add New" education modal
+        $(document).ready(function () {
+            if (typeof bindAutoTransliteration === 'function') {
+                bindAutoTransliteration('#degree_name',    '#degree_name_bn');
+                bindAutoTransliteration('#major',           '#major_bn');
+                bindAutoTransliteration('#institute_name', '#institute_name_bn');
+                bindAutoTransliteration('#board',           '#board_bn');
+            }
+
+            if (typeof attachBanglaInputSuggestions === 'function') {
+                attachBanglaInputSuggestions(
+                    '#degree_name_bn, #major_bn, #institute_name_bn, #board_bn'
+                );
+            }
+
+            // Auto-populate Bangla fields in Edit modals when they open
+            $('[id^="editEduModal"]').on('shown.bs.modal', function () {
+                var $modal = $(this);
+                var eduPairs = [
+                    { en: 'input[name="degree_name"]',    bn: 'input[name="degree_name_bn"]' },
+                    { en: 'input[name="major"]',           bn: 'input[name="major_bn"]' },
+                    { en: 'input[name="institute_name"]',  bn: 'input[name="institute_name_bn"]' },
+                    { en: 'input[name="board"]',           bn: 'input[name="board_bn"]' }
+                ];
+                eduPairs.forEach(function (pair) {
+                    var $en = $modal.find(pair.en);
+                    var $bn = $modal.find(pair.bn);
+                    if (!$bn.val() && $en.val() && typeof avroTransliterate === 'function') {
+                        var enText = $en.val();
+                        $bn.val(avroTransliterate(enText));
+                        if (typeof transliterateText === 'function') {
+                            transliterateText(enText).then(function (refined) {
+                                if (refined) $bn.val(refined);
+                            });
+                        }
+                    }
+                });
+
+                // Attach suggestion dropdown to Bangla fields in this modal
+                if (typeof attachBanglaInputSuggestions === 'function') {
+                    attachBanglaInputSuggestions(
+                        $modal.find('[data-translit-suggest]').toArray()
+                    );
+                }
+            });
+        });
 
         function educationFormCheck() {
             var x = ['degree_name', 'major', 'edu_duration', 'institute_name', 'passing_year', 'edu_result', 'board'];

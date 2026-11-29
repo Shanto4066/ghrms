@@ -779,8 +779,8 @@
                                     <div class="form-label-group in-border">
                                         <input type="text" id="degree_name" class="form-control"
                                             form="form_education" placeholder="Enter Degree Name" name="degree_name"
-                                            autocomplete="off">
-                                        <label for="tt8">Degree Name</label>
+                                            data-translit-to="#degree_name_bn" autocomplete="off">
+                                        <label for="degree_name">Degree Name</label>
                                     </div>
 
                                 </div>
@@ -791,8 +791,8 @@
                                     <div class="form-label-group in-border">
                                         <input type="text" form="form_education" id="major"
                                             class="form-control" placeholder="Enter Field Of Study (Major)"
-                                            name="major" autocomplete="off">
-                                        <label for="tt8">Field Of Study (Major)</label>
+                                            name="major" data-translit-to="#major_bn" autocomplete="off">
+                                        <label for="major">Field Of Study (Major)</label>
                                     </div>
 
                                 </div>
@@ -804,7 +804,7 @@
                                         <input type="text" form="form_education" id="edu_duration"
                                             class="form-control" placeholder="Enter Duration" name="duration"
                                             autocomplete="off">
-                                        <label for="tt8">Duration</label>
+                                        <label for="edu_duration">Duration</label>
                                     </div>
 
                                 </div>
@@ -815,8 +815,8 @@
                                     <div class="form-label-group in-border">
                                         <input type="text" form="form_education" id="institute_name"
                                             class="form-control" placeholder="Enter Institution Name"
-                                            name="institute_name" autocomplete="off">
-                                        <label for="tt8">Institution Name</label>
+                                            name="institute_name" data-translit-to="#institute_name_bn" autocomplete="off">
+                                        <label for="institute_name">Institution Name</label>
                                     </div>
 
                                 </div>
@@ -828,7 +828,7 @@
                                         <input type="text" form="form_education" id="passing_year"
                                             class="form-control" placeholder="Enter Passing Year" name="passing_year"
                                             autocomplete="off">
-                                        <label for="tt8">Passing Year</label>
+                                        <label for="passing_year">Passing Year</label>
                                     </div>
 
                                 </div>
@@ -840,7 +840,7 @@
                                         <input type="text" form="form_education" id="edu_result"
                                             class="form-control" placeholder="Enter Result" name="result"
                                             autocomplete="off">
-                                        <label for="tt8">Result</label>
+                                        <label for="edu_result">Result</label>
                                     </div>
 
                                 </div>
@@ -849,9 +849,9 @@
                                 <div class="form-group mt-2">
                                     <div class="form-label-group in-border">
                                         <input type="text" form="form_education" id="board"
-                                            class="form-control" placeholder="Enter Result" name="board"
-                                            autocomplete="off">
-                                        <label for="tt8">Board</label>
+                                            class="form-control" placeholder="Enter Board" name="board"
+                                            data-translit-to="#board_bn" autocomplete="off">
+                                        <label for="board">Board</label>
                                     </div>
 
                                 </div>
@@ -863,9 +863,58 @@
                                         <input type="file" form="form_education" id="file"
                                             class="form-control" placeholder="Enter Certificate Upload" name="file"
                                             autocomplete="off">
-                                        <label for="tt8">Certificate Upload</label>
+                                        <label for="file">Certificate Upload</label>
                                     </div>
 
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-3">
+                                <hr class="my-2">
+                                <h6 class="fw-bold mb-2 text-primary">বাংলা তথ্য</h6>
+                            </div>
+
+                            <div class="col-md-6 col-sm-6 col-lg-4">
+                                <div class="form-group mt-2">
+                                    <div class="form-label-group in-border">
+                                        <input type="text" form="form_education" id="degree_name_bn"
+                                            class="form-control" placeholder="ডিগ্রির নাম লিখুন" name="degree_name_bn"
+                                            data-translit-suggest autocomplete="off">
+                                        <label for="degree_name_bn">ডিগ্রির নাম</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-6 col-lg-4">
+                                <div class="form-group mt-2">
+                                    <div class="form-label-group in-border">
+                                        <input type="text" form="form_education" id="major_bn"
+                                            class="form-control" placeholder="অধ্যয়নের বিষয় লিখুন" name="major_bn"
+                                            data-translit-suggest autocomplete="off">
+                                        <label for="major_bn">অধ্যয়নের বিষয় (মেজর)</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-6 col-lg-4">
+                                <div class="form-group mt-2">
+                                    <div class="form-label-group in-border">
+                                        <input type="text" form="form_education" id="institute_name_bn"
+                                            class="form-control" placeholder="প্রতিষ্ঠানের নাম লিখুন" name="institute_name_bn"
+                                            data-translit-suggest autocomplete="off">
+                                        <label for="institute_name_bn">প্রতিষ্ঠানের নাম</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-6 col-lg-4">
+                                <div class="form-group mt-2">
+                                    <div class="form-label-group in-border">
+                                        <input type="text" form="form_education" id="board_bn"
+                                            class="form-control" placeholder="বোর্ডের নাম লিখুন" name="board_bn"
+                                            data-translit-suggest autocomplete="off">
+                                        <label for="board_bn">বোর্ড</label>
+                                    </div>
                                 </div>
                             </div>
 
@@ -4654,7 +4703,29 @@
                 $('#joining_date_bn').val(syncDateToBangla($('#joining_date').val()));
             }
 
-            // 3. Sync all English reference previews & badge counts immediately on page load
+            // 3. Education Edit Modals: Auto-populate empty Bangla fields from English values on open
+            $('[id^="editEduModal"]').on('shown.bs.modal', function () {
+                var $modal = $(this);
+                var eduPairs = [
+                    { en: 'input[name="degree_name"]', bn: 'input[name="degree_name_bn"]' },
+                    { en: 'input[name="major"]', bn: 'input[name="major_bn"]' },
+                    { en: 'input[name="institute_name"]', bn: 'input[name="institute_name_bn"]' },
+                    { en: 'input[name="board"]', bn: 'input[name="board_bn"]' }
+                ];
+                eduPairs.forEach(function (pair) {
+                    var $en = $modal.find(pair.en);
+                    var $bn = $modal.find(pair.bn);
+                    if (!$bn.val() && $en.val()) {
+                        var enText = $en.val();
+                        $bn.val(avroTransliterate(enText));
+                        transliterateText(enText).then(function (refined) {
+                            if (refined) $bn.val(refined);
+                        });
+                    }
+                });
+            });
+
+            // 4. Sync all English reference previews & badge counts immediately on page load
             syncBanglaReferences();
             syncServiceReferences();
             updateLangSwitcher('General');
