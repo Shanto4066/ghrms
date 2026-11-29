@@ -52,7 +52,7 @@
                                     </td>
                                     <td>
                                         <div class="row">
-                                            <div class="col-md-3">
+                                            <div class="col-md-4">
                                                 <div class="form-group">
                                                     <div class="form-label-group in-border">
                                                         <input type="text" id="feet"
@@ -68,7 +68,7 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-3">
+                                            <div class="col-md-4">
                                                 <div class="form-group">
                                                     <div class="form-label-group in-border">
                                                         <input type="text" id="inchi"
@@ -83,12 +83,13 @@
 
                                                 </div>
                                             </div>
-                                            <div class="col-md-3">
+                                            <div class="col-md-4">
                                                 <div class="form-group">
                                                     <div class="form-label-group in-border">
                                                         <input type="text" id="cm"
                                                             form="form_health" class="form-control"
                                                             placeholder="Enter Cm" name="cm"
+                                                            readonly
                                                             @isset($emp_health)
                                                                 value="{{ $emp_health->cm }}"
                                                             @endisset
@@ -436,6 +437,7 @@
                                         <div class="form-label-group in-border">
                                             <input type="text" form="form_health" id="cm_bn"
                                                 class="form-control" placeholder="সেমি"
+                                                readonly
                                                 name="cm_bn" autocomplete="off"
                                                 value="{{ $emp_health->cm_bn ?? '' }}">
                                             <label for="cm_bn">সেমি</label>

@@ -4652,6 +4652,33 @@
             $('#form_general').on('input change', syncBanglaReferences);
             // Initialize switcher for default active tab
             updateLangSwitcher('General');
+
+            // Function to convert Feet & Inch to Cm
+            function calculateHeightInCm() {
+                var feetVal = $('#feet').val();
+                var inchiVal = $('#inchi').val();
+
+                var feet = parseFloat(feetVal) || 0;
+                var inchi = parseFloat(inchiVal) || 0;
+
+                if (feetVal !== '' || inchiVal !== '') {
+                    var totalInches = (feet * 12) + inchi;
+                    var cm = (totalInches * 2.54).toFixed(2);
+                    
+                    // Remove trailing .00 if whole number (e.g., 172.00 -> 172)
+                    var cleanCm = parseFloat(cm).toString();
+                    
+                    // Set value and trigger 'input' so #cm_bn auto-converts via Avro
+                    $('#cm').val(cleanCm).trigger('input');
+                } else {
+                    $('#cm').val('').trigger('input');
+                }
+            }
+
+            // Recalculate whenever feet or inch is typed
+            $('#feet, #inchi').on('input change', function () {
+                calculateHeightInCm();
+            });
         });
 
         // Language switcher for Health tab

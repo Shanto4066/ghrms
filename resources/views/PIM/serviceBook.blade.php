@@ -384,13 +384,13 @@
 
     // Height
     $heightStr = '—';
+    
     if ($health) {
-        $feet  = floatval(preg_replace('/[^0-9.]/', '', (string)($health->feet ?? 0)));
-        $inchi = floatval(preg_replace('/[^0-9.]/', '', (string)($health->inchi ?? 0)));
-        $cm    = floatval(preg_replace('/[^0-9.]/', '', (string)($health->cm ?? 0)));
-        $totalCm = $cm;
-        if ($feet > 0 || $inchi > 0) $totalCm += round(($feet * 30.48) + ($inchi * 2.54), 2);
-        if ($totalCm > 0) $heightStr = $en2bn($totalCm);
+        $cmValue = !empty($health->cm_bn) ? $health->cm_bn : $health->cm;
+
+        if (!empty($cmValue)) {
+            $heightStr = $cmValue;
+        }
     }
 
     // Company
