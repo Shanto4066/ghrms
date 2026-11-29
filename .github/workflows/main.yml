@@ -53,3 +53,17 @@ jobs:
             **/LICENSE
             **/CHANGELOG.md
             **/CONTRIBUTING.md
+
+      # FTP cannot run commands, so SSH into the server after upload and
+      # run only pending migrations (plain `migrate`, never fresh/reset).
+      - name: Run php artisan migrate
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          port: ${{ secrets.SSH_PORT }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          script_stop: true
+          script: |
+            cd ${{ secrets.SSH_PROJECT_PATH }}
+            php artisan migrate --force
