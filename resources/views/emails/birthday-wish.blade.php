@@ -1,9 +1,4 @@
 @php
-    // image_path may or may not already start with "public/" — normalise so the URL never doubles it.
-    $photoPath = preg_replace('#^/?public/#', '', ltrim((string) ($employee->image_path ?? ''), '/'));
-    $photoUrl = $photoPath !== ''
-        ? asset('/public/' . $photoPath)
-        : 'http://myportal.galaxybd.com/resources/images/appimages/man.png';
     $firstName = trim(explode(' ', trim($employee->full_name ?? ''))[0] ?? '') ?: 'Colleague';
 @endphp
 <!DOCTYPE html>
@@ -62,33 +57,12 @@
       </td>
     </tr>
 
-    <!-- Photo with gold ring -->
-    <tr>
-      <td align="center" style="padding:32px 24px 0 24px;">
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
-          <tr>
-            <td bgcolor="#ffd166" style="background-color:#ffd166; padding:5px; border-radius:18px;">
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  <td width="140" height="180" bgcolor="#dfe6f3" align="center" valign="middle"
-                      style="width:140px; height:180px; background-color:#dfe6f3; border-radius:14px; font-family:'Poppins', Arial, sans-serif; font-size:13px; color:#0b3d91;">
-                    <img src="{{ $photoUrl }}" alt="{{ $employee->full_name }}" width="140" height="180" border="0"
-                         style="display:block; width:140px; height:180px; border:0; outline:none; text-decoration:none; border-radius:14px; -ms-interpolation-mode:bicubic;">
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-
     <!-- Name block -->
     <tr>
-      <td align="center" style="padding:20px 24px 0 24px;">
+      <td align="center" style="padding:32px 24px 0 24px;">
         <h2 style="margin:0; color:#0b3d91; font-family:'Poppins', Arial, sans-serif; font-size:26px; line-height:32px; font-weight:700; letter-spacing:-0.3px;">{{ $employee->full_name }}</h2>
         <p style="margin:6px 0 0 0; color:#1f8a70; font-family:'Poppins', Arial, sans-serif; font-size:15px; line-height:22px; font-weight:600;">{{ $employee->desig_name }}</p>
-        <p style="margin:2px 0 0 0; color:#6b7280; font-family:'Poppins', Arial, sans-serif; font-size:13px; line-height:20px; font-weight:400;">{{ $employee->depart_name }}</p>
+        <p style="margin:2px 0 0 0; color:#6b7280; font-family:'Poppins', Arial, sans-serif; font-size:13px; line-height:20px; font-weight:400;">{{ $employee->depart_name }}@if(!empty($employee->company)) | {{ $employee->company }}@endif</p>
       </td>
     </tr>
 
@@ -112,7 +86,6 @@
       <td class="pad" style="padding:28px 40px 8px 40px; color:#374151; font-family:'Poppins', Arial, sans-serif; font-size:15px; line-height:26px; font-weight:400;">
         <p style="margin:0 0 14px 0; font-weight:600; color:#0b3d91;">Dear {{ $firstName }},</p>
         <p style="margin:0 0 14px 0;">On behalf of the entire Galaxy Bangladesh family, we wish you a very Happy Birthday! May this special day bring you joy, success, and good health. We hope the year ahead is filled with great achievements and happy moments in both your personal and professional life.</p>
-        <p style="margin:0 0 14px 0;">Wishing you a pleasant day filled with happiness and good memories.</p>
       </td>
     </tr>
 
