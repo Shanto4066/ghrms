@@ -44,8 +44,9 @@ class pimController extends Controller
     /**
      * Service Book Report — printable A4 view for a single employee (Bangla format).
      */
-    public function serviceBookReport($emp)
+    public function serviceBookReport($emp, \Illuminate\Http\Request $request)
     {
+        $format = strtolower($request->query('format', 'a4')); // 'a4' or 'a5'
         // Core employee record with relationships
         $employee = Emp::with([
             'designation',
@@ -227,7 +228,9 @@ class pimController extends Controller
 
         $logoUrl = asset('resources/images/Government_Seal_of_Bangladesh.svg');
 
-        return view('PIM.serviceBook', compact(
+        $viewName = ($format === 'a5') ? 'PIM.serviceBook' : 'PIM.serviceBookA4';
+
+        return view($viewName, compact(
             'employee',
             'health',
             'references',

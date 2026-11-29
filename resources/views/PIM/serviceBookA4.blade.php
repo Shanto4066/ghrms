@@ -186,13 +186,13 @@
         justify-content: space-between;
         align-items: center;
         margin-top: 24px;
-        font-size: 0.85rem;
+        font-size: 0.8rem;
         color: var(--ink);
     }
     table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 0.82rem;
+        font-size: 0.6rem;
     }
     th,
     td {
@@ -221,7 +221,7 @@
         display: flex;
         justify-content: space-between;
         align-items: flex-end;
-        font-size: 0.85rem;
+        font-size: 0.8rem;
         border-top: 1px solid var(--line);
     }
     .sign em {
@@ -254,9 +254,9 @@
             break-after: page;
             page-break-after: always;
             width: 210mm;
-            height: 297mm;
-            min-height: 297mm;
-            max-height: 297mm;
+            height: 296.5mm;
+            min-height: 296.5mm;
+            max-height: 296.5mm;
             overflow: hidden;
             page-break-inside: avoid;
             break-inside: avoid;
@@ -279,7 +279,7 @@
             padding: 12mm 8mm;
         }
         table {
-            font-size: 0.75rem;
+            font-size: 0.6rem;
         }
         .wide {
             overflow-x: auto;
@@ -336,27 +336,46 @@
     $eduStr = '—';
     if ($employee->edu_infos && $employee->edu_infos->count() > 0) {
         $highest = $employee->edu_infos->sortByDesc('passing_year')->first();
-        if ($highest && !empty($highest->degree_name)) {
-            $eduStr = $highest->degree_name . (!empty($highest->major) ? ' (' . $highest->major . ')' : '');
+
+        if ($highest) {
+            $degreeName = !empty($highest->degree_name_bn)
+                ? $highest->degree_name_bn
+                : $highest->degree_name;
+
+            $major = !empty($highest->major_bn)
+                ? $highest->major_bn
+                : $highest->major;
+
+            if (!empty($degreeName)) {
+                $eduStr = $degreeName . (!empty($major) ? ' (' . $major . ')' : '');
+            }
         }
     }
 
     // Training
     $trainingStr = '—';
+
     if ($employee->edu_trainings && $employee->edu_trainings->count() > 0) {
-        $names = $employee->edu_trainings->pluck('traning_name')->filter()->toArray();
-        if (count($names) > 0) $trainingStr = implode(', ', $names);
+        $names = $employee->edu_trainings->map(function ($training) {
+            return !empty($training->traning_name_bn)
+                ? $training->traning_name_bn
+                : $training->traning_name;
+        })->filter()->toArray();
+
+        if (count($names) > 0) {
+            $trainingStr = implode(', ', $names);
+        }
     }
 
     // Height
     $heightStr = '—';
+
     if ($health) {
-        $feet  = floatval(preg_replace('/[^0-9.]/', '', (string)($health->feet ?? 0)));
-        $inchi = floatval(preg_replace('/[^0-9.]/', '', (string)($health->inchi ?? 0)));
-        $cm    = floatval(preg_replace('/[^0-9.]/', '', (string)($health->cm ?? 0)));
-        $totalCm = $cm;
-        if ($feet > 0 || $inchi > 0) $totalCm += round(($feet * 30.48) + ($inchi * 2.54), 2);
-        if ($totalCm > 0) $heightStr = $en2bn($totalCm);
+        $cmValue = !empty($health->cm_bn) ? $health->cm_bn : $health->cm;
+
+        if (!empty($cmValue)) {
+            $heightStr = $cmValue;
+        }
     }
 
     // Company
@@ -412,7 +431,9 @@
     $wagesPageCount  = max(4, $salaryChunks->count());
 
     // Leave chunks
-    $leaveChunks    = $leaves->count() > 0 ? $leaves->chunk($RPP) : collect();
+    $leaveChunks    = isset($yearlyLeaveRecords) && $yearlyLeaveRecords->count() > 0
+        ? $yearlyLeaveRecords->chunk($RPP)
+        : collect();
     $leavePageCount = max(4, $leaveChunks->count());
 
     // Conduct chunks
@@ -578,16 +599,18 @@
     <h2>দ্বিতীয় অংশ: মালিক ও চাকরি ({{ $partLabel }})</h2>
     <table>
         <tr>
+            <!-- <th class="c" style="width:8%">ক্রম<small>(১)</small></th> -->
             <th class="c">প্রতিষ্ঠানের নাম ও ঠিকানা<small>(১)</small></th>
             <th class="c">মালিক/ব্যবস্থাপনা কর্তৃপক্ষের নাম<small>(২)</small></th>
             <th class="c">যোগদানের তারিখ<small>(৩)</small></th>
             <th class="c">চাকরি ত্যাগ/অবসানের তারিখ<small>(৪)</small></th>
             <th class="c">ত্যাগ/অবসানের ধরণ/কারণ<small>(৫)</small></th>
-            <th class="c">মালিকের স্বাক্ষর<small>(৬)</small></th>
+            <th class="c">মালিকের/ প্রাধিকার প্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৬)</small></th>
             <th class="c">শ্রমিকের স্বাক্ষর/টিপসই<small>(৭)</small></th>
         </tr>
         @foreach ($chunk as $row)
         <tr>
+            <!-- <td class="c">{{ $en2bn($row->serial) }}</td> -->
             <td>{{ $row->company }}</td>
             <td>{{ $row->authority }}</td>
             <td>{{ $row->join_date }}</td>
@@ -609,8 +632,8 @@
         </tr>
         @endfor
     </table>
-    <div class="p1-sign-footer">
-        <span><em>{{ $empName }}</em></span>
+    <div class="sign">
+        <span>{{ $empName }}</span>
         <span>পৃষ্ঠা {{ $en2bn($pgNum) }}</span>
     </div>
 </section>
@@ -635,34 +658,93 @@
     <h2>তৃতীয় অংশ: চাকরির রেকর্ড, মজুরি ও ভাতা ({{ $partLabel }})</h2>
     <div class="wide"><table>
         <tr>
-            <th>বর্তমান পদে যোগদানের তারিখ<small>(১)</small></th>
-            <th>পদবী ও কার্ড নং<small>(২)</small></th>
-            <th class="c">মূল মজুরি<small>(৩)</small></th>
-            <th class="c">বাড়িভাড়া<small>(৪)</small></th>
-            <th class="c">চিকিৎসা ভাতা<small>(৫)</small></th>
-            <th class="c">যাতায়াত<small>(৬)</small></th>
-            <th class="c">অন্যান্য ভাতা<small>(৭)</small></th>
-            <th class="c">মোট প্রভিডেন্ড ফান্ড<small>(৮)</small></th>
-            <th class="c">শ্রমিকের প্রদেয় চাঁদা<small>(৯)</small></th>
-            <th class="c">মালিকের প্রদেয় চাঁদা<small>(১০)</small></th>
-            <th class="c">মালিকের স্বাক্ষর<small>(১১)</small></th>
-            <th class="c">শ্রমিকের স্বাক্ষর/টিপসই<small>(১২)</small></th>
+            <th class="c" rowspan="2" >বর্তমান পদে যোগদানের তারিখ<small>(১)</small></th>
+            <th class="c" rowspan="2">পদবী ও কার্ড নং<small>(২)</small></th>
+            <th class="c" colspan="4">মাসিক মজুরির হার <br>(টাকা)</br><small>(৩)</small></th>
+            <!-- <th class="c">মূল মজুরি<small>(৩)</small></th> -->
+            <th class="c" rowspan="2">অন্যান্য ভাতা<small>(৪)</small></th>
+            <th class="c" rowspan="2">মোট প্রভিডেন্ড ফান্ড<small>(৫)</small></th>
+            <th class="c" rowspan="2">শ্রমিকের প্রদেয় চাঁদা<small>(৬)</small></th>
+            <th class="c" rowspan="2">মালিকের প্রদেয় চাঁদা<small>(৭)</small></th>
+            <th class="c" rowspan="2">মালিকের/ প্রাধিকার প্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৮)</small></th>
+            <th class="c" rowspan="2">শ্রমিকের স্বাক্ষর/টিপসই<small>(৯)</small></th>
+        </tr>
+        <tr>
+            <th class="c">মূল মজুরি</th>
+            <th class="c">বাড়িভাড়া</th>
+            <th class="c">চিকিৎসা</th>
+            <th class="c">বোনাস (যদি থাকে)</th>
         </tr>
         @foreach ($chunk as $row)
         @php
-            $items      = $salaryDetails->get($row->id, collect());
-            $basic      = $items->first(fn($i) => $i->type == 1 || stripos($i->item_name, 'basic') !== false || mb_stripos($i->item_name, 'মূল') !== false);
-            $house      = $items->first(fn($i) => stripos($i->item_name, 'house') !== false || stripos($i->item_name, 'rent') !== false || mb_stripos($i->item_name, 'বাড়ি') !== false);
-            $medical    = $items->first(fn($i) => stripos($i->item_name, 'medical') !== false || mb_stripos($i->item_name, 'চিকিৎসা') !== false);
-            $conveyance = $items->first(fn($i) => stripos($i->item_name, 'conveyance') !== false || stripos($i->item_name, 'transport') !== false || mb_stripos($i->item_name, 'যাতায়াত') !== false);
+            $items = $salaryDetails->get($row->id, collect());
 
-            $basicAmt = $basic      ? $en2bn(number_format($basic->amount, 0))      : '—';
-            $houseAmt = $house      ? $en2bn(number_format($house->amount, 0))       : '—';
-            $medAmt   = $medical    ? $en2bn(number_format($medical->amount, 0))     : '—';
-            $convAmt  = $conveyance ? $en2bn(number_format($conveyance->amount, 0))  : '—';
+            // 1. Basic Salary (মূল মজুরি) - Sum across all companies
+            $basicSum = $items->filter(fn($i) =>
+                stripos($i->item_name, 'basic') !== false ||
+                mb_stripos($i->item_name, 'মূল') !== false ||
+                (isset($i->code) && strtoupper($i->code) === 'BS')
+            )->sum('amount');
 
-            $effDate      = $row->effective_from ? $formatDateBn($row->effective_from) : '—';
-            $desigAndCard = $desigBn . ' / ' . $en2bn($cardNo);
+            // 2. House Rent (বাড়িভাড়া) - Sum across all companies
+            $houseSum = $items->filter(fn($i) =>
+                stripos($i->item_name, 'house') !== false ||
+                stripos($i->item_name, 'rent') !== false ||
+                mb_stripos($i->item_name, 'বাড়ি') !== false ||
+                (isset($i->code) && strtoupper($i->code) === 'HRA')
+            )->sum('amount');
+
+            // 3. Medical Allowance (চিকিৎসা) - Sum across all companies
+            $medSum = $items->filter(fn($i) =>
+                stripos($i->item_name, 'medical') !== false ||
+                mb_stripos($i->item_name, 'চিকিৎসা') !== false ||
+                (isset($i->code) && strtoupper($i->code) === 'MA')
+            )->sum('amount');
+
+            // 5. Other Allowances (অন্যান্য ভাতা - কলাম ৪): Type 2 (Allowance) or other non-core allowance items
+            $otherAllowanceSum = $items->filter(function($i) {
+                if ((int)$i->type === 2) return true;
+                $name = $i->item_name;
+                $isCore = (
+                    stripos($name, 'basic') !== false || mb_stripos($name, 'মূল') !== false ||
+                    stripos($name, 'house') !== false || stripos($name, 'rent') !== false || mb_stripos($name, 'বাড়ি') !== false ||
+                    stripos($name, 'medical') !== false || mb_stripos($name, 'চিকিৎসা') !== false ||
+                    stripos($name, 'bonus') !== false || mb_stripos($name, 'বোনাস') !== false
+
+                );
+                return !$isCore && (int)$i->type !== 3;
+            })->sum('amount');
+
+            // 6. Provident Fund (প্রভিডেন্ড ফান্ড - কলাম ৫, ৬, ৭)
+            $workerPfSum = $items->filter(fn($i) =>
+                (int)$i->type === 3 && (
+                    stripos($i->item_name, 'pf') !== false ||
+                    stripos($i->item_name, 'provident') !== false ||
+                    mb_stripos($i->item_name, 'ভবিষ্য') !== false ||
+                    mb_stripos($i->item_name, 'তহবিল') !== false
+                )
+            )->sum('amount');
+
+            $employerPfSum = $workerPfSum;
+            $totalPfSum    = $workerPfSum + $employerPfSum;
+
+            // Sum of ALL deduction types across all companies (PF, AIT, Loan, Others, etc.)
+            $allDeductionsSum = $items->filter(fn($i) => (int)$i->type === 3)->sum('amount');
+
+            // Formatted amounts in Bengali
+            $basicAmt      = $basicSum > 0          ? $en2bn(number_format($basicSum, 0))          : '—';
+            $houseAmt      = $houseSum > 0          ? $en2bn(number_format($houseSum, 0))          : '—';
+            $medAmt        = $medSum > 0            ? $en2bn(number_format($medSum, 0))            : '—';
+            $allowAmt      = $otherAllowanceSum > 0 ? $en2bn(number_format($otherAllowanceSum, 0)) : '—';
+            $totalPf       = $totalPfSum > 0        ? $en2bn(number_format($totalPfSum, 0))        : '—';
+            $workerPf      = $workerPfSum > 0       ? $en2bn(number_format($workerPfSum, 0))       : '—';
+            $employerPf    = $employerPfSum > 0     ? $en2bn(number_format($employerPfSum, 0))     : '—';
+            $allDeductions = $allDeductionsSum > 0  ? $en2bn(number_format($allDeductionsSum, 0))  : '—';
+
+            $effDate       = $row->effective_from ? $formatDateBn($row->effective_from) : '—';
+            $rowDesigBn    = !empty($row->desig_name_bn) ? $row->desig_name_bn : (!empty($row->desig_name) ? $row->desig_name : $desigBn);
+            $rowCardNo     = !empty($row->emp_code) ? $row->emp_code : $cardNo;
+            $desigAndCard  = $rowDesigBn . ' / ' . $en2bn($rowCardNo);
         @endphp
         <tr>
             <td>{{ $effDate }}</td>
@@ -670,11 +752,11 @@
             <td class="c">{{ $basicAmt }}</td>
             <td class="c">{{ $houseAmt }}</td>
             <td class="c">{{ $medAmt }}</td>
-            <td class="c">{{ $convAmt }}</td>
             <td class="c">—</td>
-            <td class="c">—</td>
-            <td class="c">—</td>
-            <td class="c">—</td>
+            <td class="c">{{ $allowAmt }}</td>
+            <td class="c">{{ $totalPf }}</td>
+            <td class="c">{{ $allDeductions }}</td>
+            <td class="c">{{ $employerPf }}</td>
             <td class="c">&nbsp;</td>
             <td class="c">&nbsp;</td>
         </tr>
@@ -697,7 +779,7 @@
         @endfor
     </table></div>
     <div class="sign">
-        <span><em>{{ $empName }}</em></span>
+        <span>{{ $empName }}</span>
         <span>পৃষ্ঠা {{ $en2bn($pgNum) }}</span>
     </div>
 </section>
@@ -722,32 +804,34 @@
     <h2>চতুর্থ অংশ: ভোগকৃত ছুটির বিবরণ ({{ $partLabel }})</h2>
     <div class="wide"><table>
         <tr>
-            <th>হইতে<small>(১)</small></th>
-            <th>পর্যন্ত<small>(২)</small></th>
+            <th class="c">হইতে<small>(১)</small></th>
+            <th class="c">পর্যন্ত<small>(২)</small></th>
             <th class="c">মোট<small>(৩)</small></th>
             <th class="c">অভোগকৃত পাওনা<small>(৪)</small></th>
             <th class="c">নগদায়ন (দিন)<small>(৫)</small></th>
-            <th>নগদায়নের তারিখ<small>(৬)</small></th>
+            <th class="c">নগদায়নের তারিখ<small>(৬)</small></th>
             <th class="c">অবশিষ্ট পাওনা<small>(৭)</small></th>
-            <th class="c">মালিকের স্বাক্ষর<small>(৮)</small></th>
+            <th class="c">মালিকের/ প্রাধিকার প্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৮)</small></th>
             <th class="c">শ্রমিকের স্বাক্ষর/টিপসই<small>(৯)</small></th>
         </tr>
-        @foreach ($chunk as $leave)
+        @foreach ($chunk as $row)
         @php
-            $fDate = $leave->from_date ? $formatDateBn($leave->from_date) : '—';
-            $tDate = $leave->to_date   ? $formatDateBn($leave->to_date)   : '—';
-            $days  = $leave->days_count ? $en2bn($leave->days_count)      : '—';
+            $fDate   = $row->from_date ? $formatDateBn($row->from_date) : '—';
+            $tDate   = $row->to_date   ? $formatDateBn($row->to_date)   : '—';
+            $alloc   = $en2bn($row->allocation);
+            $used    = $en2bn($row->used);
+            $balance = $en2bn($row->balance);
         @endphp
         <tr>
             <td>{{ $fDate }}</td>
             <td>{{ $tDate }}</td>
-            <td class="c">{{ $days }}</td>
+            <td class="c">{{ $row->leave_name_bn ?: $row->leave_name }} ({{ $alloc }})</td>
+            <td class="c">{{ $balance }}</td>
             <td class="c">—</td>
             <td class="c">—</td>
-            <td>—</td>
-            <td class="c">—</td>
-            <td class="c"></td>
-            <td class="c"></td>
+            <td class="c">{{ $balance }}</td>
+            <td class="c">&nbsp;</td>
+            <td class="c">&nbsp;</td>
         </tr>
         @endforeach
         @for ($e = 0; $e < $emptyRows; $e++)
@@ -765,7 +849,7 @@
         @endfor
     </table></div>
     <div class="sign">
-        <span><em>{{ $empName }}</em></span>
+        <span>{{ $empName }}</span>
         <span>পৃষ্ঠা {{ $en2bn($pgNum) }}</span>
     </div>
 </section>
@@ -792,7 +876,7 @@
         <tr>
             <th>তারিখ<small>(১)</small></th>
             <th>আচরণ সম্পর্কিত বিবরণ<small>(২)</small></th>
-            <th class="c">মালিক/ক্ষমতাপ্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৩)</small></th>
+            <th class="c">মালিকের/ প্রাধিকার প্রাপ্ত ব্যক্তির স্বাক্ষর<small>(৩)</small></th>
             <th class="c">শ্রমিকের টিপসই<small>(৪)</small></th>
         </tr>
         @foreach ($chunk as $conduct)
@@ -816,7 +900,7 @@
     <p class="note">অসদাচরণের অভিযোগ প্রমাণিত না হওয়া পর্যন্ত লেখা যাবে না [বিধি ২১(২)]।</p>
     @endif
     <div class="sign">
-        <span><em>{{ $empName }}</em></span>
+        <span>{{ $empName }}</span>
         <span>পৃষ্ঠা {{ $en2bn($pgNum) }}</span>
     </div>
 </section>
@@ -844,7 +928,7 @@
 ═══════════════════════════════════════════════ --}}
 <section class="page cover">
     <p class="sub">পেছনের মলাট</p>
-    <h2 style="font-size:1.2rem">হারানো বই পাওয়া গেলে ফেরত দিন:</h2>
+    <h2 style="font-size:1.2rem; color: #f3f6f3;">হারানো বই পাওয়া গেলে ফেরত দিন:</h2>
     <div class="meta">
         <p>{{ $compDisplay }}, মানবসম্পদ বিভাগ</p>
         <p>বই নং: <span class="num">{{ $bookNo }}</span></p>
