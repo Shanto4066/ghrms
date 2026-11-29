@@ -1470,8 +1470,9 @@
                                                                 <input type="text" id="training_name"
                                                                     class="form-control" form="form_training"
                                                                     placeholder="Enter Training Name" name="traning_name"
+                                                                    data-translit-to="#profile_training_name_bn"
                                                                     autocomplete="off">
-                                                                <label for="tt8">Training Name</label>
+                                                                <label for="training_name">Training Name</label>
                                                             </div>
 
                                                         </div>
@@ -1512,8 +1513,9 @@
                                                                 <input type="text" id="t_institute_name"
                                                                     class="form-control" placeholder="Enter Where Trained"
                                                                     form="form_training" name="institute_name"
+                                                                    data-translit-to="#profile_t_institute_name_bn"
                                                                     autocomplete="off">
-                                                                <label for="tt8">Where Trained</label>
+                                                                <label for="t_institute_name">Where Trained</label>
                                                             </div>
 
                                                         </div>
@@ -1529,7 +1531,7 @@
                                                                     class="form-control" placeholder="Enter Duration"
                                                                     form="form_training" name="duration"
                                                                     autocomplete="off">
-                                                                <label for="tt8">Duration</label>
+                                                                <label for="training_duration">Duration</label>
                                                             </div>
 
                                                         </div>
@@ -1542,7 +1544,7 @@
                                                                     class="form-control" placeholder="Enter Result"
                                                                     form="form_training" name="result"
                                                                     autocomplete="off">
-                                                                <label for="tt8">Result</label>
+                                                                <label for="training_result">Result</label>
                                                             </div>
 
                                                         </div>
@@ -1554,8 +1556,9 @@
                                                                 <input type="text" id="effectiveness"
                                                                     class="form-control" placeholder="Enter Effectiveness"
                                                                     form="form_training" name="effectiveness"
+                                                                    data-translit-to="#profile_effectiveness_bn"
                                                                     autocomplete="off">
-                                                                <label for="tt8">Effectiveness</label>
+                                                                <label for="effectiveness">Effectiveness</label>
                                                             </div>
 
                                                         </div>
@@ -1566,8 +1569,9 @@
                                                             <div class="form-label-group in-border">
                                                                 <input type="text" id="location" form="form_training"
                                                                     class="form-control" placeholder="Enter location"
-                                                                    name="location" autocomplete="off">
-                                                                <label for="tt8">Location</label>
+                                                                    name="location" data-translit-to="#profile_location_bn"
+                                                                    autocomplete="off">
+                                                                <label for="location">Location</label>
                                                             </div>
 
                                                         </div>
@@ -1580,9 +1584,66 @@
                                                                     form="form_training" class="form-control"
                                                                     placeholder="Enter Certificate Upload"
                                                                     name="certificate" autocomplete="off">
-                                                                <label for="tt8">Certificate Upload</label>
+                                                                <label for="certificate">Certificate Upload</label>
                                                             </div>
 
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-12 mt-3">
+                                                        <hr class="my-2">
+                                                        <h6 class="fw-bold mb-2 text-primary">বাংলা তথ্য</h6>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-6">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" form="form_training"
+                                                                    id="profile_training_name_bn" class="form-control"
+                                                                    placeholder="প্রশিক্ষণের নাম লিখুন"
+                                                                    name="traning_name_bn" data-translit-suggest
+                                                                    autocomplete="off">
+                                                                <label for="profile_training_name_bn">প্রশিক্ষণের নাম</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-6">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" form="form_training"
+                                                                    id="profile_t_institute_name_bn" class="form-control"
+                                                                    placeholder="প্রশিক্ষণ প্রতিষ্ঠানের নাম লিখুন"
+                                                                    name="institute_name_bn" data-translit-suggest
+                                                                    autocomplete="off">
+                                                                <label for="profile_t_institute_name_bn">যেখানে প্রশিক্ষণ হয়েছে (প্রতিষ্ঠান)</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-6">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" form="form_training"
+                                                                    id="profile_location_bn" class="form-control"
+                                                                    placeholder="প্রশিক্ষণের স্থান লিখুন"
+                                                                    name="location_bn" data-translit-suggest
+                                                                    autocomplete="off">
+                                                                <label for="profile_location_bn">প্রশিক্ষণের স্থান</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 col-sm-6 col-lg-6">
+                                                        <div class="form-group mt-2">
+                                                            <div class="form-label-group in-border">
+                                                                <input type="text" form="form_training"
+                                                                    id="profile_effectiveness_bn" class="form-control"
+                                                                    placeholder="কার্যকারিতা লিখুন"
+                                                                    name="effectiveness_bn" data-translit-suggest
+                                                                    autocomplete="off">
+                                                                <label for="profile_effectiveness_bn">কার্যকারিতা</label>
+                                                            </div>
                                                         </div>
                                                     </div>
 
@@ -1619,7 +1680,13 @@
                                                     <div class="col-md-9 text-start p-0 py-1">
                                                         <h4> <span class="card-body-text">
                                                                 {{ $training->traning_name }}
+                                                                @if (!empty($training->traning_name_bn))
+                                                                    <span class="text-muted fs-xs">({{ $training->traning_name_bn }})</span>
+                                                                @endif
                                                                 From {{ $training->institute_name }}
+                                                                @if (!empty($training->institute_name_bn))
+                                                                    <span class="text-muted fs-xs">({{ $training->institute_name_bn }})</span>
+                                                                @endif
 
                                                             </span>
                                                         </h4>
@@ -1724,14 +1791,14 @@
                                                                                     <div
                                                                                         class="form-label-group in-border">
                                                                                         <input type="text"
-                                                                                            id="training_name"
+                                                                                            id="edit_training_name_{{ $training->id }}"
                                                                                             class="form-control"
                                                                                             placeholder="Enter Training Name"
                                                                                             name="traning_name"
+                                                                                            data-translit-to="#edit_training_name_bn_{{ $training->id }}"
                                                                                             autocomplete="off"
                                                                                             value="{{ $training->traning_name }}">
-                                                                                        <label for="tt8">Training
-                                                                                            Name</label>
+                                                                                        <label for="edit_training_name_{{ $training->id }}">Training Name</label>
                                                                                     </div>
 
                                                                                 </div>
@@ -1779,13 +1846,14 @@
                                                                                     <div
                                                                                         class="form-label-group in-border">
                                                                                         <input type="text"
-                                                                                            id="tinstitute_name"
+                                                                                            id="edit_tinstitute_name_{{ $training->id }}"
                                                                                             class="form-control"
                                                                                             placeholder="Enter Where Trained"
                                                                                             name="institute_name"
                                                                                             value="{{ $training->institute_name }}"
+                                                                                            data-translit-to="#edit_tinstitute_name_bn_{{ $training->id }}"
                                                                                             autocomplete="off">
-                                                                                        <label for="tt8">Where
+                                                                                        <label for="edit_tinstitute_name_{{ $training->id }}">Where
                                                                                             Trained</label>
                                                                                     </div>
 
@@ -1813,7 +1881,7 @@
                                                                                             name="duration"
                                                                                             autocomplete="off">
                                                                                         <label
-                                                                                            for="tt8">Duration</label>
+                                                                                            for="training_duration">Duration</label>
                                                                                     </div>
 
                                                                                 </div>
@@ -1831,7 +1899,7 @@
                                                                                             name="result"
                                                                                             autocomplete="off">
                                                                                         <label
-                                                                                            for="tt8">Result</label>
+                                                                                            for="training_result">Result</label>
                                                                                     </div>
 
                                                                                 </div>
@@ -1842,14 +1910,15 @@
                                                                                     <div
                                                                                         class="form-label-group in-border">
                                                                                         <input type="text"
-                                                                                            id="effectiveness"
+                                                                                            id="edit_effectiveness_{{ $training->id }}"
                                                                                             class="form-control"
                                                                                             placeholder="Enter Effectiveness"
                                                                                             value="{{ $training->effectiveness }}"
                                                                                             name="effectiveness"
+                                                                                            data-translit-to="#edit_effectiveness_bn_{{ $training->id }}"
                                                                                             autocomplete="off">
                                                                                         <label
-                                                                                            for="tt8">Effectiveness</label>
+                                                                                            for="edit_effectiveness_{{ $training->id }}">Effectiveness</label>
                                                                                     </div>
 
                                                                                 </div>
@@ -1860,14 +1929,15 @@
                                                                                     <div
                                                                                         class="form-label-group in-border">
                                                                                         <input type="text"
-                                                                                            id="location"
+                                                                                            id="edit_location_{{ $training->id }}"
                                                                                             value="{{ $training->location }}"
                                                                                             class="form-control"
                                                                                             placeholder="Enter location"
                                                                                             name="location"
+                                                                                            data-translit-to="#edit_location_bn_{{ $training->id }}"
                                                                                             autocomplete="off">
                                                                                         <label
-                                                                                            for="tt8">Location</label>
+                                                                                            for="edit_location_{{ $training->id }}">Location</label>
                                                                                     </div>
 
                                                                                 </div>
@@ -1883,10 +1953,79 @@
                                                                                             placeholder="Enter Certificate Upload"
                                                                                             name="certificate"
                                                                                             autocomplete="off">
-                                                                                        <label for="tt8">Certificate
+                                                                                        <label for="certificate">Certificate
                                                                                             Upload</label>
                                                                                     </div>
 
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-12 mt-3">
+                                                                                <hr class="my-2">
+                                                                                <h6 class="fw-bold mb-2 text-primary">বাংলা তথ্য</h6>
+                                                                            </div>
+
+                                                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                                                                <div class="form-group mt-2">
+                                                                                    <div class="form-label-group in-border">
+                                                                                        <input type="text"
+                                                                                            id="edit_training_name_bn_{{ $training->id }}"
+                                                                                            class="form-control"
+                                                                                            placeholder="প্রশিক্ষণের নাম লিখুন"
+                                                                                            name="traning_name_bn"
+                                                                                            value="{{ $training->traning_name_bn }}"
+                                                                                            data-translit-suggest
+                                                                                            autocomplete="off">
+                                                                                        <label for="edit_training_name_bn_{{ $training->id }}">প্রশিক্ষণের নাম</label>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                                                                <div class="form-group mt-2">
+                                                                                    <div class="form-label-group in-border">
+                                                                                        <input type="text"
+                                                                                            id="edit_tinstitute_name_bn_{{ $training->id }}"
+                                                                                            class="form-control"
+                                                                                            placeholder="প্রশিক্ষণ প্রতিষ্ঠানের নাম লিখুন"
+                                                                                            name="institute_name_bn"
+                                                                                            value="{{ $training->institute_name_bn }}"
+                                                                                            data-translit-suggest
+                                                                                            autocomplete="off">
+                                                                                        <label for="edit_tinstitute_name_bn_{{ $training->id }}">যেখানে প্রশিক্ষণ হয়েছে (প্রতিষ্ঠান)</label>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                                                                <div class="form-group mt-2">
+                                                                                    <div class="form-label-group in-border">
+                                                                                        <input type="text"
+                                                                                            id="edit_location_bn_{{ $training->id }}"
+                                                                                            class="form-control"
+                                                                                            placeholder="প্রশিক্ষণের স্থান লিখুন"
+                                                                                            name="location_bn"
+                                                                                            value="{{ $training->location_bn }}"
+                                                                                            data-translit-suggest
+                                                                                            autocomplete="off">
+                                                                                        <label for="edit_location_bn_{{ $training->id }}">প্রশিক্ষণের স্থান</label>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                                                                <div class="form-group mt-2">
+                                                                                    <div class="form-label-group in-border">
+                                                                                        <input type="text"
+                                                                                            id="edit_effectiveness_bn_{{ $training->id }}"
+                                                                                            class="form-control"
+                                                                                            placeholder="কার্যকারিতা লিখুন"
+                                                                                            name="effectiveness_bn"
+                                                                                            value="{{ $training->effectiveness_bn }}"
+                                                                                            data-translit-suggest
+                                                                                            autocomplete="off">
+                                                                                        <label for="edit_effectiveness_bn_{{ $training->id }}">কার্যকারিতা</label>
+                                                                                    </div>
                                                                                 </div>
                                                                             </div>
 
@@ -2599,6 +2738,47 @@
                 });
 
                 // Attach suggestion dropdown to Bangla fields in this modal
+                if (typeof attachBanglaInputSuggestions === 'function') {
+                    attachBanglaInputSuggestions(
+                        $modal.find('[data-translit-suggest]').toArray()
+                    );
+                }
+            });
+
+            // Bind auto-transliteration for the "Add New" training modal
+            if (typeof bindAutoTransliteration === 'function') {
+                bindAutoTransliteration('#training_name', '#profile_training_name_bn');
+                bindAutoTransliteration('#t_institute_name', '#profile_t_institute_name_bn');
+                bindAutoTransliteration('#location', '#profile_location_bn');
+                bindAutoTransliteration('#effectiveness', '#profile_effectiveness_bn');
+            }
+            if (typeof attachBanglaInputSuggestions === 'function') {
+                attachBanglaInputSuggestions('#profile_training_name_bn, #profile_t_institute_name_bn, #profile_location_bn, #profile_effectiveness_bn');
+            }
+
+            // Auto-populate Bangla fields in Training Edit modals when they open
+            $('[id^="edit_training"]').on('shown.bs.modal', function () {
+                var $modal = $(this);
+                var trainingPairs = [
+                    { en: 'input[name="traning_name"]', bn: 'input[name="traning_name_bn"]' },
+                    { en: 'input[name="institute_name"]', bn: 'input[name="institute_name_bn"]' },
+                    { en: 'input[name="location"]', bn: 'input[name="location_bn"]' },
+                    { en: 'input[name="effectiveness"]', bn: 'input[name="effectiveness_bn"]' }
+                ];
+                trainingPairs.forEach(function (pair) {
+                    var $en = $modal.find(pair.en);
+                    var $bn = $modal.find(pair.bn);
+                    if (!$bn.val() && $en.val() && typeof avroTransliterate === 'function') {
+                        var enText = $en.val();
+                        $bn.val(avroTransliterate(enText));
+                        if (typeof transliterateText === 'function') {
+                            transliterateText(enText).then(function (refined) {
+                                if (refined) $bn.val(refined);
+                            });
+                        }
+                    }
+                });
+
                 if (typeof attachBanglaInputSuggestions === 'function') {
                     attachBanglaInputSuggestions(
                         $modal.find('[data-translit-suggest]').toArray()

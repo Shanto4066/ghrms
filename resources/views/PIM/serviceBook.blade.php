@@ -344,16 +344,42 @@
     $eduStr = '—';
     if ($employee->edu_infos && $employee->edu_infos->count() > 0) {
         $highest = $employee->edu_infos->sortByDesc('passing_year')->first();
-        if ($highest && !empty($highest->degree_name)) {
+        /* if ($highest && !empty($highest->degree_name)) {
             $eduStr = $highest->degree_name . (!empty($highest->major) ? ' (' . $highest->major . ')' : '');
+        }*/
+
+        if ($highest) {
+            $degreeName = !empty($highest->degree_name_bn)
+                ? $highest->degree_name_bn
+                : $highest->degree_name;
+
+            $major = !empty($highest->major_bn)
+                ? $highest->major_bn
+                : $highest->major;
+
+            if (!empty($degreeName)) {
+                $eduStr = $degreeName . (!empty($major) ? ' (' . $major . ')' : '');
+            }
         }
     }
 
     // Training
     $trainingStr = '—';
-    if ($employee->edu_trainings && $employee->edu_trainings->count() > 0) {
+    /* if ($employee->edu_trainings && $employee->edu_trainings->count() > 0) {
         $names = $employee->edu_trainings->pluck('traning_name')->filter()->toArray();
         if (count($names) > 0) $trainingStr = implode(', ', $names);
+    }*/
+
+    if ($employee->edu_trainings && $employee->edu_trainings->count() > 0) {
+        $names = $employee->edu_trainings->map(function ($training) {
+            return !empty($training->traning_name_bn)
+                ? $training->traning_name_bn
+                : $training->traning_name;
+        })->filter()->toArray();
+
+        if (count($names) > 0) {
+            $trainingStr = implode(', ', $names);
+        }
     }
 
     // Height

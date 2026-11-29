@@ -955,8 +955,8 @@
                                     <div class="form-label-group in-border">
                                         <input type="text" id="training_name" class="form-control"
                                             form="form_training" placeholder="Enter Training Name" name="traning_name"
-                                            autocomplete="off">
-                                        <label for="tt8">Training Name</label>
+                                            data-translit-to="#training_name_bn" autocomplete="off">
+                                        <label for="training_name">Training Name</label>
                                     </div>
 
                                 </div>
@@ -992,8 +992,8 @@
                                     <div class="form-label-group in-border">
                                         <input type="text" id="t_institute_name" class="form-control"
                                             placeholder="Enter Where Trained" form="form_training"
-                                            name="institute_name" autocomplete="off">
-                                        <label for="tt8">Where Trained</label>
+                                            name="institute_name" data-translit-to="#t_institute_name_bn" autocomplete="off">
+                                        <label for="t_institute_name">Where Trained</label>
                                     </div>
 
                                 </div>
@@ -1008,7 +1008,7 @@
                                         <input type="text" id="training_duration" class="form-control"
                                             placeholder="Enter Duration" form="form_training" name="duration"
                                             autocomplete="off">
-                                        <label for="tt8">Duration</label>
+                                        <label for="training_duration">Duration</label>
                                     </div>
 
                                 </div>
@@ -1020,7 +1020,7 @@
                                         <input type="text" id="training_result" class="form-control"
                                             placeholder="Enter Result" form="form_training" name="result"
                                             autocomplete="off">
-                                        <label for="tt8">Result</label>
+                                        <label for="training_result">Result</label>
                                     </div>
 
                                 </div>
@@ -1031,8 +1031,8 @@
                                     <div class="form-label-group in-border">
                                         <input type="text" id="effectiveness" class="form-control"
                                             placeholder="Enter Effectiveness" form="form_training"
-                                            name="effectiveness" autocomplete="off">
-                                        <label for="tt8">Effectiveness</label>
+                                            name="effectiveness" data-translit-to="#effectiveness_bn" autocomplete="off">
+                                        <label for="effectiveness">Effectiveness</label>
                                     </div>
 
                                 </div>
@@ -1043,8 +1043,8 @@
                                     <div class="form-label-group in-border">
                                         <input type="text" id="location" form="form_training"
                                             class="form-control" placeholder="Enter location" name="location"
-                                            autocomplete="off">
-                                        <label for="tt8">Location</label>
+                                            data-translit-to="#location_bn" autocomplete="off">
+                                        <label for="location">Location</label>
                                     </div>
 
                                 </div>
@@ -1056,9 +1056,58 @@
                                         <input type="file" id="certificate" form="form_training"
                                             class="form-control" placeholder="Enter Certificate Upload"
                                             name="certificate" autocomplete="off">
-                                        <label for="tt8">Certificate Upload</label>
+                                        <label for="certificate">Certificate Upload</label>
                                     </div>
 
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-3">
+                                <hr class="my-2">
+                                <h6 class="fw-bold mb-2 text-primary">বাংলা তথ্য</h6>
+                            </div>
+
+                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                <div class="form-group mt-2">
+                                    <div class="form-label-group in-border">
+                                        <input type="text" form="form_training" id="training_name_bn"
+                                            class="form-control" placeholder="প্রশিক্ষণের নাম লিখুন" name="traning_name_bn"
+                                            data-translit-suggest autocomplete="off">
+                                        <label for="training_name_bn">প্রশিক্ষণের নাম</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                <div class="form-group mt-2">
+                                    <div class="form-label-group in-border">
+                                        <input type="text" form="form_training" id="t_institute_name_bn"
+                                            class="form-control" placeholder="প্রশিক্ষণ প্রতিষ্ঠানের নাম লিখুন" name="institute_name_bn"
+                                            data-translit-suggest autocomplete="off">
+                                        <label for="t_institute_name_bn">যেখানে প্রশিক্ষণ হয়েছে (প্রতিষ্ঠান)</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                <div class="form-group mt-2">
+                                    <div class="form-label-group in-border">
+                                        <input type="text" form="form_training" id="location_bn"
+                                            class="form-control" placeholder="প্রশিক্ষণের স্থান লিখুন" name="location_bn"
+                                            data-translit-suggest autocomplete="off">
+                                        <label for="location_bn">প্রশিক্ষণের স্থান</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-6 col-lg-6">
+                                <div class="form-group mt-2">
+                                    <div class="form-label-group in-border">
+                                        <input type="text" form="form_training" id="effectiveness_bn"
+                                            class="form-control" placeholder="কার্যকারিতা লিখুন" name="effectiveness_bn"
+                                            data-translit-suggest autocomplete="off">
+                                        <label for="effectiveness_bn">কার্যকারিতা</label>
+                                    </div>
                                 </div>
                             </div>
 
@@ -4725,7 +4774,38 @@
                 });
             });
 
-            // 4. Sync all English reference previews & badge counts immediately on page load
+            // 4. Training Edit Modals: Auto-populate empty Bangla fields from English values on open
+            $('[id^="edit_training"]').on('shown.bs.modal', function () {
+                var $modal = $(this);
+                var trainingPairs = [
+                    { en: 'input[name="traning_name"]', bn: 'input[name="traning_name_bn"]' },
+                    { en: 'input[name="institute_name"]', bn: 'input[name="institute_name_bn"]' },
+                    { en: 'input[name="location"]', bn: 'input[name="location_bn"]' },
+                    { en: 'input[name="effectiveness"]', bn: 'input[name="effectiveness_bn"]' }
+                ];
+                trainingPairs.forEach(function (pair) {
+                    var $en = $modal.find(pair.en);
+                    var $bn = $modal.find(pair.bn);
+                    if (!$bn.val() && $en.val() && typeof avroTransliterate === 'function') {
+                        var enText = $en.val();
+                        $bn.val(avroTransliterate(enText));
+                        if (typeof transliterateText === 'function') {
+                            transliterateText(enText).then(function (refined) {
+                                if (refined) $bn.val(refined);
+                            });
+                        }
+                    }
+                });
+            });
+
+            // 5. Training New Modal: Auto-transliteration & Suggestions
+            bindAutoTransliteration('#training_name', '#training_name_bn');
+            bindAutoTransliteration('#t_institute_name', '#t_institute_name_bn');
+            bindAutoTransliteration('#location', '#location_bn');
+            bindAutoTransliteration('#effectiveness', '#effectiveness_bn');
+            attachBanglaInputSuggestions('#training_name_bn, #t_institute_name_bn, #location_bn, #effectiveness_bn');
+
+            // 6. Sync all English reference previews & badge counts immediately on page load
             syncBanglaReferences();
             syncServiceReferences();
             updateLangSwitcher('General');
