@@ -854,8 +854,8 @@
         <tr>
             <td>{{ $fDate }}</td>
             <td>{{ $tDate }}</td>
-            <td class="c">{{ $row->leave_name }} ({{ $alloc }})</td>
-            <td class="c">{{ $used }}</td>
+            <td class="c">{{ $row->leave_name_bn ?: $row->leave_name }} ({{ $alloc }})</td>
+            <td class="c">{{ $balance }}</td>
             <td class="c">—</td>
             <td class="c">—</td>
             <td class="c">{{ $balance }}</td>

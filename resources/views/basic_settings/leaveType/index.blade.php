@@ -55,11 +55,18 @@
                                 <div class="form-label-group in-border">
                                     <input type="text" form="myform" id="leave_name" class="form-control"
                                         onkeyup="this.value = initCap(this.value);" placeholder="Enter Leave Type Name"
-                                        name="leave_name" autocomplete="off">
+                                        name="leave_name" data-translit-to="#leave_name_bn" autocomplete="off">
                                     <label for="leave_name">Leave Type Name</label>
                                 </div>
 
-                                <div class="form-label-group in-border">
+                                <div class="form-label-group in-border mt-3">
+                                    <input type="text" form="myform" id="leave_name_bn" class="form-control"
+                                        placeholder="ছুটির ধরন লিখুন (বাংলা)" name="leave_name_bn"
+                                        data-translit-suggest autocomplete="off">
+                                    <label for="leave_name_bn">ছুটির ধরন (বাংলা)</label>
+                                </div>
+
+                                <div class="form-label-group in-border mt-3">
                                     <input type="text" form="myform" id="short_code" class="form-control"
                                         placeholder="Enter Leave Short Code" name="short_code" autocomplete="off">
                                     <label for="short_code">Short Code</label>
@@ -245,7 +252,8 @@
 @endsection
 
 @section('script')
-
+    <script src="{{ asset('/resources/js/avro-v1.1.4.min.js') }}"></script>
+    <script src="{{ asset('/resources/js/bangla-transliteration.js') }}"></script>
     <script type="text/javascript">
         $("#carry_forward").change(function() {
 
@@ -307,6 +315,14 @@
             $("#leave_apply_without_balance").select2({
                 dropdownParent: $("#dept_modal")
             });
+
+            // Bangla transliteration for leave_name
+            if (typeof bindAutoTransliteration === 'function') {
+                bindAutoTransliteration('#leave_name', '#leave_name_bn');
+            }
+            if (typeof attachBanglaInputSuggestions === 'function') {
+                attachBanglaInputSuggestions('#leave_name_bn');
+            }
 
             $("#max_days_apply").change(function() {
                 const choose_data = $(this).val();
@@ -483,7 +499,14 @@
                 },
                 {
                     data: 'leave_name',
-                    name: 'leave_name'
+                    name: 'leave_name',
+                    render: function(data, type, row) {
+                        var html = '<div class="fw-medium">' + (data || '') + '</div>';
+                        if (row.leave_name_bn) {
+                            html += '<div class="text-muted" style="font-size:0.85em;">' + row.leave_name_bn + '</div>';
+                        }
+                        return html;
+                    }
                 },
                 {
                     data: 'number_of_days',
@@ -537,7 +560,8 @@
                 {
                     render: function(data, type, row) {
                         var idd = "'" + row.id + "'";
-                        var vname_en = "'" + row.leave_name + "'";
+                        var vname_en = "'" + (row.leave_name ? row.leave_name.replace(/'/g, "\\'" ) : '') + "'";
+                        var vname_bn = "'" + (row.leave_name_bn ? row.leave_name_bn.replace(/'/g, "\\'" ) : '') + "'";
                         var number_of_days = "'" + row.number_of_days + "'";
                         var short_code = "'" + row.short_code + "'";
                         var gender_specification = "'" + row.gender_specification + "'";
@@ -555,7 +579,7 @@
                         html += '<div class="row justify-content-center align-items-center">';
                         html +=
                             '<button type="button" class="btn btn-sm btn-primary hvr-grow m-1" style="width: 80px" onclick="edit_model(' +
-                            idd + ',' + vname_en + ',' + number_of_days + ',' + short_code + ',' +
+                            idd + ',' + vname_en + ',' + vname_bn + ',' + number_of_days + ',' + short_code + ',' +
                             gender_specification + ',' + maximum_days_for_carry_fwd + ',' +
                             how_many_months + ',' + carry_forward + ',' + emp_type_id +','+ max_days_apply +','+ responsible_person +','+exclude_leave_days+','+leave_apply_without_balance+','+deny_leave_in_betweens+ ');">';
                         html += '<i class="ri-arrow-up-line"></i> | EDIT</button>';
@@ -571,7 +595,7 @@
         });
 
         //Edit Model
-        function edit_model(idd, name, number_of_days, short_code, gender_specification, maximum_days_for_carry_fwd,
+        function edit_model(idd, name, name_bn, number_of_days, short_code, gender_specification, maximum_days_for_carry_fwd,
             how_many_months, carry_forward, emp_type_id, max_days_apply,responsible_person,exclude_leave_days,leave_apply_without_balance,deny_leave_in_betweens) {
 
             if(max_days_apply > 0 ){
@@ -592,6 +616,7 @@
             }
 
             document.getElementById("leave_name").value = name;
+            document.getElementById("leave_name_bn").value = name_bn || '';
             document.getElementById("number_of_days").value = number_of_days;
             document.getElementById("id").value = idd;
             document.getElementById("short_code").value = short_code;

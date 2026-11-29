@@ -61,6 +61,7 @@ class LeaveTypeController extends Controller
             $leaveTypes = LeaveType::find($rowId);
 
             $leaveTypes->leave_name   = $request->leave_name;
+            $leaveTypes->leave_name_bn   = $request->leave_name_bn;
             $leaveTypes->number_of_days   = $request->number_of_days;
             $leaveTypes->short_code   = $request->short_code;
             $leaveTypes->gender_specification   = $request->gender_specification;
@@ -102,6 +103,7 @@ class LeaveTypeController extends Controller
 
             $leaveTypes = new LeaveType;
             $leaveTypes->leave_name   = $request->leave_name;
+            $leaveTypes->leave_name_bn   = $request->leave_name_bn;
             $leaveTypes->number_of_days   = $request->number_of_days;
             $leaveTypes->short_code   = $request->short_code;
             $leaveTypes->gender_specification   = $request->gender_specification;
