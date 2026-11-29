@@ -1075,7 +1075,7 @@
 
 <script>
 (function () {
-    var TARGET_BLANK_H = 36; // Target empty row height in px for A4
+    var TARGET_BLANK_H = 32; // Target empty row height in px for A4
     var MIN_BLANK_H    = 26; // Minimum comfortable empty row height in px
 
     var SECTION_LABELS = {
@@ -1215,7 +1215,7 @@
                 tbody.innerHTML = '';
 
                 // Leave 2px safety margin so bottom border never clips or touches footer
-                var maxTableH = Math.floor(wide.clientHeight - 2);
+                var maxTableH = Math.floor(wide.clientHeight - 14);
                 if (maxTableH <= 0) return;
 
                 // 1. Place data rows at their natural ("necessary") content size

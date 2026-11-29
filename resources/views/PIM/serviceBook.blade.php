@@ -1230,7 +1230,7 @@
                 tbody.innerHTML = '';
 
                 // Leave 2px safety margin so bottom border never clips or touches footer
-                var maxTableH = Math.floor(wide.clientHeight - 2);
+                var maxTableH = Math.floor(wide.clientHeight - 14);
                 if (maxTableH <= 0) return;
 
                 // 1. Place data rows at their natural ("necessary") content size
