@@ -1506,6 +1506,27 @@
                             <div class="col-md-6 col-sm-6 col-lg-4">
                                 <div class="form-group mt-3">
                                     <div class="form-label-group in-border">
+                                        <select class="custom-select w-100 form-control select2"
+                                            id="salary_designation_id" name="designation_id">
+                                            <option value="">Choose...</option>
+                                            @foreach ($designations as $designation)
+                                                <option
+                                                    @isset($emp)
+                                                        {{ ($emp->designation_id == $designation->id) ? 'selected' : '' }}
+                                                    @endisset
+                                                    value="{{ $designation->id }}"
+                                                    data-bn="{{ $designation->desig_name_bn ?? '' }}">
+                                                    {{ $designation->desig_name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        <label for="salary_designation_id">Designation</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-lg-4">
+                                <div class="form-group mt-3">
+                                    <div class="form-label-group in-border">
                                         <select class="form-control" id="salary_status" name="status" required>
                                             <option value="1" selected>Active</option>
                                             <option value="2">Inactive</option>
@@ -2060,6 +2081,12 @@
 
             $("#employee_status_id_1").select2({
                 dropdownParent: $("#new-employment-modal")
+            });
+
+            $('#salary_designation_id').select2({
+                dropdownParent: $('#new-salary-modal'),
+                width: '100%',
+                placeholder: 'Choose...'
             });
 
 
@@ -3004,7 +3031,7 @@
                         var actionBtns = ActionButton.group([
                             { type: 'statement', tooltip: 'Statement', onClick: 'salaryStatement(event,' + sm.id + ',' + empId + ')' },
                             { type: 'config', tooltip: 'Configure Salary', onClick: 'prepareSalary(' + sm.id + ',' + empId + ',' + empName + ',' + sm.gross_salary + ',\'' + effectiveFrom + '\')' },
-                            (sm.status == 1 || sm.status == 3) ? { type: 'edit', tooltip: 'Edit', onClick: 'editSalary(' + sm.id + ',' + sm.gross_salary + ',\'' + sm.entry_type + '\',\'' + sm.effective_from + '\',' + sm.status + ')' } : null,
+                            (sm.status == 1 || sm.status == 3) ? { type: 'edit', tooltip: 'Edit', onClick: 'editSalary(' + sm.id + ',' + sm.gross_salary + ',\'' + sm.entry_type + '\',\'' + sm.effective_from + '\',' + sm.status + ',' + (sm.designation_id || 'null') + ')' } : null,
                             (sm.status == 1) ? { type: 'delete', tooltip: 'Delete' } : null
                         ]);
 
@@ -3074,6 +3101,7 @@
             var status = $('#salary_status').val();
             //change effective_from to date format
             effective_from = moment(effective_from).format("YYYY-MM-DD");
+            var designation_id = $('#salary_designation_id').val();
 
             if (!gross_salary || !entry_type || !effective_from || !status) {
                 message('All fields are required!', '#FF0000', 'white', 'error', 'Error');
@@ -3091,7 +3119,8 @@
                     entry_type: entry_type,
                     effective_from: effective_from,
                     status: status,
-                    SalaryId: SalaryId
+                    SalaryId: SalaryId,
+                    designation_id: designation_id
                 },
                 beforeSend: function() {
                     // Optionally show a loader
@@ -3201,6 +3230,7 @@
             $('#entry_type').val(entry_type);
             $('#effective_from').val(date_format(effective_from));
             $('#salary_status').val(status || 1);
+            $('#salary_designation_id').val(designation_id || '{{ $emp->designation_id ?? '' }}').trigger('change');
             $('#salary-modal-title').text('Edit Salary');
             $('#new-salary-modal').modal('show');
         }
@@ -3210,6 +3240,7 @@
             $('#form_salary')[0].reset();
             $('#SalaryId').val(0);
             $('#salary_status').val(1);
+            $('#salary_designation_id').val('{{ $emp->designation_id ?? '' }}').trigger('change');
             $('#salary-modal-title').html('<i class="fa fa-dollar-sign me-2"></i> Add New Salary');
         });
 

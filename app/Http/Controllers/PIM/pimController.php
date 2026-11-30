@@ -87,6 +87,7 @@ class pimController extends Controller
             ->where('sm.emp_mid', $emp)
             ->orderBy('sm.effective_from')
             ->get();
+        // dd($salaryHistory);
 
         // Salary breakdown by salary_ms id (check service_book_salary_ds first, fall back to salary_ds)
         $salaryMids = $salaryHistory->pluck('id')->filter()->values();
@@ -338,7 +339,7 @@ class pimController extends Controller
     public function SalaryHistory(Request $request)
     {
         $empSalaryIncrements = DB::table('salary_ms')
-            ->selectRaw('id,emp_mid,entry_type,
+            ->selectRaw('id,emp_mid,designation_id,entry_type,
                 gross_salary,
                 status,
                 effective_from,
@@ -553,7 +554,7 @@ class pimController extends Controller
             // Snapshot employee details into salary_ms
             $salary_master->emp_code       = $emp->emp_code ?? null;
             $salary_master->full_name      = $emp->full_name ?? null;
-            $salary_master->designation_id = $emp->designation_id ?? null;
+            $salary_master->designation_id = $request->designation_id ?? $emp->designation_id ?? null;
 
             $grossChanged = $isNew || ((float) $salary_master->gross_salary !== (float) $request->gross_salary);
 
@@ -856,6 +857,9 @@ class pimController extends Controller
                         'spouse_name_bn'       => $request->spouse_name_bn,
                         'present_address_bn'   => $request->present_address_bn,
                         'permanent_address_bn' => $request->permanent_address_bn,
+                        'dob_bn'         => $request->dob_bn,
+                        'nid_bn'         => $request->nid_bn,
+                        'blood_group_bn' => $request->blood_group_bn,
                     ]
                 );
 
