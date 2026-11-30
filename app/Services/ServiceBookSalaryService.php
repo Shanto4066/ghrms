@@ -29,7 +29,9 @@ class ServiceBookSalaryService
             ->get();
 
         if ($payrollMaster->isEmpty()) {
-            return;
+            throw new \Exception(
+                "Salary distribution policy is not configured for this company ({$companyType} ID: {$companyId}). Please set distribution policy first for this company."
+            );
         }
 
         $policyDetails = $payrollMaster
@@ -40,7 +42,9 @@ class ServiceBookSalaryService
             : collect();
 
         if ($policyDetails->isEmpty()) {
-            return;
+            throw new \Exception(
+                "Salary policy items are not configured for this company ({$companyType} ID: {$companyId}). Please configure policy details first."
+            );
         }
 
         // 2. Clean up previous distribution if any exists for this salary_mid

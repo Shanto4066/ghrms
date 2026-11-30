@@ -767,10 +767,28 @@ $(document).ready(function(){
             $('.col-from-header, .col-from').addClass('d-none');
             $('.col-field-header, .col-field').removeClass('col-md-2').addClass('col-md-3');
             $('.col-to-header, .col-to').removeClass('col-md-4').addClass('col-md-7');
+
+            var todayFormatted = moment().format('DD-MMM-YYYY');
+            $('#actDate').val(todayFormatted).trigger('change');
+            $('#actDate').prop('readonly', true).css({
+                'pointer-events': 'none',
+                'background-color': '#e9ecef'
+            });
+
+            $('#sameAsEffDate').prop('checked', false).prop('disabled', true);
+            $('#sameAsEffDate').closest('.form-check').addClass('d-none');
         } else {
             $('.col-from-header, .col-from').removeClass('d-none');
             $('.col-field-header, .col-field').removeClass('col-md-3').addClass('col-md-2');
             $('.col-to-header, .col-to').removeClass('col-md-7').addClass('col-md-4');
+
+            $('#actDate').prop('readonly', false).css({
+                'pointer-events': '',
+                'background-color': '#fff'
+            });
+
+            $('#sameAsEffDate').prop('disabled', false);
+            $('#sameAsEffDate').closest('.form-check').removeClass('d-none');
         }
         updateSummary();
     }
@@ -862,9 +880,9 @@ $(document).ready(function(){
                 problem = 'Set the date the portal should apply the transfer.';
             } else if (actM && actM.isBefore(moment(), 'day')) {
                 problem = 'Portal apply date cannot be earlier than today.'; // <-- Add this check
-            } else if (distState() === 'required') {
+            } else if (!isOld && distState() === 'required') {
                 problem = 'Salary or company changes — configure the salary distribution.';
-            } else if (distState() === 'stale') {
+            } else if (!isOld && distState() === 'stale') {
                 problem = 'Salary or company changed — review the salary distribution again.';
             }
         }

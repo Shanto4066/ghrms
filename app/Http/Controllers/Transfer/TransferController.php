@@ -82,6 +82,35 @@ class TransferController extends Controller
             return response()->json(['messege' => $error, 'types' => 'e'], 422);
         }
 
+        // If gross_salary is provided and no manual distribution was configured
+        $grossDetail = collect($request->changes)->firstWhere('field_name', 'gross_salary');
+        $hasDistribution = !empty($request->input('distribution', []));
+
+        if ($grossDetail && !$hasDistribution) {
+            // Resolve target company
+            $compTypeDetail = collect($request->changes)->firstWhere('field_name', 'company_type');
+            $compIdDetail   = collect($request->changes)->firstWhere('field_name', 'company_id');
+            
+            $emp = Emp::find($request->emp_id);
+            $targetCompanyType = $compTypeDetail['to_value'] ?? $emp?->company_type;
+            $targetCompanyId   = $compIdDetail['to_value'] ?? $emp?->company_id;
+
+            $hasPolicy = DB::table('payroll_masters as pm')
+                ->join('payroll_details as pd', 'pm.id', '=', 'pd.payroll_master_id')
+                ->where('pm.company_type', $targetCompanyType)
+                ->where('pm.company_id', $targetCompanyId)
+                ->where('pm.status', 1)
+                ->where('pd.status', 1)
+                ->exists();
+
+            if (! $hasPolicy) {
+                return response()->json([
+                    'messege' => 'Salary distribution policy is not configured for this company. Please set distribution policy first for this company.',
+                    'types'   => 'e',
+                ], 422);
+            }
+        }
+
         try {
             DB::beginTransaction();
 
@@ -131,7 +160,7 @@ class TransferController extends Controller
             DB::rollBack();
             Log::error('Transfer update error: ' . $e->getMessage());
             return response()->json([
-                'messege' => 'Failed to update transfer.',
+                'messege' =>  $e->getMessage(),
                 'types'   => 'e',
             ]);
         }
@@ -251,6 +280,34 @@ class TransferController extends Controller
         if ($error = $this->distributionError($request)) {
             return response()->json(['messege' => $error, 'types' => 'e'], 422);
         }
+        // If gross_salary is provided and no manual distribution was configured
+        $grossDetail = collect($request->changes)->firstWhere('field_name', 'gross_salary');
+        $hasDistribution = !empty($request->input('distribution', []));
+
+        if ($grossDetail && !$hasDistribution) {
+            // Resolve target company
+            $compTypeDetail = collect($request->changes)->firstWhere('field_name', 'company_type');
+            $compIdDetail   = collect($request->changes)->firstWhere('field_name', 'company_id');
+            
+            $emp = Emp::find($request->emp_id);
+            $targetCompanyType = $compTypeDetail['to_value'] ?? $emp?->company_type;
+            $targetCompanyId   = $compIdDetail['to_value'] ?? $emp?->company_id;
+
+            $hasPolicy = DB::table('payroll_masters as pm')
+                ->join('payroll_details as pd', 'pm.id', '=', 'pd.payroll_master_id')
+                ->where('pm.company_type', $targetCompanyType)
+                ->where('pm.company_id', $targetCompanyId)
+                ->where('pm.status', 1)
+                ->where('pd.status', 1)
+                ->exists();
+
+            if (! $hasPolicy) {
+                return response()->json([
+                    'messege' => 'Salary distribution policy is not configured for this company. Please set distribution policy first for this company.',
+                    'types'   => 'e',
+                ], 422);
+            }
+        }
         try {
             DB::beginTransaction();
             $transferType = (int) ($request->transfer_type ?? 1);
@@ -284,7 +341,7 @@ class TransferController extends Controller
             DB::rollBack();
             Log::error('Transfer store error: ' . $e->getMessage());
             return response()->json([
-                'messege' => 'Failed to save transfer.',
+                'messege' =>  $e->getMessage(),
                 'types'   => 'e',
             ]);
         }
@@ -585,6 +642,9 @@ class TransferController extends Controller
     /** Returns an error message when the distribution is missing or does not add up, null when valid. */
     private function distributionError(Request $request)
     {
+        if ((int) $request->transfer_type === 2 && empty($request->input('distribution', []))) {
+            return null;
+        }
         if (!$this->needsDistribution($request)) {
             return null;
         }
@@ -631,6 +691,9 @@ class TransferController extends Controller
     private function saveDistribution(EmpTransfer $transfer, Request $request)
     {
         $transfer->salaryDistributions()->delete();
+        if (empty($request->input('distribution', []))) {
+            return;
+        }
         if (!$this->needsDistribution($request)) {
             return;
         }

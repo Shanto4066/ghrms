@@ -119,7 +119,7 @@ class EmpTransfer extends Model
         if ($distribution->isNotEmpty()) {
             // Gross = sum of company amounts, so emps, salary_ms and salary_ds always agree.
             $gross = $distribution->unique(fn($r) => $r->company_type . '_' . $r->company_id)->sum('company_amount');
-        }
+        } 
 
         // 1. Only update the employee's current record in `emps` if it is a NEW transfer
         if (! $isOld) {
@@ -142,6 +142,14 @@ class EmpTransfer extends Model
         // 2. If salary distribution exists, create the salary records
         if ($distribution->isNotEmpty()) {
             $this->createSalaryFromDistribution($emp, $distribution, $gross, $isOld);
+        } else {
+            // Fallback: if no distribution provided, check if gross_salary was provided in transfer fields
+            $grossDetail = $this->details->firstWhere('field_name', 'gross_salary');
+            $grossVal = $grossDetail && is_numeric($grossDetail->to_value) ? (float) $grossDetail->to_value : null;
+
+            if ($grossVal !== null && $grossVal > 0) {
+                $this->createSalaryFromGross($emp, $grossVal, $isOld);
+            }
         }
 
         $transferDetails = [];
@@ -294,6 +302,64 @@ class EmpTransfer extends Model
             $salaryMid,
             $salaryEmp,
             (float) $gross,
+            $this->effective_date,
+            $createdBy,
+            $salaryStatus
+        );
+    }
+
+    /**
+     * Create salary_ms and populate service_book_salary_ds when no manual distribution
+     * is configured, using the employee/transfer company policy.
+     */
+    private function createSalaryFromGross(Emp $emp, float $gross, bool $isOld = false): void
+    {
+        $now          = now();
+        $createdBy    = auth()->id() ?? $this->created_by_user_id;
+        $salaryStatus = $isOld ? 2 : 1; // 2 = Inactive (historical), 1 = Active
+
+        // For regular transfers, mark previously active salary as Inactive.
+        // For old transfers, preserve the employee's current active salary.
+        if (! $isOld) {
+            DB::table('salary_ms')
+                ->where('emp_mid', $emp->id)
+                ->where('status', 1)
+                ->update(['status' => 2, 'updated_by' => $createdBy, 'updated_at' => $now]);
+        }
+
+        // Resolve snapshot employee code and designation
+        $designationId = $this->details->firstWhere('field_name', 'designation_id')?->to_value ?? $emp->designation_id;
+        $empCode       = $this->details->firstWhere('field_name', 'emp_code')?->to_value ?? $emp->emp_code;
+
+        // 1. Populate salary_ms
+        $salaryMid = DB::table('salary_ms')->insertGetId([
+            'emp_mid'        => $emp->id,
+            'emp_code'       => $empCode,
+            'designation_id' => $designationId,
+            'full_name'      => $emp->full_name,
+            'gross_salary'   => $gross,
+            'effective_from' => $this->effective_date,
+            'entry_type'     => self::SALARY_ENTRY_TYPE,
+            'status'         => $salaryStatus,
+            'created_by'     => $createdBy,
+            'created_at'     => $now,
+            'updated_at'     => $now,
+        ]);
+
+        // 2. Clone employee with the transfer company snapshot to look up the correct policy
+        $salaryEmp = clone $emp;
+        if ($isOld) {
+            $salaryEmp->company_type   = $this->details->firstWhere('field_name', 'company_type')?->to_value ?? $emp->company_type;
+            $salaryEmp->company_id     = $this->details->firstWhere('field_name', 'company_id')?->to_value ?? $emp->company_id;
+            $salaryEmp->designation_id = $designationId;
+            $salaryEmp->emp_code       = $empCode;
+        }
+
+        // 3. Populate service_book_salary_ds using the policy
+        ServiceBookSalaryService::populateForSalaryMaster(
+            $salaryMid,
+            $salaryEmp,
+            $gross,
             $this->effective_date,
             $createdBy,
             $salaryStatus
