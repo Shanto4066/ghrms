@@ -3224,7 +3224,7 @@
             loadSalaryHistory();
         }
 
-        function editSalary(id, gross_salary, entry_type, effective_from, status) {
+        function editSalary(id, gross_salary, entry_type, effective_from, status, designation_id) {
             $('#SalaryId').val(id);
             $('#gross_salary').val(gross_salary);
             $('#entry_type').val(entry_type);
