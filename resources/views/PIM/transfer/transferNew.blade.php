@@ -149,7 +149,7 @@
             position: relative;
         }
         .select2-container--default .select2-selection--single .select2-selection__rendered {
-            color: #1e293b
+            color: #1e293b;
             padding-left: 12px;
             padding-right: 55px;
             line-height: normal;
@@ -383,10 +383,28 @@
                     </div>
                 </div> -->
                 <div class="card-box" id="detailsCard" style="display:none">
-                    <div class="row align-items-center py-2 px-3 border-bottom text-uppercase" style="font-size: 12px; font-weight: 600; color: #718096;">
+                    <!-- Header with Old Transfer Toggle -->
+                    <div class="d-flex align-items-center justify-content-between pb-2 mb-2 border-bottom">
+                        <span class="text-uppercase" style="font-size: 13px; font-weight: 700; color: #4a5568;">Transfer Fields</span>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" id="isOldTransfer" style="cursor: pointer; width: 35px; height: 18px;">
+                            <label class="form-check-label fw-semibold text-muted ms-1" for="isOldTransfer" style="cursor: pointer; font-size: 13px;">
+                                Old Transfer
+                            </label>
+                        </div>
+                    </div>
+                    <!-- <div class="row align-items-center py-2 px-3 border-bottom text-uppercase" style="font-size: 12px; font-weight: 600; color: #718096;">
                         <div class="col-md-2 col-12">Field</div>
                         <div class="col-md-4 col-12">From (current)</div>
                         <div class="col-md-4 col-10" style="color: #667eea;">To (leave as-is to keep)</div>
+                        <div class="col-md-2 col-2 text-center"></div>
+                    </div>
+                    <div id="detailRows"></div> -->
+                    <!-- Column Headers with IDs/Classes for responsive width toggling -->
+                    <div class="row align-items-center py-2 px-3 border-bottom text-uppercase" style="font-size: 12px; font-weight: 600; color: #718096;">
+                        <div class="col-md-2 col-12 col-field-header">Field</div>
+                        <div class="col-md-4 col-12 col-from-header">From (current)</div>
+                        <div class="col-md-4 col-10 col-to-header" style="color: #667eea;">To (leave as-is to keep)</div>
                         <div class="col-md-2 col-2 text-center"></div>
                     </div>
                     <div id="detailRows"></div>
@@ -694,14 +712,22 @@ $(document).ready(function(){
                 ctl = '<input class="form-control to-field" id="to-'+f.k+'" data-field="'+f.k+'" type="'+(f.type||'text')+'" placeholder="No change"'+(f.type==='number'?' min="0"':'')+'>';
             }
 
-            // html += '<div class="detail-row" id="row-'+f.k+'"><label>'+f.label+'</label>' +
-            //     '<span class="cur">'+curDisplay+'</span>'+ctl+
-            //     '<span><span class="badge-status badge-scheduled" id="flag-'+f.k+'" style="display:none">Changed</span></span></div>';
+            // html += '<div class="row align-items-center detail-row py-2 px-3" id="row-'+f.k+'">' +
+            //     '<div class="col-md-2 col-12 mb-1 mb-md-0"><label class="mb-0 fw-medium text-dark" style="font-size:14px;">'+f.label+'</label></div>' +
+            //     '<div class="col-md-4 col-12 mb-2 mb-md-0 text-truncate"><span class="cur text-muted" style="font-size:14px;">'+curDisplay+'</span></div>' +
+            //     '<div class="col-md-4 col-10" style="min-width:0;">' + ctl + '</div>' +
+            //     '<div class="col-md-2 col-2 text-center"><span class="badge-status badge-scheduled" id="flag-'+f.k+'" style="display:none">Changed</span></div>' +
+            // '</div>';
+
+            var isOld = $('#isOldTransfer').is(':checked');
+            var colField = isOld ? 'col-md-3' : 'col-md-2';
+            var colFrom  = isOld ? 'd-none' : 'col-md-4';
+            var colTo    = isOld ? 'col-md-7' : 'col-md-4';
 
             html += '<div class="row align-items-center detail-row py-2 px-3" id="row-'+f.k+'">' +
-                '<div class="col-md-2 col-12 mb-1 mb-md-0"><label class="mb-0 fw-medium text-dark" style="font-size:14px;">'+f.label+'</label></div>' +
-                '<div class="col-md-4 col-12 mb-2 mb-md-0 text-truncate"><span class="cur text-muted" style="font-size:14px;">'+curDisplay+'</span></div>' +
-                '<div class="col-md-4 col-10" style="min-width:0;">' + ctl + '</div>' +
+                '<div class="' + colField + ' col-12 mb-1 mb-md-0 col-field"><label class="mb-0 fw-medium text-dark" style="font-size:14px;">'+f.label+'</label></div>' +
+                '<div class="' + colFrom + ' col-12 mb-2 mb-md-0 text-truncate col-from"><span class="cur text-muted" style="font-size:14px;">'+curDisplay+'</span></div>' +
+                '<div class="' + colTo + ' col-10 col-to" style="min-width:0;">' + ctl + '</div>' +
                 '<div class="col-md-2 col-2 text-center"><span class="badge-status badge-scheduled" id="flag-'+f.k+'" style="display:none">Changed</span></div>' +
             '</div>';
         });
@@ -735,6 +761,24 @@ $(document).ready(function(){
         });
     }
 
+    function applyOldTransferUI() {
+        var isOld = $('#isOldTransfer').is(':checked');
+        if (isOld) {
+            $('.col-from-header, .col-from').addClass('d-none');
+            $('.col-field-header, .col-field').removeClass('col-md-2').addClass('col-md-3');
+            $('.col-to-header, .col-to').removeClass('col-md-4').addClass('col-md-7');
+        } else {
+            $('.col-from-header, .col-from').removeClass('d-none');
+            $('.col-field-header, .col-field').removeClass('col-md-3').addClass('col-md-2');
+            $('.col-to-header, .col-to').removeClass('col-md-7').addClass('col-md-4');
+        }
+        updateSummary();
+    }
+
+    $('#isOldTransfer').on('change', function() {
+        applyOldTransferUI();
+    });
+
     // ===== SUMMARY & VALIDATION =====
     function getChanges(){
         if(!selectedEmp) return [];
@@ -744,13 +788,25 @@ $(document).ready(function(){
             var v = el.val() ? el.val().trim() : '';
             var changed = false;
 
-            // Accurate change detection for company using key (e.g. SBU_1):
-            if (f.k === 'company_id') {
-                var curCompanyKey = selectedEmp.company_type + '_' + selectedEmp.company_id;
-                changed = v !== '' && v !== curCompanyKey;
+            var isOld = $('#isOldTransfer').is(':checked');
+            if (isOld) {
+                changed = (v !== '');
             } else {
-                changed = v !== '' && v !== String(selectedEmp[f.k] || '');
+                if (f.k === 'company_id') {
+                    var curCompanyKey = selectedEmp.company_type + '_' + selectedEmp.company_id;
+                    changed = v !== '' && v !== curCompanyKey;
+                } else {
+                    changed = v !== '' && v !== String(selectedEmp[f.k] || '');
+                }
             }
+
+            // Accurate change detection for company using key (e.g. SBU_1):
+            // if (f.k === 'company_id') {
+            //     var curCompanyKey = selectedEmp.company_type + '_' + selectedEmp.company_id;
+            //     changed = v !== '' && v !== curCompanyKey;
+            // } else {
+            //     changed = v !== '' && v !== String(selectedEmp[f.k] || '');
+            // }
 
             $('#row-'+f.k).toggleClass('changed', changed);
             if(changed) $('#flag-'+f.k).show(); else $('#flag-'+f.k).hide();
@@ -783,6 +839,7 @@ $(document).ready(function(){
     }
 
     function updateSummary(){
+        var isOld = $('#isOldTransfer').is(':checked');
         var changes = getChanges();
         // var eff = $('#effDate').val(), act = $('#actDate').val();
         var eff = $('#effDate').val(), act = $('#actDate').val();
@@ -820,7 +877,10 @@ $(document).ready(function(){
 
         var cHtml = '';
         changes.forEach(function(c){
-            cHtml += '<div class="change-chip"><div class="ck">'+c.label+'</div><div class="cf">'+c.fromDisplay+'</div><div class="ct">'+c.toDisplay+'</div></div>';
+            // cHtml += '<div class="change-chip"><div class="ck">'+c.label+'</div><div class="cf">'+c.fromDisplay+'</div><div class="ct">'+c.toDisplay+'</div></div>';
+            cHtml += '<div class="change-chip"><div class="ck">'+c.label+'</div>' +
+                (isOld ? '' : '<div class="cf">'+c.fromDisplay+'</div>') +
+                '<div class="ct">'+c.toDisplay+'</div></div>';
         });
         $('#changesList').html(cHtml);
 
@@ -893,6 +953,10 @@ $(document).ready(function(){
 
     $('#resetBtn').click(function(){
         if (isEditMode && transferData) {
+            if (transferData.transfer_type == 2) {
+                $('#isOldTransfer').prop('checked', true);
+                applyOldTransferUI();
+            }
             $('#effDate').val(transferData.effective_date).trigger('change');
             $('#actDate').val(transferData.action_date).trigger('change');
             if (transferData.effective_date && transferData.effective_date === transferData.action_date) {
@@ -1400,25 +1464,58 @@ $(document).ready(function(){
 
     // ===== SAVE =====
     $('#saveBtn').click(function(){
+        var isOldTransfer = $('#isOldTransfer').is(':checked');
+        var transferType = isOldTransfer ? 2 : 1;
         var changes = getChanges();
         // Transform company key into both company_id and company_type
         var changesPayload = [];
+        // changes.forEach(function(c){
+        //     if (c.k === 'company_id') {
+        //         var comp = DATA.companies.find(function(item){ return item.key === c.to; });
+        //         if (comp) {
+        //             changesPayload.push({field_name: 'company_id', from_value: String(selectedEmp.company_id), to_value: String(comp.id)});
+        //             changesPayload.push({field_name: 'company_type', from_value: String(selectedEmp.company_type), to_value: comp.type});
+        //         }
+        //     } else {
+        //         changesPayload.push({field_name: c.k, from_value: String(c.from || ''), to_value: c.to});
+        //     }
+        // });
         changes.forEach(function(c){
             if (c.k === 'company_id') {
                 var comp = DATA.companies.find(function(item){ return item.key === c.to; });
                 if (comp) {
-                    changesPayload.push({field_name: 'company_id', from_value: String(selectedEmp.company_id), to_value: String(comp.id)});
-                    changesPayload.push({field_name: 'company_type', from_value: String(selectedEmp.company_type), to_value: comp.type});
+                    changesPayload.push({
+                        field_name: 'company_id', 
+                        from_value: isOldTransfer ? null : String(selectedEmp.company_id), 
+                        to_value: String(comp.id)
+                    });
+                    changesPayload.push({
+                        field_name: 'company_type', 
+                        from_value: isOldTransfer ? null : String(selectedEmp.company_type), 
+                        to_value: comp.type
+                    });
                 }
             } else {
-                changesPayload.push({field_name: c.k, from_value: String(c.from || ''), to_value: c.to});
+                changesPayload.push({
+                    field_name: c.k, 
+                    from_value: isOldTransfer ? null : String(c.from || ''), 
+                    to_value: c.to
+                });
             }
         });
-        var payload = {
+        // var payload = {
+        //     _token: CSRF,
+        //     emp_id: selectedEmp.id,
+        //     // effective_date: $('#effDate').val(),
+        //     // action_date: $('#actDate').val(),
+        //     effective_date: $('#effDate').val() ? moment($('#effDate').val(), 'DD-MMM-YYYY').format('YYYY-MM-DD') : '',
+        //     action_date: $('#actDate').val() ? moment($('#actDate').val(), 'DD-MMM-YYYY').format('YYYY-MM-DD') : '',
+        //     changes: changesPayload
+        // };
+         var payload = {
             _token: CSRF,
             emp_id: selectedEmp.id,
-            // effective_date: $('#effDate').val(),
-            // action_date: $('#actDate').val(),
+            transfer_type: transferType, // <-- Added
             effective_date: $('#effDate').val() ? moment($('#effDate').val(), 'DD-MMM-YYYY').format('YYYY-MM-DD') : '',
             action_date: $('#actDate').val() ? moment($('#actDate').val(), 'DD-MMM-YYYY').format('YYYY-MM-DD') : '',
             changes: changesPayload
@@ -1529,6 +1626,10 @@ $(document).ready(function(){
 
     // ===== INITIALIZE EDIT MODE IF APPLICABLE =====
     if (isEditMode && transferData && transferData.employee) {
+        if (transferData.transfer_type == 2) {
+            $('#isOldTransfer').prop('checked', true);
+            applyOldTransferUI();
+        }
         selectedEmp = transferData.employee;
         showSelectedEmployee();
 

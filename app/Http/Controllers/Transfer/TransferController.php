@@ -60,6 +60,7 @@ class TransferController extends Controller
 
         $transferData = [
             'id'             => $transfer->id,
+            'transfer_type'  => $transfer->transfer_type ?? 1,
             'effective_date' => Carbon::parse($transfer->effective_date)->format('d-M-Y'),
             'action_date'    => Carbon::parse($transfer->action_date)->format('d-M-Y'),
             'employee'       => $employeeData,
@@ -93,8 +94,11 @@ class TransferController extends Controller
                 ]);
             }
 
+            $transferType = (int) ($request->transfer_type ?? $transfer->transfer_type ?? 1);
+
             // Update transfer header
             $transfer->update([
+                'transfer_type'  => $transferType,
                 'effective_date' => $request->effective_date,
                 'action_date'    => $request->action_date,
                 'status'         => Carbon::parse($request->action_date)->lte(Carbon::today()) ? 'Applied' : 'Scheduled',
@@ -106,7 +110,7 @@ class TransferController extends Controller
                 EmpTransferDetail::create([
                     'emp_transfer_id' => $transfer->id,
                     'field_name'      => $change['field_name'],
-                    'from_value'      => $change['from_value'] ?? null,
+                    'from_value'      => $transferType === 2 ? null : ($change['from_value'] ?? null),
                     'to_value'        => $change['to_value'],
                 ]);
             }
@@ -249,8 +253,10 @@ class TransferController extends Controller
         }
         try {
             DB::beginTransaction();
+            $transferType = (int) ($request->transfer_type ?? 1);
             $transfer = EmpTransfer::create([
                 'emp_id'             => $request->emp_id,
+                'transfer_type'      => $transferType,
                 'effective_date'     => $request->effective_date,
                 'action_date'        => $request->action_date,
                 'status'             => Carbon::parse($request->action_date)->lte(Carbon::today()) ? 'Applied' : 'Scheduled',
@@ -260,7 +266,7 @@ class TransferController extends Controller
                 EmpTransferDetail::create([
                     'emp_transfer_id' => $transfer->id,
                     'field_name'      => $change['field_name'],
-                    'from_value'      => $change['from_value'] ?? null,
+                    'from_value'      => $transferType === 2 ? null : ($change['from_value'] ?? null),
                     'to_value'        => $change['to_value'],
                 ]);
             }
