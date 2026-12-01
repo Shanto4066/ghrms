@@ -38,6 +38,7 @@ use Illuminate\Support\Facades\Response;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Yajra\DataTables\DataTables;
+use App\Models\Transfer\EmpTransfer;
 
 class pimController extends Controller
 {
@@ -126,40 +127,112 @@ class pimController extends Controller
         }
 
         // Company Information
-        $company_name      = null;
-        $company_name_bn   = null;
-        $company_address   = null;
-        $authority_name    = null;
-        $authority_name_bn = null;
+        // current-company lookup for cover/footer
+        $currentCompany = $this->resolveCompanyInfo($employee->company_type, $employee->company_id);
+        $company_name      = $currentCompany['company_name'];
+        $company_name_bn   = $currentCompany['company_name_bn'];
+        $company_address   = $currentCompany['company_address'];
+        $authority_name    = $currentCompany['authority_name'];
+        $authority_name_bn = $currentCompany['authority_name_bn'];
 
-        if ($employee->company_type === 'BU') {
-            $companyData = DB::table('company_bu_levels')->where('id', $employee->company_id)->where('status', 'Active')->first();
-            if ($companyData) {
-                $company_name      = $companyData->bu_name ?? null;
-                $company_name_bn   = $companyData->bu_name_bn ?? $company_name;
-                $company_address   = $companyData->bu_full_address_bn ?? null;
-                $authority_name    = $companyData->bu_owner_name ?? null;
-                $authority_name_bn = $companyData->bu_owner_name_bn ?? $authority_name;
-            }
-        } elseif ($employee->company_type === 'SBU') {
-            $companyData = DB::table('company_sbu_levels')->where('id', $employee->company_id)->where('status', 'Active')->first();
-            if ($companyData) {
-                $company_name      = $companyData->sbu_name ?? null;
-                $company_name_bn   = $companyData->sbu_name_bn ?? $company_name;
-                $company_address   = $companyData->sbu_full_address_bn ?? null;
-                $authority_name    = $companyData->sbu_owner_name ?? null;
-                $authority_name_bn = $companyData->sbu_owner_name_bn ?? $authority_name;
-            }
-        } elseif ($employee->company_type === 'BO') {
-            $companyData = DB::table('company_brand_levels')->where('id', $employee->company_id)->where('status', 'Active')->first();
-            if ($companyData) {
-                $company_name      = $companyData->brand_name ?? null;
-                $company_name_bn   = $companyData->brand_name_bn ?? $company_name;
-                $company_address   = $companyData->brand_full_address_bn ?? null;
-                $authority_name    = $companyData->brand_owner_name ?? null;
-                $authority_name_bn = $companyData->brand_owner_name_bn ?? $authority_name;
+        // Fetch applied company transfers sorted by effective_date
+        $companyTransfers = EmpTransfer::with(['details' => function ($q) {
+                $q->whereIn('field_name', ['company_type', 'company_id']);
+            }])
+            ->where('emp_id', $emp)
+            ->where('status', 'Applied')
+            ->whereHas('details', function ($q) {
+                $q->whereIn('field_name', ['company_type', 'company_id']);
+            })
+            ->orderBy('effective_date', 'asc')
+            ->orderBy('id', 'asc')
+            ->get();
+
+        $ownerHistory = collect();
+
+        $pushOwnerEntry = function (?string $compType, $compId, $joiningDate) use (&$ownerHistory) {
+            $info = $this->resolveCompanyInfo($compType, $compId);
+            $ownerHistory->push([
+                'company_name'      => $info['company_name'],
+                'company_name_bn'   => $info['company_name_bn'],
+                'company_address'   => $info['company_address'],
+                'authority_name'    => $info['authority_name'],
+                'authority_name_bn' => $info['authority_name_bn'],
+                'joining_date'      => $joiningDate,
+            ]);
+        };
+
+        if ($companyTransfers->isEmpty()) {
+            // Case 3: No company transfer -> use emps table + doj
+            $pushOwnerEntry($employee->company_type, $employee->company_id, $employee->doj);
+        } else {
+            $hasOldTransfer = $companyTransfers->contains(fn ($t) => (int) $t->transfer_type === 2);
+
+            if ($hasOldTransfer) {
+                // Case 1: Old transfer (transfer_type = 2) exists -> use to_value + effective_date
+                foreach ($companyTransfers as $transfer) {
+                    $typeDetail = $transfer->details->firstWhere('field_name', 'company_type');
+                    $idDetail   = $transfer->details->firstWhere('field_name', 'company_id');
+
+                    $compType = $typeDetail->to_value ?? $employee->company_type;
+                    $compId   = $idDetail->to_value   ?? $employee->company_id;
+
+                    $pushOwnerEntry($compType, $compId, $transfer->effective_date);
+                }
+            } else {
+                // Case 2: Only new transfers (transfer_type = 1) exist
+                foreach ($companyTransfers as $index => $transfer) {
+                    $typeDetail = $transfer->details->firstWhere('field_name', 'company_type');
+                    $idDetail   = $transfer->details->firstWhere('field_name', 'company_id');
+
+                    if ($index === 0) {
+                        // First transfer: from_value with emps.doj
+                        $fromType = $typeDetail->from_value ?? $employee->company_type;
+                        $fromId   = $idDetail->from_value   ?? $employee->company_id;
+                        $pushOwnerEntry($fromType, $fromId, $employee->doj);
+                    }
+
+                    // to_value with effective_date (for both first and subsequent transfers)
+                    $toType = $typeDetail->to_value ?? $employee->company_type;
+                    $toId   = $idDetail->to_value   ?? $employee->company_id;
+                    $pushOwnerEntry($toType, $toId, $transfer->effective_date);
+                }
             }
         }
+        // $company_name      = null;
+        // $company_name_bn   = null;
+        // $company_address   = null;
+        // $authority_name    = null;
+        // $authority_name_bn = null;
+
+        // if ($employee->company_type === 'BU') {
+        //     $companyData = DB::table('company_bu_levels')->where('id', $employee->company_id)->where('status', 'Active')->first();
+        //     if ($companyData) {
+        //         $company_name      = $companyData->bu_name ?? null;
+        //         $company_name_bn   = $companyData->bu_name_bn ?? $company_name;
+        //         $company_address   = $companyData->bu_full_address_bn ?? null;
+        //         $authority_name    = $companyData->bu_owner_name ?? null;
+        //         $authority_name_bn = $companyData->bu_owner_name_bn ?? $authority_name;
+        //     }
+        // } elseif ($employee->company_type === 'SBU') {
+        //     $companyData = DB::table('company_sbu_levels')->where('id', $employee->company_id)->where('status', 'Active')->first();
+        //     if ($companyData) {
+        //         $company_name      = $companyData->sbu_name ?? null;
+        //         $company_name_bn   = $companyData->sbu_name_bn ?? $company_name;
+        //         $company_address   = $companyData->sbu_full_address_bn ?? null;
+        //         $authority_name    = $companyData->sbu_owner_name ?? null;
+        //         $authority_name_bn = $companyData->sbu_owner_name_bn ?? $authority_name;
+        //     }
+        // } elseif ($employee->company_type === 'BO') {
+        //     $companyData = DB::table('company_brand_levels')->where('id', $employee->company_id)->where('status', 'Active')->first();
+        //     if ($companyData) {
+        //         $company_name      = $companyData->brand_name ?? null;
+        //         $company_name_bn   = $companyData->brand_name_bn ?? $company_name;
+        //         $company_address   = $companyData->brand_full_address_bn ?? null;
+        //         $authority_name    = $companyData->brand_owner_name ?? null;
+        //         $authority_name_bn = $companyData->brand_owner_name_bn ?? $authority_name;
+        //     }
+        // }
 
         // Leave records
         // $leaves = DB::table('leaves as l')
@@ -245,7 +318,54 @@ class pimController extends Controller
             'yearlyLeaveRecords',
             'conducts',
             'logoUrl',
+            'ownerHistory'
         ));
+    }
+
+    private function resolveCompanyInfo(?string $companyType, $companyId): array
+    {
+        $info = [
+            'company_name'      => null,
+            'company_name_bn'   => null,
+            'company_address'   => null,
+            'authority_name'    => null,
+            'authority_name_bn' => null,
+        ];
+
+        if (! $companyType || ! $companyId) {
+            return $info;
+        }
+
+        if ($companyType === 'BU') {
+            $row = DB::table('company_bu_levels')->where('id', $companyId)->where('status', 'Active')->first();
+            if ($row) {
+                $info['company_name']      = $row->bu_name ?? null;
+                $info['company_name_bn']   = $row->bu_name_bn ?? $info['company_name'];
+                $info['company_address']   = $row->bu_full_address_bn ?? null;
+                $info['authority_name']    = $row->bu_owner_name ?? null;
+                $info['authority_name_bn'] = $row->bu_owner_name_bn ?? $info['authority_name'];
+            }
+        } elseif ($companyType === 'SBU') {
+            $row = DB::table('company_sbu_levels')->where('id', $companyId)->where('status', 'Active')->first();
+            if ($row) {
+                $info['company_name']      = $row->sbu_name ?? null;
+                $info['company_name_bn']   = $row->sbu_name_bn ?? $info['company_name'];
+                $info['company_address']   = $row->sbu_full_address_bn ?? null;
+                $info['authority_name']    = $row->sbu_owner_name ?? null;
+                $info['authority_name_bn'] = $row->sbu_owner_name_bn ?? $info['authority_name'];
+            }
+        } elseif ($companyType === 'BO') {
+            $row = DB::table('company_brand_levels')->where('id', $companyId)->where('status', 'Active')->first();
+            if ($row) {
+                $info['company_name']      = $row->brand_name ?? null;
+                $info['company_name_bn']   = $row->brand_name_bn ?? $info['company_name'];
+                $info['company_address']   = $row->brand_full_address_bn ?? null;
+                $info['authority_name']    = $row->brand_owner_name ?? null;
+                $info['authority_name_bn'] = $row->brand_owner_name_bn ?? $info['authority_name'];
+            }
+        }
+
+        return $info;
     }
 
     public function indexNew(Request $request)

@@ -518,7 +518,7 @@
     $totalPages   = $conductStart + $conductPageCount - 1;
 
     // 1. Owner data (single current company entry)
-    $ownerRows = collect([
+    /*$ownerRows = collect([
         [
             'company'   => $compFull,
             'authority' => $authorityDisplay,
@@ -526,7 +526,21 @@
             'end_date'  => '-',
             'reason'    => '-',
         ]
-    ]);
+    ]);*/
+
+    $ownerRows = collect($ownerHistory ?? [])->map(function ($item) use ($formatDateBn) {
+        $name = $item['company_name_bn'] ?: ($item['company_name'] ?: '');
+        $addr = $item['company_address'] ?: '';
+        $full = trim($name . ($addr ? ', ' . $addr : '')) ?: '—';
+
+        return [
+            'company'   => $full,
+            'authority' => $item['authority_name_bn'] ?: ($item['authority_name'] ?: '—'),
+            'join_date' => !empty($item['joining_date']) ? $formatDateBn($item['joining_date']) : '—',
+            'end_date'  => '-',
+            'reason'    => '-',
+        ];
+    });
 
     // 2. Wages & Allowances data
     $wagesRows = collect();
