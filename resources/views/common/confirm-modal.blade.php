@@ -1,6 +1,29 @@
+<style>
+    #commonConfirmModal {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        z-index: 1060 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    #commonConfirmModal .modal-dialog {
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        margin: 0 !important;
+        width: calc(100% - 32px) !important;
+        max-width: 420px !important;
+        min-height: 0 !important;
+    }
+</style>
 {{-- Global Reusable Confirmation Modal --}}
 <div class="modal fade" id="commonConfirmModal" tabindex="-1" aria-labelledby="commonConfirmTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" style="max-width: 420px;">
+    <div class="modal-dialog" style="max-width: 420px;">
         <div class="modal-content" style="border-radius: 14px; border: none; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.12);">
 
             {{-- Accent colored top bar --}}

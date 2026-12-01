@@ -314,6 +314,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::get('/pim-salary-history', [pimController::class, 'SalaryHistory'])->name('pim-salary-history');
     Route::get('/pim-salary-statement/{master}', [pimController::class, 'SalaryStatement'])->name('pim-salary-statement');
     Route::post('/pim-salary-master-store', [pimController::class, 'StoreSalaryMs'])->name('pim-salary-master-store');
+    Route::post('/pim-salary-sync', [pimController::class, 'syncSalaryMs'])->name('pim-salary-sync');
 
     Route::get('/pim-salary-details/{master_data}/{emp}', [pimController::class, 'salaryBreak'])->name('pim-salary-break-down');
     Route::get('/pim-salary-create/{emp_id}', [pimController::class, 'salaryCreate'])->name('pim-salary-create');

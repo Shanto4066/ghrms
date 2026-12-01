@@ -3032,7 +3032,8 @@
                             { type: 'statement', tooltip: 'Statement', onClick: 'salaryStatement(event,' + sm.id + ',' + empId + ')' },
                             { type: 'config', tooltip: 'Configure Salary', onClick: 'prepareSalary(' + sm.id + ',' + empId + ',' + empName + ',' + sm.gross_salary + ',\'' + effectiveFrom + '\')' },
                             (sm.status == 1 || sm.status == 3) ? { type: 'edit', tooltip: 'Edit', onClick: 'editSalary(' + sm.id + ',' + sm.gross_salary + ',\'' + sm.entry_type + '\',\'' + sm.effective_from + '\',' + sm.status + ',' + (sm.designation_id || 'null') + ')' } : null,
-                            (sm.status == 1) ? { type: 'delete', tooltip: 'Delete' } : null
+                            (sm.status == 1) ? { type: 'delete', tooltip: 'Delete' } : null,
+                            !sm.is_synced ? { type: 'sync', onClick: 'syncSalary(' + sm.id + ',' + empId + ')' } : null
                         ]);
 
                         tbody += '<tr style="display:none">' +
@@ -3046,7 +3047,8 @@
                             '</td>' +
                             '<td>' + (number_format(sm.changed_salary) || '') + '</td>' +
                             '<td>' + (sm.diff_months || '') + '</td>' +
-                            '<td>' + statusBadge + '</td>' +
+                            // '<td>' + statusBadge + '</td>' +
+                            '<td>' + statusBadge + (sm.is_synced ? '' : '<br><small class="mt-1" style="color: #b45309; font-size: 0.7em;">Not Synced</small>') + '</td>' +
                             '<td>' + effectiveFrom + '</td>' +
                             '<td>' + actionBtns + '</td>' +
                             '</tr>';
@@ -3222,6 +3224,86 @@
 
         function SalaryRefresh() {
             loadSalaryHistory();
+        }
+
+        // function syncSalary(salaryMid, empId) {
+        //     if (!confirm('Sync this salary entry into the service book salary breakdown?')) return;
+
+        //     $.ajax({
+        //         url: "{{ route('pim-salary-sync') }}",
+        //         type: 'POST',
+        //         headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+        //         data: { salary_mid: salaryMid, emp_id: empId },
+        //         beforeSend: function() {
+        //             // Optional: show a spinner
+        //         },
+        //         success: function(res) {
+        //             if (res.types === 's') {
+        //                 message(res.message, '#29912b', 'white', 'success', 'Success');
+        //                 loadSalaryHistory(); // refresh table — badge and button disappear
+        //             } else {
+        //                 message(res.message || 'Sync failed', '#FF0000', 'white', 'error', 'Error');
+        //             }
+        //         },
+        //         error: function(xhr) {
+        //             let msg = 'Sync failed';
+        //             if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+        //             message(msg, '#FF0000', 'white', 'error', 'Error');
+        //         }
+        //     });
+        // }
+
+        function syncSalary(salaryMid, empId) {
+            ActionButton.confirm({
+                title: 'Sync to Service Book?',
+                message: 'Sync this salary entry into the service book salary breakdown?',
+                subMessage: 'This will update the service book salary records.',
+                confirmText: 'Yes, sync',
+                cancelText: 'Cancel',
+                type: 'warning',
+                icon: 'fa-solid fa-rotate',
+                onConfirm: function(modal, submitBtn) {
+                    // Show loading state on modal button
+                    var originalHtml = submitBtn.innerHTML;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Syncing...';
+
+                    $.ajax({
+                        url: "{{ route('pim-salary-sync') }}",
+                        type: 'POST',
+                        headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                        data: { salary_mid: salaryMid, emp_id: empId },
+                        beforeSend: function() {
+                            // Show loading state in #salary-history-table
+                            $('#salary-history-table tbody').html(
+                                '<tr><td colspan="8" class="text-center py-4 text-muted">' +
+                                '<i class="fa-solid fa-spinner fa-spin me-2"></i>Syncing salary, please wait...' +
+                                '</td></tr>'
+                            );
+                        },
+                        success: function(res) {
+                            modal.hide();
+                            if (res.types === 's') {
+                                message(res.message, '#29912b', 'white', 'success', 'Success');
+                            } else {
+                                message(res.message || 'Sync failed', '#FF0000', 'white', 'error', 'Error');
+                            }
+                            loadSalaryHistory();
+                        },
+                        error: function(xhr) {
+                            modal.hide();
+                            let msg = 'Sync failed';
+                            if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                            message(msg, '#FF0000', 'white', 'error', 'Error');
+                            loadSalaryHistory(); // restore table rows if sync failed
+                        },
+                        complete: function() {
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = originalHtml;
+                        }
+                    });
+                }
+            });
         }
 
         function editSalary(id, gross_salary, entry_type, effective_from, status, designation_id) {

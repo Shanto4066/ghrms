@@ -358,7 +358,9 @@ class pimController extends Controller
                     LEFT JOIN company_bu_levels bu ON ds.company_type = \'BU\' AND bu.id = ds.company_id
                     LEFT JOIN company_sbu_levels sbu ON ds.company_type = \'SBU\' AND sbu.id = ds.company_id
                     LEFT JOIN company_brand_levels bo ON ds.company_type = \'BO\' AND bo.id = ds.company_id
-                    WHERE ds.salary_mid = salary_ms.id) AS company_names')
+                    WHERE ds.salary_mid = salary_ms.id) AS company_names,
+                (SELECT COUNT(*) FROM service_book_salary_ds WHERE salary_mid = salary_ms.id) > 0 AS is_synced
+            ')
             ->where('emp_mid', $request->emp)
             ->orderBy('effective_from')
             ->get()
@@ -652,6 +654,163 @@ class pimController extends Controller
             DB::rollBack();
             return response()->json([
                 'messege' => 'Error saving salary: ' . $e->getMessage(),
+                'types'   => 'e',
+            ], 500);
+        }
+    }
+
+    public function syncSalaryMs(Request $request)
+    {
+        $salaryMid = (int) $request->salary_mid;
+        $empId     = (int) $request->emp_id;
+
+        if (!$salaryMid || !$empId) {
+            return response()->json(['message' => 'Invalid parameters', 'types' => 'e'], 422);
+        }
+
+        // Load the salary_ms record
+        $salaryMaster = salary_ms::where('id', $salaryMid)
+            ->where('emp_mid', $empId)
+            ->first();
+
+        if (!$salaryMaster) {
+            return response()->json(['message' => 'Salary record not found', 'types' => 'e'], 404);
+        }
+
+        // Check if already synced — idempotency guard
+        $alreadySynced = DB::table('service_book_salary_ds')
+            ->where('salary_mid', $salaryMid)
+            ->exists();
+
+        if ($alreadySynced) {
+            return response()->json(['message' => 'Already synced', 'types' => 's']);
+        }
+
+        // Get employee's current company
+        $emp = Emp::find($empId);
+        if (!$emp || !$emp->company_type || !$emp->company_id) {
+            return response()->json([
+                'message' => 'Employee company not assigned. Please assign company first.',
+                'types'   => 'e',
+            ], 422);
+        }
+
+        $companyType = $emp->company_type;
+        $companyId   = $emp->company_id;
+        $grossSalary = (float) $salaryMaster->gross_salary;
+        $status      = (int) $salaryMaster->status;
+
+        // dd($salaryMaster, $companyType, $companyId);
+
+        // Find the payroll policy effective on or before salary's effective_from date
+        // $payrollMaster = DB::table('payroll_masters')
+        //     ->where('company_type', $companyType)
+        //     ->where('company_id', $companyId)
+        //     ->where('status', 1)
+        //     ->where('effective_date', '<=', $salaryMaster->effective_from)
+        //     ->orderByDesc('effective_date')
+        //     ->get()
+        //     ?? DB::table('payroll_masters')
+        //         ->where('company_type', $companyType)
+        //         ->where('company_id', $companyId)
+        //         ->where('status', 1)
+        //         ->orderByDesc('effective_date')
+        //         ->get();
+        $payrollMaster = DB::table('payroll_masters')
+                ->where('company_type', $companyType)
+                ->where('company_id', $companyId)
+                ->where('status', 1)
+                ->orderByDesc('effective_date')
+                ->get();
+
+        // dd($payrollMaster);
+        if ($payrollMaster->isEmpty()) {
+            return response()->json([
+                'message' => 'No payroll policy found for this company. Please configure the payroll policy first.',
+                'types'   => 'e',
+            ], 422);
+        }
+
+        // $policyDetails = DB::table('payroll_details')
+        //     ->whereIn('payroll_master_id', $payrollMaster->pluck('id'))
+        //     ->where('status', 1)
+        //     ->get();
+        $policyDetails = $payrollMaster
+            ? DB::table('payroll_details')
+            ->whereIn('payroll_master_id', $payrollMaster->pluck('id'))
+            ->where('status', 1)
+            ->get()
+            : collect();
+        
+        // dd($policyDetails);
+
+        if ($policyDetails->isEmpty()) {
+            return response()->json([
+                'message' => 'Payroll policy details are empty for this company.',
+                'types'   => 'e',
+            ], 422);
+        }
+
+        DB::beginTransaction();
+        try {
+            $type1AmountMap = [];
+
+            // Type 1: Salary items
+            foreach ($policyDetails->where('type', 1) as $item) {
+                $amount = ($item->amount_type === 'Percentage')
+                    ? round(((float) $item->percent / 100) * $grossSalary, 2)
+                    : (float) $item->flat;
+
+                $type1AmountMap[$item->payroll_item_id] = $amount;
+
+                DB::table('service_book_salary_ds')->insert([
+                    'salary_mid'      => $salaryMid,
+                    'company_type'    => $companyType,
+                    'company_id'      => $companyId,
+                    'type'            => 1,
+                    'payroll_item_id' => $item->payroll_item_id,
+                    'status'          => $status,
+                    'amount'          => $amount,
+                    'company_amount'  => $grossSalary,
+                    'created_by'      => Auth::user()->id,
+                    'created_at'      => now(),
+                    'updated_at'      => now(),
+                ]);
+            }
+
+            // Type 2 (Allowance) & Type 3 (Deduction)
+            foreach ($policyDetails->whereIn('type', [2, 3]) as $item) {
+                $baseForThis = $grossSalary;
+                if (!empty($item->applied_on) && isset($type1AmountMap[$item->applied_on])) {
+                    $baseForThis = $type1AmountMap[$item->applied_on];
+                }
+
+                $amount = ($item->amount_type === 'Percentage')
+                    ? round(((float) $item->percent / 100) * $baseForThis, 2)
+                    : (float) $item->flat;
+
+                DB::table('service_book_salary_ds')->insert([
+                    'salary_mid'      => $salaryMid,
+                    'company_type'    => $companyType,
+                    'company_id'      => $companyId,
+                    'type'            => $item->type,
+                    'payroll_item_id' => $item->payroll_item_id,
+                    'status'          => $status,
+                    'amount'          => $amount,
+                    'company_amount'  => $grossSalary,
+                    'created_by'      => Auth::user()->id,
+                    'created_at'      => now(),
+                    'updated_at'      => now(),
+                ]);
+            }
+
+            DB::commit();
+            return response()->json(['message' => 'Salary synced successfully', 'types' => 's']);
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Sync failed: ' . $e->getMessage(),
                 'types'   => 'e',
             ], 500);
         }

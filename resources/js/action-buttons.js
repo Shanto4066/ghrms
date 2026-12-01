@@ -41,6 +41,11 @@
             className: 'action-btn-success',
             icon: 'fa-solid fa-check',
             defaultTooltip: 'Approve'
+        },
+        sync: {
+            className: 'action-btn-warning',
+            icon: 'fa-solid fa-rotate',
+            defaultTooltip: 'Sync to Service Book'
         }
     };
 

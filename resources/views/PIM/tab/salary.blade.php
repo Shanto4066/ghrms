@@ -18,24 +18,37 @@
 
         </div>
         <div class="card-body">
-            <table id="salary-history-table"
-                class="table table-responsive border table-bordered table-striped table-hover">
-                <thead>
-                    <tr>
-                        <th>Entry Type</th>
-                        <th>Salary</th>
-                        <th>Companies</th>
-                        <th>Changed</th>
-                        <th>After</th>
-                        <th>Status</th>
-                        <th>Effective From</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- JS will populate -->
-                </tbody>
-            </table>
+            <div class="table-responsive">
+                <table id="salary-history-table"
+                    class="table table-bordered table-striped table-hover">
+                    <!-- <colgroup>
+                        <col style="width: 10%;">  
+                        <col style="width: 10%;">  
+                        <col style="width: 18%;">  
+                        <col style="width: 12%;">  
+                        <col style="width: 12%;">  
+                        <col style="width: 10%;">  
+                        <col style="width: 14%;">  
+                        <col style="width: 14%;">  
+                    </colgroup> -->
+                    <thead>
+                        <tr>
+                            <th>Entry Type</th>
+                            <th>Salary</th>
+                            <th>Companies</th>
+                            <th>Changed</th>
+                            <th>After</th>
+                            <th>Status</th>
+                            <th>Effective From</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- JS will populate -->
+                    </tbody>
+                </table>
+            </div>
+            
         </div>
     </div>
 </div>
