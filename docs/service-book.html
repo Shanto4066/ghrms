@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service Book – Galaxy My Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#2F2C8F; --indigo-sub:#1E3A9E; --panel:#F4F6FB; --card:#fff;
+    --text:#1F2937; --muted:#5B6475; --line:#E5E7EB; --blue:#2563EB; --blue-dark:#1D4ED8;
+    --meta:#2563A8; --green:#16A34A; --amber-bg:#FEF3C7; --amber:#92400E; --red:#B91C1C;
+    --closed:#475569; --closed-bg:#E2E8F0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--indigo);font-family:Roboto,system-ui,sans-serif;color:var(--text)}
+  a{color:var(--blue-dark)} a:hover{color:#1E3A8A}
+  button,input,select,textarea{font-family:inherit;font-size:15px}
+  button{cursor:pointer}
+  button:disabled{cursor:not-allowed;opacity:.5}
+  :focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  kbd{font-family:inherit;font-size:11px;border:1px solid #CBD2DE;border-bottom-width:2px;border-radius:4px;padding:1px 5px;color:var(--muted);background:#fff}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  .layout{min-height:100vh;display:flex;flex-wrap:wrap;padding:24px 24px 24px 0}
+
+  /* Sidebar */
+  .sidebar{flex:1 1 240px;max-width:280px;color:#fff;padding:8px 0 24px;display:flex;flex-direction:column;gap:4px}
+  .brand{display:flex;align-items:center;gap:12px;padding:8px 32px 24px;border-bottom:1px solid rgba(255,255,255,.25);margin-bottom:24px}
+  .brand-logo{width:48px;height:48px;border-radius:50%;border:4px solid #F59E0B;display:flex;align-items:center;justify-content:center;font-weight:700;color:#60A5FA}
+  .brand-name{font-weight:700;font-size:20px;line-height:1.1;color:#FB923C}
+  .nav-link{color:#fff;text-decoration:none;padding:14px 32px;font-size:17px;display:flex;gap:14px;align-items:center}
+  .nav-link:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .nav-open{background:#fff;color:var(--indigo);margin-top:6px;padding:14px 32px;border-radius:0 40px 40px 0;font-size:17px;font-weight:500;display:flex;gap:14px;align-items:center}
+  .subnav{background:var(--indigo-sub);margin-right:16px;border-radius:0 0 16px 0;padding:6px 0}
+  .subnav a{color:#fff;text-decoration:none;display:block;padding:12px 32px 12px 64px;font-size:16px}
+  .subnav a[aria-current="page"]{font-weight:700;background:rgba(255,255,255,.14)}
+
+  /* Main */
+  .main{flex:999 1 560px;min-width:0;background:var(--panel);border-radius:40px;padding:28px 32px 40px;display:flex;flex-direction:column;gap:18px}
+  .topbar{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid #E2E6EF;padding-bottom:18px}
+  .crumb{font-size:13px;color:var(--muted)}
+  .crumb button{border:0;background:none;padding:0;color:var(--blue-dark);font-size:13px;text-decoration:underline}
+  h1{margin:4px 0 0;font-size:26px;font-weight:500}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .btn{height:44px;padding:0 16px;border-radius:8px;font-size:15px;font-weight:500;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+  .btn-outline{border:1px solid var(--blue);background:#fff;color:var(--blue-dark)}
+  .btn-ghost{border:1px solid #CBD2DE;background:#fff;color:#374151}
+  .btn-green{border:0;background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(22,163,74,.3)}
+  .btn-blue{border:0;background:var(--blue);color:#fff}
+  .btn-danger{border:0;background:#B91C1C;color:#fff}
+  .btn-sm{height:34px;padding:0 12px;font-size:13px}
+  .count{background:#DC2626;color:#fff;border-radius:999px;font-size:12px;font-weight:700;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+  .card{background:var(--card);border-radius:16px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  .pill{font-size:13px;font-weight:500;padding:4px 12px;border-radius:999px;white-space:nowrap}
+  .pill-blue{background:#DBEAFE;color:#1E40AF}
+  .pill-green{background:#DCFCE7;color:#166534}
+  .pill-amber{background:var(--amber-bg);color:var(--amber)}
+  .pill-closed{background:var(--closed-bg);color:var(--closed)}
+  .blood{background:#65A30D;color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px}
+
+  /* ===== List view ===== */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .kpi{background:#fff;border-radius:14px;padding:14px 18px;border:1px solid transparent;text-align:left;display:flex;flex-direction:column;gap:2px;color:var(--text)}
+  .kpi[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 0 0 3px #DBEAFE}
+  .kpi b{font-size:26px;font-weight:500}
+  .kpi span{font-size:14px;color:var(--muted)}
+  .filters{padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .filters select,.filters input{height:42px;border:1px solid #CBD2DE;border-radius:8px;padding:0 10px;background:#fff;min-width:180px}
+  .filters input{flex:1 1 240px}
+  .check{display:flex;gap:8px;align-items:center;font-size:14px;color:#374151}
+  .found{background:#3BA3F5;color:#fff;border-radius:8px;padding:8px 14px;font-size:15px;font-weight:500}
+  .list-wrap{overflow-x:auto}
+  table.books{width:100%;min-width:980px;border-collapse:collapse;font-size:15px}
+  table.books th{text-align:left;padding:14px 16px;border-bottom:2px solid var(--line);font-weight:500;color:#111827;font-size:15px}
+  table.books td{padding:14px 16px;border-bottom:1px solid #EEF1F6;vertical-align:middle}
+  table.books tr.older td{background:#FAFBFD}
+  table.books tr.older .b-emp{padding-left:28px}
+  .b-no{font-weight:500;color:#111827;white-space:nowrap}
+  .b-seq{font-size:13px;color:var(--muted)}
+  .b-name{font-weight:500}
+  .b-ids{font-size:13px;color:var(--meta)}
+  .b-sub{font-size:13px;color:var(--muted)}
+  .row-actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+  .mini-meter{width:90px;height:6px;background:#E5E7EB;border-radius:999px;overflow:hidden;margin-top:6px}
+  .mini-meter span{display:block;height:100%}
+
+  /* Books stack: the one bold element — each book is a spine */
+  .shelf{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+  .spine{border:1px solid #CBD2DE;background:#fff;border-radius:10px 4px 4px 10px;padding:10px 16px 10px 20px;text-align:left;position:relative;min-width:200px;color:var(--text)}
+  .spine::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:10px 0 0 10px;background:var(--green)}
+  .spine.is-closed::before{background:#94A3B8}
+  .spine[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 0 0 3px #DBEAFE}
+  .spine b{display:block;font-size:15px;font-weight:700}
+  .spine small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .spine-new{border-style:dashed;color:var(--blue-dark);display:flex;align-items:center;gap:8px;font-weight:500}
+  .spine-new::before{display:none}
+
+  /* ===== Book view ===== */
+  .picker{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .search-wrap{position:relative}
+  .search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #CBD2DE;border-radius:8px;padding:0 10px;height:44px;width:340px;max-width:100%}
+  .search input{border:0;outline:0;flex:1;min-width:0}
+  .suggest{position:absolute;top:48px;left:0;right:0;background:#fff;border:1px solid #CBD2DE;border-radius:10px;box-shadow:0 10px 30px rgba(15,23,42,.15);list-style:none;margin:0;padding:6px;z-index:20;max-height:320px;overflow:auto}
+  .suggest[hidden]{display:none}
+  .suggest li{padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+  .suggest li[aria-selected="true"],.suggest li:hover{background:#EFF6FF}
+  .suggest .s-name{font-weight:500}
+  .suggest .s-meta{font-size:13px;color:var(--meta)}
+  .icon-btn{width:44px;height:44px;border-radius:8px;border:1px solid #CBD2DE;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:#374151}
+
+  .closed-banner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--closed-bg);color:#1E293B;border-radius:12px;padding:12px 16px;font-size:14px}
+  .closed-banner svg{flex:none}
+  .closed-banner .grow{flex:1 1 300px}
+
+  .summary{padding:22px 24px;display:flex;flex-direction:column;gap:18px}
+  .who{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+  .avatar{width:80px;height:80px;border-radius:50%;background:#FDBA9A;border:3px solid #93C5FD;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#7C2D12;flex:none}
+  .who-text{flex:1 1 300px;min-width:0}
+  .name-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  h2{margin:0;font-size:22px;font-weight:500;color:#111827}
+  .ids{font-size:14px;color:var(--meta);margin-top:6px}
+  .role{font-size:15px;color:#374151;margin-top:4px}
+  .alerts{display:flex;flex-direction:column;gap:8px;max-width:380px}
+  .alert{display:flex;align-items:center;gap:8px;font-size:14px;padding:9px 12px;border-radius:10px}
+  .alert-amber{background:var(--amber-bg);color:var(--amber)}
+  .alert-blue{background:#E0F2FE;color:#075985}
+  .alert button{margin-left:auto;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;padding:0;font-size:13px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .stat{background:#F8FAFC;border-radius:10px;padding:12px 14px}
+  .stat-label{font-size:13px;color:var(--muted)}
+  .stat-value{font-size:16px;font-weight:500;color:#111827;margin-top:4px}
+  .stat-note{font-size:12px;color:var(--muted);margin-top:2px}
+  .meter{height:6px;background:#E5E7EB;border-radius:999px;margin-top:8px;overflow:hidden}
+  .meter span{display:block;height:100%;border-radius:999px}
+
+  .tabs-card{overflow:hidden}
+  .tablist{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 12px}
+  .tab{white-space:nowrap;height:50px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;color:#4B5563;font-size:15px;display:inline-flex;gap:6px;align-items:center}
+  .tab[aria-selected="true"]{border-bottom-color:var(--blue);color:var(--blue-dark);font-weight:700}
+  .tab .n{font-size:12px;background:#F3F4F6;color:#4B5563;border-radius:999px;padding:1px 7px;font-weight:500}
+  .panel{padding:18px 22px 26px}
+
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid #CBD2DE;background:#fff;color:#374151;font-size:14px}
+  .chip[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:500}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .mini-search{height:34px;border:1px solid #CBD2DE;border-radius:8px;padding:0 10px;width:200px}
+  .seg{display:inline-flex;border:1px solid #CBD2DE;border-radius:8px;overflow:hidden}
+  .seg button{height:32px;border:0;background:#fff;padding:0 12px;font-size:13px;color:#374151}
+  .seg button[aria-pressed="true"]{background:#1E3A9E;color:#fff}
+
+  .year{margin-bottom:6px}
+  .year-head{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#F8FAFC;border-radius:8px;padding:8px 12px;font-size:15px;font-weight:700;color:#111827;text-align:left}
+  .year-head .y-count{font-weight:400;font-size:13px;color:var(--muted)}
+  .year-head svg{transition:transform .15s}
+  .year-head[aria-expanded="false"] svg{transform:rotate(-90deg)}
+  .year-body[hidden]{display:none}
+
+  .event{display:grid;grid-template-columns:76px 28px minmax(0,1fr);gap:12px}
+  .event-date{padding-top:16px;text-align:right;font-size:15px;font-weight:500;color:#111827}
+  .rail{display:flex;flex-direction:column;align-items:center}
+  .rail-top{width:2px;height:18px;background:var(--line)}
+  .rail-dot{width:14px;height:14px;border-radius:50%;flex:none}
+  .rail-line{width:2px;flex:1;background:var(--line)}
+  .event-card{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:6px 0;display:flex;flex-direction:column;gap:8px}
+  .event-card.is-pending{border-color:#FCD34D;background:#FFFBEB}
+  .event-card.is-book{background:#F8FAFC;border-style:dashed}
+  .event-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .type{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 10px;border-radius:6px}
+  .event-title{font-size:16px;font-weight:500;color:#111827}
+  .change{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:#374151}
+  .from{background:#F3F4F6;padding:4px 10px;border-radius:6px}
+  .to{background:#EFF6FF;color:#1E3A8A;padding:4px 10px;border-radius:6px;font-weight:500}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px;color:var(--muted)}
+  .meta .missing{color:var(--red);font-weight:500}
+  .status{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .verified{background:#DCFCE7;color:#166534;font-weight:500;padding:3px 10px;border-radius:999px}
+  .pending{background:var(--amber-bg);color:var(--amber);font-weight:500;padding:3px 10px;border-radius:999px}
+  .link-btn{border:0;background:none;color:var(--blue-dark);padding:0;font-size:13px;text-decoration:underline}
+
+  .compact-table{width:100%;border-collapse:collapse;font-size:14px}
+  .compact-table td{padding:9px 10px;border-bottom:1px solid #F1F5F9;vertical-align:middle}
+  .compact-table .c-type{width:130px}
+  .compact-table .c-date{width:110px;white-space:nowrap;font-weight:500}
+  .compact-table .c-status{width:150px;text-align:right}
+  .empty{padding:32px;text-align:center;color:var(--muted)}
+
+  .table-wrap{overflow-x:auto}
+  table.data{width:100%;min-width:720px;border-collapse:collapse;font-size:15px}
+  table.data th{text-align:left;padding:11px 12px;border-bottom:2px solid var(--line);font-size:14px;color:var(--muted);font-weight:500}
+  table.data td{padding:13px 12px;border-bottom:1px solid #F1F5F9}
+  table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .up{color:#15803D;font-weight:500}
+  .bar{height:8px;border-radius:999px;background:#E5E7EB;overflow:hidden;min-width:80px}
+  .bar span{display:block;height:100%;background:var(--blue)}
+  .note{font-size:13px;color:var(--muted);margin:12px 0 0}
+
+  .docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .doc{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center}
+  .doc.missing{border-style:dashed;border-color:#FCA5A5;background:#FEF2F2}
+  .doc-ic{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
+  .doc-name{font-weight:500}
+  .doc-sub{font-size:13px;color:var(--muted)}
+  .doc .btn-sm{margin-left:auto}
+
+  /* Drawer */
+  .scrim{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:40}
+  .scrim[hidden],.drawer[hidden]{display:none}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(540px,100vw);background:#fff;z-index:50;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(15,23,42,.2);animation:slideIn .18s ease-out}
+  @keyframes slideIn{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
+  .drawer-head h3{margin:0;font-size:19px;font-weight:500}
+  .drawer-body{flex:1;overflow:auto;padding:18px 22px;display:flex;flex-direction:column;gap:14px}
+  .drawer-foot{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:14px;font-weight:500}
+  .field .hint{font-size:12px;color:var(--muted)}
+  .field input,.field select,.field textarea{height:42px;border:1px solid #CBD2DE;border-radius:8px;padding:0 10px;background:#fff}
+  .field textarea{height:80px;padding:10px;resize:vertical}
+  .field input[readonly]{background:#F3F4F6;color:#374151}
+  .field .err{font-size:12px;color:var(--red)}
+  .field.invalid input,.field.invalid select{border-color:#DC2626}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .info{background:#EFF6FF;color:#1E3A8A;font-size:14px;padding:12px 14px;border-radius:8px;line-height:1.45}
+  .warnbox{background:var(--amber-bg);color:var(--amber);font-size:14px;padding:12px 14px;border-radius:8px;line-height:1.45}
+  .blockbox{background:#FEE2E2;color:#991B1B;font-size:14px;padding:12px 14px;border-radius:8px;line-height:1.45}
+  .checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px}
+  .checklist li{display:flex;gap:8px;align-items:flex-start}
+  .ok{color:#15803D}.bad{color:#B91C1C}.warn{color:#B45309}
+  .switch-row{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .switch-row input{width:18px;height:18px;margin-top:2px}
+  .switch-row b{font-weight:500;display:block}
+  .switch-row span{font-size:13px;color:var(--muted)}
+  .q-item{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .q-item input{width:18px;height:18px;margin-top:3px}
+  .q-text{flex:1;font-size:14px}
+  .q-text b{font-weight:500}
+  .q-sub{color:var(--muted);font-size:13px;margin-top:2px}
+  .done-box{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;z-index:60}
+  .toast[hidden]{display:none}
+
+
+  /* ===== PIM-style list ===== */
+  .pagehead{display:flex;justify-content:flex-end;gap:14px;align-items:center;padding-bottom:22px;border-bottom:1px solid #E2E6EF}
+  .hicon{width:48px;height:48px;border-radius:50%;border:1px solid #CBD2DE;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:#1E3A9E;position:relative}
+  .hicon.help{background:#DC2626;color:#fff;border-color:#DC2626}
+  .hbadge{position:absolute;top:-8px;right:-10px;background:#DC2626;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 6px}
+  .titlebar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:8px}
+  .titlebar h1{font-size:24px;font-weight:500;margin:0}
+  .btn-new{height:52px;padding:0 24px;border-radius:10px;border:0;background:#16A34A;color:#fff;font-size:20px;font-weight:700;display:inline-flex;gap:10px;align-items:center;box-shadow:0 6px 16px rgba(22,163,74,.35)}
+  .fcard{background:#fff;border-radius:14px;padding:12px 24px 12px;display:flex;flex-direction:column;gap:12px}
+  .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,300px));gap:12px 48px}
+  .fgrid select{height:44px;border:1px solid #9CA3AF;border-radius:4px;padding:0 10px;background:#fff;color:#374151;font-size:17px;width:100%}
+  .found-lg{align-self:flex-start;background:#3BA3F5;color:#fff;border-radius:4px;padding:10px 18px;font-size:24px;font-weight:500}
+  .lcard{background:#fff;border-radius:14px;padding:26px 30px 24px;display:flex;flex-direction:column;gap:16px}
+  .seg-tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .seg-tabs button{height:42px;padding:0 14px;border-radius:6px;border:1px solid #CBD2DE;background:#fff;color:#374151;font-size:16px;font-weight:500}
+  .seg-tabs button[aria-pressed="true"]{background:#2196F3;border-color:#2196F3;color:#fff}
+  .lbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:18px;color:#374151}
+  .lbar select{height:40px;border:1px solid #E5E7EB;border-radius:4px;padding:0 8px;font-size:16px;margin:0 6px}
+  .lbar input{height:42px;border:1px solid #CBD2DE;border-radius:4px;padding:0 12px;width:230px;max-width:100%;font-size:16px}
+  table.pim{width:100%;min-width:1100px;border-collapse:collapse;border:1px solid #E5E7EB;font-size:17px}
+  table.pim th{text-align:left;padding:18px 28px;font-weight:500;color:#111827;border-bottom:2px solid #E5E7EB;border-right:1px solid #E5E7EB;font-size:18px}
+  table.pim td{padding:16px 28px;border-right:1px solid #E5E7EB;vertical-align:middle;line-height:1.5}
+  table.pim tbody tr:nth-child(odd) td{background:#F7F8FA}
+  table.pim .t-main{color:#1F2937}
+  table.pim .t-blue{color:#3B82C4;font-size:15px}
+  table.pim .t-bold{font-weight:500;color:#111827}
+  .pimg{width:60px;height:60px;border-radius:50%;background:#7DD3FC;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border:2px solid #FB923C}
+  .bk-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .bk-chip{border:0;border-radius:4px;padding:2px 8px;font-size:13px;font-weight:700}
+  .bk-chip.open{background:#22C55E;color:#fff}
+  .bk-chip.closed{background:#CBD5E1;color:#334155}
+  .bk-chip[aria-current="true"]{outline:2px solid #1E3A9E;outline-offset:1px}
+  .st-pill{display:block;width:156px;text-align:center;border-radius:4px;padding:3px 0;font-size:18px;font-weight:500;margin-top:4px}
+  .st-open{background:#BFDBFE;color:#1D4ED8}
+  .st-closed{background:#E2E8F0;color:#475569}
+  .acts{display:flex;gap:10px;justify-content:center}
+  .act{width:42px;height:42px;border-radius:6px;border:0;display:inline-flex;align-items:center;justify-content:center;color:#fff}
+  .act:disabled{opacity:.25}
+  .a-view{background:#1E40AF}.a-close{background:#FACC15;color:#fff}.a-flag{background:#38BDF8}.a-print{background:#1F2937}.a-next{background:#16A34A}
+  .pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+  .pager .pg{display:flex;gap:6px}
+  .pager button{min-width:38px;height:38px;border:1px solid #CBD2DE;background:#fff;border-radius:6px;font-size:14px}
+  .pager button[aria-current="true"]{background:#2196F3;border-color:#2196F3;color:#fff}
+  @media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.fgrid{grid-template-columns:1fr}.found-lg{font-size:18px}}
+
+  @media (max-width:760px){
+    .layout{padding:12px}
+    .sidebar{max-width:none}
+    .main{border-radius:24px;padding:18px}
+    .event{grid-template-columns:56px 20px minmax(0,1fr);gap:8px}
+    .status{margin-left:0}
+    .row2{grid-template-columns:1fr}
+    .search{width:100%}
+    .spine{min-width:0;flex:1 1 140px}
+  }
+  @media print{
+    body{background:#fff}
+    .sidebar,.topbar .actions,.picker,.tablist,.toolbar,.alerts button,.link-btn,.year-head svg,.shelf{display:none!important}
+    .layout{padding:0}.main{border-radius:0;background:#fff;padding:0}
+    .card{box-shadow:none;border:1px solid var(--line)}
+    .year-body[hidden]{display:block}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar" aria-label="Main">
+    <div class="brand"><div class="brand-logo">G</div><div class="brand-name">Galaxy<br>My Portal</div></div>
+    <a href="#" class="nav-link"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a>
+    <a href="#" class="nav-link"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</a>
+    <div class="nav-open"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 8M22 21c0-3-2-5-4-5.5"/></svg>PIM</div>
+    <div class="subnav">
+      <a href="#">Employee</a>
+      <a href="#">Transfer</a>
+      <a href="#" aria-current="page" data-go-list>Service Book</a>
+    </div>
+    <a href="#" class="nav-link">Confirmation</a>
+    <a href="#" class="nav-link">Attendance</a>
+    <a href="#" class="nav-link">Leave</a>
+    <a href="#" class="nav-link">Duty Travel</a>
+  </nav>
+
+  <main class="main" id="main"></main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-head">
+    <h3 id="drawerTitle"></h3>
+    <button class="icon-btn" type="button" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* ================== Config ================== */
+const ME = 'HR Officer (you)';
+const PROBATION_MONTHS = 6;
+const TYPE_COLORS = {
+  Book:['#334155','#E2E8F0'], Joining:['#0F766E','#CCFBF1'], Confirmation:['#15803D','#DCFCE7'], Transfer:['#1D4ED8','#DBEAFE'],
+  Promotion:['#7E22CE','#F3E8FF'], Increment:['#B45309','#FEF3C7'], Leave:['#0369A1','#E0F2FE'],
+  Training:['#4338CA','#E0E7FF'], Award:['#BE185D','#FCE7F3'], Disciplinary:['#B91C1C','#FEE2E2']
+};
+const COMPANIES = ['Air Galaxy Ltd. GSA Thai Airways','GBX Logistics Ltd.','Galaxy Facilitation Services Ltd.'];
+const DOC_TYPES = ['Appointment letter','Joining report','NID copy','Photograph','Academic certificates','Nominee form','Confirmation letter'];
+
+/* Why a book closes. `next` = HR normally opens the next book right away. `separates` = employee becomes inactive. */
+const CLOSE_REASONS = {
+  'Inter-company transfer':   {next:true,  separates:false, hint:'Moving to another group company. Open the next book on the new company.'},
+  'Book full / re-issue':     {next:true,  separates:false, hint:'The current book is full or damaged. Service continues in the next book.'},
+  'New contract terms':       {next:true,  separates:false, hint:'Contractual to permanent, or a new appointment letter.'},
+  'Resignation':              {next:false, separates:true,  hint:'Employee leaves. A new book opens only if they rejoin.'},
+  'Termination / dismissal':  {next:false, separates:true,  hint:'Employee leaves. Attach the termination order.'},
+  'Retirement':               {next:false, separates:true,  hint:'Final close at retirement age.'},
+  'Death in service':         {next:false, separates:true,  hint:'Final close. Settlement goes to the nominee.'}
+};
+const OPEN_REASONS = {
+  'Inter-company transfer': {continuity:true},
+  'Book full / re-issue':   {continuity:true},
+  'New contract terms':     {continuity:true},
+  'Rejoining after separation': {continuity:false}
+};
+
+/* ================== Data (replace with API) ==================
+   GET /api/service-books?company=&status=           -> list
+   GET /api/service-books/{bookId}                   -> book + events
+   POST /api/service-books/{bookId}/close            -> { closeDate, reason, orderNo, remarks }
+   POST /api/employees/{empId}/service-books         -> { openDate, reason, company, dept, designation, basic, orderNo, continuity, carryLeave }
+   Rafiqul Hasan and Nusrat Jahan are sample data. The other three use fields from the PIM list only. */
+const employees = [
+  { id:'GBX045', name:'Md. Rafiqul Hasan', initials:'RH', ids:'GBX045 | 100412 | 0412 | General Staff', blood:'A+', marital:'Married', type:'Permanent', active:true, confirmed:'2023-06-01', basic:35200,
+    docs:{'Appointment letter':'2022-12-01','Joining report':'2022-12-01','NID copy':'2022-12-01','Photograph':'2022-12-01','Confirmation letter':'2023-06-01'},
+    leave:[{year:2026, rows:[['Annual',18,6],['Casual',10,5],['Sick',14,1]]},{year:2025, rows:[['Annual',18,14],['Casual',10,8],['Sick',14,3]]},{year:2024, rows:[['Annual',18,10],['Casual',10,4],['Sick',14,2]]}],
+    pay:[{date:'2022-12-01',reason:'Joining',basic:25000},{date:'2024-01-01',reason:'Annual increment',basic:28000},{date:'2025-01-10',reason:'Promotion',basic:32000},{date:'2026-03-15',reason:'Transfer (no change)',basic:32000},{date:'2026-07-01',reason:'Annual increment',basic:35200}],
+    postings:[{company:'Air Galaxy Ltd. GSA Thai Airways',dept:'Customer Service',desig:'Officer → Senior Officer',from:'2022-12-01',to:'2026-03-14',order:'AGL/HR/APT/2022/211'},{company:'GBX Logistics Ltd.',dept:'Remittance',desig:'Executive',from:'2026-03-15',to:null,order:'GBG/HR/TR/2026/031'}]
+  },
+  { id:'GFS120', name:'Nusrat Jahan', initials:'NJ', ids:'GFS120 | 100877 | 0877 | General Staff', blood:'O+', marital:'Single', type:'Permanent', active:false, confirmed:'2023-08-01', basic:22000,
+    docs:{'Appointment letter':'2023-02-01','NID copy':'2023-02-01','Photograph':'2023-02-01','Confirmation letter':'2023-08-01'},
+    leave:[{year:2025, rows:[['Annual',18,9],['Casual',10,6],['Sick',14,2]]}],
+    pay:[{date:'2023-02-01',reason:'Joining',basic:20000},{date:'2024-02-01',reason:'Annual increment',basic:22000}],
+    postings:[{company:'Galaxy Facilitation Services Ltd.',dept:'Customer Service',desig:'Customer Service Agent',from:'2023-02-01',to:'2025-06-30',order:'GFS/HR/APT/2023/014'}]
+  },
+  { id:'GBX177', name:'Md. Ebrahim Ali', initials:'EA', ids:'GBX177 | 102179 | 2181 | System Admin', blood:'AB+', marital:'Single', type:'Probationary', active:true, confirmed:null, basic:null,
+    docs:{'NID copy':'2026-09-06'}, leave:[], pay:[], postings:[{company:'GBX Logistics Ltd.',dept:'Remittance',desig:'Executive',from:'2026-09-06',to:null,order:''}] },
+  { id:'ATG101', name:'Md. Kamrul Islam', initials:'KI', ids:'ATG101 | 102180 | 2182 | General Staff', blood:'A+', marital:'Married', type:'Probationary', active:true, confirmed:null, basic:null,
+    docs:{}, leave:[], pay:[], postings:[{company:'Air Galaxy Ltd. GSA Thai Airways',dept:'Customer Service',desig:'Supervisor',from:'2026-11-15',to:null,order:''}] },
+  { id:'GFS253', name:'Nayeem Islam Islam', initials:'NI', ids:'GFS253 | 102182 | 2184 | General Staff', blood:'B+', marital:'Single', type:'Probationary', active:true, confirmed:null, basic:null,
+    docs:{}, leave:[], pay:[], postings:[{company:'Galaxy Facilitation Services Ltd.',dept:'Customer Service',desig:'Porter/traffic Asst/bh/loader',from:'2026-11-15',to:null,order:''}] },
+  { id:'GFS252', name:'Md Yashin', initials:'MY', ids:'GFS252 | 102181 | 2183 | General Staff', blood:'A+', marital:'Married', type:'Probationary', active:true, confirmed:null, basic:null,
+    docs:{}, leave:[], pay:[], postings:[{company:'Galaxy Facilitation Services Ltd.',dept:'Customer Service',desig:'Porter/traffic Asst/bh/loader',from:'2026-11-16',to:null,order:''}] },
+  { id:'GFS254', name:'Tutul Khan', initials:'TK', ids:'GFS254 | 102183 | 2185 | General Staff', blood:'A+', marital:'Single', type:'Probationary', active:true, confirmed:null, basic:null,
+    docs:{}, leave:[], pay:[], postings:[{company:'Galaxy Facilitation Services Ltd.',dept:'Customer Service',desig:'Porter/traffic Asst/bh/loader',from:'2026-11-11',to:null,order:''}] }
+];
+
+const books = [
+  {id:'SB-GBX045-1', empId:'GBX045', seq:1, opened:'2022-12-01', closed:'2026-03-14', openReason:'First appointment', openOrder:'AGL/HR/APT/2022/211', closeReason:'Inter-company transfer', closeOrder:'GBG/HR/TR/2026/031', closedBy:'HR Head', continuity:false, company:'Air Galaxy Ltd. GSA Thai Airways', dept:'Customer Service', designation:'Senior Officer'},
+  {id:'SB-GBX045-2', empId:'GBX045', seq:2, opened:'2026-03-15', closed:null, openReason:'Inter-company transfer', openOrder:'GBG/HR/TR/2026/031', continuity:true, company:'GBX Logistics Ltd.', dept:'Remittance', designation:'Executive'},
+  {id:'SB-GFS120-1', empId:'GFS120', seq:1, opened:'2023-02-01', closed:'2025-06-30', openReason:'First appointment', openOrder:'GFS/HR/APT/2023/014', closeReason:'Resignation', closeOrder:'GFS/HR/SEP/2025/022', closedBy:'HR Head', continuity:false, company:'Galaxy Facilitation Services Ltd.', dept:'Customer Service', designation:'Customer Service Agent'},
+  {id:'SB-GBX177-1', empId:'GBX177', seq:1, opened:'2026-09-06', closed:null, openReason:'First appointment', openOrder:'', continuity:false, company:'GBX Logistics Ltd.', dept:'Remittance', designation:'Executive'},
+  {id:'SB-ATG101-1', empId:'ATG101', seq:1, opened:'2026-11-15', closed:null, openReason:'First appointment', openOrder:'', continuity:false, company:'Air Galaxy Ltd. GSA Thai Airways', dept:'Customer Service', designation:'Supervisor'},
+  {id:'SB-GFS253-1', empId:'GFS253', seq:1, opened:'2026-11-15', closed:null, openReason:'First appointment', openOrder:'', continuity:false, company:'Galaxy Facilitation Services Ltd.', dept:'Customer Service', designation:'Porter/traffic Asst/bh/loader'},
+  {id:'SB-GFS252-1', empId:'GFS252', seq:1, opened:'2026-11-16', closed:null, openReason:'First appointment', openOrder:'', continuity:false, company:'Galaxy Facilitation Services Ltd.', dept:'Customer Service', designation:'Porter/traffic Asst/bh/loader'},
+  {id:'SB-GFS254-1', empId:'GFS254', seq:1, opened:'2026-11-11', closed:null, openReason:'First appointment', openOrder:'', continuity:false, company:'Galaxy Facilitation Services Ltd.', dept:'Customer Service', designation:'Porter/traffic Asst/bh/loader'}
+];
+
+const events = [
+  {id:1, bookId:'SB-GBX045-1', date:'2022-12-01', type:'Joining', title:'Joined as Officer, Customer Service', from:'New hire', to:'Air Galaxy Ltd. · Officer', order:'AGL/HR/APT/2022/211', source:'Manual (legacy)', verified:false, enteredBy:'HR Officer 2'},
+  {id:2, bookId:'SB-GBX045-1', date:'2023-06-01', type:'Confirmation', title:'Service confirmed', from:'Probationary', to:'Permanent', order:'GBG/HR/CF/2023/057', source:'Confirmation', verified:true},
+  {id:3, bookId:'SB-GBX045-1', date:'2024-01-01', type:'Increment', title:'Annual increment', from:'Basic 25,000', to:'Basic 28,000', order:'GBG/HR/INC/2024/0101', source:'Payroll', verified:true},
+  {id:4, bookId:'SB-GBX045-1', date:'2024-02-20', type:'Leave', title:'Annual leave, 10 days', from:'20-Feb-2024', to:'29-Feb-2024', order:'LV-2024-00981', source:'Leave module', verified:true},
+  {id:5, bookId:'SB-GBX045-1', date:'2024-09-05', type:'Training', title:'Customer service essentials (3 days)', from:'Internal', to:'Completed', order:'GBG/L&D/2024/118', source:'Training', verified:true},
+  {id:6, bookId:'SB-GBX045-1', date:'2025-01-10', type:'Promotion', title:'Promoted', from:'Officer', to:'Senior Officer', order:'GBG/HR/PR/2025/004', source:'Promotion', verified:true},
+  {id:7, bookId:'SB-GBX045-1', date:'2026-03-14', type:'Book', title:'Book 1 closed: inter-company transfer', from:'Open', to:'Closed', order:'GBG/HR/TR/2026/031', source:'Service Book', verified:true},
+  {id:8, bookId:'SB-GBX045-2', date:'2026-03-15', type:'Book', title:'Book 2 opened, service continued from Book 1', from:'Air Galaxy Ltd. · Senior Officer', to:'GBX Logistics Ltd. · Executive', order:'GBG/HR/TR/2026/031', source:'Service Book', verified:true},
+  {id:9, bookId:'SB-GBX045-2', date:'2026-07-01', type:'Increment', title:'Annual increment (10%)', from:'Basic 32,000', to:'Basic 35,200', order:'GBG/HR/INC/2026/0712', source:'Payroll', verified:true},
+  {id:20, bookId:'SB-GFS120-1', date:'2023-02-01', type:'Joining', title:'Joined as Customer Service Agent', from:'New hire', to:'Galaxy Facilitation Services Ltd.', order:'GFS/HR/APT/2023/014', source:'PIM', verified:true},
+  {id:21, bookId:'SB-GFS120-1', date:'2023-08-01', type:'Confirmation', title:'Service confirmed', from:'Probationary', to:'Permanent', order:'GFS/HR/CF/2023/031', source:'Confirmation', verified:true},
+  {id:22, bookId:'SB-GFS120-1', date:'2024-02-01', type:'Increment', title:'Annual increment', from:'Basic 20,000', to:'Basic 22,000', order:'GFS/HR/INC/2024/009', source:'Payroll', verified:true},
+  {id:23, bookId:'SB-GFS120-1', date:'2025-06-30', type:'Book', title:'Book 1 closed: resignation', from:'Open', to:'Closed', order:'GFS/HR/SEP/2025/022', source:'Service Book', verified:true},
+  {id:101, bookId:'SB-GBX177-1', date:'2026-09-06', type:'Joining', title:'Joined as Executive, Remittance', from:'New hire', to:'GBX Logistics Ltd. · Executive', order:'', source:'PIM', verified:true},
+  {id:151, bookId:'SB-ATG101-1', date:'2026-11-15', type:'Joining', title:'Joined as Supervisor, Customer Service', from:'New hire', to:'Air Galaxy Ltd. · Supervisor', order:'', source:'PIM', verified:true},
+  {id:251, bookId:'SB-GFS253-1', date:'2026-11-15', type:'Joining', title:'Joined as Porter/traffic Asst/bh/loader', from:'New hire', to:'Galaxy Facilitation Services Ltd.', order:'', source:'PIM', verified:true},
+  {id:261, bookId:'SB-GFS252-1', date:'2026-11-16', type:'Joining', title:'Joined as Porter/traffic Asst/bh/loader', from:'New hire', to:'Galaxy Facilitation Services Ltd.', order:'', source:'PIM', verified:true},
+  {id:201, bookId:'SB-GFS254-1', date:'2026-11-11', type:'Joining', title:'Joined as Porter/traffic Asst/bh/loader', from:'New hire', to:'Galaxy Facilitation Services Ltd.', order:'', source:'PIM', verified:true}
+];
+
+/* ================== State ================== */
+let view = 'list', curBook = null, tab = 'Timeline', filter = 'All', query = '', density = 'detailed';
+let lf = { company:'All', emp:'All', dept:'All', desig:'All', reason:'All', status:'Open', q:'', seg:'Open books', per:10, page:1 };
+let collapsed = {}, suggestIdx = -1, nextId = 1000;
+
+/* ================== Helpers ================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const d = iso => { const [y,m,dd] = iso.split('-').map(Number); return new Date(y, m-1, dd); };
+const fmt = iso => { if(!iso) return '—'; const x = d(iso); return `${String(x.getDate()).padStart(2,'0')}-${MON[x.getMonth()]}-${x.getFullYear()}`; };
+const fmtShort = iso => { const x = d(iso); return `${String(x.getDate()).padStart(2,'0')} ${MON[x.getMonth()]}`; };
+const money = n => n == null ? '—' : Number(n).toLocaleString('en-IN');
+const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const toIso = x => `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+const addDays = (iso, n) => { const x = d(iso); x.setDate(x.getDate()+n); return toIso(x); };
+const addMonths = (iso, n) => { const x = d(iso); x.setMonth(x.getMonth()+n); return toIso(x); };
+function ymd(fromIso, toIso_){
+  const a = d(fromIso), b = toIso_ ? d(toIso_) : today();
+  if (a > b) return {y:0,m:0,d:0};
+  let y = b.getFullYear()-a.getFullYear(), m = b.getMonth()-a.getMonth(), dd = b.getDate()-a.getDate();
+  if (dd < 0){ m--; dd += new Date(b.getFullYear(), b.getMonth(), 0).getDate(); }
+  if (m < 0){ y--; m += 12; }
+  return {y,m,d:dd};
+}
+const span = (a,b) => { const r = ymd(a,b); return `${r.y}Y ${r.m}M ${r.d}D`; };
+function sumSpans(list){ // list of [from,to]; adds Y/M/D then normalises (30-day months, as HR usually counts)
+  let y=0,m=0,dd=0; list.forEach(([a,b]) => { const r = ymd(a,b); y+=r.y; m+=r.m; dd+=r.d; });
+  m += Math.floor(dd/30); dd %= 30; y += Math.floor(m/12); m %= 12; return `${y}Y ${m}M ${dd}D`;
+}
+const empOf = id => employees.find(e => e.id === id);
+const booksOf = empId => books.filter(b => b.empId === empId).sort((a,b) => a.seq - b.seq);
+const openBookOf = empId => books.find(b => b.empId === empId && !b.closed);
+const eventsOf = bookId => events.filter(v => v.bookId === bookId);
+const book = () => books.find(b => b.id === curBook);
+const isOpen = b => !b.closed;
+const inBook = (b, iso) => iso >= b.opened && (!b.closed || iso <= b.closed);
+const allPending = () => events.filter(v => !v.verified).map(v => { const b = books.find(x => x.id === v.bookId); return {...v, book:b, emp:empOf(b.empId)}; });
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, 2800); }
+
+/* Service counted for this book: this book alone, or (with continuity) back through earlier linked books */
+function serviceFor(b){
+  const chain = [b]; let cur = b;
+  while (cur.continuity){ const prev = books.find(x => x.empId === cur.empId && x.seq === cur.seq-1); if (!prev) break; chain.unshift(prev); cur = prev; }
+  return { thisBook: span(b.opened, b.closed), total: sumSpans(chain.map(x => [x.opened, x.closed])), linked: chain.length };
+}
+function completeness(b){
+  const e = empOf(b.empId), ev = eventsOf(b.id).filter(v => v.type !== 'Book');
+  const needDocs = DOC_TYPES.filter(t => t !== 'Confirmation letter' || e.confirmed);
+  const checks = needDocs.length + ev.length + 1;
+  const done = needDocs.filter(t => e.docs[t]).length + ev.filter(v => v.order).length + (b.openOrder ? 1 : 0);
+  return Math.round(done / checks * 100);
+}
+const meterColor = p => p >= 90 ? '#16A34A' : p >= 60 ? '#F59E0B' : '#DC2626';
+
+/* ================== Router ================== */
+function render(){ view === 'list' ? renderList() : renderBook(); }
+function openBookView(id, tabName){ curBook = id; view = 'book'; tab = tabName || 'Timeline'; filter = 'All'; query = ''; render(); window.scrollTo(0,0); }
+function goList(){ view = 'list'; render(); }
+
+/* ================== LIST VIEW ================== */
+function renderList(){
+  const uniq = arr => [...new Set(arr)].sort();
+  const sel = (id, all, opts, cur) => `<label class="sr-only" for="${id}">${all}</label><select id="${id}"><option value="All">${all}</option>${opts.map(o => `<option ${o===cur?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  const q = lf.q.trim().toLowerCase();
+  const segFilter = b => lf.seg === 'Open books' ? isOpen(b) : lf.seg === 'Closed books' ? !isOpen(b) : lf.seg === 'Pending verification' ? eventsOf(b.id).some(v => !v.verified) : true;
+  const match = b => {
+    const e = empOf(b.empId);
+    return (lf.company === 'All' || b.company === lf.company)
+      && (lf.emp === 'All' || e.name === lf.emp)
+      && (lf.dept === 'All' || b.dept === lf.dept)
+      && (lf.desig === 'All' || b.designation === lf.desig)
+      && (lf.reason === 'All' || b.closeReason === lf.reason || (lf.reason === 'First appointment' && b.openReason === 'First appointment'))
+      && (lf.status === 'All' || (lf.status === 'Open') === isOpen(b))
+      && segFilter(b)
+      && (!q || [e.name, e.ids, b.id, b.company, b.designation, b.dept, b.closeReason].join(' ').toLowerCase().includes(q));
+  };
+  const rows = books.filter(match).sort((a,c) => c.opened.localeCompare(a.opened));
+  const pages = Math.max(1, Math.ceil(rows.length / lf.per));
+  lf.page = Math.min(lf.page, pages);
+  const shown = rows.slice((lf.page-1)*lf.per, lf.page*lf.per);
+  const pend = allPending().length;
+  const avatar = `<svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#FDA77F"/><path d="M8 58c3-11 12-15 22-15s19 4 22 15z" fill="#38BDF8"/><circle cx="30" cy="26" r="11" fill="#FDE7D7"/><path d="M19 25c0-9 6-13 11-13s11 4 11 13c-2-4-6-5-11-5s-9 1-11 5z" fill="#1F2937"/><path d="M22 33c2 6 14 6 16 0-2 2-14 2-16 0z" fill="#1F2937"/></svg>`;
+  const ic = {
+    view:'<path d="M4 5h6a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/>',
+    lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+    flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',
+    print:'<path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>'
+  };
+  const svg = p => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">${p}</svg>`;
+
+  $('main').innerHTML = `
+    <div class="pagehead">
+      <span class="hicon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg>${pend?`<span class="hbadge">${pend}</span>`:''}</span>
+      <span class="hicon help" aria-hidden="true"><b>?</b></span>
+    </div>
+    <div class="titlebar">
+      <h1>Service Book Management</h1>
+      <button class="btn-new" type="button" data-new-book-pick>${svg(ic.plus)}New</button>
+    </div>
+
+    <section class="fcard" aria-label="Filters">
+      <div class="fgrid">
+        ${sel('fCompany','All Company', COMPANIES, lf.company)}
+        ${sel('fEmp','All Employee', uniq(employees.map(e => e.name)), lf.emp)}
+        ${sel('fDept','All Department', uniq(books.map(b => b.dept)), lf.dept)}
+        ${sel('fDesig','All Designation', uniq(books.map(b => b.designation)), lf.desig)}
+        ${sel('fReason','All Reason', ['First appointment', ...Object.keys(CLOSE_REASONS)], lf.reason)}
+        <label class="sr-only" for="fStatus">Book status</label>
+        <select id="fStatus">${[['All','All Status'],['Open','Open'],['Closed','Closed']].map(([v,l]) => `<option value="${v}" ${v===lf.status?'selected':''}>${l}</option>`).join('')}</select>
+      </div>
+      <div class="found-lg" role="status">Found ${rows.length} in ${books.length}</div>
+    </section>
+
+    <section class="lcard">
+      <div class="seg-tabs" role="group" aria-label="Quick view">
+        ${['Open books','Closed books','Pending verification','All books'].map(t => `<button type="button" data-seg="${t}" aria-pressed="${t===lf.seg}">${t}${t==='Pending verification'&&pend?` (${pend})`:''}</button>`).join('')}
+      </div>
+      <div class="lbar">
+        <div>Show<label class="sr-only" for="fPer">Entries per page</label><select id="fPer">${[10,25,50,100].map(n => `<option ${n===lf.per?'selected':''}>${n}</option>`).join('')}</select>entries</div>
+        <div><label class="sr-only" for="fQ">Search</label><input id="fQ" type="search" placeholder="Anything.." value="${esc(lf.q)}"></div>
+      </div>
+      <div class="list-wrap">
+        <table class="pim">
+          <thead><tr><th>Image</th><th>Employee Details</th><th>Service Book Details</th><th>Books</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+          ${shown.length ? shown.map(b => {
+            const e = empOf(b.empId), all = booksOf(b.empId);
+            const ev = eventsOf(b.id), pn = ev.filter(v => !v.verified).length;
+            const canNext = !isOpen(b) && all[all.length-1].id === b.id && !openBookOf(b.empId);
+            return `<tr>
+              <td><div class="pimg">${avatar}</div></td>
+              <td><div class="t-main">${esc(e.name)}</div><div class="t-blue">${esc(e.ids)}</div><div class="t-main">${esc(e.marital)} | <span class="blood">${esc(e.blood)}</span></div></td>
+              <td><div class="t-main">Book ${b.seq}: ${esc(b.designation)} - ${esc(b.dept)}</div><div class="t-blue">${esc(b.company)}</div>
+                <div class="t-bold">${fmt(b.opened)} | ${span(b.opened, b.closed)}</div></td>
+              <td><div class="t-main">${ev.length} entr${ev.length===1?'y':'ies'}</div>
+                <div class="t-blue">${pn ? `${pn} pending` : 'All verified'}</div>
+                <div class="bk-chips">${all.map(x => `<button type="button" class="bk-chip ${isOpen(x)?'open':'closed'}" data-view="${x.id}" ${x.id===b.id?'aria-current="true"':''} title="Book ${x.seq}, ${isOpen(x)?'open':'closed'}">B${x.seq}</button>`).join('')}</div></td>
+              <td><div class="t-main">${isOpen(b) ? esc(b.openReason) : esc(b.closeReason)}</div>
+                <div class="t-blue">${isOpen(b) ? 'Since ' + fmt(b.opened) : 'Closed ' + fmt(b.closed)}</div>
+                <span class="st-pill ${isOpen(b)?'st-open':'st-closed'}">${isOpen(b)?'Open':'Closed'}</span></td>
+              <td><div class="acts">
+                <button class="act a-view" type="button" data-view="${b.id}" title="View book" aria-label="View Book ${b.seq} of ${esc(e.name)}">${svg(ic.view)}</button>
+                <button class="act a-close" type="button" data-close-book="${b.id}" ${isOpen(b)?'':'disabled'} title="${isOpen(b)?'Close book':'Already closed'}" aria-label="Close Book ${b.seq} of ${esc(e.name)}">${svg(ic.lock)}</button>
+                <button class="act a-flag" type="button" data-pend-book="${b.id}" ${pn?'':'disabled'} title="${pn?'Review pending entries':'Nothing pending'}" aria-label="Pending entries for ${esc(e.name)}">${svg(ic.flag)}</button>
+                <button class="act a-print" type="button" data-print-book="${b.id}" title="Print book" aria-label="Print Book ${b.seq} of ${esc(e.name)}">${svg(ic.print)}</button>
+                <button class="act a-next" type="button" data-open-next="${b.empId}" ${canNext?'':'disabled'} title="${canNext?`Open Book ${b.seq+1}`:'Only after this book is closed'}" aria-label="Open next book for ${esc(e.name)}">${svg(ic.plus)}</button>
+              </div></td></tr>`;
+          }).join('') : `<tr><td colspan="6" class="empty">No service books match. Clear a filter or the search box.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <span>Showing ${rows.length ? (lf.page-1)*lf.per+1 : 0} to ${Math.min(lf.page*lf.per, rows.length)} of ${rows.length} entries</span>
+        <div class="pg">
+          <button type="button" data-page="${lf.page-1}" ${lf.page===1?'disabled':''}>Previous</button>
+          ${Array.from({length:pages},(_,i) => `<button type="button" data-page="${i+1}" ${i+1===lf.page?'aria-current="true"':''}>${i+1}</button>`).join('')}
+          <button type="button" data-page="${lf.page+1}" ${lf.page===pages?'disabled':''}>Next</button>
+        </div>
+      </div>
+    </section>`;
+}
+
+/* ================== BOOK VIEW ================== */
+function renderBook(){
+  const b = book(), e = empOf(b.empId), all = booksOf(e.id), ev = eventsOf(b.id);
+  const sv = serviceFor(b), pct = completeness(b);
+  const pend = ev.filter(v => !v.verified).length, missingOrders = ev.filter(v => !v.order).length;
+  const lastInc = ev.filter(v => v.type === 'Increment').sort((a,c) => c.date.localeCompare(a.date))[0];
+  let probAlert = '';
+  if (isOpen(b) && e.type === 'Probationary'){
+    const ends = addMonths(b.opened, PROBATION_MONTHS), days = Math.round((d(ends) - today()) / 86400000);
+    probAlert = `<div class="alert alert-blue">Probation ends ${fmt(ends)} (${days >= 0 ? days + ' days left' : 'overdue'})</div>`;
+  }
+  const canOpenNext = !isOpen(b) && all[all.length-1].id === b.id && !openBookOf(e.id);
+
+  $('main').innerHTML = `
+    <div class="topbar">
+      <div><div class="crumb"><button type="button" data-go-list>PIM / Service Books</button> / ${esc(b.id)}</div>
+        <h1>Service Book ${b.seq}: ${esc(e.name)}</h1></div>
+      <div class="actions">
+        <button class="btn btn-ghost" type="button" data-open-queue>Pending verification <span class="count">${allPending().length}</span></button>
+        <button class="btn btn-outline" type="button" onclick="window.print()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Print book</button>
+        ${isOpen(b) ? `<button class="btn btn-ghost" type="button" data-close-book="${b.id}">Close book</button>
+        <button class="btn btn-green" type="button" data-add title="Shortcut: N"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add entry</button>` : ''}
+      </div>
+    </div>
+
+    <div class="picker">
+      <div class="search-wrap">
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6475" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <span class="sr-only">Find employee</span>
+          <input id="empSearch" type="search" placeholder="Jump to employee" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+          <kbd>/</kbd>
+        </label>
+        <ul class="suggest" id="suggest" role="listbox" hidden></ul>
+      </div>
+      <div class="shelf" role="group" aria-label="Books of ${esc(e.name)}">
+        ${all.map(x => `<button class="spine ${isOpen(x)?'':'is-closed'}" type="button" data-view="${x.id}" aria-pressed="${x.id===b.id}">
+          <b>Book ${x.seq} ${isOpen(x)?'(open)':'(closed)'}</b><small>${fmt(x.opened)} to ${x.closed?fmt(x.closed):'present'}</small><small>${esc(x.company)}</small></button>`).join('')}
+        ${canOpenNext ? `<button class="spine spine-new" type="button" data-open-next="${e.id}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Open Book ${b.seq+1}</button>` : ''}
+      </div>
+    </div>
+
+    ${!isOpen(b) ? `<div class="closed-banner" role="note">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+      <div class="grow"><b>Closed on ${fmt(b.closed)}</b>, reason: ${esc(b.closeReason)}. Order ${esc(b.closeOrder)}, closed by ${esc(b.closedBy||'HR')}. This book is read-only.</div>
+      ${openBookOf(e.id) ? `<button class="btn btn-outline btn-sm" type="button" data-view="${openBookOf(e.id).id}">Go to open Book ${openBookOf(e.id).seq}</button>` : ''}
+    </div>` : ''}
+
+    <section class="card summary" aria-label="Employee summary">
+      <div class="who">
+        <div class="avatar">${esc(e.initials)}</div>
+        <div class="who-text">
+          <div class="name-row">
+            <h2>${esc(e.name)}</h2>
+            <span class="pill ${e.type==='Permanent'?'pill-blue':'pill-amber'}">${esc(e.type)}</span>
+            <span class="pill ${e.active?'pill-green':'pill-closed'}">${e.active?'Active':'Separated'}</span>
+            <span class="blood">${esc(e.blood)}</span>
+          </div>
+          <div class="ids">${esc(e.ids)}</div>
+          <div class="role">${esc(b.designation)} – ${esc(b.dept)}, ${esc(b.company)}${isOpen(b)?'':' (at closing)'}</div>
+        </div>
+        <div class="alerts">
+          ${pend ? `<div class="alert alert-amber">${pend} manual entr${pend===1?'y':'ies'} waiting for verification <button type="button" data-open-queue>Review</button></div>` : ''}
+          ${missingOrders ? `<div class="alert alert-amber">${missingOrders} entr${missingOrders===1?'y has':'ies have'} no office order no.</div>` : ''}
+          ${probAlert}
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-label">Book opened</div><div class="stat-value">${fmt(b.opened)}</div><div class="stat-note">${esc(b.openReason)}</div></div>
+        <div class="stat"><div class="stat-label">${isOpen(b)?'Status':'Book closed'}</div><div class="stat-value">${isOpen(b)?'Open':fmt(b.closed)}</div><div class="stat-note">${isOpen(b)?'Taking new entries':esc(b.closeReason)}</div></div>
+        <div class="stat"><div class="stat-label">Service in this book</div><div class="stat-value">${sv.thisBook}</div></div>
+        <div class="stat"><div class="stat-label">Counted service</div><div class="stat-value">${sv.total}</div><div class="stat-note">${sv.linked>1?`Continued across ${sv.linked} books`:'This book only'}</div></div>
+        <div class="stat"><div class="stat-label">Last increment</div><div class="stat-value">${lastInc?fmt(lastInc.date):'—'}</div></div>
+        <div class="stat"><div class="stat-label">Record completeness</div><div class="stat-value">${pct}%</div><div class="meter"><span style="width:${pct}%;background:${meterColor(pct)}"></span></div></div>
+      </div>
+    </section>
+
+    <section class="card tabs-card">
+      <div class="tablist" role="tablist" aria-label="Service book sections" id="tablist"></div>
+      <div class="panel" id="panel" role="tabpanel"></div>
+    </section>`;
+  renderTabs();
+}
+
+const TABS = ['Timeline','Posting History','Pay History','Leave','Documents'];
+function renderTabs(){
+  const b = book(), e = empOf(b.empId);
+  const counts = {'Timeline':eventsOf(b.id).length,'Posting History':e.postings.filter(p => overlaps(b,p)).length,'Pay History':e.pay.filter(p => inBook(b,p.date)).length,'Documents':Object.keys(e.docs).length+'/'+DOC_TYPES.length};
+  $('tablist').innerHTML = TABS.map(t => `<button class="tab" role="tab" type="button" aria-selected="${t===tab}" data-tab="${esc(t)}">${esc(t)}${counts[t]!=null?` <span class="n">${counts[t]}</span>`:''}</button>`).join('');
+  const p = $('panel');
+  p.innerHTML = tab === 'Timeline' ? timelineHtml() : tab === 'Posting History' ? postingHtml() : tab === 'Pay History' ? payHtml() : tab === 'Leave' ? leaveHtml() : docsHtml();
+}
+const overlaps = (b,p) => p.from <= (b.closed || '9999') && (p.to || '9999') >= b.opened;
+
+function statusHtml(v){
+  if (v.verified) return '<span class="verified">Verified</span>';
+  const self = v.enteredBy === ME;
+  return `<span class="pending">Manual, pending</span>${self ? '<span title="Maker-checker: someone else must verify">Needs another verifier</span>' : `<button class="btn btn-blue btn-sm" type="button" data-verify="${v.id}">Verify</button>`}`;
+}
+function timelineHtml(){
+  const b = book(), q = query.trim().toLowerCase(), ev = eventsOf(b.id);
+  const list = ev.filter(v => filter === 'All' || v.type === filter)
+    .filter(v => !q || [v.title,v.from,v.to,v.order,v.source,v.type].join(' ').toLowerCase().includes(q))
+    .sort((a,c) => c.date.localeCompare(a.date) || c.id - a.id);
+  const types = ['All', ...Object.keys(TYPE_COLORS).filter(t => ev.some(v => v.type === t))];
+  const toolbar = `<div class="toolbar">
+      <div class="chips" role="group" aria-label="Filter by type">${types.map(f => `<button class="chip" type="button" aria-pressed="${f===filter}" data-filter="${f}">${f}</button>`).join('')}</div>
+      <div class="tools">
+        <label class="sr-only" for="tlSearch">Search entries</label>
+        <input id="tlSearch" class="mini-search" type="search" placeholder="Search entries" value="${esc(query)}">
+        <div class="seg" role="group" aria-label="Density">
+          <button type="button" aria-pressed="${density==='detailed'}" data-density="detailed">Detailed</button>
+          <button type="button" aria-pressed="${density==='compact'}" data-density="compact">Compact</button>
+        </div>
+      </div></div>`;
+  if (!list.length) return toolbar + '<div class="empty">No entries match.</div>';
+  const byYear = {}; list.forEach(v => (byYear[v.date.slice(0,4)] ||= []).push(v));
+  return toolbar + Object.keys(byYear).sort((a,c) => c - a).map(y => {
+    const open = !collapsed[b.id + y], rows = byYear[y];
+    const body = density === 'compact'
+      ? `<table class="compact-table"><tbody>${rows.map(v => { const [c,t] = TYPE_COLORS[v.type];
+          return `<tr><td class="c-date">${fmtShort(v.date)}</td><td class="c-type"><span class="type" style="color:${c};background:${t}">${v.type}</span></td><td>${esc(v.title)} <span style="color:var(--muted)">(${esc(v.from)} → ${esc(v.to)})</span></td><td class="c-status">${v.verified?'<span class="verified">Verified</span>':'<span class="pending">Pending</span>'}</td></tr>`; }).join('')}</tbody></table>`
+      : rows.map(v => { const [c,t] = TYPE_COLORS[v.type];
+          return `<div class="event"><div class="event-date">${fmtShort(v.date)}</div>
+            <div class="rail"><div class="rail-top"></div><div class="rail-dot" style="background:${c};box-shadow:0 0 0 4px ${t}"></div><div class="rail-line"></div></div>
+            <div class="event-card ${v.verified?'':'is-pending'} ${v.type==='Book'?'is-book':''}">
+              <div class="event-head"><span class="type" style="color:${c};background:${t}">${v.type}</span><span class="event-title">${esc(v.title)}</span></div>
+              <div class="change"><span class="from">${esc(v.from)}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="to">${esc(v.to)}</span></div>
+              <div class="meta">
+                ${v.order ? `<span>Order: ${esc(v.order)}</span>` : '<span class="missing">No office order no.</span>'}
+                <span>Source: ${esc(v.source)}</span>
+                ${v.order ? '<a href="#">View order</a>' : ''}
+                ${isOpen(b) && v.type !== 'Book' ? `<button class="link-btn" type="button" data-correct="${v.id}">Add correction</button>` : ''}
+                <span class="status">${statusHtml(v)}</span>
+              </div></div></div>`; }).join('');
+    return `<div class="year"><button class="year-head" type="button" aria-expanded="${open}" data-year="${y}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>${y} <span class="y-count">${rows.length} entr${rows.length===1?'y':'ies'}</span></button>
+      <div class="year-body" ${open?'':'hidden'}>${body}</div></div>`;
+  }).join('');
+}
+function postingHtml(){
+  const b = book(), rows = empOf(b.empId).postings.filter(p => overlaps(b,p)).reverse();
+  return `<div class="table-wrap"><table class="data"><thead><tr><th>Company</th><th>Department</th><th>Designation</th><th>From</th><th>To</th><th>Duration</th><th>Order no.</th></tr></thead><tbody>
+    ${rows.map(p => `<tr><td><strong>${esc(p.company)}</strong></td><td>${esc(p.dept)}</td><td>${esc(p.desig)}</td><td>${fmt(p.from)}</td><td>${p.to?fmt(p.to):'<span class="pill pill-green">Present</span>'}</td><td>${span(p.from,p.to)}</td><td style="color:var(--meta)">${p.order?esc(p.order):'<span style="color:var(--red)">Missing</span>'}</td></tr>`).join('')}
+  </tbody></table></div><p class="note">Postings that fall inside this book's period, read from the Transfer module.</p>`;
+}
+function payHtml(){
+  const b = book(), p = empOf(b.empId).pay.filter(r => inBook(b, r.date));
+  if (!p.length) return '<div class="empty">No pay records in this book yet. They appear when Payroll posts the first salary.</div>';
+  const max = Math.max(...p.map(r => r.basic));
+  return `<div class="table-wrap"><table class="data"><thead><tr><th>Effective</th><th>Reason</th><th class="num">Basic (BDT)</th><th class="num">Change</th><th>Relative</th></tr></thead><tbody>
+    ${[...p].reverse().map((r,i,arr) => { const prev = arr[i+1]; const pc = prev && prev.basic !== r.basic ? ((r.basic-prev.basic)/prev.basic*100).toFixed(1) : null;
+      return `<tr><td>${fmt(r.date)}</td><td>${esc(r.reason)}</td><td class="num">${money(r.basic)}</td><td class="num">${pc?`<span class="up">+${pc}%</span>`:'—'}</td><td style="width:30%"><div class="bar"><span style="width:${r.basic/max*100}%"></span></div></td></tr>`; }).join('')}
+  </tbody></table></div><p class="note">HR roles only. Hidden in manager and self-service views.</p>`;
+}
+function leaveHtml(){
+  const b = book(), y0 = +b.opened.slice(0,4), y1 = +(b.closed || toIso(today())).slice(0,4);
+  const l = empOf(b.empId).leave.filter(x => x.year >= y0 && x.year <= y1);
+  if (!l.length) return '<div class="empty">No leave taken in this book.</div>';
+  return l.map(y => `<h4 style="margin:6px 0 8px;font-size:15px">${y.year}</h4>
+    <div class="table-wrap" style="margin-bottom:16px"><table class="data"><thead><tr><th>Leave type</th><th class="num">Entitled</th><th class="num">Taken</th><th class="num">Balance</th><th>Used</th></tr></thead><tbody>
+    ${y.rows.map(([t,en,tk]) => `<tr><td>${t}</td><td class="num">${en}</td><td class="num">${tk}</td><td class="num">${en-tk}</td><td style="width:30%"><div class="bar"><span style="width:${tk/en*100}%"></span></div></td></tr>`).join('')}
+    </tbody></table></div>`).join('') + '<p class="note">Read from the Leave module.</p>';
+}
+function docsHtml(){
+  const b = book(), e = empOf(b.empId);
+  return `<div class="docs">${DOC_TYPES.map(t => { const on = e.docs[t];
+    return `<div class="doc ${on?'':'missing'}"><div class="doc-ic" style="background:${on?'#DCFCE7':'#FEE2E2'};color:${on?'#166534':'#B91C1C'}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4"/></svg></div>
+      <div><div class="doc-name">${t}</div><div class="doc-sub">${on ? 'Uploaded ' + fmt(on) : (t==='Confirmation letter' && !e.confirmed ? 'Due at confirmation' : 'Missing')}</div></div>
+      ${on ? '<button class="btn btn-ghost btn-sm" type="button">View</button>' : (isOpen(b) ? `<button class="btn btn-outline btn-sm" type="button" data-upload="${t}">Upload</button>` : '')}</div>`; }).join('')}</div>
+    <p class="note">Documents belong to the employee and are shared across all books.</p>`;
+}
+
+/* ================== Drawer helpers ================== */
+let lastFocus = null;
+function showDrawer(title, body, foot){
+  $('drawerTitle').textContent = title; $('drawerBody').innerHTML = body; $('drawerFoot').innerHTML = foot;
+  if ($('drawer').hidden) lastFocus = document.activeElement;
+  $('scrim').hidden = false; $('drawer').hidden = false;
+  const f = $('drawer').querySelector('input:not([readonly]),select,textarea,button.btn-green,button.btn-blue'); if (f) setTimeout(() => f.focus(), 30);
+}
+function hideDrawer(){ $('scrim').hidden = true; $('drawer').hidden = true; if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); }
+function need(wrapId, ok){ const w = $(wrapId); w.classList.toggle('invalid', !ok); const er = w.querySelector('.err'); if (er) er.hidden = ok; return ok; }
+
+/* ================== Close book ================== */
+function openCloseBook(bookId){
+  const b = books.find(x => x.id === bookId), e = empOf(b.empId), ev = eventsOf(b.id);
+  const pend = ev.filter(v => !v.verified), noOrder = ev.filter(v => !v.order);
+  const lastDate = ev.map(v => v.date).sort().pop() || b.opened;
+  const blocked = pend.length > 0;
+  const body = `
+    <div class="info">Closing <b>Book ${b.seq}</b> of <b>${esc(e.name)}</b> (${esc(b.id)}), open since ${fmt(b.opened)}. After closing, nobody can add or change entries in it.</div>
+    <ul class="checklist" aria-label="Checks before closing">
+      <li class="${pend.length?'bad':'ok'}">${pend.length?'✕':'✓'} ${pend.length ? `${pend.length} entr${pend.length===1?'y is':'ies are'} waiting for verification. Verify ${pend.length===1?'it':'them'} first.` : 'All entries verified'}</li>
+      <li class="${noOrder.length?'warn':'ok'}">${noOrder.length?'!':'✓'} ${noOrder.length ? `${noOrder.length} entr${noOrder.length===1?'y has':'ies have'} no office order no. You can still close, but the gap stays in the record.` : 'Every entry has an office order no.'}</li>
+      <li class="ok">✓ Last entry dated ${fmt(lastDate)}</li>
+    </ul>
+    ${blocked ? `<div class="blockbox">This book can't be closed yet. <button class="link-btn" type="button" data-open-queue>Review pending entries</button></div>` : `
+    <div class="row2">
+      <div class="field" id="wCDate"><label for="cDate">Closing date</label><input id="cDate" type="date" min="${lastDate}" max="${toIso(today())}" value="${toIso(today())}"><span class="err" hidden>Pick a date between ${fmt(lastDate)} and today</span></div>
+      <div class="field" id="wCReason"><label for="cReason">Reason</label><select id="cReason"><option value="">Select reason</option>${Object.keys(CLOSE_REASONS).map(r => `<option>${r}</option>`).join('')}</select><span class="err" hidden>Required</span></div>
+    </div>
+    <div class="info" id="cHint" hidden></div>
+    <div class="field" id="wCOrder"><label for="cOrder">Office order no.</label><input id="cOrder" placeholder="GBG/HR/…"><span class="err" hidden>Required</span></div>
+    <div class="field"><label for="cFile">Office order copy</label><input id="cFile" type="file" accept=".pdf,.jpg,.png" style="padding-top:8px"></div>
+    <div class="field"><label for="cRemarks">Closing remarks</label><textarea id="cRemarks" placeholder="Anything the next reader of this book should know"></textarea></div>
+    <label class="switch-row" id="wCConfirm"><input type="checkbox" id="cConfirm"><div><b>I understand Book ${b.seq} becomes read-only</b><span>Corrections after closing need HR head approval.</span></div></label>`}`;
+  const foot = `<button class="btn btn-ghost" type="button" data-close>Cancel</button>${blocked?'':`<button class="btn btn-danger" type="button" data-confirm-close="${b.id}">Close Book ${b.seq}</button>`}`;
+  showDrawer(`Close Book ${b.seq}`, body, foot);
+  if (!blocked) $('cReason').addEventListener('change', ev2 => { const r = CLOSE_REASONS[ev2.target.value]; $('cHint').hidden = !r; if (r) $('cHint').textContent = r.hint; });
+}
+function confirmClose(bookId){
+  const b = books.find(x => x.id === bookId), e = empOf(b.empId);
+  const lastDate = eventsOf(b.id).map(v => v.date).sort().pop() || b.opened;
+  const date = $('cDate').value, reason = $('cReason').value, order = $('cOrder').value.trim();
+  let ok = need('wCDate', date && date >= lastDate && date <= toIso(today()));
+  ok = need('wCReason', !!reason) && ok;
+  ok = need('wCOrder', !!order) && ok;
+  if (!$('cConfirm').checked){ $('wCConfirm').style.borderColor = '#DC2626'; ok = false; } else $('wCConfirm').style.borderColor = '';
+  if (!ok){ toast('Fill the highlighted fields'); return; }
+  Object.assign(b, {closed:date, closeReason:reason, closeOrder:order, closedBy:ME, closeRemarks:$('cRemarks').value});
+  events.push({id:nextId++, bookId:b.id, date, type:'Book', title:`Book ${b.seq} closed: ${reason.toLowerCase()}`, from:'Open', to:'Closed', order, source:'Service Book', verified:true});
+  const rule = CLOSE_REASONS[reason];
+  if (rule.separates) e.active = false;
+  render();
+  showDrawer(`Book ${b.seq} closed`, `<div class="done-box">
+      <div class="info">Book ${b.seq} of <b>${esc(e.name)}</b> is closed as of ${fmt(date)} (${esc(reason)}). It is now read-only.</div>
+      ${rule.next ? `<p style="margin:0">${esc(e.name)} is still employed. Open Book ${b.seq+1} now so new entries have somewhere to go.</p>`
+                  : `<p style="margin:0">${esc(e.name)} is marked as separated. If they rejoin later, open Book ${b.seq+1} from the list.</p>`}
+    </div>`,
+    rule.next ? `<button class="btn btn-ghost" type="button" data-close>Later</button><button class="btn btn-green" type="button" data-open-next="${e.id}" data-prefill-reason="${esc(reason)}">Open Book ${b.seq+1}</button>`
+              : `<button class="btn btn-blue" type="button" data-close>Done</button>`);
+}
+
+/* ================== Open new book ================== */
+function openNewBookPicker(){
+  const eligible = employees.filter(e => !openBookOf(e.id));
+  showDrawer('Open new book', eligible.length ? `
+      <div class="info">Only employees with no open book are listed. To open a new book for someone else, close their current book first.</div>
+      ${eligible.map(e => { const last = booksOf(e.id).slice(-1)[0];
+        return `<div class="q-item"><div class="q-text"><b>${esc(e.name)}</b><div class="q-sub">${esc(e.ids)}</div>
+          <div class="q-sub">${last ? `Book ${last.seq} closed ${fmt(last.closed)}: ${esc(last.closeReason)}` : 'No book yet'}</div></div>
+          <button class="btn btn-green btn-sm" type="button" data-open-next="${e.id}">Open Book ${last?last.seq+1:1}</button></div>`; }).join('')}`
+    : '<div class="empty">Every employee already has an open book. Close a book first to open the next one.</div>',
+    '<button class="btn btn-ghost" type="button" data-close>Cancel</button>');
+}
+function openNextBook(empId, prefillReason){
+  const e = empOf(empId);
+  if (openBookOf(empId)){ toast(`${e.name} already has an open book. Close it first.`); return; }
+  const prev = booksOf(empId).slice(-1)[0], seq = prev ? prev.seq + 1 : 1;
+  const minDate = prev ? addDays(prev.closed, 1) : '';
+  const reasonDefault = prefillReason && OPEN_REASONS[prefillReason] ? prefillReason : (prev && CLOSE_REASONS[prev.closeReason]?.separates ? 'Rejoining after separation' : (prev ? prev.closeReason : ''));
+  const prevSvc = prev ? serviceFor(prev).total : null;
+  const body = `
+    ${prev ? `<div class="info"><b>Book ${prev.seq}</b> (${esc(prev.id)}) closed on ${fmt(prev.closed)}: ${esc(prev.closeReason)}.<br>
+      Last position: ${esc(prev.designation)}, ${esc(prev.dept)}, ${esc(prev.company)}. Counted service: ${prevSvc}.</div>` : ''}
+    <div class="row2">
+      <div class="field" id="wODate"><label for="oDate">Opening date</label><input id="oDate" type="date" ${minDate?`min="${minDate}"`:''} value="${minDate && (OPEN_REASONS[reasonDefault]?.continuity || minDate > toIso(today())) ? minDate : toIso(today())}"><span class="err" hidden>Must be after ${prev?fmt(prev.closed):'the last book'}</span></div>
+      <div class="field" id="wOReason"><label for="oReason">Reason</label><select id="oReason"><option value="">Select reason</option>${Object.keys(OPEN_REASONS).map(r => `<option ${r===reasonDefault?'selected':''}>${r}</option>`).join('')}</select><span class="err" hidden>Required</span></div>
+    </div>
+    <div class="field" id="wOCompany"><label for="oCompany">Company</label><select id="oCompany">${COMPANIES.map(c => `<option ${prev && c===prev.company?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+    <div class="row2">
+      <div class="field" id="wODept"><label for="oDept">Department</label><input id="oDept" value="${prev?esc(prev.dept):''}"><span class="err" hidden>Required</span></div>
+      <div class="field" id="wODesig"><label for="oDesig">Designation</label><input id="oDesig" value="${prev?esc(prev.designation):''}"><span class="err" hidden>Required</span></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="oBasic">Basic (BDT)</label><input id="oBasic" type="number" value="${e.basic ?? ''}"><span class="hint">Pre-filled from the last pay record</span></div>
+      <div class="field" id="wOOrder"><label for="oOrder">Office order no.</label><input id="oOrder" placeholder="GBG/HR/…" value="${prefillReason && prev ? esc(prev.closeOrder) : ''}"><span class="err" hidden>Required</span></div>
+    </div>
+    ${prev ? `<label class="switch-row"><input type="checkbox" id="oCont"><div><b>Count service from Book ${prev.seq}</b><span id="oContHint"></span></div></label>
+    <label class="switch-row"><input type="checkbox" id="oLeave"><div><b>Carry forward leave balance</b><span>Brings the unused annual leave from Book ${prev.seq} into this book.</span></div></label>` : ''}`;
+  showDrawer(`Open Book ${seq}: ${e.name}`, body,
+    `<button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-green" type="button" data-confirm-open="${empId}">Open Book ${seq}</button>`);
+  const syncCont = () => {
+    if (!prev) return;
+    const r = OPEN_REASONS[$('oReason').value];
+    $('oCont').checked = r ? r.continuity : false;
+    $('oLeave').checked = r ? r.continuity : false;
+    $('oContHint').textContent = r && !r.continuity
+      ? 'Usually off for rejoining: the gap breaks continuity. Turn on only if management approved it.'
+      : `Total service will include the ${prevSvc} from earlier books.`;
+  };
+  $('oReason').addEventListener('change', syncCont); syncCont();
+}
+function confirmOpen(empId){
+  const e = empOf(empId), prev = booksOf(empId).slice(-1)[0], seq = prev ? prev.seq + 1 : 1;
+  const date = $('oDate').value, reason = $('oReason').value;
+  let ok = need('wODate', !!date && (!prev || date > prev.closed));
+  ok = need('wOReason', !!reason) && ok;
+  ok = need('wODept', !!$('oDept').value.trim()) && ok;
+  ok = need('wODesig', !!$('oDesig').value.trim()) && ok;
+  ok = need('wOOrder', !!$('oOrder').value.trim()) && ok;
+  if (!ok){ toast('Fill the highlighted fields'); return; }
+  if (openBookOf(empId)){ toast('This employee already has an open book'); return; }
+  const cont = prev ? $('oCont').checked : false;
+  const nb = { id:`SB-${empId}-${seq}`, empId, seq, opened:date, closed:null, openReason:reason, openOrder:$('oOrder').value.trim(), continuity:cont,
+    company:$('oCompany').value, dept:$('oDept').value.trim(), designation:$('oDesig').value.trim() };
+  books.push(nb);
+  const basic = $('oBasic').value ? Number($('oBasic').value) : null;
+  if (basic != null){ e.basic = basic; e.pay.push({date, reason:`Book ${seq} opened`, basic}); }
+  if (prev){ const lp = e.postings[e.postings.length-1]; if (lp && !lp.to) lp.to = prev.closed; }
+  e.postings.push({company:nb.company, dept:nb.dept, desig:nb.designation, from:date, to:null, order:nb.openOrder});
+  e.active = true;
+  events.push({id:nextId++, bookId:nb.id, date, type:'Book', title:`Book ${seq} opened: ${reason.toLowerCase()}${cont?`, service continued from Book ${prev.seq}`:''}`,
+    from: prev ? `${prev.company} · ${prev.designation}` : 'New', to:`${nb.company} · ${nb.designation}`, order:nb.openOrder, source:'Service Book', verified:true});
+  hideDrawer(); toast(`Book ${seq} opened for ${e.name}`);
+  openBookView(nb.id);
+}
+
+/* ================== Add entry / correction (open books only) ================== */
+const FORM_FIELDS = {
+  Transfer:[['toCompany','To company','select',COMPANIES],['toDept','To department','text'],['toDesig','To designation','text']],
+  Promotion:[['toDesig','New designation','text']], Increment:[['newBasic','New basic (BDT)','number']], Confirmation:[],
+  Leave:[['leaveType','Leave type','select',['Annual','Casual','Sick','Maternity','Without pay']],['leaveTo','Last day','date']],
+  Training:[['trainTitle','Training name','text'],['provider','Provider','text']], Award:[['awardTitle','Award','text']],
+  Disciplinary:[['action','Action','select',['Verbal warning','Written warning','Show cause','Suspension']],['reason','Reason','text']]
+};
+function openAdd(correctOf){
+  const b = book(); if (!b || !isOpen(b)){ toast('This book is closed. Add entries to the open book.'); return; }
+  const e = empOf(b.empId), base = correctOf ? events.find(v => v.id === Number(correctOf)) : null;
+  const fromVal = t => ({Transfer:`${b.company} · ${b.designation}`, Promotion:b.designation, Increment:e.basic!=null?`Basic ${money(e.basic)}`:'Not set', Confirmation:'Probationary'})[t] || '—';
+  showDrawer(base ? 'Add correction' : `Add entry to Book ${b.seq}`, `
+    <div class="info">${base ? `Correcting <b>${esc(base.title)}</b> (${fmt(base.date)}). The original stays in the book.` : `Adding to <b>${esc(b.id)}</b>. New transfers and promotions should go through their own modules so the book updates itself.`}</div>
+    <div class="row2">
+      <div class="field"><label for="fType">Event type</label><select id="fType" ${base?'disabled':''}>${Object.keys(FORM_FIELDS).map(t => `<option ${base&&base.type===t?'selected':''}>${t}</option>`).join('')}</select></div>
+      <div class="field" id="wDate"><label for="fDate">Effective date</label><input id="fDate" type="date" min="${b.opened}" max="${toIso(today())}" value="${base?base.date:''}"><span class="err" hidden>Pick a date inside this book (from ${fmt(b.opened)})</span></div>
+    </div>
+    <div class="field"><label for="fFrom">From (current record)</label><input id="fFrom" readonly></div>
+    <div id="dynFields" style="display:flex;flex-direction:column;gap:14px"></div>
+    <div class="row2">
+      <div class="field" id="wOrder"><label for="fOrder">Office order no.</label><input id="fOrder" placeholder="GBG/HR/…" value="${base?esc(base.order):''}"><span class="err" hidden>Required</span></div>
+      <div class="field"><label for="fFile">Office order copy</label><input id="fFile" type="file" accept=".pdf,.jpg,.png" style="padding-top:8px"></div>
+    </div>
+    <div class="field"><label for="fRemarks">Remarks</label><textarea id="fRemarks"></textarea><span class="hint">Saved as pending. Another HR user must verify it.</span></div>`,
+    `<button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-outline" type="button" data-save="again">Save and add another</button><button class="btn btn-green" type="button" data-save="close" data-correct-of="${base?base.id:''}">Save entry</button>`);
+  const sync = () => { const t = $('fType').value; $('fFrom').value = base ? base.to : fromVal(t);
+    $('dynFields').innerHTML = FORM_FIELDS[t].map(([k,l,kind,o]) => `<div class="field" id="w_${k}"><label for="f_${k}">${l}</label>${kind==='select'?`<select id="f_${k}">${o.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`:`<input id="f_${k}" type="${kind}">`}<span class="err" hidden>Required</span></div>`).join(''); };
+  $('fType').addEventListener('change', sync); sync();
+}
+function saveEntry(mode, correctOf){
+  const b = book(), e = empOf(b.empId), t = $('fType').value, vals = {};
+  let ok = need('wDate', $('fDate').value && $('fDate').value >= b.opened);
+  ok = need('wOrder', !!$('fOrder').value.trim()) && ok;
+  FORM_FIELDS[t].forEach(([k]) => { vals[k] = $('f_'+k).value.trim(); ok = need('w_'+k, !!vals[k]) && ok; });
+  if (!ok){ toast('Fill the highlighted fields'); return; }
+  const to = ({Confirmation:'Permanent', Transfer:`${vals.toCompany} · ${vals.toDesig}`, Promotion:vals.toDesig, Increment:`Basic ${money(vals.newBasic)}`,
+    Leave:`${vals.leaveType} until ${fmt(vals.leaveTo)}`, Training:vals.provider, Award:'Certificate', Disciplinary:vals.action})[t];
+  const title = ({Training:vals.trainTitle, Award:vals.awardTitle, Disciplinary:vals.reason})[t] || (correctOf ? `Correction: ${t}` : `${t} (manual)`);
+  events.push({id:nextId++, bookId:b.id, date:$('fDate').value, type:t, title, from:$('fFrom').value, to, order:$('fOrder').value.trim(), source:correctOf?'Correction':'Manual', verified:false, enteredBy:ME});
+  render(); toast('Entry saved, pending verification');
+  if (mode === 'again') openAdd(); else hideDrawer();
+}
+
+/* ================== Verification queue ================== */
+function openQueue(){
+  const items = allPending();
+  showDrawer(`Pending verification (${items.length})`, items.length ? `
+    <div class="info">You can't verify entries you created. A second HR user has to check them.</div>
+    <label class="check"><input type="checkbox" id="qAll"> Select all I can verify</label>
+    ${items.map(v => { const self = v.enteredBy === ME;
+      return `<label class="q-item"><input type="checkbox" class="qChk" value="${v.id}" ${self?'disabled':''}>
+        <div class="q-text"><b>${esc(v.emp.name)}</b>, Book ${v.book.seq}: ${v.type} on ${fmt(v.date)}<div>${esc(v.from)} → ${esc(v.to)}</div>
+        <div class="q-sub">Order ${esc(v.order||'missing')}, entered by ${esc(v.enteredBy||'unknown')}${self?'. Needs another verifier':''}</div></div>
+        <button class="link-btn" type="button" data-view="${v.bookId}">Open</button></label>`; }).join('')}` : '<div class="empty">Nothing waiting. Every entry is verified.</div>',
+    items.length ? `<button class="btn btn-ghost" type="button" data-close>Close</button><button class="btn btn-blue" type="button" id="qVerify">Verify selected</button>` : `<button class="btn btn-ghost" type="button" data-close>Close</button>`);
+}
+function verify(ids){ ids.forEach(id => { const v = events.find(x => x.id === id); if (v) v.verified = true; }); render(); toast(`${ids.length} entr${ids.length===1?'y':'ies'} verified`); }
+
+/* ================== Employee jump search (book view) ================== */
+function renderSuggest(){
+  const q = $('empSearch').value.trim().toLowerCase(), box = $('suggest');
+  if (!q){ box.hidden = true; return; }
+  const hits = employees.filter(e => (e.name + ' ' + e.ids).toLowerCase().includes(q));
+  suggestIdx = hits.length ? Math.max(0, Math.min(suggestIdx, hits.length-1)) : -1;
+  box.innerHTML = hits.length ? hits.map((e,k) => { const b = openBookOf(e.id) || booksOf(e.id).slice(-1)[0];
+      return `<li role="option" aria-selected="${k===suggestIdx}" data-view="${b.id}"><span class="s-name">${esc(e.name)}</span><span class="s-meta">${esc(e.ids)}, Book ${b.seq} ${isOpen(b)?'open':'closed'}</span></li>`; }).join('')
+    : '<li aria-disabled="true" style="color:var(--muted)">No employee found</li>';
+  box.hidden = false;
+}
+
+/* ================== Events ================== */
+document.addEventListener('click', ev => {
+  const g = s => ev.target.closest(s);
+  let el;
+  if (g('[data-go-list]')){ ev.preventDefault(); hideDrawer(); goList(); return; }
+  if ((el = g('[data-seg]'))){ lf.seg = el.dataset.seg; if (lf.seg !== 'Open books' && lf.status === 'Open') lf.status = 'All'; if (lf.seg === 'Open books') lf.status = 'Open'; lf.page = 1; renderList(); return; }
+  if ((el = g('[data-page]'))){ lf.page = Number(el.dataset.page); renderList(); return; }
+  if ((el = g('[data-pend-book]'))){ openBookView(el.dataset.pendBook); filter = 'All'; openQueue(); return; }
+  if ((el = g('[data-print-book]'))){ openBookView(el.dataset.printBook); setTimeout(() => window.print(), 100); return; }
+  if ((el = g('[data-view]'))){ ev.preventDefault(); hideDrawer(); openBookView(el.dataset.view); return; }
+  if ((el = g('[data-close-book]'))){ openCloseBook(el.dataset.closeBook); return; }
+  if ((el = g('[data-confirm-close]'))){ confirmClose(el.dataset.confirmClose); return; }
+  if ((el = g('[data-open-next]'))){ openNextBook(el.dataset.openNext, el.dataset.prefillReason); return; }
+  if ((el = g('[data-confirm-open]'))){ confirmOpen(el.dataset.confirmOpen); return; }
+  if (g('[data-new-book-pick]')){ openNewBookPicker(); return; }
+  if (g('[data-open-queue]')){ openQueue(); return; }
+  if (g('[data-add]')){ openAdd(); return; }
+  if ((el = g('[data-correct]'))){ openAdd(el.dataset.correct); return; }
+  if ((el = g('[data-save]'))){ saveEntry(el.dataset.save, el.dataset.correctOf ? Number(el.dataset.correctOf) : null); return; }
+  if ((el = g('[data-verify]'))){ verify([Number(el.dataset.verify)]); return; }
+  if ((el = g('[data-tab]'))){ tab = el.dataset.tab; renderTabs(); return; }
+  if ((el = g('[data-filter]'))){ filter = el.dataset.filter; renderTabs(); return; }
+  if ((el = g('[data-density]'))){ density = el.dataset.density; renderTabs(); return; }
+  if ((el = g('[data-year]'))){ const k = curBook + el.dataset.year; collapsed[k] = !collapsed[k]; renderTabs(); return; }
+  if ((el = g('[data-upload]'))){ toast('Upload: ' + el.dataset.upload); return; }
+  if (g('#qVerify')){ const ids = [...document.querySelectorAll('.qChk:checked')].map(c => Number(c.value)); if (!ids.length){ toast('Select at least one entry'); return; } verify(ids); openQueue(); return; }
+  if (g('[data-close]') || ev.target.id === 'scrim'){ hideDrawer(); return; }
+  const sg = $('suggest'); if (sg && !g('.search-wrap')) sg.hidden = true;
+});
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.id === 'qAll') document.querySelectorAll('.qChk:not(:disabled)').forEach(c => c.checked = t.checked);
+  const map = {fCompany:'company', fEmp:'emp', fDept:'dept', fDesig:'desig', fReason:'reason', fStatus:'status'};
+  if (map[t.id]){ lf[map[t.id]] = t.value; if (t.id === 'fStatus') lf.seg = t.value === 'Open' ? 'Open books' : t.value === 'Closed' ? 'Closed books' : 'All books'; lf.page = 1; renderList(); }
+  if (t.id === 'fPer'){ lf.per = Number(t.value); lf.page = 1; renderList(); }
+});
+document.addEventListener('input', ev => {
+  const t = ev.target;
+  if (t.id === 'fQ'){ lf.q = t.value; lf.page = 1; const p = t.selectionStart; renderList(); const n = $('fQ'); n.focus(); n.setSelectionRange(p,p); }
+  if (t.id === 'tlSearch'){ query = t.value; const p = t.selectionStart; renderTabs(); const n = $('tlSearch'); n.focus(); n.setSelectionRange(p,p); }
+  if (t.id === 'empSearch'){ suggestIdx = 0; renderSuggest(); }
+});
+document.addEventListener('keydown', ev => {
+  if (ev.target.id === 'empSearch'){
+    const opts = [...$('suggest').querySelectorAll('[data-view]')];
+    if (ev.key === 'ArrowDown'){ ev.preventDefault(); suggestIdx = Math.min(suggestIdx+1, opts.length-1); renderSuggest(); return; }
+    if (ev.key === 'ArrowUp'){ ev.preventDefault(); suggestIdx = Math.max(suggestIdx-1, 0); renderSuggest(); return; }
+    if (ev.key === 'Enter' && opts[suggestIdx]){ ev.preventDefault(); openBookView(opts[suggestIdx].dataset.view); return; }
+    if (ev.key === 'Escape'){ $('suggest').hidden = true; return; }
+  }
+  if (ev.key === 'Escape' && !$('drawer').hidden){ hideDrawer(); return; }
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if (typing || !$('drawer').hidden) return;
+  if (ev.key === '/'){ ev.preventDefault(); (view === 'list' ? $('fQ') : $('empSearch')).focus(); }
+  else if (ev.key.toLowerCase() === 'n' && view === 'book'){ ev.preventDefault(); openAdd(); }
+});
+
+render();
+</script>
+</body>
+</html>
