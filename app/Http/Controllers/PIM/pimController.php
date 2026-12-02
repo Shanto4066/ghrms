@@ -302,7 +302,7 @@ class pimController extends Controller
 
         $logoUrl = asset('resources/images/Government_Seal_of_Bangladesh.svg');
 
-        $viewName = ($format === 'a5') ? 'PIM.serviceBook' : 'PIM.serviceBookA4';
+        $viewName = ($format === 'a5') ? 'PIM.service_book.serviceBook' : 'PIM.service_book.serviceBookA4';
 
         return view($viewName, compact(
             'employee',
@@ -962,6 +962,10 @@ class pimController extends Controller
     public function index()
     {
         return view('PIM.list');
+    }
+    public function serviceBookList()
+    {
+        return view('PIM.service_book.serviceBookList');
     }
     public function cp_index()
     {
@@ -1866,6 +1870,61 @@ class pimController extends Controller
                 ->orderByDesc('id');
 
             $data = PimScope::applyToEmployeeQuery($query, Auth::user()->role_id)->get();
+
+            return DataTables::of($data)
+                ->addIndexColumn()
+                ->make(true);
+        }
+    }
+
+    /**
+     * AJAX DataTable source for Employee Service Book management listing.
+     */
+    public function getServiceBookData(Request $request)
+    {
+        if ($request->ajax()) {
+            $sbAggQuery = DB::table('sb_books')
+                ->selectRaw('
+                    emp_id,
+                    COUNT(*) AS total_books,
+                    SUM(CASE WHEN closed_on IS NULL THEN 1 ELSE 0 END) AS active_books_count,
+                    MAX(CASE WHEN closed_on IS NULL THEN id END) AS active_book_id,
+                    MAX(CASE WHEN closed_on IS NULL THEN book_no END) AS active_book_no,
+                    MAX(CASE WHEN closed_on IS NULL THEN opened_on END) AS active_opened_on,
+                    MAX(closed_on) AS last_closed_on
+                ')
+                ->groupBy('emp_id');
+
+            $query = DB::table('v_emp_info as v')
+                ->leftJoinSub($sbAggQuery, 'sb', function ($join) {
+                    $join->on('sb.emp_id', '=', 'v.id');
+                })
+                ->selectRaw("
+                    v.id,
+                    v.emp_code,
+                    v.full_name,
+                    IFNULL(v.desig_name, '') AS desig_name,
+                    IFNULL(v.depart_name, '') AS depart_name,
+                    IFNULL(v.company, '') AS company,
+                    IFNULL(v.emp_status, '') AS emp_status,
+                    v.image_path,
+                    v.gender,
+                    v.doj,
+                    COALESCE(sb.total_books, 0) AS total_books,
+                    CASE WHEN COALESCE(sb.active_books_count, 0) > 0 THEN 1 ELSE 0 END AS has_active_book,
+                    sb.active_book_id,
+                    sb.active_book_no,
+                    sb.active_opened_on,
+                    sb.last_closed_on,
+                    CASE
+                        WHEN COALESCE(sb.active_books_count, 0) > 0 THEN 'Active'
+                        WHEN COALESCE(sb.total_books, 0) > 0 THEN 'Closed'
+                        ELSE 'Not Opened'
+                    END AS sb_status
+                ")
+                ->orderByDesc('v.id');
+
+            $data = PimScope::applyToEmployeeQuery($query, Auth::user()->role_id, 'v.company_type', 'v.company_id')->get();
 
             return DataTables::of($data)
                 ->addIndexColumn()
