@@ -1,0 +1,514 @@
+@extends('../layout/' . $layout)
+
+@section('subhead')
+    <title>Employee Service Book Management</title>
+    <style>
+        .titles {
+            font-weight: 500;
+        }
+
+        .rSummery {
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        .titles_blue {
+            color: cornflowerblue;
+            font-size: 11px;
+        }
+
+        .sb-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .sb-badge-active {
+            background-color: #dcfce7;
+            color: #15803d;
+        }
+
+        .sb-badge-closed {
+            background-color: rgba(11, 90, 238, 0.16);
+            color: #017efb;
+        }
+
+        .sb-badge-not-opened {
+            background-color: rgba(255, 0, 0, 0.15);
+            color: #dc2626;
+        }
+
+        .sb-count-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            background-color: #f1f5f9;
+            color: #334155;
+        }
+
+        .sb-count-pill.has-books {
+            background-color: rgba(11, 90, 238, 0.14);
+            color: #017efb;
+        }
+
+        .action-btn.is-disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+
+        .action-btn.is-disabled:hover,
+        .action-btn.is-disabled:focus-visible {
+            transform: none;
+            background: var(--ab-bg);
+        }
+
+        .select2-container {
+            width: 100% !important;
+        }
+
+        .form-control:focus {
+            border-color: #34328F;
+            box-shadow: 0 0 0 0rem rgba(40, 167, 69, 0.25);
+        }
+    </style>
+@endsection
+
+@section('subcontent')
+    <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8 mb-3">
+        <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Employee Service Book Management</h2>
+    </div>
+
+    <div class="intro-y box mb-3 p-4">
+        <div class="row g-2 align-items-center">
+            <!-- <div class="col-md-3 col-sm-6">
+                <select class="form-select select2" id="fEmpCode">
+                    <option value="">All Employee Code</option>
+                </select>
+            </div> -->
+            <div class="col-md-3 col-sm-6">
+                <select class="form-select select2" id="fEmpName">
+                    <option value="">All Employee</option>
+                </select>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <select class="form-select select2" id="fDept">
+                    <option value="">All Department</option>
+                </select>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <select class="form-select select2" id="fDesig">
+                    <option value="">All Designation</option>
+                </select>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <select class="form-select select2" id="fSbStatus">
+                    <option value="">All Service Book Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Closed">Closed</option>
+                    <option value="Not Opened">Not Opened</option>
+                </select>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <select class="form-select select2" id="fHasSb">
+                    <option value="">All Employees (With / Without Book)</option>
+                    <option value="with">With Service Book</option>
+                    <option value="without">Without Service Book</option>
+                </select>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <select class="form-select select2" id="fEmpStatus">
+                    <option value="">All Employee Status</option>
+                </select>
+            </div>
+            <div class="col-md-3 col-sm-6 d-flex align-items-center justify-content-between justify-content-md-end gap-2">
+                <p class="badge bg-info rSummery mb-0" id="vCtn">Filter Summary</p>
+                <button type="button" id="btnResetFilters" class="btn btn-sm btn-outline-secondary">
+                    <i class="fa fa-rotate-left me-1"></i> Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="box p-5">
+        <div class="table-responsive">
+            <table id="EntryTable" width="100%"
+                class="table table-responsive border table-bordered table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Employee</th>
+                        <th>Service Details</th>
+                        <th class="text-center">Total Service Books</th>
+                        <th class="text-center">Active Service Book</th>
+                        <th class="all text-center" style="width: 110px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+@endsection
+
+@section('script')
+    <script type="text/javascript">
+        $(document).ready(function () {
+            function escapeHtml(value) {
+                if (value === null || value === undefined) return '';
+                return String(value)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            function initFilterSelect2(selector, placeholderText) {
+                $(selector).select2({
+                    placeholder: placeholderText,
+                    allowClear: true,
+                    width: '100%'
+                });
+            }
+
+            initFilterSelect2('#fEmpName', 'All Employee');
+            initFilterSelect2('#fDept', 'All Department');
+            initFilterSelect2('#fDesig', 'All Designation');
+            initFilterSelect2('#fSbStatus', 'All Service Book Status');
+            initFilterSelect2('#fHasSb', 'All Employees (With / Without Book)');
+            initFilterSelect2('#fEmpStatus', 'All Employee Status');
+
+            function updateSummaryCount(tableApi) {
+                if (!tableApi) return;
+                var info    = tableApi.page.info();
+                var total   = info.recordsTotal;
+                var matched = tableApi.rows({ search: 'applied' }).count();
+                $('#vCtn').text('Found ' + matched + ' in ' + total);
+            }
+
+            function populateUniqueSelectFromRows(rows, field, selector, selectedValue) {
+                var $select = $(selector);
+                var existing = {};
+                $select.find('option').each(function () {
+                    existing[$(this).val()] = true;
+                });
+
+                var values = [];
+                rows.forEach(function (row) {
+                    var val = row ? row[field] : null;
+                    if (val !== null && val !== undefined && String(val).trim() !== '') {
+                        var strVal = String(val).trim();
+                        if (!existing[strVal]) {
+                            existing[strVal] = true;
+                            values.push(strVal);
+                        }
+                    }
+                });
+
+                values.sort().forEach(function (strVal) {
+                    $select.append(new Option(strVal, strVal, false, false));
+                });
+
+                if (selectedValue !== undefined && selectedValue !== null) {
+                    $select.val(selectedValue).trigger('change.select2');
+                }
+            }
+
+            // Custom row-data filter for all Select2 dropdowns
+            $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+                if (!settings || !settings.nTable || settings.nTable.id !== 'EntryTable') {
+                    return true;
+                }
+                var rowData = settings.aoData[dataIndex] ? settings.aoData[dataIndex]._aData : null;
+                if (!rowData) {
+                    return true;
+                }
+
+                var empName   = $('#fEmpName').val();
+                var dept      = $('#fDept').val();
+                var desig     = $('#fDesig').val();
+                var sbStatus  = $('#fSbStatus').val();
+                var hasSb     = $('#fHasSb').val();
+                var empStatus = $('#fEmpStatus').val();
+
+                if (empName && String(rowData.full_name || '').trim() !== empName) {
+                    return false;
+                }
+                if (dept && String(rowData.depart_name || '').trim() !== dept) {
+                    return false;
+                }
+                if (desig && String(rowData.desig_name || '').trim() !== desig) {
+                    return false;
+                }
+                if (sbStatus && String(rowData.sb_status || 'Not Opened').trim() !== sbStatus) {
+                    return false;
+                }
+                if (empStatus && String(rowData.emp_status || '').trim() !== empStatus) {
+                    return false;
+                }
+
+                var totalBooks = parseInt(rowData.total_books, 10) || 0;
+                if (hasSb === 'with' && totalBooks === 0) {
+                    return false;
+                }
+                if (hasSb === 'without' && totalBooks > 0) {
+                    return false;
+                }
+
+                return true;
+            });
+
+            var savedCustomFilters = null;
+
+            var aTable = $('#EntryTable').DataTable({
+                processing: false,
+                serverSide: false,
+                autoWidth: false,
+                stateSave: true,
+                responsive: true,
+                ordering: false,
+                destroy: true,
+                pagingType: 'full_numbers',
+                language: {
+                    search: '',
+                    searchPlaceholder: 'Anything..',
+                    zeroRecords: 'No Employee found'
+                },
+                ajax: {
+                    beforeSend: function () {
+                        $('#llogo').addClass('spinner');
+                    },
+                    error: function () {
+                        $('#llogo').removeClass('spinner');
+                    },
+                    complete: function () {
+                        $('#llogo').removeClass('spinner');
+                    },
+                    type: 'GET',
+                    url: "{{ route('pim.service-book.data') }}"
+                },
+                stateSaveParams: function (settings, data) {
+                    data.customServiceBookFilters = {
+                        empName: $('#fEmpName').val() || '',
+                        dept: $('#fDept').val() || '',
+                        desig: $('#fDesig').val() || '',
+                        sbStatus: $('#fSbStatus').val() || '',
+                        hasSb: $('#fHasSb').val() || '',
+                        empStatus: $('#fEmpStatus').val() || '',
+                        empStatusInitialized: true
+                    };
+                },
+                stateLoadParams: function (settings, data) {
+                    if (data && data.customServiceBookFilters) {
+                        savedCustomFilters = data.customServiceBookFilters;
+                    }
+                },
+                columnDefs: [
+                    {
+                        defaultContent: '-',
+                        targets: '_all'
+                    }
+                ],
+                columns: [
+                    {
+                        data: 'image_path',
+                        orderable: false,
+                        searchable: false,
+                        render: function (data, type, row) {
+                            if (type !== 'display') return '';
+
+                            var manUrl  = "{{ asset('resources/images/appimages/man.png') }}";
+                            var wmanUrl = "{{ asset('resources/images/appimages/female.svg') }}";
+                            var imagePath = '';
+                            if (row.image_path !== null && row.image_path !== '') {
+                                imagePath = "{{ asset('') }}" + 'public/' + row.image_path;
+                            }
+
+                            var fallbackUrl = row.gender === 'Female' ? wmanUrl : manUrl;
+                            var srcUrl = imagePath || fallbackUrl;
+
+                            return '<div class="w-10 h-10 flex-none rounded-pill border border-primary border-1 image-fit position-relative">'
+                                + '<img alt="userImage" class="rounded-circle" data-action="zoom" src="' + escapeHtml(srcUrl) + '" onerror="this.onerror=null;this.src=\'' + fallbackUrl + '\'">'
+                                + '</div>';
+                        }
+                    },
+                    {
+                        data: null,
+                        render: function (data, type, row) {
+                            if (type !== 'display') {
+                                return [row.full_name || '', row.emp_code || ''].join(' ').trim();
+                            }
+                            var fullName = row.full_name || 'Empty';
+                            var empCode  = row.emp_code || 'Empty';
+
+                            var html = '<div class="d-block">';
+                            html += '<div class="titles">' + escapeHtml(fullName) + '</div>';
+                            html += '<div class="titles_blue">' + escapeHtml(empCode) + '</div>';
+                            html += '</div>';
+                            return html;
+                        }
+                    },
+                    {
+                        data: null,
+                        render: function (data, type, row) {
+                            if (type !== 'display') {
+                                return [row.depart_name || '', row.desig_name || '', row.company || ''].join(' ').trim();
+                            }
+                            var desigName  = row.desig_name || 'Empty';
+                            var departName = row.depart_name || 'Empty';
+                            var company    = row.company || 'Empty';
+
+                            var html = '<div class="d-block">';
+                            html += '<div class="titles">' + escapeHtml(desigName) + ' - ' + escapeHtml(departName) + '</div>';
+                            html += '<div class="titles_blue">' + escapeHtml(company) + '</div>';
+                            html += '</div>';
+                            return html;
+                        }
+                    },
+                    {
+                        data: 'total_books',
+                        className: 'text-center',
+                        render: function (data, type) {
+                            var total = parseInt(data, 10) || 0;
+                            if (type !== 'display') return total;
+                            var cls = total > 0 ? 'sb-count-pill has-books' : 'sb-count-pill';
+                            return '<span class="' + cls + '">' + total + '</span>';
+                        }
+                    },
+                    {
+                        data: 'has_active_book',
+                        className: 'text-center',
+                        render: function (data, type, row) {
+                            var hasActive = parseInt(data, 10) === 1;
+                            if (type !== 'display') return hasActive ? 'Active' : 'Not Opened';
+
+                            if (hasActive) {
+                                var html = '<span class="sb-badge sb-badge-active">Active</span>';
+                                if (row.active_book_no) {
+                                    html += '<div class="titles_blue mt-1">' + escapeHtml(row.active_book_no) + '</div>';
+                                }
+                                return html;
+                            }
+                            return '<span class="sb-badge sb-badge-not-opened">Not Opened</span>';
+                        }
+                    },
+                    {
+                        data: null,
+                        className: 'all text-center',
+                        responsivePriority: 1,
+                        orderable: false,
+                        searchable: false,
+                        render: function (data, type, row) {
+                            var empId      = row.id;
+                            var totalBooks = parseInt(row.total_books, 10) || 0;
+                            var hasActive  = parseInt(row.has_active_book, 10) === 1;
+
+                            var canView  = totalBooks > 0;
+                            var canOpen  = !hasActive;
+                            var canClose = hasActive;
+
+                            return ActionButton.group([
+                                {
+                                    type: 'view',
+                                    href: 'javascript:;',
+                                    icon: 'fa-regular fa-eye',
+                                    tooltip: canView ? 'View Service Book' : 'No Service Book to view',
+                                    className: canView ? 'sb-action-view' : 'sb-action-view is-disabled',
+                                    attr: 'data-emp-id="' + empId + '"' + (canView ? '' : ' aria-disabled="true"')
+                                },
+                                {
+                                    type: 'approve',
+                                    href: 'javascript:;',
+                                    icon: 'fa-solid fa-book-open',
+                                    tooltip: canOpen ? 'Open Service Book' : 'Active Service Book already exists',
+                                    className: canOpen ? 'sb-action-open' : 'sb-action-open is-disabled',
+                                    attr: 'data-emp-id="' + empId + '"' + (canOpen ? '' : ' aria-disabled="true"')
+                                },
+                                {
+                                    type: 'delete',
+                                    href: 'javascript:;',
+                                    icon: 'fa-solid fa-lock',
+                                    tooltip: canClose ? 'Close Service Book' : 'No active Service Book to close',
+                                    className: canClose ? 'sb-action-close' : 'sb-action-close is-disabled',
+                                    attr: 'data-emp-id="' + empId + '"' + (canClose ? '' : ' aria-disabled="true"')
+                                }
+                            ]);
+                        }
+                    }
+                ],
+                initComplete: function () {
+                    var api  = this.api();
+                    var json = api.ajax.json() || {};
+                    var rows = Array.isArray(json.data) ? json.data : [];
+
+                    var restoredEmpName   = savedCustomFilters ? (savedCustomFilters.empName || '') : '';
+                    var restoredDept      = savedCustomFilters ? (savedCustomFilters.dept || '') : '';
+                    var restoredDesig     = savedCustomFilters ? (savedCustomFilters.desig || '') : '';
+                    var restoredSbStatus  = savedCustomFilters ? (savedCustomFilters.sbStatus || '') : '';
+                    var restoredHasSb     = savedCustomFilters ? (savedCustomFilters.hasSb || '') : '';
+                    var restoredEmpStatus = savedCustomFilters ? (savedCustomFilters.empStatus || '') : '';
+
+                    populateUniqueSelectFromRows(rows, 'full_name', '#fEmpName', restoredEmpName);
+                    populateUniqueSelectFromRows(rows, 'depart_name', '#fDept', restoredDept);
+                    populateUniqueSelectFromRows(rows, 'desig_name', '#fDesig', restoredDesig);
+                    populateUniqueSelectFromRows(rows, 'emp_status', '#fEmpStatus', '');
+
+                    if (restoredSbStatus) {
+                        $('#fSbStatus').val(restoredSbStatus).trigger('change.select2');
+                    }
+                    if (restoredHasSb) {
+                        $('#fHasSb').val(restoredHasSb).trigger('change.select2');
+                    }
+
+                    // Default Employee Status to Active on first visit (consistent with PIM/list.blade.php)
+                    if (!savedCustomFilters || !savedCustomFilters.empStatusInitialized) {
+                        if ($('#fEmpStatus option[value="Active"]').length > 0) {
+                            $('#fEmpStatus').val('Active').trigger('change.select2');
+                        }
+                    } else if (restoredEmpStatus) {
+                        $('#fEmpStatus').val(restoredEmpStatus).trigger('change.select2');
+                    }
+
+                    api.draw(false);
+                    updateSummaryCount(api);
+                    if (typeof initTooltips === 'function') {
+                        initTooltips('#EntryTable');
+                    }
+                },
+                drawCallback: function () {
+                    updateSummaryCount(this.api());
+                    if (typeof initTooltips === 'function') {
+                        initTooltips('#EntryTable');
+                    }
+                }
+            });
+
+            $('#fEmpName, #fDept, #fDesig, #fSbStatus, #fHasSb, #fEmpStatus').on('change', function () {
+                aTable.draw();
+            });
+
+            $('#btnResetFilters').on('click', function () {
+                $('#fEmpName, #fDept, #fDesig, #fSbStatus, #fHasSb, #fEmpStatus')
+                    .val('')
+                    .trigger('change.select2');
+
+                aTable.search('');
+                aTable.state.clear();
+                aTable.draw();
+            });
+
+            // Placeholder click guards for View, Open, and Close buttons (no backend functionality yet)
+            $('#EntryTable').on('click', '.sb-action-view, .sb-action-open, .sb-action-close', function (e) {
+                e.preventDefault();
+            });
+        });
+    </script>
+@endsection

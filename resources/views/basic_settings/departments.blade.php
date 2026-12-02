@@ -79,9 +79,12 @@ onkeyup="this.value = initCap(this.value);"
                             class="text-left">{{ $department->depart_name }}</td>
                         <td class="text-center">
                             <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="checkbox" onchange="aChange('{{ $department->id }}');"
+                                <!-- <input class="form-check-input" type="checkbox" onchange="aChange('{{ $department->id }}');"
                                     role="switch" id="isactive" {{ $department->depart_status == 1 ? 'checked' : '' }}>
-                                <input type="text" hidden id="cID">
+                                <input type="text" hidden id="cID"> -->
+                                <input class="form-check-input" type="checkbox"
+                                    onchange="aChange('{{ $department->id }}', this)"
+                                    role="switch" id="isactive" {{ $department->depart_status == 1 ? 'checked' : '' }}>
                             </div>
                         </td>
                         <td class="text-center">{{ $department->createdBy->name ?? 'Manual' }}</td>
@@ -124,7 +127,8 @@ onkeyup="this.value = initCap(this.value);"
         }
 
         function aChange(idd) {
-            document.getElementById("cID").value = idd;
+            // document.getElementById("cID").value = idd;
+            checkbox.dataset.departmentId = id;
         }
 
         $(document).ready(function() {
@@ -157,7 +161,8 @@ onkeyup="this.value = initCap(this.value);"
                 for (var i = 0; i < element1.length; i++) {
                     element1[i].addEventListener('change', function() {
                         if ($(this).prop("checked") == true) {
-                            var cID = document.getElementById('cID').value;
+                            // var cID = document.getElementById('cID').value;
+                            var cID = this.dataset.departmentId;
                             $.ajax({
                                 beforeSend: function() {
                                     $("#llogo").addClass("spinner");
@@ -183,7 +188,8 @@ onkeyup="this.value = initCap(this.value);"
 
                         } else {
 
-                            var cID = document.getElementById('cID').value;
+                            // var cID = document.getElementById('cID').value;
+                            var cID = this.dataset.departmentId;
                             $.ajax({
                                 beforeSend: function() {
                                     $("#llogo").addClass("spinner");

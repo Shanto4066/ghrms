@@ -279,6 +279,14 @@ class SideMenu
                         ],
                         'title'      => 'Transfer',
                     ],
+                    'Service Book' => [
+                        'icon'       => 'book',
+                        'route_name' => 'serviceBookList',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Service Book',
+                    ],
                 ],
             ],
 

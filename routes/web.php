@@ -284,6 +284,8 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 
     //PIM
     Route::get('/pimIndex', [pimController::class, 'index'])->name('pimIndex');
+    Route::get('/serviceBookList', [pimController::class, 'serviceBookList'])->name('serviceBookList');
+    Route::get('/serviceBookList/data', [pimController::class, 'getServiceBookData'])->name('pim.service-book.data');
     Route::get('/pimindexActive', [pimController::class, 'downloadExcel'])->name('pimindexActive');
     Route::get('/pimindexNew/{emp?}', [pimController::class, 'indexNew'])->name('pimindexNew');
     Route::get('/pim-profile-view/{emp}', [pimController::class, 'pimProfileView'])->name('pimProfileView');

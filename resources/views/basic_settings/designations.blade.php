@@ -82,7 +82,7 @@
                 @foreach ($designations as $designation)
                     <tr>
                         <td class="text-center">{{ $loop->iteration++ }}</td>
-                        <td style="cursor: pointer" onclick="edit_model('{{ addslashes($designation->desig_name) }}', '{{ $designation->id }}', '{{ addslashes($designation->desig_name_bn ?? '') }}');" class="text-left">
+                        <td style="cursor: pointer" class="text-left"> <!-- onclick="edit_model('{{ addslashes($designation->desig_name) }}', '{{ $designation->id }}', '{{ addslashes($designation->desig_name_bn ?? '') }}');"-->
                             <div class="fw-medium">{{ $designation->desig_name }}</div>
                             @if (!empty($designation->desig_name_bn))
                                 <div class="text-muted fs-xs">{{ $designation->desig_name_bn }}</div>
