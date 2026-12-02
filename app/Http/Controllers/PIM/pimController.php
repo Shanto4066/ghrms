@@ -1932,6 +1932,120 @@ class pimController extends Controller
         }
     }
 
+    /**
+     * Preview employee details and next auto-generated book number for opening a Service Book.
+     */
+    public function openServiceBookPreview($emp)
+    {
+        $empRecord = Emp::findOrFail($emp);
+        PimScope::assertCanAccessEmployee(Auth::user()->role_id, $empRecord->company_type, $empRecord->company_id);
+
+        $hasOpenBook = DB::table('sb_books')
+            ->where('emp_id', $empRecord->id)
+            ->whereNull('closed_on')
+            ->exists();
+
+        if ($hasOpenBook) {
+            return response()->json([
+                'can_open' => false,
+                'message'  => 'This employee already has an active (unclosed) Service Book. Please close it before opening a new one.',
+            ]);
+        }
+
+        $empInfo = DB::table('v_emp_info')
+            ->where('id', $empRecord->id)
+            ->select('company', 'depart_name', 'desig_name')
+            ->first();
+
+        $joiningYear = $empRecord->doj
+            ? Carbon::parse($empRecord->doj)->format('Y')
+            : now()->format('Y');
+
+        $volume  = (int) DB::table('sb_books')->where('emp_id', $empRecord->id)->count() + 1;
+        $nextSeq = (int) (DB::table('sb_books')->max('seq') ?? 0) + 1;
+        $bookNo  = sprintf('SB-%s-v%d-%06d', $joiningYear, $volume, $nextSeq);
+
+        return response()->json([
+            'can_open'          => true,
+            'emp_id'            => $empRecord->id,
+            'full_name'         => $empRecord->full_name ?? '',
+            'emp_code'          => $empRecord->emp_code ?? '',
+            'book_no'           => $bookNo,
+            'seq'               => $nextSeq,
+            'company'           => $empInfo->company ?? '',
+            'depart_name'       => $empInfo->depart_name ?? '',
+            'desig_name'        => $empInfo->desig_name ?? '',
+            'default_opened_on' => now()->format('Y-m-d'),
+        ]);
+    }
+
+    /**
+     * Open a new Service Book for an employee.
+     */
+    public function openServiceBookStore(Request $request)
+    {
+        $validated = $request->validate([
+            'emp_id'      => 'required|integer|exists:emps,id',
+            'opened_on'   => 'required|date',
+            'open_reason' => 'required|string|in:Inter Company Transfer,Book Full/Re-issue,New Contract Terms,Rejoining After Separation',
+        ]);
+
+        $empRecord = Emp::findOrFail($validated['emp_id']);
+        PimScope::assertCanAccessEmployee(Auth::user()->role_id, $empRecord->company_type, $empRecord->company_id);
+
+        $bookNo = DB::transaction(function () use ($validated, $empRecord) {
+            $hasOpenBook = DB::table('sb_books')
+                ->where('emp_id', $empRecord->id)
+                ->whereNull('closed_on')
+                ->lockForUpdate()
+                ->exists();
+
+            if ($hasOpenBook) {
+                return null;
+            }
+
+            $nextSeq = (int) (DB::table('sb_books')->lockForUpdate()->max('seq') ?? 0) + 1;
+            $volume  = (int) DB::table('sb_books')->where('emp_id', $empRecord->id)->count() + 1;
+
+            $joiningYear = $empRecord->doj
+                ? Carbon::parse($empRecord->doj)->format('Y')
+                : Carbon::parse($validated['opened_on'])->format('Y');
+
+            $generatedBookNo = sprintf('SB-%s-v%d-%06d', $joiningYear, $volume, $nextSeq);
+
+            DB::table('sb_books')->insert([
+                'book_no'        => $generatedBookNo,
+                'emp_id'         => $empRecord->id,
+                'seq'            => $nextSeq,
+                'emp_code'       => $empRecord->emp_code ?? '',
+                'company_type'   => $empRecord->company_type ?? '',
+                'company_id'     => $empRecord->company_id ?? 0,
+                'department_id'  => $empRecord->department_id,
+                'designation_id' => $empRecord->designation_id,
+                'opened_on'      => $validated['opened_on'],
+                'open_reason'    => $validated['open_reason'],
+                'opened_by'      => Auth::id(),
+                'created_at'     => now(),
+                'updated_at'     => now(),
+            ]);
+
+            return $generatedBookNo;
+        });
+
+        if ($bookNo === null) {
+            return response()->json([
+                'types'   => 'e',
+                'messege' => 'This employee already has an active (unclosed) Service Book. Please close it before opening a new one.',
+            ], 422);
+        }
+
+        return response()->json([
+            'types'   => 's',
+            'messege' => 'Service Book (' . $bookNo . ') opened successfully.',
+            'book_no' => $bookNo,
+        ]);
+    }
+
     //User Active Dactive
     public function updateUserStatus(Request $request)
     {

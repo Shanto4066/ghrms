@@ -156,6 +156,68 @@
             </table>
         </div>
     </div>
+
+    {{-- Open Service Book Modal --}}
+    <div class="modal fade" id="openServiceBookModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="openServiceBookModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <form id="openServiceBookForm">
+                    @csrf
+                    <input type="hidden" id="open_emp_id" name="emp_id">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-medium" id="openServiceBookModalLabel">
+                            <i class="fa-solid fa-book-open me-2 text-success"></i>Open Service Book
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="open_emp_display" class="form-label fw-medium">Employee</label>
+                                <input type="text" id="open_emp_display" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="open_book_no" class="form-label fw-medium">Book Number</label>
+                                <input type="text" id="open_book_no" class="form-control fw-semibold" readonly>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="open_company" class="form-label fw-medium">Company</label>
+                                <input type="text" id="open_company" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="open_department" class="form-label fw-medium">Department</label>
+                                <input type="text" id="open_department" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="open_designation" class="form-label fw-medium">Designation</label>
+                                <input type="text" id="open_designation" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="open_date" class="form-label fw-medium">Opening Date <span class="text-danger">*</span></label>
+                                <input type="date" id="open_date" name="opened_on" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="open_reason" class="form-label fw-medium">Opening Reason <span class="text-danger">*</span></label>
+                                <select id="open_reason" name="open_reason" class="form-select" required>
+                                    <option value="">Select Reason</option>
+                                    <option value="Inter Company Transfer">Inter Company Transfer</option>
+                                    <option value="Book Full/Re-issue">Book Full/Re-issue</option>
+                                    <option value="New Contract Terms">New Contract Terms</option>
+                                    <option value="Rejoining After Separation">Rejoining After Separation</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" id="openServiceBookSubmitBtn" class="btn btn-success btn-sm">
+                            <i class="fa-solid fa-check me-1"></i> Open Service Book
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('script')
@@ -505,8 +567,122 @@
                 aTable.draw();
             });
 
-            // Placeholder click guards for View, Open, and Close buttons (no backend functionality yet)
-            $('#EntryTable').on('click', '.sb-action-view, .sb-action-open, .sb-action-close', function (e) {
+            function notifyUser(type, text) {
+                if (typeof iziToast !== 'undefined') {
+                    if (type === 'success') {
+                        iziToast.success({ message: text, position: 'topRight' });
+                    } else if (type === 'warning') {
+                        iziToast.warning({ message: text, position: 'topRight' });
+                    } else {
+                        iziToast.error({ message: text, position: 'topRight' });
+                    }
+                    return;
+                }
+                if (typeof message === 'function') {
+                    var bg = type === 'success' ? '#29912b' : (type === 'warning' ? '#d97706' : '#FF0000');
+                    var title = type === 'success' ? 'Success' : (type === 'warning' ? 'Warning' : 'Error');
+                    message(text, bg, 'white', 'error', title);
+                    return;
+                }
+                alert(text);
+            }
+
+            // Open Service Book modal flow
+            $('#EntryTable').on('click', '.sb-action-open', function (e) {
+                e.preventDefault();
+
+                var $btn  = $(this);
+                var empId = $btn.data('emp-id');
+                if (!empId) return;
+
+                if ($btn.hasClass('is-disabled') || $btn.attr('aria-disabled') === 'true') {
+                    notifyUser('warning', 'This employee already has an active (unclosed) Service Book. Please close it before opening a new one.');
+                    return;
+                }
+
+                var previewUrl = "{{ route('pim.service-book.open-preview', ':emp') }}".replace(':emp', empId);
+
+                $.ajax({
+                    url: previewUrl,
+                    type: 'GET',
+                    beforeSend: function () {
+                        $('#llogo').addClass('spinner');
+                    },
+                    complete: function () {
+                        $('#llogo').removeClass('spinner');
+                    },
+                    success: function (res) {
+                        if (!res || !res.can_open) {
+                            notifyUser('warning', (res && res.message) ? res.message : 'This employee already has an active (unclosed) Service Book.');
+                            return;
+                        }
+
+                        var empDisplay = res.full_name ? (res.full_name + (res.emp_code ? ' (' + res.emp_code + ')' : '')) : (res.emp_code || '-');
+                        $('#open_emp_id').val(res.emp_id);
+                        $('#open_emp_display').val(empDisplay);
+                        $('#open_book_no').val(res.book_no || '');
+                        $('#open_company').val(res.company || '-');
+                        $('#open_department').val(res.depart_name || '-');
+                        $('#open_designation').val(res.desig_name || '-');
+                        $('#open_date').val(res.default_opened_on || '');
+                        $('#open_reason').val('');
+
+                        var modalEl = document.getElementById('openServiceBookModal');
+                        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+                    },
+                    error: function (xhr) {
+                        var msg = (xhr.responseJSON && (xhr.responseJSON.message || xhr.responseJSON.messege))
+                            ? (xhr.responseJSON.message || xhr.responseJSON.messege)
+                            : 'Failed to load Service Book opening details.';
+                        notifyUser('error', msg);
+                    }
+                });
+            });
+
+            $('#openServiceBookForm').on('submit', function (e) {
+                e.preventDefault();
+
+                var $submitBtn = $('#openServiceBookSubmitBtn');
+                var origHtml   = $submitBtn.html();
+                $submitBtn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin me-1"></i> Opening...');
+
+                $.ajax({
+                    url: "{{ route('pim.service-book.open') }}",
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    success: function (res) {
+                        var modalEl = document.getElementById('openServiceBookModal');
+                        var modal   = bootstrap.Modal.getInstance(modalEl);
+                        if (modal) modal.hide();
+
+                        notifyUser('success', (res && res.messege) ? res.messege : 'Service Book opened successfully.');
+                        aTable.ajax.reload(null, false);
+                    },
+                    error: function (xhr) {
+                        var msg = 'Failed to open Service Book.';
+                        if (xhr.responseJSON) {
+                            if (xhr.responseJSON.errors) {
+                                var firstKey = Object.keys(xhr.responseJSON.errors)[0];
+                                if (firstKey && xhr.responseJSON.errors[firstKey].length) {
+                                    msg = xhr.responseJSON.errors[firstKey][0];
+                                }
+                            } else if (xhr.responseJSON.messege || xhr.responseJSON.message) {
+                                msg = xhr.responseJSON.messege || xhr.responseJSON.message;
+                            }
+                        }
+                        notifyUser('error', msg);
+                    },
+                    complete: function () {
+                        $submitBtn.prop('disabled', false).html(origHtml);
+                    }
+                });
+            });
+
+            // Placeholder click guards for View and Close buttons (no backend functionality yet)
+            $('#EntryTable').on('click', '.sb-action-view, .sb-action-close', function (e) {
                 e.preventDefault();
             });
         });
