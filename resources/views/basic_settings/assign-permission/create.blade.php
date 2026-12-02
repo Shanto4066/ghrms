@@ -133,6 +133,16 @@
                                                             <b>{{ $subMenu['title'] }}</b>
                                                             @if (isset($subMenu['sub_menu']))
                                                                 <span class="caret"></span>
+                                                            @elseif (isset($subMenu['actions']))
+                                                                <div class="d-flex flex-wrap gap-3 border rounded p-2 mt-2 mb-2">
+                                                                    @foreach ($subMenu['actions'] as $permKey => $permLabel)
+                                                                        <label class="mb-0">
+                                                                            <input type="checkbox" name="permisssions[]" value="{{ $permKey }}"
+                                                                                @if (in_array($permKey, $role_permissions)) checked @endif>
+                                                                            &nbsp;{{ $permLabel }}
+                                                                        </label>
+                                                                    @endforeach
+                                                                </div>
                                                             @else
                                                                 <table class="table table-sm table-bordered mt-2 mb-2">
                                                                     <tbody>

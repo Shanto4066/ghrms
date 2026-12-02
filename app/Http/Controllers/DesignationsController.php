@@ -148,6 +148,8 @@ class DesignationsController extends Controller
 
     public function update_desig_single(Request $request)
     {
+
+        // dd($request->all());
         $desigId = $request->input('desigId');
         $this->findVisibleOrFail($desigId);
         $desigName = $request->input('desig_name');

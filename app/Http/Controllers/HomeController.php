@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use App\Models\BirthdayWishLog;
+use App\Services\BirthdayWishFilter;
 use App\Models\emp\v_emp_info;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -85,12 +86,20 @@ class HomeController extends Controller
         // Command runs daily at 01:00, so today counts as pending until then.
         $isFuture = $date->gt(Carbon::today()) || ($date->isToday() && now()->hour < 1);
 
+        // A past date without a log stays "none": today's rules say nothing about it.
+        $excluded = $date->gte(Carbon::today())
+            ? app(BirthdayWishFilter::class)->excluded($people->pluck('id')->all())
+            : [];
+
         foreach ($people as $person) {
             $log = $logs->get($person->id);
             if ($log) {
-                $person->wish_status = $log->status;          // sent | failed
+                $person->wish_status = $log->status;          // sent | failed | excluded
                 $person->wish_time   = $log->updated_at;
                 $person->wish_error  = $log->error;
+            } elseif (isset($excluded[$person->id])) {
+                $person->wish_status = 'excluded';
+                $person->wish_error  = $excluded[$person->id];
             } else {
                 $person->wish_status = $isFuture ? 'scheduled' : 'none';
             }

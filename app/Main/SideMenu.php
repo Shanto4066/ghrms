@@ -255,6 +255,16 @@ class SideMenu
                         ],
                         'title'      => 'Change Staff Password',
                     ],
+                    'birthday_wish_control' => [
+                        'icon'       => '',
+                        'route_name' => 'birthday-wish-control.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Birthday Wish Control',
+                        // Per-button permission keys, listed on Assign Permission.
+                        'actions'    => \App\Http\Controllers\BirthdayWishControlController::ACTIONS,
+                    ],
                 ],
             ],
 

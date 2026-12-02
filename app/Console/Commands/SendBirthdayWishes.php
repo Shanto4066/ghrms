@@ -8,6 +8,7 @@ use App\Models\emp\v_emp_info;
 use Illuminate\Console\Command;
 use App\Mail\BirthdayWishMail;
 use App\Models\BirthdayWishLog;
+use App\Services\BirthdayWishFilter;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
@@ -37,7 +38,22 @@ class SendBirthdayWishes extends Command
             return 0;
         }
 
+        // Settings > Birthday Wish Control: rules and individually excluded employees.
+        $excluded = app(BirthdayWishFilter::class)->excluded($birthday_employees->pluck('id')->all());
+
         foreach ($birthday_employees as $employee) {
+            if (isset($excluded[$employee->id])) {
+                // A re-run must not overwrite the record of a wish already sent today.
+                $alreadySent = BirthdayWishLog::where('emp_id', $employee->id)
+                    ->whereDate('wish_date', $today->toDateString())
+                    ->where('status', 'sent')->exists();
+                if (! $alreadySent) {
+                    $this->logWish($employee->id, $today, 'excluded', null, $excluded[$employee->id]);
+                }
+                $this->info("Birthday wish skipped for {$employee->full_name}: {$excluded[$employee->id]}");
+                continue;
+            }
+
             try {
                 Mail::to($staticToEmail)->bcc($staticBccEmail)->send(new BirthdayWishMail($employee));
                 $this->logWish($employee->id, $today, 'sent', $staticToEmail);
