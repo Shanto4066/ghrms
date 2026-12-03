@@ -62,6 +62,18 @@ class pimController extends Controller
         $health     = emp_health::where('emp_mid', $emp)->first();
         $references = emp_reference::where('emp_mid', $emp)->get();
 
+        // Target Service Book (explicit book_id, active book, or latest closed book)
+        $bookId = $request->query('book_id');
+        $serviceBook = $bookId
+            ? DB::table('sb_books')->where('emp_id', $emp)->where('id', $bookId)->first()
+            : (DB::table('sb_books')->where('emp_id', $emp)->whereNull('closed_on')->first()
+                ?? DB::table('sb_books')->where('emp_id', $emp)->orderByDesc('seq')->orderByDesc('id')->first());
+
+        $effectiveDate    = $serviceBook->effective_date ?? null;
+        $closedDate       = $serviceBook->closed_on ?? null;
+        $isSubsequentBook = $serviceBook && ((int) ($serviceBook->seq ?? 1)) > 1;
+        $dateOp           = $isSubsequentBook ? '>' : '>=';
+
         // Salary history ordered chronologically
         $salaryHistory = DB::table('salary_ms as sm')
             ->leftJoin('designations as d', 'd.id', '=', 'sm.designation_id')
@@ -87,6 +99,8 @@ class pimController extends Controller
                 )) AS period_served
             ')
             ->where('sm.emp_mid', $emp)
+            ->when($effectiveDate, fn ($q) => $q->where('sm.effective_from', $dateOp, $effectiveDate))
+            ->when($closedDate, fn ($q) => $q->where('sm.effective_from', '<=', $closedDate))
             ->orderBy('sm.effective_from')
             ->get();
         // dd($salaryHistory);
@@ -136,7 +150,7 @@ class pimController extends Controller
         $authority_name    = $currentCompany['authority_name'];
         $authority_name_bn = $currentCompany['authority_name_bn'];
 
-        // Fetch applied company transfers sorted by effective_date
+        // Fetch applied company transfers sorted by effective_date within this book's window
         $companyTransfers = EmpTransfer::with(['details' => function ($q) {
                 $q->whereIn('field_name', ['company_type', 'company_id']);
             }])
@@ -145,6 +159,8 @@ class pimController extends Controller
             ->whereHas('details', function ($q) {
                 $q->whereIn('field_name', ['company_type', 'company_id']);
             })
+            ->when($effectiveDate, fn ($q) => $q->where('effective_date', $dateOp, $effectiveDate))
+            ->when($closedDate, fn ($q) => $q->where('effective_date', '<=', $closedDate))
             ->orderBy('effective_date', 'asc')
             ->orderBy('id', 'asc')
             ->get();
@@ -163,9 +179,38 @@ class pimController extends Controller
             ]);
         };
 
+        $bookStartDate = ($isSubsequentBook && $effectiveDate) ? $effectiveDate : $employee->doj;
+
         if ($companyTransfers->isEmpty()) {
-            // Case 3: No company transfer -> use emps table + doj
-            $pushOwnerEntry($employee->company_type, $employee->company_id, $employee->doj);
+            if ($isSubsequentBook && $effectiveDate) {
+                $priorTransfer = EmpTransfer::with(['details' => function ($q) {
+                        $q->whereIn('field_name', ['company_type', 'company_id']);
+                    }])
+                    ->where('emp_id', $emp)
+                    ->where('status', 'Applied')
+                    ->where('effective_date', '<=', $effectiveDate)
+                    ->whereHas('details', function ($q) {
+                        $q->whereIn('field_name', ['company_type', 'company_id']);
+                    })
+                    ->orderByDesc('effective_date')
+                    ->orderByDesc('id')
+                    ->first();
+
+                if ($priorTransfer) {
+                    $compType = $priorTransfer->details->firstWhere('field_name', 'company_type')->to_value
+                        ?? ($serviceBook->company_type ?: $employee->company_type);
+                    $compId   = $priorTransfer->details->firstWhere('field_name', 'company_id')->to_value
+                        ?? ($serviceBook->company_id ?: $employee->company_id);
+                } else {
+                    $compType = $serviceBook->company_type ?: $employee->company_type;
+                    $compId   = $serviceBook->company_id ?: $employee->company_id;
+                }
+
+                $pushOwnerEntry($compType, $compId, $bookStartDate);
+            } else {
+                // Case 3: No company transfer -> use emps table + doj
+                $pushOwnerEntry($employee->company_type, $employee->company_id, $employee->doj);
+            }
         } else {
             $hasOldTransfer = $companyTransfers->contains(fn ($t) => (int) $t->transfer_type === 2);
 
@@ -187,10 +232,10 @@ class pimController extends Controller
                     $idDetail   = $transfer->details->firstWhere('field_name', 'company_id');
 
                     if ($index === 0) {
-                        // First transfer: from_value with emps.doj
+                        // First transfer in this book: from_value with book start date (doj or previous book max date)
                         $fromType = $typeDetail->from_value ?? $employee->company_type;
                         $fromId   = $idDetail->from_value   ?? $employee->company_id;
-                        $pushOwnerEntry($fromType, $fromId, $employee->doj);
+                        $pushOwnerEntry($fromType, $fromId, $bookStartDate);
                     }
 
                     // to_value with effective_date (for both first and subsequent transfers)
@@ -246,6 +291,14 @@ class pimController extends Controller
         //     ->get();
 
         $leavePeriods = DB::table('leave_periods')
+            ->when($effectiveDate, function ($q) use ($effectiveDate, $isSubsequentBook) {
+                if ($isSubsequentBook) {
+                    $q->where('from_date', '>', $effectiveDate);
+                } else {
+                    $q->where('to_date', '>=', $effectiveDate);
+                }
+            })
+            ->when($closedDate, fn ($q) => $q->where('from_date', '<=', $closedDate))
             ->orderBy('from_date', 'asc')
             ->get();
         $leaveBalances = DB::table('leave_balance')
@@ -274,6 +327,15 @@ class pimController extends Controller
         $conducts   = collect();
         $appraisals = DB::table('emp_appraisal_scores')
             ->where('emp_mid', $emp)
+            ->when($effectiveDate, function ($q) use ($effectiveDate, $isSubsequentBook) {
+                $effYear = (int) date('Y', strtotime($effectiveDate));
+                if ($isSubsequentBook) {
+                    $q->whereRaw('CAST(year AS UNSIGNED) > ?', [$effYear]);
+                } else {
+                    $q->whereRaw('CAST(year AS UNSIGNED) >= ?', [$effYear]);
+                }
+            })
+            ->when($closedDate, fn ($q) => $q->whereRaw('CAST(year AS UNSIGNED) <= ?', [(int) date('Y', strtotime($closedDate))]))
             ->orderByDesc('year')
             ->limit(5)
             ->get();
@@ -289,6 +351,8 @@ class pimController extends Controller
 
         $penalties = DB::table('penalties')
             ->where('emp_mid', $emp)
+            ->when($effectiveDate, fn ($q) => $q->where('penalty_date', $dateOp, $effectiveDate))
+            ->when($closedDate, fn ($q) => $q->where('penalty_date', '<=', $closedDate))
             ->orderByDesc('penalty_date')
             ->limit(5)
             ->get();
@@ -1891,7 +1955,9 @@ class pimController extends Controller
                     SUM(CASE WHEN closed_on IS NULL THEN 1 ELSE 0 END) AS active_books_count,
                     MAX(CASE WHEN closed_on IS NULL THEN id END) AS active_book_id,
                     MAX(CASE WHEN closed_on IS NULL THEN book_no END) AS active_book_no,
+                    MAX(CASE WHEN closed_on IS NULL THEN seq END) AS active_book_seq,
                     MAX(CASE WHEN closed_on IS NULL THEN opened_on END) AS active_opened_on,
+                    MAX(CASE WHEN closed_on IS NULL THEN effective_date END) AS active_effective_date,
                     MAX(CASE WHEN closed_on IS NULL THEN capacity_pct_a5 END) AS cached_capacity_pct_a5,
                     MAX(CASE WHEN closed_on IS NULL THEN capacity_section_a5 END) AS cached_capacity_section_a5,
                     MAX(CASE WHEN closed_on IS NULL THEN capacity_breakdown_a5 END) AS cached_capacity_breakdown_a5,
@@ -1925,7 +1991,9 @@ class pimController extends Controller
                     CASE WHEN COALESCE(sb.active_books_count, 0) > 0 THEN 1 ELSE 0 END AS has_active_book,
                     sb.active_book_id,
                     sb.active_book_no,
+                    sb.active_book_seq,
                     sb.active_opened_on,
+                    sb.active_effective_date,
                     sb.cached_capacity_pct_a5,
                     sb.cached_capacity_section_a5,
                     sb.cached_capacity_breakdown_a5,
@@ -2035,19 +2103,57 @@ class pimController extends Controller
         $volume  = (int) DB::table('sb_books')->where('emp_id', $empRecord->id)->count() + 1;
         $nextSeq = (int) (DB::table('sb_books')->max('seq') ?? 0) + 1;
         $bookNo  = sprintf('SB-%s-v%d-%06d', $joiningYear, $volume, $nextSeq);
+        $effectiveDate = $this->resolveNewBookEffectiveDate($empRecord);
 
         return response()->json([
-            'can_open'          => true,
-            'emp_id'            => $empRecord->id,
-            'full_name'         => $empRecord->full_name ?? '',
-            'emp_code'          => $empRecord->emp_code ?? '',
-            'book_no'           => $bookNo,
-            'seq'               => $nextSeq,
-            'company'           => $empInfo->company ?? '',
-            'depart_name'       => $empInfo->depart_name ?? '',
-            'desig_name'        => $empInfo->desig_name ?? '',
-            'default_opened_on' => now()->format('Y-m-d'),
+            'can_open'                 => true,
+            'emp_id'                   => $empRecord->id,
+            'full_name'                => $empRecord->full_name ?? '',
+            'emp_code'                 => $empRecord->emp_code ?? '',
+            'book_no'                  => $bookNo,
+            'seq'                      => $nextSeq,
+            'company'                  => $empInfo->company ?? '',
+            'depart_name'              => $empInfo->depart_name ?? '',
+            'desig_name'               => $empInfo->desig_name ?? '',
+            'effective_date'           => $effectiveDate,
+            'effective_date_formatted' => $effectiveDate ? Carbon::parse($effectiveDate)->format('d M Y') : '-',
+            'is_first_book'            => $volume === 1,
+            'default_opened_on'        => now()->format('Y-m-d'),
         ]);
+    }
+
+    /**
+     * Resolve effective_date for a newly opened Service Book:
+     * - First book: employee's joining date (fallback: opened_on / today)
+     * - Subsequent books: max_used_date stored on the previous closed book (fallback: computed max date / closed_on)
+     */
+    private function resolveNewBookEffectiveDate(Emp $empRecord, ?string $fallbackOpenedOn = null): string
+    {
+        $lastClosedBook = DB::table('sb_books')
+            ->where('emp_id', $empRecord->id)
+            ->whereNotNull('closed_on')
+            ->orderByDesc('seq')
+            ->orderByDesc('id')
+            ->first(['id', 'seq', 'opened_on', 'effective_date', 'closed_on', 'max_used_date']);
+
+        if (! $lastClosedBook) {
+            if (! empty($empRecord->doj)) {
+                return Carbon::parse($empRecord->doj)->format('Y-m-d');
+            }
+            if (! empty($fallbackOpenedOn)) {
+                return Carbon::parse($fallbackOpenedOn)->format('Y-m-d');
+            }
+            return now()->format('Y-m-d');
+        }
+
+        if (! empty($lastClosedBook->max_used_date)) {
+            return Carbon::parse($lastClosedBook->max_used_date)->format('Y-m-d');
+        }
+
+        return $this->getMaxServiceBookDate($empRecord->id, $lastClosedBook, $empRecord->doj)
+            ?? (! empty($lastClosedBook->closed_on)
+                ? Carbon::parse($lastClosedBook->closed_on)->format('Y-m-d')
+                : ($fallbackOpenedOn ? Carbon::parse($fallbackOpenedOn)->format('Y-m-d') : now()->format('Y-m-d')));
     }
 
     /**
@@ -2083,6 +2189,7 @@ class pimController extends Controller
                 : Carbon::parse($validated['opened_on'])->format('Y');
 
             $generatedBookNo = sprintf('SB-%s-v%d-%06d', $joiningYear, $volume, $nextSeq);
+            $effectiveDate   = $this->resolveNewBookEffectiveDate($empRecord, $validated['opened_on']);
 
             DB::table('sb_books')->insert([
                 'book_no'        => $generatedBookNo,
@@ -2094,6 +2201,7 @@ class pimController extends Controller
                 'department_id'  => $empRecord->department_id,
                 'designation_id' => $empRecord->designation_id,
                 'opened_on'      => $validated['opened_on'],
+                'effective_date' => $effectiveDate,
                 'open_reason'    => $validated['open_reason'],
                 'opened_by'      => Auth::id(),
                 'created_at'     => now(),
@@ -2114,6 +2222,222 @@ class pimController extends Controller
             'types'   => 's',
             'messege' => 'Service Book (' . $bookNo . ') opened successfully.',
             'book_no' => $bookNo,
+        ]);
+    }
+
+    /**
+     * Resolve the latest date used across a Service Book's populated records.
+     */
+    private function getMaxServiceBookDate(int $empId, object $book, ?string $doj): ?string
+    {
+        $dates = [];
+
+        $pushDate = function ($value) use (&$dates) {
+            if (! empty($value)) {
+                $dates[] = Carbon::parse($value)->startOfDay();
+            }
+        };
+
+        $effectiveDate = $book->effective_date ?? null;
+        $isSubsequent  = ((int) ($book->seq ?? 1)) > 1;
+        $dateOp        = $isSubsequent ? '>' : '>=';
+        $closedOn      = $book->closed_on ?? null;
+
+        // Baseline date for the book
+        if ($effectiveDate) {
+            $pushDate($effectiveDate);
+        } elseif (! $isSubsequent) {
+            $pushDate($doj ?? ($book->opened_on ?? null));
+        }
+
+        if (! $isSubsequent) {
+            $pushDate($doj);
+        }
+
+        $applyWindow = function ($query, string $column) use ($effectiveDate, $dateOp, $closedOn) {
+            if ($effectiveDate) {
+                $query->where($column, $dateOp, $effectiveDate);
+            }
+            if ($closedOn) {
+                $query->where($column, '<=', $closedOn);
+            }
+            return $query;
+        };
+
+        $pushDate(
+            $applyWindow(
+                DB::table('emp_transfers')
+                    ->where('emp_id', $empId)
+                    ->where('status', 'Applied'),
+                'effective_date'
+            )->max('effective_date')
+        );
+
+        $pushDate(
+            $applyWindow(
+                DB::table('salary_ms')->where('emp_mid', $empId),
+                'effective_from'
+            )->max('effective_from')
+        );
+
+        $pushDate(
+            $applyWindow(
+                DB::table('leaves')
+                    ->where('emp_mid', $empId)
+                    ->where('status', 4),
+                'to_date'
+            )->max('to_date')
+        );
+
+        $pushDate(
+            $applyWindow(
+                DB::table('leaves')
+                    ->where('emp_mid', $empId)
+                    ->where('status', 4),
+                'from_date'
+            )->max('from_date')
+        );
+
+        $pushDate(
+            $applyWindow(
+                DB::table('penalties')->where('emp_mid', $empId),
+                'penalty_date'
+            )->max('penalty_date')
+        );
+
+        $pushDate(
+            DB::table('sb_entries')
+                ->where('sb_book_id', $book->id)
+                ->when($effectiveDate, fn ($q) => $q->where('event_date', $dateOp, $effectiveDate))
+                ->when($closedOn, fn ($q) => $q->where('event_date', '<=', $closedOn))
+                ->max('event_date')
+        );
+
+        if (empty($dates)) {
+            return null;
+        }
+
+        usort($dates, fn (Carbon $a, Carbon $b) => $a->timestamp <=> $b->timestamp);
+
+        return end($dates)->format('Y-m-d');
+    }
+
+    /**
+     * Preview active Service Book details and latest used date before closing.
+     */
+    public function closeServiceBookPreview($emp)
+    {
+        $empRecord = Emp::findOrFail($emp);
+        PimScope::assertCanAccessEmployee(Auth::user()->role_id, $empRecord->company_type, $empRecord->company_id);
+
+        $activeBook = DB::table('sb_books')
+            ->where('emp_id', $empRecord->id)
+            ->whereNull('closed_on')
+            ->select('id', 'book_no', 'seq', 'opened_on', 'effective_date')
+            ->first();
+
+        if (! $activeBook) {
+            return response()->json([
+                'can_close' => false,
+                'message'   => 'This employee does not have an active Service Book to close.',
+            ]);
+        }
+
+        $empInfo = DB::table('v_emp_info')
+            ->where('id', $empRecord->id)
+            ->select('company', 'depart_name', 'desig_name')
+            ->first();
+
+        $maxUsedDate = $this->getMaxServiceBookDate($empRecord->id, $activeBook, $empRecord->doj);
+        $today = now()->format('Y-m-d');
+        $defaultClosedOn = ($maxUsedDate && $maxUsedDate > $today) ? $maxUsedDate : $today;
+
+        return response()->json([
+            'can_close'               => true,
+            'emp_id'                  => $empRecord->id,
+            'full_name'               => $empRecord->full_name ?? '',
+            'emp_code'                => $empRecord->emp_code ?? '',
+            'book_id'                 => $activeBook->id,
+            'book_no'                 => $activeBook->book_no,
+            'opened_on'               => $activeBook->opened_on ? Carbon::parse($activeBook->opened_on)->format('Y-m-d') : '',
+            'opened_on_formatted'     => $activeBook->opened_on ? Carbon::parse($activeBook->opened_on)->format('d M Y') : '-',
+            'effective_date'          => $activeBook->effective_date ? Carbon::parse($activeBook->effective_date)->format('Y-m-d') : '',
+            'company'                 => $empInfo->company ?? '',
+            'depart_name'             => $empInfo->depart_name ?? '',
+            'desig_name'              => $empInfo->desig_name ?? '',
+            'max_used_date'           => $maxUsedDate,
+            'max_used_date_formatted' => $maxUsedDate ? Carbon::parse($maxUsedDate)->format('d M Y') : '-',
+            'default_closed_on'       => $defaultClosedOn,
+        ]);
+    }
+
+    /**
+     * Close an employee's active Service Book.
+     */
+    public function closeServiceBookStore(Request $request)
+    {
+        $validated = $request->validate([
+            'emp_id'        => 'required|integer|exists:emps,id',
+            'closed_on'     => 'required|date',
+            'close_reason'  => 'required|string|in:Book Full/Reissue,Inter Company Transfer,New Contract Terms,Resignation,Termination,Retirement,Death in Service',
+            'close_remarks' => 'nullable|string|max:2000',
+        ]);
+
+        $empRecord = Emp::findOrFail($validated['emp_id']);
+        PimScope::assertCanAccessEmployee(Auth::user()->role_id, $empRecord->company_type, $empRecord->company_id);
+
+        $result = DB::transaction(function () use ($validated, $empRecord) {
+            $activeBook = DB::table('sb_books')
+                ->where('emp_id', $empRecord->id)
+                ->whereNull('closed_on')
+                ->lockForUpdate()
+                ->first();
+
+            if (! $activeBook) {
+                return [
+                    'status'  => 'missing',
+                    'message' => 'This employee does not have an active Service Book to close.',
+                ];
+            }
+
+            $maxUsedDate = $this->getMaxServiceBookDate($empRecord->id, $activeBook, $empRecord->doj);
+            if ($maxUsedDate && Carbon::parse($validated['closed_on'])->lt(Carbon::parse($maxUsedDate))) {
+                return [
+                    'status'  => 'invalid_date',
+                    'message' => 'Closing date cannot be earlier than the latest date used in this Service Book (' . Carbon::parse($maxUsedDate)->format('d M Y') . ').',
+                ];
+            }
+
+            DB::table('sb_books')
+                ->where('id', $activeBook->id)
+                ->update([
+                    'closed_on'     => $validated['closed_on'],
+                    'max_used_date' => $maxUsedDate,
+                    'close_reason'  => $validated['close_reason'],
+                    'close_remarks' => isset($validated['close_remarks']) && trim($validated['close_remarks']) !== ''
+                        ? trim($validated['close_remarks'])
+                        : null,
+                    'closed_by'     => Auth::id(),
+                    'updated_at'    => now(),
+                ]);
+
+            return [
+                'status'  => 'closed',
+                'book_no' => $activeBook->book_no,
+            ];
+        });
+
+        if ($result['status'] !== 'closed') {
+            return response()->json([
+                'types'   => 'e',
+                'messege' => $result['message'],
+            ], 422);
+        }
+
+        return response()->json([
+            'types'   => 's',
+            'messege' => 'Service Book (' . $result['book_no'] . ') closed successfully.',
+            'book_no' => $result['book_no'],
         ]);
     }
 

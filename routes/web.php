@@ -288,6 +288,8 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::get('/serviceBookList/data', [pimController::class, 'getServiceBookData'])->name('pim.service-book.data');
     Route::get('/serviceBookList/open-preview/{emp}', [pimController::class, 'openServiceBookPreview'])->name('pim.service-book.open-preview');
     Route::post('/serviceBookList/open', [pimController::class, 'openServiceBookStore'])->name('pim.service-book.open');
+    Route::get('/serviceBookList/close-preview/{emp}', [pimController::class, 'closeServiceBookPreview'])->name('pim.service-book.close-preview');
+    Route::post('/serviceBookList/close', [pimController::class, 'closeServiceBookStore'])->name('pim.service-book.close');
     Route::get('/pimindexActive', [pimController::class, 'downloadExcel'])->name('pimindexActive');
     Route::get('/pimindexNew/{emp?}', [pimController::class, 'indexNew'])->name('pimindexNew');
     Route::get('/pim-profile-view/{emp}', [pimController::class, 'pimProfileView'])->name('pimProfileView');

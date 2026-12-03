@@ -123,10 +123,17 @@ class ServiceBookCapacityService
 
         if ($needsEstimationEmps->isNotEmpty()) {
             $estIds            = $needsEstimationEmps->pluck('id')->unique()->values()->all();
-            $ownerTextsByEmp   = $this->loadOwnerRowTexts($needsEstimationEmps, $estIds);
-            $wagesTextsByEmp   = $this->loadWagesRowTexts($estIds);
-            $leaveTextsByEmp   = $this->loadLeaveRowTexts($estIds);
-            $conductTextsByEmp = $this->loadConductRowTexts($estIds);
+            $bookScopeByEmp    = [];
+            foreach ($needsEstimationEmps as $estEmp) {
+                $bookScopeByEmp[$estEmp->id] = [
+                    'seq'            => (int) ($estEmp->active_book_seq ?? 1),
+                    'effective_date' => $estEmp->active_effective_date ?? null,
+                ];
+            }
+            $ownerTextsByEmp   = $this->loadOwnerRowTexts($needsEstimationEmps, $estIds, $bookScopeByEmp);
+            $wagesTextsByEmp   = $this->loadWagesRowTexts($estIds, $bookScopeByEmp);
+            $leaveTextsByEmp   = $this->loadLeaveRowTexts($estIds, $bookScopeByEmp);
+            $conductTextsByEmp = $this->loadConductRowTexts($estIds, $bookScopeByEmp);
         }
 
         return $employees->map(function ($emp) use (
@@ -340,7 +347,21 @@ class ServiceBookCapacityService
         ];
     }
 
-    private function loadOwnerRowTexts(Collection $activeEmployees, array $activeEmpIds): array
+    private function isDateInBookScope(?string $recordDate, array $scope): bool
+    {
+        $effectiveDate = $scope['effective_date'] ?? null;
+        if (! $effectiveDate || ! $recordDate) {
+            return true;
+        }
+
+        $isSubsequent = ((int) ($scope['seq'] ?? 1)) > 1;
+        $recTs        = strtotime($recordDate);
+        $effTs        = strtotime($effectiveDate);
+
+        return $isSubsequent ? ($recTs > $effTs) : ($recTs >= $effTs);
+    }
+
+    private function loadOwnerRowTexts(Collection $activeEmployees, array $activeEmpIds, array $bookScopeByEmp = []): array
     {
         $buCompanies = DB::table('company_bu_levels')
             ->where('status', 'Active')
@@ -384,7 +405,7 @@ class ServiceBookCapacityService
             ->where('status', 'Applied')
             ->orderBy('effective_date', 'asc')
             ->orderBy('id', 'asc')
-            ->select('id', 'emp_id', 'transfer_type')
+            ->select('id', 'emp_id', 'transfer_type', 'effective_date')
             ->get();
 
         $transferIds = $transfers->pluck('id')->all();
@@ -403,7 +424,10 @@ class ServiceBookCapacityService
 
         $result = [];
         foreach ($activeEmployees as $emp) {
-            $empTransfers = $transfersByEmp->get($emp->id, collect())->values();
+            $scope        = $bookScopeByEmp[$emp->id] ?? ['seq' => 1, 'effective_date' => null];
+            $empTransfers = $transfersByEmp->get($emp->id, collect())
+                ->filter(fn ($t) => $this->isDateInBookScope($t->effective_date ?? null, $scope))
+                ->values();
             $texts = [];
 
             if ($empTransfers->isEmpty()) {
@@ -446,16 +470,20 @@ class ServiceBookCapacityService
         return $result;
     }
 
-    private function loadWagesRowTexts(array $activeEmpIds): array
+    private function loadWagesRowTexts(array $activeEmpIds, array $bookScopeByEmp = []): array
     {
         $rows = DB::table('salary_ms as sm')
             ->leftJoin('designations as d', 'd.id', '=', 'sm.designation_id')
             ->whereIn('sm.emp_mid', $activeEmpIds)
-            ->select('sm.emp_mid', 'sm.emp_code', 'd.desig_name', 'd.desig_name_bn')
+            ->select('sm.emp_mid', 'sm.emp_code', 'sm.effective_from', 'd.desig_name', 'd.desig_name_bn')
             ->get();
 
         $result = [];
         foreach ($rows as $row) {
+            $scope = $bookScopeByEmp[$row->emp_mid] ?? ['seq' => 1, 'effective_date' => null];
+            if (! $this->isDateInBookScope($row->effective_from ?? null, $scope)) {
+                continue;
+            }
             $desig = $row->desig_name_bn ?: ($row->desig_name ?: '');
             $code  = $row->emp_code ?: '';
             $result[$row->emp_mid][] = trim($desig . ' / ' . $code);
@@ -464,15 +492,14 @@ class ServiceBookCapacityService
         return $result;
     }
 
-    private function loadLeaveRowTexts(array $activeEmpIds): array
+    private function loadLeaveRowTexts(array $activeEmpIds, array $bookScopeByEmp = []): array
     {
-        $periodYears = DB::table('leave_periods')
+        $periods = DB::table('leave_periods')
             ->orderBy('from_date', 'asc')
-            ->pluck('from_date')
-            ->map(fn ($d) => date('Y', strtotime($d)))
-            ->all();
+            ->select('from_date', 'to_date')
+            ->get();
 
-        if (empty($periodYears)) {
+        if ($periods->isEmpty()) {
             return [];
         }
 
@@ -484,8 +511,21 @@ class ServiceBookCapacityService
 
         $result = [];
         foreach ($balances as $empId => $empBalances) {
-            $byYear = $empBalances->groupBy('year');
-            foreach ($periodYears as $year) {
+            $scope         = $bookScopeByEmp[$empId] ?? ['seq' => 1, 'effective_date' => null];
+            $effectiveDate = $scope['effective_date'] ?? null;
+            $isSubsequent  = ((int) ($scope['seq'] ?? 1)) > 1;
+            $byYear        = $empBalances->groupBy('year');
+
+            foreach ($periods as $period) {
+                if ($effectiveDate) {
+                    if ($isSubsequent && strtotime($period->from_date) <= strtotime($effectiveDate)) {
+                        continue;
+                    }
+                    if (! $isSubsequent && strtotime($period->to_date) < strtotime($effectiveDate)) {
+                        continue;
+                    }
+                }
+                $year = date('Y', strtotime($period->from_date));
                 foreach ($byYear->get($year, collect()) as $b) {
                     $name = $b->leave_name_bn ?: ($b->leave_name ?: '');
                     $result[$empId][] = trim($name . ' (' . $b->allocation . ')');
@@ -496,19 +536,31 @@ class ServiceBookCapacityService
         return $result;
     }
 
-    private function loadConductRowTexts(array $activeEmpIds): array
+    private function loadConductRowTexts(array $activeEmpIds, array $bookScopeByEmp = []): array
     {
         $result = [];
 
         $appraisals = DB::table('emp_appraisal_scores')
             ->whereIn('emp_mid', $activeEmpIds)
             ->orderByDesc('year')
-            ->select('emp_mid', 'final_note', 'hr_recommendation', 'lm_recommendation')
+            ->select('emp_mid', 'year', 'final_note', 'hr_recommendation', 'lm_recommendation')
             ->get()
             ->groupBy('emp_mid');
 
         foreach ($appraisals as $empId => $rows) {
-            foreach ($rows->take(5) as $appr) {
+            $scope         = $bookScopeByEmp[$empId] ?? ['seq' => 1, 'effective_date' => null];
+            $effectiveDate = $scope['effective_date'] ?? null;
+            $isSubsequent  = ((int) ($scope['seq'] ?? 1)) > 1;
+            $effYear       = $effectiveDate ? (int) date('Y', strtotime($effectiveDate)) : null;
+
+            $filtered = $effYear === null
+                ? $rows
+                : $rows->filter(function ($appr) use ($effYear, $isSubsequent) {
+                    $yr = (int) $appr->year;
+                    return $isSubsequent ? ($yr > $effYear) : ($yr >= $effYear);
+                });
+
+            foreach ($filtered->take(5) as $appr) {
                 $note = $appr->final_note ?: ($appr->hr_recommendation ?: ($appr->lm_recommendation ?: 'কাজে সন্তোষজনক পারফরম্যান্স ও মূল্যায়ন।'));
                 $result[$empId][] = $note;
             }
@@ -517,12 +569,15 @@ class ServiceBookCapacityService
         $penalties = DB::table('penalties')
             ->whereIn('emp_mid', $activeEmpIds)
             ->orderByDesc('penalty_date')
-            ->select('emp_mid', 'reason', 'penalty_type')
+            ->select('emp_mid', 'penalty_date', 'reason', 'penalty_type')
             ->get()
             ->groupBy('emp_mid');
 
         foreach ($penalties as $empId => $rows) {
-            foreach ($rows->take(5) as $pen) {
+            $scope    = $bookScopeByEmp[$empId] ?? ['seq' => 1, 'effective_date' => null];
+            $filtered = $rows->filter(fn ($pen) => $this->isDateInBookScope($pen->penalty_date ?? null, $scope));
+
+            foreach ($filtered->take(5) as $pen) {
                 $result[$empId][] = 'শাস্তিমূলক ব্যবস্থা: ' . ($pen->reason ?: $pen->penalty_type);
             }
         }

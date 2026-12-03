@@ -269,11 +269,15 @@
                                 <label for="open_designation" class="form-label fw-medium">Designation</label>
                                 <input type="text" id="open_designation" class="form-control" readonly>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label for="open_date" class="form-label fw-medium">Opening Date <span class="text-danger">*</span></label>
                                 <input type="date" id="open_date" name="opened_on" class="form-control" required>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-4">
+                                <label for="open_effective_date" class="form-label fw-medium">Effective Date</label>
+                                <input type="text" id="open_effective_date" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-4">
                                 <label for="open_reason" class="form-label fw-medium">Opening Reason <span class="text-danger">*</span></label>
                                 <select id="open_reason" name="open_reason" class="form-select" required>
                                     <option value="">Select Reason</option>
@@ -289,6 +293,87 @@
                         <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
                         <button type="submit" id="openServiceBookSubmitBtn" class="btn btn-success btn-sm">
                             <i class="fa-solid fa-check me-1"></i> Open Service Book
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {{-- Close Service Book Modal --}}
+    <div class="modal fade" id="closeServiceBookModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="closeServiceBookModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <form id="closeServiceBookForm">
+                    @csrf
+                    <input type="hidden" id="close_emp_id" name="emp_id">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-medium" id="closeServiceBookModalLabel">
+                            <i class="fa-solid fa-lock me-2 text-danger"></i>Close Service Book
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="alert alert-info d-flex align-items-center justify-content-between py-2 px-3 mb-3">
+                            <span>
+                                <i class="fa-regular fa-calendar-check me-2"></i>
+                                <strong>Maximum Latest Date Used in Service Book:</strong>
+                            </span>
+                            <span id="close_max_date_display" class="fw-semibold">-</span>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-5">
+                                <label for="close_emp_display" class="form-label fw-medium">Employee</label>
+                                <input type="text" id="close_emp_display" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="close_book_no" class="form-label fw-medium">Book Number</label>
+                                <input type="text" id="close_book_no" class="form-control fw-semibold" readonly>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="close_opened_on" class="form-label fw-medium">Opened On</label>
+                                <input type="text" id="close_opened_on" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="close_company" class="form-label fw-medium">Company</label>
+                                <input type="text" id="close_company" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="close_department" class="form-label fw-medium">Department</label>
+                                <input type="text" id="close_department" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="close_designation" class="form-label fw-medium">Designation</label>
+                                <input type="text" id="close_designation" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="close_date" class="form-label fw-medium">Closing Date <span class="text-danger">*</span></label>
+                                <input type="date" id="close_date" name="closed_on" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="close_reason" class="form-label fw-medium">Closing Reason <span class="text-danger">*</span></label>
+                                <select id="close_reason" name="close_reason" class="form-select" required>
+                                    <option value="">Select Reason</option>
+                                    <option value="Book Full/Reissue">Book Full/Reissue</option>
+                                    <option value="Inter Company Transfer">Inter Company Transfer</option>
+                                    <option value="New Contract Terms">New Contract Terms</option>
+                                    <option value="Resignation">Resignation</option>
+                                    <option value="Termination">Termination</option>
+                                    <option value="Retirement">Retirement</option>
+                                    <option value="Death in Service">Death in Service</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="close_remarks" class="form-label fw-medium">Closing Remark</label>
+                                <textarea id="close_remarks" name="close_remarks" class="form-control" rows="3" placeholder="Enter closing remarks (optional)..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" id="closeServiceBookSubmitBtn" class="btn btn-danger btn-sm">
+                            <i class="fa-solid fa-lock me-1"></i> Close Service Book
                         </button>
                     </div>
                 </form>
@@ -692,6 +777,21 @@
                 alert(text);
             }
 
+            function extractErrorMessage(xhr, fallback) {
+                if (xhr && xhr.responseJSON) {
+                    if (xhr.responseJSON.errors) {
+                        var firstKey = Object.keys(xhr.responseJSON.errors)[0];
+                        if (firstKey && xhr.responseJSON.errors[firstKey].length) {
+                            return xhr.responseJSON.errors[firstKey][0];
+                        }
+                    }
+                    if (xhr.responseJSON.messege || xhr.responseJSON.message) {
+                        return xhr.responseJSON.messege || xhr.responseJSON.message;
+                    }
+                }
+                return fallback;
+            }
+
             // Open Service Book modal flow
             $('#EntryTable').on('click', '.sb-action-open', function (e) {
                 e.preventDefault();
@@ -730,6 +830,7 @@
                         $('#open_department').val(res.depart_name || '-');
                         $('#open_designation').val(res.desig_name || '-');
                         $('#open_date').val(res.default_opened_on || '');
+                        $('#open_effective_date').val(res.effective_date_formatted || res.effective_date || '-');
                         $('#open_reason').val('');
 
                         var modalEl = document.getElementById('openServiceBookModal');
@@ -767,18 +868,7 @@
                         aTable.ajax.reload(null, false);
                     },
                     error: function (xhr) {
-                        var msg = 'Failed to open Service Book.';
-                        if (xhr.responseJSON) {
-                            if (xhr.responseJSON.errors) {
-                                var firstKey = Object.keys(xhr.responseJSON.errors)[0];
-                                if (firstKey && xhr.responseJSON.errors[firstKey].length) {
-                                    msg = xhr.responseJSON.errors[firstKey][0];
-                                }
-                            } else if (xhr.responseJSON.messege || xhr.responseJSON.message) {
-                                msg = xhr.responseJSON.messege || xhr.responseJSON.message;
-                            }
-                        }
-                        notifyUser('error', msg);
+                        notifyUser('error', extractErrorMessage(xhr, 'Failed to open Service Book.'));
                     },
                     complete: function () {
                         $submitBtn.prop('disabled', false).html(origHtml);
@@ -786,8 +876,97 @@
                 });
             });
 
-            // Placeholder click guards for View and Close buttons (no backend functionality yet)
-            $('#EntryTable').on('click', '.sb-action-view, .sb-action-close', function (e) {
+            // Close Service Book modal flow
+            $('#EntryTable').on('click', '.sb-action-close', function (e) {
+                e.preventDefault();
+
+                var $btn  = $(this);
+                var empId = $btn.data('emp-id');
+                if (!empId) return;
+
+                if ($btn.hasClass('is-disabled') || $btn.attr('aria-disabled') === 'true') {
+                    notifyUser('warning', 'This employee has no active Service Book to close.');
+                    return;
+                }
+
+                var previewUrl = "{{ route('pim.service-book.close-preview', ':emp') }}".replace(':emp', empId);
+
+                $.ajax({
+                    url: previewUrl,
+                    type: 'GET',
+                    beforeSend: function () {
+                        $('#llogo').addClass('spinner');
+                    },
+                    complete: function () {
+                        $('#llogo').removeClass('spinner');
+                    },
+                    success: function (res) {
+                        if (!res || !res.can_close) {
+                            notifyUser('warning', (res && res.message) ? res.message : 'This employee does not have an active Service Book to close.');
+                            return;
+                        }
+
+                        var empDisplay = res.full_name ? (res.full_name + (res.emp_code ? ' (' + res.emp_code + ')' : '')) : (res.emp_code || '-');
+                        $('#close_emp_id').val(res.emp_id);
+                        $('#close_emp_display').val(empDisplay);
+                        $('#close_book_no').val(res.book_no || '');
+                        $('#close_opened_on').val(res.opened_on_formatted || res.opened_on || '-');
+                        $('#close_company').val(res.company || '-');
+                        $('#close_department').val(res.depart_name || '-');
+                        $('#close_designation').val(res.desig_name || '-');
+                        $('#close_max_date_display').text(res.max_used_date_formatted || res.max_used_date || '-');
+
+                        if (res.max_used_date) {
+                            $('#close_date').attr('min', res.max_used_date);
+                        } else {
+                            $('#close_date').removeAttr('min');
+                        }
+                        $('#close_date').val(res.default_closed_on || '');
+                        $('#close_reason').val('');
+                        $('#close_remarks').val('');
+
+                        var modalEl = document.getElementById('closeServiceBookModal');
+                        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+                    },
+                    error: function (xhr) {
+                        notifyUser('error', extractErrorMessage(xhr, 'Failed to load Service Book closing details.'));
+                    }
+                });
+            });
+
+            $('#closeServiceBookForm').on('submit', function (e) {
+                e.preventDefault();
+
+                var $submitBtn = $('#closeServiceBookSubmitBtn');
+                var origHtml   = $submitBtn.html();
+                $submitBtn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin me-1"></i> Closing...');
+
+                $.ajax({
+                    url: "{{ route('pim.service-book.close') }}",
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    success: function (res) {
+                        var modalEl = document.getElementById('closeServiceBookModal');
+                        var modal   = bootstrap.Modal.getInstance(modalEl);
+                        if (modal) modal.hide();
+
+                        notifyUser('success', (res && res.messege) ? res.messege : 'Service Book closed successfully.');
+                        aTable.ajax.reload(null, false);
+                    },
+                    error: function (xhr) {
+                        notifyUser('error', extractErrorMessage(xhr, 'Failed to close Service Book.'));
+                    },
+                    complete: function () {
+                        $submitBtn.prop('disabled', false).html(origHtml);
+                    }
+                });
+            });
+
+            // Placeholder click guard for View button (no backend functionality yet)
+            $('#EntryTable').on('click', '.sb-action-view', function (e) {
                 e.preventDefault();
             });
         });
