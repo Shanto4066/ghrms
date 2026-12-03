@@ -399,10 +399,18 @@
     //  DATA PREPARATION
     // ═══════════════════════════════════════════════
     $empName = $employee->full_name_bn ?: ($employee->full_name ?: '—');
-    $bookNo  = $employee->emp_code ?: '—';
+    // $bookNo  = $employee->emp_code ?: '—';
+    $bookNo = !empty($serviceBook?->book_no)
+        ? $serviceBook->book_no
+        : ($employee->emp_code ?: '—');
 
     // Date of Joining
     $dojText = $employee->doj_bn ?: ($employee->doj ? $formatDateBn($employee->doj) : '—');
+
+    // Service Book Opening Date (actual sb_books.opened_on, fallback to DOJ)
+    $bookOpenDateText = !empty($serviceBook?->opened_on)
+        ? $formatDateBn($serviceBook->opened_on)
+        : $dojText;
 
     // Date of Birth & Age
     $dobText = '—';
@@ -678,7 +686,7 @@
         <p>বই নং: <span class="num">{{ $bookNo }}</span></p>
         <p>শ্রমিকের নাম: {{ $empName }}</p>
         <p>প্রতিষ্ঠান: {{ $compDisplay }}</p>
-        <p>খোলার তারিখ: {{ $dojText }}</p>
+        <p>খোলার তারিখ: {{ $bookOpenDateText }}</p>
     </div>
 </section>
 
@@ -760,7 +768,7 @@
             </div>
             <div>
                 <dt>১৪. সার্ভিস বই খোলার তারিখ:</dt>
-                <dd>{{ $dojText }}</dd>
+                <dd>{{ $bookOpenDateText }}</dd>
             </div>
             <div>
                 <dt>১৫. বাম হাতের বৃদ্ধাঙ্গুলির ছাপ:</dt>

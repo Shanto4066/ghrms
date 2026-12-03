@@ -711,7 +711,7 @@
                                                     <span class="sb-cap-pct {{ $stateCls }}">{{ $cap['pct'] }}%</span>
                                                 </div>
                                                 <div class="sb-cap-meta">
-                                                    <span>Bottleneck: <strong>{{ $cap['section'] }}</strong> ({{ $cap['source'] }})</span>
+                                                    <span>Bottleneck: <strong>{{ $cap['section'] }}</strong> (Approximate)</span> <!--{{ $cap['source'] }}-->
                                                     <span>
                                                         Owner: {{ $bd['owner'] ?? 0 }}% &bull;
                                                         Wages: {{ $bd['wages'] ?? 0 }}% &bull;

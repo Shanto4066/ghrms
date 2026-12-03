@@ -365,6 +365,7 @@ class pimController extends Controller
 
         return view($viewName, compact(
             'employee',
+            'serviceBook',
             'health',
             'references',
             'salaryHistory',
