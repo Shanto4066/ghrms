@@ -7,6 +7,7 @@
         'sent'      => ['Wished', 'celeb-badge--ok', 'fa-solid fa-check'],
         'failed'    => ['Failed', 'celeb-badge--bad', 'fa-solid fa-xmark'],
         'scheduled' => ['Scheduled', 'celeb-badge--info', 'fa-regular fa-clock'],
+        'excluded'  => ['Excluded', 'celeb-badge--muted', 'fa-solid fa-ban'],
         'none'      => ['Not wished', 'celeb-badge--muted', 'fa-solid fa-minus'],
     ];
 @endphp
@@ -41,6 +42,7 @@
                         'sent'      => 'Birthday wish email sent ' . optional($p->wish_time ?? null)->format('d M Y, h:i a'),
                         'failed'    => 'Send failed: ' . \Illuminate\Support\Str::limit($p->wish_error ?? '', 200),
                         'scheduled' => 'Will be sent by the daily 01:00 AM job',
+                        'excluded'  => 'No wish mail: ' . ($p->wish_error ?? ''),
                     ];
                     $tip = $tips[$p->wish_status] ?? 'No wish recorded for this date';
                 @endphp

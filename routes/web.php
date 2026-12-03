@@ -349,6 +349,20 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::get('/transfer/salary-context/{emp}', [TransferController::class, 'salaryContext'])->name('transfer.salary-context');
     Route::get('/transfer/company-policy', [TransferController::class, 'companyPolicy'])->name('transfer.company-policy');
 
+    // Settings > Birthday Wish Control
+    Route::controller(\App\Http\Controllers\BirthdayWishControlController::class)
+        ->prefix('birthday-wish-control')->name('birthday-wish-control.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/rules', 'storeRule')->name('rules.store');
+            Route::post('/rules/preview', 'previewRule')->name('rules.preview');
+            Route::post('/rules/{rule}/update', 'updateRule')->name('rules.update');
+            Route::post('/rules/{rule}/status', 'toggleRule')->name('rules.status');
+            Route::post('/rules/{rule}/delete', 'destroyRule')->name('rules.destroy');
+            Route::get('/employee-search', 'employeeSearch')->name('employee-search');
+            Route::post('/employees', 'storeEmployee')->name('employees.store');
+            Route::post('/employees/{exclusion}/delete', 'destroyEmployee')->name('employees.destroy');
+        });
+
     // Policy & Advisory — employee side (route names policy.my.* stay open while acceptance is pending)
     Route::get('/policy/pending', [MyPolicyController::class, 'pending'])->name('policy.my.pending');
     Route::get('/policy/my', [MyPolicyController::class, 'index'])->name('policy.my.index');

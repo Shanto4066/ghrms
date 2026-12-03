@@ -1,6 +1,3 @@
-@php
-    $firstName = trim(explode(' ', trim($employee->full_name ?? ''))[0] ?? '') ?: 'Colleague';
-@endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,7 +81,6 @@
     <!-- Message -->
     <tr>
       <td class="pad" style="padding:28px 40px 8px 40px; color:#374151; font-family:'Poppins', Arial, sans-serif; font-size:15px; line-height:26px; font-weight:400;">
-        <p style="margin:0 0 14px 0; font-weight:600; color:#0b3d91;">Dear {{ $firstName }},</p>
         <p style="margin:0 0 14px 0;">On behalf of the entire Galaxy Bangladesh family, we wish you a very Happy Birthday! May this special day bring you joy, success, and good health. We hope the year ahead is filled with great achievements and happy moments in both your personal and professional life.</p>
       </td>
     </tr>
