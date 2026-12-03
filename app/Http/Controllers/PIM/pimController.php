@@ -100,8 +100,8 @@ class pimController extends Controller
                 )) AS period_served
             ')
             ->where('sm.emp_mid', $emp)
-            ->when($effectiveDate, fn ($q) => $q->where('sm.effective_from', '>=', $effectiveDate))
-            ->when($windowEndDate, fn ($q) => $q->where('sm.effective_from', '<=', $windowEndDate))
+            ->when($effectiveDate, fn($q) => $q->where('sm.effective_from', '>=', $effectiveDate))
+            ->when($windowEndDate, fn($q) => $q->where('sm.effective_from', '<=', $windowEndDate))
             ->orderBy('sm.effective_from')
             ->get();
         // dd($salaryHistory);
@@ -153,15 +153,15 @@ class pimController extends Controller
 
         // Fetch applied company transfers sorted by effective_date within this book's window
         $companyTransfers = EmpTransfer::with(['details' => function ($q) {
-                $q->whereIn('field_name', ['company_type', 'company_id']);
-            }])
+            $q->whereIn('field_name', ['company_type', 'company_id']);
+        }])
             ->where('emp_id', $emp)
             ->where('status', 'Applied')
             ->whereHas('details', function ($q) {
                 $q->whereIn('field_name', ['company_type', 'company_id']);
             })
-            ->when($effectiveDate, fn ($q) => $q->where('effective_date', '>=', $effectiveDate))
-            ->when($windowEndDate, fn ($q) => $q->where('effective_date', '<=', $windowEndDate))
+            ->when($effectiveDate, fn($q) => $q->where('effective_date', '>=', $effectiveDate))
+            ->when($windowEndDate, fn($q) => $q->where('effective_date', '<=', $windowEndDate))
             ->orderBy('effective_date', 'asc')
             ->orderBy('id', 'asc')
             ->get();
@@ -185,8 +185,8 @@ class pimController extends Controller
         if ($companyTransfers->isEmpty()) {
             if ($isSubsequentBook && $effectiveDate) {
                 $priorTransfer = EmpTransfer::with(['details' => function ($q) {
-                        $q->whereIn('field_name', ['company_type', 'company_id']);
-                    }])
+                    $q->whereIn('field_name', ['company_type', 'company_id']);
+                }])
                     ->where('emp_id', $emp)
                     ->where('status', 'Applied')
                     ->where('effective_date', '<', $effectiveDate)
@@ -213,7 +213,7 @@ class pimController extends Controller
                 $pushOwnerEntry($employee->company_type, $employee->company_id, $employee->doj);
             }
         } else {
-            $hasOldTransfer = $companyTransfers->contains(fn ($t) => (int) $t->transfer_type === 2);
+            $hasOldTransfer = $companyTransfers->contains(fn($t) => (int) $t->transfer_type === 2);
 
             if ($hasOldTransfer) {
                 // Case 1: Old transfer (transfer_type = 2) exists -> use to_value + effective_date
@@ -246,40 +246,7 @@ class pimController extends Controller
                 }
             }
         }
-        // $company_name      = null;
-        // $company_name_bn   = null;
-        // $company_address   = null;
-        // $authority_name    = null;
-        // $authority_name_bn = null;
 
-        // if ($employee->company_type === 'BU') {
-        //     $companyData = DB::table('company_bu_levels')->where('id', $employee->company_id)->where('status', 'Active')->first();
-        //     if ($companyData) {
-        //         $company_name      = $companyData->bu_name ?? null;
-        //         $company_name_bn   = $companyData->bu_name_bn ?? $company_name;
-        //         $company_address   = $companyData->bu_full_address_bn ?? null;
-        //         $authority_name    = $companyData->bu_owner_name ?? null;
-        //         $authority_name_bn = $companyData->bu_owner_name_bn ?? $authority_name;
-        //     }
-        // } elseif ($employee->company_type === 'SBU') {
-        //     $companyData = DB::table('company_sbu_levels')->where('id', $employee->company_id)->where('status', 'Active')->first();
-        //     if ($companyData) {
-        //         $company_name      = $companyData->sbu_name ?? null;
-        //         $company_name_bn   = $companyData->sbu_name_bn ?? $company_name;
-        //         $company_address   = $companyData->sbu_full_address_bn ?? null;
-        //         $authority_name    = $companyData->sbu_owner_name ?? null;
-        //         $authority_name_bn = $companyData->sbu_owner_name_bn ?? $authority_name;
-        //     }
-        // } elseif ($employee->company_type === 'BO') {
-        //     $companyData = DB::table('company_brand_levels')->where('id', $employee->company_id)->where('status', 'Active')->first();
-        //     if ($companyData) {
-        //         $company_name      = $companyData->brand_name ?? null;
-        //         $company_name_bn   = $companyData->brand_name_bn ?? $company_name;
-        //         $company_address   = $companyData->brand_full_address_bn ?? null;
-        //         $authority_name    = $companyData->brand_owner_name ?? null;
-        //         $authority_name_bn = $companyData->brand_owner_name_bn ?? $authority_name;
-        //     }
-        // }
 
         // Leave records
         // $leaves = DB::table('leaves as l')
@@ -299,7 +266,7 @@ class pimController extends Controller
                     $q->where('to_date', '>=', $effectiveDate);
                 }
             })
-            ->when($windowEndDate, fn ($q) => $q->where('from_date', '<=', $windowEndDate))
+            ->when($windowEndDate, fn($q) => $q->where('from_date', '<=', $windowEndDate))
             ->orderBy('from_date', 'asc')
             ->get();
         $leaveBalances = DB::table('leave_balance')
@@ -328,8 +295,8 @@ class pimController extends Controller
         $conducts   = collect();
         $appraisals = DB::table('emp_appraisal_scores')
             ->where('emp_mid', $emp)
-            ->when($effectiveDate, fn ($q) => $q->whereRaw('CAST(year AS UNSIGNED) >= ?', [(int) date('Y', strtotime($effectiveDate))]))
-            ->when($windowEndDate, fn ($q) => $q->whereRaw('CAST(year AS UNSIGNED) <= ?', [(int) date('Y', strtotime($windowEndDate))]))
+            ->when($effectiveDate, fn($q) => $q->whereRaw('CAST(year AS UNSIGNED) >= ?', [(int) date('Y', strtotime($effectiveDate))]))
+            ->when($windowEndDate, fn($q) => $q->whereRaw('CAST(year AS UNSIGNED) <= ?', [(int) date('Y', strtotime($windowEndDate))]))
             ->orderByDesc('year')
             ->limit(5)
             ->get();
@@ -345,8 +312,8 @@ class pimController extends Controller
 
         $penalties = DB::table('penalties')
             ->where('emp_mid', $emp)
-            ->when($effectiveDate, fn ($q) => $q->where('penalty_date', '>=', $effectiveDate))
-            ->when($windowEndDate, fn ($q) => $q->where('penalty_date', '<=', $windowEndDate))
+            ->when($effectiveDate, fn($q) => $q->where('penalty_date', '>=', $effectiveDate))
+            ->when($windowEndDate, fn($q) => $q->where('penalty_date', '<=', $windowEndDate))
             ->orderByDesc('penalty_date')
             ->limit(5)
             ->get();
@@ -897,11 +864,11 @@ class pimController extends Controller
         //         ->orderByDesc('effective_date')
         //         ->get();
         $payrollMaster = DB::table('payroll_masters')
-                ->where('company_type', $companyType)
-                ->where('company_id', $companyId)
-                ->where('status', 1)
-                ->orderByDesc('effective_date')
-                ->get();
+            ->where('company_type', $companyType)
+            ->where('company_id', $companyId)
+            ->where('status', 1)
+            ->orderByDesc('effective_date')
+            ->get();
 
         // dd($payrollMaster);
         if ($payrollMaster->isEmpty()) {
@@ -921,7 +888,7 @@ class pimController extends Controller
             ->where('status', 1)
             ->get()
             : collect();
-        
+
         // dd($policyDetails);
 
         if ($policyDetails->isEmpty()) {
@@ -986,7 +953,6 @@ class pimController extends Controller
 
             DB::commit();
             return response()->json(['message' => 'Salary synced successfully', 'types' => 's']);
-
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json([
@@ -2022,6 +1988,7 @@ class pimController extends Controller
     {
         $validated = $request->validate([
             'emp_id'                     => 'required|integer|exists:emps,id',
+            'book_id'                    => 'required|integer|exists:sb_books,id',
             'format'                     => 'required|string|in:a4,a5',
             'capacity_pct'               => 'required|integer|min:0|max:100',
             'capacity_section'           => 'required|string|in:Owner,Wages,Leave,Conduct',
@@ -2035,7 +2002,13 @@ class pimController extends Controller
         $empRecord = Emp::findOrFail($validated['emp_id']);
         PimScope::assertCanAccessEmployee(Auth::user()->role_id, $empRecord->company_type, $empRecord->company_id);
 
+        // $activeBook = DB::table('sb_books')
+        //     ->where('emp_id', $empRecord->id)
+        //     ->whereNull('closed_on')
+        //     ->select('id')
+        //     ->first();
         $activeBook = DB::table('sb_books')
+            ->where('id', $validated['book_id'])
             ->where('emp_id', $empRecord->id)
             ->whereNull('closed_on')
             ->select('id')
@@ -2308,8 +2281,8 @@ class pimController extends Controller
         $pushDate(
             DB::table('sb_entries')
                 ->where('sb_book_id', $book->id)
-                ->when($effectiveDate, fn ($q) => $q->where('event_date', '>=', $effectiveDate))
-                ->when($windowEndDate, fn ($q) => $q->where('event_date', '<=', $windowEndDate))
+                ->when($effectiveDate, fn($q) => $q->where('event_date', '>=', $effectiveDate))
+                ->when($windowEndDate, fn($q) => $q->where('event_date', '<=', $windowEndDate))
                 ->max('event_date')
         );
 
@@ -2317,7 +2290,7 @@ class pimController extends Controller
             return null;
         }
 
-        usort($dates, fn (Carbon $a, Carbon $b) => $a->timestamp <=> $b->timestamp);
+        usort($dates, fn(Carbon $a, Carbon $b) => $a->timestamp <=> $b->timestamp);
 
         return end($dates)->format('Y-m-d');
     }
@@ -2470,7 +2443,7 @@ class pimController extends Controller
             ->get();
 
         // Keep existing capacity computation for employees with an active book only.
-        $activeBook = $books->first(fn ($book) => $book->closed_on === null);
+        $activeBook = $books->first(fn($book) => $book->closed_on === null);
         $activeCapacity = null;
 
         if ($activeBook) {

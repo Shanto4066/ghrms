@@ -1339,11 +1339,14 @@
 
     var lastCachedPayload = null;
     function cacheMeasuredCapacity(format, capacityPct, capacitySection, breakdown) {
-        var empId = {{ (int) ($employee->id ?? 0) }};
-        if (!empId) return;
+        var empId        = {{ (int) ($employee->id ?? 0) }};
+        var bookId       = {{ (int) ($serviceBook->id ?? 0) }};
+        var isActiveBook = {{ ($serviceBook && empty($serviceBook->closed_on)) ? 'true' : 'false' }};
+        if (!empId || !bookId || !isActiveBook) return;
 
         var payloadObj = {
             emp_id: empId,
+            book_id: bookId,
             format: format,
             capacity_pct: capacityPct,
             capacity_section: capacitySection,

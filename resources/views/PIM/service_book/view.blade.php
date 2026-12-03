@@ -284,6 +284,21 @@
             background: #e2e8f0;
         }
 
+        .sb-preview-btn{
+            border: 1px solid var(--line);
+            background: #e4eff9;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s;
+        }
+
         .tl-body {
             margin-top: 12px;
             padding-top: 12px;
@@ -604,6 +619,12 @@
                                 <span class="tl-ts">
                                     <i class="fa-regular fa-calendar me-1"></i>Opened {{ $openedDateFmt }}
                                 </span>
+                                <button type="button"
+                                    class="sb-preview-btn"
+                                    data-book-id="{{ $book->id }}"
+                                    data-book-no="{{ $book->book_no }}">
+                                <i class="fa-regular fa-eye"></i> Preview
+                            </button>
                                 <button type="button" class="sb-card-toggle" aria-expanded="true">
                                     <i class="fa-solid fa-chevron-up"></i>
                                     <span class="sb-card-toggle-label">Hide</span>
@@ -735,6 +756,59 @@
             @endforelse
         </ol>
 
+    </div>
+
+    {{-- Service Book Report Modal --}}
+    <div class="modal fade" id="serviceBookModal" tabindex="-1" aria-labelledby="serviceBookModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header py-2 px-4" style="background:#064e3b;">
+                    <h6 class="modal-title text-white fw-bold" id="serviceBookModalLabel">
+                        <i class="fa-regular fa-file-lines me-2"></i>Service Book Report
+                        <span id="serviceBookModalBookNo" class="ms-2 fw-normal opacity-75"></span>
+                    </h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0" style="background:#e7e5dc;">
+                    <div id="reportLoadingSpinner" class="text-center py-5">
+                        <div class="spinner-border text-success" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <div class="mt-2 text-muted small">Generating report&hellip;</div>
+                    </div>
+                    <iframe
+                        id="serviceBookFrame"
+                        src=""
+                        style="width:100%; height:85vh; border:none; display:none;"
+                    ></iframe>
+                </div>
+                <div class="modal-footer py-2 d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="text-muted small fw-semibold me-1">
+                            <i class="fa fa-file-alt me-1"></i>Format:
+                        </span>
+                        <div class="btn-group" role="group" aria-label="Page format">
+                            <input type="radio" class="btn-check" name="sbFormat" id="sbFormatA4" value="a4" checked>
+                            <label class="btn btn-outline-secondary btn-sm" for="sbFormatA4">
+                                <i class="fa fa-file me-1"></i>A4
+                            </label>
+                            <input type="radio" class="btn-check" name="sbFormat" id="sbFormatA5" value="a5">
+                            <label class="btn btn-outline-secondary btn-sm" for="sbFormatA5">
+                                <i class="fa fa-file me-1"></i>A5
+                            </label>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">
+                            <i class="fa fa-times me-1"></i>Close
+                        </button>
+                        <button type="button" class="btn btn-sm btn-success" id="btnPrintServiceBook">
+                            <i class="fa fa-print me-1"></i>Print
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -876,6 +950,86 @@
 
             if (searchInput) {
                 searchInput.addEventListener('input', filterItems);
+            }
+
+            const sbModalEl = document.getElementById('serviceBookModal');
+            const sbFrame = document.getElementById('serviceBookFrame');
+            const sbSpinner = document.getElementById('reportLoadingSpinner');
+            const sbModalBookNo = document.getElementById('serviceBookModalBookNo');
+            const btnPrintSb = document.getElementById('btnPrintServiceBook');
+            const reportBaseUrl = "{{ route('pim.service-book', $employee->id) }}";
+            let activePreviewBookId = null;
+
+            function selectedFormat() {
+                const checked = document.querySelector('input[name="sbFormat"]:checked');
+                return checked ? checked.value : 'a4';
+            }
+
+            function loadServiceBookFrame(bookId) {
+                if (!sbFrame || !sbSpinner || !bookId) return;
+                sbFrame.style.display = 'none';
+                sbSpinner.style.display = 'block';
+                sbFrame.src = reportBaseUrl + '?format=' + encodeURIComponent(selectedFormat()) + '&book_id=' + encodeURIComponent(bookId);
+            }
+
+            if (sbFrame && sbSpinner) {
+                sbFrame.addEventListener('load', function () {
+                    if (!sbFrame.getAttribute('src')) return;
+                    sbSpinner.style.display = 'none';
+                    sbFrame.style.display = 'block';
+                });
+            }
+
+            if (timelineList) {
+                timelineList.addEventListener('click', function (e) {
+                    const previewBtn = e.target.closest('.sb-preview-btn');
+                    if (!previewBtn) return;
+
+                    activePreviewBookId = previewBtn.getAttribute('data-book-id');
+                    const bookNo = previewBtn.getAttribute('data-book-no') || '';
+
+                    if (sbModalBookNo) {
+                        sbModalBookNo.textContent = bookNo ? '— ' + bookNo : '';
+                    }
+
+                    if (sbFrame && sbSpinner) {
+                        sbFrame.style.display = 'none';
+                        sbSpinner.style.display = 'block';
+                        sbFrame.removeAttribute('src');
+                    }
+
+                    if (sbModalEl) {
+                        bootstrap.Modal.getOrCreateInstance(sbModalEl).show();
+                    }
+
+                    loadServiceBookFrame(activePreviewBookId);
+                });
+            }
+
+            document.querySelectorAll('input[name="sbFormat"]').forEach(function (radio) {
+                radio.addEventListener('change', function () {
+                    if (activePreviewBookId) {
+                        loadServiceBookFrame(activePreviewBookId);
+                    }
+                });
+            });
+
+            if (btnPrintSb && sbFrame) {
+                btnPrintSb.addEventListener('click', function () {
+                    if (sbFrame.getAttribute('src')) {
+                        sbFrame.contentWindow.focus();
+                        sbFrame.contentWindow.print();
+                    }
+                });
+            }
+
+            if (sbModalEl && sbFrame && sbSpinner) {
+                sbModalEl.addEventListener('hidden.bs.modal', function () {
+                    activePreviewBookId = null;
+                    sbFrame.style.display = 'none';
+                    sbFrame.removeAttribute('src');
+                    sbSpinner.style.display = 'block';
+                });
             }
         });
     </script>
