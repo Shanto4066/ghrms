@@ -14,7 +14,8 @@
 
         .titles_blue {
             color: cornflowerblue;
-            font-size: 11px;
+            font-size: 12px;
+            font-weight: 500;
         }
 
         .sb-badge {
@@ -58,6 +59,82 @@
         .sb-count-pill.has-books {
             background-color: rgba(11, 90, 238, 0.14);
             color: #017efb;
+        }
+
+        .sb-cap-wrap {
+            display: inline-flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 6px;
+            min-width: 128px;
+            text-align: left;
+        }
+
+        .sb-cap-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            line-height: 1.1;
+            cursor: default;
+        }
+
+        .sb-cap-tag {
+            width: 18px;
+            font-weight: 700;
+            color: #475569;
+            flex-shrink: 0;
+        }
+
+        .sb-cap-bar {
+            flex: 1;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .sb-cap-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.2s ease;
+        }
+
+        .sb-cap-fill.is-ok {
+            background-color: #16a34a;
+        }
+
+        .sb-cap-fill.is-warn {
+            background-color: #d97706;
+        }
+
+        .sb-cap-fill.is-danger {
+            background-color: #dc2626;
+        }
+
+        .sb-cap-pct {
+            width: 30px;
+            text-align: right;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .sb-cap-pct.is-ok {
+            color: #15803d;
+        }
+
+        .sb-cap-pct.is-warn {
+            color: #b45309;
+        }
+
+        .sb-cap-pct.is-danger {
+            color: #dc2626;
+        }
+        .sb-cap-approx {
+            font-size: 10px;
+            font-weight: 500;
+            color: #64748b;
+            text-align: center;
         }
 
         .action-btn.is-disabled {
@@ -453,10 +530,38 @@
                             if (type !== 'display') return hasActive ? 'Active' : 'Not Opened';
 
                             if (hasActive) {
-                                var html = '<span class="sb-badge sb-badge-active">Active</span>';
+                                var html = '';
                                 if (row.active_book_no) {
-                                    html += '<div class="titles_blue mt-1">' + escapeHtml(row.active_book_no) + '</div>';
+                                    html += '<div class="titles_blue">' + escapeHtml(row.active_book_no) + '</div>';
                                 }
+
+                                var renderCapRow = function (label, pct, section, breakdown, source) {
+                                    var safePct = Math.max(0, Math.min(100, parseInt(pct, 10) || 0));
+                                    var stateCls = safePct >= 90 ? 'is-danger' : (safePct >= 70 ? 'is-warn' : 'is-ok');
+                                    var srcTag = source === 'dom' ? 'Exact' : 'Estimated';
+                                    var tip = label + ' [' + srcTag + '] Bottleneck: ' + (section || 'Owner') + ' (' + safePct + '%)';
+                                    if (breakdown && typeof breakdown === 'object') {
+                                        tip += ' — Owner: ' + (breakdown.owner ?? 0) + '%'
+                                            + ', Wages: ' + (breakdown.wages ?? 0) + '%'
+                                            + ', Leave: ' + (breakdown.leave ?? 0) + '%'
+                                            + ', Conduct: ' + (breakdown.conduct ?? 0) + '%';
+                                    }
+
+                                    return '<div class="sb-cap-row" data-tippy-content="' + escapeHtml(tip) + '">'
+                                        + '<span class="sb-cap-tag">' + label + '</span>'
+                                        + '<div class="sb-cap-bar"><div class="sb-cap-fill ' + stateCls + '" style="width:' + safePct + '%"></div></div>'
+                                        + '<span class="sb-cap-pct ' + stateCls + '">' + safePct + '%</span>'
+                                        + '</div>';
+                                };
+
+                                if (row.capacity_pct_a5 !== null && row.capacity_pct_a4 !== null) {
+                                    html += '<div class="sb-cap-wrap">';
+                                    html += renderCapRow('A5', row.capacity_pct_a5, row.capacity_section_a5, row.capacity_breakdown_a5, row.capacity_source_a5);
+                                    html += renderCapRow('A4', row.capacity_pct_a4, row.capacity_section_a4, row.capacity_breakdown_a4, row.capacity_source_a4);
+                                    html += '<span class="sb-cap-approx">Approximate</span>';
+                                    html += '</div>';
+                                }
+
                                 return html;
                             }
                             return '<span class="sb-badge sb-badge-not-opened">Not Opened</span>';

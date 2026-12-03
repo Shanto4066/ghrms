@@ -26,6 +26,7 @@ use App\Models\Salarys\salary_ms;
 use App\Models\Salarys\service_book_salary_ds;
 use App\Models\User;
 use App\Services\EmployeeHistoryService;
+use App\Services\ServiceBookCapacityService;
 use App\Support\PimScope;
 use Carbon\Carbon;
 use Exception;
@@ -1891,6 +1892,14 @@ class pimController extends Controller
                     MAX(CASE WHEN closed_on IS NULL THEN id END) AS active_book_id,
                     MAX(CASE WHEN closed_on IS NULL THEN book_no END) AS active_book_no,
                     MAX(CASE WHEN closed_on IS NULL THEN opened_on END) AS active_opened_on,
+                    MAX(CASE WHEN closed_on IS NULL THEN capacity_pct_a5 END) AS cached_capacity_pct_a5,
+                    MAX(CASE WHEN closed_on IS NULL THEN capacity_section_a5 END) AS cached_capacity_section_a5,
+                    MAX(CASE WHEN closed_on IS NULL THEN capacity_breakdown_a5 END) AS cached_capacity_breakdown_a5,
+                    MAX(CASE WHEN closed_on IS NULL THEN capacity_measured_a5_at END) AS capacity_measured_a5_at,
+                    MAX(CASE WHEN closed_on IS NULL THEN capacity_pct_a4 END) AS cached_capacity_pct_a4,
+                    MAX(CASE WHEN closed_on IS NULL THEN capacity_section_a4 END) AS cached_capacity_section_a4,
+                    MAX(CASE WHEN closed_on IS NULL THEN capacity_breakdown_a4 END) AS cached_capacity_breakdown_a4,
+                    MAX(CASE WHEN closed_on IS NULL THEN capacity_measured_a4_at END) AS capacity_measured_a4_at,
                     MAX(closed_on) AS last_closed_on
                 ')
                 ->groupBy('emp_id');
@@ -1906,6 +1915,8 @@ class pimController extends Controller
                     IFNULL(v.desig_name, '') AS desig_name,
                     IFNULL(v.depart_name, '') AS depart_name,
                     IFNULL(v.company, '') AS company,
+                    v.company_type,
+                    v.company_id,
                     IFNULL(v.emp_status, '') AS emp_status,
                     v.image_path,
                     v.gender,
@@ -1915,6 +1926,14 @@ class pimController extends Controller
                     sb.active_book_id,
                     sb.active_book_no,
                     sb.active_opened_on,
+                    sb.cached_capacity_pct_a5,
+                    sb.cached_capacity_section_a5,
+                    sb.cached_capacity_breakdown_a5,
+                    sb.capacity_measured_a5_at,
+                    sb.cached_capacity_pct_a4,
+                    sb.cached_capacity_section_a4,
+                    sb.cached_capacity_breakdown_a4,
+                    sb.capacity_measured_a4_at,
                     sb.last_closed_on,
                     CASE
                         WHEN COALESCE(sb.active_books_count, 0) > 0 THEN 'Active'
@@ -1925,11 +1944,63 @@ class pimController extends Controller
                 ->orderByDesc('v.id');
 
             $data = PimScope::applyToEmployeeQuery($query, Auth::user()->role_id, 'v.company_type', 'v.company_id')->get();
+            $data = app(ServiceBookCapacityService::class)->attachToEmployees($data);
 
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->make(true);
         }
+    }
+
+    /**
+     * Persist exact DOM-measured Service Book capacity onto the employee's active sb_books row.
+     */
+    public function cacheServiceBookCapacity(Request $request)
+    {
+        $validated = $request->validate([
+            'emp_id'                     => 'required|integer|exists:emps,id',
+            'format'                     => 'required|string|in:a4,a5',
+            'capacity_pct'               => 'required|integer|min:0|max:100',
+            'capacity_section'           => 'required|string|in:Owner,Wages,Leave,Conduct',
+            'capacity_breakdown'         => 'required|array',
+            'capacity_breakdown.owner'   => 'required|integer|min:0|max:100',
+            'capacity_breakdown.wages'   => 'required|integer|min:0|max:100',
+            'capacity_breakdown.leave'   => 'required|integer|min:0|max:100',
+            'capacity_breakdown.conduct' => 'required|integer|min:0|max:100',
+        ]);
+
+        $empRecord = Emp::findOrFail($validated['emp_id']);
+        PimScope::assertCanAccessEmployee(Auth::user()->role_id, $empRecord->company_type, $empRecord->company_id);
+
+        $activeBook = DB::table('sb_books')
+            ->where('emp_id', $empRecord->id)
+            ->whereNull('closed_on')
+            ->select('id')
+            ->first();
+
+        if (! $activeBook) {
+            return response()->json(['updated' => false]);
+        }
+
+        $fmt = $validated['format'];
+        $breakdown = [
+            'owner'   => (int) $validated['capacity_breakdown']['owner'],
+            'wages'   => (int) $validated['capacity_breakdown']['wages'],
+            'leave'   => (int) $validated['capacity_breakdown']['leave'],
+            'conduct' => (int) $validated['capacity_breakdown']['conduct'],
+        ];
+
+        DB::table('sb_books')
+            ->where('id', $activeBook->id)
+            ->update([
+                "capacity_pct_{$fmt}"         => (int) $validated['capacity_pct'],
+                "capacity_section_{$fmt}"     => $validated['capacity_section'],
+                "capacity_breakdown_{$fmt}"   => json_encode($breakdown),
+                "capacity_measured_{$fmt}_at" => now(),
+                'updated_at'                  => now(),
+            ]);
+
+        return response()->json(['updated' => true]);
     }
 
     /**

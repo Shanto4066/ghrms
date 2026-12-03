@@ -1206,6 +1206,15 @@
         }
 
         var warnings = [];
+        var breakdown = {};
+        var maxPct = 0;
+        var bottleneck = 'Owner';
+        var SECTION_CAP_LABELS = {
+            owner:   'Owner',
+            wages:   'Wages',
+            leave:   'Leave',
+            conduct: 'Conduct'
+        };
 
         ['owner', 'wages', 'leave', 'conduct'].forEach(function (secKey) {
             var items     = Array.isArray(data[secKey]) ? data[secKey] : [];
@@ -1219,6 +1228,8 @@
             var totalDataFit       = 0;
             var lastUsedPageIdx    = -1;
             var lastPageBlankCount = 0;
+            var sectionCapacityPx  = 0;
+            var sectionUsedPx      = 0;
 
             pages.forEach(function (page, pIdx) {
                 var wide  = page.querySelector('.wide');
@@ -1231,6 +1242,9 @@
                 // Leave 2px safety margin so bottom border never clips or touches footer
                 var maxTableH = Math.floor(wide.clientHeight - 14);
                 if (maxTableH <= 0) return;
+
+                var theadH = table.offsetHeight;
+                sectionCapacityPx += Math.max(1, maxTableH - theadH);
 
                 // 1. Place data rows at their natural ("necessary") content size
                 while (itemIdx < items.length) {
@@ -1255,12 +1269,26 @@
                     lastUsedPageIdx = pIdx;
                 }
 
+                sectionUsedPx += Math.max(0, table.offsetHeight - theadH);
+
                 // 2. Fill remaining available space with empty rows
                 var blanksAdded = fillEmptyRows(table, tbody, blankTmpl, maxTableH);
                 if (pIdx === pages.length - 1) {
                     lastPageBlankCount = blanksAdded;
                 }
             });
+
+            var secPct = 0;
+            if (itemIdx < items.length) {
+                secPct = 100;
+            } else if (sectionCapacityPx > 0) {
+                secPct = Math.min(100, Math.round((sectionUsedPx / sectionCapacityPx) * 100));
+            }
+            breakdown[secKey] = secPct;
+            if (secPct >= maxPct) {
+                maxPct = secPct;
+                bottleneck = SECTION_CAP_LABELS[secKey] || 'Owner';
+            }
 
             // 3. Detect overflow or near-capacity on dedicated section pages
             var secLabel = SECTION_LABELS[secKey] || secKey;
@@ -1282,6 +1310,8 @@
             }
         });
 
+        cacheMeasuredCapacity('a4', maxPct, bottleneck, breakdown);
+
         var warnBox  = document.getElementById('sb-overflow-warning');
         var warnList = document.getElementById('sb-overflow-msg');
         if (warnBox && warnList) {
@@ -1297,6 +1327,38 @@
                 warnBox.style.display = 'none';
             }
         }
+    }
+
+    var lastCachedPayload = null;
+    function cacheMeasuredCapacity(format, capacityPct, capacitySection, breakdown) {
+        var empId = {{ (int) ($employee->id ?? 0) }};
+        if (!empId) return;
+
+        var payloadObj = {
+            emp_id: empId,
+            format: format,
+            capacity_pct: capacityPct,
+            capacity_section: capacitySection,
+            capacity_breakdown: {
+                owner: breakdown.owner || 0,
+                wages: breakdown.wages || 0,
+                leave: breakdown.leave || 0,
+                conduct: breakdown.conduct || 0
+            }
+        };
+        var serialized = JSON.stringify(payloadObj);
+        if (serialized === lastCachedPayload) return;
+        lastCachedPayload = serialized;
+
+        fetch("{{ route('pim.service-book.cache-capacity') }}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            },
+            body: serialized
+        }).catch(function () {});
     }
 
     var lastW = 0;
