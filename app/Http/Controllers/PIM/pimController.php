@@ -70,9 +70,10 @@ class pimController extends Controller
                 ?? DB::table('sb_books')->where('emp_id', $emp)->orderByDesc('seq')->orderByDesc('id')->first());
 
         $effectiveDate    = $serviceBook->effective_date ?? null;
-        $closedDate       = $serviceBook->closed_on ?? null;
+        $windowEndDate    = ($serviceBook && ! empty($serviceBook->closed_on))
+            ? ($serviceBook->max_used_date ?: $serviceBook->closed_on)
+            : null;
         $isSubsequentBook = $serviceBook && ((int) ($serviceBook->seq ?? 1)) > 1;
-        $dateOp           = $isSubsequentBook ? '>' : '>=';
 
         // Salary history ordered chronologically
         $salaryHistory = DB::table('salary_ms as sm')
@@ -99,8 +100,8 @@ class pimController extends Controller
                 )) AS period_served
             ')
             ->where('sm.emp_mid', $emp)
-            ->when($effectiveDate, fn ($q) => $q->where('sm.effective_from', $dateOp, $effectiveDate))
-            ->when($closedDate, fn ($q) => $q->where('sm.effective_from', '<=', $closedDate))
+            ->when($effectiveDate, fn ($q) => $q->where('sm.effective_from', '>=', $effectiveDate))
+            ->when($windowEndDate, fn ($q) => $q->where('sm.effective_from', '<=', $windowEndDate))
             ->orderBy('sm.effective_from')
             ->get();
         // dd($salaryHistory);
@@ -159,8 +160,8 @@ class pimController extends Controller
             ->whereHas('details', function ($q) {
                 $q->whereIn('field_name', ['company_type', 'company_id']);
             })
-            ->when($effectiveDate, fn ($q) => $q->where('effective_date', $dateOp, $effectiveDate))
-            ->when($closedDate, fn ($q) => $q->where('effective_date', '<=', $closedDate))
+            ->when($effectiveDate, fn ($q) => $q->where('effective_date', '>=', $effectiveDate))
+            ->when($windowEndDate, fn ($q) => $q->where('effective_date', '<=', $windowEndDate))
             ->orderBy('effective_date', 'asc')
             ->orderBy('id', 'asc')
             ->get();
@@ -188,7 +189,7 @@ class pimController extends Controller
                     }])
                     ->where('emp_id', $emp)
                     ->where('status', 'Applied')
-                    ->where('effective_date', '<=', $effectiveDate)
+                    ->where('effective_date', '<', $effectiveDate)
                     ->whereHas('details', function ($q) {
                         $q->whereIn('field_name', ['company_type', 'company_id']);
                     })
@@ -293,12 +294,12 @@ class pimController extends Controller
         $leavePeriods = DB::table('leave_periods')
             ->when($effectiveDate, function ($q) use ($effectiveDate, $isSubsequentBook) {
                 if ($isSubsequentBook) {
-                    $q->where('from_date', '>', $effectiveDate);
+                    $q->where('from_date', '>=', $effectiveDate);
                 } else {
                     $q->where('to_date', '>=', $effectiveDate);
                 }
             })
-            ->when($closedDate, fn ($q) => $q->where('from_date', '<=', $closedDate))
+            ->when($windowEndDate, fn ($q) => $q->where('from_date', '<=', $windowEndDate))
             ->orderBy('from_date', 'asc')
             ->get();
         $leaveBalances = DB::table('leave_balance')
@@ -327,15 +328,8 @@ class pimController extends Controller
         $conducts   = collect();
         $appraisals = DB::table('emp_appraisal_scores')
             ->where('emp_mid', $emp)
-            ->when($effectiveDate, function ($q) use ($effectiveDate, $isSubsequentBook) {
-                $effYear = (int) date('Y', strtotime($effectiveDate));
-                if ($isSubsequentBook) {
-                    $q->whereRaw('CAST(year AS UNSIGNED) > ?', [$effYear]);
-                } else {
-                    $q->whereRaw('CAST(year AS UNSIGNED) >= ?', [$effYear]);
-                }
-            })
-            ->when($closedDate, fn ($q) => $q->whereRaw('CAST(year AS UNSIGNED) <= ?', [(int) date('Y', strtotime($closedDate))]))
+            ->when($effectiveDate, fn ($q) => $q->whereRaw('CAST(year AS UNSIGNED) >= ?', [(int) date('Y', strtotime($effectiveDate))]))
+            ->when($windowEndDate, fn ($q) => $q->whereRaw('CAST(year AS UNSIGNED) <= ?', [(int) date('Y', strtotime($windowEndDate))]))
             ->orderByDesc('year')
             ->limit(5)
             ->get();
@@ -351,8 +345,8 @@ class pimController extends Controller
 
         $penalties = DB::table('penalties')
             ->where('emp_mid', $emp)
-            ->when($effectiveDate, fn ($q) => $q->where('penalty_date', $dateOp, $effectiveDate))
-            ->when($closedDate, fn ($q) => $q->where('penalty_date', '<=', $closedDate))
+            ->when($effectiveDate, fn ($q) => $q->where('penalty_date', '>=', $effectiveDate))
+            ->when($windowEndDate, fn ($q) => $q->where('penalty_date', '<=', $windowEndDate))
             ->orderByDesc('penalty_date')
             ->limit(5)
             ->get();
@@ -2125,7 +2119,7 @@ class pimController extends Controller
     /**
      * Resolve effective_date for a newly opened Service Book:
      * - First book: employee's joining date (fallback: opened_on / today)
-     * - Subsequent books: max_used_date stored on the previous closed book (fallback: computed max date / closed_on)
+     * - Later books: the day after the previous closed book's max_used_date (fallback: computed max date / closed_on)
      */
     private function resolveNewBookEffectiveDate(Emp $empRecord, ?string $fallbackOpenedOn = null): string
     {
@@ -2146,14 +2140,18 @@ class pimController extends Controller
             return now()->format('Y-m-d');
         }
 
-        if (! empty($lastClosedBook->max_used_date)) {
-            return Carbon::parse($lastClosedBook->max_used_date)->format('Y-m-d');
+        $prevMaxDate = ! empty($lastClosedBook->max_used_date)
+            ? $lastClosedBook->max_used_date
+            : ($this->getMaxServiceBookDate($empRecord->id, $lastClosedBook, $empRecord->doj)
+                ?? $lastClosedBook->closed_on);
+
+        if (! empty($prevMaxDate)) {
+            return Carbon::parse($prevMaxDate)->addDay()->format('Y-m-d');
         }
 
-        return $this->getMaxServiceBookDate($empRecord->id, $lastClosedBook, $empRecord->doj)
-            ?? (! empty($lastClosedBook->closed_on)
-                ? Carbon::parse($lastClosedBook->closed_on)->format('Y-m-d')
-                : ($fallbackOpenedOn ? Carbon::parse($fallbackOpenedOn)->format('Y-m-d') : now()->format('Y-m-d')));
+        return ! empty($fallbackOpenedOn)
+            ? Carbon::parse($fallbackOpenedOn)->format('Y-m-d')
+            : now()->format('Y-m-d');
     }
 
     /**
@@ -2240,8 +2238,9 @@ class pimController extends Controller
 
         $effectiveDate = $book->effective_date ?? null;
         $isSubsequent  = ((int) ($book->seq ?? 1)) > 1;
-        $dateOp        = $isSubsequent ? '>' : '>=';
-        $closedOn      = $book->closed_on ?? null;
+        $windowEndDate = ! empty($book->closed_on)
+            ? ($book->max_used_date ?: $book->closed_on)
+            : null;
 
         // Baseline date for the book
         if ($effectiveDate) {
@@ -2254,12 +2253,12 @@ class pimController extends Controller
             $pushDate($doj);
         }
 
-        $applyWindow = function ($query, string $column) use ($effectiveDate, $dateOp, $closedOn) {
+        $applyWindow = function ($query, string $column) use ($effectiveDate, $windowEndDate) {
             if ($effectiveDate) {
-                $query->where($column, $dateOp, $effectiveDate);
+                $query->where($column, '>=', $effectiveDate);
             }
-            if ($closedOn) {
-                $query->where($column, '<=', $closedOn);
+            if ($windowEndDate) {
+                $query->where($column, '<=', $windowEndDate);
             }
             return $query;
         };
@@ -2308,8 +2307,8 @@ class pimController extends Controller
         $pushDate(
             DB::table('sb_entries')
                 ->where('sb_book_id', $book->id)
-                ->when($effectiveDate, fn ($q) => $q->where('event_date', $dateOp, $effectiveDate))
-                ->when($closedOn, fn ($q) => $q->where('event_date', '<=', $closedOn))
+                ->when($effectiveDate, fn ($q) => $q->where('event_date', '>=', $effectiveDate))
+                ->when($windowEndDate, fn ($q) => $q->where('event_date', '<=', $windowEndDate))
                 ->max('event_date')
         );
 

@@ -349,16 +349,22 @@ class ServiceBookCapacityService
 
     private function isDateInBookScope(?string $recordDate, array $scope): bool
     {
-        $effectiveDate = $scope['effective_date'] ?? null;
-        if (! $effectiveDate || ! $recordDate) {
+        if (! $recordDate) {
             return true;
         }
 
-        $isSubsequent = ((int) ($scope['seq'] ?? 1)) > 1;
-        $recTs        = strtotime($recordDate);
-        $effTs        = strtotime($effectiveDate);
+        $recTs         = strtotime($recordDate);
+        $effectiveDate = $scope['effective_date'] ?? null;
+        $windowEndDate = $scope['window_end_date'] ?? null;
 
-        return $isSubsequent ? ($recTs > $effTs) : ($recTs >= $effTs);
+        if ($effectiveDate && $recTs < strtotime($effectiveDate)) {
+            return false;
+        }
+        if ($windowEndDate && $recTs > strtotime($windowEndDate)) {
+            return false;
+        }
+
+        return true;
     }
 
     private function loadOwnerRowTexts(Collection $activeEmployees, array $activeEmpIds, array $bookScopeByEmp = []): array
@@ -518,7 +524,7 @@ class ServiceBookCapacityService
 
             foreach ($periods as $period) {
                 if ($effectiveDate) {
-                    if ($isSubsequent && strtotime($period->from_date) <= strtotime($effectiveDate)) {
+                    if ($isSubsequent && strtotime($period->from_date) < strtotime($effectiveDate)) {
                         continue;
                     }
                     if (! $isSubsequent && strtotime($period->to_date) < strtotime($effectiveDate)) {
@@ -550,15 +556,11 @@ class ServiceBookCapacityService
         foreach ($appraisals as $empId => $rows) {
             $scope         = $bookScopeByEmp[$empId] ?? ['seq' => 1, 'effective_date' => null];
             $effectiveDate = $scope['effective_date'] ?? null;
-            $isSubsequent  = ((int) ($scope['seq'] ?? 1)) > 1;
             $effYear       = $effectiveDate ? (int) date('Y', strtotime($effectiveDate)) : null;
 
             $filtered = $effYear === null
                 ? $rows
-                : $rows->filter(function ($appr) use ($effYear, $isSubsequent) {
-                    $yr = (int) $appr->year;
-                    return $isSubsequent ? ($yr > $effYear) : ($yr >= $effYear);
-                });
+                : $rows->filter(fn ($appr) => (int) $appr->year >= $effYear);
 
             foreach ($filtered->take(5) as $appr) {
                 $note = $appr->final_note ?: ($appr->hr_recommendation ?: ($appr->lm_recommendation ?: 'কাজে সন্তোষজনক পারফরম্যান্স ও মূল্যায়ন।'));

@@ -472,7 +472,7 @@
                             '<div><a href="#" class="btn btn-sm btn-info hvr-grow m-1" ><i class="fa fa-flag text-white"></i></a></div>';
 
                         html +=
-                            '<div><button class="btn btn-sm btn-dark hvr-grow m-1" title="Report" onclick="callReport(' +
+                            '<div><button class="btn btn-sm btn-dark hvr-grow m-1" title="Service Book" onclick="callReport(' +
                             idd + ')"><i class="fa-regular fa-file-lines"></i></button></div>';
 
                         html +=
