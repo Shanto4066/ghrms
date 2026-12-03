@@ -2440,6 +2440,99 @@ class pimController extends Controller
         ]);
     }
 
+    /**
+     * Display the Service Book timeline view for a single employee.
+     */
+    public function viewServiceBooks($emp)
+    {
+        $employee = Emp::with([
+            'designation',
+            'department',
+            'buCompany',
+            'sbuCompany',
+            'brandCompany',
+        ])->findOrFail($emp);
+
+        PimScope::assertCanAccessEmployee(Auth::user()->role_id, $employee->company_type, $employee->company_id);
+
+        $books = DB::table('sb_books as sb')
+            ->leftJoin('users as ou', 'ou.id', '=', 'sb.opened_by')
+            ->leftJoin('users as cu', 'cu.id', '=', 'sb.closed_by')
+            ->where('sb.emp_id', $employee->id)
+            ->select(
+                'sb.*',
+                DB::raw("COALESCE(ou.name, 'System') as opened_by_name"),
+                'cu.name as closed_by_name'
+            )
+            ->orderByDesc('sb.seq')
+            ->orderByDesc('sb.id')
+            ->get();
+
+        // Keep existing capacity computation for employees with an active book only.
+        $activeBook = $books->first(fn ($book) => $book->closed_on === null);
+        $activeCapacity = null;
+
+        if ($activeBook) {
+            $capacitySubject = (object) [
+                'id'                            => $employee->id,
+                'company_type'                  => $employee->company_type,
+                'company_id'                    => $employee->company_id,
+                'has_active_book'               => 1,
+                'active_book_seq'               => $activeBook->seq,
+                'active_effective_date'         => $activeBook->effective_date,
+                'cached_capacity_pct_a5'        => $activeBook->capacity_pct_a5,
+                'cached_capacity_section_a5'    => $activeBook->capacity_section_a5,
+                'cached_capacity_breakdown_a5'  => $activeBook->capacity_breakdown_a5,
+                'capacity_measured_a5_at'       => $activeBook->capacity_measured_a5_at,
+                'cached_capacity_pct_a4'        => $activeBook->capacity_pct_a4,
+                'cached_capacity_section_a4'    => $activeBook->capacity_section_a4,
+                'cached_capacity_breakdown_a4'  => $activeBook->capacity_breakdown_a4,
+                'capacity_measured_a4_at'       => $activeBook->capacity_measured_a4_at,
+            ];
+
+            $activeCapacity = app(ServiceBookCapacityService::class)
+                ->attachToEmployees(collect([$capacitySubject]))
+                ->first();
+        }
+
+        $books = $books->map(function ($book) use ($activeBook, $activeCapacity) {
+            $isActive = $book->closed_on === null;
+            $book->is_active = $isActive;
+            $book->status_label = $isActive ? 'Active' : 'Closed';
+
+            if ($isActive && $activeBook && $book->id === $activeBook->id && $activeCapacity) {
+                $book->capacity_pct_a5       = $activeCapacity->capacity_pct_a5;
+                $book->capacity_section_a5   = $activeCapacity->capacity_section_a5;
+                $book->capacity_breakdown_a5 = $activeCapacity->capacity_breakdown_a5;
+                $book->capacity_source_a5    = $activeCapacity->capacity_source_a5;
+                $book->capacity_pct_a4       = $activeCapacity->capacity_pct_a4;
+                $book->capacity_section_a4   = $activeCapacity->capacity_section_a4;
+                $book->capacity_breakdown_a4 = $activeCapacity->capacity_breakdown_a4;
+                $book->capacity_source_a4    = $activeCapacity->capacity_source_a4;
+            } else {
+                $book->capacity_pct_a5       = null;
+                $book->capacity_section_a5   = null;
+                $book->capacity_breakdown_a5 = null;
+                $book->capacity_source_a5    = null;
+                $book->capacity_pct_a4       = null;
+                $book->capacity_section_a4   = null;
+                $book->capacity_breakdown_a4 = null;
+                $book->capacity_source_a4    = null;
+            }
+
+            return $book;
+        });
+
+        $stats = [
+            'total'  => $books->count(),
+            'active' => $books->where('is_active', true)->count(),
+            'closed' => $books->where('is_active', false)->count(),
+            'latest' => $books->first(),
+        ];
+
+        return view('PIM.service_book.view', compact('employee', 'books', 'stats'));
+    }
+
     //User Active Dactive
     public function updateUserStatus(Request $request)
     {

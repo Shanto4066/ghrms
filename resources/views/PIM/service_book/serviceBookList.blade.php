@@ -666,11 +666,12 @@
                             var canView  = totalBooks > 0;
                             var canOpen  = !hasActive;
                             var canClose = hasActive;
+                            var viewUrl  = "{{ route('pim.service-book.view', ':emp') }}".replace(':emp', empId);
 
                             return ActionButton.group([
                                 {
                                     type: 'view',
-                                    href: 'javascript:;',
+                                    href: canView ? viewUrl : 'javascript:;',
                                     icon: 'fa-regular fa-eye',
                                     tooltip: canView ? 'View Service Book' : 'No Service Book to view',
                                     className: canView ? 'sb-action-view' : 'sb-action-view is-disabled',
@@ -965,9 +966,13 @@
                 });
             });
 
-            // Placeholder click guard for View button (no backend functionality yet)
+            // Guard disabled View button clicks; active links navigate to the Service Book timeline view
             $('#EntryTable').on('click', '.sb-action-view', function (e) {
-                e.preventDefault();
+                var $btn = $(this);
+                if ($btn.hasClass('is-disabled') || $btn.attr('aria-disabled') === 'true') {
+                    e.preventDefault();
+                    notifyUser('warning', 'This employee does not have any Service Book to view.');
+                }
             });
         });
     </script>
