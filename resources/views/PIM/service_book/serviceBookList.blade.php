@@ -225,12 +225,13 @@
                     <option value="">All Employee Status</option>
                 </select>
             </div>
-            <div class="col-md-3 col-sm-6 d-flex align-items-center justify-content-between justify-content-md-end gap-2">
+            <div class="col-md-3 col-sm-6 ms-md-auto d-flex align-items-center justify-content-between justify-content-md-end gap-2">
                 <p class="badge bg-info rSummery mb-0" id="vCtn">Filter Summary</p>
                 <button type="button" id="btnResetFilters" class="btn btn-sm btn-outline-secondary">
                     <i class="fa fa-rotate-left me-1"></i> Reset
                 </button>
             </div>
+            
         </div>
     </div>
 

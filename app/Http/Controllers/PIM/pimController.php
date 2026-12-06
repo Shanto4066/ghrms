@@ -2172,15 +2172,16 @@ class pimController extends Controller
             'open_reason' => 'required|string',
         ]);
 
+        
+
+        $empRecord = Emp::findOrFail($validated['emp_id']);
+        PimScope::assertCanAccessEmployee(Auth::user()->role_id, $empRecord->company_type, $empRecord->company_id);
         if (! $this->isPermanentEmployee($empRecord)) {
             return response()->json([
                 'types'   => 'e',
                 'messege' => 'Service Book can only be opened for Permanent employees.',
             ], 422);
         }
-
-        $empRecord = Emp::findOrFail($validated['emp_id']);
-        PimScope::assertCanAccessEmployee(Auth::user()->role_id, $empRecord->company_type, $empRecord->company_id);
 
         $bookNo = DB::transaction(function () use ($validated, $empRecord) {
             $hasOpenBook = DB::table('sb_books')
@@ -2487,61 +2488,99 @@ class pimController extends Controller
             ->orderByDesc('sb.seq')
             ->orderByDesc('sb.id')
             ->get();
-
+        
+        $capacityService = app(ServiceBookCapacityService::class);
         // Keep existing capacity computation for employees with an active book only.
-        $activeBook = $books->first(fn($book) => $book->closed_on === null);
-        $activeCapacity = null;
+        // $activeBook = $books->first(fn($book) => $book->closed_on === null);
+        // $activeCapacity = null;
 
-        if ($activeBook) {
-            $capacitySubject = (object) [
-                'id'                            => $employee->id,
-                'company_type'                  => $employee->company_type,
-                'company_id'                    => $employee->company_id,
-                'has_active_book'               => 1,
-                'active_book_seq'               => $activeBook->seq,
-                'active_effective_date'         => $activeBook->effective_date,
-                'cached_capacity_pct_a5'        => $activeBook->capacity_pct_a5,
-                'cached_capacity_section_a5'    => $activeBook->capacity_section_a5,
-                'cached_capacity_breakdown_a5'  => $activeBook->capacity_breakdown_a5,
-                'capacity_measured_a5_at'       => $activeBook->capacity_measured_a5_at,
-                'cached_capacity_pct_a4'        => $activeBook->capacity_pct_a4,
-                'cached_capacity_section_a4'    => $activeBook->capacity_section_a4,
-                'cached_capacity_breakdown_a4'  => $activeBook->capacity_breakdown_a4,
-                'capacity_measured_a4_at'       => $activeBook->capacity_measured_a4_at,
-            ];
+        // if ($activeBook) {
+        //     $capacitySubject = (object) [
+        //         'id'                            => $employee->id,
+        //         'company_type'                  => $employee->company_type,
+        //         'company_id'                    => $employee->company_id,
+        //         'has_active_book'               => 1,
+        //         'active_book_seq'               => $activeBook->seq,
+        //         'active_effective_date'         => $activeBook->effective_date,
+        //         'cached_capacity_pct_a5'        => $activeBook->capacity_pct_a5,
+        //         'cached_capacity_section_a5'    => $activeBook->capacity_section_a5,
+        //         'cached_capacity_breakdown_a5'  => $activeBook->capacity_breakdown_a5,
+        //         'capacity_measured_a5_at'       => $activeBook->capacity_measured_a5_at,
+        //         'cached_capacity_pct_a4'        => $activeBook->capacity_pct_a4,
+        //         'cached_capacity_section_a4'    => $activeBook->capacity_section_a4,
+        //         'cached_capacity_breakdown_a4'  => $activeBook->capacity_breakdown_a4,
+        //         'capacity_measured_a4_at'       => $activeBook->capacity_measured_a4_at,
+        //     ];
 
-            $activeCapacity = app(ServiceBookCapacityService::class)
-                ->attachToEmployees(collect([$capacitySubject]))
-                ->first();
-        }
+        //     $activeCapacity = app(ServiceBookCapacityService::class)
+        //         ->attachToEmployees(collect([$capacitySubject]))
+        //         ->first();
+        // }
 
-        $books = $books->map(function ($book) use ($activeBook, $activeCapacity) {
-            $isActive = $book->closed_on === null;
-            $book->is_active = $isActive;
-            $book->status_label = $isActive ? 'Active' : 'Closed';
+        // $books = $books->map(function ($book) use ($activeBook, $activeCapacity) {
+        //     $isActive = $book->closed_on === null;
+        //     $book->is_active = $isActive;
+        //     $book->status_label = $isActive ? 'Active' : 'Closed';
 
-            if ($isActive && $activeBook && $book->id === $activeBook->id && $activeCapacity) {
-                $book->capacity_pct_a5       = $activeCapacity->capacity_pct_a5;
-                $book->capacity_section_a5   = $activeCapacity->capacity_section_a5;
-                $book->capacity_breakdown_a5 = $activeCapacity->capacity_breakdown_a5;
-                $book->capacity_source_a5    = $activeCapacity->capacity_source_a5;
-                $book->capacity_pct_a4       = $activeCapacity->capacity_pct_a4;
-                $book->capacity_section_a4   = $activeCapacity->capacity_section_a4;
-                $book->capacity_breakdown_a4 = $activeCapacity->capacity_breakdown_a4;
-                $book->capacity_source_a4    = $activeCapacity->capacity_source_a4;
-            } else {
-                $book->capacity_pct_a5       = null;
-                $book->capacity_section_a5   = null;
-                $book->capacity_breakdown_a5 = null;
-                $book->capacity_source_a5    = null;
-                $book->capacity_pct_a4       = null;
-                $book->capacity_section_a4   = null;
-                $book->capacity_breakdown_a4 = null;
-                $book->capacity_source_a4    = null;
-            }
+        //     if ($isActive && $activeBook && $book->id === $activeBook->id && $activeCapacity) {
+        //         $book->capacity_pct_a5       = $activeCapacity->capacity_pct_a5;
+        //         $book->capacity_section_a5   = $activeCapacity->capacity_section_a5;
+        //         $book->capacity_breakdown_a5 = $activeCapacity->capacity_breakdown_a5;
+        //         $book->capacity_source_a5    = $activeCapacity->capacity_source_a5;
+        //         $book->capacity_pct_a4       = $activeCapacity->capacity_pct_a4;
+        //         $book->capacity_section_a4   = $activeCapacity->capacity_section_a4;
+        //         $book->capacity_breakdown_a4 = $activeCapacity->capacity_breakdown_a4;
+        //         $book->capacity_source_a4    = $activeCapacity->capacity_source_a4;
+        //     } else {
+        //         $book->capacity_pct_a5       = null;
+        //         $book->capacity_section_a5   = null;
+        //         $book->capacity_breakdown_a5 = null;
+        //         $book->capacity_source_a5    = null;
+        //         $book->capacity_pct_a4       = null;
+        //         $book->capacity_section_a4   = null;
+        //         $book->capacity_breakdown_a4 = null;
+        //         $book->capacity_source_a4    = null;
+        //     }
 
-            return $book;
-        });
+        //     return $book;
+        // });
+
+        $books = $books->map(function ($book) use ($employee, $capacityService) {
+        $isActive = $book->closed_on === null;
+        $book->is_active = $isActive;
+        $book->status_label = $isActive ? 'Active' : 'Closed';
+
+        $capacitySubject = (object) [
+            'id'                           => $employee->id,
+            'company_type'                 => $employee->company_type,
+            'company_id'                   => $employee->company_id,
+            'has_active_book'              => 1,
+            'active_book_seq'              => $book->seq,
+            'active_effective_date'        => $book->effective_date,
+            'active_window_end_date'       => ! $isActive ? ($book->max_used_date ?: $book->closed_on) : null,
+            'cached_capacity_pct_a5'       => $book->capacity_pct_a5,
+            'cached_capacity_section_a5'   => $book->capacity_section_a5,
+            'cached_capacity_breakdown_a5' => $book->capacity_breakdown_a5,
+            'capacity_measured_a5_at'      => $isActive ? $book->capacity_measured_a5_at : null,
+            'cached_capacity_pct_a4'       => $book->capacity_pct_a4,
+            'cached_capacity_section_a4'   => $book->capacity_section_a4,
+            'cached_capacity_breakdown_a4' => $book->capacity_breakdown_a4,
+            'capacity_measured_a4_at'      => $isActive ? $book->capacity_measured_a4_at : null,
+        ];
+
+        $resolved = $capacityService->attachToEmployees(collect([$capacitySubject]))->first();
+
+        $book->capacity_pct_a5       = $resolved->capacity_pct_a5 ?? null;
+        $book->capacity_section_a5   = $resolved->capacity_section_a5 ?? null;
+        $book->capacity_breakdown_a5 = $resolved->capacity_breakdown_a5 ?? null;
+        $book->capacity_source_a5    = $resolved->capacity_source_a5 ?? null;
+        $book->capacity_pct_a4       = $resolved->capacity_pct_a4 ?? null;
+        $book->capacity_section_a4   = $resolved->capacity_section_a4 ?? null;
+        $book->capacity_breakdown_a4 = $resolved->capacity_breakdown_a4 ?? null;
+        $book->capacity_source_a4    = $resolved->capacity_source_a4 ?? null;
+
+        return $book;
+    });
 
         $stats = [
             'total'  => $books->count(),

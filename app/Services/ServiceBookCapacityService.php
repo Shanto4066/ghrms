@@ -128,6 +128,7 @@ class ServiceBookCapacityService
                 $bookScopeByEmp[$estEmp->id] = [
                     'seq'            => (int) ($estEmp->active_book_seq ?? 1),
                     'effective_date' => $estEmp->active_effective_date ?? null,
+                    'window_end_date' => $estEmp->active_window_end_date ?? null,
                 ];
             }
             $ownerTextsByEmp   = $this->loadOwnerRowTexts($needsEstimationEmps, $estIds, $bookScopeByEmp);
@@ -519,10 +520,14 @@ class ServiceBookCapacityService
         foreach ($balances as $empId => $empBalances) {
             $scope         = $bookScopeByEmp[$empId] ?? ['seq' => 1, 'effective_date' => null];
             $effectiveDate = $scope['effective_date'] ?? null;
+            $windowEndDate = $scope['window_end_date'] ?? null;
             $isSubsequent  = ((int) ($scope['seq'] ?? 1)) > 1;
             $byYear        = $empBalances->groupBy('year');
 
             foreach ($periods as $period) {
+                if ($windowEndDate && strtotime($period->from_date) > strtotime($windowEndDate)) {
+                    continue;
+                }
                 if ($effectiveDate) {
                     if ($isSubsequent && strtotime($period->from_date) < strtotime($effectiveDate)) {
                         continue;
@@ -557,10 +562,18 @@ class ServiceBookCapacityService
             $scope         = $bookScopeByEmp[$empId] ?? ['seq' => 1, 'effective_date' => null];
             $effectiveDate = $scope['effective_date'] ?? null;
             $effYear       = $effectiveDate ? (int) date('Y', strtotime($effectiveDate)) : null;
+            $windowEndDate = $scope['window_end_date'] ?? null;
+            $endYear       = $windowEndDate ? (int) date('Y', strtotime($windowEndDate)) : null;
 
-            $filtered = $effYear === null
-                ? $rows
-                : $rows->filter(fn ($appr) => (int) $appr->year >= $effYear);
+            // $filtered = $effYear === null
+            //     ? $rows
+            //     : $rows->filter(fn ($appr) => (int) $appr->year >= $effYear);
+            $filtered = $rows->filter(function ($appr) use ($effYear, $endYear) {
+                $year = (int) $appr->year;
+                if ($effYear !== null && $year < $effYear) return false;
+                if ($endYear !== null && $year > $endYear) return false;
+                return true;
+            });
 
             foreach ($filtered->take(5) as $appr) {
                 $note = $appr->final_note ?: ($appr->hr_recommendation ?: ($appr->lm_recommendation ?: 'কাজে সন্তোষজনক পারফরম্যান্স ও মূল্যায়ন।'));

@@ -546,7 +546,7 @@
                 <b style="color:var(--closed);">{{ $stats['closed'] }}</b>
                 <span>Closed Books</span>
             </div>
-            <div class="stat-card">
+            <!-- <div class="stat-card">
                 <b style="font-size:15px;line-height:1.4;">
                     @if ($stats['latest'])
                         {{ $stats['latest']->book_no }}
@@ -561,7 +561,7 @@
                         No Service Book yet
                     @endif
                 </span>
-            </div>
+            </div> -->
         </div>
 
         {{-- 3. Filter Bar, Hide Open & Search --}}
@@ -616,14 +616,14 @@
                             <!-- <span class="tl-vol">Vol. {{ $book->seq }}</span> -->
 
                             <div class="tl-top-right">
-                                <span class="tl-ts">
+                                <!-- <span class="tl-ts">
                                     <i class="fa-regular fa-calendar me-1"></i>Opened {{ $openedDateFmt }}
-                                </span>
+                                </span> -->
                                 <button type="button"
                                     class="sb-preview-btn"
                                     data-book-id="{{ $book->id }}"
                                     data-book-no="{{ $book->book_no }}">
-                                <i class="fa-regular fa-eye"></i> Preview
+                                <i class="fa-solid fa-print"></i> print
                             </button>
                                 <button type="button" class="sb-card-toggle" aria-expanded="true">
                                     <i class="fa-solid fa-chevron-up"></i>
@@ -694,7 +694,7 @@
                             @endif
 
                             {{-- Capacity is only displayed on the active book timeline --}}
-                            @if ($isActive && $book->capacity_pct_a5 !== null && $book->capacity_pct_a4 !== null)
+                            @if ($book->capacity_pct_a5 !== null && $book->capacity_pct_a4 !== null)
                                 @php
                                     $capFormats = [
                                         'A5' => [
@@ -714,7 +714,7 @@
                                 <div class="sb-cap-panel">
                                     <div class="sb-cap-header">
                                         <span class="sb-cap-title">
-                                            <i class="fa-solid fa-gauge-high me-1"></i> Active Book Capacity
+                                            <i class="fa-solid fa-gauge-high me-1"></i> Record completeness
                                         </span>
                                     </div>
                                     <div class="sb-cap-grid">
