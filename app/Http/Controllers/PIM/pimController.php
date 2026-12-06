@@ -1930,11 +1930,32 @@ class pimController extends Controller
                     MAX(closed_on) AS last_closed_on
                 ')
                 ->groupBy('emp_id');
+            
+            $latestBookQuery = DB::table('sb_books as sb1')
+                ->join(
+                    DB::raw('(SELECT emp_id, MAX(id) AS max_id FROM sb_books GROUP BY emp_id) AS latest_ids'),
+                    'sb1.id',
+                    '=',
+                    'latest_ids.max_id'
+                )
+                
+                ->select(
+                    'sb1.emp_id',
+                    'sb1.book_no AS latest_book_no',
+                    'sb1.opened_on AS latest_opened_on',
+                    'sb1.closed_on AS latest_closed_on',
+                    'sb1.open_reason AS latest_open_reason',
+                    'sb1.close_reason AS latest_close_reason'
+                );
 
             $query = DB::table('v_emp_info as v')
                 ->leftJoinSub($sbAggQuery, 'sb', function ($join) {
                     $join->on('sb.emp_id', '=', 'v.id');
                 })
+                ->leftJoinSub($latestBookQuery, 'lb', function ($join) {
+                    $join->on('lb.emp_id', '=', 'v.id');
+                })
+                ->where('v.emp_type', 'Permanent')
                 ->selectRaw("
                     v.id,
                     v.emp_code,
@@ -1964,6 +1985,11 @@ class pimController extends Controller
                     sb.cached_capacity_breakdown_a4,
                     sb.capacity_measured_a4_at,
                     sb.last_closed_on,
+                    lb.latest_book_no,
+                    lb.latest_opened_on,
+                    lb.latest_closed_on,
+                    lb.latest_open_reason,
+                    lb.latest_close_reason,
                     CASE
                         WHEN COALESCE(sb.active_books_count, 0) > 0 THEN 'Active'
                         WHEN COALESCE(sb.total_books, 0) > 0 THEN 'Closed'
@@ -2128,6 +2154,12 @@ class pimController extends Controller
             : now()->format('Y-m-d');
     }
 
+    private function isPermanentEmployee(Emp $empRecord): bool
+    {
+        $empRecord->loadMissing('employmentType');
+        return strtolower(trim((string) ($empRecord->employmentType?->name ?? ''))) === 'permanent';
+    }
+
     /**
      * Open a new Service Book for an employee.
      */
@@ -2136,8 +2168,16 @@ class pimController extends Controller
         $validated = $request->validate([
             'emp_id'      => 'required|integer|exists:emps,id',
             'opened_on'   => 'required|date',
-            'open_reason' => 'required|string|in:Inter Company Transfer,Book Full/Re-issue,New Contract Terms,Rejoining After Separation',
+            'effective_date' => 'required|date',
+            'open_reason' => 'required|string',
         ]);
+
+        if (! $this->isPermanentEmployee($empRecord)) {
+            return response()->json([
+                'types'   => 'e',
+                'messege' => 'Service Book can only be opened for Permanent employees.',
+            ], 422);
+        }
 
         $empRecord = Emp::findOrFail($validated['emp_id']);
         PimScope::assertCanAccessEmployee(Auth::user()->role_id, $empRecord->company_type, $empRecord->company_id);
@@ -2161,7 +2201,10 @@ class pimController extends Controller
                 : Carbon::parse($validated['opened_on'])->format('Y');
 
             $generatedBookNo = sprintf('SB-%s-v%d-%06d', $joiningYear, $volume, $nextSeq);
-            $effectiveDate   = $this->resolveNewBookEffectiveDate($empRecord, $validated['opened_on']);
+            // $effectiveDate   = $this->resolveNewBookEffectiveDate($empRecord, $validated['opened_on']);
+            $effectiveDate = ! empty($validated['effective_date'])
+                ? Carbon::parse($validated['effective_date'])->format('Y-m-d')
+                : $this->resolveNewBookEffectiveDate($empRecord, $validated['opened_on']);
 
             DB::table('sb_books')->insert([
                 'book_no'        => $generatedBookNo,
@@ -2374,18 +2417,21 @@ class pimController extends Controller
             }
 
             $maxUsedDate = $this->getMaxServiceBookDate($empRecord->id, $activeBook, $empRecord->doj);
-            if ($maxUsedDate && Carbon::parse($validated['closed_on'])->lt(Carbon::parse($maxUsedDate))) {
-                return [
-                    'status'  => 'invalid_date',
-                    'message' => 'Closing date cannot be earlier than the latest date used in this Service Book (' . Carbon::parse($maxUsedDate)->format('d M Y') . ').',
-                ];
-            }
+            // if ($maxUsedDate && Carbon::parse($validated['closed_on'])->lt(Carbon::parse($maxUsedDate))) {
+            //     return [
+            //         'status'  => 'invalid_date',
+            //         'message' => 'Closing date cannot be earlier than the latest date used in this Service Book (' . Carbon::parse($maxUsedDate)->format('d M Y') . ').',
+            //     ];
+            // }
+            $effectiveMaxDate = ($maxUsedDate && $maxUsedDate > $validated['closed_on'])
+                ? $validated['closed_on']
+                : $maxUsedDate;
 
             DB::table('sb_books')
                 ->where('id', $activeBook->id)
                 ->update([
                     'closed_on'     => $validated['closed_on'],
-                    'max_used_date' => $maxUsedDate,
+                    'max_used_date' => $effectiveMaxDate,
                     'close_reason'  => $validated['close_reason'],
                     'close_remarks' => isset($validated['close_remarks']) && trim($validated['close_remarks']) !== ''
                         ? trim($validated['close_remarks'])

@@ -50,7 +50,7 @@
             min-width: 28px;
             padding: 2px 8px;
             border-radius: 999px;
-            font-size: 12px;
+            font-size: 10px;
             font-weight: 600;
             background-color: #f1f5f9;
             color: #334155;
@@ -64,26 +64,45 @@
         .sb-cap-wrap {
             display: inline-flex;
             flex-direction: column;
+            align-items: center;
             gap: 4px;
-            margin-top: 6px;
-            min-width: 128px;
-            text-align: left;
+            margin-top: 4px;
+            text-align: center;
         }
 
-        .sb-cap-row {
+        .sb-cap-inline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* .sb-cap-row {
             display: flex;
             align-items: center;
             gap: 6px;
             font-size: 11px;
             line-height: 1.1;
             cursor: default;
+        } */
+        .sb-cap-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            font-size: 11px;
+            line-height: 1.2;
+            cursor: default;
         }
 
         .sb-cap-tag {
-            width: 18px;
+            /* width: 18px; */
             font-weight: 700;
             color: #475569;
-            flex-shrink: 0;
+            /* flex-shrink: 0; */
         }
 
         .sb-cap-bar {
@@ -224,8 +243,8 @@
                         <th>Image</th>
                         <th>Employee</th>
                         <th>Service Details</th>
-                        <th class="text-center">Total Service Books</th>
-                        <th class="text-center">Active Service Book</th>
+                        <th class="text-center">Service Books</th>
+                        <th class="text-center">Status</th>
                         <th class="all text-center" style="width: 110px;">Action</th>
                     </tr>
                 </thead>
@@ -275,15 +294,15 @@
                             </div>
                             <div class="col-md-4">
                                 <label for="open_effective_date" class="form-label fw-medium">Effective Date</label>
-                                <input type="text" id="open_effective_date" class="form-control" readonly>
+                                <input type="date" id="open_effective_date" name="effective_date" class="form-control" required>
                             </div>
                             <div class="col-md-4">
                                 <label for="open_reason" class="form-label fw-medium">Opening Reason <span class="text-danger">*</span></label>
                                 <select id="open_reason" name="open_reason" class="form-select" required>
                                     <option value="">Select Reason</option>
+                                    <option value="New Contract Terms">New Contract Terms</option>
                                     <option value="Inter Company Transfer">Inter Company Transfer</option>
                                     <option value="Book Full/Re-issue">Book Full/Re-issue</option>
-                                    <option value="New Contract Terms">New Contract Terms</option>
                                     <option value="Rejoining After Separation">Rejoining After Separation</option>
                                 </select>
                             </div>
@@ -317,7 +336,7 @@
                         <div class="alert alert-info d-flex align-items-center justify-content-between py-2 px-3 mb-3">
                             <span>
                                 <i class="fa-regular fa-calendar-check me-2"></i>
-                                <strong>Maximum Latest Date Used in Service Book:</strong>
+                                <strong>Maximum Latest Date Used in Service Book(Approx.):</strong>
                             </span>
                             <span id="close_max_date_display" class="fw-semibold">-</span>
                         </div>
@@ -356,8 +375,8 @@
                                 <select id="close_reason" name="close_reason" class="form-select" required>
                                     <option value="">Select Reason</option>
                                     <option value="Book Full/Reissue">Book Full/Reissue</option>
-                                    <option value="Inter Company Transfer">Inter Company Transfer</option>
                                     <option value="New Contract Terms">New Contract Terms</option>
+                                    <option value="Inter Company Transfer">Inter Company Transfer</option>
                                     <option value="Resignation">Resignation</option>
                                     <option value="Termination">Termination</option>
                                     <option value="Retirement">Retirement</option>
@@ -393,6 +412,14 @@
                     .replace(/>/g, '&gt;')
                     .replace(/"/g, '&quot;')
                     .replace(/'/g, '&#039;');
+            }
+            function formatSbDate(dateStr) {
+                if (!dateStr) return '-';
+                var parts = String(dateStr).substring(0, 10).split('-');
+                if (parts.length !== 3) return escapeHtml(dateStr);
+                var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                var mIdx = parseInt(parts[1], 10) - 1;
+                return parts[2] + ' ' + (months[mIdx] || parts[1]) + ' ' + parts[0];
             }
 
             function initFilterSelect2(selector, placeholderText) {
@@ -599,32 +626,63 @@
                     },
                     {
                         data: 'total_books',
-                        className: 'text-center',
-                        render: function (data, type) {
-                            var total = parseInt(data, 10) || 0;
-                            if (type !== 'display') return total;
+                        render: function (data, type, row) {
+                            var total     = parseInt(data, 10) || 0;
+                            var hasActive = parseInt(row.has_active_book, 10) === 1;
+                            var bookNo    = hasActive ? row.active_book_no : row.latest_book_no;
+                            var openedOn  = hasActive ? row.active_opened_on : row.latest_opened_on;
+
+                            if (type !== 'display') {
+                                return type === 'filter'
+                                    ? [total, bookNo || '', openedOn || '', row.latest_closed_on || ''].join(' ').trim()
+                                    : total;
+                            }
+
                             var cls = total > 0 ? 'sb-count-pill has-books' : 'sb-count-pill';
-                            return '<span class="' + cls + '">' + total + '</span>';
+                            var pillHtml = '<span class="' + cls + '">' + total + '</span>';
+
+                            if (total > 0 && bookNo) {
+                                var html = '<div class="d-block">';
+                                html += '<div class="titles_blue">Book ' + total + ': ' + escapeHtml(bookNo) + '</div>';
+                                html += '<div class="text-muted" style="font-size:11px;">Opened: ' + formatSbDate(openedOn) + '</div>';
+                                if (!hasActive && (row.latest_closed_on || row.last_closed_on)) {
+                                    html += '<div class="text-muted" style="font-size:11px;">Closed: ' + formatSbDate(row.latest_closed_on || row.last_closed_on) + '</div>';
+                                }
+                                html += '<div class="mt-1" style="font-size:11px;">Total: ' + pillHtml + '</div>';
+                                html += '</div>';
+                                return html;
+                            }
+
+                            return '<div class="d-block">'
+                                + '<div class="text-muted" style="font-size:11px;">No Active Book</div>'
+                                + '<div class="mt-1" style="font-size:11px;">Total: ' + pillHtml + '</div>'
+                                + '</div>';
                         }
                     },
                     {
                         data: 'has_active_book',
                         className: 'text-center',
                         render: function (data, type, row) {
-                            var hasActive = parseInt(data, 10) === 1;
-                            if (type !== 'display') return hasActive ? 'Active' : 'Not Opened';
+                            var hasActive  = parseInt(data, 10) === 1;
+                            var totalBooks = parseInt(row.total_books, 10) || 0;
+                            var sbStatus   = row.sb_status || (hasActive ? 'Active' : (totalBooks > 0 ? 'Closed' : 'Not Opened'));
 
-                            if (hasActive) {
-                                var html = '';
-                                if (row.active_book_no) {
-                                    html += '<div class="titles_blue">' + escapeHtml(row.active_book_no) + '</div>';
+                            if (type !== 'display') {
+                                return type === 'filter'
+                                    ? [sbStatus, row.latest_open_reason || '', row.latest_close_reason || ''].join(' ').trim()
+                                    : sbStatus;
+                            }
+
+                            if (sbStatus === 'Active') {
+                                var html = '<div><span class="sb-badge sb-badge-active">Active</span></div>';
+                                if (row.latest_open_reason) {
+                                    html += '<div class="text-muted mt-1" style="font-size:11px;">' + escapeHtml(row.latest_open_reason) + '</div>';
                                 }
 
                                 var renderCapRow = function (label, pct, section, breakdown, source) {
                                     var safePct = Math.max(0, Math.min(100, parseInt(pct, 10) || 0));
                                     var stateCls = safePct >= 90 ? 'is-danger' : (safePct >= 70 ? 'is-warn' : 'is-ok');
-                                    var srcTag = source === 'dom' ? 'Exact' : 'Estimated';
-                                    var tip = label + ' [' + srcTag + '] Bottleneck: ' + (section || 'Owner') + ' (' + safePct + '%)';
+                                    var tip = label + ' Bottleneck: ' + (section || 'Owner') + ' (' + safePct + '%)';
                                     if (breakdown && typeof breakdown === 'object') {
                                         tip += ' — Owner: ' + (breakdown.owner ?? 0) + '%'
                                             + ', Wages: ' + (breakdown.wages ?? 0) + '%'
@@ -634,21 +692,32 @@
 
                                     return '<div class="sb-cap-row" data-tippy-content="' + escapeHtml(tip) + '">'
                                         + '<span class="sb-cap-tag">' + label + '</span>'
-                                        + '<div class="sb-cap-bar"><div class="sb-cap-fill ' + stateCls + '" style="width:' + safePct + '%"></div></div>'
                                         + '<span class="sb-cap-pct ' + stateCls + '">' + safePct + '%</span>'
                                         + '</div>';
                                 };
 
                                 if (row.capacity_pct_a5 !== null && row.capacity_pct_a4 !== null) {
                                     html += '<div class="sb-cap-wrap">';
+                                    html += '<div class="sb-cap-inline">';
                                     html += renderCapRow('A5', row.capacity_pct_a5, row.capacity_section_a5, row.capacity_breakdown_a5, row.capacity_source_a5);
                                     html += renderCapRow('A4', row.capacity_pct_a4, row.capacity_section_a4, row.capacity_breakdown_a4, row.capacity_source_a4);
+                                    html += '</div>';
                                     html += '<span class="sb-cap-approx">Approximate</span>';
                                     html += '</div>';
                                 }
 
                                 return html;
                             }
+
+                            if (sbStatus === 'Closed') {
+                                // return '<span class="sb-badge sb-badge-closed">Closed</span>';
+                                var html = '<div><span class="sb-badge sb-badge-closed">Closed</span></div>';
+                                if (row.latest_close_reason) {
+                                    html += '<div class="text-muted mt-1" style="font-size:11px;">' + escapeHtml(row.latest_close_reason) + '</div>';
+                                }
+                                return html;
+                            }
+
                             return '<span class="sb-badge sb-badge-not-opened">Not Opened</span>';
                         }
                     },
@@ -831,7 +900,7 @@
                         $('#open_department').val(res.depart_name || '-');
                         $('#open_designation').val(res.desig_name || '-');
                         $('#open_date').val(res.default_opened_on || '');
-                        $('#open_effective_date').val(res.effective_date_formatted || res.effective_date || '-');
+                        $('#open_effective_date').val(res.effective_date || '');
                         $('#open_reason').val('');
 
                         var modalEl = document.getElementById('openServiceBookModal');
@@ -917,11 +986,12 @@
                         $('#close_designation').val(res.desig_name || '-');
                         $('#close_max_date_display').text(res.max_used_date_formatted || res.max_used_date || '-');
 
-                        if (res.max_used_date) {
-                            $('#close_date').attr('min', res.max_used_date);
-                        } else {
-                            $('#close_date').removeAttr('min');
-                        }
+                        // if (res.max_used_date) {
+                        //     $('#close_date').attr('min', res.max_used_date);
+                        // } else {
+                        //     $('#close_date').removeAttr('min');
+                        // }
+                        $('#close_date').removeAttr('min');
                         $('#close_date').val(res.default_closed_on || '');
                         $('#close_reason').val('');
                         $('#close_remarks').val('');
