@@ -208,12 +208,12 @@
                 <table id="conductTable" class="table table-bordered table-striped table-hover w-100">
                     <thead>
                         <tr>
-                            <th class="text-center" style="width: 75px;">Image</th>
-                            <th>Employee</th>
+                            <th class="text-center" style="width: 75px;">Date</th>
                             <th>Conduct Note</th>
+                            <th>Employee</th>
                             <th>Created By</th>
                             <th>Updated By</th>
-                            <th class="text-center" style="width: 125px;">Actions</th>
+                            <th class="text-center" style="max-width: 100px;">Actions</th>
                         </tr>
                     </thead>
                     <tbody></tbody>
@@ -321,18 +321,34 @@
                 },
                 columns: [
                     {
-                        data: null,
+                        data: 'conduct_date',
                         orderable: false,
-                        searchable: false,
+                        searchable: true,
                         className: 'text-center',
+                        // render: function (data, type, row) {
+                        //     if (type !== 'display') return '';
+                        //     var fallback = employeeOf(row).gender === 'Female'
+                        //         ? "{{ asset('resources/images/appimages/female.svg') }}"
+                        //         : "{{ asset('resources/images/appimages/man.png') }}";
+                        //     return '<img class="conduct-employee-photo rounded-circle" src="' +
+                        //         escapeHtml(photoUrl(row)) + '" alt="' + escapeHtml(displayName(row)) +
+                        //         '" onerror="this.onerror=null;this.src=\'' + escapeHtml(fallback) + '\';">';
+                        // }
                         render: function (data, type, row) {
-                            if (type !== 'display') return '';
-                            var fallback = employeeOf(row).gender === 'Female'
-                                ? "{{ asset('resources/images/appimages/female.svg') }}"
-                                : "{{ asset('resources/images/appimages/man.png') }}";
-                            return '<img class="conduct-employee-photo rounded-circle" src="' +
-                                escapeHtml(photoUrl(row)) + '" alt="' + escapeHtml(displayName(row)) +
-                                '" onerror="this.onerror=null;this.src=\'' + escapeHtml(fallback) + '\';">';
+                            return type === 'display' ? escapeHtml(data) : data || '';
+                        }
+                    },
+                    {
+                        data: 'conduct_note',
+                        orderable: false,
+                        defaultContent: '',
+                        className: 'conduct-note-cell',
+                        render: function (data, type, row) {
+                            if (type !== 'display') return data || '';
+                            return '<div style="white-space:pre-wrap;">' + escapeHtml(data || '—') + '</div>' +
+                                (row.conduct_note_bn
+                                    ? '<div class="conduct-employee-meta mt-1" style="white-space:pre-wrap;">' + escapeHtml(row.conduct_note_bn) + '</div>'
+                                    : '');
                         }
                     },
                     {
@@ -355,33 +371,40 @@
                                 (company ? '<div class="conduct-employee-meta">' + escapeHtml(company) + '</div>' : '');
                         }
                     },
-                    {
-                        data: 'conduct_note',
-                        orderable: false,
-                        defaultContent: '',
-                        className: 'conduct-note-cell',
-                        render: function (data, type, row) {
-                            if (type !== 'display') return data || '';
-                            return '<div style="white-space:pre-wrap;">' + escapeHtml(data || '—') + '</div>' +
-                                (row.conduct_note_bn
-                                    ? '<div class="conduct-employee-meta mt-1" style="white-space:pre-wrap;">' + escapeHtml(row.conduct_note_bn) + '</div>'
-                                    : '');
-                        }
-                    },
+                    
                     {
                         data: null,
                         orderable: false,
                         render: function (data, type, row) {
                             var name = auditName(row, 'created_by');
-                            return type === 'display' ? escapeHtml(name) : name;
+                            var createdAt = row.created_at || '';
+
+                            if (type !== 'display') return name;
+
+                            return escapeHtml(name) +
+                                '<br><small class="conduct-employee-meta">' +
+                                escapeHtml(createdAt) +
+                                '</small>';
                         }
                     },
                     {
                         data: null,
                         orderable: false,
                         render: function (data, type, row) {
+                            // var name = auditName(row, 'updated_by');
+                            // return type === 'display' ? escapeHtml(name) : name;
+                            var hasUpdater = row.updated_by_name
                             var name = auditName(row, 'updated_by');
-                            return type === 'display' ? escapeHtml(name) : name;
+                            var updatedAt = row.updated_at || '';
+
+                            if (type !== 'display' || !hasUpdater) {
+                                return type === 'display' ? escapeHtml(name) : name;
+                            }
+
+                            return escapeHtml(name) +
+                                '<br><small class="conduct-employee-meta">' +
+                                escapeHtml(updatedAt) +
+                                '</small>';
                         }
                     },
                     {
@@ -401,13 +424,13 @@
                             if (type !== 'display') return '';
 
                             return ActionButton.group([
-                                {
-                                    type: 'view',
-                                    href: 'javascript:void(0);',
-                                    tooltip: 'View',
-                                    className: 'conduct-view-btn',
-                                    attr: 'data-id="' + row.id + '"'
-                                },
+                                // {
+                                //     type: 'view',
+                                //     href: 'javascript:void(0);',
+                                //     tooltip: 'View',
+                                //     className: 'conduct-view-btn',
+                                //     attr: 'data-id="' + row.id + '"'
+                                // },
                                 {
                                     type: 'edit',
                                     href: 'javascript:void(0);',
@@ -447,10 +470,10 @@
                 table.draw();
             });
 
-            $('#conductTable').on('click', '.conduct-view-btn', function () {
-                var id = $(this).data('id');
-                // view logic
-            });
+            // $('#conductTable').on('click', '.conduct-view-btn', function () {
+            //     var id = $(this).data('id');
+            //     // view logic
+            // });
 
             $('#conductTable').on('click', '.conduct-edit-btn', function () {
                 var id = $(this).data('id');

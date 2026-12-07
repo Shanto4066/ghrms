@@ -182,11 +182,13 @@ class ConductController extends Controller
             return [
                 'id' => $conduct->id,
                 'emp_id' => $conduct->emp_id,
-                'conduct_date' => $conduct->conduct_date?->format('Y-m-d'),
+                'conduct_date' => $conduct->conduct_date?->format('j-M-Y'),
                 'conduct_note' => $conduct->conduct_note,
                 'conduct_note_bn' => $conduct->conduct_note_bn,
                 'created_by_name' => $conduct->createdBy?->name,
                 'updated_by_name' => $conduct->updatedBy?->name,
+                'created_at' => $conduct->created_at?->format('j-M-Y'),
+                'updated_at' => $conduct->updated_at?->format('j-M-Y'),
                 'employee' => $employee ? $this->formatEmployee($employee, $companyNames) : null,
             ];
         });
