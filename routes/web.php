@@ -12,6 +12,7 @@ use App\Http\Controllers\DomainController;
 use App\Http\Controllers\Kpi\KpiController;
 use App\Http\Controllers\Kra\KraController;
 use App\Http\Controllers\PIM\pimController;
+use App\Http\Controllers\PIM\ConductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\role\RoleController;
@@ -314,6 +315,14 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::post('/change_pass', [pimController::class, 'change_pass'])->name('change_pass');
     Route::post('/emp-profile-data-save', [pimController::class, 'emp_profile_data_store'])->name('emp-profile-own-data-store');
     Route::post('/jd-store', [pimController::class, 'emp_jd_data_store'])->name('jd.store');
+
+    Route::get('/conduct', [ConductController::class, 'index'])->name('pim.conduct.index');
+    Route::get('/conduct/create', [ConductController::class, 'create'])->name('pim.conduct.create');
+    Route::get('/conduct/search-employee', [ConductController::class, 'searchEmployee'])->name('pim.conduct.search-employee');
+    Route::get('/conduct/data', [ConductController::class, 'data'])->name('pim.conduct.data');
+    Route::post('/conduct', [ConductController::class, 'store'])->name('pim.conduct.store');
+    Route::get('/conduct/{id}/edit', [ConductController::class, 'edit'])->name('pim.conduct.edit');
+    Route::put('/conduct/{id}', [ConductController::class, 'update'])->name('pim.conduct.update');
 
     Route::post('/allContactStore', [pimController::class, 'allContactStore'])->name('allContactStore');
     Route::post('/emp-profile-language-data-store', [pimController::class, 'languageStoreByUser'])->name('emp-profile-language-data-store');

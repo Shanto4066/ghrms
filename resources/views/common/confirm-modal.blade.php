@@ -20,6 +20,10 @@
         max-width: 420px !important;
         min-height: 0 !important;
     }
+
+    .modal-backdrop {
+        z-index: 9 !important;
+    }
 </style>
 {{-- Global Reusable Confirmation Modal --}}
 <div class="modal fade" id="commonConfirmModal" tabindex="-1" aria-labelledby="commonConfirmTitle" aria-hidden="true">

@@ -297,6 +297,14 @@ class SideMenu
                         ],
                         'title'      => 'Service Book',
                     ],
+                    'Conduct' => [
+                        'icon'       => 'file-text',
+                        'route_name' => 'pim.conduct.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Conduct',
+                    ],
                 ],
             ],
 
