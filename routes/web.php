@@ -324,6 +324,8 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::get('/conduct/{id}/edit', [ConductController::class, 'edit'])->name('pim.conduct.edit');
     Route::put('/conduct/{id}', [ConductController::class, 'update'])->name('pim.conduct.update');
 
+    Route::post('/conduct/translate-note', [ConductController::class, 'translateNote'])->name('pim.conduct.translate-note');
+
     Route::post('/allContactStore', [pimController::class, 'allContactStore'])->name('allContactStore');
     Route::post('/emp-profile-language-data-store', [pimController::class, 'languageStoreByUser'])->name('emp-profile-language-data-store');
     Route::post('/uploadUserImage', [pimController::class, 'uploadUserImage'])->name('uploadUserImage');

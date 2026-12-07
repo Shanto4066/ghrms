@@ -13,6 +13,9 @@ use App\Models\emp\Emp;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use App\Services\TranslationService;
+use Throwable;
 
 class ConductController extends Controller
 {
@@ -35,41 +38,41 @@ class ConductController extends Controller
         //     ->select('department_id')
         //     ->distinct();
 
-        $departmentIds = DB::table('emps')
-            ->whereIn('id', $employees->pluck('id'))
-            ->whereNotNull('department_id')
-            ->distinct()
-            ->pluck('department_id');
+        // $departmentIds = DB::table('emps')
+        //     ->whereIn('id', $employees->pluck('id'))
+        //     ->whereNotNull('department_id')
+        //     ->distinct()
+        //     ->pluck('department_id');
         // dd($departmentIds->toSql(), $departmentIds->getBindings());
         // dd($departmentIds);
 
-        $designationIds = Emp::whereIn(
-            'id',
-            EmpConduct::select('emp_id')->distinct()
-        )
-            ->whereNotNull('designation_id')
-            ->select('designation_id')
-            ->distinct();
+        // $designationIds = Emp::whereIn(
+        //     'id',
+        //     EmpConduct::select('emp_id')->distinct()
+        // )
+        //     ->whereNotNull('designation_id')
+        //     ->select('designation_id')
+        //     ->distinct();
 
         // $departments = departments::whereIn('id', $departmentIds)
         //     ->orderBy('depart_name')
         //     ->get(['id', 'depart_name']);
-        $departments = DB::table('departments')
-            ->whereIn('id', $departmentIds)
-            ->orderBy('depart_name', 'asc')
-            ->get(['id', 'depart_name']);
+        // $departments = DB::table('departments')
+        //     ->whereIn('id', $departmentIds)
+        //     ->orderBy('depart_name', 'asc')
+        //     ->get(['id', 'depart_name']);
 
         // dd($departments);
 
-        $designations = designations::whereIn('id', $designationIds)
-            ->orderBy('desig_name')
-            ->get(['id', 'desig_name']);
+        // $designations = designations::whereIn('id', $designationIds)
+        //     ->orderBy('desig_name')
+        //     ->get(['id', 'desig_name']);
 
         return view('PIM.conduct.conductList', [
             'layout' => $request->query('layout', 'side-menu'),
             'employees' => $employees,
-            'departments' => $departments,
-            'designations' => $designations,
+            // 'departments' => $departments,
+            // 'designations' => $designations,
         ]);
     }
 
@@ -183,6 +186,7 @@ class ConductController extends Controller
                 'id' => $conduct->id,
                 'emp_id' => $conduct->emp_id,
                 'conduct_date' => $conduct->conduct_date?->format('j-M-Y'),
+                'conduct_date_iso' => $conduct->conduct_date?->format('Y-m-d'), // filtering
                 'conduct_note' => $conduct->conduct_note,
                 'conduct_note_bn' => $conduct->conduct_note_bn,
                 'created_by_name' => $conduct->createdBy?->name,
@@ -255,5 +259,26 @@ class ConductController extends Controller
         return redirect()
             ->route('pim.conduct.index', ['layout' => 'side-menu'])
             ->with('success', 'Conduct record updated successfully.');
+    }
+
+
+    public function translateNote(Request $request, TranslationService $translationService)
+    {
+        $validated = $request->validate([
+            'text' => ['nullable', 'string', 'max:5000'],
+        ]);
+
+        $text = trim($validated['text'] ?? '');
+        if ($text === '') {
+            return response()->json(['translated' => '']);
+        }
+
+        try {
+            $translated = $translationService->translate($text, 'en', 'bn');
+
+            return response()->json(['translated' => $translated]);
+        } catch (Throwable $e) {
+            return response()->json(['message' => 'Translation failed.'], 502);
+        }
     }
 }

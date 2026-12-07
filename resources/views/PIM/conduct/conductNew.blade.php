@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 @php $isEdit = isset($conduct); @endphp
 @section('subhead')
-    <title>{{ $isEdit ? 'Edit Employee Conduct' : 'Add Employee Conduct' }}</title>
+    <title>{{ $isEdit ? 'Edit Employee Conduct Record' : 'Add Employee Conduct Record' }}</title>
     <style>
         .conduct-new-container { padding: 15px; }
         .conduct-new-card {
@@ -51,7 +51,7 @@
 @section('subcontent')
     <div class="conduct-new-container">
         <div class="intro-y d-flex flex-column flex-sm-row align-items-center mb-4">
-            <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">{{ $isEdit ? 'Edit Employee Conduct' : 'Add Employee Conduct' }}</h2>
+            <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">{{ $isEdit ? 'Edit Employee Conduct Record' : 'Add Employee Conduct Record' }}</h2>
             <a href="{{ route('pim.conduct.index', ['layout' => 'side-menu']) }}" class="btn btn-outline-secondary mt-2 mt-sm-0">
                 <i data-feather="arrow-left" style="width:16px;"></i> Back to list
             </a>
@@ -102,11 +102,23 @@
                             name="conduct_note" rows="4" required>{{ old('conduct_note', $isEdit ? $conduct->conduct_note : '') }}</textarea>
                         @error('conduct_note')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
-                    <div class="col-12">
+                    <!-- <div class="col-12">
                         <label for="conductNoteBn" class="conduct-label mb-1">Conduct note (Bangla)</label>
                         <textarea class="form-control conduct-field @error('conduct_note_bn') is-invalid @enderror" id="conductNoteBn"
                             name="conduct_note_bn" rows="4">{{ old('conduct_note_bn', $isEdit ? $conduct->conduct_note_bn : '') }}</textarea>
                         @error('conduct_note_bn')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    </div> -->
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label for="conductNoteBn" class="conduct-label mb-0">Conduct note (Bangla)</label>
+                            <button type="button" class="btn btn-sm btn-outline-primary" id="translateNoteBtn">
+                                Translate to Bangla
+                            </button>
+                        </div>
+                        <textarea class="form-control conduct-field @error('conduct_note_bn') is-invalid @enderror" id="conductNoteBn"
+                            name="conduct_note_bn" rows="4">{{ old('conduct_note_bn', $isEdit ? $conduct->conduct_note_bn : '') }}</textarea>
+                        @error('conduct_note_bn')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        <div class="text-danger small mt-1 d-none" id="translateNoteError"></div>
                     </div>
                 </div>
 
@@ -234,6 +246,42 @@
             }
 
             if (typeof feather !== 'undefined') feather.replace();
+
+            $('#translateNoteBtn').on('click', function () {
+                var $btn = $(this);
+                var $error = $('#translateNoteError');
+                var text = $('#conductNote').val().trim();
+
+                $error.addClass('d-none').text('');
+
+                if (!text) {
+                    $error.removeClass('d-none').text('Please enter a conduct note first.');
+                    $('#conductNote').trigger('focus');
+                    return;
+                }
+
+                var originalHtml = $btn.html();
+                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Translating...');
+
+                $.ajax({
+                    url: '{{ route("pim.conduct.translate-note") }}',
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        text: text
+                    }
+                }).done(function (res) {
+                    if (res && typeof res.translated === 'string') {
+                        $('#conductNoteBn').val(res.translated);
+                    } else {
+                        $error.removeClass('d-none').text('No translation returned. Please try again.');
+                    }
+                }).fail(function () {
+                    $error.removeClass('d-none').text('Could not translate note. Please try again.');
+                }).always(function () {
+                    $btn.prop('disabled', false).html(originalHtml);
+                });
+            });
         });
     </script>
 @endsection

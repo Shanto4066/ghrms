@@ -144,7 +144,7 @@
 @section('subcontent')
     <div class="conduct-container">
         <div class="intro-y d-flex flex-column flex-sm-row align-items-center mb-4">
-            <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Employee Conduct List</h2>
+            <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Employee Conduct Record</h2>
             <div class="w-sm-auto d-flex mt-2 mt-sm-0">
                 <a href="{{ route('pim.conduct.create', ['layout' => 'side-menu']) }}" class="btn-hover-sm color-5 hvr-grow conduct-btn" id="addConductBtn">
                     <i data-feather="plus" class="w-4 h-4 me-1"></i> Conduct
@@ -173,18 +173,18 @@
                     <label class="conduct-filter-label" for="filterDepartment">Department</label>
                     <select class="form-select conduct-filter-control" id="filterDepartment">
                         <option value="">All departments</option>
-                        @foreach (($departments ?? []) as $department)
+                        <!-- @foreach (($departments ?? []) as $department)
                             <option value="{{ $department->id }}">{{ $department->depart_name }}</option>
-                        @endforeach
+                        @endforeach -->
                     </select>
                 </div>
                 <div class="col-lg-2 col-md-6">
                     <label class="conduct-filter-label" for="filterDesignation">Designation</label>
                     <select class="form-select conduct-filter-control" id="filterDesignation">
                         <option value="">All designations</option>
-                        @foreach (($designations ?? []) as $designation)
+                        <!-- @foreach (($designations ?? []) as $designation)
                             <option value="{{ $designation->id }}">{{ $designation->desig_name }}</option>
-                        @endforeach
+                        @endforeach -->
                     </select>
                 </div>
                 <div class="col-lg-2 col-md-6">
@@ -295,7 +295,7 @@
                 var rowEmpId = String(rowData.emp_id || employee.id || '');
                 var rowDeptId = String(employee.department_id || '');
                 var rowDesigId = String(employee.designation_id || '');
-                var rowDate = rowData.conduct_date || '';
+                var rowDate = rowData.conduct_date_iso  || '';
 
                 if (empId && rowEmpId !== String(empId)) return false;
                 if (deptId && rowDeptId !== String(deptId)) return false;
@@ -306,7 +306,58 @@
                 return true;
             });
 
+            function populateDepartmentAndDesignationFilters(rows) {
+                var deptMap = {};
+                var desigMap = {};
+
+                rows.each(function (row) {
+                    var emp = employeeOf(row);
+
+                    var deptId = emp.department_id;
+                    var deptName = emp.department_name || (emp.department && emp.department.depart_name) || '';
+                    if (deptId && deptName && !deptMap[deptId]) {
+                        deptMap[deptId] = deptName;
+                    }
+
+                    var desigId = emp.designation_id;
+                    var desigName = emp.designation_name || (emp.designation && emp.designation.desig_name) || '';
+                    if (desigId && desigName && !desigMap[desigId]) {
+                        desigMap[desigId] = desigName;
+                    }
+                });
+
+                rebuildSelectOptions('#filterDepartment', 'All departments', deptMap);
+                rebuildSelectOptions('#filterDesignation', 'All designations', desigMap);
+            }
+
+            function rebuildSelectOptions(selector, placeholder, itemsMap) {
+                var $select = $(selector);
+                var currentVal = $select.val();
+
+                var entries = Object.keys(itemsMap).map(function (id) {
+                    return { id: id, text: itemsMap[id] };
+                }).sort(function (a, b) {
+                    return a.text.localeCompare(b.text);
+                });
+
+                $select.empty().append('<option value="">' + placeholder + '</option>');
+                entries.forEach(function (item) {
+                    $select.append(
+                        $('<option>', { value: item.id, text: item.text })
+                    );
+                });
+
+                // Restore selection if still valid, and use 'change.select2' to avoid re-triggering table.draw()
+                if (currentVal && itemsMap[currentVal]) {
+                    $select.val(currentVal);
+                } else {
+                    $select.val('');
+                }
+                $select.trigger('change.select2');
+            }
+
             var table = $('#conductTable').DataTable({
+                
                 processing: false,
                 ajax: {
                     url: '{{ route("pim.conduct.data") }}',
@@ -325,15 +376,6 @@
                         orderable: false,
                         searchable: true,
                         className: 'text-center',
-                        // render: function (data, type, row) {
-                        //     if (type !== 'display') return '';
-                        //     var fallback = employeeOf(row).gender === 'Female'
-                        //         ? "{{ asset('resources/images/appimages/female.svg') }}"
-                        //         : "{{ asset('resources/images/appimages/man.png') }}";
-                        //     return '<img class="conduct-employee-photo rounded-circle" src="' +
-                        //         escapeHtml(photoUrl(row)) + '" alt="' + escapeHtml(displayName(row)) +
-                        //         '" onerror="this.onerror=null;this.src=\'' + escapeHtml(fallback) + '\';">';
-                        // }
                         render: function (data, type, row) {
                             return type === 'display' ? escapeHtml(data) : data || '';
                         }
@@ -458,7 +500,16 @@
                     search: '',
                     searchPlaceholder: 'Search anything...',
                     loadingRecords: 'Loading...',
+                },
+                initComplete: function () {
+                    populateDepartmentAndDesignationFilters(this.api().rows().data());
                 }
+            });
+
+            table.on('xhr.dt', function () {
+                setTimeout(function () {
+                    populateDepartmentAndDesignationFilters(table.rows().data());
+                }, 0);
             });
 
             $('#filterEmployee, #filterDepartment, #filterDesignation, #filterDateFrom, #filterDateTo')
