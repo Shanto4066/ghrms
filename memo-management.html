@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memo Management - Galaxy My Portal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--brand:#3f3d9e;--brand-d:#2b2975;--green:#22a06b;--ink:#1f2430;--ink2:#3a3f4d;--muted:#5b6070;--line:#d5d8e3;--line2:#e6e8f0;--bg:#eef0f6;--soft:#f3f4f9;--red:#a3271b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;font-size:14px;color:var(--ink);background:var(--bg)}
+a{color:var(--brand);text-decoration:none;cursor:pointer}a:hover{color:var(--brand-d)}
+button,input,select,textarea{font:inherit}
+.app{display:flex;min-height:100vh}
+/* sidebar */
+.side{width:240px;flex:none;background:var(--brand);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.side .logo{font-weight:700;font-size:18px;padding:4px 10px 18px}
+.side a{color:#d9d8ff;padding:10px 12px;border-radius:8px;display:block}
+.side a.on{color:#fff;background:#ffffff26;font-weight:600}
+.side .sub{padding-left:14px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.side .sub a{padding:7px 12px}.side .sub a.on{background:none;color:#fff}
+main{flex:1;min-width:0;padding:24px 28px;display:flex;flex-direction:column;gap:18px}
+.view{display:none;flex-direction:column;gap:18px}.view.on{display:flex}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+.crumb{font-size:12px;color:var(--muted)}
+h1{margin:4px 0 0;font-size:22px}
+.btn{border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink2)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.outline{border-color:var(--brand);color:var(--brand)}
+.btn.danger{color:var(--red)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.card{background:#fff;border-radius:14px;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{background:#fff;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:5px}
+.stat .l{font-size:12px;color:var(--muted);font-weight:500}.stat .v{font-size:26px;font-weight:700}.stat .n{font-size:12px;color:var(--muted)}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--ink2)}
+label.f input,label.f select{padding:9px;border:1px solid var(--line);border-radius:7px;font-weight:400;background:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.spacer{flex:1}
+.tab{font-size:13px;font-weight:600;padding:9px 14px;border-radius:7px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink2)}
+.tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.pill{border-radius:20px}
+.badge{background:#e7e6fb;color:var(--brand);font-size:12px;font-weight:600;padding:6px 10px;border-radius:20px}
+.search{padding:9px 12px;border:1px solid var(--line);border-radius:7px;width:200px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th{background:var(--brand);color:#fff;text-align:left;font-size:12px;padding:11px 12px;font-weight:600}
+td{padding:11px 12px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tbody tr:nth-child(even){background:#f8f9fc}
+.sm{font-size:12px;color:var(--muted)}
+.chip{font-size:12px;font-weight:600;padding:4px 8px;border-radius:5px;white-space:nowrap}
+.st{font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.prog{height:6px;background:var(--line2);border-radius:4px;margin-top:5px}.prog i{display:block;height:6px;border-radius:4px;background:var(--green)}
+.foot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:12px}
+.empty{text-align:center;color:var(--muted);padding:30px}
+/* compose */
+.compose{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.form{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.step{display:flex;flex-direction:column;gap:10px}
+.step h3{margin:0;font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.06em;text-transform:uppercase}
+.recip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px}
+.recip span{background:#e7e6fb;color:var(--brand);font-size:13px;font-weight:600;padding:5px 10px;border-radius:6px}
+.recip input{flex:1;min-width:180px;border:0;padding:5px;outline:none}
+.editor{border:1px solid var(--line);border-radius:8px}
+.editor .tb{display:flex;gap:4px;padding:6px;border-bottom:1px solid var(--line2);background:#f8f9fc;border-radius:8px 8px 0 0}
+.editor .tb button{height:32px;min-width:32px;border:0;background:none;cursor:pointer;border-radius:5px}
+.editor .tb button:hover{background:var(--line2)}
+.editor textarea{width:100%;min-height:150px;border:0;padding:12px;line-height:1.55;resize:vertical;outline:none;border-radius:0 0 8px 8px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.opts label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.chain span.s{background:var(--bg);padding:6px 10px;border-radius:6px}
+.prevwrap{flex:1 1 420px;min-width:0;max-width:520px;display:flex;flex-direction:column;gap:10px;position:sticky;top:20px}
+.mini{background:#fff;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.1);padding:26px 28px;font-size:10px;line-height:1.5;aspect-ratio:210/297;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.mini .lh{display:flex;gap:9px;align-items:center;border-bottom:2px solid var(--brand);padding-bottom:7px}
+.mini .lg{width:30px;height:30px;border-radius:6px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:10px}
+.mini .meta{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;background:var(--soft);padding:6px 8px;border-radius:4px}
+.mini .subj{border-left:3px solid var(--brand);background:var(--soft);padding:5px 8px;font-weight:700}
+.mini .conf{border:1px solid var(--red);color:var(--red);font-size:7px;font-weight:700;padding:2px 5px;border-radius:3px}
+/* detail */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.steps div{display:flex;flex-direction:column;gap:6px}.steps i{display:block;height:5px;border-radius:4px;background:var(--line)}.steps i.done{background:var(--green)}
+.utabs{display:flex;gap:6px;border-bottom:1px solid var(--line2);margin-bottom:14px}
+.utabs button{font-weight:600;padding:10px 14px;cursor:pointer;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted)}
+.utabs button.on{border-color:var(--brand);color:var(--brand)}
+.pane{display:none}.pane.on{display:block}
+.log div{display:flex;gap:14px;padding:6px 0;font-size:13px}.log span:first-child{width:140px;flex:none;color:var(--muted)}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+/* print sheet */
+#printSheet{display:none}
+@media (max-width:900px){.side{display:none}.stats,.grid5,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .app,.toast{display:none!important}
+  #printSheet{display:flex}
+}
+.sheet{width:210mm;min-height:297mm;padding:14mm 18mm 12mm;flex-direction:column;font-family:"Segoe UI",Arial,sans-serif;font-size:11pt;color:#1f2430;background:#fff}
+.sheet .plh{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:2.5px solid #3f3d9e}
+.sheet .plogo{width:54px;height:54px;border-radius:10px;background:#3f3d9e;color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+.sheet .pname{font-size:17pt;font-weight:700;color:#3f3d9e}
+.sheet .psub{font-size:9pt;color:#5b6070;margin-top:3px}
+.sheet .pright{margin-left:auto;text-align:right;font-size:8.5pt;color:#5b6070;line-height:1.5}
+.sheet .ptitle{display:flex;justify-content:space-between;align-items:center;margin:16px 0 12px}
+.sheet .ptitle b{font-size:15pt;letter-spacing:3px}
+.sheet .ptag{font-size:8pt;font-weight:700;letter-spacing:1px;border:1.5px solid #c0392b;color:#c0392b;padding:3px 9px;border-radius:4px}
+.sheet table{min-width:0;font-size:10pt}
+.sheet td{padding:5px 8px;border:1px solid #d5d8e3}
+.sheet td.k{width:17%;background:#f3f4f9;font-weight:600}
+.sheet .psubj{margin:16px 0 12px;padding:8px 12px;background:#f3f4f9;border-left:4px solid #3f3d9e;font-weight:700}
+.sheet .pbody{line-height:1.6;white-space:pre-line;text-align:justify}
+.sheet .psigns{display:flex;justify-content:space-between;margin-top:40px;gap:24px;font-size:10pt}
+.sheet .psigns div{width:46%;border-top:1px solid #1f2430;padding-top:4px}
+.sheet .pack{margin-top:22px;border-top:1.5px dashed #8a8fa0;padding-top:10px;font-size:9.5pt}
+.sheet .packg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:26px}
+.sheet .packg div{border-top:1px solid #1f2430;padding-top:3px;color:#5b6070;font-size:8.5pt}
+.sheet .pfoot{margin-top:auto;padding-top:6px;border-top:1px solid #d5d8e3;display:flex;justify-content:space-between;font-size:7.5pt;color:#8a8fa0}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" aria-label="Main menu">
+    <div class="logo">Galaxy My Portal</div>
+    <a>Dashboard</a><a>PIM</a><a>Leave</a><a>Attendance</a><a>Payroll</a>
+    <a class="on">Memo</a>
+    <div class="sub">
+      <a data-go="list" class="on">All memos</a>
+      <a data-go="compose">New memo</a>
+      <a>Templates</a>
+      <a>My memos</a>
+    </div>
+    <a>Reports</a>
+  </nav>
+
+  <main>
+    <!-- LIST -->
+    <section class="view on" id="v-list">
+      <div class="head">
+        <div><div class="crumb">HR › Memo</div><h1>Memo Management</h1></div>
+        <button class="btn primary" data-go="compose">+ New Memo</button>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="card" style="display:flex;flex-direction:column;gap:16px">
+        <div class="grid5">
+          <label class="f">Company<select id="fCompany"><option value="">All companies</option><option>Air Galaxy Ltd.</option><option>GBX Logistics Ltd.</option><option>Galaxy Facilitation Services Ltd.</option><option>Group-wide</option></select></label>
+          <label class="f">Department<select id="fDept"><option value="">All departments</option><option>Accounts</option><option>Operations</option><option>Reservations</option><option>Warehouse</option><option>All</option></select></label>
+          <label class="f">Memo type<select id="fType"><option value="">All types</option><option>Notice</option><option>Circular</option><option>Office Order</option><option>Show Cause</option><option>Warning</option><option>Appreciation</option></select></label>
+          <label class="f">From<input type="date" id="fFrom" value="2026-11-01"></label>
+          <label class="f">To<input type="date" id="fTo" value="2026-12-31"></label>
+        </div>
+        <div class="bar">
+          <div class="bar" id="statusTabs"></div>
+          <div class="spacer"></div>
+          <span class="badge" id="found"></span>
+          <input class="search" id="fSearch" placeholder="Anything.." aria-label="Search memos">
+        </div>
+        <div class="tw">
+          <table>
+            <thead><tr><th>Memo No. / Date</th><th>Subject</th><th>Type</th><th>Addressed to</th><th>Status</th><th>Acknowledged</th><th>Actions</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="foot" style="margin:0"><span id="showing"></span><span>Show 10 entries</span></div>
+      </div>
+    </section>
+
+    <!-- COMPOSE -->
+    <section class="view" id="v-compose">
+      <div class="head">
+        <div><div class="crumb"><a data-go="list">Memo</a> › New memo</div><h1>New Memo</h1></div>
+        <div class="btns">
+          <button class="btn" data-go="list">Cancel</button>
+          <button class="btn outline" id="saveDraft">Save draft</button>
+          <button class="btn primary" id="submitMemo">Submit for approval</button>
+        </div>
+      </div>
+      <div class="compose">
+        <div class="card form">
+          <div class="step">
+            <h3>1 · Memo type</h3>
+            <div class="bar" id="typePills"></div>
+            <span class="sm" id="typeHint"></span>
+          </div>
+          <div class="step">
+            <h3>2 · Addressed to</h3>
+            <div class="bar" id="audPills"></div>
+            <div class="recip"><span id="recipChip"></span><input placeholder="Search by name, ID or department.." aria-label="Add recipient"></div>
+            <span class="sm" id="reach"></span>
+            <div class="grid2">
+              <label class="f">CC<input id="cCc" value="Line Manager"></label>
+              <label class="f">Issuing company<select id="cCompany"><option>Galaxy Facilitation Services Ltd.</option><option>Air Galaxy Ltd.</option><option>GBX Logistics Ltd.</option><option>Group-wide</option></select></label>
+            </div>
+          </div>
+          <div class="step">
+            <h3>3 · Content</h3>
+            <label class="f">Start from template<select id="cTpl"></select></label>
+            <label class="f">Subject<input id="cSubject"></label>
+            <div class="editor">
+              <div class="tb">
+                <button type="button" aria-label="Bold" data-wrap="**"><b>B</b></button>
+                <button type="button" aria-label="Italic" data-wrap="_"><i>I</i></button>
+                <button type="button" aria-label="Numbered list" id="numList">1. List</button>
+                <select id="insField" aria-label="Insert field" style="border:0;background:none;color:var(--brand);font-weight:600;cursor:pointer">
+                  <option value="">+ Insert field</option><option>{employee_name}</option><option>{employee_id}</option><option>{designation}</option><option>{department}</option>
+                </select>
+              </div>
+              <textarea id="cBody" aria-label="Memo body"></textarea>
+            </div>
+            <span class="sm">Fields such as {employee_name} fill in per recipient when the memo is issued.</span>
+          </div>
+          <div class="step">
+            <h3>4 · Options &amp; approval</h3>
+            <div class="opts">
+              <label><input type="checkbox" id="oAck" checked>Require acknowledgement</label>
+              <label><input type="checkbox" id="oConf">Mark confidential</label>
+              <label><input type="checkbox" id="oNotify" checked>Notify by portal and email</label>
+              <label><input type="checkbox" id="oSb">Post entry to Service Book</label>
+            </div>
+            <label class="f" id="replyWrap" style="max-width:260px">Written reply due by<input type="date" id="cReply" value="2026-12-10"></label>
+            <div class="chain" id="chain"></div>
+          </div>
+        </div>
+        <!-- <aside class="prevwrap">
+          <div style="display:flex;justify-content:space-between;align-items:center"><b>Print preview</b><span class="sm">A4 · updates as you type</span></div>
+          <div class="mini">
+            <div class="lh"><div class="lg">GBG</div><div><div style="font-weight:700;color:var(--brand);font-size:12px">Galaxy Bangladesh Group</div><div style="color:var(--muted);font-size:8px">Human Resources Department · Dhaka</div></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center"><b style="letter-spacing:2px;font-size:11px">OFFICE MEMO</b><span class="conf" id="pConf">CONFIDENTIAL</span></div>
+            <div class="meta"><span><b>Memo No.</b> Assigned on approval</span><span><b>Date</b> <span id="pDate"></span></span><span><b>To</b> <span id="pTo"></span></span><span><b>Type</b> <span id="pType"></span></span></div>
+            <div class="subj">Subject: <span id="pSubj"></span></div>
+            <div id="pBody" style="white-space:pre-line"></div>
+            <div style="flex:1"></div>
+            <div style="display:flex;justify-content:space-between;gap:20px"><div style="flex:1;border-top:1px solid var(--ink);padding-top:3px">Prepared by</div><div style="flex:1;border-top:1px solid var(--ink);padding-top:3px;text-align:right">Approved by</div></div>
+            <div id="pAck" style="border-top:1px dashed #8a8fa0;padding-top:5px;color:var(--muted)">Acknowledgement of receipt · signature · name &amp; ID · date</div>
+          </div>
+        </aside> -->
+      </div>
+    </section>
+
+    <!-- DETAIL -->
+    <section class="view" id="v-detail">
+      <div class="head">
+        <div>
+          <div class="crumb"><a data-go="list">Memo</a> › <span id="dNo"></span></div>
+          <h1 id="dSubj" style="margin-bottom:6px"></h1>
+          <div class="bar sm" id="dMeta"></div>
+        </div>
+        <div class="btns" id="dActions"></div>
+      </div>
+      <div class="card steps" id="dSteps"></div>
+      <div class="stats" id="dStats"></div>
+      <div class="card">
+        <div class="utabs" id="dTabs">
+          <button class="on" data-pane="recipients">Recipients</button>
+          <button data-pane="memo">Memo</button>
+          <button data-pane="log">Activity log</button>
+        </div>
+        <div class="pane on" id="p-recipients">
+          <div class="bar" style="margin-bottom:12px">
+            <div class="bar" id="rFilters"></div>
+            <div class="spacer"></div>
+            <input class="search" id="rSearch" placeholder="Anything.." aria-label="Search recipients">
+            <button class="btn" id="exportCsv">Export list</button>
+          </div>
+          <div class="tw"><table>
+            <thead><tr><th>Employee</th><th>Department · Company</th><th>Delivered</th><th>Opened</th><th>Acknowledged</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="rRows"></tbody>
+          </table></div>
+          <p class="sm">Employees without portal access get a printed copy. Use "Mark received on paper" once the signed slip is back.</p>
+        </div>
+        <div class="pane" id="p-memo">
+          <div style="max-width:680px;line-height:1.6;display:flex;flex-direction:column;gap:10px">
+            <div style="border-left:4px solid var(--brand);background:var(--soft);padding:8px 12px;font-weight:700" id="mSubj"></div>
+            <div id="mBody" style="white-space:pre-line"></div>
+            <a id="mPrint" style="font-weight:600">Open print view →</a>
+          </div>
+        </div>
+        <div class="pane log" id="p-log"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- PRINT SHEET (only visible when printing) -->
+<div id="printSheet" class="sheet">
+  <div class="plh">
+    <div class="plogo">GBG</div>
+    <div><div class="pname">Galaxy Bangladesh Group</div><div class="psub">Air Galaxy Ltd. · GBX Logistics Ltd. · Galaxy Facilitation Services Ltd.</div></div>
+    <div class="pright"><b style="color:#1f2430">Human Resources Department</b><br>Dhaka, Bangladesh</div>
+  </div>
+  <div class="ptitle"><b>OFFICE MEMO</b><span class="ptag" id="prTag">Confidential</span></div>
+  <table>
+    <tr><td class="k">Memo No.</td><td id="prNo"></td><td class="k">Date</td><td id="prDate"></td></tr>
+    <tr><td class="k">To</td><td id="prTo"></td><td class="k">From</td><td id="prFrom"></td></tr>
+    <tr><td class="k">CC</td><td id="prCc"></td><td class="k">Memo Type</td><td id="prType"></td></tr>
+  </table>
+  <div class="psubj">Subject: <span id="prSubj"></span></div>
+  <div class="pbody" id="prBody"></div>
+  <div class="psigns"><div><b>Prepared by</b><br><small id="prBy"></small></div><div style="text-align:right"><b>Approved by</b><br><small>Head of HR</small></div></div>
+  <div class="pack" id="prAck"><b>Acknowledgement of Receipt</b> · Ref: <span id="prRef"></span><br>I have received and read this memo.<div class="packg"><div>Employee signature</div><div>Name &amp; ID</div><div>Date</div></div></div>
+  <div class="pfoot"><span>Generated from myportal · HRIS</span><span id="prFoot"></span><span>Page 1 of 1</span></div>
+</div>
+
+<script>
+/* ---------- sample data ---------- */
+const STATUS = {
+  'Draft':['#eef0f6','#3a3f4d'], 'Pending approval':['#fff3d6','#8a5a00'], 'Issued':['#e3efff','#1d4f9c'],
+  'Acknowledged':['#ddf4e8','#13734a'], 'Withdrawn':['#fde4e2','#a3271b']
+};
+const TYPES = {
+  'Notice':{c:['#e7e6fb','#3f3d9e'],hint:'General instruction to staff.',tpl:'General notice',
+    subj:'Submission of Provident Fund nomination form',
+    body:'Our records show that your Provident Fund nomination form has not been submitted yet.\n\nPlease submit it through myportal → PIM → Provident Fund by 15 December 2026.'},
+  'Circular':{c:['#e3efff','#1d4f9c'],hint:'Policy or schedule for a group or everyone.',tpl:'Policy circular',
+    subj:'Revised office hours from 1 January 2027',
+    body:'From 1 January 2027, office hours for all head office staff will be 9:00 AM to 6:00 PM, Sunday to Thursday.\n\nBranch and airport staff will continue on their current rosters.'},
+  'Office Order':{c:['#eef0f6','#3a3f4d'],hint:'Posting, transfer or duty assignment.',tpl:'Transfer / posting order',
+    subj:'Posting to Chattogram branch',
+    body:'You are hereby posted to the Chattogram branch with effect from 15 December 2026. Please hand over your current duties before joining.'},
+  'Show Cause':{c:['#fde4e2','#a3271b'],hint:'Asks the employee to explain in writing. Adds a reply date and line-manager review.',tpl:'Show cause: absence',
+    subj:'Show cause: unauthorised absence 24–27 November 2026',
+    body:'Attendance records show you were absent from 24 to 27 November 2026 without approved leave or notice.\n\nYou are asked to explain in writing, by 10 December 2026, why disciplinary action should not be taken against you.'},
+  'Warning':{c:['#fff3d6','#8a5a00'],hint:'Formal warning. Recorded in the Service Book.',tpl:'Written warning',
+    subj:'First written warning: late attendance',
+    body:'You arrived late on 9 working days in November 2026 despite a verbal reminder on 3 November. This memo is a first written warning.'},
+  'Appreciation':{c:['#ddf4e8','#13734a'],hint:'Recognition for good work.',tpl:'Appreciation letter',
+    subj:'Appreciation for year-end audit support',
+    body:'Thank you for your support during the year-end audit. The audit team noted the accuracy and timeliness of your work.'}
+};
+const AUD = {
+  'Individual':['Kamrul Islam · GBX112',1], 'Department':['Accounts',14],
+  'Company':['GBX Logistics Ltd.',312], 'All employees':['All employees',2183]
+};
+let seq = 147;
+let memos = [
+  {id:1,no:'GBG/HR/MEMO/2026/0147',date:'2026-12-07',type:'Notice',to:'Md. Rafiqul Hasan · GFS254',company:'Galaxy Facilitation Services Ltd.',dept:'Accounts',status:'Issued',ack:0,total:1,by:'HR Executive',cc:'Line Manager, Accounts',conf:false,ackReq:true,subject:TYPES['Notice'].subj,body:TYPES['Notice'].body},
+  {id:2,no:'GBG/HR/MEMO/2026/0146',date:'2026-12-06',type:'Circular',to:'All employees',company:'Group-wide',dept:'All',status:'Issued',ack:1540,total:2183,opened:412,by:'Head of HR',cc:'All department heads',conf:false,ackReq:true,subject:TYPES['Circular'].subj,body:TYPES['Circular'].body},
+  {id:3,no:'',date:'2026-12-05',type:'Show Cause',to:'Kamrul Islam · GBX112',company:'GBX Logistics Ltd.',dept:'Warehouse',status:'Pending approval',ack:0,total:1,by:'HR Executive',cc:'Line Manager, Warehouse',conf:true,ackReq:true,subject:TYPES['Show Cause'].subj,body:TYPES['Show Cause'].body},
+  {id:4,no:'GBG/HR/MEMO/2026/0144',date:'2026-12-04',type:'Office Order',to:'Nusrat Jahan · AGL087',company:'Air Galaxy Ltd.',dept:'Reservations',status:'Acknowledged',ack:1,total:1,by:'Head of HR',cc:'Branch Manager, Chattogram',conf:false,ackReq:true,subject:TYPES['Office Order'].subj,body:TYPES['Office Order'].body},
+  {id:5,no:'GBG/HR/MEMO/2026/0143',date:'2026-12-03',type:'Appreciation',to:'Accounts · 14 employees',company:'Galaxy Facilitation Services Ltd.',dept:'Accounts',status:'Acknowledged',ack:14,total:14,by:'Head of HR',cc:'Head of Finance',conf:false,ackReq:true,subject:TYPES['Appreciation'].subj,body:TYPES['Appreciation'].body},
+  {id:6,no:'GBG/HR/MEMO/2026/0142',date:'2026-12-02',type:'Warning',to:'Tutul Khan · GFS301',company:'Galaxy Facilitation Services Ltd.',dept:'Operations',status:'Issued',ack:0,total:1,by:'HR Executive',cc:'Line Manager, Operations',conf:true,ackReq:true,subject:TYPES['Warning'].subj,body:TYPES['Warning'].body},
+  {id:7,no:'',date:'2026-12-01',type:'Notice',to:'Operations · 96 employees',company:'Galaxy Facilitation Services Ltd.',dept:'Operations',status:'Draft',ack:0,total:96,by:'HR Executive',cc:'',conf:false,ackReq:true,subject:'Winter uniform distribution',body:'Winter uniforms will be distributed from the admin store from 10 December 2026.'},
+  {id:8,no:'',date:'2026-11-30',type:'Circular',to:'All employees',company:'Group-wide',dept:'All',status:'Draft',ack:0,total:2183,by:'HR Executive',cc:'',conf:false,ackReq:true,subject:'Annual health check-up schedule',body:'The annual health check-up schedule by department is attached.'},
+  {id:9,no:'GBG/HR/MEMO/2026/0139',date:'2026-11-28',type:'Notice',to:'Head office · 410',company:'Group-wide',dept:'All',status:'Withdrawn',ack:0,total:410,by:'Head of HR',cc:'',conf:false,ackReq:true,subject:'Parking allocation for staff vehicles',body:'Parking slots will be allocated by seniority from 1 December 2026.'}
+];
+const RECIPIENTS = [
+  ['Md. Rafiqul Hasan','GFS254','Accounts · GFS','06 Dec, 11:02','06 Dec, 11:40','06 Dec, 11:41','Acknowledged'],
+  ['Nusrat Jahan','AGL087','Reservations · Air Galaxy','06 Dec, 11:02','06 Dec, 14:15','—','Opened'],
+  ['Kamrul Islam','GBX112','Warehouse · GBX','06 Dec, 11:02','—','—','Not opened'],
+  ['Ebrahim Ali','GFS198','Admin · GFS','06 Dec, 11:02','07 Dec, 09:05','07 Dec, 09:06','Acknowledged'],
+  ['Tutul Khan','GFS301','Operations · GFS','Printed 06 Dec','—','—','Paper copy'],
+  ['Nayeem Islam','AGL142','Sales · Air Galaxy','06 Dec, 11:02','—','—','Not opened']
+].map(r=>({name:r[0],id:r[1],dept:r[2],del:r[3],open:r[4],ack:r[5],status:r[6]}));
+const RST = {'Acknowledged':['#ddf4e8','#13734a'],'Opened':['#e3efff','#1d4f9c'],'Not opened':['#fde4e2','#a3271b'],'Paper copy':['#fff3d6','#8a5a00']};
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = d => new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+const fmtLong = d => new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'});
+const today = '2026-12-07';
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+function isLive(m){return m.status==='Issued'||m.status==='Acknowledged'}
+
+/* ---------- navigation ---------- */
+function go(view){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
+  document.querySelectorAll('.side .sub a').forEach(a=>a.classList.toggle('on',a.dataset.go===view||(view==='detail'&&a.dataset.go==='list')));
+  if(view==='list') renderList();
+  if(view==='compose') resetCompose();
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(g){e.preventDefault();go(g.dataset.go)}});
+
+/* ---------- list ---------- */
+let statusTab='All';
+function renderList(){
+  const q=$('#fSearch').value.trim().toLowerCase();
+  const fc=$('#fCompany').value, fd=$('#fDept').value, ft=$('#fType').value, from=$('#fFrom').value, to=$('#fTo').value;
+  const base=memos.filter(m=>(!fc||m.company===fc)&&(!fd||m.dept===fd)&&(!ft||m.type===ft)&&(!from||m.date>=from)&&(!to||m.date<=to)
+    &&(!q||(m.no+' '+m.subject+' '+m.to+' '+m.type+' '+m.by).toLowerCase().includes(q)));
+  const names=['All','Draft','Pending approval','Issued','Acknowledged','Withdrawn'];
+  $('#statusTabs').innerHTML=names.map(n=>`<button class="tab ${n===statusTab?'on':''}" data-st="${n}">${n} · ${n==='All'?base.length:base.filter(m=>m.status===n).length}</button>`).join('');
+  const rows=base.filter(m=>statusTab==='All'||m.status===statusTab);
+  $('#found').textContent=`Found ${rows.length} in ${memos.length}`;
+  $('#showing').textContent=`Showing ${rows.length?1:0} to ${rows.length} of ${rows.length} entries`;
+  $('#rows').innerHTML=rows.length?rows.map(m=>{
+    const s=STATUS[m.status],t=TYPES[m.type].c,live=isLive(m),pct=live?Math.round(m.ack/m.total*100):0;
+    return `<tr>
+      <td style="white-space:nowrap"><div style="font-weight:600;font-size:13px">${m.no||'DRAFT'}</div><div class="sm">${fmt(m.date)}</div></td>
+      <td><div style="font-weight:500">${esc(m.subject)}</div><div class="sm">By ${esc(m.by)}</div></td>
+      <td><span class="chip" style="background:${t[0]};color:${t[1]}">${m.type}</span></td>
+      <td style="font-size:13px">${esc(m.to)}</td>
+      <td><span class="st" style="background:${s[0]};color:${s[1]}">${m.status}</span></td>
+      <td style="font-size:12px;min-width:120px"><div>${live?m.ack.toLocaleString()+' of '+m.total.toLocaleString():'Not issued'}</div><div class="prog"><i style="width:${pct}%"></i></div></td>
+      <td style="white-space:nowrap"><a data-view="${m.id}" style="font-weight:600;font-size:13px;margin-right:12px">View</a><a data-print="${m.id}" style="font-weight:600;font-size:13px">Print</a></td>
+    </tr>`}).join(''):`<tr><td colspan="7" class="empty">No memos match these filters.</td></tr>`;
+  const awaiting=memos.filter(m=>m.status==='Issued');
+  $('#stats').innerHTML=[
+    ['Drafts',memos.filter(m=>m.status==='Draft').length,'Not yet submitted','#3a3f4d'],
+    ['Pending approval',memos.filter(m=>m.status==='Pending approval').length,'Waiting on Head of HR','#8a5a00'],
+    ['Issued this month',memos.filter(m=>isLive(m)&&m.date.startsWith('2026-12')).length,'December 2026','#3f3d9e'],
+    ['Awaiting acknowledgement',awaiting.reduce((a,m)=>a+m.total-m.ack,0).toLocaleString(),`Across ${awaiting.length} issued memos`,'#a3271b']
+  ].map(s=>`<div class="stat"><span class="l">${s[0]}</span><span class="v" style="color:${s[3]}">${s[1]}</span><span class="n">${s[2]}</span></div>`).join('');
+}
+$('#statusTabs').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){statusTab=b.dataset.st;renderList()}});
+['#fCompany','#fDept','#fType','#fFrom','#fTo'].forEach(s=>$(s).addEventListener('change',renderList));
+$('#fSearch').addEventListener('input',renderList);
+$('#rows').addEventListener('click',e=>{
+  const v=e.target.closest('[data-view]'),p=e.target.closest('[data-print]');
+  if(v) openDetail(+v.dataset.view);
+  if(p) printMemo(memos.find(m=>m.id===+p.dataset.print));
+});
+
+/* ---------- compose ---------- */
+let cType='Show Cause',cAud='Individual';
+function pills(el,list,cur,attr){el.innerHTML=list.map(n=>`<button type="button" class="tab pill ${n===cur?'on':''}" data-${attr}="${n}">${n}</button>`).join('')}
+function applyType(loadText){
+  const t=TYPES[cType], disc=cType==='Show Cause'||cType==='Warning';
+  pills($('#typePills'),Object.keys(TYPES),cType,'type');
+  $('#typeHint').textContent=t.hint;
+  $('#cTpl').innerHTML=`<option>${t.tpl}</option><option value="blank">Blank</option>`;
+  if(loadText){$('#cSubject').value=t.subj;$('#cBody').value=t.body;$('#oConf').checked=disc;$('#oSb').checked=disc||cType==='Office Order'}
+  if(disc&&cAud!=='Individual'){cAud='Individual'}
+  $('#replyWrap').style.display=cType==='Show Cause'?'flex':'none';
+  $('#chain').innerHTML='<b style="color:var(--ink2)">Approval chain:</b><span class="s">Prepared · HR Executive</span>→'+(cType==='Show Cause'?'<span class="s">Review · Line Manager</span>→':'')+'<span class="s">Approve · Head of HR</span>';
+  applyAud();
+}
+function applyAud(){
+  pills($('#audPills'),Object.keys(AUD),cAud,'aud');
+  const a=AUD[cAud];
+  $('#recipChip').textContent=a[0];
+  $('#reach').textContent=`Will be sent to ${a[1].toLocaleString()} employee${a[1]>1?'s':''}.`;
+  preview();
+}
+function preview(){
+  $('#pDate').textContent=fmt(today);
+  $('#pTo').textContent=AUD[cAud][0];
+  $('#pType').textContent=cType;
+  $('#pSubj').textContent=$('#cSubject').value;
+  $('#pBody').textContent=$('#cBody').value;
+  $('#pConf').style.display=$('#oConf').checked?'inline':'none';
+  $('#pAck').style.display=$('#oAck').checked?'block':'none';
+}
+function resetCompose(){cType='Show Cause';cAud='Individual';applyType(true)}
+$('#typePills').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(b){cType=b.dataset.type;applyType(true)}});
+$('#audPills').addEventListener('click',e=>{const b=e.target.closest('[data-aud]');if(!b)return;
+  if((cType==='Show Cause'||cType==='Warning')&&b.dataset.aud!=='Individual'){toast(cType+' memos go to one employee at a time.');return}
+  cAud=b.dataset.aud;applyAud()});
+$('#cTpl').addEventListener('change',e=>{if(e.target.value==='blank'){$('#cSubject').value='';$('#cBody').value=''}else{$('#cSubject').value=TYPES[cType].subj;$('#cBody').value=TYPES[cType].body}preview()});
+['#cSubject','#cBody'].forEach(s=>$(s).addEventListener('input',preview));
+['#oConf','#oAck'].forEach(s=>$(s).addEventListener('change',preview));
+function insertAtCursor(text){const ta=$('#cBody'),s=ta.selectionStart,e=ta.selectionEnd;ta.value=ta.value.slice(0,s)+text+ta.value.slice(e);ta.focus();ta.selectionStart=ta.selectionEnd=s+text.length;preview()}
+document.querySelectorAll('[data-wrap]').forEach(b=>b.addEventListener('click',()=>{const ta=$('#cBody'),w=b.dataset.wrap,s=ta.selectionStart,e=ta.selectionEnd;ta.value=ta.value.slice(0,s)+w+ta.value.slice(s,e)+w+ta.value.slice(e);preview()}));
+$('#numList').addEventListener('click',()=>insertAtCursor('\n1. '));
+$('#insField').addEventListener('change',e=>{if(e.target.value){insertAtCursor(e.target.value);e.target.value=''}});
+function saveCompose(status){
+  if(!$('#cSubject').value.trim()){toast('Please enter a subject.');$('#cSubject').focus();return}
+  const a=AUD[cAud];
+  const m={id:Date.now(),no:'',date:today,type:cType,to:a[1]>1?`${a[0]} · ${a[1].toLocaleString()}`:a[0],company:$('#cCompany').value,dept:cAud==='Department'?a[0]:'All',
+    status,ack:0,total:a[1],by:'HR Executive',cc:$('#cCc').value,conf:$('#oConf').checked,ackReq:$('#oAck').checked,subject:$('#cSubject').value,body:$('#cBody').value};
+  memos.unshift(m);
+  toast(status==='Draft'?'Draft saved.':'Submitted to Head of HR for approval.');
+  status==='Draft'?go('list'):openDetail(m.id);
+}
+$('#saveDraft').addEventListener('click',()=>saveCompose('Draft'));
+$('#submitMemo').addEventListener('click',()=>saveCompose('Pending approval'));
+
+/* ---------- detail ---------- */
+let cur=null,rFilter='All';
+function openDetail(id){
+  cur=memos.find(m=>m.id===id); rFilter='All';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-detail'));
+  document.querySelectorAll('#dTabs button').forEach((b,i)=>b.classList.toggle('on',i===0));
+  document.querySelectorAll('.pane').forEach((p,i)=>p.classList.toggle('on',i===0));
+  renderDetail(); window.scrollTo(0,0);
+}
+function renderDetail(){
+  const m=cur,s=STATUS[m.status],t=TYPES[m.type].c,live=isLive(m);
+  $('#dNo').textContent=m.no||'Draft';
+  $('#dSubj').textContent=m.subject;
+  $('#dMeta').innerHTML=`<span class="chip" style="background:${t[0]};color:${t[1]}">${m.type}</span><span class="st" style="background:${s[0]};color:${s[1]}">${m.status}</span><span>${esc(m.to)} · ${fmt(m.date)} · by ${esc(m.by)}</span>`;
+  const pending=m.total-m.ack;
+  let acts='';
+  if(m.status==='Draft') acts=`<button class="btn danger" data-act="delete">Delete draft</button><button class="btn primary" data-act="submit">Submit for approval</button>`;
+  else if(m.status==='Pending approval') acts=`<button class="btn danger" data-act="return">Return to draft</button><button class="btn outline" data-act="print">Preview print</button><button class="btn primary" data-act="approve">Approve &amp; issue</button>`;
+  else if(m.status==='Issued') acts=`<button class="btn danger" data-act="withdraw">Withdraw</button><button class="btn outline" data-act="print">Print / PDF</button>${pending?`<button class="btn primary" data-act="remind">Remind ${pending.toLocaleString()} pending</button>`:''}`;
+  else acts=`<button class="btn outline" data-act="print">Print / PDF</button>`;
+  $('#dActions').innerHTML=acts;
+  const order=['Drafted','Submitted','Approved','Issued','Fully acknowledged'];
+  const reached={'Draft':1,'Pending approval':2,'Issued':4,'Acknowledged':5,'Withdrawn':4}[m.status];
+  const metas=[fmt(m.date),m.status==='Draft'?'—':'Sent to approver',reached>=3?'Head of HR':'Waiting',reached>=4?`${m.total.toLocaleString()} sent`:'—',live?`${m.ack.toLocaleString()} of ${m.total.toLocaleString()} so far`:'—'];
+  $('#dSteps').innerHTML=order.map((n,i)=>`<div><i class="${i<reached?'done':''}"></i><b style="font-size:13px">${n}${m.status==='Withdrawn'&&i===3?' · withdrawn':''}</b><span class="sm">${metas[i]}</span></div>`).join('');
+  const opened=m.opened||0;
+  $('#dStats').innerHTML=[['Recipients',m.total.toLocaleString(),'#1f2430'],['Acknowledged',m.ack.toLocaleString(),'#13734a'],['Opened, not acknowledged',live?opened.toLocaleString():'—','#1d4f9c'],['Not opened',live?(m.total-m.ack-opened).toLocaleString():'—','#a3271b']]
+    .map(s=>`<div class="stat"><span class="l">${s[0]}</span><span class="v" style="color:${s[2]};font-size:24px">${s[1]}</span></div>`).join('');
+  $('#mSubj').textContent='Subject: '+m.subject; $('#mBody').textContent=m.body;
+  renderRecipients(); renderLog();
+}
+function renderRecipients(){
+  const live=isLive(cur);
+  $('#rFilters').innerHTML=['All','Acknowledged','Opened','Not opened'].map(n=>`<button class="tab ${n===rFilter?'on':''}" data-rf="${n}">${n}</button>`).join('');
+  if(!live){$('#rRows').innerHTML=`<tr><td colspan="7" class="empty">Recipients are tracked once the memo is issued.</td></tr>`;return}
+  const q=$('#rSearch').value.trim().toLowerCase();
+  const list=RECIPIENTS.slice(0,Math.min(cur.total,RECIPIENTS.length)).filter(r=>(rFilter==='All'||r.status===rFilter||(rFilter==='Acknowledged'&&r.status==='Paper copy'&&r.ack!=='—'))&&(!q||(r.name+r.id+r.dept).toLowerCase().includes(q)));
+  $('#rRows').innerHTML=list.length?list.map((r,i)=>{const s=RST[r.status];const can=r.ack==='—';
+    return `<tr style="font-size:13px"><td><div style="font-weight:600">${r.name}</div><div class="sm">${r.id}</div></td><td>${r.dept}</td><td>${r.del}</td><td>${r.open}</td><td>${r.ack}</td>
+    <td><span class="st" style="background:${s[0]};color:${s[1]}">${r.status}</span></td>
+    <td>${can?`<a data-paper="${r.id}" style="font-weight:600;font-size:12px">Mark received on paper</a>`:''}</td></tr>`}).join(''):`<tr><td colspan="7" class="empty">No recipients match.</td></tr>`;
+}
+function renderLog(){
+  const m=cur;
+  const L=[];
+  if(m.status==='Issued'||m.status==='Acknowledged'||m.status==='Withdrawn'){L.push([fmt(m.date)+', 11:02','System',`issued memo to ${m.total.toLocaleString()} employee(s) by portal and email`]);L.push([fmt(m.date)+', 10:48','Head of HR','approved and assigned No. '+m.no])}
+  if(m.status==='Withdrawn') L.unshift(['—','Head of HR','withdrew the memo']);
+  if(m.status!=='Draft') L.push([fmt(m.date)+', 09:30',m.by,'submitted for approval']);
+  L.push([fmt(m.date)+', 09:10',m.by,'created draft']);
+  (m.extraLog||[]).forEach(x=>L.unshift(x));
+  $('#p-log').innerHTML=L.map(l=>`<div><span>${l[0]}</span><span><b>${esc(l[1])}</b> ${esc(l[2])}</span></div>`).join('');
+}
+function addLog(who,what){cur.extraLog=cur.extraLog||[];cur.extraLog.push([fmt(today)+', now',who,what])}
+$('#dTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pane]');if(!b)return;
+  document.querySelectorAll('#dTabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.pane))});
+$('#rFilters').addEventListener('click',e=>{const b=e.target.closest('[data-rf]');if(b){rFilter=b.dataset.rf;renderRecipients()}});
+$('#rSearch').addEventListener('input',renderRecipients);
+$('#rRows').addEventListener('click',e=>{const a=e.target.closest('[data-paper]');if(!a)return;
+  const r=RECIPIENTS.find(x=>x.id===a.dataset.paper);r.ack=fmt(today)+' (signed slip)';r.status='Paper copy';
+  cur.ack=Math.min(cur.total,cur.ack+1);if(cur.ack===cur.total)cur.status='Acknowledged';
+  addLog('HR Executive',`marked paper acknowledgement for ${r.name} (${r.id})`);toast('Paper acknowledgement recorded.');renderDetail()});
+$('#dActions').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const m=cur;
+  switch(b.dataset.act){
+    case 'submit': m.status='Pending approval';addLog(m.by,'submitted for approval');toast('Submitted for approval.');break;
+    case 'return': m.status='Draft';addLog('Head of HR','returned to draft');toast('Returned to draft.');break;
+    case 'approve': seq++;m.no='GBG/HR/MEMO/2026/'+String(seq).padStart(4,'0');m.status='Issued';m.date=today;toast('Approved and issued as '+m.no);break;
+    case 'withdraw': if(!confirm('Withdraw this memo? Recipients will see it as withdrawn.'))return;m.status='Withdrawn';toast('Memo withdrawn.');break;
+    case 'remind': addLog('System',`sent reminder to ${(m.total-m.ack).toLocaleString()} pending recipients`);toast('Reminder sent.');break;
+    case 'delete': if(!confirm('Delete this draft?'))return;memos=memos.filter(x=>x!==m);go('list');toast('Draft deleted.');return;
+    case 'print': printMemo(m);return;
+  }
+  renderDetail()});
+$('#mPrint').addEventListener('click',()=>printMemo(cur));
+$('#exportCsv').addEventListener('click',()=>{
+  const rows=[['Name','ID','Department','Delivered','Opened','Acknowledged','Status'],...RECIPIENTS.map(r=>[r.name,r.id,r.dept,r.del,r.open,r.ack,r.status])];
+  const blob=new Blob([rows.map(r=>r.map(c=>`"${c}"`).join(',')).join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(cur.no||'draft').replace(/\//g,'-')+'-recipients.csv';a.click()});
+
+/* ---------- print ---------- */
+function printMemo(m){
+  const ref=m.no||'DRAFT – not yet numbered';
+  $('#prNo').textContent=ref;$('#prRef').textContent=ref;$('#prFoot').textContent=ref;
+  $('#prDate').textContent=fmtLong(m.date);
+  $('#prTo').textContent=m.to;$('#prFrom').textContent='Head of HR';
+  $('#prCc').textContent=m.cc||'—';$('#prType').textContent=m.type;
+  $('#prSubj').textContent=m.subject;$('#prBody').textContent=m.body;$('#prBy').textContent=m.by;
+  $('#prTag').style.display=m.conf?'inline':'none';
+  $('#prAck').style.display=m.ackReq?'block':'none';
+  window.print();
+}
+
+renderList();
+</script>
+</body>
+</html>

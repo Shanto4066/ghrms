@@ -189,6 +189,15 @@ class SideMenu
                         ],
                     ],
 
+                    'memo'            => [
+                        'icon'       => 'memo',
+                        'route_name' => 'memo-type.index',
+                        'params'     => [
+                            'layout' => 'side-menu',
+                        ],
+                        'title'      => 'Memo Type',
+                    ],
+
                     'Payroll'         => [
                         'icon'     => '',
                         'title'    => 'Payroll',

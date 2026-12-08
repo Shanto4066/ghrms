@@ -325,6 +325,10 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::put('/conduct/{id}', [ConductController::class, 'update'])->name('pim.conduct.update');
 
     Route::post('/conduct/translate-note', [ConductController::class, 'translateNote'])->name('pim.conduct.translate-note');
+    Route::get('/settings/memo-type', [\App\Http\Controllers\MemoTypeController::class, 'index'])->name('memo-type.index');
+    Route::post('/settings/memo-type', [\App\Http\Controllers\MemoTypeController::class, 'store'])->name('memo-type.store');
+    Route::patch('/settings/memo-type/{memoType}/status', [\App\Http\Controllers\MemoTypeController::class, 'updateStatus'])->name('memo-type.status');
+    Route::delete('/settings/memo-type/{memoType}', [\App\Http\Controllers\MemoTypeController::class, 'destroy'])->name('memo-type.destroy');
 
     Route::post('/allContactStore', [pimController::class, 'allContactStore'])->name('allContactStore');
     Route::post('/emp-profile-language-data-store', [pimController::class, 'languageStoreByUser'])->name('emp-profile-language-data-store');
