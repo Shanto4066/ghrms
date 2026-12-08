@@ -317,15 +317,15 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::post('/emp-profile-data-save', [pimController::class, 'emp_profile_data_store'])->name('emp-profile-own-data-store');
     Route::post('/jd-store', [pimController::class, 'emp_jd_data_store'])->name('jd.store');
 
-    Route::get('/conduct', [ConductController::class, 'index'])->name('pim.conduct.index');
-    Route::get('/conduct/create', [ConductController::class, 'create'])->name('pim.conduct.create');
-    Route::get('/conduct/search-employee', [ConductController::class, 'searchEmployee'])->name('pim.conduct.search-employee');
-    Route::get('/conduct/data', [ConductController::class, 'data'])->name('pim.conduct.data');
-    Route::post('/conduct', [ConductController::class, 'store'])->name('pim.conduct.store');
-    Route::get('/conduct/{id}/edit', [ConductController::class, 'edit'])->name('pim.conduct.edit');
-    Route::put('/conduct/{id}', [ConductController::class, 'update'])->name('pim.conduct.update');
+    Route::get('/memo', [ConductController::class, 'index'])->name('pim.memo.index');
+    Route::get('/memo/create', [ConductController::class, 'create'])->name('pim.memo.create');
+    Route::get('/memo/search-employee', [ConductController::class, 'searchEmployee'])->name('pim.memo.search-employee');
+    Route::get('/memo/data', [ConductController::class, 'data'])->name('pim.memo.data');
+    Route::post('/memo', [ConductController::class, 'store'])->name('pim.memo.store');
+    Route::get('/memo/{id}/edit', [ConductController::class, 'edit'])->name('pim.memo.edit');
+    Route::put('/memo/{id}', [ConductController::class, 'update'])->name('pim.memo.update');
 
-    Route::post('/conduct/translate-note', [ConductController::class, 'translateNote'])->name('pim.conduct.translate-note');
+    Route::post('/memo/translate-note', [ConductController::class, 'translateNote'])->name('pim.memo.translate-note');
     Route::get('/settings/memo-type', [MemoTypeController::class, 'index'])->name('memo-type.index');
     Route::post('/settings/memo-type', [MemoTypeController::class, 'store'])->name('memo-type.store');
     Route::patch('/settings/memo-type/{memoType}/status', [MemoTypeController::class, 'updateStatus'])->name('memo-type.status');

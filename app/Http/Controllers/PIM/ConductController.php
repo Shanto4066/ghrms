@@ -68,7 +68,7 @@ class ConductController extends Controller
         //     ->orderBy('desig_name')
         //     ->get(['id', 'desig_name']);
 
-        return view('PIM.conduct.conductList', [
+        return view('PIM.memo.memoList', [
             'layout' => $request->query('layout', 'side-menu'),
             'employees' => $employees,
             // 'departments' => $departments,
@@ -86,7 +86,7 @@ class ConductController extends Controller
             }
         }
 
-        return view('PIM.conduct.conductNew', [
+        return view('PIM.memo.memoNew', [
             'layout' => $request->query('layout', 'side-menu'),
             'selectedEmployee' => $selectedEmployee,
         ]);
@@ -139,7 +139,7 @@ class ConductController extends Controller
         ]);
 
         return redirect()
-            ->route('pim.conduct.index', ['layout' => 'side-menu'])
+            ->route('pim.memo.index', ['layout' => 'side-menu'])
             ->with('success', 'Conduct record saved successfully.');
     }
 
@@ -232,7 +232,7 @@ class ConductController extends Controller
             ? $this->formatEmployee($conduct->employee, $this->companyNameMaps())
             : null;
 
-        return view('PIM.conduct.conductNew', [
+        return view('PIM.memo.memoNew', [
             'layout' => $request->query('layout', 'side-menu'),
             'conduct' => $conduct,
             'selectedEmployee' => $selectedEmployee,
@@ -257,7 +257,7 @@ class ConductController extends Controller
         ]);
 
         return redirect()
-            ->route('pim.conduct.index', ['layout' => 'side-menu'])
+            ->route('pim.memo.index', ['layout' => 'side-menu'])
             ->with('success', 'Conduct record updated successfully.');
     }
 

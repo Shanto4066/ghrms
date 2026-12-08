@@ -308,11 +308,11 @@ class SideMenu
                     ],
                     'Conduct Record' => [
                         'icon'       => 'file-text',
-                        'route_name' => 'pim.conduct.index',
+                        'route_name' => 'pim.memo.index',
                         'params'     => [
                             'layout' => 'side-menu',
                         ],
-                        'title'      => 'Conduct Record',
+                        'title'      => 'Memo Management',
                     ],
                 ],
             ],

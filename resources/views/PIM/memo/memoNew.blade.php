@@ -52,7 +52,7 @@
     <div class="conduct-new-container">
         <div class="intro-y d-flex flex-column flex-sm-row align-items-center mb-4">
             <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">{{ $isEdit ? 'Edit Employee Conduct Record' : 'Add Employee Conduct Record' }}</h2>
-            <a href="{{ route('pim.conduct.index', ['layout' => 'side-menu']) }}" class="btn btn-outline-secondary mt-2 mt-sm-0">
+            <a href="{{ route('pim.memo.index', ['layout' => 'side-menu']) }}" class="btn btn-outline-secondary mt-2 mt-sm-0">
                 <i data-feather="arrow-left" style="width:16px;"></i> Back to list
             </a>
         </div>
@@ -80,7 +80,7 @@
             <div class="conduct-selected" id="empInfo"></div>
         </div>
 
-        <form method="POST" action="{{ $isEdit ? route('pim.conduct.update', $conduct->id) : route('pim.conduct.store') }}" id="conductForm">
+        <form method="POST" action="{{ $isEdit ? route('pim.memo.update', $conduct->id) : route('pim.memo.store') }}" id="conductForm">
             @csrf
             @if ($isEdit)
                 @method('PUT')
@@ -123,7 +123,7 @@
                 </div>
 
                 <div class="conduct-form-actions">
-                    <a href="{{ route('pim.conduct.index', ['layout' => 'side-menu']) }}" class="btn btn-outline-secondary">Cancel</a>
+                    <a href="{{ route('pim.memo.index', ['layout' => 'side-menu']) }}" class="btn btn-outline-secondary">Cancel</a>
                     <button type="submit" class="btn btn-success" id="saveConductBtn" {{ !empty($selectedEmployee) ? '' : 'disabled' }}>
                         <i data-feather="save" style="width:16px;" class="me-1"></i> {{ $isEdit ? 'Update Conduct' : 'Save Conduct' }}
                     </button>
@@ -215,7 +215,7 @@
 
                 searchTimer = setTimeout(function () {
                     $('#empResults').html('<div class="conduct-loading"><i class="fa fa-spinner fa-spin"></i> Searching...</div>');
-                    $.getJSON('{{ route("pim.conduct.search-employee") }}', { q: query })
+                    $.getJSON('{{ route("pim.memo.search-employee") }}', { q: query })
                         .done(renderResults)
                         .fail(function () {
                             $('#empResults').html('<div class="conduct-no-results text-danger">Could not search employees. Please try again.</div>');
@@ -264,7 +264,7 @@
                 $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Translating...');
 
                 $.ajax({
-                    url: '{{ route("pim.conduct.translate-note") }}',
+                    url: '{{ route("pim.memo.translate-note") }}',
                     method: 'POST',
                     data: {
                         _token: '{{ csrf_token() }}',

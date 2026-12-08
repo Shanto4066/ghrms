@@ -146,7 +146,7 @@
         <div class="intro-y d-flex flex-column flex-sm-row align-items-center mb-4">
             <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Employee Conduct Record</h2>
             <div class="w-sm-auto d-flex mt-2 mt-sm-0">
-                <a href="{{ route('pim.conduct.create', ['layout' => 'side-menu']) }}" class="btn-hover-sm color-5 hvr-grow conduct-btn" id="addConductBtn">
+                <a href="{{ route('pim.memo.create', ['layout' => 'side-menu']) }}" class="btn-hover-sm color-5 hvr-grow conduct-btn" id="addConductBtn">
                     <i data-feather="plus" class="w-4 h-4 me-1"></i> Conduct
                 </a>
             </div>
@@ -360,7 +360,7 @@
                 
                 processing: false,
                 ajax: {
-                    url: '{{ route("pim.conduct.data") }}',
+                    url: '{{ route("pim.memo.data") }}',
                     dataSrc: 'data',
                     // data: function (request) {
                     //     request.employee_id = $('#filterEmployee').val();
@@ -528,7 +528,7 @@
 
             $('#conductTable').on('click', '.conduct-edit-btn', function () {
                 var id = $(this).data('id');
-                window.location.href = "{{ route('pim.conduct.edit', ['id' => '__ID__', 'layout' => 'side-menu']) }}".replace('__ID__', id);
+                window.location.href = "{{ route('pim.memo.edit', ['id' => '__ID__', 'layout' => 'side-menu']) }}".replace('__ID__', id);
             });
 
             $('#conductTable').on('click', '.conduct-delete-btn', function () {
