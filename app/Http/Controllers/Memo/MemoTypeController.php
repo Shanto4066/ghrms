@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Memo;
 
+use App\Http\Controllers\Controller;
 use App\Models\MemoType;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;

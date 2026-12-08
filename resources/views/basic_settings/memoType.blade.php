@@ -212,7 +212,7 @@
                     lengthChange: true,
                     autoWidth: false,
                     pageLength: 10,
-                    ordering: true,
+                    ordering: false,
                     language: { emptyTable: 'No memo types have been added.' },
                     columnDefs: [{ orderable: false, targets: [4, 6] }],
                     lengthMenu: [[10, 25, 50, -1], [10, 25, 50, 'All']]
