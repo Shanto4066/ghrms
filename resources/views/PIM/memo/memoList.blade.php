@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>Employee Conduct</title>
+    <title>Memo Management</title>
     <style>
         .conduct-container { padding: 15px; }
         .conduct-card {
@@ -61,7 +61,7 @@
         .conduct-actions .btn { width: 32px; height: 32px; padding: 0; } */
         .conduct-empty-state { padding: 32px 12px !important; color: #64748b; text-align: center; }
         .conduct-btn{
-            min-width: 100px;
+            min-width: 130px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -144,10 +144,10 @@
 @section('subcontent')
     <div class="conduct-container">
         <div class="intro-y d-flex flex-column flex-sm-row align-items-center mb-4">
-            <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Employee Conduct Record</h2>
+            <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Memo Management</h2>
             <div class="w-sm-auto d-flex mt-2 mt-sm-0">
-                <a href="{{ route('pim.memo.create', ['layout' => 'side-menu']) }}" class="btn-hover-sm color-5 hvr-grow conduct-btn" id="addConductBtn">
-                    <i data-feather="plus" class="w-4 h-4 me-1"></i> Conduct
+                <a href="{{ route('pim.memo.create', ['layout' => 'side-menu']) }}" class="btn-hover-sm color-5 hvr-grow conduct-btn" id="addMemoBtn">
+                    <i data-feather="plus" class="w-4 h-4 me-1"></i> New Memo
                 </a>
             </div>
         </div>
@@ -159,13 +159,11 @@
         <div class="conduct-card">
             <div class="row g-3 align-items-end">
                 <div class="col-lg-3 col-md-6">
-                    <label class="conduct-filter-label" for="filterEmployee">Employee</label>
-                    <select class="form-select conduct-filter-control" id="filterEmployee">
-                        <option value="">All employees</option>
-                        @foreach (($employees ?? []) as $employee)
-                            <option value="{{ $employee->id }}">
-                                {{ $employee->full_name }}{{ $employee->emp_code ? ' (' . $employee->emp_code . ')' : '' }}
-                            </option>
+                    <label class="conduct-filter-label" for="filterMemoType">Memo type</label>
+                    <select class="form-select conduct-filter-control" id="filterMemoType">
+                        <option value="">All types</option>
+                        @foreach (($memoTypes ?? []) as $memoType)
+                            <option value="{{ $memoType->id }}">{{ $memoType->type_name }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -173,18 +171,18 @@
                     <label class="conduct-filter-label" for="filterDepartment">Department</label>
                     <select class="form-select conduct-filter-control" id="filterDepartment">
                         <option value="">All departments</option>
-                        <!-- @foreach (($departments ?? []) as $department)
+                        @foreach (($departments ?? []) as $department)
                             <option value="{{ $department->id }}">{{ $department->depart_name }}</option>
-                        @endforeach -->
+                        @endforeach
                     </select>
                 </div>
                 <div class="col-lg-2 col-md-6">
-                    <label class="conduct-filter-label" for="filterDesignation">Designation</label>
-                    <select class="form-select conduct-filter-control" id="filterDesignation">
-                        <option value="">All designations</option>
-                        <!-- @foreach (($designations ?? []) as $designation)
-                            <option value="{{ $designation->id }}">{{ $designation->desig_name }}</option>
-                        @endforeach -->
+                    <label class="conduct-filter-label" for="filterStatus">Status</label>
+                    <select class="form-select conduct-filter-control" id="filterStatus">
+                        <option value="">All statuses</option>
+                        @foreach (($statuses ?? []) as $statusKey => $statusLabel)
+                            <option value="{{ $statusKey }}">{{ $statusLabel }}</option>
+                        @endforeach
                     </select>
                 </div>
                 <div class="col-lg-2 col-md-6">
@@ -196,7 +194,7 @@
                     <input type="date" class="form-control conduct-filter-control" id="filterDateTo">
                 </div>
                 <div class="col-lg-1 col-md-6">
-                    <button type="button" class="btn btn-outline-secondary w-100" id="resetConductFilters" title="Clear filters">
+                    <button type="button" class="btn btn-outline-secondary w-100" id="resetMemoFilters" title="Clear filters">
                         Clear
                     </button>
                 </div>
@@ -208,16 +206,44 @@
                 <table id="conductTable" class="table table-bordered table-striped table-hover w-100">
                     <thead>
                         <tr>
-                            <th class="text-center" style="width: 75px;">Date</th>
-                            <th>Conduct Note</th>
-                            <th>Employee</th>
-                            <th>Created By</th>
-                            <th>Updated By</th>
+                            <th style="width: 170px;">Memo No.</th>
+                            <th>Subject</th>
+                            <th>Addressed to</th>
+                            <th class="text-center" style="width: 140px;">Status</th>
                             <th class="text-center" style="max-width: 100px;">Actions</th>
                         </tr>
                     </thead>
                     <tbody></tbody>
                 </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="memoViewModal" tabindex="-1" aria-labelledby="memoViewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="memoViewModalLabel">Memo Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6"><strong>Memo No.:</strong> <span id="viewMemoNo">—</span></div>
+                        <div class="col-md-6"><strong>Date:</strong> <span id="viewMemoDate">—</span></div>
+                        <div class="col-md-6"><strong>Type:</strong> <span id="viewMemoType">—</span></div>
+                        <div class="col-md-6"><strong>Status:</strong> <span id="viewMemoStatus">—</span></div>
+                        <div class="col-md-6"><strong>Addressed to:</strong> <span id="viewMemoTo">—</span></div>
+                        <div class="col-md-6"><strong>CC:</strong> <span id="viewMemoCc">—</span></div>
+                        <div class="col-md-6"><strong>Prepared by:</strong> <span id="viewMemoBy">—</span></div>
+                    </div>
+                    <div class="p-3 bg-light rounded border-start border-4 border-primary mb-3">
+                        <strong>Subject:</strong> <span id="viewMemoSubject">—</span>
+                    </div>
+                    <div id="viewMemoBody" style="white-space: pre-line; line-height: 1.6;"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
             </div>
         </div>
     </div>
@@ -238,34 +264,16 @@
                 });
             }
 
-            function employeeOf(row) {
-                return row.employee || row.emp || {};
-            }
+            var statusStyles = {
+                draft: 'background:#eef0f6;color:#3a3f4d;',
+                pending_approval: 'background:#fff3d6;color:#8a5a00;',
+                issued: 'background:#e3efff;color:#1d4f9c;',
+                acknowledged: 'background:#ddf4e8;color:#13734a;',
+                withdrawn: 'background:#fde4e2;color:#a3271b;'
+            };
 
-            function displayName(row) {
-                var employee = employeeOf(row);
-                return row.full_name || employee.full_name || '—';
-            }
-
-            function photoUrl(row) {
-                var employee = employeeOf(row);
-                var fallback = employee.gender === 'Female'
-                    ? "{{ asset('resources/images/appimages/female.svg') }}"
-                    : "{{ asset('resources/images/appimages/man.png') }}";
-                var path = employee.image_path;
-
-                if (!path) return fallback;
-                if (/^https?:\/\//i.test(path) || path.indexOf('/') === 0) return path;
-                return "{{ asset('') }}" + 'public/' + path.replace(/^\/+/, '');
-            }
-
-            function auditName(row, field) {
-                var relation = row[field + '_user'] || row[field + 'User'] || {};
-                return row[field + '_name'] || relation.name || '—';
-            }
-
-            $('#filterEmployee').select2({
-                placeholder: 'All employees',
+            $('#filterMemoType').select2({
+                placeholder: 'All types',
                 allowClear: true,
                 width: '100%'
             });
@@ -274,8 +282,8 @@
                 allowClear: true,
                 width: '100%'
             });
-            $('#filterDesignation').select2({
-                placeholder: 'All designations',
+            $('#filterStatus').select2({
+                placeholder: 'All statuses',
                 allowClear: true,
                 width: '100%'
             });
@@ -285,168 +293,88 @@
                     return true;
                 }
 
-                var empId = $('#filterEmployee').val();
+                var memoTypeId = $('#filterMemoType').val();
                 var deptId = $('#filterDepartment').val();
-                var desigId = $('#filterDesignation').val();
+                var status = $('#filterStatus').val();
                 var fromDate = $('#filterDateFrom').val();
                 var toDate = $('#filterDateTo').val();
 
-                var employee = rowData.employee || {};
-                var rowEmpId = String(rowData.emp_id || employee.id || '');
-                var rowDeptId = String(employee.department_id || '');
-                var rowDesigId = String(employee.designation_id || '');
-                var rowDate = rowData.conduct_date_iso  || '';
+                var rowTypeId = String(rowData.memo_type_id || '');
+                var rowDeptId = String(rowData.department_id || '');
+                var rowStatus = String(rowData.status || '');
+                var rowDate = rowData.memo_date_iso || '';
 
-                if (empId && rowEmpId !== String(empId)) return false;
+                if (memoTypeId && rowTypeId !== String(memoTypeId)) return false;
                 if (deptId && rowDeptId !== String(deptId)) return false;
-                if (desigId && rowDesigId !== String(desigId)) return false;
+                if (status && rowStatus !== String(status)) return false;
                 if (fromDate && (!rowDate || rowDate < fromDate)) return false;
                 if (toDate && (!rowDate || rowDate > toDate)) return false;
 
                 return true;
             });
 
-            function populateDepartmentAndDesignationFilters(rows) {
-                var deptMap = {};
-                var desigMap = {};
-
-                rows.each(function (row) {
-                    var emp = employeeOf(row);
-
-                    var deptId = emp.department_id;
-                    var deptName = emp.department_name || (emp.department && emp.department.depart_name) || '';
-                    if (deptId && deptName && !deptMap[deptId]) {
-                        deptMap[deptId] = deptName;
-                    }
-
-                    var desigId = emp.designation_id;
-                    var desigName = emp.designation_name || (emp.designation && emp.designation.desig_name) || '';
-                    if (desigId && desigName && !desigMap[desigId]) {
-                        desigMap[desigId] = desigName;
-                    }
-                });
-
-                rebuildSelectOptions('#filterDepartment', 'All departments', deptMap);
-                rebuildSelectOptions('#filterDesignation', 'All designations', desigMap);
-            }
-
-            function rebuildSelectOptions(selector, placeholder, itemsMap) {
-                var $select = $(selector);
-                var currentVal = $select.val();
-
-                var entries = Object.keys(itemsMap).map(function (id) {
-                    return { id: id, text: itemsMap[id] };
-                }).sort(function (a, b) {
-                    return a.text.localeCompare(b.text);
-                });
-
-                $select.empty().append('<option value="">' + placeholder + '</option>');
-                entries.forEach(function (item) {
-                    $select.append(
-                        $('<option>', { value: item.id, text: item.text })
-                    );
-                });
-
-                // Restore selection if still valid, and use 'change.select2' to avoid re-triggering table.draw()
-                if (currentVal && itemsMap[currentVal]) {
-                    $select.val(currentVal);
-                } else {
-                    $select.val('');
-                }
-                $select.trigger('change.select2');
-            }
-
             var table = $('#conductTable').DataTable({
-                
                 processing: false,
                 ajax: {
                     url: '{{ route("pim.memo.data") }}',
-                    dataSrc: 'data',
-                    // data: function (request) {
-                    //     request.employee_id = $('#filterEmployee').val();
-                    //     request.department_id = $('#filterDepartment').val();
-                    //     request.designation_id = $('#filterDesignation').val();
-                    //     request.from_date = $('#filterDateFrom').val();
-                    //     request.to_date = $('#filterDateTo').val();
-                    // }
+                    dataSrc: 'data'
                 },
                 columns: [
                     {
-                        data: 'conduct_date',
+                        data: null,
                         orderable: false,
-                        searchable: true,
-                        className: 'text-center',
                         render: function (data, type, row) {
-                            return type === 'display' ? escapeHtml(data) : data || '';
+                            var memoNo = row.memo_no || 'DRAFT';
+                            var memoDate = row.memo_date || '';
+                            if (type !== 'display') return [memoNo, memoDate].join(' ');
+
+                            return '<div class="conduct-employee-name">' + escapeHtml(memoNo) + '</div>' +
+                                (memoDate ? '<div class="conduct-employee-meta">' + escapeHtml(memoDate) + '</div>' : '');
                         }
                     },
                     {
-                        data: 'conduct_note',
+                        data: null,
                         orderable: false,
-                        defaultContent: '',
                         className: 'conduct-note-cell',
                         render: function (data, type, row) {
-                            if (type !== 'display') return data || '';
-                            return '<div style="white-space:pre-wrap;">' + escapeHtml(data || '—') + '</div>' +
-                                (row.conduct_note_bn
-                                    ? '<div class="conduct-employee-meta mt-1" style="white-space:pre-wrap;">' + escapeHtml(row.conduct_note_bn) + '</div>'
+                            var subject = row.subject || '—';
+                            var memoType = row.memo_type_name || '—';
+                            if (type !== 'display') return [subject, memoType].join(' ');
+
+                            return '<div class="conduct-employee-name">' + escapeHtml(subject) + '</div>' +
+                                '<div class="conduct-employee-meta mt-1">' +
+                                    '<span class="badge" style="background:#e7e6fb;color:#3f3d9e;font-weight:600;">' +
+                                        escapeHtml(memoType) +
+                                    '</span>' +
+                                '</div>';
+                        }
+                    },
+                    {
+                        data: null,
+                        orderable: false,
+                        render: function (data, type, row) {
+                            var addressedTo = row.addressed_to_label || '—';
+                            var preparedBy = row.prepared_by_name || '';
+                            if (type !== 'display') return [addressedTo, preparedBy].join(' ');
+
+                            return '<div class="conduct-employee-name">' + escapeHtml(addressedTo) + '</div>' +
+                                (preparedBy && preparedBy !== '—'
+                                    ? '<div class="conduct-employee-meta">By ' + escapeHtml(preparedBy) + '</div>'
                                     : '');
                         }
                     },
                     {
-                        data: null,
+                        data: 'status',
                         orderable: false,
+                        className: 'text-center',
                         render: function (data, type, row) {
-                            var employee = employeeOf(row);
-                            var name = displayName(row);
-                            var code = row.emp_code || employee.emp_code || '';
-                            var department = employee.department_name || (employee.department && employee.department.depart_name) || '';
-                            var designation = employee.designation_name || (employee.designation && employee.designation.desig_name) || '';
-                            var company = employee.company_name || row.company_name || '';
-                            if (type !== 'display') return [name, code, department, designation, company].join(' ');
+                            var label = row.status_label || data || '—';
+                            if (type !== 'display') return label;
 
-                            return '<div class="conduct-employee-name">' + escapeHtml(name) + '</div>' +
-                                (code ? '<div class="conduct-employee-meta">' + escapeHtml([code, designation].filter(Boolean).join(' | ')) + '</div>' : '') +
-                                (department
-                                    ? '<div class="conduct-employee-meta">' + escapeHtml(department) + '</div>'
-                                    : '') +
-                                (company ? '<div class="conduct-employee-meta">' + escapeHtml(company) + '</div>' : '');
-                        }
-                    },
-                    
-                    {
-                        data: null,
-                        orderable: false,
-                        render: function (data, type, row) {
-                            var name = auditName(row, 'created_by');
-                            var createdAt = row.created_at || '';
-
-                            if (type !== 'display') return name;
-
-                            return escapeHtml(name) +
-                                '<br><small class="conduct-employee-meta">' +
-                                escapeHtml(createdAt) +
-                                '</small>';
-                        }
-                    },
-                    {
-                        data: null,
-                        orderable: false,
-                        render: function (data, type, row) {
-                            // var name = auditName(row, 'updated_by');
-                            // return type === 'display' ? escapeHtml(name) : name;
-                            var hasUpdater = row.updated_by_name
-                            var name = auditName(row, 'updated_by');
-                            var updatedAt = row.updated_at || '';
-
-                            if (type !== 'display' || !hasUpdater) {
-                                return type === 'display' ? escapeHtml(name) : name;
-                            }
-
-                            return escapeHtml(name) +
-                                '<br><small class="conduct-employee-meta">' +
-                                escapeHtml(updatedAt) +
-                                '</small>';
+                            var style = statusStyles[data] || 'background:#eef0f6;color:#3a3f4d;';
+                            return '<span class="badge rounded-pill px-2 py-1" style="' + style + 'font-weight:600;">' +
+                                escapeHtml(label) +
+                                '</span>';
                         }
                     },
                     {
@@ -454,37 +382,22 @@
                         orderable: false,
                         searchable: false,
                         className: 'text-center',
-                        // render: function () {
-                        //     return '<div class="conduct-actions">' +
-                        //         '<button type="button" class="btn btn-sm btn-outline-primary" title="View" aria-label="View"><i class="fa fa-eye"></i></button>' +
-                        //         '<button type="button" class="btn btn-sm btn-outline-warning" title="Edit" aria-label="Edit"><i class="fa fa-edit"></i></button>' +
-                        //         '<button type="button" class="btn btn-sm btn-outline-danger" title="Delete" aria-label="Delete"><i class="fa fa-trash"></i></button>' +
-                        //         '</div>';
-                        // }
-
-                         render: function (data, type, row) {
+                        render: function (data, type, row) {
                             if (type !== 'display') return '';
 
                             return ActionButton.group([
-                                // {
-                                //     type: 'view',
-                                //     href: 'javascript:void(0);',
-                                //     tooltip: 'View',
-                                //     className: 'conduct-view-btn',
-                                //     attr: 'data-id="' + row.id + '"'
-                                // },
+                                {
+                                    type: 'view',
+                                    href: 'javascript:void(0);',
+                                    tooltip: 'View',
+                                    className: 'memo-view-btn',
+                                    attr: 'data-id="' + row.id + '"'
+                                },
                                 {
                                     type: 'edit',
                                     href: 'javascript:void(0);',
                                     tooltip: 'Edit',
-                                    className: 'conduct-edit-btn',
-                                    attr: 'data-id="' + row.id + '"'
-                                },
-                                {
-                                    type: 'delete',
-                                    href: 'javascript:void(0);',
-                                    tooltip: 'Delete',
-                                    className: 'conduct-delete-btn',
+                                    className: 'memo-edit-btn',
                                     attr: 'data-id="' + row.id + '"'
                                 }
                             ]);
@@ -495,53 +408,50 @@
                 autoWidth: false,
                 order: [],
                 language: {
-                    emptyTable: 'No conduct records found',
-                    zeroRecords: 'No conduct records match these filters',
+                    emptyTable: 'No memos found',
+                    zeroRecords: 'No memos match these filters',
                     search: '',
                     searchPlaceholder: 'Search anything...',
                     loadingRecords: 'Loading...',
-                },
-                initComplete: function () {
-                    populateDepartmentAndDesignationFilters(this.api().rows().data());
                 }
             });
 
-            table.on('xhr.dt', function () {
-                setTimeout(function () {
-                    populateDepartmentAndDesignationFilters(table.rows().data());
-                }, 0);
-            });
-
-            $('#filterEmployee, #filterDepartment, #filterDesignation, #filterDateFrom, #filterDateTo')
+            $('#filterMemoType, #filterDepartment, #filterStatus, #filterDateFrom, #filterDateTo')
                 .on('change input', function () { table.draw(); });
 
-            $('#resetConductFilters').on('click', function () {
-                $('#filterEmployee, #filterDepartment, #filterDesignation').val('').trigger('change.select2');
+            $('#resetMemoFilters').on('click', function () {
+                $('#filterMemoType, #filterDepartment, #filterStatus').val('').trigger('change.select2');
                 $('#filterDateFrom, #filterDateTo').val('');
                 table.draw();
             });
 
-            // $('#conductTable').on('click', '.conduct-view-btn', function () {
-            //     var id = $(this).data('id');
-            //     // view logic
-            // });
-
-            $('#conductTable').on('click', '.conduct-edit-btn', function () {
+            $('#conductTable').on('click', '.memo-view-btn', function () {
                 var id = $(this).data('id');
-                window.location.href = "{{ route('pim.memo.edit', ['id' => '__ID__', 'layout' => 'side-menu']) }}".replace('__ID__', id);
-            });
+                var url = "{{ route('pim.memo.show', ['id' => '__ID__']) }}".replace('__ID__', id);
 
-            $('#conductTable').on('click', '.conduct-delete-btn', function () {
-                var id = $(this).data('id');
-                ActionButton.confirm({
-                    title: 'Delete Conduct Record?',
-                    message: 'Are you sure you want to delete this conduct record?',
-                    type: 'danger',
-                    confirmText: 'Yes, delete',
-                    onConfirm: function (modal) {
-                        // send delete request for `id`, then modal.hide() & table.ajax.reload()
+                $.getJSON(url, function (memo) {
+                    $('#viewMemoNo').text(memo.memo_no || 'DRAFT');
+                    $('#viewMemoDate').text(memo.memo_date || '—');
+                    $('#viewMemoType').text(memo.memo_type_name || '—');
+                    $('#viewMemoStatus').text(memo.status_label || '—');
+                    $('#viewMemoTo').text(memo.addressed_to_label || '—');
+                    $('#viewMemoCc').text(memo.cc_text || '—');
+                    $('#viewMemoBy').text(memo.prepared_by_name || '—');
+                    $('#viewMemoSubject').text(memo.subject || '—');
+                    $('#viewMemoBody').text(memo.body || '');
+
+                    var modalEl = document.getElementById('memoViewModal');
+                    if (window.bootstrap && bootstrap.Modal) {
+                        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+                    } else {
+                        $('#memoViewModal').modal('show');
                     }
                 });
+            });
+
+            $('#conductTable').on('click', '.memo-edit-btn', function () {
+                var id = $(this).data('id');
+                window.location.href = "{{ route('pim.memo.edit', ['id' => '__ID__', 'layout' => 'side-menu']) }}".replace('__ID__', id);
             });
         });
     </script>

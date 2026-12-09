@@ -67,14 +67,14 @@
             </div>
         @endif
 
-        <div class="conduct-new-card" id="empPickCard" style="{{ !empty($selectedEmployee) ? 'display:none;' : '' }}">
+        <!-- <div class="conduct-new-card" id="empPickCard" style="{{ !empty($selectedEmployee) ? 'display:none;' : '' }}">
             <label for="empSearch" class="conduct-label d-block mb-2">Search employee</label>
             <div class="conduct-search-box">
                 <i data-feather="search" style="width:16px;"></i>
                 <input type="search" class="form-control" id="empSearch" placeholder="Search by employee name or code" autocomplete="off">
             </div>
             <div id="empResults" aria-live="polite"></div>
-        </div>
+        </div> -->
 
         <div class="conduct-new-card" id="empInfoCard" style="{{ !empty($selectedEmployee) ? '' : 'display:none;' }}">
             <div class="conduct-selected" id="empInfo"></div>

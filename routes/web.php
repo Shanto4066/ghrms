@@ -13,6 +13,7 @@ use App\Http\Controllers\Kpi\KpiController;
 use App\Http\Controllers\Kra\KraController;
 use App\Http\Controllers\PIM\pimController;
 use App\Http\Controllers\PIM\ConductController;
+use App\Http\Controllers\PIM\MemoController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\role\RoleController;
@@ -317,12 +318,13 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::post('/emp-profile-data-save', [pimController::class, 'emp_profile_data_store'])->name('emp-profile-own-data-store');
     Route::post('/jd-store', [pimController::class, 'emp_jd_data_store'])->name('jd.store');
 
-    Route::get('/memo', [ConductController::class, 'index'])->name('pim.memo.index');
-    Route::get('/memo/create', [ConductController::class, 'create'])->name('pim.memo.create');
+    Route::get('/memo', [MemoController::class, 'index'])->name('pim.memo.index');
+    Route::get('/memo/create', [MemoController::class, 'create'])->name('pim.memo.create');
     Route::get('/memo/search-employee', [ConductController::class, 'searchEmployee'])->name('pim.memo.search-employee');
-    Route::get('/memo/data', [ConductController::class, 'data'])->name('pim.memo.data');
+    Route::get('/memo/data', [MemoController::class, 'data'])->name('pim.memo.data');
+    Route::get('/memo/{id}', [MemoController::class, 'show'])->whereNumber('id')->name('pim.memo.show');
     Route::post('/memo', [ConductController::class, 'store'])->name('pim.memo.store');
-    Route::get('/memo/{id}/edit', [ConductController::class, 'edit'])->name('pim.memo.edit');
+    Route::get('/memo/{id}/edit', [MemoController::class, 'edit'])->whereNumber('id')->name('pim.memo.edit');
     Route::put('/memo/{id}', [ConductController::class, 'update'])->name('pim.memo.update');
 
     Route::post('/memo/translate-note', [ConductController::class, 'translateNote'])->name('pim.memo.translate-note');
