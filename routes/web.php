@@ -323,9 +323,13 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::get('/memo/search-employee', [ConductController::class, 'searchEmployee'])->name('pim.memo.search-employee');
     Route::get('/memo/data', [MemoController::class, 'data'])->name('pim.memo.data');
     Route::get('/memo/{id}', [MemoController::class, 'show'])->whereNumber('id')->name('pim.memo.show');
-    Route::post('/memo', [ConductController::class, 'store'])->name('pim.memo.store');
+    Route::get('/memo/{id}/recipients-data', [MemoController::class, 'recipientsData'])->whereNumber('id')->name('pim.memo.recipients-data');
+    Route::post('/memo/{id}/recipients/{recipientId}/acknowledge', [MemoController::class, 'acknowledge'])->whereNumber('id')->whereNumber('recipientId')->name('pim.memo.acknowledge');
+    Route::post('/memo/{id}/action', [MemoController::class, 'action'])->whereNumber('id')->name('pim.memo.action');
+    Route::delete('/memo/{id}', [MemoController::class, 'destroy'])->whereNumber('id')->name('pim.memo.destroy');
+    Route::post('/memo', [MemoController::class, 'store'])->name('pim.memo.store');
     Route::get('/memo/{id}/edit', [MemoController::class, 'edit'])->whereNumber('id')->name('pim.memo.edit');
-    Route::put('/memo/{id}', [ConductController::class, 'update'])->name('pim.memo.update');
+    Route::put('/memo/{id}', [MemoController::class, 'update'])->whereNumber('id')->name('pim.memo.update');
 
     Route::post('/memo/translate-note', [ConductController::class, 'translateNote'])->name('pim.memo.translate-note');
     Route::get('/settings/memo-type', [MemoTypeController::class, 'index'])->name('memo-type.index');

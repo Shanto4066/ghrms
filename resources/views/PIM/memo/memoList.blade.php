@@ -134,6 +134,11 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             font-size: 14px;
         }
+        .action-btn[disabled] {
+            opacity: 0.5;
+            pointer-events: none;
+            cursor: not-allowed;
+        }
         @media (max-width: 767.98px) {
             .conduct-container { padding: 8px; }
             .conduct-card { padding: 14px; }
@@ -372,7 +377,7 @@
                             if (type !== 'display') return label;
 
                             var style = statusStyles[data] || 'background:#eef0f6;color:#3a3f4d;';
-                            return '<span class="badge rounded-pill px-2 py-1" style="' + style + 'font-weight:600;">' +
+                            return '<span class="badge rounded-pill px-2 py-2" style="' + style + 'font-weight:600; font-size:0.875em;">' +
                                 escapeHtml(label) +
                                 '</span>';
                         }
@@ -385,6 +390,8 @@
                         render: function (data, type, row) {
                             if (type !== 'display') return '';
 
+                            var isDraft = String(row.status || '') === 'draft';
+
                             return ActionButton.group([
                                 {
                                     type: 'view',
@@ -396,9 +403,9 @@
                                 {
                                     type: 'edit',
                                     href: 'javascript:void(0);',
-                                    tooltip: 'Edit',
+                                    tooltip: isDraft ? 'Edit' : 'Editing is disabled for non-draft memos',
                                     className: 'memo-edit-btn',
-                                    attr: 'data-id="' + row.id + '"'
+                                    attr: 'data-id="' + row.id + '"' + (isDraft ? '' : ' disabled')
                                 }
                             ]);
                         }
@@ -413,6 +420,19 @@
                     search: '',
                     searchPlaceholder: 'Search anything...',
                     loadingRecords: 'Loading...',
+                },
+                drawCallback: function () {
+                    if (typeof tippy === 'function') {
+                        document.querySelectorAll('#conductTable [data-tippy-content]').forEach(function (el) {
+                            if (!el._tippy) {
+                                tippy(el, {
+                                    theme: 'custom',
+                                    animation: 'scale',
+                                    arrow: true
+                                });
+                            }
+                        });
+                    }
                 }
             });
 
@@ -427,29 +447,15 @@
 
             $('#conductTable').on('click', '.memo-view-btn', function () {
                 var id = $(this).data('id');
-                var url = "{{ route('pim.memo.show', ['id' => '__ID__']) }}".replace('__ID__', id);
-
-                $.getJSON(url, function (memo) {
-                    $('#viewMemoNo').text(memo.memo_no || 'DRAFT');
-                    $('#viewMemoDate').text(memo.memo_date || '—');
-                    $('#viewMemoType').text(memo.memo_type_name || '—');
-                    $('#viewMemoStatus').text(memo.status_label || '—');
-                    $('#viewMemoTo').text(memo.addressed_to_label || '—');
-                    $('#viewMemoCc').text(memo.cc_text || '—');
-                    $('#viewMemoBy').text(memo.prepared_by_name || '—');
-                    $('#viewMemoSubject').text(memo.subject || '—');
-                    $('#viewMemoBody').text(memo.body || '');
-
-                    var modalEl = document.getElementById('memoViewModal');
-                    if (window.bootstrap && bootstrap.Modal) {
-                        bootstrap.Modal.getOrCreateInstance(modalEl).show();
-                    } else {
-                        $('#memoViewModal').modal('show');
-                    }
-                });
+                window.location.href = "{{ route('pim.memo.show', ['id' => '__ID__', 'layout' => 'side-menu']) }}".replace('__ID__', id);
             });
 
+            // $('#conductTable').on('click', '.memo-edit-btn', function () {
+            //     var id = $(this).data('id');
+            //     window.location.href = "{{ route('pim.memo.edit', ['id' => '__ID__', 'layout' => 'side-menu']) }}".replace('__ID__', id);
+            // });
             $('#conductTable').on('click', '.memo-edit-btn', function () {
+                if ($(this).is('[disabled]')) return;
                 var id = $(this).data('id');
                 window.location.href = "{{ route('pim.memo.edit', ['id' => '__ID__', 'layout' => 'side-menu']) }}".replace('__ID__', id);
             });

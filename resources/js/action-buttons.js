@@ -42,6 +42,11 @@
             icon: 'fa-solid fa-check',
             defaultTooltip: 'Approve'
         },
+        acknowledge: {
+            className: 'action-btn-success',
+            icon: 'fa-solid fa-check-double',
+            defaultTooltip: 'Acknowledge'
+        },
         sync: {
             className: 'action-btn-warning',
             icon: 'fa-solid fa-rotate',
