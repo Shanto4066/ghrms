@@ -491,14 +491,14 @@
                         <td class="header-left">
                             <div class="header">
                                 <div class="company-name">
-                                    {{ $companyInfo ? $companyInfo->bu_name ?? ($companyInfo->sbu_name ?? $companyInfo->brand_name) : 'Company Name' }}
+                                    {{ $companyInfo ? $companyInfo->bu_name ?? $companyInfo->sbu_name ?? $companyInfo->brand_name ?? 'Company Name' : 'Company Name' }}
                                 </div>
                                 <div class="document-title">
                                     {{ $reportHeading ?? 'Pay Bill - ' . \Carbon\Carbon::parse($salaryProcessM->process_date)->format('M-Y') }}
                                 </div>
                                 <div class="address-row">
                                     <div class="company-address">
-                                        {{ $companyInfo ? Str::title($companyInfo->bu_full_address ?? ($companyInfo->sbu_full_address ?? $companyInfo->brand_full_address)) : 'Company Address' }}
+                                        {{ $companyInfo ? Str::title($companyInfo->bu_full_address ?? $companyInfo->sbu_full_address ?? $companyInfo->brand_full_address ?? '') : 'Company Address' }}
                                     </div>
                                 </div>
                             </div>
