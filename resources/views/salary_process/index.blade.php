@@ -282,6 +282,29 @@
                 max-width: none;
             }
 
+            .ptools .field .select2-container--default .select2-selection--single {
+                height: 42px;
+                border: 1px solid #c9cde0;
+                border-radius: 8px;
+                background: #fff;
+                box-sizing: border-box;
+            }
+
+            .ptools .field .select2-container--default
+            .select2-selection--single .select2-selection__rendered {
+                color: var(--ink);
+                font-size: 14px;
+                line-height: 40px;
+                padding-left: 10px;
+                padding-right: 30px;
+            }
+
+            .ptools .field .select2-container--default
+            .select2-selection--single .select2-selection__arrow {
+                height: 40px;
+                right: 8px;
+            }
+
             .plist {
                 border: 1px solid var(--line);
                 border-radius: 10px;
@@ -639,7 +662,7 @@
 
         const P_LABEL = {
             none: 'Not processed',
-            processed: 'Processed, waiting for approval',
+            processed: 'Processed',
             rejected: 'Rejected',
             approved: 'Approved',
             loading: 'Loading…',
@@ -779,7 +802,7 @@
 
             // Only allow selection after the database statuses for this run load.
             const statusesReady = payrollStatusesReady();
-            const ready = statusesReady ? shown.filter(c => pStatusOf(c.id) !== 'approved') : [];
+            const ready = statusesReady ? shown.filter(c => pStatusOf(c.id) === 'none') : [];
 
             $empty.toggle(shown.length === 0);
             $count.text(shown.length + ' company' + (shown.length !== 1 ? 'ies' : ''));
@@ -797,16 +820,18 @@
             }
 
             // Remove selections that became approved
-            P_STATE.sel.forEach(id => {
-                if (pStatusOf(id) === 'approved') {
-                    P_STATE.sel.delete(id);
-                }
-            });
+            if (statusesReady) {
+                P_STATE.sel.forEach(id => {
+                    if (pStatusOf(id) !== 'none') {
+                        P_STATE.sel.delete(id);
+                    }
+                });
+            }
 
             $rows.empty();
             shown.forEach(function(c) {
                 const st = pStatusOf(c.id);
-                const locked = st === 'approved';
+                const locked = st !== 'none';
                 const on = P_STATE.sel.has(c.id);
                 const empCount = c.empCount != null ? c.empCount : '—';
 
@@ -819,7 +844,6 @@
                     (c.id.indexOf('-') > 0 ? ' <span class="pill">' + c.id.split('-')[0] + '</span>' : '') + '</span>' +
                     '<span class="r num">' + empCount + '</span>' +
                     '<span><span class="pst ' + st + '">' + P_LABEL[st] + '</span>' +
-                    (locked ? '<span class="pnote">Undo the approval to process again</span>' : '') +
                     '</span>' +
                     '</label>';
 
@@ -921,9 +945,9 @@
                 P_STATE.confirm = false;
                 P_STATE.sel.clear();
                 if ($(this).val() === 'Bonus') {
-                    $('#bonus-type-group').show();
+                    $('#bonus-type-group').prop('hidden', false);
                 } else {
-                    $('#bonus-type-group').hide();
+                    $('#bonus-type-group').prop('hidden', true);
                     P_STATE.bonus = '';
                     $('#bonus_type').val('').trigger('change.select2');
                 }
@@ -957,7 +981,7 @@
 
                 const ready = companies.filter(c =>
                     (!search || c.text.toLowerCase().includes(search)) &&
-                    pStatusOf(c.id) !== 'approved'
+                    pStatusOf(c.id) === 'none'
                 );
 
                 if ($(this).prop('checked')) {
