@@ -1003,11 +1003,20 @@
                     });
                 };
             };
-            var confetti = new confetti.Context("confetti");
-            confetti.start();
-            window.addEventListener("resize", function(event) {
-                confetti.resize();
-            });
+            // var confetti = new confetti.Context("confetti");
+            // confetti.start();
+            // window.addEventListener("resize", function(event) {
+            //     confetti.resize();
+            // });
+
+            if (document.getElementById("confetti")) {
+                var confetti = new confetti.Context("confetti");
+                confetti.start();
+
+                window.addEventListener("resize", function() {
+                    confetti.resize();
+                });
+            }
         });
     </script>
     <script>
