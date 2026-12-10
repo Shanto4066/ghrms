@@ -611,6 +611,8 @@
         $totalPf       = $totalPfSum > 0        ? $en2bn(number_format($totalPfSum, 0))        : '—';
         $employerPf    = $employerPfSum > 0     ? $en2bn(number_format($employerPfSum, 0))     : '—';
         $allDeductions = $allDeductionsSum > 0  ? $en2bn(number_format($allDeductionsSum, 0))  : '—';
+        $workerpf      = $workerPfSum > 0       ? $en2bn(number_format($workerPfSum, 0))       : '—';
+
 
         $effDate      = $row->effective_from ? $formatDateBn($row->effective_from) : '—';
         $rowDesigBn   = !empty($row->desig_name_bn) ? $row->desig_name_bn : (!empty($row->desig_name) ? $row->desig_name : $desigBn);
@@ -626,7 +628,7 @@
             'bonus'         => '—',
             'allowAmt'      => $allowAmt,
             'totalPf'       => $totalPf,
-            'allDeductions' => $allDeductions,
+            'allDeductions' => $workerpf,
             'employerPf'    => $employerPf,
         ]);
     }
