@@ -5,7 +5,7 @@
     $defaultAudience = old('audience_type', $isEdit ? $memo->audience_type : 'individual');
     $defaultTemplateId = old('memo_template_id', $isEdit ? $memo->memo_template_id : '');
     $defaultDeptId = old('department_id', $isEdit ? $memo->department_id : '');
-    $defaultSbuId = old('sbu_id', $selectedSbuId ?? '');
+    $defaultCompanyKey = old('company_key', $selectedCompanyKey ?? '');
     $initialRecipients = !empty($oldSelectedRecipients) ? $oldSelectedRecipients : ($selectedRecipients ?? []);
 @endphp
 @section('subhead')
@@ -279,15 +279,20 @@
                 <!-- Company picker -->
                 <div id="audCompanyWrap" class="row g-3" style="{{ $defaultAudience === 'company' ? '' : 'display:none;' }}">
                     <div class="col-md-6">
-                        <label for="sbuId" class="conduct-label mb-1">Select company <span class="text-danger">*</span></label>
-                        <select class="form-select conduct-field" id="sbuId" name="sbu_id">
+                        <label for="companyKey" class="conduct-label mb-1">Select company <span class="text-danger">*</span></label>
+                        <select class="form-select conduct-field" id="companyKey" name="company_key">
                             <option value="">Choose company...</option>
-                            @foreach ($companies as $company)
-                                <option value="{{ $company->id }}" {{ (string) $defaultSbuId === (string) $company->id ? 'selected' : '' }}>
-                                    {{ $company->sbu_name }}
-                                </option>
+                            @foreach (['BU' => 'Business Units', 'SBU' => 'Sub Business Units', 'BO' => 'Brand Offices'] as $companyType => $companyTypeLabel)
+                                <optgroup label="{{ $companyTypeLabel }}">
+                                    @foreach ($companies[$companyType] as $company)
+                                        <option value="{{ $companyType }}:{{ $company['id'] }}" {{ (string) $defaultCompanyKey === ($companyType . ':' . $company['id']) ? 'selected' : '' }}>
+                                            {{ $company['name'] }}
+                                        </option>
+                                    @endforeach
+                                </optgroup>
                             @endforeach
                         </select>
+                        @error('company_key')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
                     </div>
                 </div>
 
@@ -321,14 +326,26 @@
                         @error('subject')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
                     <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label for="memoSubjectBn" class="conduct-label mb-0">Subject (Bangla)</label>
+                            <button type="button" class="btn btn-sm btn-outline-primary" id="translateSubjectBtn">
+                                Translate to Bangla
+                            </button>
+                        </div>
+                        <input type="text" class="form-control conduct-field @error('subject_bn') is-invalid @enderror"
+                            id="memoSubjectBn" name="subject_bn" value="{{ old('subject_bn', $isEdit ? $memo->subject_bn : '') }}">
+                        @error('subject_bn')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        <div class="text-danger small mt-1 d-none" id="translateSubjectError"></div>
+                    </div>
+                    <div class="col-12">
                         <label for="memoBodyEditor" class="conduct-label mb-1">Body <span class="text-danger">*</span></label>
-                        <div class="memo-editor @error('body') border-danger @enderror">
+                        <div class="memo-editor @error('body') border-danger @enderror" id="memoBodyWrap">
                             <div class="memo-editor-toolbar">
                                 <button type="button" title="Bold" data-cmd="bold"><b>B</b></button>
                                 <button type="button" title="Italic" data-cmd="italic"><i>I</i></button>
-                                <button type="button" title="Numbered list" data-cmd="insertOrderedList" id="numListBtn">1. List</button>
-                                <button type="button" title="Bulleted list" data-cmd="insertUnorderedList" id="bulletListBtn">&bull; List</button>
-                                <select id="insField" class="form-select form-select-sm border-0 bg-transparent fw-semibold text-primary w-auto">
+                                <button type="button" title="Numbered list" data-cmd="insertOrderedList">1. List</button>
+                                <button type="button" title="Bulleted list" data-cmd="insertUnorderedList">&bull; List</button>
+                                <select class="memo-insert-field form-select form-select-sm border-0 bg-transparent fw-semibold text-primary w-auto">
                                     <option value="">+ Insert field</option>
                                     <option value="{employee_name}">{employee_name}</option>
                                     <option value="{employee_id}">{employee_id}</option>
@@ -341,6 +358,33 @@
                         </div>
                         @error('body')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
                         <div class="conduct-result-meta mt-1">Fields such as {employee_name} fill in per recipient when the memo is issued.</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label for="memoBodyBnEditor" class="conduct-label mb-0">Body (Bangla)</label>
+                            <button type="button" class="btn btn-sm btn-outline-primary" id="translateBodyBtn">
+                                Translate to Bangla
+                            </button>
+                        </div>
+                        <div class="memo-editor @error('body_bn') border-danger @enderror" id="memoBodyBnWrap">
+                            <div class="memo-editor-toolbar">
+                                <button type="button" title="Bold" data-cmd="bold"><b>B</b></button>
+                                <button type="button" title="Italic" data-cmd="italic"><i>I</i></button>
+                                <button type="button" title="Numbered list" data-cmd="insertOrderedList">1. List</button>
+                                <button type="button" title="Bulleted list" data-cmd="insertUnorderedList">&bull; List</button>
+                                <select class="memo-insert-field form-select form-select-sm border-0 bg-transparent fw-semibold text-primary w-auto">
+                                    <option value="">+ Insert field</option>
+                                    <option value="{employee_name}">{employee_name}</option>
+                                    <option value="{employee_id}">{employee_id}</option>
+                                    <option value="{designation}">{designation}</option>
+                                    <option value="{department}">{department}</option>
+                                </select>
+                            </div>
+                            <div id="memoBodyBnEditor" class="memo-editor-surface" role="textbox" aria-multiline="true" aria-label="Memo body Bangla"></div>
+                            <textarea class="d-none" id="memoBodyBn" name="body_bn">{{ old('body_bn', $isEdit ? $memo->body_bn : '') }}</textarea>
+                        </div>
+                        @error('body_bn')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
+                        <div class="text-danger small mt-1 d-none" id="translateBodyError"></div>
                     </div>
                 </div>
             </div>
@@ -543,8 +587,8 @@
                     var deptId = $('#departmentId').val();
                     count = deptId ? (parseInt(departmentCounts[deptId] || 0, 10)) : 0;
                 } else if (aud === 'company') {
-                    var sbuId = $('#sbuId').val();
-                    count = sbuId ? (parseInt(companyCounts[sbuId] || 0, 10)) : 0;
+                    var companyKey = $('#companyKey').val();
+                    count = companyKey ? (parseInt(companyCounts[companyKey] || 0, 10)) : 0;
                 } else if (aud === 'all_employees') {
                     count = allEmployeesCount;
                 }
@@ -588,64 +632,110 @@
                 $('#empResults').html(html);
             }
 
-            var editorEl = document.getElementById('memoBodyEditor');
-            editorEl.setAttribute('contenteditable', 'true');
-            var savedRange = null;
+            function createRichEditor(wrapSelector, editorId, textareaId) {
+                var $wrap = $(wrapSelector);
+                var editorEl = document.getElementById(editorId);
+                var $textarea = $('#' + textareaId);
+                var savedRange = null;
 
-            function saveEditorSelection() {
-                var sel = window.getSelection();
-                if (!sel || sel.rangeCount === 0) return;
-                var range = sel.getRangeAt(0);
-                if (editorEl.contains(range.commonAncestorContainer)) {
-                    savedRange = range.cloneRange();
+                if (window.CKEDITOR && CKEDITOR.instances && CKEDITOR.instances[editorId]) {
+                    CKEDITOR.instances[editorId].destroy(true);
                 }
-            }
+                editorEl.setAttribute('contenteditable', 'true');
 
-            function restoreEditorSelection() {
-                editorEl.focus();
-                if (!savedRange) return;
-                var sel = window.getSelection();
-                sel.removeAllRanges();
-                sel.addRange(savedRange);
-            }
-
-            function syncEditorToTextarea() {
-                var text = (editorEl.textContent || '').replace(/\u00A0/g, ' ').trim();
-                var hasHtmlContent = editorEl.innerHTML.trim() !== '' && (text !== '' || /<(ol|ul|li|b|strong|i|em)/i.test(editorEl.innerHTML));
-                $('#memoBody').val(hasHtmlContent ? editorEl.innerHTML : '');
-            }
-
-            function setEditorContent(raw) {
-                var val = raw == null ? '' : String(raw);
-                if (/<[a-z][\s\S]*>/i.test(val)) {
-                    editorEl.innerHTML = val;
-                } else {
-                    editorEl.innerHTML = escapeHtml(val).replace(/\r?\n/g, '<br>');
-                }
-                syncEditorToTextarea();
-            }
-
-            function updateToolbarState() {
-                $('[data-cmd]').each(function () {
-                    var cmd = $(this).data('cmd');
-                    var active = false;
-                    try {
-                        active = document.queryCommandState(cmd);
-                    } catch (e) {
-                        active = false;
+                function saveSelection() {
+                    var sel = window.getSelection();
+                    if (!sel || sel.rangeCount === 0) return;
+                    var range = sel.getRangeAt(0);
+                    if (editorEl.contains(range.commonAncestorContainer)) {
+                        savedRange = range.cloneRange();
                     }
-                    $(this).toggleClass('active', !!active);
+                }
+
+                function restoreSelection() {
+                    editorEl.focus();
+                    if (!savedRange) return;
+                    var sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(savedRange);
+                }
+
+                function syncToTextarea() {
+                    var text = (editorEl.textContent || '').replace(/\u00A0/g, ' ').trim();
+                    var hasHtml = editorEl.innerHTML.trim() !== '' && (text !== '' || /<(ol|ul|li|b|strong|i|em)/i.test(editorEl.innerHTML));
+                    $textarea.val(hasHtml ? editorEl.innerHTML : '');
+                }
+
+                function setContent(raw) {
+                    var val = raw == null ? '' : String(raw);
+                    if (/<[a-z][\s\S]*>/i.test(val)) {
+                        editorEl.innerHTML = val;
+                    } else {
+                        editorEl.innerHTML = escapeHtml(val).replace(/\r?\n/g, '<br>');
+                    }
+                    syncToTextarea();
+                }
+
+                function updateToolbarState() {
+                    $wrap.find('[data-cmd]').each(function () {
+                        var cmd = $(this).data('cmd');
+                        var active = false;
+                        try {
+                            active = document.queryCommandState(cmd);
+                        } catch (e) {
+                            active = false;
+                        }
+                        $(this).toggleClass('active', !!active);
+                    });
+                }
+
+                function insertAtCursor(text) {
+                    restoreSelection();
+                    if (!document.execCommand('insertText', false, text)) {
+                        editorEl.innerHTML += escapeHtml(text);
+                    }
+                    saveSelection();
+                    syncToTextarea();
+                }
+
+                $(editorEl).on('input keyup mouseup focus', function () {
+                    saveSelection();
+                    syncToTextarea();
+                    updateToolbarState();
                 });
+
+                $wrap.find('.memo-editor-toolbar button[data-cmd]').on('mousedown', function (e) {
+                    e.preventDefault();
+                    var cmd = $(this).data('cmd');
+                    restoreSelection();
+                    document.execCommand(cmd, false, null);
+                    saveSelection();
+                    syncToTextarea();
+                    updateToolbarState();
+                });
+
+                $wrap.find('.memo-insert-field').on('change', function () {
+                    var val = $(this).val();
+                    if (val) {
+                        insertAtCursor(val);
+                        $(this).val('');
+                    }
+                });
+
+                setContent($textarea.val());
+
+                return {
+                    el: editorEl,
+                    sync: syncToTextarea,
+                    setContent: setContent,
+                    getPlainText: function () {
+                        return (editorEl.innerText || editorEl.textContent || '').trim();
+                    }
+                };
             }
 
-            function insertAtCursor(text) {
-                restoreEditorSelection();
-                if (!document.execCommand('insertText', false, text)) {
-                    editorEl.innerHTML += escapeHtml(text);
-                }
-                saveEditorSelection();
-                syncEditorToTextarea();
-            }
+            var enBodyEditor = createRichEditor('#memoBodyWrap', 'memoBodyEditor', 'memoBody');
+            var bnBodyEditor = createRichEditor('#memoBodyBnWrap', 'memoBodyBnEditor', 'memoBodyBn');
 
             $('#typePills').on('click', '.memo-pill-btn', function () {
                 $('#typePills .memo-pill-btn').removeClass('active');
@@ -656,14 +746,14 @@
             $('#audPills').on('click', '.memo-pill-btn', function () {
                 var aud = $(this).data('aud');
                 var typeName = activeTypeName();
-                if (isIndividualOnlyType(typeName) && aud !== 'individual') {
-                    alert(typeName + ' memos can only be addressed to an individual employee.');
-                    return;
-                }
+                // if (isIndividualOnlyType(typeName) && aud !== 'individual') {
+                //     alert(typeName + ' memos can only be addressed to an individual employee.');
+                //     return;
+                // }
                 setAudience(aud);
             });
 
-            $('#departmentId, #sbuId').on('change', updateReachText);
+            $('#departmentId, #companyKey').on('change', updateReachText);
 
             $('#memoTemplateId').on('change', function () {
                 var tplId = $(this).val();
@@ -673,7 +763,7 @@
                 var found = templates.find(function (t) { return String(t.id) === String(tplId); });
                 if (found) {
                     $('#memoSubject').val(found.subject || '');
-                    setEditorContent(found.body || '');
+                    enBodyEditor.setContent(found.body || '');
                 }
             });
 
@@ -714,35 +804,67 @@
                 renderRecipientChips();
             });
 
-            $(editorEl).on('input keyup mouseup focus', function () {
-                saveEditorSelection();
-                syncEditorToTextarea();
-                updateToolbarState();
-            });
+            function translateField($btn, $error, text, emptyMessage, onSuccess) {
+                $error.addClass('d-none').text('');
 
-            $('.memo-editor-toolbar button[data-cmd]').on('mousedown', function (e) {
-                e.preventDefault();
-                var cmd = $(this).data('cmd');
-                restoreEditorSelection();
-                document.execCommand(cmd, false, null);
-                saveEditorSelection();
-                syncEditorToTextarea();
-                updateToolbarState();
-            });
-
-            $('#insField').on('change', function () {
-                var val = $(this).val();
-                if (val) {
-                    insertAtCursor(val);
-                    $(this).val('');
+                if (!text) {
+                    $error.removeClass('d-none').text(emptyMessage);
+                    return;
                 }
+
+                var originalHtml = $btn.html();
+                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Translating...');
+
+                $.ajax({
+                    url: '{{ route("pim.memo.translate") }}',
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        text: text
+                    }
+                }).done(function (res) {
+                    if (res && typeof res.translated === 'string') {
+                        onSuccess(res.translated);
+                    } else {
+                        $error.removeClass('d-none').text('No translation returned. Please try again.');
+                    }
+                }).fail(function () {
+                    $error.removeClass('d-none').text('Could not translate text. Please try again.');
+                }).always(function () {
+                    $btn.prop('disabled', false).html(originalHtml);
+                });
+            }
+
+            $('#translateSubjectBtn').on('click', function () {
+                var text = $('#memoSubject').val().trim();
+                translateField(
+                    $(this),
+                    $('#translateSubjectError'),
+                    text,
+                    'Please enter a subject first.',
+                    function (translated) { $('#memoSubjectBn').val(translated); }
+                );
+                if (!text) $('#memoSubject').trigger('focus');
+            });
+
+            $('#translateBodyBtn').on('click', function () {
+                var text = enBodyEditor.getPlainText();
+                translateField(
+                    $(this),
+                    $('#translateBodyError'),
+                    text,
+                    'Please enter a memo body first.',
+                    function (translated) { bnBodyEditor.setContent(translated); }
+                );
+                if (!text) enBodyEditor.el.focus();
             });
 
             function submitWithAction(action) {
-                syncEditorToTextarea();
+                enBodyEditor.sync();
+                bnBodyEditor.sync();
                 if (!$('#memoBody').val().trim()) {
                     alert('Please enter the memo body.');
-                    editorEl.focus();
+                    enBodyEditor.el.focus();
                     return;
                 }
                 $('#submitAction').val(action);
@@ -759,10 +881,9 @@
 
             if ($.fn.select2) {
                 $('#departmentId').select2({ placeholder: 'Choose department...', allowClear: true, width: '100%' });
-                $('#sbuId').select2({ placeholder: 'Choose company...', allowClear: true, width: '100%' });
+                $('#companyKey').select2({ placeholder: 'Choose company...', allowClear: true, width: '100%' });
             }
 
-            setEditorContent($('#memoBody').val());
             applyTypeState(!isEdit && !{{ old('memo_type_id') ? 'true' : 'false' }});
             renderRecipientChips();
             setAudience($('#audienceType').val());

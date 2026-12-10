@@ -13,9 +13,11 @@ use App\Models\company\company_bu_levels;
 use App\Models\company\company_sbu_levels;
 use App\Models\departments;
 use App\Models\emp\Emp;
+use App\Services\TranslationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Throwable;
 
 class MemoController extends Controller
 {
@@ -89,6 +91,7 @@ class MemoController extends Controller
     {
         $validated = $this->validateMemoRequest($request);
         $targetEmpIds = $this->resolveRecipientEmployeeIds($validated);
+        $companyAudience = $this->companyAudienceValues($validated);
 
         if (empty($targetEmpIds)) {
             return back()
@@ -100,17 +103,21 @@ class MemoController extends Controller
         $status = $isSubmit ? Memo::STATUS_PENDING_APPROVAL : Memo::STATUS_DRAFT;
         $addressedToLabel = $this->buildAddressedToLabel($validated, $targetEmpIds);
 
-        DB::transaction(function () use ($validated, $targetEmpIds, $status, $isSubmit, $addressedToLabel) {
+        DB::transaction(function () use ($validated, $targetEmpIds, $companyAudience, $status, $isSubmit, $addressedToLabel) {
             $memo = Memo::create([
                 'memo_date'               => $validated['memo_date'],
                 'memo_type_id'            => $validated['memo_type_id'],
                 'memo_template_id'        => $validated['memo_template_id'] ?? null,
                 'audience_type'           => $validated['audience_type'],
                 'department_id'           => $validated['audience_type'] === 'department' ? ($validated['department_id'] ?? null) : null,
+                'company_type'            => $companyAudience['company_type'],
+                'company_id'              => $companyAudience['company_id'],
                 'addressed_to_label'      => $addressedToLabel,
                 'cc_text'                 => $validated['cc_text'] ?? null,
                 'subject'                 => $validated['subject'],
+                'subject_bn'              => $validated['subject_bn'] ?? null,
                 'body'                    => $validated['body'],
+                'body_bn'                 => $validated['body_bn'] ?? null,
                 'require_acknowledgement' => (bool) ($validated['require_acknowledgement'] ?? false),
                 'is_confidential'         => (bool) ($validated['is_confidential'] ?? false),
                 'notify_portal_email'     => (bool) ($validated['notify_portal_email'] ?? false),
@@ -175,16 +182,32 @@ class MemoController extends Controller
             ]);
         }
 
+        $companyNames = $this->companyNameMaps();
+        $audienceSummary = match ($memo->audience_type) {
+            'individual' => null,
+            'department' => optional($memo->department)->depart_name ?? 'Department',
+            'company' => $memo->company_type && $memo->company_id
+                ? $memo->company_type . ' · ' . ($companyNames[$memo->company_type][$memo->company_id] ?? 'Company')
+                : 'Company',
+            'all_employees' => 'All employees',
+            default => ucfirst(str_replace('_', ' ', (string) $memo->audience_type)),
+        };
+
         return view('PIM.memo.memoView', [
             'layout'       => $request->query('layout', 'side-menu'),
             'memo'         => $memo,
             'statusLabels' => self::STATUS_LABELS,
+            'audienceSummary' => $audienceSummary,
         ]);
     }
 
     public function recipientsData(Request $request, $id)
     {
         $memo = Memo::findOrFail($id);
+        if ($memo->audience_type !== 'individual') {
+            return response()->json(['data' => []]);
+        }
+
         $companyNames = $this->companyNameMaps();
 
         $recipients = MemoRecipient::with([
@@ -415,11 +438,13 @@ class MemoController extends Controller
                 ->all();
         }
 
-        $selectedSbuId = null;
+        $selectedCompanyKey = $memo->company_type && $memo->company_id
+            ? $memo->company_type . ':' . $memo->company_id
+            : null;
         if ($memo->audience_type === 'company') {
             $firstEmp = optional($memo->recipients->first())->employee;
-            if ($firstEmp && $firstEmp->company_type === 'SBU') {
-                $selectedSbuId = $firstEmp->company_id;
+            if (!$selectedCompanyKey && $firstEmp && in_array($firstEmp->company_type, ['BU', 'SBU', 'BO'], true)) {
+                $selectedCompanyKey = $firstEmp->company_type . ':' . $firstEmp->company_id;
             }
         }
 
@@ -427,7 +452,7 @@ class MemoController extends Controller
             'layout'             => $request->query('layout', 'side-menu'),
             'memo'               => $memo,
             'selectedRecipients' => $selectedRecipients,
-            'selectedSbuId'      => $selectedSbuId,
+            'selectedCompanyKey' => $selectedCompanyKey,
         ], $this->formOptionsData($request)));
     }
 
@@ -436,6 +461,7 @@ class MemoController extends Controller
         $memo = Memo::findOrFail($id);
         $validated = $this->validateMemoRequest($request);
         $targetEmpIds = $this->resolveRecipientEmployeeIds($validated);
+        $companyAudience = $this->companyAudienceValues($validated);
 
         if (empty($targetEmpIds)) {
             return back()
@@ -449,17 +475,21 @@ class MemoController extends Controller
             : ($memo->status === Memo::STATUS_PENDING_APPROVAL ? Memo::STATUS_DRAFT : $memo->status);
         $addressedToLabel = $this->buildAddressedToLabel($validated, $targetEmpIds);
 
-        DB::transaction(function () use ($memo, $validated, $targetEmpIds, $status, $isSubmit, $addressedToLabel) {
+        DB::transaction(function () use ($memo, $validated, $targetEmpIds, $companyAudience, $status, $isSubmit, $addressedToLabel) {
             $memo->update([
                 'memo_date'               => $validated['memo_date'],
                 'memo_type_id'            => $validated['memo_type_id'],
                 'memo_template_id'        => $validated['memo_template_id'] ?? null,
                 'audience_type'           => $validated['audience_type'],
                 'department_id'           => $validated['audience_type'] === 'department' ? ($validated['department_id'] ?? null) : null,
+                'company_type'            => $companyAudience['company_type'],
+                'company_id'              => $companyAudience['company_id'],
                 'addressed_to_label'      => $addressedToLabel,
                 'cc_text'                 => $validated['cc_text'] ?? null,
                 'subject'                 => $validated['subject'],
+                'subject_bn'              => $validated['subject_bn'] ?? null,
                 'body'                    => $validated['body'],
+                'body_bn'                 => $validated['body_bn'] ?? null,
                 'require_acknowledgement' => (bool) ($validated['require_acknowledgement'] ?? false),
                 'is_confidential'         => (bool) ($validated['is_confidential'] ?? false),
                 'notify_portal_email'     => (bool) ($validated['notify_portal_email'] ?? false),
@@ -487,6 +517,26 @@ class MemoController extends Controller
             ->with('success', $isSubmit ? 'Memo updated and submitted for approval.' : 'Memo updated successfully.');
     }
 
+    public function translateText(Request $request, TranslationService $translationService)
+    {
+        $validated = $request->validate([
+            'text' => ['nullable', 'string', 'max:10000'],
+        ]);
+
+        $text = trim($validated['text'] ?? '');
+        if ($text === '') {
+            return response()->json(['translated' => '']);
+        }
+
+        try {
+            $translated = $translationService->translate($text, 'en', 'bn');
+
+            return response()->json(['translated' => $translated]);
+        } catch (Throwable $e) {
+            return response()->json(['message' => 'Translation failed.'], 502);
+        }
+    }
+
     private function formOptionsData(Request $request): array
     {
         $memoTypes = MemoType::where('status', true)
@@ -500,8 +550,14 @@ class MemoController extends Controller
         $departments = departments::orderBy('depart_name')
             ->get(['id', 'depart_name']);
 
-        $companies = company_sbu_levels::orderBy('sbu_name')
-            ->get(['id', 'sbu_name']);
+        $companies = [
+            'BU' => company_bu_levels::orderBy('bu_name')->get(['id', 'bu_name'])
+                ->map(fn ($company) => ['id' => $company->id, 'name' => $company->bu_name]),
+            'SBU' => company_sbu_levels::orderBy('sbu_name')->get(['id', 'sbu_name'])
+                ->map(fn ($company) => ['id' => $company->id, 'name' => $company->sbu_name]),
+            'BO' => company_brand_levels::orderBy('brand_name')->get(['id', 'brand_name'])
+                ->map(fn ($company) => ['id' => $company->id, 'name' => $company->brand_name]),
+        ];
 
         $allEmployeesCount = Emp::where('status', 'Active')->count();
 
@@ -513,11 +569,12 @@ class MemoController extends Controller
             ->all();
 
         $companyCounts = Emp::where('status', 'Active')
-            ->where('company_type', 'SBU')
+            ->whereIn('company_type', ['BU', 'SBU', 'BO'])
             ->whereNotNull('company_id')
-            ->selectRaw('company_id, COUNT(*) as total')
-            ->groupBy('company_id')
-            ->pluck('total', 'company_id')
+            ->selectRaw('company_type, company_id, COUNT(*) as total')
+            ->groupBy('company_type', 'company_id')
+            ->get()
+            ->mapWithKeys(fn ($row) => [$row->company_type . ':' . $row->company_id => (int) $row->total])
             ->all();
 
         $oldRecipientIds = collect($request->old('recipient_emp_ids', []))->filter()->map('intval')->all();
@@ -554,10 +611,31 @@ class MemoController extends Controller
             'recipient_emp_ids'       => ['required_if:audience_type,individual', 'array'],
             'recipient_emp_ids.*'     => ['integer', Rule::exists('emps', 'id')],
             'department_id'           => ['required_if:audience_type,department', 'nullable', 'integer', Rule::exists('departments', 'id')],
-            'sbu_id'                  => ['required_if:audience_type,company', 'nullable', 'integer', Rule::exists('company_sbu_levels', 'id')],
+            'company_key'             => [
+                'required_if:audience_type,company',
+                'nullable',
+                'regex:/^(BU|SBU|BO):[1-9][0-9]*$/',
+                function ($attribute, $value, $fail) {
+                    if (!$value || !preg_match('/^(BU|SBU|BO):([1-9][0-9]*)$/', $value, $matches)) {
+                        return;
+                    }
+
+                    $table = [
+                        'BU' => 'company_bu_levels',
+                        'SBU' => 'company_sbu_levels',
+                        'BO' => 'company_brand_levels',
+                    ][$matches[1]];
+
+                    if (!DB::table($table)->where('id', (int) $matches[2])->exists()) {
+                        $fail('The selected company is invalid.');
+                    }
+                },
+            ],
             'cc_text'                 => ['nullable', 'string', 'max:255'],
             'subject'                 => ['required', 'string', 'max:255'],
+            'subject_bn'              => ['nullable', 'string', 'max:255'],
             'body'                    => ['required', 'string'],
+            'body_bn'                 => ['nullable', 'string'],
             'require_acknowledgement' => ['nullable', 'boolean'],
             'is_confidential'         => ['nullable', 'boolean'],
             'notify_portal_email'     => ['nullable', 'boolean'],
@@ -565,6 +643,20 @@ class MemoController extends Controller
             'reply_due_date'          => ['nullable', 'date'],
             'submit_action'           => ['nullable', Rule::in(['draft', 'submit'])],
         ]);
+    }
+
+    private function companyAudienceValues(array $validated): array
+    {
+        if (($validated['audience_type'] ?? null) !== 'company' || empty($validated['company_key'])) {
+            return ['company_type' => null, 'company_id' => null];
+        }
+
+        [$companyType, $companyId] = explode(':', $validated['company_key'], 2);
+
+        return [
+            'company_type' => $companyType,
+            'company_id'   => (int) $companyId,
+        ];
     }
 
     private function resolveRecipientEmployeeIds(array $validated): array
@@ -576,12 +668,16 @@ class MemoController extends Controller
                 ->pluck('id')
                 ->map('intval')
                 ->all(),
-            'company' => Emp::where('status', 'Active')
-                ->where('company_type', 'SBU')
-                ->where('company_id', $validated['sbu_id'])
-                ->pluck('id')
-                ->map('intval')
-                ->all(),
+            'company' => (function () use ($validated) {
+                [$companyType, $companyId] = explode(':', $validated['company_key'], 2);
+
+                return Emp::where('status', 'Active')
+                    ->where('company_type', $companyType)
+                    ->where('company_id', (int) $companyId)
+                    ->pluck('id')
+                    ->map('intval')
+                    ->all();
+            })(),
             'all_employees' => Emp::where('status', 'Active')
                 ->pluck('id')
                 ->map('intval')
@@ -609,8 +705,10 @@ class MemoController extends Controller
         }
 
         if ($validated['audience_type'] === 'company') {
-            $sbuName = company_sbu_levels::where('id', $validated['sbu_id'])->value('sbu_name') ?? 'Company';
-            return "{$sbuName} · {$count} employees";
+            [$companyType, $companyId] = explode(':', $validated['company_key'], 2);
+            $companyNames = $this->companyNameMaps();
+            $companyName = $companyNames[$companyType][(int) $companyId] ?? 'Company';
+            return "{$companyName} · {$count} employees";
         }
 
         return "All employees · {$count}";

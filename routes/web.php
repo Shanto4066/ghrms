@@ -331,6 +331,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
     Route::get('/memo/{id}/edit', [MemoController::class, 'edit'])->whereNumber('id')->name('pim.memo.edit');
     Route::put('/memo/{id}', [MemoController::class, 'update'])->whereNumber('id')->name('pim.memo.update');
 
+    Route::post('/memo/translate', [MemoController::class, 'translateText'])->name('pim.memo.translate');
     Route::post('/memo/translate-note', [ConductController::class, 'translateNote'])->name('pim.memo.translate-note');
     Route::get('/settings/memo-type', [MemoTypeController::class, 'index'])->name('memo-type.index');
     Route::post('/settings/memo-type', [MemoTypeController::class, 'store'])->name('memo-type.store');

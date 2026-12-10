@@ -371,36 +371,52 @@
 
             <!-- Recipients Pane -->
             <div class="memo-pane on" id="pane-recipients">
-                <!-- <div class="d-flex justify-content-end mb-3">
-                    <button type="button" class="btn btn-outline-secondary btn-sm" id="exportCsvBtn">Export list</button>
-                </div> -->
-
-                <div class="table-responsive">
-                    <table id="recipientsTable" class="table table-bordered table-striped table-hover w-100">
-                        <thead>
-                            <tr>
-                                <th>Employee</th>
-                                <th>Delivered</th>
-                                <th>Acknowledged</th>
-                                <th class="text-center" style="width: 130px;">Status</th>
-                                <th class="text-center" style="max-width: 100px;">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody></tbody>
-                    </table>
-                </div>
-                <p class="conduct-employee-meta mt-2 mb-0">
-                    Employees without portal access get a printed copy. Use "Mark received on paper" once the signed slip is back.
-                </p>
+                @if ($memo->audience_type === 'individual')
+                    <div class="table-responsive">
+                        <table id="recipientsTable" class="table table-bordered table-striped table-hover w-100">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Delivered</th>
+                                    <th>Acknowledged</th>
+                                    <th class="text-center" style="width: 130px;">Status</th>
+                                    <th class="text-center" style="max-width: 100px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <p class="conduct-employee-meta mt-2 mb-0">
+                        Employees without portal access get a printed copy. Use "Mark received on paper" once the signed slip is back.
+                    </p>
+                @else
+                    <div class="border rounded p-4 bg-light">
+                        <div class="conduct-employee-meta text-uppercase fw-semibold mb-1">
+                            {{ ucfirst(str_replace('_', ' ', $memo->audience_type)) }} audience
+                        </div>
+                        <div class="conduct-employee-name fs-5">{{ $audienceSummary }}</div>
+                        <div class="conduct-employee-meta mt-2">
+                            {{ number_format($totalRecipients) }} employees included
+                            @if ($ackCount > 0)
+                                · {{ number_format($ackCount) }} acknowledged
+                            @endif
+                        </div>
+                    </div>
+                @endif
             </div>
 
             <!-- Memo Content Pane -->
             @php
-                $safeMemoBody = preg_replace(
-                    '/\s+on\w+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i',
-                    '',
-                    strip_tags((string) $memo->body, '<b><strong><i><em><u><ol><ul><li><p><br><div>')
-                );
+                $sanitizeMemoHtml = static function (?string $html): string {
+                    return (string) preg_replace(
+                        '/\s+on\w+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i',
+                        '',
+                        strip_tags((string) $html, '<b><strong><i><em><u><ol><ul><li><p><br><div>')
+                    );
+                };
+                $safeMemoBody = $sanitizeMemoHtml($memo->body);
+                $safeMemoBodyBn = $sanitizeMemoHtml($memo->body_bn);
+                $hasBangla = filled($memo->subject_bn) || filled($memo->body_bn);
             @endphp
             <div class="memo-pane" id="pane-memo">
                 <div style="max-width: 720px; line-height: 1.6;">
@@ -408,6 +424,19 @@
                         Subject: {{ $memo->subject }}
                     </div>
                     <div class="memo-body-content mb-3" style="white-space: pre-line;">{!! $safeMemoBody !!}</div>
+
+                    @if ($hasBangla)
+                        <hr class="my-4">
+                        @if (filled($memo->subject_bn))
+                            <div style="border-left:4px solid #3f3d9e;background:#f3f4f9;padding:8px 12px;font-weight:700" class="mb-3">
+                                বিষয়: {{ $memo->subject_bn }}
+                            </div>
+                        @endif
+                        @if (filled($memo->body_bn))
+                            <div class="memo-body-content mb-3" style="white-space: pre-line;">{!! $safeMemoBodyBn !!}</div>
+                        @endif
+                    @endif
+
                     <a href="javascript:void(0);" class="fw-semibold text-primary print-memo-btn">Open print view &rarr;</a>
                 </div>
             </div>
@@ -498,6 +527,7 @@
                 acknowledged: 'background:#ddf4e8;color:#13734a;'
             };
 
+            @if ($memo->audience_type === 'individual')
             var table = $('#recipientsTable').DataTable({
                 processing: false,
                 ajax: {
@@ -603,14 +633,6 @@
                 }
             });
 
-            $('#detailTabs').on('click', 'button', function () {
-                var pane = $(this).data('pane');
-                $('#detailTabs button').removeClass('on');
-                $(this).addClass('on');
-                $('.memo-pane').removeClass('on');
-                $('#pane-' + pane).addClass('on');
-            });
-
             $('#recipientsTable').on('click', '.memo-ack-btn', function () {
                 var recipientId = $(this).data('recipient-id');
                 var url = "{{ route('pim.memo.acknowledge', ['id' => $memo->id, 'recipientId' => '__RID__']) }}"
@@ -667,6 +689,15 @@
                 a.href = URL.createObjectURL(blob);
                 a.download = String(memoRef).replace(/\//g, '-') + '-recipients.csv';
                 a.click();
+            });
+            @endif
+
+            $('#detailTabs').on('click', 'button', function () {
+                var pane = $(this).data('pane');
+                $('#detailTabs button').removeClass('on');
+                $(this).addClass('on');
+                $('.memo-pane').removeClass('on');
+                $('#pane-' + pane).addClass('on');
             });
 
             if (typeof feather !== 'undefined') feather.replace();
