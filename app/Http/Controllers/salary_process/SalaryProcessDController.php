@@ -20,6 +20,36 @@ class SalaryProcessDController extends Controller
         return view('salary_process.index', compact('BU', 'SBU', 'BRAND'));
     }
 
+    public function payrollStatuses(Request $request)
+    {
+        $data = $request->validate([
+            'process_date' => 'required|date_format:Y-m-d',
+            'process_type' => 'required|in:Salary,Bonus',
+            'bonus_type' => 'nullable|required_if:process_type,Bonus|in:Eid al-Fitr,Eid al-Adha,Special,Incentive',
+        ]);
+
+        $query = SalaryProcessM::query()
+            ->where('process_date', $data['process_date'])
+            ->where('process_type', $data['process_type']);
+
+        if ($data['process_type'] === 'Bonus') {
+            $query->where('bonus_type', $data['bonus_type']);
+        } else {
+            $query->where(function ($query) {
+                $query->whereNull('bonus_type')->orWhere('bonus_type', '');
+            });
+        }
+
+        $statuses = $query->get(['company_type', 'company_id', 'status'])
+            ->mapWithKeys(function ($process) {
+                return [
+                    $process->company_type . '-' . $process->company_id => $process->status,
+                ];
+            });
+
+        return response()->json(['statuses' => (object) $statuses->all()]);
+    }
+
     /**
      * BU / SBU / BRAND lists (active employees + payroll master) used by the
      * company type -> company selects on the salary pages.

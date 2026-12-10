@@ -420,6 +420,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 
     //Salary
     Route::get('/salary-process-index', [SalaryProcessDController::class, 'index'])->name('payroll.salary.process.index');
+    Route::get('/salary-process-status', [SalaryProcessDController::class, 'payrollStatuses'])->name('payroll.salary.process.status');
     Route::post('/SalaryProcess', [SalaryProcessDController::class, 'SalaryProcess'])->name('SalaryProcess');
     Route::get('/salary-edit', [SalaryProcessDController::class, 'edit'])->name('payroll.salary.process.edit');
     Route::get('/npb-upload', [SalaryProcessDController::class, 'npbUpload'])->name('payroll.salary.npbUpload');
