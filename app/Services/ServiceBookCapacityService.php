@@ -275,21 +275,16 @@ class ServiceBookCapacityService
             $recordMax($row->emp_mid, $row->max_ts);
         }
 
-        $appraisalMax = DB::table('emp_appraisal_scores')
-            ->whereIn('emp_mid', $activeEmpIds)
-            ->groupBy('emp_mid')
-            ->selectRaw('emp_mid, MAX(updated_at) AS max_ts')
+        $memoMax = DB::table('memo_recipients')
+            ->join('memos', 'memos.id', '=', 'memo_recipients.memo_id')
+            ->whereIn('memo_recipients.emp_mid', $activeEmpIds)
+            ->whereNull('memos.deleted_at')
+            ->where('memos.post_to_service_book', 1)
+            ->whereIn('memos.status', ['issued', 'acknowledged'])
+            ->groupBy('memo_recipients.emp_mid')
+            ->selectRaw('memo_recipients.emp_mid, MAX(memos.updated_at) AS max_ts')
             ->get();
-        foreach ($appraisalMax as $row) {
-            $recordMax($row->emp_mid, $row->max_ts);
-        }
-
-        $penaltyMax = DB::table('penalties')
-            ->whereIn('emp_mid', $activeEmpIds)
-            ->groupBy('emp_mid')
-            ->selectRaw('emp_mid, MAX(updated_at) AS max_ts')
-            ->get();
-        foreach ($penaltyMax as $row) {
+        foreach ($memoMax as $row) {
             $recordMax($row->emp_mid, $row->max_ts);
         }
 
@@ -551,49 +546,74 @@ class ServiceBookCapacityService
     {
         $result = [];
 
-        $appraisals = DB::table('emp_appraisal_scores')
-            ->whereIn('emp_mid', $activeEmpIds)
-            ->orderByDesc('year')
-            ->select('emp_mid', 'year', 'final_note', 'hr_recommendation', 'lm_recommendation')
+        $empMeta = DB::table('emps')
+            ->leftJoin('designations as d', 'd.id', '=', 'emps.designation_id')
+            ->leftJoin('departments as dep', 'dep.id', '=', 'emps.department_id')
+            ->whereIn('emps.id', $activeEmpIds)
+            ->select(
+                'emps.id',
+                'emps.emp_code',
+                'emps.full_name',
+                'emps.full_name_bn',
+                'd.desig_name',
+                'd.desig_name_bn',
+                'dep.depart_name'
+            )
+            ->get()
+            ->keyBy('id');
+
+        $memos = DB::table('memo_recipients')
+            ->join('memos', 'memos.id', '=', 'memo_recipients.memo_id')
+            ->join('memo_types', 'memo_types.id', '=', 'memos.memo_type_id')
+            ->whereIn('memo_recipients.emp_mid', $activeEmpIds)
+            ->whereNull('memos.deleted_at')
+            ->where('memos.post_to_service_book', 1)
+            ->whereIn('memos.status', ['issued', 'acknowledged'])
+            ->orderByDesc('memos.memo_date')
+            ->select(
+                'memo_recipients.emp_mid',
+                'memos.memo_no',
+                'memos.memo_date',
+                'memos.subject',
+                'memos.subject_bn',
+                'memos.body',
+                'memos.body_bn',
+                'memo_types.type_name',
+                'memo_types.type_name_bn'
+            )
             ->get()
             ->groupBy('emp_mid');
 
-        foreach ($appraisals as $empId => $rows) {
-            $scope         = $bookScopeByEmp[$empId] ?? ['seq' => 1, 'effective_date' => null];
-            $effectiveDate = $scope['effective_date'] ?? null;
-            $effYear       = $effectiveDate ? (int) date('Y', strtotime($effectiveDate)) : null;
-            $windowEndDate = $scope['window_end_date'] ?? null;
-            $endYear       = $windowEndDate ? (int) date('Y', strtotime($windowEndDate)) : null;
-
-            // $filtered = $effYear === null
-            //     ? $rows
-            //     : $rows->filter(fn ($appr) => (int) $appr->year >= $effYear);
-            $filtered = $rows->filter(function ($appr) use ($effYear, $endYear) {
-                $year = (int) $appr->year;
-                if ($effYear !== null && $year < $effYear) return false;
-                if ($endYear !== null && $year > $endYear) return false;
-                return true;
-            });
-
-            foreach ($filtered->take(5) as $appr) {
-                $note = $appr->final_note ?: ($appr->hr_recommendation ?: ($appr->lm_recommendation ?: 'কাজে সন্তোষজনক পারফরম্যান্স ও মূল্যায়ন।'));
-                $result[$empId][] = $note;
-            }
-        }
-
-        $penalties = DB::table('penalties')
-            ->whereIn('emp_mid', $activeEmpIds)
-            ->orderByDesc('penalty_date')
-            ->select('emp_mid', 'penalty_date', 'reason', 'penalty_type')
-            ->get()
-            ->groupBy('emp_mid');
-
-        foreach ($penalties as $empId => $rows) {
+        foreach ($memos as $empId => $rows) {
             $scope    = $bookScopeByEmp[$empId] ?? ['seq' => 1, 'effective_date' => null];
-            $filtered = $rows->filter(fn ($pen) => $this->isDateInBookScope($pen->penalty_date ?? null, $scope));
+            $filtered = $rows->filter(fn ($m) => $this->isDateInBookScope($m->memo_date ?? null, $scope));
+            $emp      = $empMeta->get($empId);
 
-            foreach ($filtered->take(5) as $pen) {
-                $result[$empId][] = 'শাস্তিমূলক ব্যবস্থা: ' . ($pen->reason ?: $pen->penalty_type);
+            foreach ($filtered as $m) {
+                $typeLabel   = $m->type_name_bn ?: $m->type_name;
+                $subjectText = $m->subject_bn ?: $m->subject;
+                $rawBody     = $m->body_bn ?: $m->body;
+                $plainBody   = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(str_replace(['<br>', '<br/>', '<br />', '</p>', '</li>'], ' ', (string) $rawBody)))));
+
+                if ($emp) {
+                    $useBn        = ! empty($m->body_bn);
+                    $placeholders = [
+                        '{employee_name}' => $useBn ? ($emp->full_name_bn ?: $emp->full_name) : ($emp->full_name ?: ''),
+                        '{employee_id}'   => $emp->emp_code ?: '',
+                        '{designation}'   => $useBn ? ($emp->desig_name_bn ?: $emp->desig_name) : ($emp->desig_name ?: ''),
+                        '{department}'    => $emp->depart_name ?: '',
+                    ];
+                    $plainBody   = strtr($plainBody, $placeholders);
+                    $subjectText = strtr((string) $subjectText, $placeholders);
+                }
+
+                $noteParts = array_filter([
+                    $typeLabel ? "{$typeLabel}: {$subjectText}" : $subjectText,
+                    $plainBody,
+                    $m->memo_no ? "(স্মারক নং: {$m->memo_no})" : null,
+                ]);
+
+                $result[$empId][] = implode(' — ', $noteParts);
             }
         }
 

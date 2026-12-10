@@ -1130,7 +1130,7 @@
     function setCell(tr, selector, value) {
         var el = tr.querySelector(selector);
         if (el) {
-            el.textContent = (value !== null && value !== undefined && value !== '') ? String(value) : '—';
+            el.textContent = (value !== null && value !== undefined && value !== '') ? String(value) : '';
         }
     }
 

@@ -291,40 +291,102 @@ class pimController extends Controller
                 ]);
             }
         }
-        // Conduct / Appraisal records
+        // Conduct 
         $conducts   = collect();
-        $appraisals = DB::table('emp_appraisal_scores')
-            ->where('emp_mid', $emp)
-            ->when($effectiveDate, fn($q) => $q->whereRaw('CAST(year AS UNSIGNED) >= ?', [(int) date('Y', strtotime($effectiveDate))]))
-            ->when($windowEndDate, fn($q) => $q->whereRaw('CAST(year AS UNSIGNED) <= ?', [(int) date('Y', strtotime($windowEndDate))]))
-            ->orderByDesc('year')
-            ->limit(5)
+        $serviceBookMemos = DB::table('memo_recipients')
+            ->join('memos', 'memos.id', '=', 'memo_recipients.memo_id')
+            ->join('memo_types', 'memo_types.id', '=', 'memos.memo_type_id')
+            ->leftJoin('users as approver', 'approver.id', '=', 'memos.approved_by')
+            ->where('memo_recipients.emp_mid', $emp)
+            ->whereNull('memos.deleted_at')
+            ->where('memos.post_to_service_book', 1)
+            ->whereIn('memos.status', ['issued', 'acknowledged'])
+            ->when($effectiveDate, fn($q) => $q->whereDate('memos.memo_date', '>=', $effectiveDate))
+            ->when($windowEndDate, fn($q) => $q->whereDate('memos.memo_date', '<=', $windowEndDate))
+            ->orderByDesc('memos.memo_date')
+            ->select([
+                'memos.memo_no',
+                'memos.memo_date',
+                'memos.subject',
+                'memos.subject_bn',
+                'memos.body',
+                'memos.body_bn',
+                'memo_types.type_name',
+                'memo_types.type_name_bn',
+                'approver.name as approved_by_name',
+            ])
             ->get();
+        // dd($serviceBookMemos);
+        $empNameEn = $employee->full_name ?? '';
+        $empNameBn = $employee->full_name_bn ?? $empNameEn;
 
-        foreach ($appraisals as $appr) {
-            $note = $appr->final_note ?: ($appr->hr_recommendation ?: ($appr->lm_recommendation ?: 'কাজে সন্তোষজনক পারফরম্যান্স ও মূল্যায়ন।'));
+        $desigEn = optional($employee->designation)->desig_name ?? '';
+        $desigBn = optional($employee->designation)->desig_name_bn ?? $desigEn;
+
+        $deptEn = optional($employee->department)->depart_name ?? '';
+        $deptBn = optional($employee->department)-> $deptEn;
+
+        $empCode = $employee->emp_code ?? '';
+        foreach ($serviceBookMemos as $m) {
+            $typeLabel = $m->type_name_bn ?: $m->type_name;
+            $subjectText = $m->subject_bn ?: $m->subject;
+            $rawBody = $m->body_bn ?: $m->body;
+            $plainBody = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(str_replace(['<br>', '<br/>', '<br />', '</p>', '</li>'], ' ', (string) $rawBody)))));
+            
+            $useBangla = filled($m->body_bn);
+            $placeholders = [
+                '{employee_name}' => $useBangla ? $empNameBn : $empNameEn,
+                '{employee_id}'   => $empCode,
+                '{designation}'   => $useBangla ? $desigBn : $desigEn,
+                '{department}'    => $useBangla ? $deptBn : $deptEn,
+            ];
+
+            $plainBody = strtr($plainBody, $placeholders);
+
+            $noteParts = array_filter([
+                $typeLabel ? "{$typeLabel}: {$subjectText}" : $subjectText,
+                $plainBody,
+                $m->memo_no ? "(স্মারক নং: {$m->memo_no})" : null,
+            ]);
+
             $conducts->push([
-                'date'      => $appr->year,
-                'note'      => $note,
-                'signed_by' => 'এইচআর ম্যানেজার',
+                'date'      => $m->memo_date,
+                'note'      => implode(' — ', $noteParts),
+                'signed_by' => '', //$m->approved_by_name ?: 
             ]);
         }
+        // $appraisals = DB::table('emp_appraisal_scores')
+        //     ->where('emp_mid', $emp)
+        //     ->when($effectiveDate, fn($q) => $q->whereRaw('CAST(year AS UNSIGNED) >= ?', [(int) date('Y', strtotime($effectiveDate))]))
+        //     ->when($windowEndDate, fn($q) => $q->whereRaw('CAST(year AS UNSIGNED) <= ?', [(int) date('Y', strtotime($windowEndDate))]))
+        //     ->orderByDesc('year')
+        //     ->limit(5)
+        //     ->get();
 
-        $penalties = DB::table('penalties')
-            ->where('emp_mid', $emp)
-            ->when($effectiveDate, fn($q) => $q->where('penalty_date', '>=', $effectiveDate))
-            ->when($windowEndDate, fn($q) => $q->where('penalty_date', '<=', $windowEndDate))
-            ->orderByDesc('penalty_date')
-            ->limit(5)
-            ->get();
+        // foreach ($appraisals as $appr) {
+        //     $note = $appr->final_note ?: ($appr->hr_recommendation ?: ($appr->lm_recommendation ?: 'কাজে সন্তোষজনক পারফরম্যান্স ও মূল্যায়ন।'));
+        //     $conducts->push([
+        //         'date'      => $appr->year,
+        //         'note'      => $note,
+        //         'signed_by' => 'এইচআর ম্যানেজার',
+        //     ]);
+        // }
 
-        foreach ($penalties as $pen) {
-            $conducts->push([
-                'date'      => $pen->penalty_date,
-                'note'      => 'শাস্তিমূলক ব্যবস্থা: ' . ($pen->reason ?: $pen->penalty_type),
-                'signed_by' => 'এইচআর ম্যানেজার',
-            ]);
-        }
+        // $penalties = DB::table('penalties')
+        //     ->where('emp_mid', $emp)
+        //     ->when($effectiveDate, fn($q) => $q->where('penalty_date', '>=', $effectiveDate))
+        //     ->when($windowEndDate, fn($q) => $q->where('penalty_date', '<=', $windowEndDate))
+        //     ->orderByDesc('penalty_date')
+        //     ->limit(5)
+        //     ->get();
+
+        // foreach ($penalties as $pen) {
+        //     $conducts->push([
+        //         'date'      => $pen->penalty_date,
+        //         'note'      => 'শাস্তিমূলক ব্যবস্থা: ' . ($pen->reason ?: $pen->penalty_type),
+        //         'signed_by' => 'এইচআর ম্যানেজার',
+        //     ]);
+        // }
 
         $logoUrl = asset('resources/images/Government_Seal_of_Bangladesh.svg');
 
