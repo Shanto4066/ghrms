@@ -5,9 +5,25 @@ namespace App\Http\Controllers\Appraisal;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\appraisal\EmpAppraisalScore;
+use App\Models\emp\Emp;
+use App\Models\Kpi\Kpi_period;
+use Illuminate\Support\Facades\DB;
 
 class EmpAppraisalScoreController extends Controller
 {
+    // year request theke na, active KPI period theke — page load o same year diye record khuje
+    private function findActiveScore($empMid)
+    {
+        $year = Kpi_period::activeYear();
+
+        return $year ? EmpAppraisalScore::where('emp_mid', $empMid)->where('year', $year)->first() : null;
+    }
+
+    private function scoreNotFound()
+    {
+        return response()->json(['success' => false, 'message' => 'Appraisal record not found for the active KPI period.'], 404);
+    }
+
     public function save(Request $request)
     {
         // dd($request->all());
@@ -52,6 +68,11 @@ class EmpAppraisalScoreController extends Controller
 
         ]);
 
+        $validated['year'] = Kpi_period::activeYear();
+        if (!$validated['year']) {
+            return response()->json(['success' => false, 'message' => 'No active KPI period.'], 422);
+        }
+
         $score = EmpAppraisalScore::updateOrCreate(
             [
                 'emp_mid' => $validated['emp_mid'],
@@ -65,10 +86,10 @@ class EmpAppraisalScoreController extends Controller
 
     public function saveHobu(Request $request)
     {
-        // dd($request->all());
-        $app = EmpAppraisalScore::where('emp_mid', $request->emp_mid)
-            ->where('year', $request->year)
-            ->first();
+        $app = $this->findActiveScore($request->emp_mid);
+        if (!$app) {
+            return $this->scoreNotFound();
+        }
         $app->hobu_salary_increment = $request->hobu_salary_increment ?? 0;
         $app->hobu_recommendation = $request->remarks;
         $app->HoBupromotionCheckbox = $request->HoBupromotionCheckbox;
@@ -86,10 +107,10 @@ class EmpAppraisalScoreController extends Controller
     }
     public function saveCOF(Request $request)
     {
-        // dd($request->all());
-        $app = EmpAppraisalScore::where('emp_mid', $request->emp_mid)
-            ->where('year', $request->year)
-            ->first();
+        $app = $this->findActiveScore($request->emp_mid);
+        if (!$app) {
+            return $this->scoreNotFound();
+        }
 
         $app->cof_salary_increment = $request->cof_salary_increment ?? 0;
         $app->cof_recommendation = $request->remarks;
@@ -109,10 +130,10 @@ class EmpAppraisalScoreController extends Controller
     }
     public function saveHR(Request $request)
     {
-        // dd($request->all());
-        $app = EmpAppraisalScore::where('emp_mid', $request->emp_mid)
-            ->where('year', $request->year)
-            ->first();
+        $app = $this->findActiveScore($request->emp_mid);
+        if (!$app) {
+            return $this->scoreNotFound();
+        }
         $app->hr_salary_increment = $request->hr_salary_increment ?? 0;
         $app->hr_recommendation = $request->remarks;
         $app->HR_promotionCheckbox = $request->HR_promotionCheckbox;
@@ -131,22 +152,40 @@ class EmpAppraisalScoreController extends Controller
     }
     public function saveFinal(Request $request)
     {
-        // dd($request->all());
-        $app = EmpAppraisalScore::where('emp_mid', $request->emp_mid)
-            ->where('year', $request->year)
-            ->first();
-        $app->approved_increment = $request->approved_increment;
-        $app->final_note = $request->remarks;
-        $app->approved_designation = $request->approved_designation;
+        $request->validate([
+            'approved_increment' => 'nullable|numeric|min:0',
+        ]);
 
-        $app->approved_succession_planing_pool = $request->approved_succession_planing_pool;
-        $app->approved_hipo = $request->approved_hipo;
-        $app->approve_training_recommended = $request->approve_training_recommended;
-        $app->approved_designation_name = $request->approved_designation_name;
-        $app->status = 4;
+        $app = $this->findActiveScore($request->emp_mid);
+        if (!$app) {
+            return $this->scoreNotFound();
+        }
 
-        $app->save();
-        // dd($app);
+        DB::transaction(function () use ($request, $app) {
+            $approvedIncrement = (float) ($request->approved_increment ?: 0);
+
+            $app->approved_increment = $request->approved_increment ?: null;
+            $app->final_note = $request->remarks;
+            $app->approved_designation = $request->approved_designation;
+
+            $app->approved_succession_planing_pool = $request->approved_succession_planing_pool;
+            $app->approved_hipo = $request->approved_hipo;
+            $app->approve_training_recommended = $request->approve_training_recommended;
+            $app->approved_designation_name = $request->approved_designation_name;
+            $app->status = 4;
+
+            // Final Decision abar submit kora jay: emps e shudhu ager apply kora amount er sathe difference jog hobe
+            $diff = $approvedIncrement - (float) ($app->applied_increment ?? 0);
+            if ($diff != 0) {
+                $emp = Emp::lockForUpdate()->findOrFail($app->emp_mid);
+                $emp->gross_salary = (float) ($emp->gross_salary ?? 0) + $diff;
+                $emp->save();
+            }
+            $app->applied_increment = $approvedIncrement;
+
+            $app->save();
+        });
+
         return response()->json(['success' => true, 'data' => $app]);
 
     }

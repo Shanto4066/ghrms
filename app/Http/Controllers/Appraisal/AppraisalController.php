@@ -210,7 +210,7 @@ class AppraisalController extends Controller
             // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_active_id) {
                 $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
-                    ->where('eas.year', '=', date('Y')); // 👈 add period filter
+                    ->where('eas.year', '=', Kpi_period::activeYear()); // 👈 add period filter
             })->get();
         $year = date('Y', strtotime($kpi_active->end_date));
         $app  = EmpAppraisalScore::where('emp_mid', $id)
@@ -231,7 +231,7 @@ class AppraisalController extends Controller
             // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_active_id) {
                 $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
-                    ->where('eas.year', '=', date('Y'));
+                    ->where('eas.year', '=', Kpi_period::activeYear());
             })
             ->get();
 
@@ -262,7 +262,7 @@ class AppraisalController extends Controller
             // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_active_id) {
                 $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
-                    ->where('eas.year', '=', date('Y'));
+                    ->where('eas.year', '=', Kpi_period::activeYear());
             })
             ->get();
 
@@ -293,7 +293,7 @@ class AppraisalController extends Controller
             // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_active_id) {
                 $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
-                    ->where('eas.year', '=', date('Y'));
+                    ->where('eas.year', '=', Kpi_period::activeYear());
             })
             ->get();
 
@@ -321,7 +321,7 @@ class AppraisalController extends Controller
             // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_active_id) {
                 $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
-                    ->where('eas.year', '=', date('Y'));
+                    ->where('eas.year', '=', Kpi_period::activeYear());
             })
             ->get();
 
@@ -345,7 +345,7 @@ class AppraisalController extends Controller
             // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_active_id) {
                 $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
-                    ->where('eas.year', '=', date('Y'));
+                    ->where('eas.year', '=', Kpi_period::activeYear());
             })
             ->get();
 
@@ -368,7 +368,7 @@ class AppraisalController extends Controller
             // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_active_id) {
                 $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
-                    ->where('eas.year', '=', date('Y'));
+                    ->where('eas.year', '=', Kpi_period::activeYear());
             })
             ->get();
 
@@ -393,7 +393,7 @@ class AppraisalController extends Controller
             // ->leftjoin('emp_appraisal_scores', 'kpi_assigns.emp_id', '=', 'emp_appraisal_scores.emp_mid')
             ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($kpi_active_id) {
                 $join->on('kpi_assigns.emp_id', '=', 'eas.emp_mid')
-                    ->where('eas.year', '=', date('Y'));
+                    ->where('eas.year', '=', Kpi_period::activeYear());
             })
             ->get();
 

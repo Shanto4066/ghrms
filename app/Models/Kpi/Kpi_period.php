@@ -21,4 +21,12 @@ class Kpi_period extends Model
     {
         return $this->hasMany(Kpi::class);
     }
+
+    // appraisal er year = active KPI period er end_date er year (calendar year na)
+    public static function activeYear(): ?string
+    {
+        $period = static::where('status', 1)->first();
+
+        return $period ? date('Y', strtotime($period->end_date)) : null;
+    }
 }

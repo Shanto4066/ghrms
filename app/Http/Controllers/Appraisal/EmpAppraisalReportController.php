@@ -17,12 +17,13 @@ class EmpAppraisalReportController extends Controller
         $activePeriod = DB::table('kpi_periods')->where('status', 1)->first();
         $pEndDate     = $activePeriod->end_date;
         $periodId     = $activePeriod->id;
-        
+        $periodYear   = date('Y', strtotime($pEndDate));
+
         $EmpAppraisalScores = DB::table('v_emp_info as ei')
             // appraisal score na thakleo employee asbe
-            ->leftJoin('emp_appraisal_scores as eas', function ($join) {
+            ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($periodYear) {
                 $join->on('eas.emp_mid', '=', 'ei.id')
-                    ->where('eas.year', '=', date('Y'));
+                    ->where('eas.year', '=', $periodYear);
             })
             ->leftJoin('kpi_assigns as ka', function ($join) use ($periodId) {
                 $join->on('ka.emp_id', '=', 'ei.id')
@@ -149,12 +150,13 @@ class EmpAppraisalReportController extends Controller
 
         $pEndDate = $period->end_date;
         $periodId = $period->id;
+        $periodYear = date('Y', strtotime($pEndDate));
 
         $EmpAppraisalScores = DB::table('v_emp_info as ei')
             // appraisal score na thakleo employee asbe
-            ->leftJoin('emp_appraisal_scores as eas', function ($join) {
+            ->leftJoin('emp_appraisal_scores as eas', function ($join) use ($periodYear) {
                 $join->on('eas.emp_mid', '=', 'ei.id')
-                    ->where('eas.year', '=', date('Y'));
+                    ->where('eas.year', '=', $periodYear);
             })
             ->leftJoin('kpi_assigns as ka', function ($join) use ($periodId) {
                 $join->on('ka.emp_id', '=', 'ei.id')

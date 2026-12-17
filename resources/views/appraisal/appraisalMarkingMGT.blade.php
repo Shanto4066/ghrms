@@ -3,6 +3,8 @@
     <title>Apprisal</title>
 @endsection
 @section('subcontent')
+    {{-- final approval e emps.gross_salary te increment jog hoy; ei page e appraisal er age er salary dekhabo --}}
+    @php $baseSalary = (float) $kpi_assign[0]->gross_salary - (float) ($app->applied_increment ?? 0); @endphp
     <div class="intro-y d-flex flex-column flex-sm-row align-items-center mt-8">
         <h2 class="fs-lg fw-medium me-auto" style="margin-left:3px;">Apprisal Of {{ $kpi_assign[0]->full_name }}
             [{{ $kpi_assign[0]->emp_code }}]</h2>
@@ -31,7 +33,7 @@
                     <div class="card-body">
                         <p class="pre_gross_salary  fw-bold">
                             Pre Gross Salary:
-                            <b>{{ $kpi_assign[0]->gross_salary ? number_format($kpi_assign[0]->gross_salary, 2) : 'N/A' }}</b>
+                            <b>{{ $baseSalary ? number_format($baseSalary, 2) : 'N/A' }}</b>
                         </p>
                         <p id="doj" class="text-muted- fw-bold">Date of Joining: {{ $kpi_assign[0]->doj }}</p>
 
@@ -297,34 +299,27 @@
                             <div class=" mt-2">
                                 <span class="fw-bold">Salary Recommendation [LM]</span>
                                 <br>
-                                <table class="table table-bordered table-sm mt-2">
+                                <table class="table table-bordered table-sm mt-2" style="table-layout: fixed; width: 100%;">
                                     <thead class="table-light">
                                         <tr>
-                                            <th class="text-center">Current Salary</th>
-                                            <th class="text-center">Auto Increased Amount</th>
-                                            <th class="text-center">Discretionary Increment</th>
-                                            <th class="text-center">Recommended Salary</th>
-                                            <th class="text-center">Comments & Remarks</th>
+                                            <th class="text-center" style="width: 12%; white-space: normal;">Current Salary</th>
+                                            <th class="text-center" style="width: 12%; white-space: normal;">Auto Increased Amount</th>
+                                            <th class="text-center" style="width: 12%; white-space: normal;">Discretionary Increment</th>
+                                            <th class="text-center" style="width: 12%; white-space: normal;">Recommended Salary</th>
+                                            <th class="text-center" style="width: 52%;">Comments & Remarks</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr>
                                             <td class="text-center"> <span id="current_gross">
-                                                    {{ $kpi_assign[0]->gross_salary }} </span></td>
+                                                    {{ $baseSalary }} </span></td>
                                             <td class="text-center">{{ $kpi_assign[0]->incremented_amount }}</td>
                                             <td class="text-center">{{ $kpi_assign[0]->lm_salary_increment }}</td>
                                             <td class="text-center">
-                                                {{ $kpi_assign[0]->gross_salary + $kpi_assign[0]->incremented_amount + $kpi_assign[0]->lm_salary_increment }}
+                                                {{ $baseSalary + $kpi_assign[0]->incremented_amount + $kpi_assign[0]->lm_salary_increment }}
                                             </td>
 
-                                            <td class="text-start">
-
-                                                {{ substr($kpi_assign[0]->remarks, 0, 30) }}
-                                                @if (strlen($kpi_assign[0]->remarks) > 20)
-                                                    <br>
-                                                    {{ substr($kpi_assign[0]->remarks, 20) }}
-                                                @endif
-                                            </td>
+                                            <td class="text-start" style="white-space: pre-line; overflow-wrap: anywhere;">{{ $kpi_assign[0]->remarks }}</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -334,31 +329,24 @@
                             <div class=" mt-2">
                                 <span class="fw-bold">Salary Recommendation [HoBu]</span>
                                 <br>
-                                <table class="table table-bordered table-sm mt-2">
+                                <table class="table table-bordered table-sm mt-2" style="table-layout: fixed; width: 100%;">
                                     <thead class="table-light">
-                                        <th class="text-center" width="20">Current Salary</th>
-                                        <th class="text-center" width="20">Increased Amount</th>
-                                        <th class="text-center" width="20">Recommended Salary</th>
-                                        <th class="text-center" width="40">Comments & Remarks</th>
+                                        <th class="text-center" style="width: 16%; white-space: normal;">Current Salary</th>
+                                        <th class="text-center" style="width: 16%; white-space: normal;">Increased Amount</th>
+                                        <th class="text-center" style="width: 16%; white-space: normal;">Recommended Salary</th>
+                                        <th class="text-center" style="width: 52%;">Comments & Remarks</th>
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td class="text-center gross_sal" width="20">
-                                                {{ $kpi_assign[0]->gross_salary }}</td>
-                                            <td class="text-center" width="20">
+                                            <td class="text-center gross_sal">{{ $baseSalary }}</td>
+                                            <td class="text-center">
                                                 {{ $kpi_assign[0]->hobu_salary_increment }}</td>
 
-                                            <td class="text-center" width="20">
-                                                {{ $kpi_assign[0]->gross_salary + $kpi_assign[0]->hobu_salary_increment }}
+                                            <td class="text-center">
+                                                {{ $baseSalary + $kpi_assign[0]->hobu_salary_increment }}
                                             </td>
 
-                                            <td class="text-start" width="40">
-                                                {{ substr($kpi_assign[0]->hobu_recommendation, 0, 30) }}
-                                                @if (strlen($kpi_assign[0]->hobu_recommendation) > 20)
-                                                    <br>
-                                                    {{ substr($kpi_assign[0]->hobu_recommendation, 20) }}
-                                                @endif
-                                            </td>
+                                            <td class="text-start" style="white-space: pre-line; overflow-wrap: anywhere;">{{ $kpi_assign[0]->hobu_recommendation }}</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -369,30 +357,24 @@
                                 <div class=" mt-2">
                                     <span class="fw-bold">Salary Recommendation [CoF]</span>
                                     <br>
-                                    <table class="table table-bordered table-sm mt-2">
+                                    <table class="table table-bordered table-sm mt-2" style="table-layout: fixed; width: 100%;">
                                         <thead class="table-light">
-                                            <th class="text-center" width="20">Current Salary</th>
-                                            <th class="text-center" width="20">Increased Amount</th>
-                                            <th class="text-center" width="20">Recommended Salary</th>
-                                            <th class="text-center" width="40">Comments & Remarks</th>
+                                            <th class="text-center" style="width: 16%; white-space: normal;">Current Salary</th>
+                                            <th class="text-center" style="width: 16%; white-space: normal;">Increased Amount</th>
+                                            <th class="text-center" style="width: 16%; white-space: normal;">Recommended Salary</th>
+                                            <th class="text-center" style="width: 52%;">Comments & Remarks</th>
                                         </thead>
                                         <tbody>
                                             <tr>
-                                                <td class="text-center" width="20">{{ $kpi_assign[0]->gross_salary }}
+                                                <td class="text-center">{{ $baseSalary }}
                                                 </td>
-                                                <td class="text-center" width="20">
+                                                <td class="text-center">
                                                     {{ $kpi_assign[0]->cof_salary_increment }}</td>
-                                                <td class="text-center" width="20">
-                                                    {{ $kpi_assign[0]->gross_salary + $kpi_assign[0]->cof_salary_increment }}
+                                                <td class="text-center">
+                                                    {{ $baseSalary + $kpi_assign[0]->cof_salary_increment }}
                                                 </td>
 
-                                                <td class="text-start" width="40">
-                                                    {{ substr($kpi_assign[0]->cof_recommendation, 0, 30) }}
-                                                    @if (strlen($kpi_assign[0]->cof_recommendation) > 20)
-                                                        <br>
-                                                        {{ substr($kpi_assign[0]->cof_recommendation, 20) }}
-                                                    @endif
-                                                </td>
+                                                <td class="text-start" style="white-space: pre-line; overflow-wrap: anywhere;">{{ $kpi_assign[0]->cof_recommendation }}</td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -404,36 +386,24 @@
                             <div class=" mt-2">
                                 <span class="fw-bold">Salary Recommendation [HR]</span>
                                 <br>
-                                <table class="table table-bordered table-sm mt-2">
+                                <table class="table table-bordered table-sm mt-2" style="table-layout: fixed; width: 100%;">
                                     <thead class="table-light">
-                                        <th class="text-center" width="20">Current Salary</th>
-                                        <th class="text-center" width="20">Increased Amount</th>
-                                        <th class="text-center" width="20">Recommended Salary</th>
-                                        <th class="text-center" width="40">Comments & Remarks</th>
+                                        <th class="text-center" style="width: 16%; white-space: normal;">Current Salary</th>
+                                        <th class="text-center" style="width: 16%; white-space: normal;">Increased Amount</th>
+                                        <th class="text-center" style="width: 16%; white-space: normal;">Recommended Salary</th>
+                                        <th class="text-center" style="width: 52%;">Comments & Remarks</th>
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td class="text-center" width="20">{{ $kpi_assign[0]->gross_salary }}
+                                            <td class="text-center">{{ $baseSalary }}
                                             </td>
-                                            <td class="text-center" width="20">
+                                            <td class="text-center">
                                                 {{ $kpi_assign[0]->hr_salary_increment }}</td>
-                                            <td class="text-center" width="20">
-                                                {{ $kpi_assign[0]->gross_salary + $kpi_assign[0]->hr_salary_increment }}
+                                            <td class="text-center">
+                                                {{ $baseSalary + $kpi_assign[0]->hr_salary_increment }}
                                             </td>
 
-                                            <td class="text-start" width="40">
-                                                {{ substr($kpi_assign[0]->hr_recommendation, 0, 30) }}
-                                                @if (strlen($kpi_assign[0]->hr_recommendation) > 20)
-                                                    <br>
-                                                    {{ substr($kpi_assign[0]->hr_recommendation, 20) }}
-                                                @endif
-                                                {{--
-                                                {{ substr($kpi_assign[0]->hr_recommendation, 0, 10) }}
-                                                @if (strlen($kpi_assign[0]->hr_recommendation) > 20)
-                                                    <br>
-                                                    {{ substr($kpi_assign[0]->hr_recommendation, 90) }}
-                                                @endif --}}
-                                            </td>
+                                            <td class="text-start" style="white-space: pre-line; overflow-wrap: anywhere;">{{ $kpi_assign[0]->hr_recommendation }}</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -449,7 +419,7 @@
 
                                     <div class="col-md-4 form-check " style="padding-left: 12px;">
                                         <input class="form-check-input" type="checkbox" id="incrementCheckbox"
-                                            name="increment" value="1">
+                                            name="increment" value="1" @checked(($app->approved_increment ?? 0) > 0)>
                                         <label class="form-check-label" for="incrementCheckbox">
                                             <b>Increment Approved</b>
                                         </label>
@@ -462,7 +432,7 @@
                                         </label>
 
                                         <input class="form-control " type="text" id="present_salary" name=""
-                                            value="{{ $kpi_assign[0]->gross_salary }}" disabled>
+                                            value="{{ $baseSalary }}" disabled>
                                     </div>
 
                                     <div class="col-md-3" id="">
@@ -471,7 +441,9 @@
                                         </label>
 
                                         <input class="form-control " type="text" id="approved_increment"
-                                            name="approved_increment" value="" disabled>
+                                            name="approved_increment"
+                                            value="{{ ($app->approved_increment ?? 0) > 0 ? (float) $app->approved_increment : '' }}"
+                                            @disabled(!(($app->approved_increment ?? 0) > 0))>
                                     </div>
                                     <div class="col-md-2" id="total_gross_amount_div">
                                         <label class="form-check-label fw-bold" for="">
@@ -635,14 +607,12 @@
 
             }
         });
-        $("#gross_recommended_amount").val($(".gross_sal").html());
-
         $('#approved_increment').on('input', function() {
             $('#gross_recommended_amount').val(
-                new Intl.NumberFormat().format(parseFloat($(this).val()) + parseFloat($('#present_salary')
+                new Intl.NumberFormat().format((parseFloat($(this).val()) || 0) + parseFloat($('#present_salary')
                     .val()))
             );
-        });
+        }).trigger('input');
         // Handle paste
         $('.score-input').on('paste', function(e) {
             e.preventDefault();
@@ -779,7 +749,8 @@
                 approved_succession_planing_pool: $('#approved_succession_planing_pool').is(':checked') ? 1 : 0,
                 approved_hipo: $('#approved_hipo').is(':checked') ? 1 : 0,
                 approve_training_recommended: $('#approve_training_recommended').is(':checked') ? 1 : 0,
-                approved_increment: $('#approved_increment').val(),
+                // checkbox untick thakle increment nai (ager apply kora amount emps theke ferot jabe)
+                approved_increment: $('#incrementCheckbox').is(':checked') ? $('#approved_increment').val() : '',
                 approved_designation_name: $('#approved_designation_name').val(),
             };
 
